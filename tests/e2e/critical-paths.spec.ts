@@ -37,6 +37,11 @@ test.describe('Critical Smoke Paths', () => {
 
     if (isMobile) {
       await page.getByRole('dialog').getByRole('button', { name: 'Close menu' }).click()
+      await expect(page.getByRole('dialog')).toBeHidden()
+      await toggle.focus()
+      await page.keyboard.press('Enter')
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await page.keyboard.press('Escape')
       await expect(toggle).toBeFocused()
     } else {
       await developers.focus()

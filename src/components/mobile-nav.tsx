@@ -29,14 +29,18 @@ export function MobileNav() {
     <>
       <Button ref={trigger} type="button" variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t("menu.toggle")}
         aria-haspopup="dialog" aria-controls={drawerId} {...{ commandfor: drawerId, command: "show-modal" }}
-        onClick={event => { if (!("commandForElement" in event.currentTarget)) drawer.current?.showModal() }}>
+        onClick={event => {
+          // Safari does not focus a tapped button before opening its dialog.
+          event.currentTarget.focus({ preventScroll: true })
+          if (!("commandForElement" in event.currentTarget)) drawer.current?.showModal()
+        }}>
         <Menu className="size-6" aria-hidden="true" />
       </Button>
       <dialog id={drawerId} ref={drawer} aria-label={t("menu.navLabel")}
         className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-[min(92vw,24rem)] max-w-full flex-col overflow-hidden border-l border-white/15 bg-neutral-950 p-0 text-white shadow-2xl open:flex backdrop:bg-black/80"
         onClose={event => {
           event.currentTarget.querySelectorAll("details[open]").forEach(group => group.removeAttribute("open"))
-          if (document.activeElement === document.body) trigger.current?.focus()
+          trigger.current?.focus({ preventScroll: true })
         }}
         onClick={event => {
           if (event.target === event.currentTarget && event.clientX < event.currentTarget.getBoundingClientRect().left) close()
