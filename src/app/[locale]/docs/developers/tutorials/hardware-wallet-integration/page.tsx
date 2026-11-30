@@ -3,7 +3,10 @@
 import React from "react";
 import { Link } from "@/i18n/navigation";
 
-export default function HardwareWalletIntegrationPage() {
+export default async function HardwareWalletIntegrationPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const linkLocale = locale === "en" ? undefined : locale;
+
   return (
     <>
       <h1 className="text-4xl font-bold mb-6 bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent">
@@ -11,7 +14,7 @@ export default function HardwareWalletIntegrationPage() {
       </h1>
       <h2 className="text-2xl font-bold mt-10 mb-4">Introduction</h2>
       <p className="text-gray-300 mb-4">
-        Integrating Ergo support into hardware wallets (like Ledger, Trezor, Keystone, etc.) presents unique challenges due to the resource-constrained nature of these devices (limited memory, processing power, and no standard library/OS). The standard <Link href="../sigma-rust" className="text-cyan-400 hover:underline">sigma-rust</Link> library, while comprehensive, relies on Rust's standard library (<code>std</code>) and certain dependencies that might be too heavy or unsuitable for embedded environments.
+        Integrating Ergo support into hardware wallets (like Ledger, Trezor, Keystone, etc.) presents unique challenges due to the resource-constrained nature of these devices (limited memory, processing power, and no standard library/OS). The standard <Link locale={linkLocale} href="/docs/developers/tooling/sigma-rust" className="text-cyan-400 hover:underline">sigma-rust</Link> library, while comprehensive, relies on Rust's standard library (<code>std</code>) and certain dependencies that might be too heavy or unsuitable for embedded environments.
       </p>
       <p className="text-gray-300 mb-8">
         This guide provides developers with pointers and strategies for adapting <code>sigma-rust</code> functionality for hardware wallet integration, based on community discussions and efforts.
@@ -74,7 +77,7 @@ export default function HardwareWalletIntegrationPage() {
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Core Functionality to Port</h2>
       <ul className="list-disc pl-6 text-gray-300 mb-8">
-        <li><b>Key Derivation:</b> Deriving child keys from a master seed according to <Link href="../eip3" className="text-cyan-400 hover:underline">EIP-3</Link>.</li>
+        <li><b>Key Derivation:</b> Deriving child keys from a master seed according to <Link locale={linkLocale} href="/docs/developers/infrastructure/wallets/deterministic-wallet-standard" className="text-cyan-400 hover:underline">EIP-3</Link>.</li>
         <li><b>Address Generation:</b> Generating Ergo addresses from public keys.</li>
         <li><b>Transaction Parsing:</b> Securely parsing transaction details for display and user confirmation.</li>
         <li><b>Transaction Signing:</b> Signing the transaction digest using the derived private key. This is the most critical part and must use the hardware wallet's secure key storage and signing mechanism.</li>

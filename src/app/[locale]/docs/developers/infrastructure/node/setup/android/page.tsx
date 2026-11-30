@@ -82,7 +82,7 @@ export default function AndroidSetupPage() {
       {/* Methods Grid */}
       <div className="grid md:grid-cols-2 gap-6 mb-12">
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h3 id="direct-termux-setup-digest-mode" className="text-xl font-bold mb-3 flex items-center gap-2">
             <CheckCircle className="w-5 h-5 text-green-400" /> Direct Termux Setup
           </h3>
           <p className="text-gray-300 mb-4">
@@ -126,7 +126,7 @@ export default function AndroidSetupPage() {
           </ul>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h3 id="device-requirements" className="text-xl font-bold mb-3 flex items-center gap-2">
             <Shield className="w-5 h-5 text-blue-400" /> Device Requirements
           </h3>
           <p className="text-gray-300 mb-4">

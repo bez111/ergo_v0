@@ -14,6 +14,7 @@
  * github.com/accord-protocol/accord-protocol/registry/providers.
  */
 
+import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import { Link } from "@/i18n/navigation"
 import { notFound } from "next/navigation"
@@ -242,18 +243,25 @@ export default async function AgentProfilePage({ params }: PageProps) {
           {profile.endpoints && Object.keys(profile.endpoints).length > 0 && (
             <Section title="Endpoints">
               <div className="grid gap-2">
-                {Object.entries(profile.endpoints).map(([k, v]) => (
-                  <KV key={k} label={k} mono>
-                    <a
-                      href={String(v).startsWith("http") ? v : undefined}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-orange-300 hover:text-orange-200 font-mono break-all text-xs underline decoration-orange-500/40"
-                    >
-                      {v}
-                    </a>
-                  </KV>
-                ))}
+                {Object.entries(profile.endpoints).map(([k, v]) => {
+                  const usage = getEndpointUsage(v)
+                  return (
+                    <KV key={k} label={k} mono>
+                      {/^https?:\/\//i.test(v) && !/[{}]/.test(v) && !usage ? (
+                        <a
+                          href={v}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-orange-300 hover:text-orange-200 font-mono break-all text-xs underline decoration-orange-500/40"
+                        >
+                          {v}
+                        </a>
+                      ) : (
+                        <code className="break-all text-xs text-gray-300">{usage ?? v}</code>
+                      )}
+                    </KV>
+                  )
+                })}
               </div>
             </Section>
           )}

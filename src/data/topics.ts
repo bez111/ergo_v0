@@ -18,7 +18,7 @@ export interface TopicTerm {
 
 export interface TopicQuestion {
   question: string;
-  slug: string;
+  href: string;
 }
 
 export interface TopicSection {
@@ -137,10 +137,10 @@ export const topics: TopicHub[] = [
     ],
     
     relatedQuestions: [
-      { question: "How to build DeFi on Ergo?", slug: "how-to-build-defi-on-ergo" },
-      { question: "Is Ergo better than Ethereum for DeFi?", slug: "ergo-vs-ethereum-for-defi" },
-      { question: "What is MEV resistance?", slug: "what-is-mev-resistance" },
-      { question: "What is eUTXO?", slug: "what-is-eutxo" }
+      { question: "How to build DeFi on Ergo?", href: "/questions/how-to-build-defi-on-ergo" },
+      { question: "Is Ergo better than Ethereum for DeFi?", href: "/questions/ergo-vs-ethereum-for-defi" },
+      { question: "What is MEV resistance?", href: "/questions/what-is-mev-resistance" },
+      { question: "What is eUTXO?", href: "/questions/what-is-eutxo" }
     ],
     
     relatedTopics: ["ergo-privacy", "ergo-technology"],
@@ -215,9 +215,9 @@ export const topics: TopicHub[] = [
     ],
     
     relatedQuestions: [
-      { question: "Is Ergo better than Monero for privacy?", slug: "is-ergo-better-than-monero-for-privacy" },
-      { question: "What are Sigma Protocols?", slug: "what-are-sigma-protocols" },
-      { question: "How private is Ergo?", slug: "how-private-is-ergo" }
+      { question: "Is Ergo better than Monero for privacy?", href: "/questions/is-ergo-better-than-monero-for-privacy" },
+      { question: "What are Sigma Protocols?", href: "/questions/what-are-sigma-protocols" },
+      { question: "How private is Ergo?", href: "/questions/how-private-is-ergo" }
     ],
     
     relatedTopics: ["ergo-defi", "ergo-philosophy"],
@@ -292,8 +292,8 @@ export const topics: TopicHub[] = [
     ],
     
     relatedQuestions: [
-      { question: "How to mine Ergo?", slug: "how-to-mine-ergo" },
-      { question: "What is Autolykos?", slug: "what-is-autolykos" }
+      { question: "How to mine Ergo?", href: "/questions/how-to-mine-ergo" },
+      { question: "What is Autolykos?", href: "/questions/what-is-autolykos" }
     ],
     
     relatedTopics: ["ergo-sustainability", "ergo-philosophy"],
@@ -370,10 +370,10 @@ export const topics: TopicHub[] = [
     ],
     
     relatedQuestions: [
-      { question: "What is eUTXO?", slug: "what-is-eutxo" },
-      { question: "How does ErgoScript work?", slug: "how-ergoscript-works" },
-      { question: "What are NiPoPoWs?", slug: "what-are-nipopows" },
-      { question: "What is storage rent?", slug: "what-is-storage-rent" }
+      { question: "What is eUTXO?", href: "/questions/what-is-eutxo" },
+      { question: "How does ErgoScript work?", href: "/questions/how-ergoscript-works" },
+      { question: "What are NiPoPoWs?", href: "/questions/what-are-nipopows" },
+      { question: "What is storage rent?", href: "/questions/what-is-storage-rent" }
     ],
     
     relatedTopics: ["ergo-defi", "ergo-privacy", "ergo-mining"],
@@ -449,9 +449,9 @@ export const topics: TopicHub[] = [
     ],
     
     relatedQuestions: [
-      { question: "Why does fair launch matter?", slug: "why-ergo-fair-launch-matters" },
-      { question: "How to escape financial repression?", slug: "how-to-escape-financial-repression-with-ergo" },
-      { question: "Is Ergo a good investment?", slug: "is-ergo-a-good-investment" }
+      { question: "Why does fair launch matter?", href: "/questions/why-ergo-fair-launch-matters" },
+      { question: "How to escape financial repression?", href: "/questions/how-to-escape-financial-repression-with-ergo" },
+      { question: "Is Ergo a good investment?", href: "/questions/is-ergo-a-good-investment" }
     ],
     
     relatedTopics: ["ergo-privacy", "ergo-mining"],
@@ -523,7 +523,7 @@ export const topics: TopicHub[] = [
     ],
     
     relatedQuestions: [
-      { question: "What is storage rent?", slug: "what-is-storage-rent" }
+      { question: "What is storage rent?", href: "/questions/what-is-storage-rent" }
     ],
     
     relatedTopics: ["ergo-mining", "ergo-technology"],
@@ -601,10 +601,10 @@ export const topics: TopicHub[] = [
     ],
 
     relatedQuestions: [
-      { question: "Why can't AI agents use Stripe?", slug: "why-cant-ai-agents-use-stripe" },
-      { question: "What blockchain is best for AI agent payments?", slug: "best-blockchain-ai-agent-payments" },
-      { question: "What is a Note in Ergo?", slug: "what-is-note-ergo" },
-      { question: "How do Babel Fees work for agents?", slug: "how-babel-fees-work-agents" }
+      { question: "Why can't AI agents use Stripe?", href: "/blog/agents-cant-use-stripe" },
+      { question: "What blockchain is best for AI agent payments?", href: "/agent-economy/vs" },
+      { question: "What is a Note in Ergo?", href: "/learn/glossary/note-bearer-instrument" },
+      { question: "How do Babel Fees work for agents?", href: "/learn/glossary/babel-fees-agent" }
     ],
 
     relatedTopics: ["ergo-defi", "ergo-technology"],

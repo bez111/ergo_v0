@@ -96,12 +96,6 @@ export default function ErgoScriptArticleClient() {
     { label: "What Is ErgoScript?", href: "#what-is-ergoscript" },
     { label: "How ErgoScript Works", href: "#how-ergoscript-works" },
     { label: "Registers & Context", href: "#registers-and-context" },
-    { label: "Simple ErgoScript Examples", href: "#examples" },
-    { label: "Why ErgoScript Is Different", href: "#why-different" },
-    { label: "Sigma Protocols & Privacy", href: "#sigma-protocols" },
-    { label: "Real dApps Built With ErgoScript", href: "#real-dapps" },
-    { label: "Limitations & Best Practices", href: "#limitations" },
-    { label: "Conclusion", href: "#conclusion" },
     { label: "Frequently Asked Questions", href: "#faq" },
   ]
 
@@ -405,7 +399,6 @@ export default function ErgoScriptArticleClient() {
               </div>
             </section>
 
-            {/* ... Remaining sections omitted for brevity (examples, differences, Sigma protocols, dApps, limitations, conclusion) ... */}
           </motion.article>
 
           {/* FAQ */}

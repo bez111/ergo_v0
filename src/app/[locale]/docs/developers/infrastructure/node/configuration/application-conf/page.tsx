@@ -40,7 +40,7 @@ import {
 
 function ApplicationConfContent() {
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState(searchParams?.get("tab") || "overview");
 
   useEffect(() => {
     const tab = searchParams?.get("tab");
@@ -1024,7 +1024,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
           <div className="bg-gradient-to-r from-orange-500/10 to-red-500/10 border border-orange-500/20 rounded-lg p-6">
             <div className="flex items-center mb-4">
               <Code className="w-6 h-6 text-orange-400 mr-3" />
-              <h2 className="text-2xl font-semibold text-orange-400">REST API</h2>
+              <h2 id="rest-api-settings" className="text-2xl font-semibold text-orange-400">REST API</h2>
             </div>
 
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">

@@ -669,7 +669,7 @@ function LifecycleStageCard({
     </>
   )
 
-  if (external) {
+  if (external || stage.evidence_href.startsWith("/api/") || stage.evidence_href.endsWith(".json")) {
     return (
       <a
         href={stage.evidence_href}
@@ -750,8 +750,8 @@ function fallbackLifecycle(): NonNullable<LiveStatusResponse["lifecycle"]> {
       id: "intent",
       label: "Intent captured",
       state: "live",
-      detail: "Sage accepts a user question and canonicalizes the task.",
-      evidence_href: "/api/sage/chat",
+      detail: "Sage accepts a question with POST /api/sage/chat and canonicalizes the task.",
+      evidence_href: "/agent-economy/openapi.v0.json",
     },
     {
       id: "quote",

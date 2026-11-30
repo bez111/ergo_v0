@@ -73,7 +73,7 @@ export default function P2POverviewCards() {
           <h2 className="text-xl font-bold text-cyan-300">Full Nodes in the Ergo Network</h2>
         </div>
         <p className="text-gray-300 leading-relaxed">
-          The <Link href="install.md" className="text-cyan-400 hover:underline font-semibold">Full Node</Link> is a critical component of the Ergo network. It downloads and verifies every block (and transaction) to maintain a complete copy of the blockchain. By doing so, full nodes contribute to the network's resilience, ensuring transaction and block information is readily available to other nodes. These nodes also relay the verified blocks and transactions to other nodes, helping keep the network up-to-date.
+          The <Link href="/docs/developers/infrastructure/node/setup" className="text-cyan-400 hover:underline font-semibold">Full Node</Link> is a critical component of the Ergo network. It downloads and verifies every block (and transaction) to maintain a complete copy of the blockchain. By doing so, full nodes contribute to the network's resilience, ensuring transaction and block information is readily available to other nodes. These nodes also relay the verified blocks and transactions to other nodes, helping keep the network up-to-date.
         </p>
       </div>
 

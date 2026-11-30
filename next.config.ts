@@ -149,6 +149,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The documents page embeds PDFs from this endpoint in its own origin.
+        source: '/api/pdf/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "default-src 'self'; object-src 'self'; frame-ancestors 'self'" },
+        ],
+      },
+      {
         // Public embeddable widget surface — must be iframable from any
         // origin, but everything else (HSTS, nosniff, etc.) still applies.
         source: '/(widget/.*|agents\\.js)',

@@ -63,9 +63,9 @@ const IMAGES: ImageEntry[] = [
 
 export async function GET() {
   const urlEntries = IMAGES.map((img) => `  <url>
-    <loc>${BASE_URL}${img.pageUrl}</loc>
+    <loc>${escapeXml(BASE_URL + img.pageUrl)}</loc>
     <image:image>
-      <image:loc>${BASE_URL}${img.imageLoc}</image:loc>
+      <image:loc>${escapeXml(BASE_URL + img.imageLoc)}</image:loc>
       <image:title>${escapeXml(img.title)}</image:title>${img.caption ? `
       <image:caption>${escapeXml(img.caption)}</image:caption>` : ''}
     </image:image>

@@ -14,17 +14,17 @@ const platformCards = [
   {
     title: "AppKit",
     content: "A library for polyglot development of Ergo Applications",
-    url: "appkit.md"
+    url: "/docs/developers/tooling/frameworks/appkit"
   },
   {
     title: "Mosaik",
     content: "UI system for dApps",
-    url: "mosaik/intro.md"
+    url: "/docs/developers/tooling/mosaik"
   },
   {
     title: "sigma-rust",
     content: "Android bindings are implemented in sigma-rust",
-    url: "sigma-rust.md"
+    url: "/docs/developers/tooling/sigma-rust"
   }
 ];
 
@@ -32,7 +32,7 @@ const gettingStartedCards = [
   {
     title: "Gradle",
     content: "Getting started with Gradle to build on Android.",
-    url: "appkit/gradle.md"
+    url: "/docs/developers/tooling/frameworks/appkit/gradle"
   },
   {
     title: "📕 DeCo Intro Lessons: Build a mobile app on Android or iOS",
@@ -52,7 +52,7 @@ function CardGrid({ items }: { items: AndroidCardItem[] }) {
   return (
     <div className="grid md:grid-cols-2 gap-6 mb-8">
       {items.map((item) => (
-        <a
+        <Link
           key={item.title}
           href={item.url}
           target="_blank"
@@ -67,7 +67,7 @@ function CardGrid({ items }: { items: AndroidCardItem[] }) {
           <div className="text-cyan-400 font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-3 right-3 hover:underline">
             Learn more
           </div>
-        </a>
+        </Link>
       ))}
     </div>
   );

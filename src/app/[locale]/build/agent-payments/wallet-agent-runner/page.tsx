@@ -1,3 +1,4 @@
+import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import {
   ArrowRight,
@@ -144,20 +145,20 @@ export default function WalletAgentRunnerPage() {
                   non-custodial.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href="/api/agent-economy/wallet-agent/reference-flow"
+                  <a
+                    href={new URL(walletAgentReferenceFlow.entrypoints.machine_api).pathname}
                     className="inline-flex items-center gap-2 rounded-lg border border-orange-500 bg-orange-500 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-black transition-colors hover:bg-orange-400"
                   >
                     Reference JSON
                     <FileJson2 className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    href="/api/agent-economy/wallet-agent/policy-check"
+                  </a>
+                  <a
+                    href={new URL(walletAgentReferenceFlow.entrypoints.policy_check_api).pathname}
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
                     Policy-check API
                     <ShieldCheck className="h-4 w-4" />
-                  </Link>
+                  </a>
                   <Link
                     href="/build/agent-payments/policy-playground"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
@@ -275,23 +276,34 @@ export default function WalletAgentRunnerPage() {
               body="The runner is intentionally redundant with the API contracts. A developer can read the page, while an agent or test harness can inspect the JSON."
             />
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {Object.entries(walletAgentReferenceFlow.entrypoints).map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-black/70 p-5 transition-colors hover:border-orange-500/35 hover:bg-orange-500/[0.035]"
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <h2 className="font-mono text-xs uppercase tracking-widest text-orange-200">
-                      {label.replace(/_/g, " ")}
-                    </h2>
-                    <ExternalLink className="h-4 w-4 text-orange-300" />
-                  </div>
-                  <p className="mt-4 break-words text-sm leading-relaxed text-neutral-400">{href}</p>
-                </a>
-              ))}
+              {Object.entries(walletAgentReferenceFlow.entrypoints).map(([label, href]) => {
+                const usage = getEndpointUsage(href)
+                if (usage) {
+                  return (
+                    <div key={label} className="rounded-lg border border-white/10 bg-black/70 p-5">
+                      <h2 className="font-mono text-xs uppercase tracking-widest text-orange-200">Receipt API template</h2>
+                      <code className="mt-4 block break-all text-sm text-neutral-400">{usage}</code>
+                    </div>
+                  )
+                }
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-white/10 bg-black/70 p-5 transition-colors hover:border-orange-500/35 hover:bg-orange-500/[0.035]"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <h2 className="font-mono text-xs uppercase tracking-widest text-orange-200">
+                        {label.replace(/_/g, " ")}
+                      </h2>
+                      <ExternalLink className="h-4 w-4 text-orange-300" />
+                    </div>
+                    <p className="mt-4 break-words text-sm leading-relaxed text-neutral-400">{href}</p>
+                  </a>
+                )
+              })}
             </div>
           </div>
         </section>

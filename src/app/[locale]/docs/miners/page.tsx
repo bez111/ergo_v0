@@ -33,7 +33,10 @@ import {
   Terminal
 } from "lucide-react";
 
-export default function MinersResourcesPage() {
+export default async function MinersResourcesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const linkLocale = locale === "en" ? undefined : locale;
+
   return (
     <Tabs defaultValue="overview" className="w-full">
       <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
@@ -181,7 +184,7 @@ export default function MinersResourcesPage() {
 
         {/* Getting Started Cards */}
         <div className="grid md:grid-cols-2 gap-6">
-          <Link href="/docs/miners/Miner-Tooling" className="group">
+          <Link locale={linkLocale} href="/docs/miners/Miner-Tooling" className="group">
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-orange-400/50 transition-all">
               <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2 group-hover:text-orange-400">
                 <Settings className="w-5 h-5" /> Mining Software
@@ -190,7 +193,7 @@ export default function MinersResourcesPage() {
               <p className="text-gray-400 text-sm">Explore mining software, pools, and profitability calculators</p>
             </div>
           </Link>
-          <Link href="/docs/introduction/autolykos" className="group">
+          <Link locale={linkLocale} href="/docs/introduction/autolykos" className="group">
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-orange-400/50 transition-all">
               <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2 group-hover:text-orange-400">
                 <Shield className="w-5 h-5" /> Autolykos Algorithm
@@ -515,7 +518,7 @@ export default function MinersResourcesPage() {
       {/* Emission Tab */}
       <TabsContent value="emission">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-4">Ergo Emission Schedule</h1>
+          <h1 id="emission-schedule" className="text-3xl font-bold text-white mb-4">Ergo Emission Schedule</h1>
           <p className="text-lg text-gray-400 mb-6">
             Ergo's journey, which began in 2017, saw the successful launch of its mainnet in July 2019.
           </p>
@@ -526,7 +529,7 @@ export default function MinersResourcesPage() {
             <p className="text-gray-400 text-sm">
               Prior to the mainnet, '<span className="italic">Ergo-First-Year-Token</span>' (EFYT) was in circulation and swapped with the treasury on launch. For comprehensive insights into EFYT, including its tokenomics and distribution strategy, please visit
               {" "}
-              <a href="efyt.md" className="text-orange-400 hover:text-orange-300 underline-offset-4 hover:underline">this page</a>.
+              <a href="#efyt" className="text-orange-400 hover:text-orange-300 underline-offset-4 hover:underline">this page</a>.
             </p>
           </div>
 
@@ -553,14 +556,14 @@ export default function MinersResourcesPage() {
           <p className="text-gray-300 mb-8">
             The Ergo Foundation is dedicated to protocol development, ecosystem growth, promoting the use of Ergo for social good, supporting decentralized infrastructure, and upholding privacy rights. The Foundation's Treasury, which received 4.43% of the total ERG emission, is utilized to support a wide range of initiatives. For more detailed information, refer to the
             {" "}
-            <a href="ergo-foundation-2022.md" className="text-orange-400 hover:text-orange-300">transparency report</a>.
+            <a href="https://github.com/ergoplatform/ergodocs/blob/main/docs/archive/ergo-foundation-2022.md" className="text-orange-400 hover:text-orange-300">transparency report</a>.
           </p>
 
           <h2 className="text-2xl font-bold text-white mb-4">Mining and Emission Duration</h2>
           <p className="text-gray-300 mb-6">
             Ergo's block reward decreases by 3 ERG per block every quarter until 2026 and stabilizes at 3 ERG per block thereafter. The mining process is projected to continue until around 2045, extended from the original 2027 timeline with the passage of the
             {" "}
-            <a href="eip27.md" className="text-orange-400 hover:text-orange-300">EIP27</a>
+            <Link locale={linkLocale} href="/technology/adaptive-emission" className="text-orange-400 hover:text-orange-300">EIP27</Link>
             {" "}
             soft-fork. For a visual overview, see the emission schedule on
             {" "}
@@ -573,7 +576,7 @@ export default function MinersResourcesPage() {
             <p className="text-gray-400 text-sm">
               As Ergo's emission schedule is set to conclude around the year 2045, questions naturally arise about the mechanisms that will incentivize miners to continue securing the network. Fortunately, Ergo's architecture includes support for a variety of revenue streams designed to promote both network growth and long-term sustainability. See
               {" "}
-              <a href="revenue.md" className="text-orange-400 hover:text-orange-300">this page</a>
+              <Link locale={linkLocale} href="/docs/miners/Revenue" className="text-orange-400 hover:text-orange-300">this page</Link>
               {" "}
               for more information.
             </p>
@@ -602,7 +605,7 @@ export default function MinersResourcesPage() {
             Ergo's "coinbase" transaction, the first transaction in each block, does not create new tokens out of thin air. This policy ensures traceability of every coin or token from a legitimate source, enhancing the integrity and scarcity of Ergo's native currency, and contributing to economic stability.
           </p>
 
-          <h1 className="text-2xl font-bold text-white mb-4">Ergo-First-Year-Token (EFYT)</h1>
+          <h1 id="efyt" className="text-2xl font-bold text-white mb-4">Ergo-First-Year-Token (EFYT)</h1>
           <p className="text-gray-300 mb-6">
             EFYT was systematically airdropped and then listed on the Waves DEX in May 2017, with an initial supply of 100,000 tokens. This launch aimed to build an early community around the platform and raise capital for development and marketing before launching the mainnet.
           </p>
@@ -613,7 +616,7 @@ export default function MinersResourcesPage() {
             <p className="text-gray-300 text-sm">
               EFYT, which was issued on the Waves Platform, is a separate entity from ERG, the native token of the Ergo blockchain. ERG became available after the launch of the Ergo mainnet and could only be obtained through mining. For more information on Ergo's emission see
               {" "}
-              <a href="emission.md" className="text-orange-400 hover:text-orange-300">this page</a>.
+              <a href="#emission-schedule" className="text-orange-400 hover:text-orange-300">this page</a>.
             </p>
           </div>
 
@@ -623,7 +626,7 @@ export default function MinersResourcesPage() {
           <p className="text-gray-300 mb-3">
             The maximum supply of EFYT is capped at 1,970,945.0, mirroring 10% of Ergo's first-year token emission which corresponds to the amount of ERGs the
             {" "}
-            <a href="ergo-foundation-2022.md" className="text-orange-400 hover:text-orange-300">Ergo Foundation</a>
+            <a href="https://github.com/ergoplatform/ergodocs/blob/main/docs/archive/ergo-foundation-2022.md" className="text-orange-400 hover:text-orange-300">Ergo Foundation</a>
             {" "}
             recieved in this same period.
           </p>

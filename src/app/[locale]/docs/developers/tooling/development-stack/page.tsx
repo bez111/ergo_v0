@@ -187,18 +187,18 @@ const interpreters = [
   { title: "Sigma.JS", content: "JavaScript/TypeScript library for parsing and working with ErgoTree scripts in web apps.", icon: <Code className="w-8 h-8 text-green-400" />, url: "/docs/developers/tooling/sigmajs" }
 ];
 const libraries = [
-  { title: "GetBlok Plasma", content: "AppKit-based library for integrating AVL Trees (Plasma) into off-chain code for scalable data storage.", url: "../lib/plasma.md" },
-  { title: "Scrypto", content: "Comprehensive cryptographic toolkit for secure key management and cryptography in Ergo apps.", url: "../lib/scrypto.md" },
-  { title: "EIP12-types", content: "TypeScript static typing library for working with EIP-12 dApp connector messages and objects.", url: "../lib/eip12-types.md" }
+  { title: "GetBlok Plasma", content: "AppKit-based library for integrating AVL Trees (Plasma) into off-chain code for scalable data storage.", url: "/docs/developers/tooling/libraries/getblok-plasma" },
+  { title: "Scrypto", content: "Comprehensive cryptographic toolkit for secure key management and cryptography in Ergo apps.", url: "/docs/developers/tooling/libraries/scrypto" },
+  { title: "EIP12-types", content: "TypeScript static typing library for working with EIP-12 dApp connector messages and objects.", url: "/docs/developers/tooling/libraries/eip12-types" }
 ];
 const utilities = [
-  { title: "Node & Explorer Tools", content: "Tools for interacting with Ergo nodes and blockchain explorers via API or UI.", url: "explorer.md" },
-  { title: "APIs", content: "REST and WebSocket APIs for accessing blockchain data, submitting transactions, and more.", url: "../stack/api.md" }
+  { title: "Node & Explorer Tools", content: "Tools for interacting with Ergo nodes and blockchain explorers via API or UI.", url: "/docs/developers/infrastructure/explorer" },
+  { title: "APIs", content: "REST and WebSocket APIs for accessing blockchain data, submitting transactions, and more.", url: "/docs/developers/infrastructure/api" }
 ];
 const simpleExamples = [
-  { title: "Creating a simple *pay-to-script* app", content: "Step-by-step example of a basic pay-to-script (P2S) contract and transaction.", url: "../scs/p2s.md" },
-  { title: "Creating a signature", content: "How to create and verify a multi-signature (m-of-n) contract on Ergo.", url: "../scs/sigma/3-out-of-5.md" },
-  { title: "Sending a chained transaction", content: "Example of composing and sending chained transactions for advanced dApps.", url: "../anatomy/transactions/chained.md" }
+  { title: "Creating a simple *pay-to-script* app", content: "Step-by-step example of a basic pay-to-script (P2S) contract and transaction.", url: "/docs/developers/ergoscript-languages/examples/simple-p2s-app" },
+  { title: "Creating a signature", content: "How to create and verify a multi-signature (m-of-n) contract on Ergo.", url: "/docs/developers/cryptographic-primitives/other-signatures/threshold/3-out-of-5" },
+  { title: "Sending a chained transaction", content: "Example of composing and sending chained transactions for advanced dApps.", url: "/docs/developers/data-model-apis/composing/chained-transaction" }
 ];
 function DevelopmentStackCardGrid({ items, icon }: { items: DevStackCardItem[]; icon?: boolean }) {
   return (
@@ -305,7 +305,7 @@ export default function DevelopmentStackPage() {
       <DevelopmentStackCardGrid items={communityCards} icon />
       <div className="mb-10">
         <p className="text-gray-300 mb-2">
-          Join our <a href="https://discord.gg/7kWWQeMCwe" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Discord server</a> dev-support (and regular <a href="ergohack.md" className="text-cyan-400 hover:underline">Hackathons</a>). Or search the chats via <a href="https://www.linen.dev/s/ergo" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">linen.dev/d/ergo</a>.
+          Join our <a href="https://discord.gg/7kWWQeMCwe" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Discord server</a> dev-support (and regular <a href="https://docs.ergoplatform.com/events/ergohack/" className="text-cyan-400 hover:underline">Hackathons</a>). Or search the chats via <a href="https://www.linen.dev/s/ergo" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">linen.dev/d/ergo</a>.
         </p>
       </div>
     </>

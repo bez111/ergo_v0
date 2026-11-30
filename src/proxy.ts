@@ -1,7 +1,8 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { routing } from './i18n/routing';
+import { docsPathHeader, routing } from './i18n/routing';
+import { legacyDocsRedirects } from './config/legacy-docs-redirects';
 
 const intlProxy = createMiddleware(routing);
 const localeHeaderName = 'X-NEXT-INTL-LOCALE';
@@ -23,6 +24,23 @@ const legacyRouteRedirects = new Map<string, string>([
   ['/blog/vesting-contracts', '/patterns/ergo-block-height-time-lock'],
   ['/compare/ergo-vs-ethereum-classic', '/compare/ergo-vs-ethereum'],
   ['/compare/ergo-vs-vc-chain', '/compare/ergo-vs-vc-chains'],
+  ['/docs/developers/eip3', '/docs/developers/infrastructure/wallets/deterministic-wallet-standard'],
+  ['/docs/developers/infrastructure/appkit', '/docs/developers/tooling/frameworks/appkit'],
+  ['/docs/developers/infrastructure/fleet', '/docs/developers/tooling/frameworks/fleet'],
+  ['/docs/developers/infrastructure/nodeiguration', '/docs/developers/infrastructure/node/configuration'],
+  ['/docs/developers/infrastructure/sigma-rust', '/docs/developers/tooling/sigma-rust'],
+  ['/docs/developers/infrastructure/swagger', '/docs/developers/infrastructure/node/configuration/swagger-ui'],
+  ['/docs/developers/scs/boxes-and-registers', '/docs/developers/data-model-apis/registers'],
+  ['/docs/developers/scs/ergotree', '/docs/developers/ergoscript-languages/ergoscript-vs-ergotree'],
+  ['/docs/developers/scs/sigma', '/docs/developers/ergoscript-languages/sigma-propositions'],
+  ['/docs/developers/sigma-rust', '/docs/developers/tooling/sigma-rust'],
+  ['/docs/developers/tutorials/blockchain-indexing', '/docs/developers/infrastructure/node/configuration/indexed-node-api'],
+  ['/docs/developers/wallet/eip-standards', '/docs/developers/infrastructure/wallets/eip-standards-overview'],
+  ['/docs/developers/wallet/payments/ergopay/ep-tutorial', '/docs/developers/tooling/payments/ergopay/tutorial'],
+  ['/docs/developers/wallet/payments/ergopay/ergo-pay', '/docs/developers/tooling/payments/ergopay/ergo-pay'],
+  ['/docs/ecosystem/Community-Admin', '/docs/ecosystem/Standards/Community-Admin'],
+  ['/docs/ecosystem/oracles-v2', '/docs/ecosystem/infrastructure/oracles'],
+  ['/docs/ecosystem/rosen/watcher', '/docs/ecosystem/infrastructure/rosen-bridge'],
   ['/ecosystem/financial', '/docs/ecosystem/financial'],
   ['/ecosystem/market', '/ergo-watch'],
   ['/ecosystem/partnerships', '/ecosystem'],
@@ -41,6 +59,10 @@ const legacyRouteRedirects = new Map<string, string>([
   ['/playbooks/defi-developer', '/playbooks/build-defi-on-ergo'],
   ['/playbooks/privacy-developer', '/playbooks/private-transaction-ergomixer'],
   ['/playbooks/smart-contract-developer', '/patterns'],
+  ['/questions/best-blockchain-ai-agent-payments', '/agent-economy/vs'],
+  ['/questions/how-babel-fees-work-agents', '/learn/glossary/babel-fees-agent'],
+  ['/questions/what-is-note-ergo', '/learn/glossary/note-bearer-instrument'],
+  ['/questions/why-cant-ai-agents-use-stripe', '/blog/agents-cant-use-stripe'],
   ['/start/mining', '/miners'],
   ['/technology/ergomixer', '/use/privacy'],
   ['/technology/sigma-protocols', '/technology/privacy-features'],
@@ -57,6 +79,14 @@ const legacyRouteRedirects = new Map<string, string>([
 export function proxy(request: NextRequest) {
   const host = normalizeHost(request.headers.get('host'));
   const path = request.nextUrl.pathname;
+  const currentPath = normalizePathname(path);
+  const firstSegment = currentPath.split('/')[1];
+  const routePath = localePrefixes.has(firstSegment) ? currentPath.slice(firstSegment.length + 1) : currentPath;
+  if (routePath === '/docs' || routePath.startsWith('/docs/')) {
+    // All rendering branches forward request.headers. Set this from the URL on
+    // each pass, including the internal /en rewrite, before next-intl sees it.
+    request.headers.set(docsPathHeader, routePath);
+  }
 
   if (request.headers.get(internalLocaleRewriteHeader) === '1') {
     const requestHeaders = new Headers(request.headers);
@@ -73,13 +103,14 @@ export function proxy(request: NextRequest) {
 
   const legacyRedirectPath = getLegacyRedirectPath(path);
   if (legacyRedirectPath) {
+    if (legacyRedirectPath.startsWith('https://')) {
+      return NextResponse.redirect(legacyRedirectPath, 308);
+    }
     const url = request.nextUrl.clone();
     url.pathname = legacyRedirectPath;
     return NextResponse.redirect(url, 308);
   }
 
-  const currentPath = normalizePathname(request.nextUrl.pathname);
-  const firstSegment = currentPath.split('/').filter(Boolean)[0];
   if (firstSegment && localePrefixes.has(firstSegment)) {
     return intlProxy(request);
   }
@@ -151,10 +182,10 @@ function getLegacyRedirectPath(pathname: string): string | null {
   const maybeLocale = parts[0];
   const locale = maybeLocale && localePrefixes.has(maybeLocale) ? maybeLocale : null;
   const route = locale ? `/${parts.slice(1).join('/')}` : normalized;
-  const target = legacyRouteRedirects.get(route);
+  const target = legacyRouteRedirects.get(route) ?? legacyDocsRedirects.get(route);
 
   if (!target) return null;
-  return locale ? `/${locale}${target}` : target;
+  return locale && target.startsWith('/') ? `/${locale}${target}` : target;
 }
 
 function normalizePathname(pathname: string): string {

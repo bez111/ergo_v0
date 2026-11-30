@@ -56,7 +56,7 @@ export default function SigmaBooleanPage() {
 
       <div className="space-y-6">
         <div className="text-lg text-gray-300 mb-6 max-w-2xl">
-          SigmaBoolean is a crucial data type in ErgoScript that represents propositions proven using Sigma protocols. It is derived from the base type <Link href="/docs/developers/ergoscript-languages/language-description#predefined-global-functions" className="text-cyan-400 hover:underline"><code className="bg-neutral-800 px-1 rounded">ProveDlog</code></Link>, which is used for discrete logarithm proofs. What sets SigmaBoolean apart is its dual functionality - it is used by the prover to construct the proof and by the verifier to check the proof. This dual role makes SigmaBoolean a key player in creating and verifying proofs within ErgoScript.
+          SigmaBoolean is a crucial data type in ErgoScript that represents propositions proven using Sigma protocols. It is derived from the base type <Link href="/docs/developers/ergoscript-languages/global-functions#provedlog" className="text-cyan-400 hover:underline"><code className="bg-neutral-800 px-1 rounded">ProveDlog</code></Link>, which is used for discrete logarithm proofs. What sets SigmaBoolean apart is its dual functionality - it is used by the prover to construct the proof and by the verifier to check the proof. This dual role makes SigmaBoolean a key player in creating and verifying proofs within ErgoScript.
         </div>
 
         <div className="text-gray-300 mb-6 max-w-2xl">

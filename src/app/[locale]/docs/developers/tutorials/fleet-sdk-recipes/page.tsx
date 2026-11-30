@@ -40,13 +40,13 @@ export default function FleetSdkRecipesPage() {
         Validating Box Ownership (SigmaProp from Register)
       </h2>
       <p className="text-gray-300 mb-4">
-        Validate if an input box belongs to a specific owner whose public key (<Link href="../scs/sigma" className="text-cyan-400 hover:underline">SigmaProp</Link>)
-        is stored in another box's <Link href="../scs/boxes-and-registers" className="text-cyan-400 hover:underline">register</Link>. This is often needed for refund scenarios or proving ownership before allowing an action.
+        Validate if an input box belongs to a specific owner whose public key (<Link href="/docs/developers/ergoscript-languages/sigma-propositions" className="text-cyan-400 hover:underline">SigmaProp</Link>)
+        is stored in another box's <Link href="/docs/developers/data-model-apis/registers" className="text-cyan-400 hover:underline">register</Link>. This is often needed for refund scenarios or proving ownership before allowing an action.
       </p>
       <ol className="list-decimal pl-6 text-gray-300 mb-4">
         <li>Extract owner's SigmaProp bytes from a register (e.g., R4).</li>
         <li>Deserialize these bytes.</li>
-        <li>Convert bytes into the owner's P2PK <Link href="../scs/ergotree" className="text-cyan-400 hover:underline">ErgoTree</Link>.</li>
+        <li>Convert bytes into the owner's P2PK <Link href="/docs/developers/ergoscript-languages/ergoscript-vs-ergotree" className="text-cyan-400 hover:underline">ErgoTree</Link>.</li>
         <li>Compare with the ErgoTree of the box being validated.</li>
       </ol>
       <p className="text-orange-300 mb-2">
@@ -251,13 +251,13 @@ async function compileToErgoTree(script: string): Promise<string> {
       </h2>
       <ul className="list-disc pl-6 text-cyan-400 space-y-2">
         <li>
-          <Link href="../scs/sigma" className="hover:underline">ErgoScript Sigma Propositions</Link>
+          <Link href="/docs/developers/ergoscript-languages/sigma-propositions" className="hover:underline">ErgoScript Sigma Propositions</Link>
         </li>
         <li>
-          <Link href="../scs/boxes-and-registers" className="hover:underline">Box Registers Specification</Link>
+          <Link href="/docs/developers/data-model-apis/registers" className="hover:underline">Box Registers Specification</Link>
         </li>
         <li>
-          <Link href="../scs/ergotree" className="hover:underline">ErgoTree Specification</Link>
+          <Link href="/docs/developers/ergoscript-languages/ergoscript-vs-ergotree" className="hover:underline">ErgoScript and ErgoTree</Link>
         </li>
         <li>
           <a href="https://github.com/fleet-sdk/fleet-by-example" target="_blank" rel="noopener" className="hover:underline">

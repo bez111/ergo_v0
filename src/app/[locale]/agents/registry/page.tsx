@@ -1,3 +1,4 @@
+import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import {
@@ -295,17 +296,27 @@ function ServiceCard({ service }: { service: AgentService }) {
       </div>
 
       <div className="mt-5 space-y-2">
-        {Object.entries(service.endpoints).slice(0, 4).map(([label, href]) => (
-          <RegistryLink
-            key={label}
-            href={href}
-            className="flex min-w-0 items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-neutral-300 transition hover:border-orange-500/35 hover:text-white"
-          >
-            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-orange-300" />
-            <span className="shrink-0 capitalize">{label.replace(/_/g, " ")}</span>
-            <span className="min-w-0 truncate font-mono text-neutral-500">{shortUrl(href)}</span>
-          </RegistryLink>
-        ))}
+        {Object.entries(service.endpoints).slice(0, 4).map(([label, href]) => {
+          const usage = getEndpointUsage(href)
+          if (usage) {
+            return (
+              <div key={label} className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-neutral-300">
+                <span className="capitalize">{label.replace(/_/g, " ")}</span> <code className="break-all">{usage}</code>
+              </div>
+            )
+          }
+          return (
+            <RegistryLink
+              key={label}
+              href={href}
+              className="flex min-w-0 items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-neutral-300 transition hover:border-orange-500/35 hover:text-white"
+            >
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-orange-300" />
+              <span className="shrink-0 capitalize">{label.replace(/_/g, " ")}</span>
+              <span className="min-w-0 truncate font-mono text-neutral-500">{shortUrl(href)}</span>
+            </RegistryLink>
+          )
+        })}
       </div>
     </div>
   )

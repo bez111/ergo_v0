@@ -53,7 +53,7 @@ export default function WalletSetupPage() {
             </p>
             <p className="text-gray-300 text-sm mt-3">
               All wallet interactions with the node are performed through its REST API. Before proceeding, ensure you have{' '}
-              <Link href="/docs/developers/infrastructure/node/configuration#rest-api-settings" 
+              <Link href="/docs/developers/infrastructure/node/configuration/application-conf?tab=scorex#rest-api-settings"
                     className="text-cyan-400 hover:underline">
                 set an API key hash
               </Link> in your node's configuration file to protect sensitive API calls.

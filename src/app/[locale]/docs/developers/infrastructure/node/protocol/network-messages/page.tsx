@@ -295,7 +295,7 @@ export default function NetworkMessagesPage() {
           </p>
         </div>
 
-        <h3 className="text-xl font-bold mb-4 text-cyan-300">Sync Info</h3>
+        <h3 id="sync-info" className="text-xl font-bold mb-4 text-cyan-300">Sync Info</h3>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-6">
           <p className="text-gray-300 mb-4"><strong>Code = 65</strong></p>
           <p className="text-gray-300 mb-4"><strong>New (Added in 4.0.16)</strong></p>

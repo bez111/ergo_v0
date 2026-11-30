@@ -1,8 +1,12 @@
 
 /* eslint-disable react/no-unescaped-entities */
 import React from "react";
+import { Link } from "@/i18n/navigation";
 
-export default function CommunityGuidelinesPage() {
+export default async function CommunityGuidelinesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const linkLocale = locale === "en" ? undefined : locale;
+
   return (
     <>
       <h1 className="text-3xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-orange-400 bg-clip-text text-transparent">Community Guidelines</h1>
@@ -29,7 +33,7 @@ export default function CommunityGuidelinesPage() {
       <p className="text-gray-400 text-sm mb-8">Thank you for helping us build a welcoming, safe, and productive Ergo community!</p>
       <h2 className="text-xl font-bold text-cyan-300 mb-2 mt-8">Related Resources</h2>
       <ul className="list-disc pl-6 text-gray-300 space-y-1">
-        <li><a href="../Community-Admin" className="text-cyan-400 underline">Moderation Guide</a></li>
+        <li><Link locale={linkLocale} href="/docs/ecosystem/Standards/Community-Admin" className="text-cyan-400 underline">Moderation Guide</Link></li>
       </ul>
     </>
   );

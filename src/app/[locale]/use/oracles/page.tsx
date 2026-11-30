@@ -89,7 +89,7 @@ export default function OraclesDataFeedsPage() {
         t("projects.oraclePools.features.feature2"),
         t("projects.oraclePools.features.feature3")
       ],
-      link: "/docs/ecosystem/infrastructure/oracles#oracle-pools-v2",
+      link: "/docs/ecosystem/infrastructure/oracles?tab=oracle-pools-v2",
       isInternal: true,
     },
     {

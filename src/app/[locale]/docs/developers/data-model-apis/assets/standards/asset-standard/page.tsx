@@ -113,7 +113,7 @@ export default function AssetStandardPage() {
 
         {/* Ergo tokens standard */}
         <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-blue-400">Ergo tokens standard</h2>
+          <h2 id="ergo-tokens-standard" className="text-2xl font-bold text-blue-400">Ergo tokens standard</h2>
           
           <p className="text-gray-300">
             Though this is not required by the protocol, we propose the following structure for the box that issues a token:

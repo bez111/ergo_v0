@@ -42,7 +42,7 @@ export default function FSMPage() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Tutorial: Finite State Machines (FSM) in Ergo</h2>
           <div className="text-gray-300 space-y-4">
             <p>
-              Finite State Machines (FSMs) are a computational model used to design systems that can be in one of a finite number of states at any given time. The machine transitions from one state to another based on specific inputs or conditions. This model is particularly valuable for implementing <a href="../multi.md" className="text-cyan-400 hover:underline">multi-stage protocols</a> or contracts on the blockchain, where the allowed actions depend on the current state of the contract.
+              Finite State Machines (FSMs) are a computational model used to design systems that can be in one of a finite number of states at any given time. The machine transitions from one state to another based on specific inputs or conditions. This model is particularly valuable for implementing <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol" className="text-cyan-400 hover:underline">multi-stage protocols</Link> or contracts on the blockchain, where the allowed actions depend on the current state of the contract.
             </p>
           </div>
         </section>
@@ -51,11 +51,11 @@ export default function FSMPage() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Concept</h2>
           <div className="text-gray-300 space-y-4">
             <p>
-              In the context of Ergo's <a href="eutxo.md" className="text-cyan-400 hover:underline">eUTXO model</a>, an FSM contract is implemented as a sequence of transactions, where each transaction consumes a box representing the <em>current state</em> and creates a new box representing the <em>next state</em>.
+              In the context of Ergo's <Link href="/docs/introduction/eutxo" className="text-cyan-400 hover:underline">eUTXO model</Link>, an FSM contract is implemented as a sequence of transactions, where each transaction consumes a box representing the <em>current state</em> and creates a new box representing the <em>next state</em>.
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
-              <li><strong>State Representation:</strong> The current state of the FSM is encoded within an Ergo box, typically using its <a href="../boxes-and-registers.md" className="text-cyan-400 hover:underline">registers</a> (e.g., R4 might hold a state identifier like an <code className="bg-neutral-700 px-2 py-0.5 rounded">Int</code> or <code className="bg-neutral-700 px-2 py-0.5 rounded">Byte</code>). Other registers hold data associated with that state.</li>
-              <li><strong>Transitions:</strong> The <a href="../ergoscript.md" className="text-cyan-400 hover:underline">ErgoScript</a> guarding the state box defines the valid transitions. It checks:
+              <li><strong>State Representation:</strong> The current state of the FSM is encoded within an Ergo box, typically using its <Link href="/docs/developers/data-model-apis/registers" className="text-cyan-400 hover:underline">registers</Link> (e.g., R4 might hold a state identifier like an <code className="bg-neutral-700 px-2 py-0.5 rounded">Int</code> or <code className="bg-neutral-700 px-2 py-0.5 rounded">Byte</code>). Other registers hold data associated with that state.</li>
+              <li><strong>Transitions:</strong> The <Link href="/docs/developers/ergoscript-languages" className="text-cyan-400 hover:underline">ErgoScript</Link> guarding the state box defines the valid transitions. It checks:
                 <ul className="list-disc list-inside space-y-2 ml-8 mt-2">
                   <li>The conditions required to move from the current state (e.g., specific inputs provided, signatures, blockchain height).</li>
                   <li>That the output box correctly represents the <em>next</em> valid state (e.g., the state identifier in R4 is updated correctly, other registers are preserved or updated according to protocol rules).</li>
@@ -245,9 +245,9 @@ export default function FSMPage() {
               </li>
               <li><strong>Related Concepts:</strong>
                 <ul className="list-disc list-inside space-y-2 ml-8 mt-2">
-                  <li><a href="../multi.md" className="text-cyan-400 hover:underline">Multi-Stage Contracts</a></li>
-                  <li><a href="eutxo.md" className="text-cyan-400 hover:underline">eUTXO Model</a></li>
-                  <li><a href="../boxes-and-registers.md" className="text-cyan-400 hover:underline">Box Registers</a></li>
+                  <li><Link href="/docs/developers/ergoscript-languages/multi-stage-protocol" className="text-cyan-400 hover:underline">Multi-Stage Contracts</Link></li>
+                  <li><Link href="/docs/introduction/eutxo" className="text-cyan-400 hover:underline">eUTXO Model</Link></li>
+                  <li><Link href="/docs/developers/data-model-apis/registers" className="text-cyan-400 hover:underline">Box Registers</Link></li>
                 </ul>
               </li>
             </ul>

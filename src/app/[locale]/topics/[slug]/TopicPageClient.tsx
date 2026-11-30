@@ -3,6 +3,7 @@
 /* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
 
 import { Link } from "@/i18n/navigation";
+import { siteConfig } from "@/config/site-config";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -776,6 +777,15 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
   );
 }
 
+function topicLink(href: string, medium: string, campaign: string) {
+  if (!href.startsWith("/")) return href;
+  const url = new URL(href, siteConfig.siteUrl);
+  url.searchParams.set("utm_source", "topic");
+  url.searchParams.set("utm_medium", medium);
+  url.searchParams.set("utm_campaign", campaign);
+  return url.pathname + url.search + url.hash;
+}
+
 // Resource Card Component
 function ResourceCard({ 
   resource, 
@@ -790,9 +800,7 @@ function ResourceCard({
 }) {
   const Icon = resourceTypeIcons[resource.type] || FileText;
   const isExternal = resource.url.startsWith('http');
-  const href = isExternal 
-    ? resource.url 
-    : `${resource.url}?utm_source=topic&utm_medium=${resource.type}&utm_campaign=${topicSlug}`;
+  const href = topicLink(resource.url, resource.type, topicSlug);
 
   return (
     <Link href={href} className="group block" target={isExternal ? "_blank" : undefined}>
@@ -841,7 +849,7 @@ function QuestionCard({
 }) {
   return (
     <Link 
-      href={`/questions/${question.slug}`} 
+      href={question.href}
       className="group block"
     >
       <div className="flex items-center justify-between gap-4 p-4 bg-black/80 border border-white/10 rounded-xl hover:border-orange-500/30 transition-all">
@@ -957,7 +965,7 @@ function VisualCard({
   const slug = urlParts[urlParts.length - 1];
   const imageUrl = `/infographics/${slug}.avif`;
   
-  const href = `${resource.url}?utm_source=topic&utm_medium=visual&utm_campaign=${topicSlug}`;
+  const href = topicLink(resource.url, "visual", topicSlug);
 
   return (
     <Link href={href} className="group block">

@@ -4,13 +4,16 @@ import React from "react";
 import { Link } from "@/i18n/navigation";
 import { CodeBlock } from "@/components/ui";
 
-export default function DustCollectionPage() {
+export default async function DustCollectionPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const linkLocale = locale === "en" ? undefined : locale;
+
   return (
     <>
       <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-4 leading-tight pb-1">
         Dust Collection
       </h1>
-      <Link
+      <Link locale={linkLocale}
         href="/docs/developers/infrastructure/integration"
         className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105 mb-8"
       >
@@ -25,7 +28,7 @@ export default function DustCollectionPage() {
         Turn the wallet into “self‑cleaning” mode before dust appears. The node merges dust during every withdrawal when the wallet owns enough surplus inputs.
       </p>
       <p className="text-gray-300 mb-4">
-        Add the block below to your <b>ergo.conf</b>. Full syntax is in <a href="conf-wallet.md" className="text-cyan-400 hover:underline">conf‑wallet.md</a>.
+        Add the block below to your <b>ergo.conf</b>. Full syntax is in <Link locale={linkLocale} href="/docs/developers/infrastructure/node/configuration/application-conf/wallet" className="text-cyan-400 hover:underline">conf‑wallet.md</Link>.
       </p>
       <CodeBlock language="typescript">{`ergo {
   wallet {

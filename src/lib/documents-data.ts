@@ -11,29 +11,37 @@ export interface Document {
   tags?: string[]
 }
 
-export const documents: Document[] = [
-  {
-    title: "Ergo: A Resilient Platform For Contractual Money",
-    description: "The foundational whitepaper describing Ergo's architecture, eUTXO model, and key innovations.",
-    filename: "Ergo- A Resilient Platform For Contractual Money.pdf",
-    category: "whitepaper",
-    author: "Alexander Chepurnoy, Dmitry Meshkov",
-    year: 2019,
-    tags: ["eUTXO", "ErgoScript", "Sigma protocols", "Storage rent"]
-  },
+export const ergoWhitepaper: Document = {
+  title: "Ergo: A Resilient Platform For Contractual Money",
+  description: "The foundational whitepaper describing Ergo's architecture, eUTXO model, and key innovations.",
+  filename: "Ergo- A Resilient Platform For Contractual Money.pdf",
+  pages: 22,
+  size: "510 kB",
+  category: "whitepaper",
+  author: "Ergo Developers",
+  year: 2019,
+  tags: ["eUTXO", "ErgoScript", "Sigma protocols", "Storage rent"]
+}
+
+export const coreDocuments: Document[] = [
+  ergoWhitepaper,
   {
     title: "ErgoScript: A Cryptocurrency Scripting Language Supporting Noninteractive Zero-Knowledge Proofs",
     description: "Technical paper on ErgoScript language design and Sigma protocol integration.",
     filename: "ErgoScript, a Cryptocurrency Scripting Language Supporting Noninteractive Zero-Knowledge Proofs.pdf",
+    pages: 19,
+    size: "272 kB",
     category: "research",
-    author: "Alexander Chepurnoy, Dmitry Meshkov",
-    year: 2020,
+    author: "Ergo Developers",
+    year: 2019,
     tags: ["ErgoScript", "Zero-knowledge proofs", "Sigma protocols"]
   },
   {
     title: "Advanced ErgoScript Tutorial",
     description: "Comprehensive guide to advanced ErgoScript programming patterns and best practices.",
     filename: "Advanced ErgoScript Tutorial.pdf",
+    pages: 12,
+    size: "560 kB",
     category: "guide",
     tags: ["ErgoScript", "Tutorial", "Smart contracts", "Programming"]
   },
@@ -41,9 +49,15 @@ export const documents: Document[] = [
     title: "Multi-Stage Contracts in the UTXO Model",
     description: "Research on implementing complex multi-stage contracts using the UTXO model.",
     filename: "Multi-Stage Contracts in the UTXO Model.pdf",
+    pages: 10,
+    size: "241 kB",
     category: "research",
     tags: ["UTXO", "Smart contracts", "Multi-stage protocols"]
   },
+]
+
+export const documents: Document[] = [
+  ...coreDocuments,
   {
     title: "Improving Authenticated Dynamic Dictionaries",
     description: "Technical paper on authenticated data structures and their applications in blockchain.",

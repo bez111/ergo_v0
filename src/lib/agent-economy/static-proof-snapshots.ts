@@ -95,8 +95,8 @@ export const agentEconomyLiveSnapshot = {
       id: "intent",
       label: "Intent captured",
       state: "live" as GateState,
-      detail: "Sage accepts a user question and canonicalizes the task.",
-      evidence_href: "/api/sage/chat",
+      detail: "Sage accepts a question with POST /api/sage/chat and canonicalizes the task.",
+      evidence_href: "/agent-economy/openapi.v0.json",
     },
     {
       id: "quote",

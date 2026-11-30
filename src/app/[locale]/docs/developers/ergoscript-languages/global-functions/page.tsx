@@ -94,7 +94,7 @@ export default function GlobalFunctionsPage() {
           The <code className="bg-neutral-800 px-1 rounded">ZKProof</code> function takes a block of code and evaluates all operations within the code block under zero-knowledge scoping. This may be useful if some operations within your contract must be kept private. The code block must not use boolean operations to ensure zero-knowledge and must evaluate to a single root SigmaProp.
         </div>
 
-        <h2 className="text-2xl font-bold text-cyan-400 mb-4">Cryptographic Functions</h2>
+        <h2 id="cryptographic-functions" className="text-2xl font-bold text-cyan-400 mb-4">Cryptographic Functions</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
           Cryptographic functions are functions related to cryptography, such as hashing and calculations over <code className="bg-neutral-800 px-1 rounded">GroupElement</code> values.
         </div>
@@ -114,12 +114,12 @@ export default function GlobalFunctionsPage() {
           <code className="bg-neutral-800 px-1 rounded">decodePoint</code> takes a <code className="bg-neutral-800 px-1 rounded">Coll[Byte]</code> representing a group element and converts it into the <code className="bg-neutral-800 px-1 rounded">GroupElement</code> type.
         </div>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">ProveDHTuple</h3>
+        <h3 id="provedhtuple" className="text-xl font-bold text-cyan-400 mb-3">ProveDHTuple</h3>
         <div className="text-gray-300 mb-6 max-w-2xl">
           <code className="bg-neutral-800 px-1 rounded">proveDHTuple</code> takes four <code className="bg-neutral-800 px-1 rounded">GroupElement</code> values and constructs a public key represented by a SigmaProp according to the Diffie-Hellman signature protocol. This is useful for creating shared public keys in multisignature and ring signature settings.
         </div>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">ProveDLog</h3>
+        <h3 id="provedlog" className="text-xl font-bold text-cyan-400 mb-3">ProveDLog</h3>
         <div className="text-gray-300 mb-6 max-w-2xl">
           <code className="bg-neutral-800 px-1 rounded">proveDlog</code> takes a <code className="bg-neutral-800 px-1 rounded">GroupElement</code> and creates a SigmaProp representing a public key based on the discrete logarithm problem.
         </div>

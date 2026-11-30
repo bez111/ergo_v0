@@ -177,7 +177,7 @@ export default function SidechainsPage() {
 
           {/* Sigma Chains Framework */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8">
-            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <h2 id="sigma-chains" className="text-2xl font-bold mb-4 flex items-center gap-2">
               <GitBranch className="w-6 h-6 text-orange-400" /> Sigma Chains: A Framework for Sidechains
             </h2>
             <p className="text-gray-300 mb-4">Sigma Chains provide enhanced programmability, cross-chain compatibility, and economic sustainability for Ergo sidechains.</p>

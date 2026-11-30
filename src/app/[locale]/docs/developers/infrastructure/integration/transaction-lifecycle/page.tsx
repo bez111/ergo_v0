@@ -206,7 +206,7 @@ System.out.println(json.toString());`}</CodeBlock>
             <tr><td className="py-2 px-3">Safe confirmations?</td><td className="py-2 px-3">10 blocks</td></tr>
             <tr><td className="py-2 px-3">boxId formula?</td><td className="py-2 px-3">SHA‑256 of serialized box bytes</td></tr>
             <tr><td className="py-2 px-3">Withdraw to non‑P2PK?</td><td className="py-2 px-3">Avoid in production</td></tr>
-            <tr><td className="py-2 px-3">Box expiry?</td><td className="py-2 px-3">Yes, after four years. See <a href="rent.md" className="text-cyan-400 hover:underline">rent.md</a>.</td></tr>
+            <tr><td className="py-2 px-3">Box expiry?</td><td className="py-2 px-3">Yes, after four years. See <Link href="/docs/introduction/storage-rent" className="text-cyan-400 hover:underline">rent.md</Link>.</td></tr>
             <tr><td className="py-2 px-3">Extra ports?</td><td className="py-2 px-3">None. Wallet shares 9053.</td></tr>
             <tr><td className="py-2 px-3">Whitelist my node IP?</td><td className="py-2 px-3">Not required</td></tr>
           </tbody>

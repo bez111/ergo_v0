@@ -14,27 +14,27 @@ const platformCards = [
   {
     title: "JVM",
     content: "",
-    url: "../lang/jvm.md"
+    url: "/docs/developers/tooling/programming-languages/jvm"
   },
   {
     title: "JavaFX",
     content: "",
-    url: "../lang/jvm.md"
+    url: "/docs/developers/tooling/programming-languages/jvm"
   },
   {
     title: "Rust",
     content: "",
-    url: "../lang/rust.md"
+    url: "/docs/developers/tooling/programming-languages/rust"
   },
   {
     title: "JS/TS + Electron",
     content: "",
-    url: "../lang/js.md"
+    url: "/docs/developers/tooling/programming-languages/javascript"
   },
   {
     title: "Python",
     content: "",
-    url: "../lang/python.md"
+    url: "/docs/developers/tooling/programming-languages/others/python"
   }
 ];
 
