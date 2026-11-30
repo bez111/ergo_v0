@@ -801,9 +801,10 @@ function ResourceCard({
   const Icon = resourceTypeIcons[resource.type] || FileText;
   const isExternal = resource.url.startsWith('http');
   const href = topicLink(resource.url, resource.type, topicSlug);
+  const ResourceLink = href.startsWith("/api/") ? "a" : Link;
 
   return (
-    <Link href={href} className="group block" target={isExternal ? "_blank" : undefined}>
+    <ResourceLink href={href} className="group block" target={isExternal ? "_blank" : undefined}>
       <Card className="bg-black/80 border border-white/10 rounded-2xl hover:border-orange-500/30 transition-all h-full">
         <CardContent className={compact ? "p-4" : "p-5"}>
           <div className="flex items-start gap-3">
@@ -833,7 +834,7 @@ function ResourceCard({
           </div>
         </CardContent>
       </Card>
-    </Link>
+    </ResourceLink>
   );
 }
 

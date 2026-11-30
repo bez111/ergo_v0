@@ -599,7 +599,7 @@ function StatusRow({
     </>
   )
 
-  if (external) {
+  if (external || href.startsWith("/api/")) {
     return (
       <a
         href={href}

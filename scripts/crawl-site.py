@@ -13,7 +13,7 @@ import subprocess
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -145,7 +145,7 @@ def main():
         req = Request(base + path, headers={"User-Agent": "ErgoSiteAudit/1.0 (compatible; Googlebot)", "Accept": "*/*"})
         for attempt in range(3):
             try:
-                with build_opener(NoRedirect).open(req, timeout=45) as response:
+                with build_opener(ProxyHandler({}), NoRedirect).open(req, timeout=45) as response:
                     kind = response.headers.get_content_type()
                     body = response.read() if full or kind in {"text/html", "text/css"} else response.read(8)
                     return response.status, kind, body, ""
@@ -248,6 +248,9 @@ def main():
                 aliases[public] = destination
                 if config == "legacy-docs-redirects":
                     aliases[public + ".md"] = public
+    resources = json.loads((ROOT / "src/config/legacy-resource-paths.json").read_text())
+    localized_resources = {f"/{locale}{path}": path for locale in LOCALES[1:] for path in resources}
+    aliases.update(localized_resources)
     pending.update(history | aliases.keys())
 
     static_routes = set()
@@ -377,6 +380,8 @@ def main():
                     if not value:
                         continue
                     dest, fragment = value
+                    if language(dest) != "en" and route(dest).startswith("/api/"):
+                        errors[path].add(f"localized link to a language-independent API: {href}")
                     if not include(dest):
                         skipped.add(dest)
                         continue
@@ -427,7 +432,7 @@ def main():
         "html": len(pages), "docsRoutes": len(docs_policy), "indexableDocs": sum(docs_policy.values()), "sitemaps": len(visited_xml) - 1, "listed": len(sitemap),
         "headerSearchTargets": len(header_search), "searchTargets": len(search), "fragmentTargets": len(fragments), "languageProbes": len(probes),
         "sitemapImages": len(images), "assetTargets": len(assets), "pdfDownloads": len(pdfs),
-        "legacyRedirects": len(aliases), "historicalTargets": len(history), "rounds": rounds, "excludedPrivateOrApi": sorted(skipped),
+        "legacyRedirects": len(aliases), "localizedResourceRedirects": len(localized_resources), "historicalTargets": len(history), "rounds": rounds, "excludedPrivateOrApi": sorted(skipped),
         "errors": {p: {"issues": sorted(notes), "linkedFrom": sorted(sources[p])[:8]} for p, notes in sorted(errors.items())},
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

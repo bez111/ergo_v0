@@ -4,8 +4,10 @@ import type { NextRequest } from 'next/server';
 import { docsPathHeader, routing } from './i18n/routing';
 import docsAliases from './config/legacy-docs-redirects.json';
 import routeAliases from './config/legacy-route-redirects.json';
+import resourceAliases from './config/legacy-resource-paths.json';
 
 const legacyDocsRedirects = new Map(Object.entries(docsAliases));
+const legacyResourcePaths = new Set(resourceAliases);
 
 const intlProxy = createMiddleware(routing);
 const localeHeaderName = 'X-NEXT-INTL-LOCALE';
@@ -26,6 +28,14 @@ export function proxy(request: NextRequest) {
   const currentPath = normalizePathname(path);
   const firstSegment = currentPath.split('/')[1];
   const routePath = localePrefixes.has(firstSegment) ? currentPath.slice(firstSegment.length + 1) : currentPath;
+  if (localePrefixes.has(firstSegment) && routePath.startsWith('/api/')) {
+    if ((request.method === 'GET' || request.method === 'HEAD') && legacyResourcePaths.has(routePath)) {
+      const url = request.nextUrl.clone();
+      url.pathname = routePath;
+      return NextResponse.redirect(url, 308);
+    }
+    return NextResponse.next();
+  }
   if (routePath === '/docs' || routePath.startsWith('/docs/')) {
     // All rendering branches forward request.headers. Set this from the URL on
     // each pass, including the internal /en rewrite, before next-intl sees it.
@@ -143,6 +153,7 @@ export const config = {
   // Match app routes while excluding APIs, Next internals, Vercel internals,
   // admin routes, and static assets with file extensions.
   matcher: [
-    '/((?!api|admin|_next|_vercel|.*\\..*).*)'
+    '/((?!api|admin|_next|_vercel|.*\\..*).*)',
+    '/:locale(en|ru|zh-cn|zh-tw|tr|ko-kr|es|pt-br|ja|de|fr|it)/api/pdf/documents/:filename'
   ]
 };

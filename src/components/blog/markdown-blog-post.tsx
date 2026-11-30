@@ -23,19 +23,22 @@ export type { ArticleFrontMatter } from "./markdown-article"
  * indexed accordion AND emit FAQPage schema. Returns the FAQ Q/A pairs
  * plus the body with the FAQ section stripped.
  */
-function extractFaq(body: string): { faq: { q: string; a: string }[]; bodyWithoutFaq: string } {
-  const faqMatch = body.match(/^##\s+FAQ\s*$([\s\S]*?)(?=^##\s+|$(?![\r\n]))/im)
-  if (!faqMatch) return { faq: [], bodyWithoutFaq: body }
+function extractFaq(body: string) {
+  const faqMatch = body.match(/^##[ \t]+(FAQ|SSS|Часто задаваемые вопросы|Häufig gestellte Fragen|常见问题|자주 묻는 질문)[ \t]*$([\s\S]*?)(?=^##\s+|$(?![\r\n]))/im)
+  const unchanged = { faq: [], faqHeading: "", bodyWithoutFaq: body }
+  if (!faqMatch) return unchanged
 
-  const faqBlock = faqMatch[1] ?? ""
+  const faqHeading = faqMatch[1] ?? "FAQ"
+  const faqBlock = faqMatch[2] ?? ""
   const items: { q: string; a: string }[] = []
   const regex = /^###\s+(.+?)\s*$([\s\S]*?)(?=^###\s+|$(?![\r\n]))/gim
   let m: RegExpExecArray | null
   while ((m = regex.exec(faqBlock)) !== null) {
     items.push({ q: (m[1] ?? "").trim(), a: (m[2] ?? "").trim() })
   }
+  if (!items.length) return unchanged
   const bodyWithoutFaq = body.slice(0, faqMatch.index!) + body.slice(faqMatch.index! + faqMatch[0].length)
-  return { faq: items, bodyWithoutFaq: bodyWithoutFaq.trim() }
+  return { faq: items, faqHeading, bodyWithoutFaq: bodyWithoutFaq.trim() }
 }
 
 /**
@@ -44,13 +47,9 @@ function extractFaq(body: string): { faq: { q: string; a: string }[]; bodyWithou
  * the rendered page.
  */
 function stripAuthoringMeta(body: string): string {
-  const cuts = ["## Article JSON-LD draft", "## Source notes"]
-  let out = body
-  for (const heading of cuts) {
-    const idx = out.indexOf(heading)
-    if (idx >= 0) out = out.slice(0, idx).trimEnd()
-  }
-  return out
+  const drafts = /^##[ \t]+(?:[^\n]*JSON-LD[^\n]*(?:draft|entwurf|tasla[kğ]ı?|草案|草稿|드래프트|초안)|(?:brouillon|черновик|проект)[^\n]*JSON-LD[^\n]*|source notes|notes (?:de source|sources)|quellen-?notizen|kaynak notları|примечания источников|来源注释|출처 노트)[ \t]*$/im
+  const firstDraft = body.search(drafts)
+  return firstDraft < 0 ? body : body.slice(0, firstDraft).trimEnd()
 }
 
 /**
@@ -61,38 +60,24 @@ function stripLeadingH1(body: string): string {
   return body.replace(/^#\s+.+?$\n+/m, "")
 }
 
-/** Build a TOC from H2 headings in the body so the StickyTOC matches the article. */
-function buildToc(body: string): { label: string; href: string }[] {
-  const headings: { label: string; href: string }[] = []
-  const re = /^##\s+(.+?)\s*$/gm
-  let m: RegExpExecArray | null
-  while ((m = re.exec(body)) !== null) {
-    const label = (m[1] ?? "").trim()
-    if (!label) continue
-    if (/^FAQ$/i.test(label)) continue
-    if (/^TL;?DR$/i.test(label)) continue
-    headings.push({ label, href: `#${slugify(label)}` })
-  }
-  if (headings.length > 0) headings.push({ label: "FAQ", href: "#article-faq" })
-  return headings
-}
+type TocItem = { label: string; href: string }
 
-/** GitHub-flavoured heading slug (matches what remark-html emits with our
- *  post-processing for `<h2 id="...">` below). */
-function slugify(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-}
-
-/** Inject `id="..."` attributes onto every H2/H3 in the rendered HTML so
- *  in-page anchors and the StickyTOC actually scroll to the section. */
-function addHeadingAnchors(html: string): string {
-  return html.replace(/<(h[23])>(.+?)<\/\1>/g, (_match, tag, inner) => {
-    const text = String(inner).replace(/<[^>]+>/g, "")
-    const id = slugify(text)
+// Collect labels and anchors from the same rendered headings. Markdown inline
+// formatting, repeated headings and non-Latin scripts then share the actual DOM IDs.
+function addHeadingAnchors(html: string, tocItems: TocItem[]): string {
+  const used = new Set<string>()
+  const punctuation = new RegExp("[^\\p{L}\\p{M}\\p{N}_\\s-]", "gu")
+  return html.replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (_match, tag, inner: string) => {
+    const label = inner.replace(/<[^>]*>/g, "").replace(/&#x([a-f0-9]+);|&#(\d+);/gi, (entity, hex, decimal) => {
+      const code = hex ? parseInt(hex, 16) : Number(decimal)
+      return code <= 0x10ffff ? String.fromCodePoint(code) : entity
+    }).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+    const base = label.trim().toLowerCase().replace(punctuation, "").replace(/[\s-]+/g, "-") || "section"
+    let id = base
+    let suffix = 0
+    while (used.has(id)) id = `${base}-${++suffix}`
+    used.add(id)
+    if (tag === "h2") tocItems.push({ label, href: `#${id}` })
     return `<${tag} id="${id}">${inner}</${tag}>`
   })
 }
@@ -166,12 +151,14 @@ function extractTldr(body: string): { tldr: { title: string; body: string }[]; b
   return { tldr: items, bodyWithoutTldr: bodyWithoutTldr.trim() }
 }
 
-async function markdownToHtml(md: string, options: { trusted?: boolean } = {}): Promise<string> {
+async function markdownToHtml(md: string, options: { trusted?: boolean } = {}) {
   const file = await remark()
     .use(remarkGfm)
     .use(remarkHtml, { sanitize: (options.trusted ?? true) ? false : true })
     .process(md)
-  return wrapH2Sections(wrapTables(addHeadingAnchors(String(file))))
+  const tocItems: TocItem[] = []
+  const html = wrapH2Sections(wrapTables(addHeadingAnchors(String(file), tocItems)))
+  return { html, tocItems }
 }
 
 export interface LoadedMarkdownArticle {
@@ -202,11 +189,10 @@ export async function MarkdownBlogPost({
   const resolved = article ? { ...article, locale: "en" } : await loadArticle(slug, locale)
   const { frontMatter, body } = resolved
   const cleaned = stripLeadingH1(stripAuthoringMeta(body))
-  const { faq, bodyWithoutFaq } = extractFaq(cleaned)
+  const { faq, faqHeading, bodyWithoutFaq } = extractFaq(cleaned)
   const { tldr, bodyWithoutTldr } = extractTldr(bodyWithoutFaq)
-  const bodyHtml = await markdownToHtml(bodyWithoutTldr, { trusted })
-  // TOC reflects the post-extraction body (no TL;DR / FAQ in it).
-  const tocItems = buildToc(bodyWithoutTldr)
+  const { html: bodyHtml, tocItems } = await markdownToHtml(bodyWithoutTldr, { trusted })
+  if (faq.length) tocItems.push({ label: faqHeading, href: "#article-faq" })
 
   const articlePath = `${resolved.locale === "en" ? "" : "/" + resolved.locale}/blog/${slug}`
   const canonical = getCanonicalUrl(`/blog/${slug}`, resolved.locale)
@@ -371,7 +357,7 @@ export async function MarkdownBlogPost({
               className="mb-16 scroll-mt-28"
             >
               <h2 id="article-faq-heading" className="text-2xl sm:text-3xl font-bold text-white mb-8">
-                ❓ Frequently Asked Questions
+                ❓ {resolved.locale === "en" ? "Frequently Asked Questions" : faqHeading}
               </h2>
               <div className="space-y-4">
                 {faq.map((item) => (
