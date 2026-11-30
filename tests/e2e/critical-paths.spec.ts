@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Critical Smoke Paths', () => {
   test('header offers four entry points and compact task menus', async ({ page, isMobile }) => {
-    await page.goto('/')
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('h1')).toBeVisible()
     await expect(page.locator('footer')).toBeVisible()
 
