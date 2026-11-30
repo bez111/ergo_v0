@@ -33,7 +33,7 @@ export async function GET() {
   const docsIndex: Record<string, unknown>[] = []
   const flattenDocs = (items: MenuItem[], parent = '') => {
     items.forEach((item: MenuItem) => {
-      if (item.href?.startsWith("/docs/") && item.title) {
+      if (item.href && (item.href === "/docs" || item.href.startsWith("/docs/")) && item.title) {
         docsIndex.push({
           id: `doc-${item.href}`,
           type: 'documentation',
