@@ -14,7 +14,6 @@ import dynamic from "next/dynamic";
 
 const DocsSearchModal = dynamic(() => import("./DocsSearchModal"), { ssr: false });
 import LanguageSwitcher from "./language-switcher";
-import { CyberButton } from "@/components/animations/cyber-button"
 
 export function Header() {
   const t = useTranslations("navigation")
@@ -69,7 +68,7 @@ export function Header() {
           scrolled ? "bg-black/80" : "bg-transparent",
         )}
       >
-        <div className="container flex h-16 items-center justify-between">
+        <div className="container flex h-16 items-center justify-between px-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-4 lg:gap-6">
             <Link href="/" aria-label={t("menu.home")} className="flex shrink-0 items-center space-x-2 md:space-x-3">
               <svg
@@ -101,7 +100,7 @@ export function Header() {
             <MainNav />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <Button
               variant="ghost"
               size="icon"
@@ -112,15 +111,10 @@ export function Header() {
               <Search className="h-5 w-5" />
             </Button>
 
-            <CyberButton
-              className="hidden gap-2 bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-black font-mono uppercase tracking-[0.12em] px-3 py-2 text-xs md:flex xl:px-6 xl:py-3 xl:text-sm"
-              asChild
-            >
-              <Link href="/wallet" className="inline-flex items-center gap-2">
-                <Wallet className="h-4 w-4" />
-                <span>{t("getWallet") || "Get Wallet"}</span>
-              </Link>
-            </CyberButton>
+            <Link href="/wallet" className="hidden min-h-11 items-center gap-2 rounded-md border border-orange-500/65 px-3 text-sm font-semibold text-orange-300 hover:bg-orange-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 md:inline-flex">
+              <Wallet className="h-4 w-4" aria-hidden="true" />
+              {t("getWallet")}
+            </Link>
 
             <LanguageSwitcher />
             
