@@ -56,6 +56,26 @@ test.describe('Critical Smoke Paths', () => {
   test.describe('Navigation without JavaScript', () => {
     test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } })
 
+    test('offers all twelve languages and follows the current page in a short viewport', async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 360 })
+      await page.goto('/fr/start', { waitUntil: 'domcontentloaded' })
+      const trigger = page.getByRole('button', { name: 'Changer de langue (Français)' })
+      await expect(trigger).toContainText(/fr/i)
+      await trigger.click()
+      const choices = page.getByRole('list', { name: 'Changer de langue' })
+      await expect(choices.getByRole('link')).toHaveCount(12)
+      const box = await choices.boundingBox()
+      expect(box).toBeTruthy()
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(320)
+      expect(box!.y + box!.height).toBeLessThanOrEqual(360)
+      await expect(choices.locator('a[hreflang="en"]')).toHaveAttribute('href', '/start')
+      await expect(choices.locator('a[hreflang="zh-TW"]')).toHaveAttribute('href', '/zh-tw/start')
+      await choices.locator('a[hreflang="it"]').click()
+      await expect(page).toHaveURL(/\/it\/start$/)
+      await expect(page.locator('html')).toHaveAttribute('lang', 'it')
+    })
+
     test('opens and closes the mobile drawer and follows a localized link', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto('/ru', { waitUntil: 'domcontentloaded' })

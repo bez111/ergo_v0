@@ -1,123 +1,68 @@
-'use client';
+'use client'
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import { useState, useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
-import { locales, localeConfig, type Locale } from '../i18n/request';
-import { Globe, ChevronDown } from 'lucide-react';
+import { useEffect, useRef } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { Check, ChevronDown, Globe } from 'lucide-react'
+import { usePathname } from '@/i18n/navigation'
+import { locales, localeConfig, type Locale } from '@/i18n/request'
 
 export default function LanguageSwitcher() {
-  const [isOpen, setIsOpen] = useState(false);
-  const router = useRouter();
-  const pathname = usePathname();
-  const locale = useLocale() as Locale;
-  const t = useTranslations('language');
+  const locale = useLocale() as Locale
+  const current = localeConfig[locale]
+  const pathname = usePathname()
+  const t = useTranslations('language')
+  const picker = useRef<HTMLDetailsElement>(null)
 
-  const currentLocaleConfig = localeConfig[locale];
-
-  // Закрываем меню при изменении pathname
   useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
-  const switchLanguage = (newLocale: Locale) => {
-    // Получаем чистый путь без локали
-    let cleanPath = pathname;
-    
-    // Удаляем любой префикс локали из текущего пути
-    for (const loc of locales) {
-      if (loc !== 'en') {
-        const localePrefix = `/${loc}`;
-        if (pathname === localePrefix || pathname.startsWith(`${localePrefix}/`)) {
-          cleanPath = pathname.slice(localePrefix.length) || '/';
-          break;
-        }
-      }
+    function dismissOutside(event: PointerEvent | FocusEvent) {
+      const group = picker.current
+      if (group?.open && event.target instanceof Node && !group.contains(event.target)) group.open = false
     }
-    
-    // Формируем новый путь с учетом выбранной локали
-    let newPath: string;
-    if (newLocale === 'en') {
-      // Для английского используем путь без префикса
-      newPath = cleanPath;
-    } else {
-      // Для других языков добавляем префикс локали
-      newPath = `/${newLocale}${cleanPath === '/' ? '' : cleanPath}`;
+    document.addEventListener('pointerdown', dismissOutside)
+    document.addEventListener('focusin', dismissOutside)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside)
+      document.removeEventListener('focusin', dismissOutside)
     }
-    
-    setIsOpen(false);
-    
-    // Устанавливаем cookie для next-intl, чтобы middleware знал о выборе пользователя
-    // Cookie NEXT_LOCALE используется next-intl для определения предпочтительной локали
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
-    
-    // Используем router.push для более плавного перехода без полной перезагрузки
-    router.push(newPath);
-  };
+  }, [])
 
   return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 text-sm font-mono uppercase tracking-wider text-white hover:text-primary hover:bg-primary/10 transition-colors duration-200 rounded-md border border-primary/20 hover:border-primary/50"
-        aria-expanded={isOpen}
-        aria-haspopup="menu"
-        aria-label={t('switchLanguage') || 'Switch Language'}
-      >
-        <Globe className="h-4 w-4" />
-        <span className="hidden 2xl:inline">{currentLocaleConfig.name}</span>
-        <ChevronDown 
-          className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
-        />
-      </button>
-
-      {isOpen && (
-        <>
-          {/* Overlay для закрытия при клике вне */}
-          <div 
-            className="fixed inset-0 z-10" 
-            onClick={() => setIsOpen(false)}
-          />
-          
-          {/* Dropdown menu */}
-          <div className="absolute right-0 mt-2 w-64 bg-black/90 backdrop-blur border border-primary/20 rounded-md shadow-lg shadow-primary/10 z-20">
-            <div className="py-2" role="menu">
-              {locales.map((localeCode) => {
-                const config = localeConfig[localeCode];
-                const isActive = localeCode === locale;
-                
-                return (
-                  <button
-                    key={localeCode}
-                    onClick={() => switchLanguage(localeCode)}
-                    className={`
-                      w-full text-left px-4 py-3 text-sm font-mono transition-colors duration-200 flex items-center justify-between
-                      ${isActive 
-                        ? 'bg-primary/20 text-primary border-l-2 border-primary' 
-                        : 'text-gray-300 hover:bg-primary/10 hover:text-primary'
-                      }
-                    `}
-                    role="menuitem"
-                    dir={config.dir}
-                  >
-                    <div className="flex flex-col">
-                      <span className="font-medium">{config.name}</span>
-                      <span className="text-xs text-gray-400 uppercase tracking-wider">
-                        {config.hreflang}
-                      </span>
-                    </div>
-                    {isActive && (
-                      <span className="text-primary">●</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-  );
+    <details ref={picker} name="ergo-header-sections" className="group/language relative"
+      onKeyDown={event => {
+        if (event.key === 'Escape' && event.currentTarget.open) {
+          event.currentTarget.open = false
+          event.currentTarget.querySelector('summary')?.focus()
+        }
+      }}>
+      <summary role="button" aria-label={`${t('switchLanguage')} (${current.name})`} title={t('switchLanguage')}
+        className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 rounded-md border border-primary/20 px-1.5 font-mono text-xs text-white hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-orange-400 min-[360px]:gap-1.5 min-[360px]:px-2 sm:px-3 sm:text-sm [&::-webkit-details-marker]:hidden">
+        <Globe aria-hidden="true" className="size-3.5 shrink-0 sm:size-4" />
+        <span className="uppercase 2xl:hidden">{current.hreflang}</span>
+        <span lang={current.hreflang} className="hidden 2xl:inline">{current.name}</span>
+        <ChevronDown aria-hidden="true" className="hidden size-3.5 shrink-0 transition-transform group-open/language:rotate-180 min-[360px]:block motion-reduce:transition-none" />
+      </summary>
+      <ul aria-label={t('switchLanguage')}
+        className="fixed inset-x-2 top-16 z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-neutral-950 p-1.5 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-56">
+        {locales.map(code => {
+          const option = localeConfig[code]
+          const href = code === 'en' ? pathname : `/${code}${pathname === '/' ? '' : pathname}`
+          return (
+            <li key={code}>
+              <a href={href} hrefLang={option.hreflang} aria-current={code === locale ? 'true' : undefined}
+                onClick={event => {
+                  document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=31536000; SameSite=Lax`
+                  event.currentTarget.search = window.location.search
+                  event.currentTarget.hash = window.location.hash
+                }}
+                className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm text-neutral-200 hover:bg-white/[.07] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-400 aria-[current=true]:text-orange-300">
+                <span lang={option.hreflang} dir={option.dir}>{option.name}</span>
+                <span className="ml-auto font-mono text-xs text-neutral-400">{option.hreflang}</span>
+                {code === locale && <Check aria-hidden="true" className="size-3.5" />}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </details>
+  )
 }
