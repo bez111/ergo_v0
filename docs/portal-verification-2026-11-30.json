@@ -1,0 +1,673 @@
+{
+  "date": "2026-11-30",
+  "source": {
+    "repository": "https://github.com/bez111/ergo_v0",
+    "branch": "fix/docs-canonicals-and-site-links",
+    "applicationCommit": "db4811ea734559545f2d7a8b0056ccdbbef80436",
+    "productionCommitObserved": "e14e884f3c3acb97cbaa84aa68a077a8fdc0c463"
+  },
+  "localOrigin": "http://127.0.0.1:4429",
+  "build": {
+    "staticPagesGenerated": 643,
+    "preflightPassed": true,
+    "typescriptPassed": true,
+    "eslint": {
+      "files": 1201,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "security": {
+    "npmAudit": {
+      "all": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "production": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "signerProduction": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "homepageCsp": {
+      "status": 200,
+      "arbitraryScriptEvalAllowed": false,
+      "inlineScriptsAllowed": true,
+      "scriptAttributesBlocked": true,
+      "wasmEvalAllowed": true
+    }
+  },
+  "tests": {
+    "node": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0
+    },
+    "playwright": {
+      "stats": {
+        "startTime": "2026-11-30T14:31:13.962Z",
+        "duration": 48454.039000000004,
+        "expected": 95,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "profiles": {
+        "chromium": 19,
+        "firefox": 19,
+        "webkit": 19,
+        "Mobile Chrome": 19,
+        "Mobile Safari": 19
+      },
+      "retries": 0
+    },
+    "clickthrough": {
+      "passed": 24,
+      "checks": [
+        "1440w hero get started",
+        "390w hero get started",
+        "1440w hero developer guides",
+        "390w hero developer guides",
+        "1440w hero Inspect live proof",
+        "390w hero Inspect live proof",
+        "1440w hero inspect a testnet receipt",
+        "390w hero inspect a testnet receipt",
+        "1440w proof strip Gates",
+        "390w proof strip Gates",
+        "1440w proof strip Full receipt",
+        "390w proof strip Full receipt",
+        "1440w top Get Wallet",
+        "1440w desktop search opens",
+        "1440w desktop language opens",
+        "390w mobile hamburger opens and scrolls",
+        "1440w proof JSON API",
+        "1440w proof Discovery API",
+        "1440w proof Live hub",
+        "1440w proof Launch kit",
+        "1440w proof filters switch",
+        "1440w proof empty receipt filter",
+        "1440w proof empty catalog",
+        "1440w proof unavailable catalog"
+      ]
+    },
+    "accessibility": {
+      "axeVersion": "4.11.0",
+      "samples": [
+        {
+          "path": "/",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/ru",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/",
+          "width": 1440,
+          "response": 200,
+          "actualWidth": 1440,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/de",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/zh-cn",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/start",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/developers",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/agent-economy",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/agent-economy/proofs",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/blog",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/ecosystem",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/docs",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/miners",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/playbooks",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/learn/glossary",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/wallet",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/technology",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/use",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/agent-economy",
+          "width": 1440,
+          "response": 200,
+          "actualWidth": 1440,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/blog",
+          "width": 1440,
+          "response": 200,
+          "actualWidth": 1440,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/docs",
+          "width": 1440,
+          "response": 200,
+          "actualWidth": 1440,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        },
+        {
+          "path": "/ru/learn/glossary",
+          "width": 390,
+          "response": 200,
+          "actualWidth": 390,
+          "axeViolations": 0,
+          "pageErrors": 0,
+          "failedResponses": 0
+        }
+      ]
+    }
+  },
+  "localization": {
+    "locales": 12,
+    "filesPerLocale": 27,
+    "structuralErrors": 0,
+    "liveLokaliseExchange": "requires credentials and enabled workflow"
+  },
+  "crawl": {
+    "origin": "http://127.0.0.1:4429",
+    "canonicalOrigin": "https://www.ergoblockchain.org",
+    "allLocales": true,
+    "requests": 14976,
+    "status": {
+      "200": 13993,
+      "308": 930,
+      "307": 53
+    },
+    "html": 12552,
+    "docsRoutes": 458,
+    "indexableDocs": 65,
+    "sitemaps": 13,
+    "listed": 590,
+    "headerSearchTargets": 864,
+    "searchTargets": 909,
+    "fragmentTargets": 15693,
+    "languageProbes": 11165,
+    "sitemapImages": 69,
+    "assetTargets": 1342,
+    "pdfDownloads": 21,
+    "legacyRedirects": 516,
+    "localizedResourceRedirects": 44,
+    "historicalTargets": 1706,
+    "rounds": [
+      13209,
+      1694,
+      73
+    ],
+    "excludedPrivateOrApi": [
+      "/api/sage/receipt/blob-probe-2026-05-16"
+    ],
+    "errors": {}
+  },
+  "legacyLinks": {
+    "addressesInOriginalList": 21,
+    "additionalAliases": 2,
+    "localeChecks": 46,
+    "passed": 46
+  },
+  "translatedLinksAndFragments": {
+    "origin": "http://127.0.0.1:4425",
+    "addresses": 62,
+    "categories": {
+      "resource": 44,
+      "article": 18
+    },
+    "sourceReferencesChecked": 73,
+    "postMethodChecks": 4,
+    "errors": []
+  },
+  "api": {
+    "protocol-facts": {
+      "status": 200,
+      "supply": {
+        "value": 97739924.5,
+        "unit": "ERG",
+        "source": "https://docs.ergoplatform.com/faq/",
+        "checkedOn": "2026-11-30"
+      }
+    },
+    "agent-economy/mainnet-gate": {
+      "status": 200,
+      "mainnetReady": false,
+      "progress": {
+        "completed": 2,
+        "pending": 4,
+        "total": 6
+      }
+    },
+    "agent-economy/live": {
+      "status": 200,
+      "generatedAt": "2026-11-30T14:25:52.095Z",
+      "gates": {
+        "gates_live": 19,
+        "gates_total": 26
+      }
+    },
+    "search-index": {
+      "status": 200,
+      "docs": 458,
+      "coverageMatchesSources": true
+    }
+  },
+  "openGraph": [
+    {
+      "template": "default",
+      "status": 200,
+      "image": "image/png",
+      "size": [
+        1200,
+        630
+      ]
+    },
+    {
+      "template": "blog",
+      "status": 200,
+      "image": "image/png",
+      "size": [
+        1200,
+        630
+      ]
+    },
+    {
+      "template": "technical",
+      "status": 200,
+      "image": "image/png",
+      "size": [
+        1200,
+        630
+      ]
+    },
+    {
+      "template": "unknown",
+      "status": 200,
+      "image": "image/png",
+      "size": [
+        1200,
+        630
+      ]
+    }
+  ],
+  "headline": {
+    "sourceCommit": "1c93726fb2186657a9915092b6960e1e94eac824",
+    "summary": {
+      "localeCount": 12,
+      "widths": [
+        280,
+        320,
+        375,
+        768,
+        1440
+      ],
+      "widthCaseCount": 60,
+      "motionCaseCount": 120,
+      "failedSetupCases": 0,
+      "failedGeometryOrTextCases": 0,
+      "accessibleNameMismatches": 0,
+      "animatedPrefixes": 2885,
+      "samples": 3005,
+      "glyphRects": 89312,
+      "maxH1HorizontalPx": 0,
+      "maxContainerHorizontalPx": 0,
+      "maxViewportHorizontalPx": 0,
+      "maxH1VerticalPx": 2,
+      "maxH1AbovePx": 2,
+      "maxH1BelowPx": 0.953125,
+      "maxContainerVerticalPx": 2,
+      "maxAncestorClippingPx": 0,
+      "verticalRangeOutsideHeadingCases": 120,
+      "verticalRangeOutsideParentCases": 120,
+      "horizontalOverflowCases": 0,
+      "maxViewportVerticalPx": 0,
+      "maxDocumentHorizontalPx": 0,
+      "minViewportMarginPx": 17.59375
+    }
+  },
+  "externalLinks": {
+    "pages": {
+      "/": {
+        "status": 200,
+        "devices": {
+          "desktop": {
+            "visibleExternalAnchors": 21,
+            "renderedExternalAnchors": 21
+          },
+          "mobile": {
+            "visibleExternalAnchors": 21,
+            "renderedExternalAnchors": 21
+          }
+        }
+      },
+      "/start": {
+        "status": 200,
+        "devices": {
+          "desktop": {
+            "visibleExternalAnchors": 15,
+            "renderedExternalAnchors": 15
+          },
+          "mobile": {
+            "visibleExternalAnchors": 15,
+            "renderedExternalAnchors": 15
+          }
+        }
+      },
+      "/developers": {
+        "status": 200,
+        "devices": {
+          "desktop": {
+            "visibleExternalAnchors": 26,
+            "renderedExternalAnchors": 26
+          },
+          "mobile": {
+            "visibleExternalAnchors": 26,
+            "renderedExternalAnchors": 26
+          }
+        }
+      },
+      "/wallet": {
+        "status": 200,
+        "devices": {
+          "desktop": {
+            "visibleExternalAnchors": 19,
+            "renderedExternalAnchors": 19
+          },
+          "mobile": {
+            "visibleExternalAnchors": 19,
+            "renderedExternalAnchors": 19
+          }
+        }
+      }
+    },
+    "uniqueExternalUrls": 33,
+    "summary": {
+      "reachable": 33
+    },
+    "scope": "visible HTTP(S) a[href], desktop 1440 and mobile 390; initial four English pages, without menu interaction; canonical www and bare origins excluded; fragments stripped; HTTP redirect chains followed, no link recursion",
+    "checkedUtc": "2026-11-30T14:25:28.114803+00:00",
+    "urls": [
+      {
+        "url": "https://docs.ergoplatform.com/whitepaper.pdf",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/accord-protocol/accord-protocol",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/ergoplatform/ergo",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://rosen.tech/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://sigmausd.io/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://nautilus-wallet.io/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://paideia.im/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://ergoraffle.com/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://discord.com/invite/ergo-platform-668903786361651200",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/ergoplatform",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://t.me/ergoplatform",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://x.com/BuildOnErgo",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://play.google.com/store/apps/details?id=org.ergoplatform.android",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/ThierryM1212/SAFEW/releases",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://www.kucoin.com/trade/ERG-USDT?utm_source=ergo_start",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://www.gate.io/trade/ERG_USDT?utm_source=ergo_start",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://docs.ergoplatform.com/eco/spectrum/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://docs.ergoplatform.com/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://fleet-sdk.github.io/docs/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/fleet-sdk/fleet",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/ergoplatform/ergo-appkit",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/ergoplatform/sigma-rust",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://docs.ergoplatform.com/dev/lang/python/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/mgpai22/ergpy",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://explorer.ergoplatform.com/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://testnet.ergofaucet.org/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/GuapSwap/vscode-ergoscript-language-support",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://discord.gg/ergo-platform-668903786361651200",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://github.com/Satergo/Satergo/releases",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://www.ledger.com/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://ergoplatform.org/en/ergo-wallet-app/",
+        "classification": "reachable"
+      },
+      {
+        "url": "https://ergoplatform.org/en/wallets/",
+        "classification": "reachable"
+      }
+    ]
+  }
+}
