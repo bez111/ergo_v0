@@ -10,7 +10,15 @@ test("the Russian documents page links to its mining guide and an embeddable whi
   await page.goto("/ru/docs/resources/documents", { waitUntil: "domcontentloaded" })
   await expect(page.getByRole("link", { name: "Read the mining guide" })).toHaveAttribute("href", "/ru/docs/miners/mining-guides")
 
-  const preview = await page.locator('iframe[title^="PDF:"]').getAttribute("src")
+  const frame = page.locator('iframe[title^="PDF:"]')
+  await frame.scrollIntoViewIfNeeded()
+  const canUseViewer = await frame.evaluate(element => {
+    const box = element.getBoundingClientRect()
+    const y = (Math.max(0, box.top) + Math.min(innerHeight, box.bottom)) / 2
+    return document.elementFromPoint(box.left + box.width / 2, y) === element
+  })
+  expect(canUseViewer).toBe(true)
+  const preview = await frame.getAttribute("src")
   expect(preview).toMatch(/^\/api\/pdf\/documents\//)
   const pdf = await request.get(preview!)
   expect(pdf.status()).toBe(200)

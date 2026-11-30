@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from 'react'
-import { Download, ExternalLink, FileText, Loader2 } from 'lucide-react'
+import { Download, ExternalLink, FileText } from 'lucide-react'
 import { getDocumentUrl, type Document } from '@/lib/documents-data'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -25,14 +25,7 @@ export function PDFViewer({
   showDownload = true,
   showExternalLink = true 
 }: PDFViewerProps) {
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
-
-  const handleLoad = () => setLoading(false)
-  const handleError = () => {
-    setLoading(false)
-    setError(true)
-  }
 
   const downloadUrl = src.startsWith('/') ? src : `/api/pdf/${src}`
   const viewUrl = downloadUrl
@@ -94,12 +87,6 @@ export function PDFViewer({
       
       <CardContent className="p-0">
         <div className="relative" style={{ height }}>
-          {loading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/60">
-              <Loader2 className="w-8 h-8 text-orange-400 animate-spin" />
-            </div>
-          )}
-          
           {error ? (
             <div className="flex items-center justify-center h-full bg-black/60 text-center p-8">
               <div>
@@ -117,8 +104,7 @@ export function PDFViewer({
             <iframe
               src={viewUrl}
               className="w-full h-full rounded-b-3xl"
-              onLoad={handleLoad}
-              onError={handleError}
+              onError={() => setError(true)}
               title={`PDF: ${title}`}
               loading="lazy"
             />
