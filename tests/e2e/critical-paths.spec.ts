@@ -7,7 +7,20 @@ test.describe('Critical Smoke Paths', () => {
     await expect(page.locator('footer')).toBeVisible()
 
     const toggle = page.getByRole('button', { name: 'Open menu', exact: true })
-    if (isMobile) await toggle.click()
+    if (isMobile) {
+      for (const width of [280, 320]) {
+        await page.setViewportSize({ width, height: 800 })
+        const header = page.locator('header')
+        await expect(header.locator('a[href="/wallet"]')).toBeHidden()
+        const overlap = await header.locator('a:visible, button:visible').evaluateAll(controls => {
+          const boxes = controls.map(control => control.getBoundingClientRect()).sort((a, b) => a.left - b.left)
+          return boxes.some((box, i) => box.left < 0 || box.right > window.innerWidth || (i > 0 && box.left < boxes[i - 1].right - 0.5))
+        })
+        expect(overlap, `header controls at ${width}px`).toBe(false)
+      }
+      await toggle.click()
+      await expect(page.getByRole('dialog').locator('a[href="/wallet"]')).toBeVisible()
+    }
     const nav = page.getByRole('navigation', { name: 'Main navigation', exact: true })
     const explore = nav.getByRole('button', { name: 'Explore Ergo' })
     const developers = nav.getByRole('button', { name: 'Developers' })
@@ -40,6 +53,7 @@ test.describe('Critical Smoke Paths', () => {
 
     const footer = page.getByRole('contentinfo')
     await expect(footer.locator('a[href="/ru/agent-economy/first-receipt"]')).toHaveCount(1)
+    await expect(footer.getByRole('link', { name: 'Присоединиться к сообществу', exact: true })).toHaveAttribute('href', '/ru/start/community')
     const main = page.getByRole('main')
     for (const slug of ['eutxo-model', 'secure-pow', 'storage-rent', 'privacy-features']) {
       await expect(main.locator(`a[href="/ru/technology/${slug}"]`).first()).toBeAttached()

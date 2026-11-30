@@ -38,14 +38,14 @@ export function MobileNav() {
               <AccordionItem key={item.label} value={item.label} className="border-white/10">
                 <AccordionTrigger className={cn(row, "hover:no-underline data-[state=open]:text-orange-300",
                   item.children.some(link => isNavigationPath(pathname, link.href)) && "text-orange-300")}>
-                  {t("menu." + item.label)}
+                  <span>{t("menu." + item.label)}</span>
                 </AccordionTrigger>
                 <AccordionContent className="pb-2">
                   {item.children.map(({ label, href, icon: Icon }) => (
                     <Link key={href} href={href} onClick={close} aria-current={pathname === href ? "page" : undefined}
                       className="flex min-h-11 items-center gap-3 rounded-lg px-4 py-2 text-sm text-neutral-300 hover:bg-white/[.07] hover:text-white focus-visible:outline-2 focus-visible:outline-orange-400 aria-[current=page]:text-orange-300">
                       <Icon className="size-4 shrink-0 text-neutral-400" aria-hidden="true" />
-                      {t("menu." + label)}
+                      <span>{t("menu." + label)}</span>
                     </Link>
                   ))}
                 </AccordionContent>
@@ -60,7 +60,7 @@ export function MobileNav() {
         </nav>
         <div className="border-t border-white/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Link href="/wallet" onClick={close} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-orange-400 px-4 py-2 font-semibold text-black hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
-            <Wallet className="size-4" aria-hidden="true" />{t("getWallet")}
+            <Wallet className="size-4" aria-hidden="true" /><span>{t("getWallet")}</span>
           </Link>
         </div>
       </SheetContent>

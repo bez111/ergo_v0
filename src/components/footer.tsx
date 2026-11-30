@@ -61,6 +61,7 @@ interface FooterColumn {
 
 export function Footer() {
   const portalName = useTranslations("interfaceLabels")
+  const navigation = useTranslations("navigation")
   const t = useTranslations("footer")
 
   const columns: FooterColumn[] = [
@@ -90,6 +91,7 @@ export function Footer() {
     {
       title: t("community") || "Community",
       links: [
+        { label: navigation("join the community"), href: "/start/community" },
         { label: t("blog") || "Blog", href: "/blog" },
         { label: "Hodlers", href: "/hodlers" },
         { label: "Miners", href: "/miners" },
