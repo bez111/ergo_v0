@@ -49,7 +49,9 @@ function extractFaq(body: string) {
 function stripAuthoringMeta(body: string): string {
   const drafts = /^##[ \t]+(?:[^\n]*JSON-LD[^\n]*(?:draft|entwurf|tasla[kğ]ı?|草案|草稿|드래프트|초안)|(?:brouillon|черновик|проект)[^\n]*JSON-LD[^\n]*|source notes|notes (?:de source|sources)|quellen-?notizen|kaynak notları|примечания источников|来源注释|출처 노트)[ \t]*$/im
   const firstDraft = body.search(drafts)
-  return firstDraft < 0 ? body : body.slice(0, firstDraft).trimEnd()
+  const article = firstDraft < 0 ? body : body.slice(0, firstDraft).trimEnd()
+  // The Stripe article has an editor's title-selection note before its public FAQ.
+  return article.replace(/^##[ \t]+(?:SEO (?:note|notu|说明|참고)|SEO-Note|Note SEO|Примечание SEO)[ \t]*[:：][^\n]*\n[\s\S]*?(?=^##[ \t]+|(?![\s\S]))/gim, "")
 }
 
 /**
