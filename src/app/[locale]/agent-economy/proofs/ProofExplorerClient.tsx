@@ -400,7 +400,7 @@ export function ProofExplorerClient({
             ) : null}
             <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-2" aria-busy={loading}>
               {proofs.map((proof) => <ProofCard key={proof.id} proof={proof} />)}
-              {loading && <p role="status" className="text-sm text-neutral-400">Loading proof records…</p>}
+              {loading && <p role="status" className="text-sm text-neutral-300">Loading proof records…</p>}
               {data && proofs.length === 0 && (
                 <p role="status" className="text-sm text-neutral-400">
                   {filter === "all" ? "No proof records are available." : "No proof records match this filter."}

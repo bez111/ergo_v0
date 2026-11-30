@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "node scripts/generate-version.js && node scripts/build-docs-metadata.mjs && node scripts/build-sage-index.mjs && node scripts/sync-monaco.mjs && npx next dev",
     "build": "node scripts/generate-version.js && node scripts/build-docs-metadata.mjs && node scripts/build-icons.mjs && node scripts/build-sage-index.mjs && node scripts/sync-monaco.mjs && NODE_OPTIONS=--max-old-space-size=4096 npx next build --webpack",
+    "postbuild": "node scripts/check-pdf-trace.mjs",
     "preflight:batch": "node scripts/final-batch-preflight.mjs",
     "sage:index": "node scripts/build-sage-index.mjs",
     "sage:wallet": "npm --prefix scripts/sage-signer install && npm --prefix scripts/sage-signer run bootstrap",

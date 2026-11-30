@@ -78,13 +78,16 @@ const nextConfig: NextConfig = {
 
   // Исправление workspace root warning
   outputFileTracingRoot: __dirname,
+  // The PDF route reads these files from disk in its serverless function.
+  outputFileTracingIncludes: {
+    '/api/pdf/**': ['./public/docs/documents/*.pdf'],
+  },
 
   // Исключить тяжёлые static файлы из serverless bundle (иначе > 250MB лимит Vercel)
   outputFileTracingExcludes: {
     '*': [
       'public/og/**/*',
       'public/infographics/**/*',
-      'public/docs/**/*',
       'node_modules/@img/**/*',
       'node_modules/playwright-core/**/*',
       'node_modules/highlight.js/**/*',
