@@ -1,6 +1,6 @@
 "use client"
 
-import * as NavigationMenu from "@radix-ui/react-navigation-menu"
+import { useEffect, useRef, type KeyboardEvent } from "react"
 import { ChevronDown } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Link, usePathname } from "@/i18n/navigation"
@@ -12,49 +12,77 @@ const topLink = "inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 tex
 export function MainNav() {
   const t = useTranslations("navigation.menu")
   const pathname = usePathname()
+  const nav = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    function dismissOutside(event: PointerEvent | FocusEvent) {
+      if (event.target instanceof Node && !nav.current?.contains(event.target)) {
+        nav.current?.querySelectorAll("details[open]").forEach(group => group.removeAttribute("open"))
+      }
+    }
+    document.addEventListener("pointerdown", dismissOutside)
+    document.addEventListener("focusin", dismissOutside)
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside)
+      document.removeEventListener("focusin", dismissOutside)
+    }
+  }, [])
+
+  function handleKey(event: KeyboardEvent<HTMLDetailsElement>) {
+    const group = event.currentTarget
+    const trigger = group.querySelector("summary")
+    if (event.key === "Escape" && group.open) {
+      event.preventDefault()
+      group.open = false
+      trigger?.focus()
+    }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
+    event.preventDefault()
+    group.open = true
+    const links = Array.from(group.querySelectorAll("a"))
+    const current = links.findIndex(link => link === document.activeElement)
+    const next = event.key === "ArrowDown" ? current + 1 : current <= 0 ? links.length - 1 : current - 1
+    links[next % links.length]?.focus()
+  }
 
   return (
-    <NavigationMenu.Root aria-label={t("navLabel")} className="relative hidden lg:block">
-      <NavigationMenu.List className="flex items-center gap-1">
-        {mainNavItems.map((item) => (
-          <NavigationMenu.Item key={item.label} value={item.label} className="relative">
+    <nav ref={nav} aria-label={t("navLabel")} className="relative hidden lg:block">
+      <ul className="flex items-center gap-1">
+        {mainNavItems.map(item => (
+          <li key={item.label} className="relative">
             {"children" in item ? (
-              <>
-                {/* Keep a section open while the pointer moves between its trigger and links. */}
-                <NavigationMenu.Trigger
-                  onPointerMove={event => event.preventDefault()}
-                  onPointerLeave={event => event.preventDefault()}
-                  className={cn(topLink, "group data-[state=open]:bg-orange-500/10 data-[state=open]:text-orange-300",
-                    item.children.some((link) => isNavigationPath(pathname, link.href)) && "text-orange-300")}
-                >
+              <details name="ergo-header-sections" className="group" onKeyDown={handleKey}
+                onBlur={event => {
+                  if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
+                    event.currentTarget.open = false
+                  }
+                }}>
+                <summary role="button" className={cn(topLink,
+                  "cursor-pointer list-none select-none group-open:bg-orange-500/10 group-open:text-orange-300 [&::-webkit-details-marker]:hidden",
+                  item.children.some(link => isNavigationPath(pathname, link.href)) && "text-orange-300")}>
                   {t(item.label)}
-                  <ChevronDown aria-hidden="true" className="size-3.5 opacity-70 transition-transform motion-reduce:transition-none group-data-[state=open]:rotate-180" />
-                </NavigationMenu.Trigger>
-                <NavigationMenu.Content onPointerLeave={event => event.preventDefault()} className="absolute left-0 top-full z-50 w-64 pt-2 xl:w-72">
-                  <ul className="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-neutral-950 p-1.5 shadow-2xl shadow-black/50">
-                    {item.children.map(({ label, href, icon: Icon }) => (
-                      <li key={href}>
-                        <NavigationMenu.Link asChild active={pathname === href}>
-                          <Link href={href} className="group/link flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium leading-snug text-neutral-100 hover:bg-white/[.07] focus-visible:bg-white/[.07] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-400 aria-[current=page]:text-orange-300">
-                            <Icon aria-hidden="true" className="size-4 shrink-0 text-neutral-400 group-hover/link:text-orange-300 group-focus-visible/link:text-orange-300" />
-                            {t(label)}
-                          </Link>
-                        </NavigationMenu.Link>
-                      </li>
-                    ))}
-                  </ul>
-                </NavigationMenu.Content>
-              </>
+                  <ChevronDown aria-hidden="true" className="size-3.5 opacity-70 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+                </summary>
+                <ul className="absolute left-0 top-full z-50 mt-2 max-h-[calc(100dvh-5rem)] w-64 overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-neutral-950 p-1.5 shadow-2xl shadow-black/50 xl:w-72">
+                  {item.children.map(({ label, href, icon: Icon }) => (
+                    <li key={href}>
+                      <Link href={href} aria-current={pathname === href ? "page" : undefined}
+                        onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open") }}
+                        className="group/link flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium leading-snug text-neutral-100 hover:bg-white/[.07] focus-visible:bg-white/[.07] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-400 aria-[current=page]:text-orange-300">
+                        <Icon aria-hidden="true" className="size-4 shrink-0 text-neutral-400 group-hover/link:text-orange-300 group-focus-visible/link:text-orange-300" />
+                        <span>{t(label)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             ) : (
-              <NavigationMenu.Link asChild active={pathname === item.href}>
-                <Link href={item.href} className={cn(topLink, isNavigationPath(pathname, item.href) && "text-orange-300")}>
-                  {t(item.label)}
-                </Link>
-              </NavigationMenu.Link>
+              <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined}
+                className={cn(topLink, isNavigationPath(pathname, item.href) && "text-orange-300")}>{t(item.label)}</Link>
             )}
-          </NavigationMenu.Item>
+          </li>
         ))}
-      </NavigationMenu.List>
-    </NavigationMenu.Root>
+      </ul>
+    </nav>
   )
 }

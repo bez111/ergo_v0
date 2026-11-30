@@ -31,7 +31,7 @@ test.describe('Critical Smoke Paths', () => {
     await explore.click()
     await expect(nav.getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute('href', '/blog')
     await developers.click()
-    await expect(explore).toHaveAttribute('aria-expanded', 'false')
+    await expect(nav.getByRole('link', { name: 'Blog', exact: true })).toBeHidden()
     await expect(nav.getByRole('link', { name: 'Testnet proofs' })).toHaveAttribute('href', '/agent-economy/proofs')
     await expect(nav.getByRole('link', { name: 'ErgoScript playground' })).toHaveAttribute('href', '/build/playground')
 
@@ -44,8 +44,23 @@ test.describe('Critical Smoke Paths', () => {
       await expect(nav.getByRole('link', { name: 'Developer guides' })).toBeFocused()
       await page.keyboard.press('Escape')
       await expect(developers).toBeFocused()
-      await expect(developers).toHaveAttribute('aria-expanded', 'false')
+      await expect(nav.getByRole('link', { name: 'Developer guides' })).toBeHidden()
     }
+  })
+
+  test.describe('Desktop navigation without JavaScript', () => {
+    test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } })
+
+    test('opens each section and follows a localized link', async ({ page }) => {
+      await page.goto('/ru', { waitUntil: 'domcontentloaded' })
+      const nav = page.getByRole('navigation', { name: 'Основная навигация' })
+      await nav.getByRole('button', { name: 'Об Ergo' }).click()
+      await expect(nav.locator('a[href="/ru/blog"]')).toBeVisible()
+      await nav.getByRole('button', { name: 'Разработчикам' }).click()
+      await expect(nav.locator('a[href="/ru/blog"]')).toBeHidden()
+      await nav.locator('a[href="/ru/developers"]').click()
+      await expect(page).toHaveURL(/\/ru\/developers$/)
+    })
   })
 
   test('Russian introduction and footer links keep a single locale prefix', async ({ page }) => {
