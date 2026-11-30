@@ -377,6 +377,27 @@
     "caveat": "Caveat"
   },
   "navigation": {
+    "menu": {
+      "start": "Get started",
+      "explore": "Explore Ergo",
+      "developers": "Developers",
+      "docs": "Docs",
+      "ecosystem": "Apps & ecosystem",
+      "technology": "How Ergo works",
+      "learn": "Learning hub",
+      "mining": "Mining",
+      "blog": "Blog",
+      "use": "Using ERG",
+      "developerHub": "Developer guides",
+      "playground": "ErgoScript playground",
+      "tools": "APIs & tools",
+      "agents": "Agent economy",
+      "proofs": "Testnet proofs",
+      "navLabel": "Main navigation",
+      "toggle": "Open menu",
+      "close": "Close menu",
+      "home": "Ergo home"
+    },
     "home": "Home",
     "build": "Build",
     "playground": "Playground",

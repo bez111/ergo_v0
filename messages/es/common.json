@@ -377,6 +377,27 @@
     "caveat": "Advertencia"
   },
   "navigation": {
+    "menu": {
+      "start": "Primeros pasos",
+      "explore": "Explorar Ergo",
+      "developers": "Desarrolladores",
+      "docs": "Documentación",
+      "ecosystem": "Aplicaciones y ecosistema",
+      "technology": "Cómo funciona Ergo",
+      "learn": "Centro de aprendizaje",
+      "mining": "Minería",
+      "blog": "Blog",
+      "use": "Cómo usar ERG",
+      "developerHub": "Guías de desarrollo",
+      "playground": "Entorno de pruebas de ErgoScript",
+      "tools": "API y herramientas",
+      "agents": "Economía de agentes",
+      "proofs": "Evidencias de la red de pruebas",
+      "navLabel": "Navegación principal",
+      "toggle": "Abrir menú",
+      "close": "Cerrar menú",
+      "home": "Inicio de Ergo"
+    },
     "home": "Inicio",
     "build": "Construir",
     "playground": "Playground",

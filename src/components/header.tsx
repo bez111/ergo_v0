@@ -8,10 +8,8 @@ import { Button } from "@/components/ui/button"
 import { MainNav } from "@/components/main-nav"
 import { MobileNav } from "@/components/mobile-nav"
 import { Search, Wallet } from "lucide-react"
-import { ModeToggle } from "@/components/mode-toggle"
 import { useState, useEffect } from "react"
 import { useTranslations } from "next-intl"
-import { mainNavItems } from "@/lib/navigation-data"
 import dynamic from "next/dynamic";
 
 const DocsSearchModal = dynamic(() => import("./DocsSearchModal"), { ssr: false });
@@ -73,14 +71,13 @@ export function Header() {
       >
         <div className="container flex h-16 items-center justify-between">
           <div className="flex min-w-0 items-center gap-4 lg:gap-6">
-            <Link href="/" className="flex items-center space-x-2 md:space-x-3">
+            <Link href="/" aria-label={t("menu.home")} className="flex shrink-0 items-center space-x-2 md:space-x-3">
               <svg
                 width="28"
                 height="25"
                 viewBox="0 0 100 90"
                 xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="Ergo Blockchain logo"
+                aria-hidden="true"
                 className={cn(
                   "transition-all duration-300 md:w-[36px] md:h-[32px]",
                   glitchActive && "ergo-glitch",
@@ -127,9 +124,7 @@ export function Header() {
 
             <LanguageSwitcher />
             
-            {/* <ModeToggle /> */}
-
-            <MobileNav items={mainNavItems} />
+            <MobileNav />
           </div>
         </div>
 

@@ -1,18 +1,10 @@
-import { agentEconomySiteOrigin } from "@/lib/agent-economy/site-origin"
+import { createAgentEconomyProbes, type ProbeResult } from "@/lib/agent-economy/probes"
 import { NextResponse } from "next/server"
 import { historicalPayments } from "@/lib/sage/receipts/historical"
 import { isVerifiedFullSageReceipt, verifiedSageEvidence } from "@/lib/sage/receipts/conformance"
 import { agentEntrypoints, recommendedAgentSummary } from "@/lib/agent-economy/agent-discovery"
 
 type ProofState = "live" | "pending" | "blocked" | "degraded"
-
-interface ProbeResult<T = unknown> {
-  ok: boolean
-  status: number | null
-  ms: number
-  data: T | null
-  error: string | null
-}
 
 interface SageActivityEvent {
   txId?: string
@@ -138,7 +130,7 @@ const PROOF_EXPLORER_SCHEMA_URL = `${CANONICAL_SITE}/agent-economy/proof-explore
 
 export async function GET(req: Request) {
   const started = Date.now()
-  const siteBaseUrl = agentEconomySiteOrigin(req.url)
+  const { siteBaseUrl, fetchResource, probeJson } = createAgentEconomyProbes(req)
 
   const [activityProbe, conformance, mcp, widget, mainnetGate] = await Promise.all([
     probeJson<SageActivityResponse>(`${siteBaseUrl}/api/sage/activity?limit=12`),
@@ -147,7 +139,7 @@ export async function GET(req: Request) {
     probeJson<NpmPackageResponse>(WIDGET_NPM_URL),
     probeJson<MainnetGateResponse>(`${siteBaseUrl}/api/agent-economy/mainnet-gate`),
   ])
-  const evidencePassed = await verifiedSageEvidence(siteBaseUrl, conformance.data)
+  const evidencePassed = await verifiedSageEvidence(siteBaseUrl, conformance.data, fetchResource)
   const activity = activityProbe
   const receiptIds = collectReceiptIds(activity.data, conformance.data)
   const receiptProbes = await Promise.all(
@@ -244,7 +236,7 @@ export async function GET(req: Request) {
 
   return NextResponse.json(body, {
     headers: {
-      "Cache-Control": "s-maxage=60, stale-while-revalidate=120",
+      "Cache-Control": process.env.VERCEL_ENV === "preview" ? "private, no-store" : "s-maxage=60, stale-while-revalidate=120",
       Link: '</agent-economy/proof-explorer.schema.v0.json>; rel="describedby"; type="application/schema+json"',
     },
   })
@@ -544,59 +536,6 @@ function activityToProofs(activity: SageActivityResponse | null): ProofRecord[] 
       ],
     } satisfies ProofRecord
   })
-}
-
-async function probeJson<T>(
-  url: string,
-  opts: { timeoutMs?: number } = {},
-): Promise<ProbeResult<T>> {
-  const started = Date.now()
-  try {
-    const res = await fetch(url, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 4_000),
-    })
-    const text = await res.text()
-    const parsed = parseJsonProbe<T>(text, url)
-    return {
-      ok: res.ok && parsed.error === null,
-      status: res.status,
-      ms: Date.now() - started,
-      data: parsed.data,
-      error: parsed.error ?? (res.ok ? null : `HTTP ${res.status}`),
-    }
-  } catch (error) {
-    return {
-      ok: false,
-      status: null,
-      ms: Date.now() - started,
-      data: null,
-      error: error instanceof Error ? error.message : "probe failed",
-    }
-  }
-}
-
-function parseJsonProbe<T>(text: string, url: string): { data: T | null; error: string | null } {
-  if (!text) return { data: null, error: null }
-
-  try {
-    return { data: JSON.parse(text) as T, error: null }
-  } catch (error) {
-    const path = safePathname(url)
-    const message = error instanceof Error ? error.message : "invalid JSON"
-    return {
-      data: null,
-      error: `Invalid JSON from ${path}: ${message}`,
-    }
-  }
-}
-
-function safePathname(url: string) {
-  try {
-    return new URL(url).pathname
-  } catch {
-    return url.slice(0, 120)
-  }
 }
 
 function publicProbe<T>(probe: ProbeResult<T>) {

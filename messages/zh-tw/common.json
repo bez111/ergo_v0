@@ -377,6 +377,27 @@
     "caveat": "注意"
   },
   "navigation": {
+    "menu": {
+      "start": "入門指南",
+      "explore": "認識 Ergo",
+      "developers": "開發者",
+      "docs": "文件",
+      "ecosystem": "應用程式與生態系",
+      "technology": "Ergo 的運作原理",
+      "learn": "學習中心",
+      "mining": "挖礦",
+      "blog": "部落格",
+      "use": "如何使用 ERG",
+      "developerHub": "開發者指南",
+      "playground": "ErgoScript 試驗場",
+      "tools": "API 與工具",
+      "agents": "代理人經濟",
+      "proofs": "測試網證明",
+      "navLabel": "主要導覽",
+      "toggle": "開啟選單",
+      "close": "關閉選單",
+      "home": "Ergo 首頁"
+    },
     "home": "首頁",
     "build": "構建",
     "playground": "Playground",

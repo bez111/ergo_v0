@@ -372,14 +372,16 @@ def main():
                         if len(sources[value[0]]) < 8:
                             sources[value[0]].add(path)
                 doc.assets.clear()
-                if not args.all_locales and expected_lang != "en":
-                    doc.links.clear()
-                    continue
                 for href in doc.links:
                     value = target(path, href)
                     if not value:
                         continue
                     dest, fragment = value
+                    segments = urlsplit(dest).path.strip("/").split("/")
+                    if len(segments) > 1 and segments[0] in LOCALES and segments[1] in LOCALES:
+                        errors[path].add(f"navigation repeats the locale prefix: {href}")
+                    if not args.all_locales and expected_lang != "en":
+                        continue
                     if language(dest) != "en" and route(dest).startswith("/api/"):
                         errors[path].add(f"localized link to a language-independent API: {href}")
                     if not include(dest):

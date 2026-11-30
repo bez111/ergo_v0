@@ -1,18 +1,10 @@
-import { agentEconomySiteOrigin } from "@/lib/agent-economy/site-origin"
+import { createAgentEconomyProbes, type ProbeResult } from "@/lib/agent-economy/probes"
 import { isVerifiedFullSageReceipt, verifiedSageEvidence } from "@/lib/sage/receipts/conformance"
 import { NextResponse } from "next/server"
 import { agentEntrypoints, recommendedAgentSummary } from "@/lib/agent-economy/agent-discovery"
 import { agentEconomyMainnetGate, type MainnetGateBlocker } from "@/lib/agent-economy/mainnet-gate"
 
 type GateState = "live" | "pending" | "blocked" | "degraded"
-
-interface ProbeResult<T = unknown> {
-  ok: boolean
-  status: number | null
-  ms: number
-  data: T | null
-  error: string | null
-}
 
 interface SageActivityEvent {
   txId?: string
@@ -109,7 +101,7 @@ const SAGE_WIDGET_TARGET_VERSION = "0.3.0"
 
 export async function GET(req: Request) {
   const started = Date.now()
-  const siteBaseUrl = agentEconomySiteOrigin(req.url)
+  const { siteBaseUrl, fetchResource, probeJson, probePage } = createAgentEconomyProbes(req)
 
   const [activity, storage, accord, conformanceEvidence, registry, signer, widgetNpm, mcpFly, mcpDns, mainnetGate, reviewPack, launchKit, proofExplorer, walletAgent, walletAgentPolicy, walletAgentReferenceFlow, walletAgentPolicyPlayground, ergoConnect, economicMcpTools, agentServicePublish, providerOnboarding, agentReputation, agentJobAcceptance, agentJobQuote] = await Promise.all([
     probeJson<SageActivityResponse>(`${siteBaseUrl}/api/sage/activity?limit=8`),
@@ -132,7 +124,7 @@ export async function GET(req: Request) {
     probeJson<{ ok?: boolean; status?: string; type?: string }>(
       `${siteBaseUrl}/api/agent-economy/launch-kit`,
     ),
-    probePage(`${siteBaseUrl}/agent-economy/proofs`),
+    probePage(`${siteBaseUrl}/agent-economy/proofs`, "Agent Economy Proof Explorer"),
     probeJson<{ ok?: boolean; status?: string; type?: string }>(
       `${siteBaseUrl}/api/agent-economy/wallet-agent`,
     ),
@@ -142,7 +134,7 @@ export async function GET(req: Request) {
     probeJson<{ ok?: boolean; type?: string; status?: string }>(
       `${siteBaseUrl}/api/agent-economy/wallet-agent/reference-flow`,
     ),
-    probePage(`${siteBaseUrl}/build/agent-payments/policy-playground`),
+    probePage(`${siteBaseUrl}/build/agent-payments/policy-playground`, "Wallet-Agent Policy Playground"),
     probeJson<{ type?: string; status?: string; security_boundary?: { agents_do_not_hold_private_keys?: boolean } }>(
       `${siteBaseUrl}/.well-known/ergo-connect.json`,
     ),
@@ -167,6 +159,7 @@ export async function GET(req: Request) {
   ])
 
   const latestFullReceipt = await discoverLatestFullReceipt(
+    probeJson,
     siteBaseUrl,
     activity.data,
     conformanceEvidence.data?.receipt_id ?? null,
@@ -181,7 +174,7 @@ export async function GET(req: Request) {
   const remoteMainnetBlockers = (mainnetGate.data as { blockers?: MainnetGateBlocker[] } | null)?.blockers
   const mainnetBlockers = (Array.isArray(remoteMainnetBlockers) ? remoteMainnetBlockers : agentEconomyMainnetGate.blockers)
     .filter((blocker) => blocker.state !== "open")
-  const conformanceEvidencePassed = await verifiedSageEvidence(siteBaseUrl, conformanceEvidence.data)
+  const conformanceEvidencePassed = await verifiedSageEvidence(siteBaseUrl, conformanceEvidence.data, fetchResource)
   const conformanceLevel = conformanceEvidence.data?.achieved_level ?? null
   const conformanceReceiptId = conformanceEvidence.data?.receipt_id ?? null
   const conformanceHref = conformanceEvidence.data?.signed_artifact_url ?? "/evidence/sage/latest-evidence.json"
@@ -635,7 +628,7 @@ export async function GET(req: Request) {
 
   return NextResponse.json(body, {
     headers: {
-      "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
+      "Cache-Control": process.env.VERCEL_ENV === "preview" ? "private, no-store" : "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
     },
   })
 }
@@ -645,6 +638,7 @@ function gate(id: string, label: string, state: GateState, detail: string, href:
 }
 
 async function discoverLatestFullReceipt(
+  probeJson: ReturnType<typeof createAgentEconomyProbes>["probeJson"],
   origin: string,
   activity: SageActivityResponse | null,
   evidenceReceiptId: string | null,
@@ -671,87 +665,6 @@ async function discoverLatestFullReceipt(
   if (full?.data) return full.data
 
   return null
-}
-
-async function probeJson<T>(
-  url: string,
-  opts: { timeoutMs?: number } = {},
-): Promise<ProbeResult<T>> {
-  const started = Date.now()
-  try {
-    const res = await fetch(url, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 4_000),
-    })
-    const text = await res.text()
-    const parsed = parseJsonProbe<T>(text, url)
-    return {
-      ok: res.ok && parsed.error === null,
-      status: res.status,
-      ms: Date.now() - started,
-      data: parsed.data,
-      error: parsed.error ?? (res.ok ? null : `HTTP ${res.status}`),
-    }
-  } catch (error) {
-    return {
-      ok: false,
-      status: null,
-      ms: Date.now() - started,
-      data: null,
-      error: error instanceof Error ? error.message : "probe failed",
-    }
-  }
-}
-
-function parseJsonProbe<T>(text: string, url: string): { data: T | null; error: string | null } {
-  if (!text) return { data: null, error: null }
-
-  try {
-    return { data: JSON.parse(text) as T, error: null }
-  } catch (error) {
-    const path = safePathname(url)
-    const message = error instanceof Error ? error.message : "invalid JSON"
-    return {
-      data: null,
-      error: `Invalid JSON from ${path}: ${message}`,
-    }
-  }
-}
-
-function safePathname(url: string) {
-  try {
-    return new URL(url).pathname
-  } catch {
-    return url.slice(0, 120)
-  }
-}
-
-async function probePage(
-  url: string,
-  opts: { timeoutMs?: number } = {},
-): Promise<ProbeResult<null>> {
-  const started = Date.now()
-  try {
-    const res = await fetch(url, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 4_000),
-    })
-    return {
-      ok: res.ok,
-      status: res.status,
-      ms: Date.now() - started,
-      data: null,
-      error: res.ok ? null : `HTTP ${res.status}`,
-    }
-  } catch (error) {
-    return {
-      ok: false,
-      status: null,
-      ms: Date.now() - started,
-      data: null,
-      error: error instanceof Error ? error.message : "probe failed",
-    }
-  }
 }
 
 function publicProbe<T>(probe: ProbeResult<T>) {

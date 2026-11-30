@@ -169,20 +169,20 @@ async function main() {
   await openAndAssert({
     browser,
     viewport: mobile,
-    name: "mobile hamburger opens and scrolls",
+    name: "mobile menu opens the ErgoScript playground",
     start: "/",
     action: async (page) => {
-      await page.locator('header button:has-text("Toggle menu")').click()
-      await page.waitForTimeout(250)
-      await page.mouse.wheel(0, 900)
-      await page.waitForTimeout(250)
+      await page.getByRole("button", { name: "Open menu", exact: true }).click()
+      const drawer = page.getByRole("dialog")
+      await drawer.getByRole("button", { name: "Developers", exact: true }).click()
+      await drawer.getByRole("link", { name: "ErgoScript playground", exact: true }).click()
     },
     assert: async (page) => {
-      const closeButton = page.locator('button[aria-label*="Close"], button:has-text("×")')
-      const learnLink = page.locator("text=Learn").first()
-      if ((await closeButton.count()) < 1 && (await learnLink.count()) < 1) {
-        throw new Error("mobile drawer did not open or was not scrollable")
-      }
+      await page.waitForURL(url => url.pathname === "/build/playground", {
+        timeout: ASSERTION_TIMEOUT_MS,
+        waitUntil: "domcontentloaded",
+      })
+      await page.getByRole("dialog").waitFor({ state: "hidden", timeout: ASSERTION_TIMEOUT_MS })
     },
   })
 

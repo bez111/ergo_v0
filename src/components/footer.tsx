@@ -1,7 +1,6 @@
 "use client"
 
 import { Link } from "@/i18n/navigation"
-import { useLocalizedPath } from "@/hooks/use-localized-path"
 import { useTranslations } from "next-intl"
 import { Github } from "lucide-react"
 
@@ -63,54 +62,53 @@ interface FooterColumn {
 export function Footer() {
   const portalName = useTranslations("interfaceLabels")
   const t = useTranslations("footer")
-  const localizedPath = useLocalizedPath()
 
   const columns: FooterColumn[] = [
     {
       title: t("platform") || "Platform",
       links: [
-        { label: t("technology") || "Technology", href: localizedPath("technology") },
-        { label: t("useCases") || "Use Cases", href: localizedPath("use") },
-        { label: t("ecosystem") || "Ecosystem", href: localizedPath("ecosystem") },
-        { label: "Ergo Watch", href: localizedPath("ergo-watch") },
-        { label: t("compare") || "Compare", href: localizedPath("compare") },
-        { label: t("wallets") || "Wallets", href: localizedPath("wallet") },
-        { label: t("infographics") || "Infographics", href: localizedPath("infographics") },
+        { label: t("technology") || "Technology", href: "/technology" },
+        { label: t("useCases") || "Use Cases", href: "/use" },
+        { label: t("ecosystem") || "Ecosystem", href: "/ecosystem" },
+        { label: "Ergo Watch", href: "/ergo-watch" },
+        { label: t("compare") || "Compare", href: "/compare" },
+        { label: t("wallets") || "Wallets", href: "/wallet" },
+        { label: t("infographics") || "Infographics", href: "/infographics" },
       ],
     },
     {
       title: t("learnTitle") || "Learn",
       links: [
-        { label: t("startHere") || "Start Here", href: localizedPath("start") },
-        { label: t("documentation") || "Documentation", href: localizedPath("docs") },
-        { label: t("glossary") || "Glossary", href: localizedPath("learn/glossary") },
-        { label: t("faq") || "FAQ", href: localizedPath("faq") },
-        { label: t("playbooks") || "Playbooks", href: localizedPath("playbooks") },
-        { label: t("patterns") || "Dev Patterns", href: localizedPath("patterns") },
+        { label: t("startHere") || "Start Here", href: "/start" },
+        { label: t("documentation") || "Documentation", href: "/docs" },
+        { label: t("glossary") || "Glossary", href: "/learn/glossary" },
+        { label: t("faq") || "FAQ", href: "/faq" },
+        { label: t("playbooks") || "Playbooks", href: "/playbooks" },
+        { label: t("patterns") || "Dev Patterns", href: "/patterns" },
       ],
     },
     {
       title: t("community") || "Community",
       links: [
         { label: t("blog") || "Blog", href: "/blog" },
-        { label: "Hodlers", href: localizedPath("hodlers") },
-        { label: "Miners", href: localizedPath("miners") },
-        { label: "Developers", href: localizedPath("developers") },
+        { label: "Hodlers", href: "/hodlers" },
+        { label: "Miners", href: "/miners" },
+        { label: "Developers", href: "/developers" },
       ],
     },
     {
       title: "Build",
       links: [
-        { label: "Agents", href: localizedPath("agents") },
-        { label: "Agent Economy", href: localizedPath("agent-economy") },
-        { label: "First Receipt", href: localizedPath("agent-economy/first-receipt") },
-        { label: "Publish Service", href: localizedPath("agents/publish") },
-        { label: "Reputation", href: localizedPath("agents/reputation") },
-        { label: "Accept Job", href: localizedPath("jobs/accept") },
-        { label: "Quote Job", href: localizedPath("jobs/quote") },
-        { label: "ErgoConnect", href: localizedPath("build/ergo-connect") },
-        { label: "Demos", href: localizedPath("demos") },
-        { label: t("grants") || "Grants", href: localizedPath("ecosystem/grants") },
+        { label: "Agents", href: "/agents" },
+        { label: "Agent Economy", href: "/agent-economy" },
+        { label: "First Receipt", href: "/agent-economy/first-receipt" },
+        { label: "Publish Service", href: "/agents/publish" },
+        { label: "Reputation", href: "/agents/reputation" },
+        { label: "Accept Job", href: "/jobs/accept" },
+        { label: "Quote Job", href: "/jobs/quote" },
+        { label: "ErgoConnect", href: "/build/ergo-connect" },
+        { label: "Demos", href: "/demos" },
+        { label: t("grants") || "Grants", href: "/ecosystem/grants" },
         { label: "GitHub", href: "https://github.com/ergoplatform", external: true },
       ],
     },
@@ -233,24 +231,24 @@ export function Footer() {
             aria-label="Legal"
             className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-mono md:justify-end"
           >
-            <Link href={localizedPath("legal/privacy")} className="text-gray-500 hover:text-primary transition-colors">
+            <Link href="/legal/privacy" className="text-gray-500 hover:text-primary transition-colors">
               Privacy
             </Link>
             <span className="text-gray-700" aria-hidden="true">·</span>
-            <Link href={localizedPath("legal/terms")} className="text-gray-500 hover:text-primary transition-colors">
+            <Link href="/legal/terms" className="text-gray-500 hover:text-primary transition-colors">
               Terms
             </Link>
             <span className="text-gray-700" aria-hidden="true">·</span>
-            <Link href={localizedPath("legal/risk")} className="text-gray-500 hover:text-primary transition-colors">
+            <Link href="/legal/risk" className="text-gray-500 hover:text-primary transition-colors">
               Risk
             </Link>
             <span className="text-gray-700" aria-hidden="true">·</span>
-            <Link href={localizedPath("legal/security")} className="text-gray-500 hover:text-primary transition-colors">
+            <Link href="/legal/security" className="text-gray-500 hover:text-primary transition-colors">
               Security
             </Link>
             <span className="text-gray-700" aria-hidden="true">·</span>
             <Link
-              href={localizedPath("legal/official-domains")}
+              href="/legal/official-domains"
               className="text-gray-500 hover:text-primary transition-colors"
             >
               Official Domains

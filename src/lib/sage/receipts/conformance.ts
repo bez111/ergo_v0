@@ -200,14 +200,18 @@ interface PublishedEvidence {
 }
 
 /** The index links to a signed artifact. Its copied signature belongs to that artifact. */
-export async function verifiedSageEvidence(origin: string, index: PublishedEvidence | null): Promise<boolean> {
+export async function verifiedSageEvidence(
+  origin: string,
+  index: PublishedEvidence | null,
+  fetchEvidence: (url: URL, init: { signal: AbortSignal }) => Promise<Response> = fetch,
+): Promise<boolean> {
   if (index?.status !== "passed" || index.achieved_level !== "L1" || !index.ready_for_registry ||
       !index.receipt_id || !index.signed_artifact_url) return false
   try {
     const file = new URL(index.signed_artifact_url)
     if (file.origin !== "https://www.ergoblockchain.org" ||
         !/^\/evidence\/sage\/conformance-l1-[\w-]+\.signed\.json$/.test(file.pathname)) return false
-    const res = await fetch(new URL(file.pathname, origin), { signal: AbortSignal.timeout(3500) })
+    const res = await fetchEvidence(new URL(file.pathname, origin), { signal: AbortSignal.timeout(3500) })
     if (!res.ok) return false
     const artifact = await res.json()
     return artifact.type === "sage.conformance_result.v0" && artifact.status === "passed" &&

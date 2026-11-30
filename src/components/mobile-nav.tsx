@@ -1,141 +1,68 @@
 "use client"
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import * as React from "react"
-import { Link } from "@/i18n/navigation"
-import { usePathname } from "next/navigation"
-import { cn } from "@/lib/utils"
+import { useState } from "react"
+import { Menu, Wallet } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { Link, usePathname } from "@/i18n/navigation"
+import { isNavigationPath, mainNavItems } from "@/lib/navigation-data"
+import { cn } from "@/lib/utils"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu } from "lucide-react"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 
-interface MobileNavProps {
-  items: {
-    title: string
-    href?: string
-    description?: string
-    disabled?: boolean
-    children?: {
-      title: string
-      href: string
-      description?: string
-    }[]
-  }[]
-}
+const row = "flex min-h-12 w-full items-center rounded-md px-3 py-3 text-left text-lg font-medium leading-snug text-neutral-100 focus-visible:outline-2 focus-visible:outline-orange-400"
 
-export function MobileNav({ items }: MobileNavProps) {
-  const [open, setOpen] = React.useState(false)
+export function MobileNav() {
+  const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const t = useTranslations("navigation")
-
-  // Function to get translated navigation title
-  const getNavTitle = (title: string) => {
-    // Hardcode "Start Here" to avoid localization issues
-    if (title === "Start Here") {
-      return "Start Here"
-    }
-    if (title === "Agents") {
-      return "Agents"
-    }
-    if (title === "First Receipt" || title === "First Receipt Flow") {
-      return title
-    }
-    if (title === "ErgoConnect") {
-      return "ErgoConnect"
-    }
-    if (title === "Publish Service") {
-      return "Publish Service"
-    }
-    if (title === "Reputation Graph") {
-      return "Reputation Graph"
-    }
-    if (title === "Accept Job") {
-      return "Accept Job"
-    }
-    if (title === "Quote Job") {
-      return "Quote Job"
-    }
-    
-    const titleKey = title.toLowerCase()
-    
-    try {
-      return t(titleKey) || title
-    } catch (error) {
-      // Fallback to original title if translation fails
-      return title
-    }
-  }
+  const close = () => setOpen(false)
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden">
-          <Menu className="h-6 w-6" />
-          <span className="sr-only">Toggle menu</span>
+        <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t("menu.toggle")}>
+          <Menu className="size-6" aria-hidden="true" />
         </Button>
       </SheetTrigger>
-      <SheetContent
-        side="right"
-        className="flex h-[100dvh] max-h-[100dvh] w-[min(92vw,26rem)] flex-col overflow-hidden border-l border-orange-500/20 bg-black/95 px-0 pb-0 pt-0 text-white backdrop-blur-xl sm:max-w-sm"
-        aria-label="Mobile navigation menu"
+      <SheetContent side="right" closeLabel={t("menu.close")} aria-describedby={undefined}
+        className="flex h-dvh max-h-dvh w-[min(92vw,24rem)] flex-col gap-0 overflow-hidden border-l border-white/15 bg-neutral-950 p-0 text-white"
       >
-        <div className="shrink-0 border-b border-white/10 bg-black/80 px-6 pb-4 pt-[calc(1.25rem+env(safe-area-inset-top))]">
-          <Link href="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Go to homepage">
-            <span className="font-bold text-xl text-[hsl(30,98%,50%)]">ERGO</span>
+        <div className="border-b border-white/10 px-6 pb-4 pt-[calc(1.25rem+env(safe-area-inset-top))]">
+          <SheetTitle className="sr-only">{t("menu.navLabel")}</SheetTitle>
+          <Link href="/" aria-label={t("menu.home")} onClick={close} className="text-xl font-bold tracking-tight text-orange-400">ERGO</Link>
+        </div>
+        <nav aria-label={t("menu.navLabel")} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+          <Accordion type="single" collapsible>
+            {mainNavItems.map(item => "children" in item ? (
+              <AccordionItem key={item.label} value={item.label} className="border-white/10">
+                <AccordionTrigger className={cn(row, "hover:no-underline data-[state=open]:text-orange-300",
+                  item.children.some(link => isNavigationPath(pathname, link.href)) && "text-orange-300")}>
+                  {t("menu." + item.label)}
+                </AccordionTrigger>
+                <AccordionContent className="pb-2">
+                  {item.children.map(({ label, href, icon: Icon }) => (
+                    <Link key={href} href={href} onClick={close} aria-current={pathname === href ? "page" : undefined}
+                      className="flex min-h-11 items-center gap-3 rounded-lg px-4 py-2 text-sm text-neutral-300 hover:bg-white/[.07] hover:text-white focus-visible:outline-2 focus-visible:outline-orange-400 aria-[current=page]:text-orange-300">
+                      <Icon className="size-4 shrink-0 text-neutral-400" aria-hidden="true" />
+                      {t("menu." + label)}
+                    </Link>
+                  ))}
+                </AccordionContent>
+              </AccordionItem>
+            ) : (
+              <div key={item.label} className="border-b border-white/10">
+                <Link href={item.href} onClick={close} aria-current={pathname === item.href ? "page" : undefined}
+                  className={cn(row, isNavigationPath(pathname, item.href) && "text-orange-300")}>{t("menu." + item.label)}</Link>
+              </div>
+            ))}
+          </Accordion>
+        </nav>
+        <div className="border-t border-white/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <Link href="/wallet" onClick={close} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-orange-400 px-4 py-2 font-semibold text-black hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
+            <Wallet className="size-4" aria-hidden="true" />{t("getWallet")}
           </Link>
         </div>
-        <nav
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 [scrollbar-color:rgba(249,115,22,0.55)_transparent] [scrollbar-width:thin] [-webkit-overflow-scrolling:touch]"
-          role="navigation"
-          aria-label="Main navigation"
-        >
-          <div className="flex flex-col space-y-3">
-            {items.map((item) =>
-              item.children ? (
-                <Accordion key={item.title} type="single" collapsible className="w-full">
-                  <AccordionItem value={item.title} className="border-b-0">
-                    <AccordionTrigger className="min-h-[46px] max-w-full rounded-md border border-white/8 bg-white/[0.025] px-3 py-3 text-left text-base leading-snug no-underline hover:no-underline data-[state=open]:border-orange-500/30 data-[state=open]:bg-orange-500/10 data-[state=open]:text-orange-200">
-                      {getNavTitle(item.title)}
-                    </AccordionTrigger>
-                    <AccordionContent className="pb-1 pt-2">
-                      <div className="flex flex-col space-y-1 pl-2">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                              "flex min-h-[42px] max-w-full items-center rounded-md border border-transparent px-3 py-2.5 text-sm leading-snug transition-colors hover:border-orange-500/20 hover:bg-orange-500/10 hover:text-orange-100",
-                              pathname === child.href ? "border-orange-500/25 bg-orange-500/10 text-orange-100" : "text-foreground/65",
-                            )}
-                          >
-                            {getNavTitle(child.title)}
-                          </Link>
-                        ))}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              ) : (
-                <Link
-                  key={item.title}
-                  href={item.href || "#"}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "flex min-h-[46px] max-w-full items-center rounded-md border border-white/8 bg-white/[0.025] px-3 py-3 text-base leading-snug transition-colors hover:border-orange-500/20 hover:bg-orange-500/10 hover:text-orange-100",
-                    pathname === item.href ? "border-orange-500/25 bg-orange-500/10 text-orange-100" : "text-foreground/70",
-                    item.disabled && "opacity-50 pointer-events-none",
-                  )}
-                >
-                  {getNavTitle(item.title)}
-                </Link>
-              ),
-            )}
-          </div>
-        </nav>
       </SheetContent>
     </Sheet>
   )

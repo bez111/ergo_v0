@@ -1,33 +1,50 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Critical Smoke Paths', () => {
-  test('homepage loads with primary navigation and footer', async ({ page, isMobile }) => {
+  test('header offers four entry points and compact task menus', async ({ page, isMobile }) => {
     await page.goto('/')
-
     await expect(page.locator('h1')).toBeVisible()
     await expect(page.locator('footer')).toBeVisible()
 
-    if (isMobile) {
-      const toggle = page.getByRole('button', { name: 'Toggle menu' })
-      await toggle.click()
-      const menu = page.getByRole('navigation', { name: 'Main navigation', exact: true })
-      for (const label of ['Proof', 'Build', 'Use', 'Technology', 'Learn']) {
-        await expect(menu.getByRole('button', { name: label, exact: true })).toBeVisible()
-      }
-      await menu.getByRole('button', { name: 'Proof', exact: true }).click()
-      const receipt = menu.getByRole('link', { name: 'First Receipt', exact: true })
-      await expect(receipt).toBeVisible()
-      await expect(receipt).toHaveAttribute('href', '/agent-economy/first-receipt')
-      await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).tap()
-      await expect(menu).toBeHidden()
-      await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-      return
-    }
+    const toggle = page.getByRole('button', { name: 'Open menu', exact: true })
+    if (isMobile) await toggle.click()
+    const nav = page.getByRole('navigation', { name: 'Main navigation', exact: true })
+    const explore = nav.getByRole('button', { name: 'Explore Ergo' })
+    const developers = nav.getByRole('button', { name: 'Developers' })
+    await expect(nav.getByRole('link', { name: 'Get started' })).toHaveAttribute('href', '/start')
+    await expect(nav.getByRole('link', { name: 'Docs', exact: true })).toHaveAttribute('href', '/docs')
+    await expect(nav.getByRole('button')).toHaveCount(2)
 
-    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
-    for (const label of ['Proof', 'Build', 'Use', 'Technology', 'Learn', 'Docs', 'Blog']) {
-      await expect(page.getByRole('banner').getByText(label, { exact: true })).toBeVisible()
+    await explore.click()
+    await expect(nav.getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute('href', '/blog')
+    await developers.click()
+    await expect(explore).toHaveAttribute('aria-expanded', 'false')
+    await expect(nav.getByRole('link', { name: 'Testnet proofs' })).toHaveAttribute('href', '/agent-economy/proofs')
+    await expect(nav.getByRole('link', { name: 'ErgoScript playground' })).toHaveAttribute('href', '/build/playground')
+
+    if (isMobile) {
+      await page.getByRole('dialog').getByRole('button', { name: 'Close menu' }).click()
+      await expect(toggle).toBeFocused()
+    } else {
+      await developers.focus()
+      await page.keyboard.press('ArrowDown')
+      await expect(nav.getByRole('link', { name: 'Developer guides' })).toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect(developers).toBeFocused()
+      await expect(developers).toHaveAttribute('aria-expanded', 'false')
     }
+  })
+
+  test('Russian introduction and footer links keep a single locale prefix', async ({ page }) => {
+    await page.goto('/ru/start/introduction')
+
+    const footer = page.getByRole('contentinfo')
+    await expect(footer.locator('a[href="/ru/agent-economy/first-receipt"]')).toHaveCount(1)
+    const main = page.getByRole('main')
+    for (const slug of ['eutxo-model', 'secure-pow', 'storage-rent', 'privacy-features']) {
+      await expect(main.locator(`a[href="/ru/technology/${slug}"]`).first()).toBeAttached()
+    }
+    await expect(page.locator('a[href^="/ru/ru/"]')).toHaveCount(0)
   })
 
   test('blog exposes the Agent Economy Manifesto as the featured article', async ({ page }) => {

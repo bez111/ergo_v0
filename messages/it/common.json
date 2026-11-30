@@ -377,6 +377,27 @@
     "caveat": "Avvertenza"
   },
   "navigation": {
+    "menu": {
+      "start": "Primi passi",
+      "explore": "Scopri Ergo",
+      "developers": "Sviluppatori",
+      "docs": "Documentazione",
+      "ecosystem": "App ed ecosistema",
+      "technology": "Come funziona Ergo",
+      "learn": "Risorse per imparare",
+      "mining": "Mining",
+      "blog": "Blog",
+      "use": "Come usare ERG",
+      "developerHub": "Guide per sviluppatori",
+      "playground": "Laboratorio ErgoScript",
+      "tools": "API e strumenti",
+      "agents": "Economia degli agenti",
+      "proofs": "Prove sulla testnet",
+      "navLabel": "Navigazione principale",
+      "toggle": "Apri il menu",
+      "close": "Chiudi il menu",
+      "home": "Home di Ergo"
+    },
     "home": "Home",
     "build": "Costruisci",
     "playground": "Playground",

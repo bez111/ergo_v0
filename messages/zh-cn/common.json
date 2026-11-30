@@ -377,6 +377,27 @@
     "caveat": "注意"
   },
   "navigation": {
+    "menu": {
+      "start": "入门指南",
+      "explore": "了解 Ergo",
+      "developers": "开发者",
+      "docs": "文档",
+      "ecosystem": "应用与生态",
+      "technology": "Ergo 的工作原理",
+      "learn": "学习中心",
+      "mining": "挖矿",
+      "blog": "博客",
+      "use": "如何使用 ERG",
+      "developerHub": "开发者指南",
+      "playground": "ErgoScript 试验场",
+      "tools": "API 与工具",
+      "agents": "智能体经济",
+      "proofs": "测试网证明",
+      "navLabel": "主导航",
+      "toggle": "打开菜单",
+      "close": "关闭菜单",
+      "home": "Ergo 首页"
+    },
     "home": "首页",
     "build": "构建",
     "playground": "Playground",

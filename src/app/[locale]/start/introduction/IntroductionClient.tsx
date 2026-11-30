@@ -3,7 +3,6 @@
 /* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
 
 import { Link } from "@/i18n/navigation"
-import { useLocalizedPath } from "@/hooks/use-localized-path"
 import { useTranslations } from "next-intl"
 import dynamic from "next/dynamic"
 // Removed framer-motion animations
@@ -56,7 +55,6 @@ import { FinalCTASimple } from "@/components/home/final-cta-simple"
 // Removed animation-related imports
 
 export default function IntroductionClient() {
-  const localizedPath = useLocalizedPath()
   const t = useTranslations('startIntroduction')
   const isoDate = new Date().toISOString().slice(0, 10)
 
@@ -226,10 +224,10 @@ export default function IntroductionClient() {
               </p>
               <p className="text-gray-300 leading-relaxed mb-8">
                 Its mission is to provide tools for decentralized and accessible financial systems — empowering people with economic freedom without intermediaries. Learn about the
-                <Link href={localizedPath("technology/eutxo-model")} className="underline hover:opacity-80 ml-1">{t("introduction.whatIsErgo.eutxoLink")}</Link>,
-                <Link href={localizedPath("technology/secure-pow")} className="underline hover:opacity-80 ml-1">{t("introduction.whatIsErgo.powLink")}</Link>,
-                <Link href={localizedPath("technology/storage-rent")} className="underline hover:opacity-80 ml-1">{t("introduction.whatIsErgo.storageRentLink")}</Link>, and
-                <Link href={localizedPath("technology/privacy-features")} className="underline hover:opacity-80 ml-1">{t("introduction.whatIsErgo.privacyLink")}</Link>.
+                <Link href="/technology/eutxo-model" className="underline hover:opacity-80 ml-1">{t("introduction.whatIsErgo.eutxoLink")}</Link>,
+                <Link href="/technology/secure-pow" className="underline hover:opacity-80 ml-1">{t("introduction.whatIsErgo.powLink")}</Link>,
+                <Link href="/technology/storage-rent" className="underline hover:opacity-80 ml-1">{t("introduction.whatIsErgo.storageRentLink")}</Link>, and
+                <Link href="/technology/privacy-features" className="underline hover:opacity-80 ml-1">{t("introduction.whatIsErgo.privacyLink")}</Link>.
               </p>
               {/* Why Ergo (keywords) */}
               <div className="mb-6">
