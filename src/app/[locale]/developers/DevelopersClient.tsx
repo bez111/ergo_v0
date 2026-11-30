@@ -76,7 +76,7 @@ const sdkUrls = [
   { url: "https://fleet-sdk.github.io/docs/", github: "https://github.com/fleet-sdk/fleet", recommended: true },
   { url: "https://github.com/ergoplatform/ergo-appkit", github: "https://github.com/ergoplatform/ergo-appkit" },
   { url: "https://github.com/ergoplatform/sigma-rust", github: "https://github.com/ergoplatform/sigma-rust" },
-  { url: "https://github.com/ergo-pad/ergpy", github: "https://github.com/ergo-pad/ergpy" },
+  { url: "https://docs.ergoplatform.com/dev/lang/python/", github: "https://github.com/mgpai22/ergpy" },
 ]
 
 // Agent Economy links (href/icon only — text comes from t())
@@ -590,7 +590,7 @@ export function DevelopersClient() {
               </a>
 
               <a
-                href="https://marketplace.visualstudio.com/items?itemName=ErgoPlatform.ergoscript"
+                href="https://github.com/GuapSwap/vscode-ergoscript-language-support"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-black/80 border border-white/10 rounded-3xl p-6 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
