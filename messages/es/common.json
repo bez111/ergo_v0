@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Portal de la comunidad Ergo",
+    "filters": "Filtros",
+    "type": "Tipo",
+    "language": "Idioma",
+    "all": "Todos",
+    "popular": "Búsquedas populares",
+    "recent": "Búsquedas recientes",
+    "clear": "Borrar historial",
+    "matches": "Coincidencias",
+    "details": "Detalles",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "reset": "Restablecer vista"
+  },
   "common": {
     "loading": "Cargando...",
     "error": "Error",

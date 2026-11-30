@@ -4,11 +4,11 @@
   "name": "Sage",
   "protocol": "accord",
   "version": "v0",
-  "status": "conformance_l1_signed_testnet",
+  "status": "awaiting_current_signed_testnet_evidence",
   "posture": {
     "network": "ergo_testnet",
     "mainnet_ready": false,
-    "claim": "Sage is a hosted testnet proof surface. Signed Accord L1 evidence is public, but mainnet readiness remains audit-gated."
+    "claim": "Sage is a hosted testnet proof surface. The May 2026 L1 attestation is historical. A current signed run must reference a complete new receipt."
   },
   "endpoints": {
     "accord_402": "https://www.ergoblockchain.org/api/sage/accord",
@@ -21,11 +21,14 @@
     "ergo"
   ],
   "evidence": {
-    "latest_full_receipt_id": "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
+    "latest_full_receipt_id": null,
+    "archived_receipt_id": "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
     "receipt_bundle": "https://www.ergoblockchain.org/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
     "conformance": {
-      "level": "L1",
-      "status": "passed",
+      "level": null,
+      "status": "awaiting_current_evidence",
+      "historical_level": "L1",
+      "historical_status": "passed",
       "signed_artifact": "https://www.ergoblockchain.org/evidence/sage/conformance-l1-2026-05-21.signed.json",
       "provider_signing_key": "https://www.ergoblockchain.org/evidence/sage/provider-signing-key.json"
     },

@@ -12,7 +12,9 @@ import { ModeToggle } from "@/components/mode-toggle"
 import { useState, useEffect } from "react"
 import { useTranslations } from "next-intl"
 import { mainNavItems } from "@/lib/navigation-data"
-import DocsSearchModal from "./DocsSearchModal";
+import dynamic from "next/dynamic";
+
+const DocsSearchModal = dynamic(() => import("./DocsSearchModal"), { ssr: false });
 import LanguageSwitcher from "./language-switcher";
 import { CyberButton } from "@/components/animations/cyber-button"
 
@@ -135,7 +137,7 @@ export function Header() {
         {/* With rgba(0,0,0,0.2) this scanline not visible */}
         {/* <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.2)_50%,transparent_100%)] bg-size-[100%_4px] animate-scanline pointer-events-none"></div> */}
       </header>
-      <DocsSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && <DocsSearchModal open onClose={() => setSearchOpen(false)} />}
     </>
   )
 }

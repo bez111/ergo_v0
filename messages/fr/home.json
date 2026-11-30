@@ -1,5 +1,28 @@
 {
   "hero": {
+    "network": {
+      "live": "En direct",
+      "height": "Hauteur de bloc",
+      "txIndex": "Dernier index de transaction",
+      "hash": "Taux de hachage",
+      "supply": "En circulation",
+      "max": "sur {supply} au maximum",
+      "age": "Âge du réseau",
+      "days": "{days} jours",
+      "since": "depuis le lancement"
+    },
+    "portal": {
+      "headline": "Là où le travail autonome est rémunéré, vérifié et réglé.",
+      "intro": "Ergo est une blockchain à preuve de travail. Choisissez un portefeuille, développez avec ErgoScript ou vérifiez un reçu de paiement sur le réseau de test.",
+      "start": "Premiers pas",
+      "develop": "Guides de développement",
+      "receipt": "Vérifier un reçu de test",
+      "status": "Preuve en direct",
+      "full": "Archive des reçus",
+      "settled": "Réglé",
+      "audit": "En attente d’audit",
+      "summary": "État des preuves"
+    },
     "gates": {
       "label": "Contrôles réussis",
       "unavailable": "État indisponible"

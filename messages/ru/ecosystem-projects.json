@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "Некастодиальная децентрализованная биржа (DEX) для Ergo и Cardano, обеспечивающая AMM и торговлю по книге ордеров в обеих экосистемах.",
+      "description": "Историческая инфраструктура DEX в Ergo. Прежний домен ergodex.io теперь ведёт на Crux Finance. История проекта описана в ErgoDocs.",
+      "longDescription": "Историческая инфраструктура DEX в Ergo. Прежний домен ergodex.io теперь ведёт на Crux Finance. История проекта описана в ErgoDocs.",
       "features": [
-        "Кросс-чейн DEX для Ergo & Cardano",
-        "Некастодиальная торговля",
-        "Модели AMM и книги ордеров",
-        "Предоставление ликвидности для экосистем ERG и ADA"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

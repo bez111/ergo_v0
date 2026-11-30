@@ -1,8 +1,5 @@
 import "server-only"
-import fs from "node:fs/promises"
-import path from "node:path"
 import { Link } from "@/i18n/navigation"
-import matter from "gray-matter"
 import { remark } from "remark"
 import remarkGfm from "remark-gfm"
 import remarkHtml from "remark-html"
@@ -16,80 +13,10 @@ import { StickyTOC } from "@/components/blog/sticky-toc"
 import { ShareInline } from "@/components/blog/share-inline"
 import { ShareCTA } from "@/components/blog/share-cta"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
-import { siteConfig } from "@/config/site-config"
 
-/**
- * Front-matter shape we expect from articles in src/content/blog/<slug>.md.
- * Anything missing falls back to a sensible default — fields are tolerant
- * because the markdown drafts come from outside the codebase.
- */
-export interface ArticleFrontMatter {
-  title?: string
-  slug?: string
-  seo_title?: string
-  meta_description?: string
-  excerpt?: string
-  author?: string
-  date_published?: string
-  date_modified?: string
-  status?: string
-  tags?: string[]
-  target_keywords?: string[]
-}
-
-const CONTENT_DIR = path.join(process.cwd(), "src", "content", "blog")
-const ORIGIN = siteConfig.siteUrl
-
-/**
- * Resolve the markdown source for a post in the user's locale.
- *
- *   src/content/blog/<locale>/<slug>.md  ← preferred
- *   src/content/blog/<slug>.md           ← English fallback
- *
- * Translated files preserve the original frontmatter shape; only the
- * `title` / `excerpt` / `meta_description` and body text get localized.
- * Code blocks, URLs, technical terms (Reserve / Note / Tracker / etc.)
- * stay verbatim per the translation script.
- */
-async function loadArticle(slug: string, locale = "en") {
-  const localized = path.join(CONTENT_DIR, locale, `${slug}.md`)
-  const fallback = path.join(CONTENT_DIR, `${slug}.md`)
-  const fallbackArticle = await readArticleFile(fallback)
-
-  if (locale === "en" || !(await fileExists(localized))) {
-    return fallbackArticle
-  }
-
-  const localizedArticle = await readArticleFile(localized)
-  if (articleTimestamp(fallbackArticle.frontMatter) > articleTimestamp(localizedArticle.frontMatter)) {
-    return fallbackArticle
-  }
-
-  return localizedArticle
-}
-
-async function readArticleFile(filePath: string) {
-  const raw = await fs.readFile(filePath, "utf-8")
-  const { data, content } = matter(raw)
-  return { frontMatter: data as ArticleFrontMatter, body: content }
-}
-
-function articleTimestamp(frontMatter: ArticleFrontMatter): number {
-  const raw = frontMatter.date_modified ?? frontMatter.date_published
-  if (!raw) return 0
-
-  const parsed = Date.parse(raw)
-  return Number.isFinite(parsed) ? parsed : 0
-}
-
-async function fileExists(filePath: string): Promise<boolean> {
-  try {
-    await fs.access(filePath)
-    return true
-  } catch {
-    return false
-  }
-}
+import { loadArticle, type ArticleFrontMatter } from "./markdown-article"
+import { getCanonicalUrl } from "@/lib/seo/metadata"
+export type { ArticleFrontMatter } from "./markdown-article"
 
 /**
  * Pull the FAQ section out of the markdown body so we can render it as an
@@ -272,7 +199,8 @@ export async function MarkdownBlogPost({
   article,
   trusted = true,
 }: MarkdownBlogPostProps) {
-  const { frontMatter, body } = article ?? await loadArticle(slug, locale)
+  const resolved = article ? { ...article, locale: "en" } : await loadArticle(slug, locale)
+  const { frontMatter, body } = resolved
   const cleaned = stripLeadingH1(stripAuthoringMeta(body))
   const { faq, bodyWithoutFaq } = extractFaq(cleaned)
   const { tldr, bodyWithoutTldr } = extractTldr(bodyWithoutFaq)
@@ -280,7 +208,8 @@ export async function MarkdownBlogPost({
   // TOC reflects the post-extraction body (no TL;DR / FAQ in it).
   const tocItems = buildToc(bodyWithoutTldr)
 
-  const canonical = `${ORIGIN}/blog/${slug}`
+  const articlePath = `${resolved.locale === "en" ? "" : "/" + resolved.locale}/blog/${slug}`
+  const canonical = getCanonicalUrl(`/blog/${slug}`, resolved.locale)
   const title = frontMatter.title ?? slug
   const description = frontMatter.meta_description ?? frontMatter.excerpt ?? ""
   const datePublished = frontMatter.date_published
@@ -295,7 +224,7 @@ export async function MarkdownBlogPost({
       ],
       false
     ),
-    createTechArticleSchema(`/blog/${slug}`, {
+    createTechArticleSchema(articlePath, {
       headline: title,
       description,
       image: cover,
@@ -313,7 +242,7 @@ export async function MarkdownBlogPost({
       {renderSchemaScripts(schemas)}
       {tocItems.length > 0 && <StickyTOC items={tocItems} />}
 
-      <div className="container mx-auto px-4 py-12">
+      <div lang={resolved.locale} className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">
           <Breadcrumbs
             items={[

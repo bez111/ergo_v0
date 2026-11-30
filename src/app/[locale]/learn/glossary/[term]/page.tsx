@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site-config"
 import { glossaryTerms, getTermBySlug } from "@/data/glossary"
 import { getLocalizedGlossaryTerm, type GlossaryTermsTranslations } from "@/data/glossary-i18n"
 import { GlossaryTermClient } from "./GlossaryTermClient"
-import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { selectPrebuildParams } from "@/lib/build-surface"
 
@@ -39,7 +39,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const origin = siteConfig.siteUrl
   const path = `/learn/glossary/${term.slug}`
-  const url = getCanonicalUrl(path, params.locale)
+  const contentLocale = term === baseTerm ? "en" : params.locale
+  const url = getCanonicalUrl(path, contentLocale)
   const title = term.seoTitle || `What is ${term.term}? | Ergo Glossary`
   const description = term.seoDescription || term.shortDefinition
 
@@ -47,7 +48,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title,
     description,
     keywords: term.keywords,
-    alternates: getAlternates(path, params.locale),
+    alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
@@ -55,7 +56,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title,
       description,
       images: [{ url: `${origin}/og/glossary.jpg`, width: 1200, height: 630, alt: `${term.term} - Ergo Glossary` }],
-      locale: getOgLocale(params.locale),
+      locale: getOgLocale(contentLocale),
     },
     twitter: {
       card: "summary_large_image",

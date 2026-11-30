@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "网络快照",
+      "recorded": "数据记录日期",
       "title": "实时网络",
       "titleHighlight": "健康状况",
       "subtitle": "稳定的基础层 = 可靠的智能合约",

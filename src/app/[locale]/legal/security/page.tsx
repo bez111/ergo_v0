@@ -28,7 +28,7 @@ export default function SecurityPage() {
           <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">Legal</p>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Security &amp; Responsible Disclosure</h1>
           <p className="text-neutral-400 text-sm">For reporting security vulnerabilities</p>
-          <p className="text-neutral-500 text-xs mt-3">
+          <p className="text-neutral-400 text-xs mt-3">
             <span className="font-mono">Last reviewed:</span> {LAST_REVIEWED}
           </p>
         </header>
@@ -39,18 +39,18 @@ export default function SecurityPage() {
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>
                 <strong>Email:</strong>{" "}
-                <a href={`mailto:${SECURITY_EMAIL}`} className="text-orange-400 hover:underline">{SECURITY_EMAIL}</a>
+                <a href={`mailto:${SECURITY_EMAIL}`} className="text-orange-400 underline underline-offset-2">{SECURITY_EMAIL}</a>
               </li>
               <li>
                 <strong>GitHub Security Advisory:</strong>{" "}
-                <a href="https://github.com/ergoplatform/ergo/security/advisories/new" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/ergoplatform/ergo/security/advisories/new" className="text-orange-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">
                   Open advisory
                 </a>{" "}
                 (preferred for protocol-level issues)
               </li>
               <li>
                 <strong>security.txt:</strong>{" "}
-                <a href="/.well-known/security.txt" className="text-orange-400 hover:underline">/.well-known/security.txt</a>
+                <a href="/.well-known/security.txt" className="text-orange-400 underline underline-offset-2">/.well-known/security.txt</a>
               </li>
             </ul>
           </section>
@@ -60,7 +60,7 @@ export default function SecurityPage() {
             <p>Reports are welcome for issues affecting:</p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li><code className="text-orange-300">ergoblockchain.org</code> — this website</li>
-              <li>Ergo node and protocol (<a href="https://github.com/ergoplatform/ergo" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">github.com/ergoplatform/ergo</a>)</li>
+              <li>Ergo node and protocol (<a href="https://github.com/ergoplatform/ergo" className="text-orange-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">github.com/ergoplatform/ergo</a>)</li>
               <li>Official Ergo SDKs (Fleet SDK, Sigma Rust, AppKit)</li>
               <li>Official wallets and bridges</li>
             </ul>
@@ -113,7 +113,7 @@ export default function SecurityPage() {
             <h2 className="text-2xl font-bold text-white mt-8 mb-3">Acknowledgments</h2>
             <p>
               Security researchers who follow this policy are credited (with consent) on{" "}
-              <a href="https://github.com/ergoplatform/ergo/security/advisories" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/ergoplatform/ergo/security/advisories" className="text-orange-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">
                 Ergo&apos;s GitHub Security Advisories page
               </a>.
             </p>

@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+import { getAlternates, getOgLocale } from "@/lib/seo/metadata"
 import type { Metadata } from 'next'
 import { DevelopersClient } from './DevelopersClient'
 import {
@@ -103,8 +105,13 @@ const FAQ_ITEMS = [
 ]
 
 // Metadata
-export async function generateMetadata(): Promise<Metadata> {
-  return createHubMetadata(SEO.path, SEO.title, SEO.description, SEO.ogImage, SEO.keywords)
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "developersPage.seo" })
+  const metadata = createHubMetadata(SEO.path, t("title"), t("description"), SEO.ogImage, t.raw("keywords"))
+  const alternates = getAlternates(SEO.path, locale)
+  return { ...metadata, title: { absolute: t("title") }, alternates,
+    openGraph: { ...metadata.openGraph, url: alternates.canonical, locale: getOgLocale(locale) } }
 }
 
 // Page Component

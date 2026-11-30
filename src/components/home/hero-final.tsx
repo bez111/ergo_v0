@@ -11,35 +11,32 @@ import {
   ReceiptText,
   Radio,
 } from "lucide-react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
+import { useAnalytics } from "@/hooks/use-analytics"
 import { LiveGateCount } from "@/components/home/live-gate-count"
 import { GlitchText } from "@/components/animations/glitch-text"
 
 const LATEST_FULL_RECEIPT_ID = "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
 
 export function HeroFinal() {
-  const locale = useLocale()
   const t = useTranslations("hero.gates")
-  const ru = locale === "ru"
-  const staticHeadline = ru
-    ? "Где автономная работа оплачивается, доказывается и закрывается."
-    : "Where autonomous work gets paid, proven, and settled."
-  const subtitle = ru
-    ? "Автономным агентам нужны не только платежи: им нужны программируемый кредит, принятие работы по условиям, проверяемые receipts, политика кошелька и нейтральный расчёт на PoW/eUTXO."
-    : "Autonomous agents need more than payments: programmable credit, task-conditioned acceptance, verifiable receipts, wallet policy, and neutral PoW/eUTXO settlement."
+  const { sendEvent } = useAnalytics()
+  const portal = useTranslations("hero.portal")
+  const staticHeadline = portal("headline")
+  const subtitle = portal("intro")
   const typedHeadline = useTypewriterLoop(staticHeadline)
 
   const proofStrip = [
     {
       icon: Radio,
-      label: "Live proof",
+      label: portal("status"),
       value: "testnet",
       href: "/agent-economy/live",
     },
     {
       icon: ReceiptText,
-      label: "Full receipt",
-      value: "settled",
+      label: portal("full"),
+      value: portal("settled"),
       href: `/r/sage/${LATEST_FULL_RECEIPT_ID}`,
     },
     {
@@ -51,7 +48,7 @@ export function HeroFinal() {
     {
       icon: LockKeyhole,
       label: "Mainnet",
-      value: "audit-gated",
+      value: portal("audit"),
       href: "/agent-economy/live#mainnet-gate",
     },
   ]
@@ -113,28 +110,33 @@ export function HeroFinal() {
             </p>
           </div>
 
-          <div className="mx-auto mt-8 flex w-full max-w-3xl flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <div className="mx-auto mt-8 flex w-full max-w-5xl flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
-              href="/agent-economy/live"
+              href="/start"
+              onClick={() => sendEvent({ action: "home_get_started" })}
               className="inline-flex min-h-[52px] items-center justify-center gap-2 border-2 border-orange-500 bg-orange-500 px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider text-black transition-colors hover:border-orange-400 hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-orange-300 focus-visible:outline-offset-2"
               style={{ borderRadius: 8 }}
             >
-              <Radio className="h-4 w-4" aria-hidden="true" />
-              <span>{ru ? "Проверить live proof" : "Inspect live proof"}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>{portal("start")}</span>
             </Link>
             <Link
-              href="/agent-economy/launch-kit"
+              href="/developers"
+              onClick={() => sendEvent({ action: "home_developer_guides" })}
               className="inline-flex min-h-[52px] items-center justify-center gap-2 border-2 border-orange-500/55 bg-black/40 px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider text-orange-300 transition-colors hover:border-orange-400 hover:bg-orange-500/10 hover:text-orange-100 focus-visible:outline-2 focus-visible:outline-orange-300 focus-visible:outline-offset-2"
               style={{ borderRadius: 8 }}
             >
+              <span>{portal("develop")}</span>
+            </Link>
+            <Link href="/agent-economy/first-receipt" onClick={() => sendEvent({ action: "home_inspect_testnet_receipt" })} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-orange-300 underline underline-offset-4 hover:text-white focus-visible:outline-orange-300">
               <ReceiptText className="h-4 w-4" aria-hidden="true" />
-              <span>{ru ? "Собрать первый receipt" : "Build first receipt"}</span>
+              {portal("receipt")}
             </Link>
           </div>
 
           <ul
             className="mt-8 grid w-full max-w-4xl grid-cols-2 border-y border-white/10 bg-black/35 text-left backdrop-blur-sm md:grid-cols-4"
-            aria-label="Live proof summary"
+            aria-label={portal("summary")}
           >
             {proofStrip.map((item) => (
               <li key={item.label} className="border-white/10 md:border-r md:last:border-r-0">
@@ -146,7 +148,7 @@ export function HeroFinal() {
                     <item.icon className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-500">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-400">
                       {item.label}
                     </p>
                     <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-white sm:text-sm">

@@ -46,16 +46,19 @@ export default function NotFound() {
                 <Search className="w-6 h-6 text-orange-400" />
                 <h3 className="text-xl font-semibold text-white">Search Ergo Platform</h3>
               </div>
-              <div className="flex gap-4 max-w-md mx-auto">
+              <form action="/search" role="search" className="flex flex-wrap gap-4 max-w-md mx-auto">
                 <input
-                  type="text"
+                  type="search"
+                  name="q"
+                  aria-label="Search Ergo Platform"
+                  required
                   placeholder="Search for topics, guides, or features..."
-                  className="flex-1 px-4 py-3 bg-black/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
+                  className="min-w-0 flex-1 px-4 py-3 bg-black/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
                 />
-                <CyberButton className="bg-orange-500 text-white hover:bg-orange-600 font-mono uppercase tracking-wider border-2 border-orange-500 px-6 py-3">
+                <CyberButton className="bg-orange-500 text-black hover:bg-orange-400 font-mono uppercase tracking-wider border-2 border-orange-500 px-6 py-3">
                   Search
                 </CyberButton>
-              </div>
+              </form>
             </CardContent>
           </Card>
 
@@ -91,7 +94,7 @@ export default function NotFound() {
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <CyberButton
-              className="gap-2 bg-orange-500 text-white hover:bg-orange-600 font-mono uppercase tracking-wider border-2 border-orange-500 px-6 py-3"
+              className="gap-2 bg-orange-500 text-black hover:bg-orange-400 font-mono uppercase tracking-wider border-2 border-orange-500 px-6 py-3"
               asChild
             >
               <Link href="/" className="inline-flex items-center gap-2">

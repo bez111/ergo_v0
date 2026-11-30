@@ -21,6 +21,7 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
+import { version } from "@/lib/version"
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react").then((mod) => mod.default), {
   ssr: false,
@@ -32,9 +33,12 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react").then((mod) => 
   ),
 })
 
-loader.config({
+// The AMD entrypoint has a stable filename but imports build-specific assets.
+const monacoLoaderConfig = {
   paths: { vs: "/monaco/vs" },
-})
+  urlArgs: "build=" + encodeURIComponent(version.generatedAt),
+}
+loader.config(monacoLoaderConfig)
 
 const STORAGE_KEY = "ergoscript-playground-v1"
 
@@ -311,7 +315,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 function FieldRow({ label, value, mono = true }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="grid gap-2 border-b border-white/10 py-3 last:border-b-0 sm:grid-cols-[118px_minmax(0,1fr)_40px] sm:items-center">
-      <div className="text-xs uppercase tracking-[0.18em] text-neutral-500">{label}</div>
+      <div className="text-xs uppercase tracking-[0.18em] text-neutral-400">{label}</div>
       <div className={cn("min-w-0 break-all text-sm text-neutral-200", mono && "font-mono")}>{value}</div>
       <CopyButton value={value} label={`Copy ${label}`} />
     </div>
@@ -558,7 +562,7 @@ export function ErgoScriptPlaygroundClient() {
                 <FileCode2 className="h-4 w-4 text-orange-300" />
                 <span className="font-mono">contract.es</span>
               </div>
-              <div className="text-xs uppercase tracking-[0.18em] text-neutral-600">{source.length} chars</div>
+              <div className="text-xs uppercase tracking-[0.18em] text-neutral-400">{source.length} chars</div>
             </div>
             <MonacoEditor
               height="620px"
@@ -604,15 +608,15 @@ export function ErgoScriptPlaygroundClient() {
               ) : (
                 <div className="space-y-2 text-sm text-neutral-300">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-neutral-500">Network</span>
+                    <span className="text-neutral-400">Network</span>
                     <span className="font-mono text-orange-200">{network}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-neutral-500">Compiler</span>
+                    <span className="text-neutral-400">Compiler</span>
                     <span className="text-right font-mono text-xs text-neutral-300">{result?.compiler ?? "ready after compile"}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-neutral-500">sigma-rust</span>
+                    <span className="text-neutral-400">sigma-rust</span>
                     <span className={cn("text-right font-mono text-xs", hasCleanSigmaPass ? "text-emerald-300" : "text-amber-200")}>
                       {result?.sigmaError ? "WASM parse warning" : result ? "WASM verified" : "ready after compile"}
                     </span>
@@ -631,7 +635,7 @@ export function ErgoScriptPlaygroundClient() {
                       onClick={() => setOutputTab(tab)}
                       className={cn(
                         "rounded px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] transition",
-                        outputTab === tab ? "bg-white text-black" : "text-neutral-500 hover:text-neutral-100",
+                        outputTab === tab ? "bg-white text-black" : "text-neutral-400 hover:text-neutral-100",
                       )}
                     >
                       {tab}
@@ -654,7 +658,7 @@ export function ErgoScriptPlaygroundClient() {
                   <FieldRow label="Compiled" value={result.compiledAt} mono={false} />
                 </>
               ) : (
-                <div className="grid min-h-[159px] content-center gap-2 py-3 text-sm text-neutral-500">
+                <div className="grid min-h-[159px] content-center gap-2 py-3 text-sm text-neutral-400">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs uppercase tracking-[0.18em]">P2S</span>
                     <span className="font-mono text-xs">run compile</span>

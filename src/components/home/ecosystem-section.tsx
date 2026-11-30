@@ -9,7 +9,7 @@ export function EcosystemSection() {
   const projects = [
     {
       name: "ErgoDEX",
-      description: "Decentralized exchange for Ergo and Cardano ecosystems",
+      description: "Historical eUTXO exchange design",
       category: "DeFi",
       url: "/ecosystem/ergodex",
     },

@@ -98,15 +98,17 @@ async function main() {
   const mobile = { width: 390, height: 844 }
 
   const heroLinks = [
+    { name: "hero get started", selector: 'section[role="banner"] a[href="/start"]', expectedPath: "/start" },
+    { name: "hero developer guides", selector: 'section[role="banner"] a[href="/developers"]', expectedPath: "/developers" },
     {
       name: "hero Inspect live proof",
       selector: 'section[role="banner"] a[href="/agent-economy/live"]',
       expectedPath: "/agent-economy/live",
     },
     {
-      name: "hero Build first receipt",
-      selector: 'section[role="banner"] a[href="/agent-economy/launch-kit"]',
-      expectedPath: "/agent-economy/launch-kit",
+      name: "hero inspect a testnet receipt",
+      selector: 'section[role="banner"] a[href="/agent-economy/first-receipt"]',
+      expectedPath: "/agent-economy/first-receipt",
     },
     {
       name: "proof strip Gates",
@@ -144,7 +146,7 @@ async function main() {
       await page.getByRole("button", { name: /^Search$/ }).click()
     },
     assert: async (page) => {
-      const searchInput = page.locator('.fixed.inset-0 input[placeholder*="Search documentation"]').first()
+      const searchInput = page.getByRole("dialog").getByRole("searchbox")
       await searchInput.waitFor({ state: "visible", timeout: ASSERTION_TIMEOUT_MS })
     },
   })
@@ -219,8 +221,8 @@ async function main() {
       await page.locator('button:has-text("Receipts")').click()
     },
     assert: async (page) => {
-      const receiptCard = page.locator('article:has-text("Full Sage receipt bundle")')
-      if ((await receiptCard.count()) < 1) throw new Error("receipt card missing after filter")
+      const receiptCard = page.locator("article").filter({ hasText: /Historical Sage receipt hashes|Sage chain payment record|Full Sage receipt bundle/ }).first()
+      await receiptCard.waitFor({ state: "visible", timeout: ASSERTION_TIMEOUT_MS })
 
       const mcpCard = page.locator('article:has-text("Public MCP endpoint")')
       if ((await mcpCard.count()) > 0 && await mcpCard.first().isVisible()) {

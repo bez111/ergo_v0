@@ -1,6 +1,8 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import Link from "next/link"
+
+import { useMemo, useRef, useState } from "react"
 import {
   AlertTriangle,
   ArrowRight,
@@ -13,22 +15,15 @@ import {
   WalletCards,
 } from "lucide-react"
 
-interface SageQuote {
-  quoteId: string
-  taskHash: string
-  price: string
-  issuedAt?: string
-  expiresAt: string
-  receiverAddress: string
-  reserveBoxId: string
-  deadline: `+${number} blocks`
-}
+import { useAnalytics } from "@/hooks/use-analytics"
+import { loadBuyerQuote, saveBuyerQuote } from "@/lib/sage/payments/browser-quote"
+import type { SageBuyerQuote } from "@/lib/sage/payments/types"
 
 interface QuoteResponse {
   premium: boolean
   reason?: string
   rationale?: string
-  quote?: SageQuote
+  quote?: SageBuyerQuote
   error?: string
 }
 
@@ -47,6 +42,8 @@ const DEMO_QUESTION =
   "/deep explain how Accord receipts prove paid AI work on Ergo"
 
 export function SageWidgetLiveDemo() {
+  const { sendEvent } = useAnalytics()
+  const countedReceipts = useRef(new Set<string>())
   const [question, setQuestion] = useState(DEMO_QUESTION)
   const [noteBoxId, setNoteBoxId] = useState("")
   const [quote, setQuote] = useState<QuoteResponse | null>(null)
@@ -66,6 +63,11 @@ export function SageWidgetLiveDemo() {
     setAnswer("")
 
     try {
+      const original = await loadBuyerQuote(question)
+      if (original) {
+        setQuote({ premium: true, quote: original })
+        return
+      }
       const response = await fetch("/api/sage/quote", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -73,6 +75,7 @@ export function SageWidgetLiveDemo() {
       })
       const body = (await response.json()) as QuoteResponse
       if (!response.ok) throw new Error(body.error ?? `quote failed (${response.status})`)
+      if (body.quote) await saveBuyerQuote(question, body.quote)
       setQuote(body)
       if (!body.premium) {
         await streamChat()
@@ -91,6 +94,7 @@ export function SageWidgetLiveDemo() {
     setAnswer("")
 
     try {
+      await saveBuyerQuote(question, quote.quote, true)
       const response = await fetch("/api/sage/verify-payment", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -103,6 +107,10 @@ export function SageWidgetLiveDemo() {
       const body = (await response.json()) as VerifyResponse
       if (!response.ok) throw new Error(body.error ?? `verify failed (${response.status})`)
       setVerify(body)
+      if (body.ok && body.receiptId && !countedReceipts.current.has(body.receiptId)) {
+        countedReceipts.current.add(body.receiptId)
+        sendEvent({ action: "sage_testnet_receipt_verified" })
+      }
       if (body.paymentToken) {
         await streamChat(body.paymentToken)
       }
@@ -161,11 +169,12 @@ export function SageWidgetLiveDemo() {
 
   async function copyQuote() {
     if (!quote?.quote) return
-    await navigator.clipboard.writeText(JSON.stringify(quote.quote, null, 2))
+    const { receiverAddress, reserveBoxId, deadline, price, taskHash } = quote.quote
+    await navigator.clipboard.writeText(JSON.stringify({ receiverAddress, reserveBoxId, deadline, price, taskHash }, null, 2))
   }
 
   return (
-    <div className="rounded-lg border border-orange-500/25 bg-black/75 p-5 shadow-2xl shadow-black/30">
+    <div id="create-testnet-receipt" className="scroll-mt-24 rounded-lg border border-orange-500/25 bg-black/75 p-5 shadow-2xl shadow-black/30">
       <div className="flex flex-col gap-4 border-b border-white/10 pb-5 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
@@ -197,12 +206,17 @@ export function SageWidgetLiveDemo() {
             </span>
             <textarea
               value={question}
-              onChange={(event) => setQuestion(event.target.value)}
+              onChange={(event) => { setQuestion(event.target.value); setQuote(null); setVerify(null) }}
               rows={4}
               className="w-full resize-none rounded-md border border-white/10 bg-neutral-950 px-3 py-3 text-sm leading-relaxed text-white outline-none transition focus:border-orange-400"
             />
           </label>
 
+          <p className="text-sm leading-relaxed text-neutral-400">
+            Anthropic processes your question to generate an answer. Paying publishes the amount, wallet activity,
+            Note and transaction IDs, and a task commitment on Ergo testnet. Keep personal details and private keys out of chat.{" "}
+            <Link href="/legal/privacy#sage" className="underline">Privacy policy</Link>
+          </p>
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
@@ -241,7 +255,7 @@ export function SageWidgetLiveDemo() {
                   className="inline-flex h-9 items-center gap-2 rounded-md border border-white/10 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-300 hover:border-orange-400 hover:text-orange-200"
                 >
                   <Clipboard className="h-3.5 w-3.5" />
-                  Copy
+                  Copy wallet details
                 </button>
               </div>
               <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2">

@@ -1,4 +1,4 @@
-import { latestFullReceiptId } from "./agent-discovery"
+import { archivedSageReceiptId } from "./agent-discovery"
 import {
   agentJobAcceptanceGuide,
   agentJobQuoteGuide,
@@ -49,8 +49,8 @@ export const providerOnboardingPath = {
     job_quote_page: agentJobQuoteGuide.canonical,
     job_quote_api: agentJobQuoteGuide.api,
     job_quote_schema: agentJobQuoteGuide.schema,
-    latest_full_receipt: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
-    latest_full_receipt_page: `${BASE_URL}/r/sage/${latestFullReceiptId}`,
+    archived_receipt: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
+    archived_receipt_page: `${BASE_URL}/r/sage/${archivedSageReceiptId}`,
     ergo_connect: `${BASE_URL}/build/ergo-connect`,
     ergo_connect_manifest: `${BASE_URL}/.well-known/ergo-connect.json`,
     mainnet_gate: `${BASE_URL}/api/agent-economy/mainnet-gate`,
@@ -109,7 +109,7 @@ export const providerOnboardingPath = {
       actor: "provider_agent_and_verifier_agent",
       action:
         "Carry Agreement JSON, Verification Receipt JSON, Settlement Receipt JSON, task hash, and settlement handoff expectations into the work output.",
-      endpoint: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+      endpoint: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
       output: "receipt-ready work packet",
       boundary: "a transaction hash alone is not enough to reconstruct the work agreement.",
     },

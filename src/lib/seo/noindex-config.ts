@@ -18,27 +18,12 @@ export const NOINDEX_PATTERNS: RegExp[] = [
   
   // Deep documentation - too technical for general search
   // Keep hub pages (/docs, /docs/developers, etc.) indexed
-  /^\/docs\/developers\/cryptographic-primitives\/.+/, // Deep crypto docs
-  /^\/docs\/developers\/data-model-apis\/.+/,          // Deep API docs
-  /^\/docs\/developers\/ergoscript-languages\/.+/,     // Deep ErgoScript docs
-  /^\/docs\/developers\/infrastructure\/node\/.+/,     // Deep node config
-  /^\/docs\/developers\/tooling\/.+/,                  // Deep tooling docs
-  /^\/docs\/developers\/tutorials\/.+/,                // Tutorial subpages
-  
-  // Ecosystem deep pages (keep main categories indexed)
-  /^\/docs\/ecosystem\/financial\/.+\/.+/,             // 2+ levels deep in financial
-  /^\/docs\/ecosystem\/nfts\/.+/,                      // Individual NFT project pages
-  /^\/docs\/ecosystem\/tooling\/.+/,                   // Individual tools
-  /^\/docs\/ecosystem\/Standards\/.+/,                 // Individual standards
-  
-  // Miners deep documentation
-  /^\/docs\/miners\/Miner-Tooling\/.+/,
-  /^\/docs\/miners\/mining-guides\/.+/,
-  /^\/docs\/miners\/governance\/.+/,
-  
-  // Introduction subpages (keep main intro indexed)
-  /^\/docs\/introduction\/roadmap\/.+/,                // Roadmap subpages
-  
+  /^\/docs\/developers\/(cryptographic-primitives|data-model-apis|ergoscript-languages|infrastructure|tooling|tutorials)\/.+/,
+  // These entire sections were intentionally excluded by their section layouts.
+  /^\/docs\/ecosystem\/(financial|nfts|tooling|Standards)(?:\/|$)/,
+  /^\/docs\/miners\/(Miner-Tooling|mining-guides|governance)(?:\/|$)/,
+  /^\/docs\/introduction\/roadmap(?:\/|$)/,
+
   // Print/Preview/Draft versions
   /\/print$/,
   /\/preview$/,

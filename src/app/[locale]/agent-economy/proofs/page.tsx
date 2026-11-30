@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
-import { agentEconomyProofSnapshot } from "@/lib/agent-economy/static-proof-snapshots"
 import { ProofExplorerClient } from "./ProofExplorerClient"
 
 const BASE_URL = "https://www.ergoblockchain.org"
@@ -20,7 +19,7 @@ export async function generateMetadata({
     openGraph: {
       title: "Ergo Agent Economy Proof Explorer",
       description:
-        "Inspect the live proof surface: full Sage receipts, signed Accord evidence, MCP, widget package, and mainnet gate state.",
+        "Inspect the live proof surface: testnet payments, historical Accord evidence, MCP, widget package, and mainnet gate state.",
       url: getCanonicalUrl("/agent-economy/proofs", locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -50,5 +49,5 @@ export async function generateMetadata({
 }
 
 export default function AgentEconomyProofsPage() {
-  return <ProofExplorerClient initialData={agentEconomyProofSnapshot} />
+  return <ProofExplorerClient />
 }

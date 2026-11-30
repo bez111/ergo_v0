@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "Ağın anlık görüntüsü",
+      "recorded": "Veri tarihi",
       "title": "Canlı Ağ",
       "titleHighlight": "Sağlığı",
       "subtitle": "Kararlı temel katman = güvenilir akıllı sözleşmeler",

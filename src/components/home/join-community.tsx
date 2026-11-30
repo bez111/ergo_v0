@@ -86,7 +86,7 @@ export function JoinCommunity() {
                 
                 <p className="text-gray-400 mb-3 md:mb-4 group-hover:text-gray-300 transition-colors text-sm md:text-base text-center md:text-left">{channel.desc}</p>
 
-                <p className="text-xs md:text-sm text-neutral-500 font-mono group-hover:text-neutral-400 transition-colors text-center md:text-left">{channel.members}</p>
+                <p className="text-xs md:text-sm text-neutral-400 font-mono group-hover:text-neutral-300 transition-colors text-center md:text-left">{channel.members}</p>
               </Card>
             </Link>
           ))}

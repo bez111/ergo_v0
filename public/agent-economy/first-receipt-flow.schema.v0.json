@@ -70,7 +70,7 @@
         "receipt_id": { "type": "string", "minLength": 64 },
         "receipt_page": { "type": "string", "format": "uri" },
         "receipt_api": { "type": "string", "format": "uri" },
-        "expected_receipt_type": { "const": "full_receipt_bundle" },
+        "expected_receipt_type": { "enum": ["legacy_hashes_only", "full_receipt_bundle"] },
         "expected_status": { "const": "settled_on_chain" },
         "contains": {
           "type": "array",

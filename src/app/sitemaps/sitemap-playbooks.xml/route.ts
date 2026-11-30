@@ -13,7 +13,7 @@ export async function GET() {
     url: `/playbooks/${playbook.slug}`,
     priority: 0.7,
     changefreq: 'monthly' as const,
-    lastmod: playbook.updatedDate || playbook.publishDate || new Date().toISOString()
+    lastmod: playbook.updatedDate || playbook.publishDate
   }))
 
   const allPages = [hubPage, ...playbookPages]

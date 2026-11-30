@@ -6309,6 +6309,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     slug: "layer-2-offchain",
     term: "Layer 2",
+    seoTitle: "Off-chain Layer 2 protocols | Ergo Glossary",
     
     shortDefinition: "An off-chain or secondary protocol built on top of a Layer 1 blockchain to improve scalability and reduce costs.",
     

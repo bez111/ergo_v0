@@ -1,5 +1,6 @@
 
 /* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+import { maximumSupplyErg } from "@/lib/protocol-facts"
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
@@ -535,7 +536,7 @@ export default async function MinersResourcesPage({ params }: { params: Promise<
 
           <h2 className="text-2xl font-bold text-white mb-4">Total Supply and Allocation</h2>
           <p className="text-gray-300 mb-4">
-            Ergo's total supply is capped at <span className="font-semibold">97,739,925 ERGs</span> and distributed as follows:
+            Ergo's total supply is capped at <span className="font-semibold">{maximumSupplyErg} ERGs</span> and distributed as follows:
           </p>
           <ul className="list-disc list-inside space-y-2 text-gray-300 mb-6">
             <li>

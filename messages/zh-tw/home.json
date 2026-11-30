@@ -1,5 +1,28 @@
 {
   "hero": {
+    "network": {
+      "live": "即時",
+      "height": "區塊高度",
+      "txIndex": "最新交易索引",
+      "hash": "算力",
+      "supply": "流通量",
+      "max": "上限 {supply}",
+      "age": "網路運作時間",
+      "days": "{days} 天",
+      "since": "自上線以來"
+    },
+    "portal": {
+      "headline": "讓自主工作取得報酬、獲得驗證並完成結算。",
+      "intro": "Ergo 是一條採用工作量證明的區塊鏈。你可以選擇錢包、使用 ErgoScript 開發，或查驗測試網路上的付款收據。",
+      "start": "開始使用",
+      "develop": "開發指南",
+      "receipt": "查驗測試網收據",
+      "status": "即時證明",
+      "full": "收據檔案",
+      "settled": "已結算",
+      "audit": "等待稽核",
+      "summary": "驗證狀態"
+    },
     "gates": {
       "label": "已通過的檢查",
       "unavailable": "暫時無法取得狀態"

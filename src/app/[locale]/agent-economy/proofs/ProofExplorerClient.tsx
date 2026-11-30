@@ -176,7 +176,7 @@ export function ProofExplorerClient({
         const body = await res.json() as ProofExplorerResponse
         if (!res.ok || body.ok !== true) throw new Error(`proof explorer ${res.status}`)
         if (!cancelled) {
-          setData((current) => shouldUseProofUpdate(current, body) ? body : current)
+          setData(body)
           setError(null)
         }
       } catch (err) {
@@ -230,7 +230,7 @@ export function ProofExplorerClient({
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
                   This is the inspectable surface behind the Agent Economy story:
-                  full Sage receipt bundles, signed Accord evidence, MCP health,
+                  Sage testnet payments, historical signed evidence, MCP health,
                   the embeddable widget, recent wallet activity, and the closed
                   mainnet gate.
                 </p>
@@ -283,7 +283,7 @@ export function ProofExplorerClient({
               <div className="rounded-lg border border-white/12 bg-neutral-950/90 p-5 shadow-[0_22px_70px_rgba(0,0,0,0.52)] backdrop-blur-md">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Proof posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -317,7 +317,7 @@ export function ProofExplorerClient({
             <SurfaceCard
               icon={GitBranch}
               title="Signed conformance"
-              body="Sage L1 evidence is published as an inspectable artifact and linked from the proof surface."
+              body="Inspect the May 2026 L1 attestation. Current conformance requires a signed run tied to a complete receipt."
               href="/evidence/sage/latest-evidence.json"
             />
             <SurfaceCard
@@ -335,7 +335,7 @@ export function ProofExplorerClient({
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                 <Code2 className="h-5 w-5 text-orange-300" />
               </div>
-              <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+              <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                 Verify this yourself
               </div>
               <h2 className="mt-2 text-3xl font-bold text-white">
@@ -360,7 +360,7 @@ export function ProofExplorerClient({
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                   Evidence records
                 </div>
                 <h2 className="mt-2 text-3xl font-bold text-white">
@@ -402,7 +402,7 @@ export function ProofExplorerClient({
         <section className="border-t border-white/5 bg-black/55 px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                 Receipt shortlist
               </div>
               <h2 className="mt-2 text-3xl font-bold text-white">
@@ -426,27 +426,6 @@ export function ProofExplorerClient({
   )
 }
 
-function shouldUseProofUpdate(
-  current: ProofExplorerResponse | null,
-  incoming: ProofExplorerResponse,
-) {
-  if (!current) return true
-
-  const currentFullReceipts = current.summary.full_receipt_count ?? 0
-  const incomingFullReceipts = incoming.summary.full_receipt_count ?? 0
-  if (currentFullReceipts > 0 && incomingFullReceipts === 0) return false
-
-  const currentLatestReceipt = current.summary.latest_full_receipt_id
-  const incomingLatestReceipt = incoming.summary.latest_full_receipt_id
-  if (currentLatestReceipt && !incomingLatestReceipt) return false
-
-  const currentLive = current.summary.live_count ?? 0
-  const incomingLive = incoming.summary.live_count ?? 0
-  if (currentLive >= 8 && incomingLive < currentLive - 2) return false
-
-  return true
-}
-
 function VerifyStep({
   index,
   label,
@@ -465,10 +444,10 @@ function VerifyStep({
           {index}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
             {label}
           </div>
-          <pre className="mt-2 max-w-full overflow-x-auto rounded-md border border-white/10 bg-black/65 p-3 text-xs leading-relaxed text-orange-100">
+          <pre tabIndex={0} className="mt-2 max-w-full overflow-x-auto rounded-md border border-white/10 bg-black/65 p-3 text-xs leading-relaxed text-orange-100">
             <code className="block w-max max-w-none">{command}</code>
           </pre>
           <p className="mt-3 text-sm leading-relaxed text-neutral-400">
@@ -490,7 +469,7 @@ function ProofCard({ proof, loading }: { proof: ProofRecord; loading: boolean })
             <Icon className="h-5 w-5 text-orange-300" />
           </div>
           <div className="min-w-0">
-            <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
               {KIND_LABEL[proof.kind]}
             </div>
             <h3 className="mt-1 break-words text-lg font-semibold text-white">{proof.title}</h3>
@@ -510,7 +489,7 @@ function ProofCard({ proof, loading }: { proof: ProofRecord; loading: boolean })
         {proof.checks.slice(0, 4).map((check) => (
           <div key={`${proof.id}-${check.label}`} className="min-w-0 rounded-md border border-white/10 bg-black/85 p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+              <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                 {check.label}
               </span>
               <span className={`h-2 w-2 rounded-full ${STATE_DOT[check.state]}`} />
@@ -537,7 +516,7 @@ function CompactReceipt({ proof }: { proof: ProofRecord }) {
     <div className="rounded-lg border border-white/12 bg-neutral-950/90 p-4 shadow-[0_18px_54px_rgba(0,0,0,0.45)] backdrop-blur-md">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
             {proof.status}
           </div>
           <div className="mt-1 break-all font-mono text-sm text-orange-100">
@@ -575,7 +554,7 @@ function SurfaceCard({
         <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
           <Icon className="h-5 w-5 text-orange-300" />
         </div>
-        <ExternalLink className="h-4 w-4 text-neutral-500 transition-colors group-hover:text-orange-300" />
+        <ExternalLink className="h-4 w-4 text-neutral-400 transition-colors group-hover:text-orange-300" />
       </div>
       <h2 className="mt-5 text-lg font-semibold text-white">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-neutral-400">{body}</p>
@@ -605,7 +584,7 @@ function ProofLink({ href, label }: { href: string; label: string }) {
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-black/65 px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-lg font-semibold text-orange-100">{value}</div>
     </div>
   )

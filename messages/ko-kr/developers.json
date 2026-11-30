@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "네트워크 기록",
+      "recorded": "기록일",
       "title": "실시간 네트워크",
       "titleHighlight": "상태",
       "subtitle": "안정적인 기본 레이어 = 신뢰할 수 있는 스마트 컨트랙트",

@@ -2,6 +2,7 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { maximumSupplyErg } from "@/lib/protocol-facts"
 import React, { useState, useRef, useEffect } from "react";
 
 interface FaqQuestion {
@@ -326,7 +327,7 @@ const faqData = [
   {
     id: "erg-tokenomics",
     question: "What are the tokenomics of ERG?",
-    answer: "ERG has a fixed maximum supply of 97,739,924.5 ERG. Current circulating supply is approximately 81 million ERG (mid-2024). The Ergo Foundation received 4.43% allocation. Original block rewards were 75 ERG, now following EIP-27 schedule. Storage rent can remove small amounts from circulation, making it potentially deflationary post-emission.",
+    answer: `ERG has a fixed maximum supply of ${maximumSupplyErg} ERG. Current circulating supply is approximately 81 million ERG (mid-2024). The Ergo Foundation received 4.43% allocation. Original block rewards were 75 ERG, now following EIP-27 schedule. Storage rent can remove small amounts from circulation, making it potentially deflationary post-emission.`,
     category: "economics",
   },
   {
@@ -431,7 +432,7 @@ const faqData = [
   {
     id: "why-97739924",
     question: "Why 97,739,924?",
-    answer: 'A pre-agreed smart contract controls emission in Ergo, so we tried to have a simple enough emission curve with the total limited supply being close to 100M (and emission to be done in 8-10 years). The max supply is simply the amount needed to create the initial genesis state: a box with proof-of-no-premine (1 ERG), Foundation treasury (4,330,791.5 ERG), Miner Reward Box with the required ERG for 2,080,800 Blocks according to the emission schedule until rewards equal 0 and storage rent and EIP-27-reemission-box takes over (93,409,132 ERG). The treasury box is protected by a vesting smart contract that ensures an initial unlocked amount and then only releases an amount of ERG that provides funds for 2.5 years (never exceeding 10% of the circulating supply). All of this results in these specific amounts. In total, this happens to be 97,739,924.5 ERG.',
+    answer: `A pre-agreed smart contract controls emission in Ergo, so we tried to have a simple enough emission curve with the total limited supply being close to 100M (and emission to be done in 8-10 years). The max supply is simply the amount needed to create the initial genesis state: a box with proof-of-no-premine (1 ERG), Foundation treasury (4,330,791.5 ERG), Miner Reward Box with the required ERG for 2,080,800 Blocks according to the emission schedule until rewards equal 0 and storage rent and EIP-27-reemission-box takes over (93,409,132 ERG). The treasury box is protected by a vesting smart contract that ensures an initial unlocked amount and then only releases an amount of ERG that provides funds for 2.5 years (never exceeding 10% of the circulating supply). All of this results in these specific amounts. In total, this happens to be ${maximumSupplyErg} ERG.`,
     category: "economics",
   },
   // --- Foundation ---
@@ -445,7 +446,7 @@ const faqData = [
   {
     id: "emission-schedule-simple",
     question: "What is the emission schedule?",
-    answer: 'Ergo has a maximum supply of 97,739,925 Ergs, to be completed by 2045. The block reward lowers to 3ERG in 2026. You can see this emission schedule on ergo.watch',
+    answer: `Ergo has a maximum supply of ${maximumSupplyErg} Ergs, to be completed by 2045. The block reward lowers to 3ERG in 2026. You can see this emission schedule on ergo.watch`,
     category: "economics",
   },
   // --- Future Plans ---

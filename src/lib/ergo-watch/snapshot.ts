@@ -1,3 +1,4 @@
+import { ergoProtocolFacts } from "@/lib/protocol-facts"
 import { unstable_cache } from "next/cache"
 import { getAgentEconomyEventSummary } from "@/lib/agent-economy/events"
 import type {
@@ -36,7 +37,7 @@ export const ERGO_MEMPOOL_UNCONFIRMED_API = `${ERGO_EXPLORER_V0_API}/transaction
 
 const BLOCKS_PER_EPOCH = 1024
 const TARGET_BLOCK_INTERVAL_SECONDS = 120
-const MAX_SUPPLY_ERG = 97_739_925
+const MAX_SUPPLY_ERG = ergoProtocolFacts.maximumSupply.value
 const NANO_ERG_IN_ERG = 1_000_000_000
 const SIGMAUSD_MIN_BOX_VALUE_NANOERG = 1_000_000
 

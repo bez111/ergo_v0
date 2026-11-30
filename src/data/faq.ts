@@ -101,7 +101,7 @@ const beginnerFAQ: FAQItem[] = [
   {
     id: "beginner-dapps",
     question: "What kinds of dApps are on Ergo?",
-    answer: "Ergo's ecosystem includes DeFi venues (ErgoDex; SigmaUSD; DuckPools — currently in testing), privacy tools (ErgoMixer), NFT marketplaces (SkyHarbor), cross-chain bridges (Rosen) and an emerging agent-economy stack (Accord Protocol, ChainCash — both testnet/prototype). Spectrum Finance — historically a primary Ergo DEX — issued a sunset notice and froze its contracts in Feb 2024. Always verify current project status before committing funds.",
+    answer: "Ergo's ecosystem includes DeFi projects (SigmaUSD and DuckPools, which is in testing), privacy tools (ErgoMixer), NFT marketplaces (SkyHarbor), cross-chain bridges (Rosen) and an emerging agent-economy stack (Accord Protocol, ChainCash — both testnet/prototype). ErgoDocs documents the history of ErgoDEX and Spectrum. The former ergodex.io domain now points to Crux Finance. Always verify current project status before committing funds.",
     category: "Ecosystem",
     level: "beginner"
   },
@@ -310,7 +310,7 @@ const technicalFAQ: FAQItem[] = [
   {
     id: "tech-spectrum-dex",
     question: "What was Spectrum Finance?",
-    answer: "Spectrum Finance (formerly ErgoDEX) was an eUTXO AMM and order-book DEX on Ergo and Cardano. The team published a formal sunset notice and the Ergo contracts have been frozen since February 2024 — Spectrum is no longer an active venue. The protocol design remains useful as a study of eUTXO AMM mechanics. For active DEX usage on Ergo today, check the ecosystem registry for current operational status before committing funds.",
+    answer: "Spectrum Finance (formerly ErgoDEX) was an eUTXO AMM and order-book DEX on Ergo and Cardano. ErgoDocs describes remaining infrastructure and reports limited evidence of ongoing development. The former ergodex.io domain now points to Crux Finance. The protocol design remains useful as a study of eUTXO AMM mechanics. For active DEX usage on Ergo today, check the ecosystem registry for current operational status before committing funds.",
     category: "ecosystem",
     level: "technical"
   },

@@ -1,5 +1,6 @@
 
 /* eslint-disable react/no-unescaped-entities */
+import { ergoProtocolFacts, maximumSupplyErg } from "@/lib/protocol-facts"
 import React from 'react';
 import { 
   Rocket, 
@@ -161,7 +162,7 @@ export default function WhyErgoPage() {
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <h4 className="font-bold text-orange-400 mb-2">Fixed Supply</h4>
-            <p className="text-gray-300 text-sm">Ergo has a fixed supply of 97,739,924 coins, combating inflation.</p>
+            <p className="text-gray-300 text-sm">Ergo has a fixed supply of {maximumSupplyErg} ERG. <a className="text-orange-300 underline" href={ergoProtocolFacts.maximumSupply.source}>ErgoDocs emission figures</a> · <a download="ergo-protocol-facts.json" className="text-orange-300 underline" href="/api/protocol-facts">Download fact sheet (JSON)</a></p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <h4 className="font-bold text-orange-400 mb-2">Extended Emission</h4>

@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "État du réseau",
+      "recorded": "Données du",
       "title": "Santé du réseau",
       "titleHighlight": "en direct",
       "subtitle": "Couche de base stable = contrats intelligents fiables",

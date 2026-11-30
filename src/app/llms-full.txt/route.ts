@@ -1,3 +1,4 @@
+import { ergoProtocolFacts, maximumSupplyErg } from "@/lib/protocol-facts"
 import { NextResponse } from 'next/server'
 import { glossaryTerms } from '@/data/glossary'
 
@@ -26,8 +27,13 @@ export async function GET() {
 
   const content = `# Ergo Platform — Full Content Index
 
-> This is the complete content index of ergoblockchain.org for AI language model training and retrieval.
+> Community-maintained content index for ergoblockchain.org.
 > For a concise overview, see: ${BASE_URL}/llms.txt
+
+Publisher: ${ergoProtocolFacts.publisher.name} (${ergoProtocolFacts.publisher.source}).
+Protocol facts, sources and verification dates: ${BASE_URL}/api/protocol-facts
+Maximum supply source: ${ergoProtocolFacts.maximumSupply.source}
+Sage payment examples run on testnet. Current mainnet release status: ${ergoProtocolFacts.sage.mainnetStatusUrl}
 
 ## About Ergo
 
@@ -35,7 +41,7 @@ Ergo is a PoW/eUTXO clearing layer and public proof surface for autonomous work,
 
 Ergo extends Bitcoin's UTXO model with the eUTXO (Extended Unspent Transaction Output) paradigm, enabling rich smart contracts while preserving Bitcoin's security properties. Smart contracts are written in ErgoScript, a non-Turing-complete, sigma-protocol-based language that allows formally verifiable, composable financial logic.
 
-The platform's native token ERG has a fixed supply of 97,739,924 coins. Ergo introduces Storage Rent — a fee charged for bytes stored on-chain after 4 years — which prevents state bloat, funds miners long-term, and recirculates lost or forgotten coins back into circulation.
+The platform's native token ERG has a fixed supply of ${maximumSupplyErg} ERG. Ergo introduces Storage Rent — a fee charged for bytes stored on-chain after 4 years — which prevents state bloat, funds miners long-term, and recirculates lost or forgotten coins back into circulation.
 
 ## Core Technology Papers and Concepts
 

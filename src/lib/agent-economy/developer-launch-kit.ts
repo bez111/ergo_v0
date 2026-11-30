@@ -64,21 +64,21 @@ export const agentEconomyDeveloperLaunchKit = {
       label: "Check live state",
       href: "https://www.ergoblockchain.org/api/agent-economy/live",
       goal: "Confirm the stack is live on testnet and mainnet readiness is still closed.",
-      expected: "ok=true, latest_full_receipt_id is present, and mainnet_ready=false.",
+      expected: "ok=true and mainnet_ready=false. The latest full receipt ID is populated only after fresh verification.",
     },
     {
       id: "open-latest-receipt",
-      label: "Open latest receipt",
+      label: "Open archived testnet receipt",
       href: "https://www.ergoblockchain.org/r/sage/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
       goal: "See the human-readable proof object before reading any implementation detail.",
-      expected: "Agreement, verification, settlement, and chain proof resolve from one receipt.",
+      expected: "The archive contains the chain payment and three artifact hashes.",
     },
     {
       id: "inspect-receipt-json",
       label: "Inspect receipt JSON",
       href: "https://www.ergoblockchain.org/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
-      goal: "Read the machine contract: Agreement JSON, Verification Receipt JSON, Settlement Receipt JSON, and chain proof.",
-      expected: "receipt_type=full_receipt_bundle and status=settled_on_chain.",
+      goal: "Inspect the Note, settlement transaction and archived Accord hashes.",
+      expected: "completeness=legacy_hashes_only and status=settled_on_chain.",
     },
     {
       id: "run-policy-check",
@@ -116,7 +116,7 @@ export const agentEconomyDeveloperLaunchKit = {
       method: "GET",
       url: "https://www.ergoblockchain.org/api/agent-economy/first-receipt",
       curl: "curl -sS https://www.ergoblockchain.org/api/agent-economy/first-receipt",
-      checks: ["type", "outcome.latest_full_receipt_id", "steps", "policy_check.example_verdict.allowed", "mainnet_ready"],
+      checks: ["type", "outcome.receipt_id", "steps", "policy_check.example_verdict.allowed", "mainnet_ready"],
     },
     {
       id: "agent-discovery",
@@ -132,7 +132,7 @@ export const agentEconomyDeveloperLaunchKit = {
       method: "GET",
       url: "https://www.ergoblockchain.org/.well-known/accord",
       curl: "curl -sS https://www.ergoblockchain.org/.well-known/accord",
-      checks: ["status", "posture.mainnet_ready", "evidence.latest_full_receipt_id", "evidence.conformance"],
+      checks: ["status", "posture.mainnet_ready", "evidence.archived_receipt_id", "evidence.conformance"],
     },
     {
       id: "agent-openapi",
@@ -267,12 +267,12 @@ export const agentEconomyDeveloperLaunchKit = {
     },
     {
       id: "receipt-bundle",
-      label: "Full Sage receipt bundle",
+      label: "Archived Sage payment",
       method: "GET",
       url: "https://www.ergoblockchain.org/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
       curl:
         "curl -sS https://www.ergoblockchain.org/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
-      checks: ["receipt_type", "agreement", "verification_receipt", "settlement_receipt"],
+      checks: ["completeness", "chain", "accord.agreement_hash", "accord.verification_receipt_hash", "accord.settlement_receipt_hash"],
     },
     {
       id: "mcp-health",

@@ -7,10 +7,12 @@
  * verifies the Note matches the agreement before answering.
  */
 
-import { accordHashV0, type AccordAgreement } from "@accord-protocol/core"
+import { createHash, randomBytes } from "node:crypto"
+import type { AccordAgreement } from "@accord-protocol/core"
 import { computeTaskHashAsync } from "ergo-agent-pay"
 import { accordObjectId, inlineInputRef } from "@/lib/sage/accord-v0"
-import type { SageQuote } from "./types"
+import { matchesAuthorization, quoteAuthorization } from "./token"
+import type { SageBuyerQuote, SageQuote } from "./types"
 import { getSageWalletConfig } from "./wallet"
 
 const QUOTE_PRICE_ERG = "0.001"
@@ -18,43 +20,57 @@ const QUOTE_TTL_SECONDS = 600
 
 export interface BuildQuoteOpts {
   question: string
-  /** Optional client-supplied id for de-dup; otherwise generated. */
-  quoteId?: string
 }
 
-/**
- * Generate a quote (Agreement template + price + receiver address) for
- * the given user question. Stateless — the quote is signed implicitly
- * by being verifiable: any future Note must match the task hash that
- * derives from the question, and Sage will only honor unredeemed Notes
- * at its own receiver address.
- */
-export async function buildSageQuote(opts: BuildQuoteOpts): Promise<SageQuote> {
+/** The Note redemption publishes task_output. Commit to an opaque, per-quote value. */
+export async function buildSageQuote(opts: BuildQuoteOpts): Promise<SageBuyerQuote> {
   const cfg = getSageWalletConfig()
-  const taskHash = await computeTaskHashAsync(canonicalize(opts.question))
+  const quoteId = randomBytes(16).toString("hex")
   const issuedAt = nowIsoUtc()
-
-  const expiresAt = new Date(Date.now() + QUOTE_TTL_SECONDS * 1000)
-    .toISOString()
-    .replace(/\.\d{3}Z$/, "Z")
-
-  return {
-    quoteId: opts.quoteId ?? generateQuoteId(opts.question),
-    taskHash,
-    price: QUOTE_PRICE_ERG,
-    issuedAt,
-    expiresAt,
-    receiverAddress: cfg.address,
-    reserveBoxId: cfg.reserveBoxId,
-    deadline: "+120 blocks",
+  const expiresAt = new Date(Date.parse(issuedAt) + QUOTE_TTL_SECONDS * 1000).toISOString().replace(/\.000Z$/, "Z")
+  const terms = {
+    quoteId, issuedAt, expiresAt, price: QUOTE_PRICE_ERG,
+    receiverAddress: cfg.address, reserveBoxId: cfg.reserveBoxId, deadline: "+120 blocks" as const,
   }
+  const authorization = authorizeTerms(terms, opts.question, cfg.network)
+  const taskHash = await computeTaskHashAsync(taskOutputForQuote(authorization))
+  return { ...terms, taskHash, authorization }
+}
+
+function authorizeTerms(quote: Omit<SageQuote, "taskHash">, question: string, network: string) {
+  return quoteAuthorization([
+    network, quote.quoteId, quote.issuedAt ?? "", quote.expiresAt, quote.price, quote.receiverAddress,
+    quote.reserveBoxId, quote.deadline, canonicalizeQuestion(question),
+  ])
+}
+
+function taskOutputForQuote(authorization: string): string {
+  return createHash("sha256").update("sage-note-preimage-v2:").update(authorization).digest("hex")
+}
+
+/** Rebuild the trusted public fields, dropping extra properties supplied by the caller. */
+export async function verifyBuyerQuote(input: Partial<SageBuyerQuote>, question: string) {
+  const cfg = getSageWalletConfig()
+  const { quoteId, issuedAt, expiresAt, price, receiverAddress, reserveBoxId, deadline, taskHash } = input
+  if (typeof quoteId !== "string" || !/^[a-f0-9]{32}$/.test(quoteId) ||
+      typeof issuedAt !== "string" || typeof expiresAt !== "string" ||
+      Date.parse(expiresAt) - Date.parse(issuedAt) !== QUOTE_TTL_SECONDS * 1000 ||
+      price !== QUOTE_PRICE_ERG || receiverAddress !== cfg.address || reserveBoxId !== cfg.reserveBoxId ||
+      deadline !== "+120 blocks" || typeof taskHash !== "string") return null
+
+  const quote: SageQuote = { quoteId, issuedAt, expiresAt, price, receiverAddress, reserveBoxId, deadline, taskHash }
+  const authorization = authorizeTerms(quote, question, cfg.network)
+  if (!matchesAuthorization(input.authorization, authorization)) return null
+  const taskOutput = taskOutputForQuote(authorization)
+  if (await computeTaskHashAsync(taskOutput) !== taskHash) return null
+  return { quote, taskOutput }
 }
 
 /**
  * Project a SageQuote into a full accord.agreement.v0 — used when
  * verifying the buyer's Note against the rail.
  */
-export function quoteToAgreement(quote: SageQuote, question: string): AccordAgreement {
+export function quoteToAgreement(quote: SageQuote): AccordAgreement {
   return {
     type: "accord.agreement.v0",
     version: "v0",
@@ -68,7 +84,7 @@ export function quoteToAgreement(quote: SageQuote, question: string): AccordAgre
     seller: { id: `agent://ergo-testnet/${quote.receiverAddress}` },
     task: {
       kind: "sage_premium_query",
-      input_ref: inlineInputRef(canonicalizeQuestion(question)),
+      input_ref: inlineInputRef(`blake2b256:0x${quote.taskHash}`),
       description: "Premium answer from Sage with code-grade depth and Sonnet 4.6 reasoning.",
       output_schema: "sage.premium_answer.v0",
     },
@@ -90,33 +106,16 @@ export function quoteToAgreement(quote: SageQuote, question: string): AccordAgre
       refund_policy: "expiry",
       dispute_policy: "verifier_panel",
     },
-    metadata: { labels: ["sage", "premium-query"] },
+    metadata: { labels: ["sage", "premium-query"], sage_quote_id: quote.quoteId },
   }
 }
 
-/**
- * Stable canonicalization so the same question (modulo whitespace +
- * trailing punctuation) hashes to the same task hash. Exported because
- * /api/sage/verify-payment needs the SAME canonical bytes to send as
- * `task_output` — rails-ergo verifies blake2b256(task_output) === R6.
- */
 export function canonicalizeQuestion(question: string): string {
   return question
     .trim()
     .replace(/\s+/g, " ")
     .replace(/[.!?]+$/, "")
     .toLowerCase()
-}
-
-// Local alias so the rest of the file keeps reading naturally.
-const canonicalize = canonicalizeQuestion
-
-function generateQuoteId(question: string): string {
-  // Quote id is hash(question + minute-bucket). Collisions are fine —
-  // they just mean two near-simultaneous quotes for the same question
-  // share an id, which the buyer can disambiguate by paying twice.
-  const bucket = Math.floor(Date.now() / 60_000)
-  return accordHashV0(`sage:${canonicalize(question)}:${bucket}`).slice(0, 20)
 }
 
 function nowIsoUtc(): string {

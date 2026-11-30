@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "Un exchange décentralisé (DEX) non-dépositaire pour Ergo et Cardano, permettant le trading AMM et par carnet d'ordres à travers les deux écosystèmes.",
+      "description": "Infrastructure historique de DEX sur Ergo. L’ancien domaine ergodex.io renvoie désormais vers Crux Finance. ErgoDocs retrace le projet.",
+      "longDescription": "Infrastructure historique de DEX sur Ergo. L’ancien domaine ergodex.io renvoie désormais vers Crux Finance. ErgoDocs retrace le projet.",
       "features": [
-        "DEX Cross-chain pour Ergo & Cardano",
-        "Trading non-dépositaire",
-        "Modèles AMM et carnet d'ordres",
-        "Fourniture de liquidité pour les écosystèmes ERG et ADA"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

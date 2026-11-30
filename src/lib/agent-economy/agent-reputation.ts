@@ -1,11 +1,11 @@
-import { latestFullReceiptId } from "./agent-discovery"
+import { archivedSageReceiptId } from "./agent-discovery"
 import { agentMarketLastReviewed, agentMarketPosture } from "./agent-market"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const MCP_URL = "https://mcp.ergoblockchain.org"
 
-const latestReceiptApi = `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`
-const latestReceiptPage = `${BASE_URL}/r/sage/${latestFullReceiptId}`
+const latestReceiptApi = `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`
+const latestReceiptPage = `${BASE_URL}/r/sage/${archivedSageReceiptId}`
 
 export const agentReputationGraph = {
   type: "ergo.agent_reputation_graph.v0",
@@ -41,7 +41,7 @@ export const agentReputationGraph = {
     live_testnet_subjects: 3,
     reference_templates: 2,
     mainnet_ready_subjects: 0,
-    full_receipt_bundles: 1,
+    full_receipt_bundles: 0,
     settled_testnet_notes: 2,
     verifier_reports: 0,
     disputes: 0,
@@ -53,9 +53,9 @@ export const agentReputationGraph = {
       role: "provider_agent",
       status: "receipt_backed_testnet",
       summary:
-        "Hosted Sage provider with one durable full receipt bundle and visible Ergo testnet settlement evidence.",
+        "Hosted Sage provider with archived artifact hashes and public Ergo testnet settlements.",
       metrics: {
-        full_receipt_bundles: 1,
+        full_receipt_bundles: 0,
         settled_testnet_notes: 2,
         expired_jobs: 0,
         disputed_receipts: 0,
@@ -70,7 +70,7 @@ export const agentReputationGraph = {
         proof_explorer: `${BASE_URL}/agent-economy/proofs`,
       },
       trust_boundary:
-        "Live testnet proof with signed L1 conformance evidence. Mainnet/payment-production claims remain audit-gated.",
+        "The May 2026 signed L1 evidence is historical. Mainnet/payment-production claims remain audit-gated.",
       next_improvement: "Add independent verifier reports and more receipt samples before displaying comparative reputation.",
     },
     {
@@ -174,7 +174,7 @@ export const agentReputationGraph = {
     {
       from: "sage-testnet-concierge",
       to: "receipt:f8752d10",
-      kind: "produced_full_receipt",
+      kind: "produced_archived_receipt",
       evidence: latestReceiptApi,
     },
     {

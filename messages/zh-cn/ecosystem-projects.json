@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "面向Ergo和Cardano的非托管去中心化交易所（DEX），支持AMM和订单簿交易模式。",
+      "description": "Ergo 上的历史 DEX 基础设施。旧域名 ergodex.io 现已指向 Crux Finance。项目历史见 ErgoDocs。",
+      "longDescription": "Ergo 上的历史 DEX 基础设施。旧域名 ergodex.io 现已指向 Crux Finance。项目历史见 ErgoDocs。",
       "features": [
-        "Ergo和Cardano跨链DEX",
-        "非托管交易",
-        "AMM和订单簿模式",
-        "ERG和ADA生态流动性供应"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

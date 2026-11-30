@@ -1,5 +1,7 @@
 "use client";
 
+import { hasAnalyticsConsent, setAnalyticsConsent } from "@/lib/analytics-consent";
+import { isSageReceiptPath } from "@/lib/sage/receipts/path";
 import { siteConfig } from "@/config/site-config";
 import { useCallback } from "react";
 
@@ -7,42 +9,17 @@ const GA_ID = siteConfig.googleAnalyticsId || "";
 
 // Window.gtag type is declared in google-analytics.tsx
 
-/*
- If you use a cookie banner, you can do:
-
-  const { enableAnalytics } = useAnalytics();
-
-  function onConsentAccept() {
-    enableAnalytics();
-  }
- 
-  import { useAnalytics } from "@/hooks/useAnalytics";
-
-  Track a button click:
-
-export default function SignupButton() {
-  const { sendEvent } = useAnalytics();
-
-  return (
-    <button
-      onClick={() =>
-        sendEvent({
-          action: "signup_click",
-          category: "engagement",
-          label: "Hero section",
-        })
-      }
-    >
-      Sign up now
-    </button>
-  );
+function canMeasure() {
+  return hasAnalyticsConsent() && !isSageReceiptPath(window.location.pathname)
 }
 
-*/
 export function useAnalytics() {
   const sendPageView = useCallback((path: string) => {
-    if (!GA_ID || typeof window === "undefined" || !window.gtag) return;
-    window.gtag("config", GA_ID, { page_path: path });
+    if (!GA_ID || !canMeasure() || !window.gtag) return;
+    const url = new URL(path, window.location.origin);
+    if (url.origin === window.location.origin && !isSageReceiptPath(url.pathname)) {
+      window.gtag("event", "page_view", { page_path: url.pathname, page_location: url.origin + url.pathname });
+    }
   }, []);
 
   const sendEvent = useCallback(
@@ -57,7 +34,7 @@ export function useAnalytics() {
       label?: string;
       value?: number;
     }) => {
-      if (!GA_ID || typeof window === "undefined" || !window.gtag) return;
+      if (!GA_ID || !canMeasure() || !window.gtag) return;
       window.gtag("event", action, {
         event_category: category,
         event_label: label,
@@ -67,17 +44,7 @@ export function useAnalytics() {
     []
   );
 
-  /**
-   * Optional: call this after the user gives cookie consent
-   * to re-enable analytics dynamically.
-   */
-  const enableAnalytics = useCallback(() => {
-    if (!GA_ID || typeof window === "undefined" || !window.gtag) return;
-    window.gtag("consent", "update", {
-      ad_storage: "granted",
-      analytics_storage: "granted",
-    });
-  }, []);
+  const enableAnalytics = useCallback(() => setAnalyticsConsent(true), []);
 
   return { sendPageView, sendEvent, enableAnalytics };
 }

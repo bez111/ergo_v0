@@ -102,7 +102,6 @@ export function generateDocsSchema() {
       },
       inLanguage: 'en',
       datePublished: '2024-01-01',
-      dateModified: new Date().toISOString()
     },
     // FAQPage Schema for common questions
     {

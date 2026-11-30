@@ -1,7 +1,10 @@
+import { createHubMetadata } from "@/lib/seo/metadata"
 import { ArrowRight, Code2, Play, ReceiptText, ServerCog, TerminalSquare, WalletCards } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
+
+export const metadata = createHubMetadata("/build", "Build on Ergo", "Build your first Ergo transaction, try ErgoScript in the browser, and inspect agent payments and wallet integrations.")
 
 const buildTools = [
   {

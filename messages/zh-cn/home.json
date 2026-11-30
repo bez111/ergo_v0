@@ -1,5 +1,28 @@
 {
   "hero": {
+    "network": {
+      "live": "实时",
+      "height": "区块高度",
+      "txIndex": "最新交易索引",
+      "hash": "算力",
+      "supply": "流通量",
+      "max": "上限 {supply}",
+      "age": "网络运行时长",
+      "days": "{days} 天",
+      "since": "自上线以来"
+    },
+    "portal": {
+      "headline": "让自主工作获得报酬、得到验证并完成结算。",
+      "intro": "Ergo 是一条采用工作量证明的区块链。你可以选择钱包、用 ErgoScript 开发，或核验测试网上的付款收据。",
+      "start": "开始使用",
+      "develop": "开发指南",
+      "receipt": "核验测试网收据",
+      "status": "实时证明",
+      "full": "收据档案",
+      "settled": "已结算",
+      "audit": "等待审计",
+      "summary": "验证状态"
+    },
     "gates": {
       "label": "已通过的检查",
       "unavailable": "状态暂不可用"

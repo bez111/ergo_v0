@@ -6,7 +6,11 @@ import { locales, isRtlLocale, getLocaleConfig, type Locale } from '../../i18n/r
 import { getClientMessages, getTranslations } from '@/lib/messages';
 import { ThemeProvider } from "@/components/theme-provider";
 import { ErrorBoundary } from "@/components/error-boundary";
-import HreflangTags from "@/components/seo/hreflang-tags";
+import { SiteDocument, siteMetadata } from "@/app/_components/site-document";
+import { getOgLocale } from "@/lib/seo/metadata";
+
+export { viewport } from "@/app/viewport";
+export const revalidate = 300;
 import { NextIntlClientProvider } from 'next-intl';
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -34,12 +38,12 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
 
   const messages = await getClientMessages(locale as Locale);
   const t = getTranslations(messages, 'seo');
-  const localeConfig = getLocaleConfig(locale);
 
   return {
+    ...siteMetadata,
     title: {
       default: t('defaultTitle'),
-      template: `%s | ${localeConfig.name} - Ergo Platform`
+      template: "%s | Ergo Platform"
     },
     description: t('defaultDescription'),
     keywords: t('keywords').split(', '),
@@ -64,7 +68,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     },
     openGraph: {
       type: 'website',
-      locale: localeConfig.hreflang,
+      locale: getOgLocale(locale),
       url: `${siteConfig.siteUrl}`,
       siteName: 'Ergo Platform',
       title: t('defaultTitle'),
@@ -77,7 +81,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
           secureUrl: `${siteConfig.siteUrl}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: t('home.meta.heroImageAlt'),
+          alt: t('home.meta.og.imageAlt'),
           type: 'image/png',
         },
       ],
@@ -88,15 +92,6 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       description: t('defaultDescription'),
       images: [`${siteConfig.siteUrl}/og-image.png`],
       creator: `${siteConfig.twitterHandle}`,
-    },
-    alternates: {
-      canonical: `${siteConfig.siteUrl}`,
-      languages: Object.fromEntries(
-        locales.map(loc => [
-          getLocaleConfig(loc).hreflang,
-          loc === 'en' ? `${siteConfig.siteUrl}` : `${siteConfig.siteUrl}/${loc}`
-        ])
-      ),
     },
   };
 }
@@ -121,20 +116,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const isRtl = isRtlLocale(locale);
 
   return (
-    <>
-      <HreflangTags pathname="/" currentLocale={locale} />
-      {/* Patch <html lang> + dir at request time. The root layout in
-          src/app/layout.tsx renders <html> with a static lang="en" because
-          it is prerendered and can't see the locale segment. This inline
-          script — which runs before the body paints and is included in the
-          static HTML for every locale-prefixed page — fixes the attribute
-          for screen readers, SEO and content negotiation. */}
-      <script
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{
-          __html: `(function(){var d=document.documentElement;d.lang=${JSON.stringify(localeConfig.hreflang)};d.dir=${JSON.stringify(isRtl ? "rtl" : "ltr")};})();`,
-        }}
-      />
+    <SiteDocument lang={localeConfig.hreflang} dir={isRtl ? 'rtl' : 'ltr'}>
       <NextIntlClientProvider locale={locale} messages={messages}>
         <ThemeProvider
           attribute="class"
@@ -157,6 +139,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           </ErrorBoundary>
         </ThemeProvider>
       </NextIntlClientProvider>
-    </>
+    </SiteDocument>
   );
 }

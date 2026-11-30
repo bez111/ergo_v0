@@ -39,6 +39,7 @@ const ONE_HOUR = 3600
 export async function fetchTransaction(
   txId: string,
   network: "testnet" | "mainnet" = "testnet",
+  fresh = false,
 ): Promise<FetchTxResult> {
   if (!/^[0-9a-f]{64}$/i.test(txId)) {
     return { ok: false, status: 400, error: "tx_id must be 64-char hex" }
@@ -46,7 +47,8 @@ export async function fetchTransaction(
   const base = network === "testnet" ? TESTNET_API : MAINNET_API
   try {
     const res = await fetch(`${base}/transactions/${txId}`, {
-      next: { revalidate: ONE_HOUR },
+      next: { revalidate: fresh ? 0 : ONE_HOUR },
+      signal: AbortSignal.timeout(4000),
     })
     if (res.status === 404) return { ok: false, status: 404, error: "tx not found" }
     if (!res.ok) return { ok: false, status: res.status, error: `explorer ${res.status}` }
@@ -94,6 +96,7 @@ export interface BoxInfo {
   /** Block timestamp of the parent tx, ms epoch. */
   creationTimestamp?: number
   /** Whether the box has been spent (settlement happened). */
+  hasNoteRegisters: boolean
   spent: boolean
   spentTransactionId?: string
 }
@@ -121,6 +124,7 @@ export async function fetchBox(
   boxId: string,
   network: "testnet" | "mainnet" = "testnet",
   fallbackAddress?: string,
+  fresh = false,
 ): Promise<FetchBoxResult> {
   if (!/^[0-9a-f]{64}$/i.test(boxId)) {
     return { ok: false, status: 400, error: "box_id must be 64-char hex" }
@@ -128,7 +132,8 @@ export async function fetchBox(
   const base = network === "testnet" ? TESTNET_API : MAINNET_API
   try {
     const res = await fetch(`${base}/boxes/${boxId}`, {
-      next: { revalidate: ONE_HOUR },
+      next: { revalidate: fresh ? 0 : ONE_HOUR },
+      signal: AbortSignal.timeout(4000),
     })
     if (res.ok) {
       const raw = (await res.json()) as {
@@ -137,6 +142,7 @@ export async function fetchBox(
         inclusionHeight: number
         value: number
         address: string
+        additionalRegisters?: Record<string, unknown>
         spentTransactionId?: string | null
         creationTimestamp?: number
       }
@@ -150,6 +156,7 @@ export async function fetchBox(
           value: raw.value,
           address: raw.address,
           creationTimestamp: raw.creationTimestamp,
+          hasNoteRegisters: hasNoteRegisters(raw),
           spent: !!raw.spentTransactionId,
           spentTransactionId: raw.spentTransactionId ?? undefined,
         },
@@ -196,6 +203,7 @@ async function fetchBoxFromAddressList(
       items?: Array<{
         boxId: string
         transactionId: string
+        additionalRegisters?: Record<string, unknown>
         settlementHeight?: number
         creationHeight?: number
         value: number | string
@@ -213,6 +221,7 @@ async function fetchBoxFromAddressList(
       value: typeof hit.value === "string" ? Number(hit.value) : hit.value,
       address: hit.address,
       creationTimestamp: undefined,
+      hasNoteRegisters: hasNoteRegisters(hit),
       spent: !!hit.spentTransactionId,
       spentTransactionId: hit.spentTransactionId ?? undefined,
     }

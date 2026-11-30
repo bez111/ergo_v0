@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Portail communautaire Ergo",
+    "filters": "Filtres",
+    "type": "Type",
+    "language": "Langue",
+    "all": "Tous",
+    "popular": "Recherches populaires",
+    "recent": "Recherches récentes",
+    "clear": "Effacer l’historique",
+    "matches": "Résultats",
+    "details": "Détails",
+    "zoomIn": "Agrandir",
+    "zoomOut": "Réduire",
+    "reset": "Rétablir la vue"
+  },
   "common": {
     "loading": "Chargement...",
     "error": "Erreur",

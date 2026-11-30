@@ -25,7 +25,7 @@ export default async function SearchPage({ params, searchParams }: {
   const [{ locale }, { q }] = await Promise.all([params, searchParams])
   const t = await getTranslations({ locale })
   const query = (Array.isArray(q) ? q[0] : q)?.trim() || ""
-  const matches = query ? searchWithTypos(query, buildDocsSearchIndex()) : []
+  const matches = query ? searchWithTypos(query, buildDocsSearchIndex(t, locale)) : []
 
   return (
     <section className="mx-auto w-full max-w-3xl px-5 pb-24 pt-28 text-white sm:px-8">

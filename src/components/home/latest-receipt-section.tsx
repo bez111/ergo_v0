@@ -1,32 +1,16 @@
 import { ArrowRight, ExternalLink, FileCheck2, LockKeyhole, ReceiptText } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { agentEconomyLiveSnapshot } from "@/lib/agent-economy/static-proof-snapshots"
-
-const receiptId = agentEconomyLiveSnapshot.summary.latest_full_receipt_id
-
-const proofAtoms = [
-  {
-    label: "Agreement JSON",
-    value: "task, terms, buyer, provider",
-  },
-  {
-    label: "Verification Receipt JSON",
-    value: "task hash and Note proof",
-  },
-  {
-    label: "Settlement Receipt JSON",
-    value: "redemption and settlement tx",
-  },
-  {
-    label: "Mainnet claim",
-    value: "closed until audit artifacts",
-  },
-]
+import { archivedSageReceiptId as receiptId } from "@/lib/agent-economy/agent-discovery"
 
 export function LatestReceiptSection({ locale }: { locale: string }) {
   const ru = locale === "ru"
 
-  if (!receiptId) return null
+  const proofAtoms = [
+    { label: ru ? "Платёж" : "Payment", value: "0.001 testnet ERG" },
+    { label: ru ? "Блок" : "Block", value: "356728" },
+    { label: ru ? "Дата расчёта" : "Settlement date", value: "2026-05-21" },
+    { label: ru ? "Архив Accord" : "Accord archive", value: ru ? "Три хеша артефактов" : "Three artifact hashes" },
+  ]
 
   return (
     <section className="border-y border-white/8 bg-neutral-950/95 py-12 md:py-14">
@@ -35,17 +19,17 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
           <div>
             <div className="inline-flex items-center gap-2 border border-orange-500/30 bg-orange-500/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-orange-300">
               <ReceiptText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{ru ? "Последний full receipt" : "Latest full receipt"}</span>
+              <span>{ru ? "Архивная квитанция" : "Archived testnet receipt"}</span>
             </div>
             <h2 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
               {ru
-                ? "Откройте receipt. Проверьте работу, условия и расчёт."
-                : "Open the receipt. Inspect the work, terms, and settlement."}
+                ? "Проверьте платёж Sage в тестовой сети."
+                : "Trace a Sage payment on Ergo testnet."}
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-neutral-300">
               {ru
-                ? "Транзакция показывает, что value сдвинулся. Full receipt bundle показывает, какая работа была согласована, как она была проверена и чем закрылась на Ergo testnet."
-                : "A transaction proves value moved. A full receipt bundle proves what work was agreed, how it was verified, and how the obligation closed on Ergo testnet."}
+                ? "В архиве доступны сумма, Note, транзакция расчёта и хеши соглашения, проверки и расчёта. Исходный вопрос скрыт."
+                : "Inspect the amount, Note, settlement transaction and three historical Accord hashes. The original question stays private."}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
@@ -54,7 +38,7 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
                 style={{ borderRadius: 8 }}
               >
                 <FileCheck2 className="h-4 w-4" aria-hidden="true" />
-                {ru ? "Открыть receipt" : "Open receipt"}
+                {ru ? "Открыть квитанцию" : "Open receipt"}
               </Link>
               <a
                 href={`/api/sage/receipt/${receiptId}`}
@@ -80,7 +64,7 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
           <div className="rounded-lg border border-white/12 bg-black/80 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.55)] sm:p-5">
             <div className="flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
-                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
                   Receipt id
                 </div>
                 <div className="mt-1 break-all font-mono text-sm text-orange-100">
@@ -96,7 +80,7 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               {proofAtoms.map((item) => (
                 <div key={item.label} className="rounded-md border border-white/10 bg-neutral-950/90 p-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-400">
                     {item.label}
                   </div>
                   <div className="mt-2 text-sm text-neutral-200">{item.value}</div>

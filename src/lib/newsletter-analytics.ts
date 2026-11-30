@@ -1,13 +1,8 @@
-
-/* eslint-disable @typescript-eslint/no-explicit-any */
-// Newsletter Analytics Utilities
-// Для отслеживания конверсии и поведения пользователей
+import { hasAnalyticsConsent } from "@/lib/analytics-consent"
 
 export interface NewsletterEvent {
   event: 'subscribe_view' | 'subscribe_submit' | 'subscribe_success' | 'subscribe_error'
   source: 'homepage' | 'blog' | 'docs' | 'footer_link'
-  email?: string
-  error?: string
   timestamp: number
 }
 
@@ -29,45 +24,49 @@ export class NewsletterAnalytics {
       source,
       timestamp: Date.now()
     }
-    this.events.push(event)
-    this.sendToAnalytics(event)
+    if (hasAnalyticsConsent()) {
+      this.events.push(event)
+      this.sendToAnalytics(event)
+    }
   }
 
   // Track newsletter form submission
-  trackSubmit(source: NewsletterEvent['source'], email: string) {
+  trackSubmit(source: NewsletterEvent['source']) {
     const event: NewsletterEvent = {
       event: 'subscribe_submit',
       source,
-      email,
       timestamp: Date.now()
     }
-    this.events.push(event)
-    this.sendToAnalytics(event)
+    if (hasAnalyticsConsent()) {
+      this.events.push(event)
+      this.sendToAnalytics(event)
+    }
   }
 
   // Track successful subscription
-  trackSuccess(source: NewsletterEvent['source'], email: string) {
+  trackSuccess(source: NewsletterEvent['source']) {
     const event: NewsletterEvent = {
       event: 'subscribe_success',
       source,
-      email,
       timestamp: Date.now()
     }
-    this.events.push(event)
-    this.sendToAnalytics(event)
+    if (hasAnalyticsConsent()) {
+      this.events.push(event)
+      this.sendToAnalytics(event)
+    }
   }
 
   // Track subscription error
-  trackError(source: NewsletterEvent['source'], email: string, error: string) {
+  trackError(source: NewsletterEvent['source']) {
     const event: NewsletterEvent = {
       event: 'subscribe_error',
       source,
-      email,
-      error,
       timestamp: Date.now()
     }
-    this.events.push(event)
-    this.sendToAnalytics(event)
+    if (hasAnalyticsConsent()) {
+      this.events.push(event)
+      this.sendToAnalytics(event)
+    }
   }
 
   // Mark user as subscribed
@@ -106,21 +105,11 @@ export class NewsletterAnalytics {
 
   // Send event to analytics service
   private sendToAnalytics(event: NewsletterEvent) {
-    // В реальном проекте здесь был бы вызов к Google Analytics, Mixpanel, etc.
-    if (typeof window !== 'undefined') {
-      if (process.env.NODE_ENV === 'development') {
-        console.log('📊 Newsletter Analytics:', event)
-      }
-      
-      // Пример интеграции с Google Analytics
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', event.event, {
-          event_category: 'Newsletter',
-          event_label: event.source,
-          custom_parameter_email: event.email,
-          custom_parameter_error: event.error
-        })
-      }
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', event.event, {
+        event_category: 'Newsletter',
+        event_label: event.source,
+      })
     }
   }
 

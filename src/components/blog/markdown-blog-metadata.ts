@@ -1,32 +1,11 @@
 import "server-only"
-import fs from "node:fs/promises"
-import path from "node:path"
-import matter from "gray-matter"
+import { locales } from "@/lib/i18n-seo"
+import { loadArticle } from "./markdown-article"
 import type { Metadata } from "next"
 import { siteConfig } from "@/config/site-config"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { getAlternates, getOgLocale } from "@/lib/seo"
 
-const CONTENT_DIR = path.join(process.cwd(), "src", "content", "blog")
 const ORIGIN = siteConfig.siteUrl
-
-interface ArticleFrontMatter {
-  title?: string
-  slug?: string
-  seo_title?: string
-  meta_description?: string
-  excerpt?: string
-  author?: string
-  date_published?: string
-  date_modified?: string
-  status?: string
-  tags?: string[]
-  target_keywords?: string[]
-}
-
-async function readFrontMatter(slug: string): Promise<ArticleFrontMatter> {
-  const file = await fs.readFile(path.join(CONTENT_DIR, `${slug}.md`), "utf-8")
-  return matter(file).data as ArticleFrontMatter
-}
 
 /**
  * Build Next.js Metadata for a blog post sourced from src/content/blog/<slug>.md.
@@ -40,26 +19,32 @@ export async function buildBlogMetadata(opts: {
   locale: string
   fallbackImage?: string
 }): Promise<Metadata> {
-  const fm = await readFrontMatter(opts.slug)
+  const versions = await Promise.all(locales.map(async language => {
+    const article = await loadArticle(opts.slug, language)
+    return { language, article }
+  }))
+  const available = versions.filter(({ language, article }) => article.locale === language).map(({ language }) => language)
+  const { frontMatter: fm, locale } = versions.find(({ language }) => language === opts.locale)?.article ?? versions[0]!.article
   const path = `/blog/${opts.slug}`
   const title = fm.seo_title ?? fm.title ?? opts.slug
   const description = fm.meta_description ?? fm.excerpt ?? ""
   const image = opts.fallbackImage ?? `/og/blog/${opts.slug}.jpg`
   const datePublished = fm.date_published
 
+  const alternates = getAlternates(path, opts.locale, available)
   return {
     title,
     description,
-    alternates: getAlternates(path, opts.locale),
+    alternates,
     keywords: fm.target_keywords ?? fm.tags,
     openGraph: {
       type: "article",
-      url: getCanonicalUrl(path, opts.locale),
+      url: alternates.canonical,
       siteName: "Ergo Platform",
       title,
       description,
       images: [{ url: `${ORIGIN}${image}`, width: 1200, height: 630, alt: title }],
-      locale: getOgLocale(opts.locale),
+      locale: getOgLocale(locale),
       publishedTime: datePublished ? `${datePublished}T00:00:00Z` : undefined,
       modifiedTime: fm.date_modified ? `${fm.date_modified}T00:00:00Z` : undefined,
       authors: fm.author ? [fm.author] : undefined,

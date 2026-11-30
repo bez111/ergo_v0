@@ -197,7 +197,7 @@ export function CTASection() {
             transition={{ delay: isInitialized ? 0.8 : 0 }}
             className="mt-8"
           >
-            <p className="text-gray-500 font-mono text-sm">
+            <p className="text-gray-400 font-mono text-sm">
               No registration required • Open source • Decentralized
             </p>
           </motion.div>

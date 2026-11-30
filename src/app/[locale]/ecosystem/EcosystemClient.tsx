@@ -137,6 +137,7 @@ const containerVariants = { hidden: { opacity: 1 }, visible: { opacity: 1, trans
 const itemVariants = { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
 
 export default function EcosystemClient() {
+  const common = useTranslations("common")
   const t = useTranslations("ecosystem")
   const tProj = useTranslations("ecosystemProjects")
   const [searchTerm, setSearchTerm] = useState("")
@@ -232,6 +233,7 @@ export default function EcosystemClient() {
                   <Button
                     variant="outline"
                     size="icon"
+                    aria-label={common("previous")}
                     onClick={() => {
                       setIsAutoPlay(false) // Pause autoplay when manually navigating
                       setCurrentFeaturedIndex((p) => {
@@ -247,6 +249,7 @@ export default function EcosystemClient() {
                   <Button
                     variant="outline"
                     size="icon"
+                    aria-label={common("next")}
                     onClick={() => {
                       setIsAutoPlay(false) // Pause autoplay when manually navigating
                       setCurrentFeaturedIndex((p) => {
@@ -291,7 +294,7 @@ export default function EcosystemClient() {
                         </div>
                       </div>
                       <p className="text-neutral-400 mb-3 flex-1">{(tProj.raw(project.slug) as Record<string, string>)?.description ?? project.description}</p>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-neutral-500 font-mono mb-4">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-neutral-400 font-mono mb-4">
                         <span>Last checked {project.lastVerified ?? ECOSYSTEM_LAST_VERIFIED}</span>
                         {project.verificationStatus === "site-down" && (
                           <span
@@ -318,7 +321,7 @@ export default function EcosystemClient() {
                         )}
                       </div>
                       <div className="flex flex-col gap-2 mt-auto">
-                        <Button asChild className="w-full bg-orange-500 hover:bg-orange-400 text-white">
+                        <Button asChild className="w-full bg-orange-500 hover:bg-orange-400 text-black">
                           <Link href={`/ecosystem/${project.slug}`} aria-label={`Learn more about ${project.name}`} className="flex items-center gap-2">
                             Learn More
                             <ArrowRight className="w-4 h-4" aria-hidden="true" focusable="false" />

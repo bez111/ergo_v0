@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "Netzwerkübersicht",
+      "recorded": "Daten vom",
       "title": "Live-Netzwerk-",
       "titleHighlight": "Zustand",
       "subtitle": "Stabile Basisschicht = zuverlässige Smart Contracts",

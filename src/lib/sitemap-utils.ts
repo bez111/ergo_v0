@@ -26,7 +26,7 @@ export function getLocalizedUrl(path: string, locale: SitemapLocale): string {
   if (locale === 'en') {
     return `${BASE_URL}${path}`
   }
-  return `${BASE_URL}/${locale}${path}`
+  return `${BASE_URL}/${locale}${path === "/" ? "" : path}`
 }
 
 /**
@@ -50,15 +50,14 @@ function generateHreflangLinks(path: string): string {
  */
 export function generateMultilingualUrlEntry(page: PageConfig): string {
   const entries: string[] = []
-  const lastmod = page.lastmod || new Date().toISOString()
   const priority = page.priority ?? 0.8
   const changefreq = page.changefreq ?? 'weekly'
   
   for (const locale of sitemapLocales) {
     const loc = getLocalizedUrl(page.url, locale)
     entries.push(`  <url>
-    <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${loc}</loc>${page.lastmod ? `
+    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${generateHreflangLinks(page.url)}
@@ -99,13 +98,12 @@ function absoluteLoc(path: string): string {
  * should only submit self-canonical, indexable URLs.
  */
 export function generateCanonicalUrlEntry(page: PageConfig): string {
-  const lastmod = page.lastmod || new Date().toISOString()
   const priority = page.priority ?? 0.8
   const changefreq = page.changefreq ?? 'weekly'
 
   return `  <url>
-    <loc>${escapeXml(canonicalLoc(page.url))}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeXml(canonicalLoc(page.url))}</loc>${page.lastmod ? `
+    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`
@@ -160,7 +158,6 @@ interface PageWithImage extends PageConfig {
  */
 export function generateMultilingualImageUrlEntry(page: PageWithImage): string {
   const entries: string[] = []
-  const lastmod = page.lastmod || new Date().toISOString()
   const priority = page.priority ?? 0.8
   const changefreq = page.changefreq ?? 'weekly'
   
@@ -174,8 +171,8 @@ export function generateMultilingualImageUrlEntry(page: PageWithImage): string {
     </image:image>` : ''
     
     entries.push(`  <url>
-    <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${loc}</loc>${page.lastmod ? `
+    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${generateHreflangLinks(page.url)}${imageTag}
@@ -204,8 +201,7 @@ ${urlEntries}
  */
 export function generateCanonicalImageSitemap(pages: PageWithImage[]): string {
   const urlEntries = pages.map(page => {
-    const lastmod = page.lastmod || new Date().toISOString()
-    const priority = page.priority ?? 0.8
+      const priority = page.priority ?? 0.8
     const changefreq = page.changefreq ?? 'weekly'
     const imageTag = page.image ? `
     <image:image>
@@ -215,8 +211,8 @@ export function generateCanonicalImageSitemap(pages: PageWithImage[]): string {
     </image:image>` : ''
 
     return `  <url>
-    <loc>${escapeXml(canonicalLoc(page.url))}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeXml(canonicalLoc(page.url))}</loc>${page.lastmod ? `
+    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>${imageTag}
   </url>`

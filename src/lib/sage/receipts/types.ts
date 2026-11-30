@@ -3,7 +3,7 @@ import type { SagePaymentProof, SageQuote } from "@/lib/sage/payments/types"
 
 export type SageReceiptNetwork = "mainnet" | "testnet"
 export type SageReceiptStatus = "settled_on_chain" | "verified_pending_redemption"
-export type SageReceiptCompleteness = "full_receipt_bundle" | "full" | "chain_proof_only"
+export type SageReceiptCompleteness = "full_receipt_bundle" | "full" | "chain_proof_only" | "legacy_hashes_only"
 
 export interface SageReceiptSignature {
   scheme: "ed25519"
@@ -45,6 +45,7 @@ export interface SageReceiptBundle {
   type: "sage.receipt_bundle.v1"
   version: "v1"
   id: string
+  privacy?: "opaque_task_v2"
   status: SageReceiptStatus
   completeness: SageReceiptCompleteness
   created_at: string

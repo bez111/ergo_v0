@@ -46,7 +46,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       images: [{ url: `${origin}${SEO.image}`, width: 1200, height: 630, alt: SEO.title }],
       locale: getOgLocale(locale),
       publishedTime: "2021-04-26T00:00:00Z",
-      modifiedTime: new Date().toISOString(),
       authors: ["Alexander Chepurnoy (Kushti)"],
       tags: ["Manifesto", "Philosophy", "Decentralization", "Financial Freedom"]
     },
@@ -73,7 +72,6 @@ export default function ErgoManifestoPage() {
     description: SEO.description,
     image: `${origin}${SEO.image}`,
     datePublished: "2021-04-26T00:00:00Z",
-    dateModified: new Date().toISOString(),
     author: { "@type": "Person", name: "Alexander Chepurnoy (Kushti)", url: `${origin}/about/kushti` },
     publisher: { "@type": "Organization", name: "Ergo Platform", logo: { "@type": "ImageObject", url: `${origin}/logo-ergo.svg` } },
     mainEntityOfPage: `${origin}${PATH}`,

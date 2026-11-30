@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react'
 import { onCLS, onFCP, onLCP, onTTFB, onINP } from 'web-vitals'
+import { hasAnalyticsConsent } from "@/lib/analytics-consent"
+import { isSageReceiptPath } from "@/lib/sage/receipts/path"
 import type { Metric } from 'web-vitals'
 
 interface WebVitalsProps {
@@ -11,6 +13,7 @@ interface WebVitalsProps {
 export function WebVitals({ debug = false }: WebVitalsProps) {
   useEffect(() => {
     const reportWebVitals = (metric: Metric) => {
+      if (!hasAnalyticsConsent() || isSageReceiptPath(window.location.pathname)) return
       if (debug) {
         console.log(`[Web Vitals] ${metric.name}:`, metric.value)
       }
@@ -42,7 +45,7 @@ export function WebVitals({ debug = false }: WebVitalsProps) {
             delta: metric.delta,
             rating: metric.rating,
             navigationType: metric.navigationType,
-            url: window.location.href,
+            url: window.location.origin + window.location.pathname,
             timestamp: Date.now()
           })
         }).catch(console.error)

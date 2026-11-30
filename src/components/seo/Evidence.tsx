@@ -46,7 +46,7 @@ export function Evidence({
     <p
       role="note"
       aria-label={claim ? `${evidenceLabel} for: ${claim}` : evidenceLabel}
-      className={`text-xs text-neutral-500 leading-snug mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 ${className}`}
+      className={`text-xs text-neutral-400 leading-snug mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 ${className}`}
     >
       <span className="inline-flex items-center gap-1 font-mono uppercase tracking-wider text-neutral-400">
         <Info className="w-3 h-3" aria-hidden="true" />
@@ -78,7 +78,7 @@ export function Evidence({
         )
       })}
       {caveat && (
-        <span className="block w-full text-neutral-500 italic mt-0.5">
+        <span className="block w-full text-neutral-400 italic mt-0.5">
           {caveatLabel}: {caveat}
         </span>
       )}

@@ -5,17 +5,14 @@ import {
   signingHashRaw,
   type AccordAgreement,
   type AccordSettlementReceipt,
-  type AccordVerificationReceipt,
 } from "@accord-protocol/core"
 import { accordObjectId } from "@/lib/sage/accord-v0"
-import { canonicalizeQuestion } from "@/lib/sage/payments/agreement"
 import type { SagePaymentProof, SageQuote } from "@/lib/sage/payments/types"
 import type { SageReceiptNetwork, SageReceiptSignature, SageSettlementReceiptJson, SageVerificationReceiptJson } from "./types"
 
 interface BuildVerificationReceiptOpts {
   agreement: AccordAgreement
   quote: SageQuote
-  question: string
   proof: SagePaymentProof
   taskOutputDigest: string
   createdAt?: string
@@ -27,14 +24,7 @@ interface BuildPendingSettlementReceiptOpts {
   proof: SagePaymentProof
   network: SageReceiptNetwork
   verificationReceiptHash: `blake2b256:0x${string}`
-  settleError?: string
   createdAt?: string
-}
-
-interface NormalizeSettlementReceiptOpts {
-  settlement: AccordSettlementReceipt
-  verificationReceiptHash: `blake2b256:0x${string}`
-  network?: SageReceiptNetwork
 }
 
 export function prefixedAccordHash(value: unknown): `blake2b256:0x${string}` {
@@ -47,7 +37,6 @@ export function nowIsoSecond(): string {
 
 export function buildVerificationReceipt(opts: BuildVerificationReceiptOpts): SageVerificationReceiptJson {
   const createdAt = opts.createdAt ?? nowIsoSecond()
-  const canonicalQuestion = canonicalizeQuestion(opts.question)
   const unsigned = {
     type: "accord.verification_receipt.v0" as const,
     version: "v0" as const,
@@ -79,12 +68,7 @@ export function buildVerificationReceipt(opts: BuildVerificationReceiptOpts): Sa
       {
         name: "task_hash_matches" as const,
         result: "pass" as const,
-        detail: `note R6 matched blake2b256(canonical_question); quote.taskHash=${opts.quote.taskHash}`,
-      },
-      {
-        name: "canonical_question_bound" as const,
-        result: canonicalQuestion === opts.taskOutputDigest ? "pass" as const : "fail" as const,
-        detail: `canonical_question_hash=${prefixedAccordHash(canonicalQuestion)}`,
+        detail: `Note R6 matched the opaque commitment for task ${opts.quote.taskHash}.`,
       },
       {
         name: "payment_verified" as const,
@@ -97,61 +81,6 @@ export function buildVerificationReceipt(opts: BuildVerificationReceiptOpts): Sa
       sage_quote_id: opts.quote.quoteId,
       sage_task_hash: opts.quote.taskHash,
       note_box_id: opts.proof.noteBoxId,
-      canonical_question: canonicalQuestion,
-    },
-  }
-
-  return {
-    ...unsigned,
-    signature: signReceiptObject(unsigned, "verification"),
-  }
-}
-
-export function normalizeSettlementReceipt(opts: NormalizeSettlementReceiptOpts): SageSettlementReceiptJson {
-  const settlementWithMetadata = opts.settlement as AccordSettlementReceipt & { metadata?: unknown }
-  const unsigned = {
-    ...opts.settlement,
-    agreement_id: opts.settlement.agreement_id,
-    tx: {
-      ...opts.settlement.tx,
-      network: normalizeReceiptNetwork(opts.settlement.tx.network, opts.network),
-    },
-    verification_receipts: Array.from(
-      new Set([...(opts.settlement.verification_receipts ?? []), opts.verificationReceiptHash]),
-    ),
-    metadata: {
-      ...(isRecord(settlementWithMetadata.metadata) ? settlementWithMetadata.metadata : {}),
-      sage_receipt_role: "settlement",
-    },
-  }
-
-  return {
-    ...unsigned,
-    signature: signReceiptObject(unsigned, "settlement"),
-  }
-}
-
-export function normalizeVerificationReceiptForAccordV0(
-  receipt: AccordVerificationReceipt & { metadata?: Record<string, unknown> },
-  agreement: AccordAgreement,
-): SageVerificationReceiptJson {
-  const { signature: _oldSignature, ...rest } = receipt
-  void _oldSignature
-  const receiptId = isAccordObjectId("vr", receipt.receipt_id)
-    ? receipt.receipt_id
-    : accordObjectId("vr", {
-        agreement_id: agreement.agreement_id,
-        old_receipt_id: receipt.receipt_id,
-        evidence: receipt.evidence,
-      })
-  const unsigned = {
-    ...rest,
-    receipt_id: receiptId,
-    agreement_id: agreement.agreement_id,
-    agreement_hash: prefixedAccordHash(agreement),
-    metadata: {
-      ...(isRecord(rest.metadata) ? rest.metadata : {}),
-      ...(receiptId !== receipt.receipt_id ? { sage_legacy_receipt_id: receipt.receipt_id } : {}),
     },
   }
 
@@ -221,7 +150,7 @@ export function buildPendingSettlementReceipt(opts: BuildPendingSettlementReceip
       network: opts.network,
       tx_id: opts.proof.noteBoxId.toLowerCase(),
       box_id: opts.proof.noteBoxId.toLowerCase(),
-      proof: opts.settleError ? `settle deferred: ${opts.settleError}` : "settle deferred",
+      proof: "Note verified. Redemption has not been confirmed.",
     },
     created_at: createdAt,
     metadata: {

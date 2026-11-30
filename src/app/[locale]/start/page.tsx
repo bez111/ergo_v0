@@ -33,12 +33,12 @@ const WALLET_VERIFIED = {
 const EXCHANGE_LINKS = {
   kucoin: "https://www.kucoin.com/trade/ERG-USDT?utm_source=ergo_start",
   gateio: "https://www.gate.io/trade/ERG_USDT?utm_source=ergo_start",
-  ergodex: "https://app.ergodex.io/?utm_source=ergo_start"
+  ergodex: "https://docs.ergoplatform.com/eco/spectrum/"
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  await params; // Required for Next.js dynamic params
-  return getMetadata()
+  const { locale } = await params
+  return getMetadata(locale)
 }
 
 export default async function StartPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -255,7 +255,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
                                   </div>
                                 </div>
                                 <p className="text-gray-400 leading-relaxed mb-3">{wallet.description}</p>
-                                <p className="text-[11px] text-neutral-500 font-mono mb-4">Verified {wallet.lastVerified}</p>
+                                <p className="text-[11px] text-neutral-400 font-mono mb-4">Verified {wallet.lastVerified}</p>
                                 <EnhancedButton href={wallet.link} external={true} variant="primary" size="lg" className="w-full" icon={<wallet.icon className="h-5 w-5" />} ariaLabel={`Download ${wallet.name} wallet`}>{wallet.buttonText}</EnhancedButton>
                               </div>
                             ))}
@@ -283,7 +283,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
                             </div>
                             {step.disclaimer && (
                               <div className="mt-6 p-4 bg-neutral-900/50 border border-neutral-700/50 rounded-lg">
-                                <p className="text-xs text-gray-500 text-center"><strong>{t('page.disclaimer.title')}:</strong> {step.disclaimer}</p>
+                                <p className="text-xs text-gray-400 text-center"><strong>{t('page.disclaimer.title')}:</strong> {step.disclaimer}</p>
                               </div>
                             )}
                           </>

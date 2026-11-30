@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "Retrato da rede",
+      "recorded": "Dados de",
       "title": "Saúde da Rede",
       "titleHighlight": "em Tempo Real",
       "subtitle": "Camada base estável = contratos inteligentes confiáveis",

@@ -58,6 +58,8 @@ function readWalletConfig(): SageWalletConfig {
   const reserveBoxId = process.env.SAGE_RESERVE_BOX_ID
   const network = (process.env.SAGE_NETWORK ?? "testnet") as "mainnet" | "testnet"
 
+  if (network !== "testnet") throw new Error("Hosted Sage payments are available on testnet only.")
+
   if (!address || !reserveBoxId) {
     throw new Error(
       [

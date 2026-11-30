@@ -85,7 +85,7 @@ export default function OfficialDomainsPage() {
             &quot;Ergo&quot; and isn&apos;t on this page, treat it with the suspicion
             you&apos;d give any unsolicited crypto link.
           </p>
-          <p className="text-neutral-500 text-xs mt-3 font-mono">Last reviewed: {LAST_REVIEWED}</p>
+          <p className="text-neutral-400 text-xs mt-3 font-mono">Last reviewed: {LAST_REVIEWED}</p>
         </header>
 
         {/* Anti-phishing primer */}
@@ -132,7 +132,7 @@ export default function OfficialDomainsPage() {
           <ul className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-1">
             {wallets.map((w) => <LinkRow key={w.url} url={w.url} label={w.name} role={w.note} />)}
           </ul>
-          <p className="text-xs text-neutral-500 mt-3">
+          <p className="text-xs text-neutral-400 mt-3">
             Full wallet registry with maturity, last-verified date and
             warnings: <Link href="/wallet" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">/wallet</Link>.
           </p>
@@ -158,7 +158,7 @@ export default function OfficialDomainsPage() {
           </ul>
         </section>
 
-        <p className="text-xs text-neutral-500 mt-12">
+        <p className="text-xs text-neutral-400 mt-12">
           See something missing or impersonated? Report via{" "}
           <Link href="/legal/security" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
             responsible disclosure

@@ -1,3 +1,5 @@
+import { agentEconomySiteOrigin } from "@/lib/agent-economy/site-origin"
+import { isVerifiedFullSageReceipt, verifiedSageEvidence } from "@/lib/sage/receipts/conformance"
 import { NextResponse } from "next/server"
 import { agentEntrypoints, recommendedAgentSummary } from "@/lib/agent-economy/agent-discovery"
 import { agentEconomyMainnetGate, type MainnetGateBlocker } from "@/lib/agent-economy/mainnet-gate"
@@ -107,8 +109,7 @@ const SAGE_WIDGET_TARGET_VERSION = "0.3.0"
 
 export async function GET(req: Request) {
   const started = Date.now()
-  const requestOrigin = new URL(req.url).origin
-  const siteBaseUrl = trimSlash(process.env.AGENT_ECONOMY_LIVE_BASE_URL ?? requestOrigin)
+  const siteBaseUrl = agentEconomySiteOrigin(req.url)
 
   const [activity, storage, accord, conformanceEvidence, registry, signer, widgetNpm, mcpFly, mcpDns, mainnetGate, reviewPack, launchKit, proofExplorer, walletAgent, walletAgentPolicy, walletAgentReferenceFlow, walletAgentPolicyPlayground, ergoConnect, economicMcpTools, agentServicePublish, providerOnboarding, agentReputation, agentJobAcceptance, agentJobQuote] = await Promise.all([
     probeJson<SageActivityResponse>(`${siteBaseUrl}/api/sage/activity?limit=8`),
@@ -180,14 +181,12 @@ export async function GET(req: Request) {
   const remoteMainnetBlockers = (mainnetGate.data as { blockers?: MainnetGateBlocker[] } | null)?.blockers
   const mainnetBlockers = (Array.isArray(remoteMainnetBlockers) ? remoteMainnetBlockers : agentEconomyMainnetGate.blockers)
     .filter((blocker) => blocker.state !== "open")
-  const conformanceEvidencePassed = conformanceEvidence.data?.status === "passed" &&
-    Boolean(conformanceEvidence.data.achieved_level) &&
-    conformanceEvidence.data.ready_for_registry === true
+  const conformanceEvidencePassed = await verifiedSageEvidence(siteBaseUrl, conformanceEvidence.data)
   const conformanceLevel = conformanceEvidence.data?.achieved_level ?? null
   const conformanceReceiptId = conformanceEvidence.data?.receipt_id ?? null
   const conformanceHref = conformanceEvidence.data?.signed_artifact_url ?? "/evidence/sage/latest-evidence.json"
   const conformanceReceiptResolved = Boolean(
-    latestFullReceipt?.id && conformanceReceiptId === latestFullReceipt.id,
+    conformanceEvidencePassed && latestFullReceipt?.id && conformanceReceiptId === latestFullReceipt.id,
   )
   const conformancePassed = conformanceEvidencePassed && conformanceReceiptResolved
   const registryMerged = conformancePassed &&
@@ -222,14 +221,14 @@ export async function GET(req: Request) {
       latestFullReceipt ? "live" : "blocked",
       latestFullReceipt
         ? `Latest full bundle: ${shortId(latestFullReceipt.id)}`
-        : "Needs one new paid Sage flow after Blob",
+        : "A new paid testnet flow must produce a complete signed receipt.",
       latestFullReceipt?.public_receipt_url ?? "/api/sage/receipt/blob-probe-2026-05-16",
     ),
     gate(
       "accord-bridge",
       "Accord/402 bridge",
       accord.ok && accord.data?.ok === true ? "live" : "degraded",
-      accord.ok ? `Descriptor level: ${accord.data?.level ?? "reported"}` : accord.error ?? "descriptor unavailable",
+      accord.ok ? "The Accord payment challenge descriptor is available." : accord.error ?? "descriptor unavailable",
       "/api/sage/accord",
     ),
     gate(
@@ -249,7 +248,7 @@ export async function GET(req: Request) {
           ? `Signed ${conformanceLevel} evidence published for the latest full receipt bundle`
           : latestFullReceipt
             ? `Signed ${conformanceLevel} evidence references ${shortId(conformanceReceiptId ?? undefined)}, not the latest readable full receipt`
-            : `Signed ${conformanceLevel} evidence is published, but the referenced full receipt is not currently readable`
+            : `The historical ${conformanceLevel} attestation is published. The current testnet flow still needs a complete signed receipt.`
         : latestFullReceipt
           ? "Ready for conformance run and signed evidence"
           : "Blocked until a full receipt bundle exists",
@@ -503,10 +502,10 @@ export async function GET(req: Request) {
     posture: {
       label: "testnet_live_proof",
       mainnet_ready: false,
-      note: "Live testnet proof. Full receipt, signed L1 conformance evidence, signer ops, and testnet identity are published; mainnet claims remain blocked until an audit-bound mainnet script identity and external review artifact exist.",
+      note: "Current receipt and conformance status are reported below. Historical May 2026 evidence remains available separately.",
     },
     monitor: {
-      request_origin: requestOrigin,
+      request_origin: siteBaseUrl,
       site_base_url: siteBaseUrl,
       agents: agentEntrypoints.human_agent_page,
       capabilities_api: agentEntrypoints.agent_capabilities_api,
@@ -517,7 +516,8 @@ export async function GET(req: Request) {
       storage_configured: storageConfigured,
       receipt_storage_healthy: storageHealthy,
       latest_full_receipt_id: latestFullReceipt?.id ?? null,
-      accord_conformance_level: conformanceEvidencePassed ? conformanceLevel : null,
+      accord_conformance_level: conformancePassed ? conformanceLevel : null,
+      published_evidence_level: conformanceEvidencePassed ? conformanceLevel : null,
       accord_conformance_evidence: conformanceEvidencePassed ? conformanceHref : null,
       accord_conformance_receipt_resolved: conformanceReceiptResolved,
       accord_registry_merged: registryMerged,
@@ -570,7 +570,7 @@ export async function GET(req: Request) {
       }]),
       ...(conformanceEvidencePassed && !conformanceReceiptResolved ? [{
         id: "conformance-receipt-resolution",
-        label: "Make the signed conformance receipt resolve as full_receipt_bundle from /api/sage/receipt/<id>",
+        label: "Publish a fresh signed conformance run referencing a new complete testnet receipt",
         owner: "storage",
         blocked_by_external: !storageHealthy,
       }] : conformancePassed && !registryMerged ? [{
@@ -635,7 +635,7 @@ export async function GET(req: Request) {
 
   return NextResponse.json(body, {
     headers: {
-      "Cache-Control": "s-maxage=60, stale-while-revalidate=120",
+      "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
     },
   })
 }
@@ -667,9 +667,7 @@ async function discoverLatestFullReceipt(
     ),
   )
 
-  const full = receipts.find(
-    (receipt) => receipt.data?.ok === true && receipt.data.completeness === "full_receipt_bundle",
-  )
+  const full = receipts.find(receipt => isVerifiedFullSageReceipt(receipt.data))
   if (full?.data) return full.data
 
   return null
@@ -770,9 +768,6 @@ function shortId(id?: string) {
   return id.length > 14 ? `${id.slice(0, 8)}...${id.slice(-6)}` : id
 }
 
-function trimSlash(value: string) {
-  return value.replace(/\/+$/, "")
-}
 
 function isAtLeastVersion(version: string, target: string) {
   const parse = (value: string) => value.split(".").map((part) => Number.parseInt(part, 10) || 0)
@@ -838,7 +833,7 @@ function buildLifecycle(opts: {
       detail: opts.latestFullReceipt
         ? `Full bundle stored for ${shortId(opts.latestFullReceipt.id)}.`
         : opts.storageHealthy
-          ? "Needs one new paid Sage flow after Blob storage."
+          ? "A new paid testnet flow must produce a complete signed receipt. storage."
           : "Receipt storage must pass the Blob write/read probe first.",
       evidence_href: opts.latestFullReceipt?.public_receipt_url ?? "/api/sage/receipt/blob-probe-2026-05-16",
     },
@@ -855,7 +850,7 @@ function buildLifecycle(opts: {
       detail: opts.conformancePassed
         ? `Signed ${opts.conformanceLevel ?? "L1"} conformance evidence is published and its receipt resolves as a full bundle.`
         : opts.conformanceEvidencePassed
-          ? "Signed conformance evidence is published, but its referenced receipt is not currently readable as a full receipt bundle."
+          ? "Historical signed evidence is available. Current L1 requires a fresh signed run referencing a complete receipt."
         : opts.latestFullReceipt
           ? "Ready for signed conformance artifact generation."
           : "Blocked by the missing full receipt bundle.",

@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "網路快照",
+      "recorded": "資料記錄日期",
       "title": "即時網路",
       "titleHighlight": "健康狀況",
       "subtitle": "穩定的基礎層 = 可靠的智能合約",

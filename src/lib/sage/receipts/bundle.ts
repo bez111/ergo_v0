@@ -1,11 +1,7 @@
 import type { AccordAgreement } from "@accord-protocol/core"
-import { accordObjectId, inlineInputRef } from "@/lib/sage/accord-v0"
-import { canonicalizeQuestion } from "@/lib/sage/payments/agreement"
 import type { SagePaymentProof, SageQuote, SageVerificationResult } from "@/lib/sage/payments/types"
 import { explorerBoxUrl, explorerUrl } from "@/lib/sage/explorer/fetch-tx"
 import {
-  normalizeSettlementReceiptForAccordV0,
-  normalizeVerificationReceiptForAccordV0,
   nowIsoSecond,
   prefixedAccordHash,
 } from "./artifacts"
@@ -13,7 +9,6 @@ import type { SageReceiptBundle, SageReceiptNetwork } from "./types"
 
 interface BuildReceiptBundleOpts {
   quote: SageQuote
-  question: string
   proof: SagePaymentProof
   result: SageVerificationResult
   agreement: AccordAgreement
@@ -23,7 +18,7 @@ interface BuildReceiptBundleOpts {
 const SITE_URL = "https://www.ergoblockchain.org"
 
 export function buildSageReceiptBundle(opts: BuildReceiptBundleOpts): SageReceiptBundle {
-  const { quote, question, proof, result, agreement, network } = opts
+  const { quote, proof, result, agreement, network } = opts
   if (!result.verificationReceipt || !result.settlementReceipt) {
     throw new Error("verification and settlement receipt artifacts are required")
   }
@@ -35,7 +30,8 @@ export function buildSageReceiptBundle(opts: BuildReceiptBundleOpts): SageReceip
   const status = settlementTxId ? "settled_on_chain" : "verified_pending_redemption"
   const now = nowIsoSecond()
 
-  return normalizeSageReceiptBundleForAccordV0({
+  return {
+    privacy: "opaque_task_v2",
     ok: true,
     type: "sage.receipt_bundle.v1",
     version: "v1",
@@ -48,11 +44,11 @@ export function buildSageReceiptBundle(opts: BuildReceiptBundleOpts): SageReceip
     public_receipt_url: `${SITE_URL}/r/sage/${id}`,
     api_receipt_url: `${SITE_URL}/api/sage/receipt/${id}`,
     explorer_url: settlementTxId ? explorerUrl(settlementTxId, network) : explorerBoxUrl(proof.noteBoxId, network),
-    quote,
-    payment_proof: proof,
+    quote: publicQuote(quote),
+    payment_proof: { quoteId: quote.quoteId, noteBoxId: proof.noteBoxId },
     task: {
-      question,
-      canonical_question: canonicalizeQuestion(question),
+      question: null,
+      canonical_question: null,
       task_hash: quote.taskHash,
     },
     chain: {
@@ -73,68 +69,53 @@ export function buildSageReceiptBundle(opts: BuildReceiptBundleOpts): SageReceip
       verification_receipt_json: result.verificationReceipt,
       settlement_receipt_json: result.settlementReceipt,
     },
-  })
-}
-
-export function normalizeSageReceiptBundleForAccordV0(bundle: SageReceiptBundle): SageReceiptBundle {
-  const agreement = bundle.accord.agreement_json
-  const verification = bundle.accord.verification_receipt_json
-  const settlement = bundle.accord.settlement_receipt_json
-  if (!agreement || !verification || !settlement) return bundle
-
-  const normalizedAgreement = normalizeAgreementForAccordV0(agreement, bundle)
-  const normalizedVerification = normalizeVerificationReceiptForAccordV0(verification, normalizedAgreement)
-  const verificationReceiptHash = prefixedAccordHash(normalizedVerification)
-  const normalizedSettlement = normalizeSettlementReceiptForAccordV0(
-    settlement,
-    normalizedAgreement,
-    verificationReceiptHash,
-    bundle.network,
-  )
-
-  return {
-    ...bundle,
-    completeness: "full_receipt_bundle",
-    accord: {
-      agreement_hash: prefixedAccordHash(normalizedAgreement),
-      verification_receipt_hash: verificationReceiptHash,
-      settlement_receipt_hash: prefixedAccordHash(normalizedSettlement),
-      agreement_json: normalizedAgreement,
-      verification_receipt_json: normalizedVerification,
-      settlement_receipt_json: normalizedSettlement,
-    },
   }
 }
 
-function normalizeAgreementForAccordV0(agreement: AccordAgreement, bundle: SageReceiptBundle): AccordAgreement {
-  const canonicalQuestion =
-    bundle.task.canonical_question ??
-    (bundle.task.question ? canonicalizeQuestion(bundle.task.question) : null) ??
-    stripInlinePrefix(agreement.task.input_ref) ??
-    bundle.quote.quoteId
-  const agreementId = isAccordObjectId("acc", agreement.agreement_id)
-    ? agreement.agreement_id
-    : accordObjectId("acc", {
-        provider: "sage",
-        quote_id: bundle.quote.quoteId,
-        task_hash: bundle.quote.taskHash,
-        legacy_agreement_id: agreement.agreement_id,
-      })
-  const inputRef = /^(github|https|ipfs|data|inline):/.test(agreement.task.input_ref)
-    ? agreement.task.input_ref
-    : inlineInputRef(canonicalQuestion)
+function publicQuote(input: SageQuote): SageQuote {
+  const { quoteId, taskHash, issuedAt, expiresAt, price, receiverAddress, reserveBoxId, deadline } = input
+  return { quoteId, taskHash, issuedAt, expiresAt, price, receiverAddress, reserveBoxId, deadline }
+}
 
+/** Publish original signed bytes only for receipts created with the opaque task format. */
+export function publicSageReceipt(bundle: SageReceiptBundle): SageReceiptBundle {
+  const { id, status, created_at, updated_at, network } = bundle
+  const opaque = bundle.privacy === "opaque_task_v2"
+  const noteId = bundle.chain.note_box_id
+  const txId = bundle.chain.settlement_tx_id
+  const quote = publicQuote(bundle.quote)
+  if (!opaque) {
+    // Older quotes were supplied by clients. Publish only recognisable chain identifiers.
+    quote.quoteId = /^[a-f0-9]{20}$/i.test(quote.quoteId) ? quote.quoteId : "unknown"
+    quote.taskHash = isHex64(quote.taskHash) ? quote.taskHash : "unknown"
+    quote.reserveBoxId = isHex64(quote.reserveBoxId) ? quote.reserveBoxId : "unknown"
+    quote.receiverAddress = /^[1-9A-HJ-NP-Za-km-z]{45,60}$/.test(quote.receiverAddress) ? quote.receiverAddress : "unknown"
+    quote.price = /^\d+(\.\d{1,9})?$/.test(quote.price) ? quote.price : "0"
+    quote.deadline = "+120 blocks"
+    delete quote.issuedAt
+    quote.expiresAt = ""
+  }
   return {
-    ...agreement,
-    agreement_id: agreementId,
-    task: {
-      ...agreement.task,
-      input_ref: inputRef,
+    ok: true, type: "sage.receipt_bundle.v1", version: "v1", id, status, network, created_at, updated_at,
+    ...(opaque ? { privacy: bundle.privacy } : {}),
+    completeness: opaque ? bundle.completeness : "legacy_hashes_only",
+    public_receipt_url: `${SITE_URL}/r/sage/${id}`,
+    api_receipt_url: `${SITE_URL}/api/sage/receipt/${id}`,
+    explorer_url: txId ? explorerUrl(txId, network) : explorerBoxUrl(noteId, network),
+    quote,
+    task: { question: null, canonical_question: null, task_hash: quote.taskHash },
+    payment_proof: { quoteId: quote.quoteId, noteBoxId: noteId },
+    chain: {
+      network, receiver: quote.receiverAddress === "unknown" ? null : quote.receiverAddress,
+      note_box_id: noteId, note_explorer_url: explorerBoxUrl(noteId, network),
+      settlement_tx_id: txId, settlement_explorer_url: txId ? explorerUrl(txId, network) : null,
+      payment_erg: quote.price, payment_nano_erg: ergDecimalToNanoString(quote.price),
     },
-    metadata: {
-      ...(agreement.metadata ?? {}),
-      sage_quote_id: bundle.quote.quoteId,
-      ...(agreementId !== agreement.agreement_id ? { sage_legacy_agreement_id: agreement.agreement_id } : {}),
+    accord: opaque ? bundle.accord : {
+      agreement_hash: bundle.accord.agreement_hash,
+      verification_receipt_hash: bundle.accord.verification_receipt_hash,
+      settlement_receipt_hash: bundle.accord.settlement_receipt_hash,
+      agreement_json: null, verification_receipt_json: null, settlement_receipt_json: null,
     },
   }
 }
@@ -154,14 +135,6 @@ export function receiptAliases(bundle: SageReceiptBundle): string[] {
 
 function isHex64(value: string): boolean {
   return /^[0-9a-f]{64}$/i.test(value)
-}
-
-function isAccordObjectId(prefix: "acc" | "vr" | "sr", value: unknown): value is `${typeof prefix}_${string}` {
-  return typeof value === "string" && new RegExp(`^${prefix}_[0-9A-HJKMNP-TV-Z]{26}$`).test(value)
-}
-
-function stripInlinePrefix(value: string): string {
-  return value.startsWith("inline:") ? value.slice("inline:".length) : value
 }
 
 function ergDecimalToNanoString(value: string): string {

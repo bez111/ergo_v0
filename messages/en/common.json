@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Ergo community portal",
+    "filters": "Filters",
+    "type": "Type",
+    "language": "Language",
+    "all": "All",
+    "popular": "Popular searches",
+    "recent": "Recent searches",
+    "clear": "Clear history",
+    "matches": "Matches",
+    "details": "Details",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset view"
+  },
   "common": {
     "loading": "Loading...",
     "error": "Error",

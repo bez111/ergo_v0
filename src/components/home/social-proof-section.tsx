@@ -150,7 +150,7 @@ export function SocialProofSection() {
               <stat.icon className="h-8 w-8 text-orange-400 mx-auto mb-3 group-hover:scale-110 transition-transform duration-200" />
               <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
               <div className="text-sm text-orange-400 font-mono font-semibold mb-2">{stat.label}</div>
-              <div className="text-xs text-gray-500 font-mono">{stat.description}</div>
+              <div className="text-xs text-gray-400 font-mono">{stat.description}</div>
             </motion.div>
           ))}
         </motion.div>

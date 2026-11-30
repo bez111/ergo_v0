@@ -25,6 +25,7 @@ function aliasBlobPath(id: string): string {
 export async function saveReceiptBundle(
   bundle: SageReceiptBundle,
   aliases: string[],
+  createOnly = false,
 ): Promise<SageReceiptStorageResult> {
   if (!isReceiptStorageConfigured()) {
     return {
@@ -50,26 +51,12 @@ export async function saveReceiptBundle(
   try {
     await put(path, JSON.stringify(stored, null, 2), {
       access: "private",
-      allowOverwrite: true,
+      allowOverwrite: !createOnly,
       contentType: "application/json; charset=utf-8",
       cacheControlMaxAge: 60,
     })
 
-    await Promise.all(
-      safeAliases.map((alias) => {
-        const pointer: SageReceiptAlias = {
-          type: "sage.receipt_alias.v1",
-          target: bundle.id,
-          created_at: savedAt,
-        }
-        return put(aliasBlobPath(alias), JSON.stringify(pointer, null, 2), {
-          access: "private",
-          allowOverwrite: true,
-          contentType: "application/json; charset=utf-8",
-          cacheControlMaxAge: 60,
-        })
-      }),
-    )
+    await indexReceiptAliases(bundle.id, safeAliases, savedAt)
 
     return { ok: true, path, aliases: safeAliases }
   } catch (error) {
@@ -80,6 +67,15 @@ export async function saveReceiptBundle(
       error: error instanceof Error ? error.message : "Vercel Blob write failed",
     }
   }
+}
+
+export async function indexReceiptAliases(id: string, aliases: string[], createdAt: string) {
+  const pointer: SageReceiptAlias = { type: "sage.receipt_alias.v1", target: id, created_at: createdAt }
+  await Promise.all(aliases.filter(isValidReceiptLookupId).map(alias =>
+    put(aliasBlobPath(alias), JSON.stringify(pointer), {
+      access: "private", allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 60,
+    }),
+  ))
 }
 
 export async function loadReceiptBundle(id: string): Promise<{
@@ -98,7 +94,7 @@ export async function loadReceiptBundle(id: string): Promise<{
 
   try {
     const direct = await readJsonBlob<SageReceiptBundle>(receiptBlobPath(id))
-    if (direct?.type === "sage.receipt_bundle.v1") {
+    if (direct?.type === "sage.receipt_bundle.v1" && direct.status !== "verified_pending_redemption") {
       return { ok: true, configured: true, bundle: direct }
     }
 
@@ -110,6 +106,7 @@ export async function loadReceiptBundle(id: string): Promise<{
       }
     }
 
+    if (direct?.type === "sage.receipt_bundle.v1") return { ok: true, configured: true, bundle: direct }
     return { ok: false, configured: true, reason: "receipt not found in blob storage" }
   } catch (error) {
     return {

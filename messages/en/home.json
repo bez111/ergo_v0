@@ -1,5 +1,28 @@
 {
   "hero": {
+    "network": {
+      "live": "Live",
+      "height": "Block height",
+      "txIndex": "Latest transaction index",
+      "hash": "Hash rate",
+      "supply": "Circulating supply",
+      "max": "of {supply} maximum",
+      "age": "Network age",
+      "days": "{days} days",
+      "since": "since launch"
+    },
+    "portal": {
+      "headline": "Where autonomous work gets paid, proven, and settled.",
+      "intro": "Explore Ergo, a proof-of-work blockchain. Start with a wallet, build with ErgoScript, or inspect a payment receipt on the test network.",
+      "start": "Get started",
+      "develop": "Developer guides",
+      "receipt": "Inspect a testnet receipt",
+      "status": "Live proof",
+      "full": "Receipt archive",
+      "settled": "Settled",
+      "audit": "Audit pending",
+      "summary": "Proof status"
+    },
     "gates": {
       "label": "Live gates",
       "unavailable": "Status unavailable"

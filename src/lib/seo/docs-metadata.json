@@ -1,0 +1,1834 @@
+{
+  "/docs/contribute": {
+    "title": "Contributing to Ergo",
+    "description": "Ergo is an open-source project driven by its community."
+  },
+  "/docs/developers/bounties-grants": {
+    "title": "Bounties & Grants",
+    "description": "Discover funding opportunities, development bounties, and educational programs to support your journey in the Ergo ecosystem."
+  },
+  "/docs/developers/box/assets": {
+    "title": "Box Assets — Box",
+    "description": "Understanding assets, tokens, and data structures in Ergo boxes"
+  },
+  "/docs/developers/box/lifecycle": {
+    "title": "Box Lifecycle — Box",
+    "description": "Understanding how boxes are created, consumed, and managed"
+  },
+  "/docs/developers/box/modelling": {
+    "title": "Box Modelling",
+    "description": "Advanced patterns and techniques for modeling complex state"
+  },
+  "/docs/developers/box": {
+    "title": "Box Model",
+    "description": "Understanding Ergo's extended UTXO model and box-based architecture"
+  },
+  "/docs/developers/community-support": {
+    "title": "Community Support",
+    "description": "The Ergo community is vibrant, welcoming, and always ready to help developers at every stage of their journey."
+  },
+  "/docs/developers/cryptographic-primitives/avl": {
+    "title": "AVL Trees in Ergo: An Overview",
+    "description": "AVL trees, a type of highly efficient authenticated data structure, are natively supported in Ergo."
+  },
+  "/docs/developers/cryptographic-primitives/diffie": {
+    "title": "Diffie-Hellman (DH) Protocol",
+    "description": "The Diffie-Hellman (DH) protocol is a cornerstone of cryptography, allowing two parties to generate a shared secret over a public communication channel."
+  },
+  "/docs/developers/cryptographic-primitives/interlink-vectors": {
+    "title": "Interlink Vectors in Ergo",
+    "description": "Interlink vectors are a fundamental component of the Proof-of-Proof-of-Work (PoPow) protocol in the Ergo blockchain."
+  },
+  "/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs/implementation": {
+    "title": "Using Merkle Batch Proofs on Ergo",
+    "description": "Comprehensive guide for implementing Merkle Batch Proofs in Ergo applications"
+  },
+  "/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs": {
+    "title": "Merkle Batch Proofs in Ergo",
+    "description": "Advanced cryptographic structure for efficient verification of multiple data elements"
+  },
+  "/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs/testing": {
+    "title": "Testing Merkle Batch Proofs",
+    "description": "Comprehensive testing strategies for Merkle Batch Proofs in Ergo, covering Rust and Scala implementations with detailed examples and verification methods."
+  },
+  "/docs/developers/cryptographic-primitives/merkle-tree/core": {
+    "title": "Transaction Merkle Tree — Cryptographic Primitives",
+    "description": "Core Merkle Tree implementation for transaction verification within blocks"
+  },
+  "/docs/developers/cryptographic-primitives/merkle-tree/extension-block": {
+    "title": "Extension Block Merkle Tree in Ergo",
+    "description": "Advanced Merkle Tree implementation for extension block metadata verification"
+  },
+  "/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs": {
+    "title": "Example: Lite Client Checking Merkle Proof",
+    "description": "Comprehensive guide for lightweight clients to verify Merkle proofs against incomplete headers in decentralized mining scenarios."
+  },
+  "/docs/developers/cryptographic-primitives/merkle-tree": {
+    "title": "Merkle Trees in Ergo",
+    "description": "Merkle Trees are a fundamental data structure in the Ergo blockchain, ensuring the integrity and authenticity of data."
+  },
+  "/docs/developers/cryptographic-primitives/other-signatures/distributed": {
+    "title": "Improved Distributed Signatures — Distributed",
+    "description": "Advanced distributed signature protocols in Ergo that enable secure multi-party signing with improved security and simplified API."
+  },
+  "/docs/developers/cryptographic-primitives/other-signatures/improved": {
+    "title": "Improved Distributed Signatures — Improved",
+    "description": "The initial implementation of distributed signatures support in the Ergo node worked well in simple cases, and ZK Treasury was built on top of it."
+  },
+  "/docs/developers/cryptographic-primitives/other-signatures/internals": {
+    "title": "Signature Scheme Internals",
+    "description": "This document provides an in-depth look at the signature schemes used in the Ergo blockchain."
+  },
+  "/docs/developers/cryptographic-primitives/other-signatures": {
+    "title": "Other Signature Schemes",
+    "description": "Beyond Schnorr and Diffie-Hellman, Ergo supports a variety of advanced signature schemes that enable complex cryptographic protocols, privacy-preserving transactions, and…"
+  },
+  "/docs/developers/cryptographic-primitives/other-signatures/ring": {
+    "title": "Ring Signatures",
+    "description": "Advanced privacy-preserving cryptographic technique that allows a user to sign a transaction on behalf of a group without revealing which specific group member signed it."
+  },
+  "/docs/developers/cryptographic-primitives/other-signatures/threshold/3-out-of-5": {
+    "title": "3-out-of-5 Threshold Signature",
+    "description": "A practical example of threshold signatures in Ergo, demonstrating how to create a ring spending contract where any member of a group can make a transaction without revealing…"
+  },
+  "/docs/developers/cryptographic-primitives/other-signatures/threshold": {
+    "title": "Threshold Signatures",
+    "description": "Threshold signatures are a cryptographic mechanism that allows a subset of a group to collectively sign a transaction, providing enhanced security and distributed trust."
+  },
+  "/docs/developers/cryptographic-primitives": {
+    "title": "Cryptographic Primitives",
+    "description": "This document provides an in-depth look at the cryptographic schemes, protocols, and data structures used in the Ergo blockchain."
+  },
+  "/docs/developers/cryptographic-primitives/popow": {
+    "title": "Proof of Proof-of-Work (PoPow) Data Structures in Ergo",
+    "description": "Proof of Proof-of-Work (PoPow) is an advanced protocol that enables lightweight clients to securely and efficiently verify that a blockchain follows the longest chain rule…"
+  },
+  "/docs/developers/cryptographic-primitives/schnorr": {
+    "title": "Schnorr Signature",
+    "description": "In the simplest case, a signature in an Ergo transaction is a Schnorr signature."
+  },
+  "/docs/developers/cryptographic-primitives/zerojoin": {
+    "title": "Exploring ZeroJoin",
+    "description": "ZeroJoin is a privacy-centric mechanism designed for the Ergo blockchain, providing users with the ability to restore fungibility to digital tokens through anonymous transactions."
+  },
+  "/docs/developers/data-model-apis/address_types": {
+    "title": "Address Types",
+    "description": "Address types are (semantics described below):"
+  },
+  "/docs/developers/data-model-apis/address_validation": {
+    "title": "Address Validation",
+    "description": "ergo-simple-addresses contains few zero-dependencies Java-friendly utils for working with addresses."
+  },
+  "/docs/developers/data-model-apis/assets/nfts/minting/on-chain": {
+    "title": "On-chain NFTs",
+    "description": "Storing images directly on the blockchain"
+  },
+  "/docs/developers/data-model-apis/assets/nfts/minting": {
+    "title": "Creating an NFT",
+    "description": "A guide to minting Non-Fungible Tokens on the Ergo blockchain."
+  },
+  "/docs/developers/data-model-apis/assets/nfts/minting/simple-example": {
+    "title": "NFT Examples",
+    "description": "minting-for-dummies is a basic tool for NFT minting quickly in Scala."
+  },
+  "/docs/developers/data-model-apis/assets/nfts/minting/v1-v2": {
+    "title": "Design Choices: V1 vs V2",
+    "description": "EIP-0024 offers two design versions for artwork issuance: V1 and V2."
+  },
+  "/docs/developers/data-model-apis/assets/nfts": {
+    "title": "Non-Fungible Tokens on Ergo",
+    "description": "Understanding unique and indivisible blockchain tokens"
+  },
+  "/docs/developers/data-model-apis/assets/nfts/royalties": {
+    "title": "Royalties",
+    "description": "Understanding NFT royalties on the Ergo blockchain"
+  },
+  "/docs/developers/data-model-apis/assets": {
+    "title": "Box Assets — Data Model Apis",
+    "description": "Understanding different types of assets that can be stored in Ergo boxes"
+  },
+  "/docs/developers/data-model-apis/assets/singletons": {
+    "title": "Singletons",
+    "description": "Understanding singleton tokens in the UTXO model"
+  },
+  "/docs/developers/data-model-apis/assets/standards/artwork-contract": {
+    "title": "EIP-0024: Artwork Contract",
+    "description": "Standards for NFT artwork creation and royalty management"
+  },
+  "/docs/developers/data-model-apis/assets/standards/asset-standard": {
+    "title": "EIP-0004: Asset Standard",
+    "description": "This standard provides a uniform way to issue Ergo tokens."
+  },
+  "/docs/developers/data-model-apis/assets/standards/auction-contract": {
+    "title": "EIP-0022: Auction Contract",
+    "description": "Standardized auction mechanisms for token trading"
+  },
+  "/docs/developers/data-model-apis/assets/standards/genuine-token-verification": {
+    "title": "EIP-0021: Genuine Token Verification",
+    "description": "Protocols for verifying token authenticity and legitimacy"
+  },
+  "/docs/developers/data-model-apis/assets/standards": {
+    "title": "Standards — Assets",
+    "description": "Asset standards and verification protocols"
+  },
+  "/docs/developers/data-model-apis/assets/tokens/burning": {
+    "title": "Burning a token",
+    "description": "Understanding how to remove unwanted tokens from your wallet"
+  },
+  "/docs/developers/data-model-apis/assets/tokens": {
+    "title": "Tokens on Ergo",
+    "description": "Understanding native tokens and their versatile applications in Ergo"
+  },
+  "/docs/developers/data-model-apis/assets/tokens/perpetual": {
+    "title": "Perpetual Tokens — Tokens",
+    "description": "Understanding perpetual tokens in ErgoScript"
+  },
+  "/docs/developers/data-model-apis/babel-fees/babel-fleet": {
+    "title": "Babel Fees Plugin Documentation",
+    "description": "The Babel Fees Plugin is a specialized extension for the Fleet SDK designed to simplify the process of using Babel Fees within Ergo transactions."
+  },
+  "/docs/developers/data-model-apis/babel-fees/how-to": {
+    "title": "How To Use Babel Fees",
+    "description": "Every blockchain requires a fee to fund transactions, and it is most often a blockchain's respective coin that pays for transactions on the network."
+  },
+  "/docs/developers/data-model-apis/babel-fees/implementation": {
+    "title": "Babel Fees Implementation Guide",
+    "description": "This guide provides detailed instructions for implementing Babel fees in your Ergo applications."
+  },
+  "/docs/developers/data-model-apis/babel-fees": {
+    "title": "Babel Fees",
+    "description": "Babel fees (introduced via EIP-0031) allow users to pay transaction fees in tokens other than the platform's primary token (ERG)."
+  },
+  "/docs/developers/data-model-apis/block-adproofs": {
+    "title": "ADProofs (Authenticated Data Proofs)",
+    "description": "ADProofs, short for Authenticated Data Proofs, are a crucial component of Ergo's block structure that allows for efficient and secure validation of transactions without requiring…"
+  },
+  "/docs/developers/data-model-apis/block-header": {
+    "title": "Block Header",
+    "description": "The block header in Ergo serves as a concise summary of a block's critical information. It plays a vital role in maintaining the integrity and security of the blockchain."
+  },
+  "/docs/developers/data-model-apis/block-transactions": {
+    "title": "Block Transactions",
+    "description": "The Transactions section of an Ergo block is the heart of the blockchain's state changes."
+  },
+  "/docs/developers/data-model-apis/composing/chained-transaction": {
+    "title": "Executing a Chained Transaction",
+    "description": "Chained transactions allow for the sequential use of outputs from off-chain transactions."
+  },
+  "/docs/developers/data-model-apis/composing": {
+    "title": "Composing Transactions",
+    "description": "Each Ergo transaction represents an atomic state transition operation. This operation destroys an existing box from the state and generates new ones."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction/data-inputs": {
+    "title": "Data Inputs in ErgoScript — Composing",
+    "description": "ErgoScript's data inputs are a novel feature that enhances the traditional UTXO-based blockchain's functionality."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction/fees": {
+    "title": "Transaction Fees in Ergo — Composing",
+    "description": "Each Ergo transaction is an atomic state transition operation, involving the destruction of one or more boxes from the state and the creation of new ones."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction/format": {
+    "title": "Box Format — Composing",
+    "description": "In Ergo's protocol, a 'box' is a fundamental entity that encapsulates various types of information."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction/merkle-tree": {
+    "title": "Transaction Merkle Tree — Composing",
+    "description": "In the Ergo blockchain, the Transaction Merkle Tree is a vital data structure that ensures the integrity and authenticity of transactions within a block."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction": {
+    "title": "Interacting with an Ergo Wallet",
+    "description": "Format Understand the transaction format and structure for wallet interactions."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction/signing": {
+    "title": "Transaction Signing Process — Composing",
+    "description": "To initiate a transaction, a spending transaction tx is required as an input."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction/signing-backend": {
+    "title": "Signing Transactions Using a Backend Wallet — Composing",
+    "description": "There are various scenarios where signing a transaction on the backend is necessary."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction/unified-transactions": {
+    "title": "Unified Transactions in Ergo — Composing",
+    "description": "Transactions in Ergo are pivotal in enabling a variety of operations within the network."
+  },
+  "/docs/developers/data-model-apis/composing/wallet-interaction/validation": {
+    "title": "Transaction Validation Rules — Composing",
+    "description": "The validation of a single transaction is divided into two stages: stateless checks and stateful checks."
+  },
+  "/docs/developers/data-model-apis/discrete": {
+    "title": "Discrete Logarithm Proofs in Ergo",
+    "description": "Discrete logarithm proofs are a fundamental cryptographic primitive in Ergo's signature verification mechanism, based on the computational hardness of the discrete logarithm…"
+  },
+  "/docs/developers/data-model-apis/extension-section": {
+    "title": "Ergo Block Structure: The Extension Section",
+    "description": "Unlike many blockchains that only store transaction data, Ergo includes a specialized Extension section in each block."
+  },
+  "/docs/developers/data-model-apis/lifecycle": {
+    "title": "Box Lifecycle — Data Model Apis",
+    "description": "Understanding the journey of a box from creation to destruction in the Ergo blockchain"
+  },
+  "/docs/developers/data-model-apis/modeling": {
+    "title": "Ergo Box Design: A Comprehensive Guide",
+    "description": "Understanding box modeling and design principles"
+  },
+  "/docs/developers/data-model-apis": {
+    "title": "The Ergo Data Model: Revolutionizing Blockchain Architecture",
+    "description": "This document provides a comprehensive and in-depth exploration of Ergo's unique data model, based on the UTXO (Unspent Transaction Output) model, enhanced with powerful smart…"
+  },
+  "/docs/developers/data-model-apis/registers": {
+    "title": "Ergo Box Registers",
+    "description": "Understanding Ergo box registers and their computational potential"
+  },
+  "/docs/developers/data-model-apis/resources/model-transaction": {
+    "title": "Understanding Model Transaction",
+    "description": "The UTXO (Unspent Transaction Output) model, which we use, can be a bit confusing if you're used to the Account model."
+  },
+  "/docs/developers/data-model-apis/resources": {
+    "title": "Data Model & APIs Resources",
+    "description": "ErgoTool Comprehensive development toolkit for building and testing Ergo applications with transaction construction, script validation, and blockchain interaction tools."
+  },
+  "/docs/developers/data-model-apis/resources/payments": {
+    "title": "Payments",
+    "description": "ErgoPay and the web dApp connectors that Nautilus uses serve similar purposes but have key differences."
+  },
+  "/docs/developers/data-model-apis/resources/standards/eip17": {
+    "title": "Proxy Contracts (EIP-17)",
+    "description": "Outsourcing transaction generation to an external service/dApp can be useful or even needed in various circumstances."
+  },
+  "/docs/developers/data-model-apis/resources/standards/eip20": {
+    "title": "ErgoPay Protocol (EIP-20)",
+    "description": "Authors: @aslesarenko, @MrStahlfelge"
+  },
+  "/docs/developers/data-model-apis/resources/standards/eip25": {
+    "title": "Payment Request URI (EIP-25)",
+    "description": "Like BIP-0021 for Bitcoin, this EIP proposes a URI scheme for initiating payments."
+  },
+  "/docs/developers/data-model-apis/resources/standards/jitc": {
+    "title": "Just-In-Time Costing (JITC)",
+    "description": "Discussions about transaction efficiency, scalability, and costing are common in the cryptocurrency space."
+  },
+  "/docs/developers/data-model-apis/resources/standards": {
+    "title": "Standards — Resources",
+    "description": "Ergo Improvement Proposals (EIPs) define standards for the Ergo platform, including core protocol specifications, client APIs, and contract standards."
+  },
+  "/docs/developers/ergoscript-languages/accessing-boxes": {
+    "title": "Boxes and Registers",
+    "description": "In ErgoScript, a 'box' is akin to a more versatile version of what a UTXO (Unspent Transaction Output) represents in Bitcoin and many other cryptocurrencies."
+  },
+  "/docs/developers/ergoscript-languages/as-a-language": {
+    "title": "ErgoTree as a Language",
+    "description": "This section provides improved and clearer documentation for the ErgoTree language."
+  },
+  "/docs/developers/ergoscript-languages/blockchain-context": {
+    "title": "The Blockchain Context",
+    "description": "The Blockchain Context represents data taken from the transaction and the state of the blockchain."
+  },
+  "/docs/developers/ergoscript-languages/core-concepts": {
+    "title": "Core Concepts and Key Principles of ErgoScript",
+    "description": "An interacting party willing to spend the coin first constructs a prover with a set of secrets it knows, and then the prover is executed in two steps:"
+  },
+  "/docs/developers/ergoscript-languages/encoding": {
+    "title": "Understanding ErgoTree Encoding",
+    "description": "A comprehensive guide to ErgoTree's binary formatting system for storage, transfer, and cross-platform operation of contracts."
+  },
+  "/docs/developers/ergoscript-languages/ergoscript-vs-ergotree": {
+    "title": "ErgoScript vs ErgoTree",
+    "description": "Understanding the difference between high-level ErgoScript and low-level ErgoTree languages in the Ergo ecosystem."
+  },
+  "/docs/developers/ergoscript-languages/evaluation": {
+    "title": "ErgoTree Evaluation",
+    "description": "Evaluation of is specified by its translation to , whose terms form a subset of terms. Thus, typing rules of form a subset of typing rules of ."
+  },
+  "/docs/developers/ergoscript-languages/examples/anyone-can-spend": {
+    "title": "Anyone-Can-Spend Scripts",
+    "description": "ErgoScript allows for the creation of programs that always evaluate to true, making any funds sent to the corresponding address spendable by anyone."
+  },
+  "/docs/developers/ergoscript-languages/examples/box-structure": {
+    "title": "Deep Dive into ErgoScript's Box Structure",
+    "description": "In Ergo's ecosystem, the term 'box' is more than just an unspent transaction output balance."
+  },
+  "/docs/developers/ergoscript-languages/examples/code-blocks": {
+    "title": "Using Code-Blocks in ErgoScript",
+    "description": "When using multiple lines in ErgoScript, the lines must be contained within a code-block, which is enclosed in braces . Consider the following example:"
+  },
+  "/docs/developers/ergoscript-languages/examples/context-variables": {
+    "title": "Leveraging Context Variables in ErgoScript",
+    "description": "Context-dependent predicates add an extra layer of flexibility to ErgoScript contracts."
+  },
+  "/docs/developers/ergoscript-languages/examples/functional-programming": {
+    "title": "Functional Programming in ErgoScript",
+    "description": "Functional programming is a significant part of ErgoScript's capabilities."
+  },
+  "/docs/developers/ergoscript-languages/examples/no-one-can-spend": {
+    "title": "Unspendable Scripts (No-one-Can-Spend)",
+    "description": "On the other end of the spectrum from anyone-can-spend.md , we have scripts that always evaluate to false, making the associated boxes permanently unspendable."
+  },
+  "/docs/developers/ergoscript-languages/examples": {
+    "title": "ErgoScript Examples",
+    "description": "Practical examples and use cases demonstrating ErgoScript capabilities for smart contract development."
+  },
+  "/docs/developers/ergoscript-languages/examples/public-contracts": {
+    "title": "ErgoScript Contracts",
+    "description": "The ergo-contracts repository contains source code for Ergo smart contracts, along with compilation, testing, and formal verification tooling."
+  },
+  "/docs/developers/ergoscript-languages/examples/public-keys": {
+    "title": "Public Key Scripts in ErgoScript",
+    "description": "ErgoScript, the smart contract language in Ergo, allows for the creation of scripts that can be spent by specific individuals, thereby increasing its practical utility."
+  },
+  "/docs/developers/ergoscript-languages/examples/simple-p2s-app": {
+    "title": "Developing Simple Pay-to-Script Applications with ErgoScript",
+    "description": "With ErgoScript, you can create basic applications using the pay-to-script (P2S) address compiler available at wallet.plutomonkey.com/p2s ."
+  },
+  "/docs/developers/ergoscript-languages/examples/storing-data": {
+    "title": "Data Storage in ErgoScript",
+    "description": "ErgoScript, the language used in the Ergo blockchain, provides two primary methods for data storage."
+  },
+  "/docs/developers/ergoscript-languages/global-functions": {
+    "title": "Global Functions",
+    "description": "There are a variety of global functions available for use in ErgoScript."
+  },
+  "/docs/developers/ergoscript-languages/introduction": {
+    "title": "ErgoTree Introduction",
+    "description": "This section describes the typed abstract syntax of the ErgoTree language, which is used to define logical propositions protecting boxes in the Ergo blockchain."
+  },
+  "/docs/developers/ergoscript-languages/language-description": {
+    "title": "ErgoScript Language Description",
+    "description": "ErgoScript is a language to write contracts for Ergo blockchain. ErgoScript contracts can be compiled to ErgoTrees, serialized and stored in UTXOs."
+  },
+  "/docs/developers/ergoscript-languages/language-operations": {
+    "title": "Language Operations",
+    "description": "ErgoScript language operations include various opcodes, blockchain-related objects, and specialized data types used for smart contract execution."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/context-enrichment": {
+    "title": "Context Enrichment",
+    "description": "In Bitcoin and other existing UTXO systems, the context is just the UTXO being processed."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/examples/fsm": {
+    "title": "FSM",
+    "description": "Finite State Machines (FSMs) are a computational model used to design systems that can be in one of a finite number of states at any given time."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/examples/ico": {
+    "title": "ICO",
+    "description": "Another popular use case on Ethereum is an Initial Coin Offering (ICO) contract."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/examples/mast": {
+    "title": "MAST",
+    "description": "Merkleized Abstract Syntax Trees (MAST) are a technique used in blockchain protocols to improve privacy and efficiency for complex smart contracts with multiple spending…"
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/examples": {
+    "title": "Multi-Stage Protocol Examples",
+    "description": "These examples demonstrate various applications of multi-stage protocols in ErgoScript. Each example showcases different aspects of Ergo's capabilities:"
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/examples/reversible-address": {
+    "title": "Reversible Addresses",
+    "description": "A reversible address is an example of a multi-stage contract designed with anti-theft features."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/examples/rock-paper-scissors": {
+    "title": "Rock-Paper-Scissors",
+    "description": "Our next example of a multi-stage contract is the Rock-Paper-Scissors game, often used as an introductory example for smart contracts."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/multi-stage-transactions": {
+    "title": "Multi-Stage Transactions",
+    "description": "A simple transaction (tx) is the foundation of all transactions, representing a direct exchange between two parties."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol": {
+    "title": "Multi-Stage Protocols — Multi Stage Protocol",
+    "description": "Unspent Transaction Outputs (UTXOs) are known for their scalability and reduced error rates."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-chains": {
+    "title": "Transaction Chains",
+    "description": "In a multi-stage protocol, a transaction chain is a sequence of transactions executed in a specific order to achieve a particular outcome or goal."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-graphs": {
+    "title": "Transaction Graphs",
+    "description": "A transaction graph represents a set of related transactions more flexibly and dynamically than a transaction tree."
+  },
+  "/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-trees": {
+    "title": "Transaction Tree",
+    "description": "A transaction tree represents a sequence of related transactions hierarchically."
+  },
+  "/docs/developers/ergoscript-languages": {
+    "title": "ErgoScript Languages",
+    "description": "ErgoScript is a powerful, developer-friendly programming language designed specifically for writing smart contracts on the Ergo blockchain."
+  },
+  "/docs/developers/ergoscript-languages/predefined-functions": {
+    "title": "ErgoTree Functions",
+    "description": "This page is a WIP. Please see ErgoTree.pdf for full details."
+  },
+  "/docs/developers/ergoscript-languages/predefined-types": {
+    "title": "Predefined Types",
+    "description": "The Boolean type represents true/false values."
+  },
+  "/docs/developers/ergoscript-languages/script-optimisation": {
+    "title": "Potential Script Processing Optimization",
+    "description": "Techniques for optimizing ErgoScript compilation and reducing ErgoTree size through advanced processing methods."
+  },
+  "/docs/developers/ergoscript-languages/script-validation": {
+    "title": "Efficient Script Validation",
+    "description": "Understanding the process and performance requirements for validating ErgoTree scripts in blockchain transactions."
+  },
+  "/docs/developers/ergoscript-languages/serialization": {
+    "title": "Serialization",
+    "description": "This page defines the binary format used to store ErgoTree contracts in persistent stores, transfer them over the wire, and enable cross-platform interoperation."
+  },
+  "/docs/developers/ergoscript-languages/sigma-6": {
+    "title": "Sigma 6.0 Documentation Summary",
+    "description": "Below is a summary of the key information from the Sigma 6.0 EIP (Ergo Improvement Proposal), which details a significant upgrade to the Ergo protocol."
+  },
+  "/docs/developers/ergoscript-languages/sigma-propositions": {
+    "title": "Sigma Propositions",
+    "description": "Sigma Propositions (SigmaProp) are the core return type of every ErgoScript contract."
+  },
+  "/docs/developers/ergoscript-languages/sigmaboolean": {
+    "title": "SigmaBoolean",
+    "description": "SigmaBoolean is a crucial data type in ErgoScript that represents propositions proven using Sigma protocols."
+  },
+  "/docs/developers/ergoscript-languages/simple-syntax": {
+    "title": "ErgoScript Syntax",
+    "description": "ErgoScript is a strongly typed language designed specifically for the Ergo blockchain, enabling the creation of secure and efficient smart contracts."
+  },
+  "/docs/developers/ergoscript-languages/templates": {
+    "title": "Templatized ErgoTree",
+    "description": "Understanding how constants are segregated from ErgoTree scripts to enable efficient caching and optimization."
+  },
+  "/docs/developers/ergoscript-languages/typing": {
+    "title": "ErgoTree Typing",
+    "description": "is a strictly typed language, in which every term should have a type in order to be wellformed and evaluated."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/data-inputs": {
+    "title": "Data Inputs in ErgoScript — Ergoscript Languages",
+    "description": "ErgoScript's data inputs are a novel feature that enhances the traditional UTXO-based blockchain's functionality."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/fees": {
+    "title": "Transaction Fees in Ergo — Ergoscript Languages",
+    "description": "Each Ergo transaction is an atomic state transition operation, involving the destruction of one or more boxes from the state and the creation of new ones."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/format": {
+    "title": "Box Format — Ergoscript Languages",
+    "description": "In Ergo's protocol, a 'box' is a fundamental entity that encapsulates various types of information."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/merkle-tree": {
+    "title": "Transaction Merkle Tree — Ergoscript Languages",
+    "description": "In the Ergo blockchain, the Transaction Merkle Tree is a vital data structure that ensures the integrity and authenticity of transactions within a block."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols": {
+    "title": "Multi-Stage Protocols — Wallet Interaction",
+    "description": "Unspent Transaction Outputs (UTXOs) are known for their scalability and reduced error rates."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction": {
+    "title": "Wallet Interaction",
+    "description": "Comprehensive guide to wallet interactions in the Ergo ecosystem."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/signing": {
+    "title": "Transaction Signing Process — Ergoscript Languages",
+    "description": "To initiate a transaction, a spending transaction tx is required as an input."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/signing-backend": {
+    "title": "Signing Transactions Using a Backend Wallet — Ergoscript Languages",
+    "description": "There are various scenarios where signing a transaction on the backend is necessary."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/unified-transactions": {
+    "title": "Unified Transactions in Ergo — Ergoscript Languages",
+    "description": "Transactions in Ergo are pivotal in enabling a variety of operations within the network."
+  },
+  "/docs/developers/ergoscript-languages/wallet-interaction/validation": {
+    "title": "Transaction Validation Rules — Ergoscript Languages",
+    "description": "The validation of a single transaction is divided into two stages: stateless checks and stateful checks."
+  },
+  "/docs/developers/infrastructure/api/how-to": {
+    "title": "How to Use the APIs",
+    "description": "A comprehensive guide for beginners to get started with Ergo's APIs."
+  },
+  "/docs/developers/infrastructure/api": {
+    "title": "Ergo APIs",
+    "description": "Comprehensive APIs for blockchain interaction, data access, and application integration."
+  },
+  "/docs/developers/infrastructure/explorer/graphql": {
+    "title": "GraphQL API",
+    "description": "Flexible data querying for Ergo Platform. Fetch exactly what you need."
+  },
+  "/docs/developers/infrastructure/explorer/local-setup": {
+    "title": "Local Setup",
+    "description": "Set up your own local Ergo explorer instance for development and testing purposes."
+  },
+  "/docs/developers/infrastructure/explorer": {
+    "title": "Explorers",
+    "description": "The Ergo Explorer is a tool that serves as an interface with the Ergo blockchain. It helps users explore and monitor the activities happening on the Ergo blockchain."
+  },
+  "/docs/developers/infrastructure/explorer/pi-explorer": {
+    "title": "Tutorial: Blockchain Explorer with Raspberry Pi",
+    "description": "How to setup the Chain-Grabber module on a Raspberry Pi device"
+  },
+  "/docs/developers/infrastructure/integration/dust-collection": {
+    "title": "Dust Collection",
+    "description": "A dust set is a large group of ERG outputs worth tiny amounts."
+  },
+  "/docs/developers/infrastructure/integration": {
+    "title": "Ergo Platform Blockchain Integration Guide",
+    "description": "Back to Infrastructure Transaction Lifecycle Dust Collection"
+  },
+  "/docs/developers/infrastructure/integration/transaction-lifecycle": {
+    "title": "Transaction Lifecycle",
+    "description": "A typical Ergo payment moves through four well‑defined stages. Follow them in order to keep code, wallets, and monitoring tools predictable."
+  },
+  "/docs/developers/infrastructure/node/configuration/api-try-it-out": {
+    "title": "API Try It Out",
+    "description": "This page will contain the interactive API testing interface for exploring and testing Ergo node endpoints."
+  },
+  "/docs/developers/infrastructure/node/configuration/application-conf/cache": {
+    "title": "Cache Configuration",
+    "description": "Cache configuration for optimizing node performance and memory usage with extra indexing and state snapshots."
+  },
+  "/docs/developers/infrastructure/node/configuration/application-conf/chain": {
+    "title": "Chain Configuration Settings",
+    "description": "Chain-specific settings for blockchain protocol configuration and network parameters with advanced emission controls."
+  },
+  "/docs/developers/infrastructure/node/configuration/application-conf/node": {
+    "title": "Node Configuration — Application Conf",
+    "description": "Core node configuration including state type, mining settings, transaction verification, and memory pool management."
+  },
+  "/docs/developers/infrastructure/node/configuration/application-conf": {
+    "title": "Overview of Node Configuration Files",
+    "description": "Comprehensive guide to the various configuration files crucial for setting up and managing an Ergo node."
+  },
+  "/docs/developers/infrastructure/node/configuration/application-conf/voting": {
+    "title": "Voting Configuration Settings",
+    "description": "Configure network voting mechanisms for soft-forks and rule changes in the Ergo blockchain."
+  },
+  "/docs/developers/infrastructure/node/configuration/application-conf/wallet": {
+    "title": "Wallet Configuration",
+    "description": "Comprehensive wallet settings for secure key management, transaction handling, and wallet behavior configuration."
+  },
+  "/docs/developers/infrastructure/node/configuration/devnet-conf": {
+    "title": "Ergo Node Devnet Configuration Documentation",
+    "description": "This document describes the main sections and fields of the Ergo node configuration file for the Development Network."
+  },
+  "/docs/developers/infrastructure/node/configuration/indexed-node-api": {
+    "title": "Indexed Node API",
+    "description": "An indexed Ergo node provides an enhanced set of API endpoints (beyond the standard Node API) for querying blockchain data efficiently."
+  },
+  "/docs/developers/infrastructure/node/configuration/openapi-spec": {
+    "title": "Ergo Node API v5.0.15",
+    "description": "API documentation for Ergo Node with code samples and examples"
+  },
+  "/docs/developers/infrastructure/node/configuration": {
+    "title": "Node Configuration — Developers / Infrastructure / Node / Configuration",
+    "description": "Ergo node configuration encompasses wallet management, API documentation, configuration files, and privacy features."
+  },
+  "/docs/developers/infrastructure/node/configuration/swagger-ui": {
+    "title": "Swagger UI for Ergo Node",
+    "description": "The Ergo node provides a REST API accessible via HTTP for interaction and control."
+  },
+  "/docs/developers/infrastructure/node/configuration/testnet-conf": {
+    "title": "Testnet Configuration",
+    "description": "This document describes the main sections and fields of the Ergo node configuration file for the Test Network. This configuration serves the need for non-breaking changes testing."
+  },
+  "/docs/developers/infrastructure/node/configuration/tor": {
+    "title": "Running your Node over Tor",
+    "description": "Tor is a network that helps anonymize your internet traffic by routing it through a series of volunteer-operated servers (relays)."
+  },
+  "/docs/developers/infrastructure/node/configuration/wallet/hierarchical": {
+    "title": "Hierarchical Keys",
+    "description": "BIP-0044 defines a logical hierarchy for deterministic wallets."
+  },
+  "/docs/developers/infrastructure/node/configuration/wallet/initialize": {
+    "title": "Initialize Wallet",
+    "description": "To initialize the wallet, restart the node and navigate to the panel (Swagger UI)."
+  },
+  "/docs/developers/infrastructure/node/configuration/wallet/setup": {
+    "title": "Ergo Wallet Setup and Security",
+    "description": "The Ergo node includes a built-in wallet function to securely store your private keys and sign transactions."
+  },
+  "/docs/developers/infrastructure/node/modes/archival-node": {
+    "title": "Archival Node Mode in Ergo",
+    "description": "The complete full node mode designed to store all blocks from genesis onwards, maintaining the entire UTXO set for maximum security and validation capabilities."
+  },
+  "/docs/developers/infrastructure/node/modes/archival-node/technical-details": {
+    "title": "Technical Workflow Details",
+    "description": "Detailed technical documentation outlining the complete workflow for the full archival node mode in Ergo."
+  },
+  "/docs/developers/infrastructure/node/modes/digest-state": {
+    "title": "Digest State",
+    "description": "The \"Digest State\" feature in the Ergo protocol allows nodes to optimize the storage of blockchain data without compromising security and performance."
+  },
+  "/docs/developers/infrastructure/node/modes/history-pruning": {
+    "title": "History Pruning",
+    "description": "\"History Pruning\" is a feature in Ergo's blockchain that allows nodes to reduce the amount of stored historical block data, which can lead to a significant decrease in storage…"
+  },
+  "/docs/developers/infrastructure/node/modes/light-full-node": {
+    "title": "Light Full-Node Mode",
+    "description": "The light full-node mode in Ergo allows for a more resource-efficient way of running a node while still maintaining full-node security."
+  },
+  "/docs/developers/infrastructure/node/modes/light-full-node/technical-details": {
+    "title": "Light Full Node Technical Workflow",
+    "description": "The light full node operates by checking all the full blocks or a specified suffix of the full blockchain, depending on the settings."
+  },
+  "/docs/developers/infrastructure/node/modes/light-spv-node/overview": {
+    "title": "Simplified Payment Verification (SPV)",
+    "description": "A lightweight approach to blockchain verification that allows resource-limited devices to verify payments without running a full network node, enhanced by Ergo's NIPoPoW…"
+  },
+  "/docs/developers/infrastructure/node/modes/light-spv-node": {
+    "title": "Light-SPV Mode",
+    "description": "Simplified Payment Verification (SPV) allows for a simplified way of verifying transactions by only downloading and verifying the block headers, rather than the entire blockchain."
+  },
+  "/docs/developers/infrastructure/node/modes/light-spv-node/technical-details": {
+    "title": "Light SPV Mode Technical Workflow",
+    "description": "The technical workflow for the light-SPV mode in Ergo is designed to efficiently synchronize with the network using PoPoW proofs and maintain a lightweight state while ensuring…"
+  },
+  "/docs/developers/infrastructure/node/modes": {
+    "title": "Node Modes of Operation",
+    "description": "The Ergo node offers several modes of operation, allowing users to balance resource requirements (disk space, memory, bandwidth) with security assumptions and desired…"
+  },
+  "/docs/developers/infrastructure/node/modes/pruned-full-node": {
+    "title": "Pruned Full-Node Mode",
+    "description": "The Ergo Protocol Reference Client 5.0.13 introduced a new feature: bootstrapping using a verified UTXO set snapshot and NiPoPoWS."
+  },
+  "/docs/developers/infrastructure/node/modes/pruned-full-node/technical-details": {
+    "title": "Implementation Details for UTXO Set Snapshots",
+    "description": "Detailed technical implementation of UTXO set authentication using AVL+ tree and comprehensive workflow for pruned full node operation."
+  },
+  "/docs/developers/infrastructure/node": {
+    "title": "The Ergo Reference Client (Node)",
+    "description": "The Ergo Node is the core software that connects to the Ergo P2P network, validates transactions and blocks, and maintains a copy of the entire blockchain."
+  },
+  "/docs/developers/infrastructure/node/protocol/block-p2p": {
+    "title": "BlockP2P: The Backbone of Ergo's Decentralized Communication",
+    "description": "In the world of blockchain, efficient and secure communication between nodes is crucial for maintaining the integrity and performance of the network."
+  },
+  "/docs/developers/infrastructure/node/protocol/eips": {
+    "title": "Ergo Improvement Proposals (EIPs)",
+    "description": "Ergo Improvement Proposals (EIPs) are a set of guidelines and standards designed for the continuous improvement of Ergo."
+  },
+  "/docs/developers/infrastructure/node/protocol/modifiers": {
+    "title": "Ergo Modifiers",
+    "description": "In Ergo's P2P protocol, the fundamental units of data exchanged between nodes, such as blocks and transactions, are referred to as \"modifiers.\" Modifiers are transmitted as part…"
+  },
+  "/docs/developers/infrastructure/node/protocol/network-messages": {
+    "title": "Network Messages in Ergo's P2P Protocol",
+    "description": "This document provides a detailed overview of the network messages in Ergo's P2P protocol."
+  },
+  "/docs/developers/infrastructure/node/protocol/p2p-handshake": {
+    "title": "Handshaking in P2P Protocol",
+    "description": "This document outlines the procedure and format of handshake messages, which are essential for establishing a connection with another peer."
+  },
+  "/docs/developers/infrastructure/node/protocol/p2p-protocol-overview": {
+    "title": "Overview of Ergo's P2P Protocol",
+    "description": "Ergo's network protocol relies on full nodes (peers) to establish a cooperative peer-to-peer network for block and transaction exchange."
+  },
+  "/docs/developers/infrastructure/node/protocol": {
+    "title": "Ergo Node Protocol",
+    "description": "The Node Protocol section provides a comprehensive overview of the core operational aspects of the Ergo network. It covers the following key areas:"
+  },
+  "/docs/developers/infrastructure/node/protocol/peer-management": {
+    "title": "Peer Management Protocol",
+    "description": "The peer discovery protocol aims to find new potential peers from various sources and add them to the set of good peers (G). Sources for discovery can include:"
+  },
+  "/docs/developers/infrastructure/node/setup/android": {
+    "title": "Running an Ergo Node on Android",
+    "description": "Running an Ergo node directly on an Android device is possible and allows users without desktop access to participate more fully in the network, potentially using their own node…"
+  },
+  "/docs/developers/infrastructure/node/setup/android/proot-rocksdb": {
+    "title": "Android Node: Arch Linux via proot (RocksDB/UTXO Mode)",
+    "description": "This guide details the more advanced method for running an Ergo node on Android using an Arch Linux environment within Termux via proot."
+  },
+  "/docs/developers/infrastructure/node/setup/android/termux-digest": {
+    "title": "Android Node: Direct Termux Setup (Digest Mode)",
+    "description": "This guide details the recommended method for running an Ergo node on Android using Termux directly."
+  },
+  "/docs/developers/infrastructure/node/setup/build": {
+    "title": "Building the Ergo Node from Source",
+    "description": "Build the Ergo node from source code for development, specific versions, or custom modifications."
+  },
+  "/docs/developers/infrastructure/node/setup/dependencies": {
+    "title": "Handling SNAPSHOT Dependencies",
+    "description": "Learn how to handle SNAPSHOT dependencies when building the Ergo node from source, especially for development branches and Release Candidates."
+  },
+  "/docs/developers/infrastructure/node/setup/docker": {
+    "title": "Running an Ergo Node with Docker",
+    "description": "Deploy and manage your Ergo Node easily using Docker or Docker Compose. This method is ideal for quick setup, reproducibility, and running nodes in isolated environments."
+  },
+  "/docs/developers/infrastructure/node/setup/faq": {
+    "title": "Ergo Node FAQ & Guidelines",
+    "description": "Frequently asked questions and guidelines for running an Ergo node. Find answers about requirements, setup, security, and best practices."
+  },
+  "/docs/developers/infrastructure/node/setup/manual": {
+    "title": "Ergo Full Node Installation Guide",
+    "description": "This guide covers the manual setup process for running an Ergo full node. For alternative methods, see Docker Setup or Running on Android ."
+  },
+  "/docs/developers/infrastructure/node/setup": {
+    "title": "Ergo Node Setup",
+    "description": "Choose your preferred method to install, configure, or troubleshoot your Ergo Node. Guides for all platforms and scenarios."
+  },
+  "/docs/developers/infrastructure/node/setup/pi": {
+    "title": "Running an Ergo Node on Raspberry Pi",
+    "description": "Run an Ergo full node on Raspberry Pi - small, inexpensive, and meets the requirements. The Raspberry Pi is small, inexpensive, and meets the requirements to run an Ergo full node."
+  },
+  "/docs/developers/infrastructure/node/setup/troubleshooting": {
+    "title": "Ergo Node Troubleshooting Guide",
+    "description": "Troubleshoot common issues with the Ergo reference client."
+  },
+  "/docs/developers/infrastructure/node/testnet/cpu-mining": {
+    "title": "CPU Mining",
+    "description": "Please do not GPU mine the testnet! It prevents CPU miners from winning any blocks and then leaves a high difficulty when you stop."
+  },
+  "/docs/developers/infrastructure/node/testnet/mine-your-own-chain": {
+    "title": "Fork Your Own Ergo Chain",
+    "description": "To start your custom Ergo chain, you need to modify the configuration to ensure it doesn't clash with the Ergo mainnet or public testnet."
+  },
+  "/docs/developers/infrastructure/node/testnet": {
+    "title": "Testnet",
+    "description": "The testnet is an alternative Ergo blockchain you can use for testing and experimentation without having to use real ERG or worrying about breaking the main chain."
+  },
+  "/docs/developers/infrastructure/node/testnet/testnet-full": {
+    "title": "Synchronising a full node",
+    "description": "To join the testnet, download the latest Ergo protocol reference client and launch using the commands below."
+  },
+  "/docs/developers/infrastructure/node/testnet/testnet-resources": {
+    "title": "Testnet Resources",
+    "description": "Synchronizing a testnet node requires connecting to active testnet peers. Finding reliable peers can sometimes be challenging."
+  },
+  "/docs/developers/infrastructure/offchain": {
+    "title": "Building Off-Chain Services for Ergo dApps",
+    "description": "A comprehensive guide to backend patterns, SDKs, wallet integration, deployment, and best practices for robust Ergo dApps."
+  },
+  "/docs/developers/infrastructure": {
+    "title": "Interacting with Ergo",
+    "description": "Explore the core infrastructure and tools for building on Ergo: nodes, explorers, APIs, off-chain services, wallets, and integration resources."
+  },
+  "/docs/developers/infrastructure/wallets/access-issues": {
+    "title": "Access Issues",
+    "description": "This page provides solutions to common access issues that users may encounter with their Ergo wallets."
+  },
+  "/docs/developers/infrastructure/wallets/cold-wallet": {
+    "title": "EIP-0019 Cold Wallet: an interaction protocol between Hot and Cold mobile wallets",
+    "description": "Author: @MrStahlfelge, @aslesarenko"
+  },
+  "/docs/developers/infrastructure/wallets/deterministic-wallet-standard": {
+    "title": "EIP-0003: Deterministic Wallet Standard",
+    "description": "BIP-0044 defines a logical hierarchy for deterministic wallets."
+  },
+  "/docs/developers/infrastructure/wallets/eip-0005": {
+    "title": "EIP-0005: Contract Template Documentation",
+    "description": "EIP-0005 outlines a standard for serializing contract templates and including metadata to make them reusable across multiple platforms."
+  },
+  "/docs/developers/infrastructure/wallets/eip-standards-overview": {
+    "title": "Wallet Interaction Standards (EIPs) for dApp Developers",
+    "description": "This page highlights key EIPs and expected behaviors relevant to dApp development, focusing primarily on EIP-0012 (dApp Connector)."
+  },
+  "/docs/developers/infrastructure/wallets/minotaur": {
+    "title": "Minotaur Wallet",
+    "description": "The inaugural multi-platform wallet tailored for the Ergo ecosystem, offering advanced multi-signature capabilities and enhanced security features."
+  },
+  "/docs/developers/infrastructure/wallets/multisig": {
+    "title": "MultiSig Wallets",
+    "description": "Multi-signature wallets provide enhanced security through distributed key management and consensus-based transaction authorization."
+  },
+  "/docs/developers/infrastructure/wallets/nautilus": {
+    "title": "Nautilus Wallet",
+    "description": "Nautilus Wallet is a privacy-focused, web-based wallet designed for secure management of digital assets within the Ergo ecosystem."
+  },
+  "/docs/developers/infrastructure/wallets": {
+    "title": "Choosing an Ergo Wallet — Infrastructure",
+    "description": "An overview of recommended Ergo wallets for different platforms and use cases, including mobile, desktop, browser extensions, and cold storage."
+  },
+  "/docs/developers/infrastructure/wallets/paper-wallet": {
+    "title": "Ergo Paper Wallet",
+    "description": "The Ergo Paper Wallet offers a straightforward and lightweight solution for securely managing tokens within the Ergo ecosystem."
+  },
+  "/docs/developers/infrastructure/wallets/safew": {
+    "title": "SafeW",
+    "description": "SafeW is a Simple And Fast Ergo Wallet with dApp connector (EIP-12 compatible), advanced privacy, and expert features. Recognized at ErgoHack 3."
+  },
+  "/docs/developers/infrastructure/wallets/satergo": {
+    "title": "Satergo Wallet",
+    "description": "Satergo is a modern, cross-platform desktop wallet for Ergo, featuring integrated full node support for privacy, decentralization, and self-reliance."
+  },
+  "/docs/developers/infrastructure/wallets/standards": {
+    "title": "Wallet Standards",
+    "description": "Technical standards and specifications for Ergo wallets, APIs, and integrations."
+  },
+  "/docs/developers/infrastructure/wallets/utxo-set-scanning-wallet-api": {
+    "title": "EIP-0001: UTXO-Set Scanning Wallet API",
+    "description": "Currently, the Ergo node wallet is able to search for boxes protected only by simplest scripts associated with P2PK addresses which is a large barrier for dApps."
+  },
+  "/docs/developers": {
+    "title": "Developer Hub",
+    "description": "Everything you need to build on Ergo: from getting started to advanced development"
+  },
+  "/docs/developers/resources": {
+    "title": "Developer Resources",
+    "description": "Everything you need to build powerful applications on Ergo blockchain. From tutorials to advanced tools, we've got you covered."
+  },
+  "/docs/developers/students": {
+    "title": "Students",
+    "description": "If you're a student interested in learning about the Ergo blockchain and its ecosystem, this guide is designed to provide you with a comprehensive introduction and valuable…"
+  },
+  "/docs/developers/tooling/appkit/frameworks/appkit/local-node": {
+    "title": "Interacting with a local node",
+    "description": "Among other things, the Appkit library allows us to communicate with Ergo nodes via the REST API."
+  },
+  "/docs/developers/tooling/basics-tutorial": {
+    "title": "Basics Tutorial",
+    "description": "Generate keys and address, send and receive payments."
+  },
+  "/docs/developers/tooling/beginner": {
+    "title": "Beginner",
+    "description": "Just testing the waters? Not sure where to start?"
+  },
+  "/docs/developers/tooling/browser": {
+    "title": "Browser",
+    "description": "There are a couple of options developers can pick from to interact with the user in browser."
+  },
+  "/docs/developers/tooling/bundled-dapps": {
+    "title": "Bundled dApps",
+    "description": "Distribute your dApp as a bundled package for users."
+  },
+  "/docs/developers/tooling/compilers/cli": {
+    "title": "ErgoScript Compiler",
+    "description": "The ErgoScript Compiler is a Command Line Interface (CLI) tool designed to compile ErgoScript code into an Ergo address."
+  },
+  "/docs/developers/tooling/compilers/comparison": {
+    "title": "Sigma-Rust vs SigmaState Interpreter",
+    "description": "In summary, sigmastate-interpreter is the original, feature-complete implementation of the ErgoTree interpreter and associated tools, developed in Scala and deeply integrated…"
+  },
+  "/docs/developers/tooling/compilers/constrained-environments": {
+    "title": "Using Sigma-Rust in Resource-Constrained Environments — Compilers",
+    "description": "The standard sigma-rust library provides comprehensive tools for working with Ergo protocols and data structures in Rust."
+  },
+  "/docs/developers/tooling/compilers/ergo-scala": {
+    "title": "ErgoScala compiler",
+    "description": "Compiler for Ergo smart contracts written in ErgoScala (a subset of Scala). Compilation from formally verified smart contracts from ergo-contracts is supported."
+  },
+  "/docs/developers/tooling/compilers": {
+    "title": "Interpreters",
+    "description": "There are two implementations of the ErgoScript compiler and ErgoTree interpreter for the 'Sigma Language' ."
+  },
+  "/docs/developers/tooling/compilers/phases": {
+    "title": "ErgoScript Compiler Phases",
+    "description": "This document provides an overview of the key phases in the ErgoScript compiler pipeline, including specific implementations in the sigma-rust and sigmastate-interpreter projects."
+  },
+  "/docs/developers/tooling/compilers/sigma-rust": {
+    "title": "Sigma Rust — Compilers",
+    "description": "Back to Compilers Constrained Environments"
+  },
+  "/docs/developers/tooling/compilers/sigmastate-interpreter": {
+    "title": "Sigmastate Interpreter",
+    "description": "The sigmastate-interpreter repository contains the core implementations of the ErgoScript compiler and ErgoTree Interpreter."
+  },
+  "/docs/developers/tooling/debugging": {
+    "title": "Debugging ErgoScript",
+    "description": "Debugging smart contracts written in ErgoScript presents unique challenges compared to traditional software development."
+  },
+  "/docs/developers/tooling/desktop": {
+    "title": "Desktop",
+    "description": "Desktop. Topics include Platforms, Examples."
+  },
+  "/docs/developers/tooling/development-stack": {
+    "title": "Development Stack & Introduction",
+    "description": "Overview of Ergo development, tools, libraries, SDKs, frameworks and utilities developers can use to interact with the blockchain, build their applications, and display them to…"
+  },
+  "/docs/developers/tooling/fleet": {
+    "title": "Fleet — Developers / Tooling / Fleet",
+    "description": "Fleet lets you easily create Ergo transactions with a pure JS library."
+  },
+  "/docs/developers/tooling/flowcards": {
+    "title": "FlowCards",
+    "description": "FlowCards aim to radically simplify dApp development on Ergo by providing a high-level declarative language, execution runtime, storage format and a graphical notation."
+  },
+  "/docs/developers/tooling/frameworks/appkit/gradle": {
+    "title": "Gradle",
+    "description": "Gradle is a build tool used for many JVM languages and frameworks."
+  },
+  "/docs/developers/tooling/frameworks/appkit": {
+    "title": "AppKit",
+    "description": "Ergo Appkit is a library for polyglot development of Ergo Applications based on GraalVM."
+  },
+  "/docs/developers/tooling/frameworks/appkit/tutorial": {
+    "title": "Appkit Tutorial",
+    "description": "Ergo Appkit is a library for polyglot development of Ergo Applications based on GraalVM."
+  },
+  "/docs/developers/tooling/frameworks/ergpy": {
+    "title": "Ergpy",
+    "description": "ergpy is a python-jvm wrapper for interacting with the Ergo blockchain."
+  },
+  "/docs/developers/tooling/frameworks/fleet": {
+    "title": "Fleet — Frameworks",
+    "description": "Fleet lets you easily create Ergo transactions with a pure JS library."
+  },
+  "/docs/developers/tooling/frameworks/fleetsharp": {
+    "title": "FleetSharp",
+    "description": "FleetSharp is a C# library for building transactions on the Ergo blockchain, inspired by the excellent TypeScript fleet-sdk."
+  },
+  "/docs/developers/tooling/frameworks/headless-dapp-framework/modules": {
+    "title": "Modules Of The Ergo Headless dApp Framework",
+    "description": "This module exposes the BoxSpec struct, which allows you to create a specification of a UTXO."
+  },
+  "/docs/developers/tooling/frameworks/headless-dapp-framework": {
+    "title": "Ergo Headless dApp Framework (HDF)",
+    "description": "The Ergo Headless dApp Framework (HDF) is a powerful Rust framework designed for developing portable and reusable off-chain logic for Ergo dApps, often referred to as \"Headless…"
+  },
+  "/docs/developers/tooling/frameworks/jde": {
+    "title": "JSON dApp Environment (JDE) — Frameworks",
+    "description": "Ergo enables sophisticated dApps via smart contracts written in ErgoScript."
+  },
+  "/docs/developers/tooling/frameworks/mosaik": {
+    "title": "Ergo Mosaik: A UI system for Ergo dApps — Frameworks",
+    "description": "Ergo is a smart contract platform for decentralized applications to build on, working with bitcoin’s UTXO model."
+  },
+  "/docs/developers/tooling/frameworks": {
+    "title": "Frameworks",
+    "description": "Explore SDKs, UI frameworks, and developer toolkits for building on Ergo."
+  },
+  "/docs/developers/tooling/frameworks/rustkit": {
+    "title": "Ergo RustKit — Frameworks",
+    "description": "A SDK for building applications on the Ergo blockchain."
+  },
+  "/docs/developers/tooling/frameworks/sigmarust/constrained-environments": {
+    "title": "Using Sigma-Rust in Resource-Constrained Environments — Sigmarust",
+    "description": "The standard sigma-rust library provides comprehensive tools for working with Ergo protocols and data structures in Rust."
+  },
+  "/docs/developers/tooling/frameworks/sigmarust": {
+    "title": "Sigma Rust — Frameworks",
+    "description": "Rust implementation of ErgoScript (sigmastate-interpreter) cryptocurrency scripting language."
+  },
+  "/docs/developers/tooling/jde": {
+    "title": "JSON dApp Environment (JDE) — Developers / Tooling / Jde",
+    "description": "Ergo enables sophisticated dApps via smart contracts written in ErgoScript."
+  },
+  "/docs/developers/tooling/libraries/deco": {
+    "title": "DeCo (Decentralised Collaboration)",
+    "description": "DeCo, or 'Decentralised Collaboration', is an organic grassroots initiative that arose to fill the gap in developer resources and education for the Ergo ecosystem."
+  },
+  "/docs/developers/tooling/libraries/eip12-types": {
+    "title": "EIP12-Types: Enhancing Ergo Blockchain's dApp Connector Protocol with Static Typing",
+    "description": "EIP12-Types is a specialized library designed to introduce static typing to the dApp Connector Protocol on the Ergo Blockchain."
+  },
+  "/docs/developers/tooling/libraries/getblok-plasma": {
+    "title": "Plasma",
+    "description": "GetBlok Plasma is a library on top of Ergo Appkit that provides an abstraction layer to simplify the process of integrating AVL Trees (AKA Plasma) into off-chain code."
+  },
+  "/docs/developers/tooling/libraries": {
+    "title": "Libraries & SDKs",
+    "description": "Ergo offers a rich ecosystem of Software Development Kits (SDKs), libraries, and language bindings to help developers build applications on the blockchain."
+  },
+  "/docs/developers/tooling/libraries/scrypto": {
+    "title": "Scrypto: A Comprehensive Cryptographic Toolkit",
+    "description": "Scrypto is a comprehensive open-source cryptographic toolkit, designed to streamline and bolster the integration of cryptography into your applications."
+  },
+  "/docs/developers/tooling/libraries/sigmajs": {
+    "title": "Sigma JS — Libraries",
+    "description": "Sigma JS is currently under development and not yet ready for production use."
+  },
+  "/docs/developers/tooling/mobile/android": {
+    "title": "Android",
+    "description": "To develop an android application you can develop with the JVM suite (Java/Kotlin/Scala)."
+  },
+  "/docs/developers/tooling/mobile/constraints": {
+    "title": "Mobile Build Constraints for Scala/JVM Components",
+    "description": "Developing mobile applications (Android/iOS) that incorporate Scala or other JVM-based libraries (like AppKit or core Ergo components) involves navigating a complex set of build…"
+  },
+  "/docs/developers/tooling/mobile/ios": {
+    "title": "iOS",
+    "description": "You want to develop with Java/Kotlin/Scala and run on iOS."
+  },
+  "/docs/developers/tooling/mobile": {
+    "title": "Mobile",
+    "description": "Mobile in the Ergo Tooling documentation."
+  },
+  "/docs/developers/tooling/mosaik/deployment": {
+    "title": "Ergo Mosaik: Build, dockerize and deploy",
+    "description": "In our Mosaik tutorial series, we've built a Mosaik app using Spring Boot."
+  },
+  "/docs/developers/tooling/mosaik/ergopay": {
+    "title": "Ergo Mosaik: A UI system for Ergo dApps — Ergopay",
+    "description": "Welcome back to the Ergo Mosaik tutorial series!"
+  },
+  "/docs/developers/tooling/mosaik/examples": {
+    "title": "Ergo Mosaik: A UI system for Ergo dApps — Examples",
+    "description": "The following Mosaik apps are open-sourced and can be used to take inspiration from how to build your own Mosaik apps."
+  },
+  "/docs/developers/tooling/mosaik": {
+    "title": "Ergo Mosaik: A UI system for Ergo dApps — Developers / Tooling / Mosaik",
+    "description": "Ergo is a smart contract platform for decentralized applications to build on, working with bitcoin’s UTXO model."
+  },
+  "/docs/developers/tooling/mosaik/processing-data": {
+    "title": "Ergo Mosaik: A UI system for Ergo dApps — Processing Data",
+    "description": "In Part 2 of this tutorial series for Ergo Mosaik, we learned how to define the first simple UI for a dApp that can be shown within Wallet applications (and by using the Mosaik…"
+  },
+  "/docs/developers/tooling/mosaik/simple-ui": {
+    "title": "Ergo Mosaik: A UI system for Ergo dApps — Simple Ui",
+    "description": "In Part 1 of this tutorial series for Ergo Mosaik, we have seen that Ergo Mosaik is a UI layer for dApps using Ergo."
+  },
+  "/docs/developers/tooling/mosaik/tutorial": {
+    "title": "Mosaik Tutorial",
+    "description": "A simple UI Build basic user interfaces for your dApp using Mosaik's JSON-based markup."
+  },
+  "/docs/developers/tooling/mosaik/web-ui": {
+    "title": "Ergo Mosaik: A UI system for Ergo dApps — Web Ui",
+    "description": "Welcome back to the Ergo Mosaik tutorial series!"
+  },
+  "/docs/developers/tooling": {
+    "title": "Ergo Tooling — Developers",
+    "description": "Explore frameworks, payment modules, libraries, and developer pathways for building on Ergo."
+  },
+  "/docs/developers/tooling/payments/assembler": {
+    "title": "Assembler",
+    "description": "More likely you'll want to use dApp-dev."
+  },
+  "/docs/developers/tooling/payments/dapp-connector": {
+    "title": "dApp Connector",
+    "description": "Fleet lets you easily create Ergo transactions with a pure JS library. There is also NightOwl dApp Connector React package and accompanying video tutorial."
+  },
+  "/docs/developers/tooling/payments/ergoauth": {
+    "title": "ErgoAuth: User Authentication Protocol",
+    "description": "Author: @MrStahlfelge Status: Implemented Created: 25-Jan-2022 Last change: 24-Oct-2022 License: CC0 Forking: not needed"
+  },
+  "/docs/developers/tooling/payments/ergopay/ergo-pay": {
+    "title": "ErgoPay — Developers / Tooling / Payments / Ergopay / Ergo Pay",
+    "description": "ErgoPay is Ergo's dedicated dApp connector for non-web wallet applications. It has been fully operational for some time now and has been thoroughly tested by end-users."
+  },
+  "/docs/developers/tooling/payments/ergopay": {
+    "title": "ErgoPay — Developers / Tooling / Payments / Ergopay",
+    "description": "ErgoPay is Ergo's dedicated dApp connector for non-web wallet applications. It has been fully operational for some time now and has been thoroughly tested by end-users."
+  },
+  "/docs/developers/tooling/payments/ergopay/tutorial": {
+    "title": "ErgoPay Tutorial: Backend Integration",
+    "description": "This tutorial focuses on implementing the backend server-side for ErgoPay, building and preparing transactions."
+  },
+  "/docs/developers/tooling/payments": {
+    "title": "Payment Protocols & Tools",
+    "description": "Explore the main protocols and tools for payments and wallet interaction in the Ergo ecosystem."
+  },
+  "/docs/developers/tooling/payments/proxy-contracts": {
+    "title": "Proxy Contracts",
+    "description": "Learn about proxy contracts, a smart contract pattern used on Ergo for secure dApp interactions."
+  },
+  "/docs/developers/tooling/playgrounds/ergopuppet": {
+    "title": "Ergo Puppet",
+    "description": "Ergo Puppet is an advanced tool, building upon the foundational capabilities of the Ergo Playground ."
+  },
+  "/docs/developers/tooling/playgrounds/kiosk": {
+    "title": "ErgoScript Playground with KioskWeb",
+    "description": "The Kiosk repository has been archived by the owner on May 26, 2022. It is now read-only."
+  },
+  "/docs/developers/tooling/playgrounds/p2s-playground": {
+    "title": "Compiling ErgoScript",
+    "description": "To compile any ErgoScript contract into a P2S (Pay-to-Script) address, you can use plutomonkey:"
+  },
+  "/docs/developers/tooling/playgrounds": {
+    "title": "Playgrounds",
+    "description": "Interactive development environments and playgrounds for experimenting with ErgoScript and Ergo blockchain development."
+  },
+  "/docs/developers/tooling/playgrounds/scastie": {
+    "title": "Ergo Blockchain Development with Scastie (Scala Online Compiler)",
+    "description": "Scastie is an online compiler for the Scala programming language."
+  },
+  "/docs/developers/tooling/programming-languages/javascript": {
+    "title": "JavaScript & TypeScript",
+    "description": "JavaScript and TypeScript developers can interact with the Ergo blockchain using various libraries and frameworks."
+  },
+  "/docs/developers/tooling/programming-languages/jvm/java": {
+    "title": "Java Development with Ergo",
+    "description": "The Ergo AppKit is an essential tool for Java developers who are keen on creating applications using Ergo."
+  },
+  "/docs/developers/tooling/programming-languages/jvm/kotlin": {
+    "title": "Kotlin",
+    "description": "Given that Kotlin is predominantly used as a JVM language, please refer to our AppKit Guide for additional resources."
+  },
+  "/docs/developers/tooling/programming-languages/jvm": {
+    "title": "JVM",
+    "description": "Develop Ergo dApps and tools using Java, Scala, or Kotlin."
+  },
+  "/docs/developers/tooling/programming-languages/jvm/scala": {
+    "title": "Scala Development with Ergo",
+    "description": "Ergo's primary language is Scala. Similarly, the scripting language used by Ergo, ErgoScript, is also based on Scala."
+  },
+  "/docs/developers/tooling/programming-languages/others/csharp": {
+    "title": "Ergo Platform and C#",
+    "description": "While C# resources for integrating with Ergo may be limited, there are several valuable resources that developers can utilize."
+  },
+  "/docs/developers/tooling/programming-languages/others/go": {
+    "title": "Ergo Platform and Go",
+    "description": "Go developers can interact with the Ergo blockchain primarily through bindings to the core sigma-rust library. See the main sigma-rust bindings list for details."
+  },
+  "/docs/developers/tooling/programming-languages/others": {
+    "title": "Other Languages",
+    "description": "Other Languages in the Ergo Programming Languages documentation."
+  },
+  "/docs/developers/tooling/programming-languages/others/python": {
+    "title": "Python",
+    "description": "Python developers can interact with the Ergo blockchain using various libraries and bindings."
+  },
+  "/docs/developers/tooling/programming-languages": {
+    "title": "Programming Languages",
+    "description": "Programming Languages in the Ergo Tooling documentation."
+  },
+  "/docs/developers/tooling/programming-languages/rust": {
+    "title": "Rust",
+    "description": "On-chain contracts are developed in ErgoScript, a simple language designed for writing smart contracts on the Ergo blockchain."
+  },
+  "/docs/developers/tooling/rustkit": {
+    "title": "Ergo RustKit — Developers / Tooling / Rustkit",
+    "description": "A SDK for building applications on the Ergo blockchain."
+  },
+  "/docs/developers/tooling/server": {
+    "title": "Server",
+    "description": "Developers can use tools to read data from the blockchain, compute using that data and create transactions to be broadcast."
+  },
+  "/docs/developers/tooling/sigma-rust/constrained": {
+    "title": "Using Sigma-Rust in Resource-Constrained Environments — Sigma Rust",
+    "description": "The standard sigma-rust library provides comprehensive tools for working with Ergo protocols and data structures in Rust."
+  },
+  "/docs/developers/tooling/sigma-rust": {
+    "title": "Sigma Rust — Developers / Tooling / Sigma Rust",
+    "description": "Rust implementation of ErgoScript (sigmastate-interpreter) cryptocurrency scripting language."
+  },
+  "/docs/developers/tooling/sigmajs": {
+    "title": "Sigma JS — Developers / Tooling / Sigmajs",
+    "description": "Sigma JS is currently under development and not yet ready for production use."
+  },
+  "/docs/developers/tooling/starter-tutorial": {
+    "title": "Ergo Platform Basic Starter Tutorial",
+    "description": "This tutorial will teach you the very basics of interacting with the Ergo blockchain to receive and send funds for multiple programming languages."
+  },
+  "/docs/developers/tooling/wallet/payments/ergopay/ergo-pay": {
+    "title": "ErgoPay — Wallet",
+    "description": "ErgoPay is Ergo's dedicated dApp connector for non-web wallet applications. It has been fully operational for some time now and has been thoroughly tested by end-users."
+  },
+  "/docs/developers/tutorials/fleet-sdk-recipes": {
+    "title": "Fleet SDK Recipes",
+    "description": "This page contains useful code snippets, patterns, and troubleshooting tips for common tasks when using the Fleet SDK in TypeScript/JavaScript."
+  },
+  "/docs/developers/tutorials/hardware-wallet-integration": {
+    "title": "Hardware Wallet Integration with sigma-rust",
+    "description": "Integrating Ergo support into hardware wallets (like Ledger, Trezor, Keystone, etc.) presents unique challenges due to the resource-constrained nature of these devices (limited…"
+  },
+  "/docs/developers/tutorials": {
+    "title": "Tutorials",
+    "description": "Explore practical guides and recipes for Ergo development: SDK usage, blockchain indexing, and secure hardware wallet integration."
+  },
+  "/docs/ecosystem/ai": {
+    "title": "Ergo's eUTXO: Architecting the Future of Artificial Economic Intelligence",
+    "description": "The convergence of Artificial Intelligence (AI) and blockchain technology represents one of the most dynamic frontiers in digital innovation."
+  },
+  "/docs/ecosystem/applications/email-client": {
+    "title": "(E)mail Client for Blocked Internet Access",
+    "description": "A protocol for transacting with Ergo (and other blockchains) via email or other low-bandwidth channels when the Internet is restricted or unavailable."
+  },
+  "/docs/ecosystem/applications": {
+    "title": "Ergo Applications",
+    "description": "Explore real-world applications and platforms built on Ergo: point-of-sale, NFTs, global trade, and more."
+  },
+  "/docs/ecosystem/applications/tabbypos": {
+    "title": "TabbyPOS",
+    "description": "Web3 Crypto POS | Bringing decentralized payments to real-world businesses."
+  },
+  "/docs/ecosystem/applications/zenGateGlobal": {
+    "title": "zenGate Global",
+    "description": "Global trade and supply chain dApp leveraging Ergo and Cardano. zenGate Global builds commercial blockchain solutions for governments and businesses worldwide."
+  },
+  "/docs/ecosystem/daos": {
+    "title": "Paideia DAO Staking & Governance dApp",
+    "description": "Paideia is a functional, secure, and well-documented DAO software suite from the ergopad team."
+  },
+  "/docs/ecosystem/financial/defi/bonding-curve": {
+    "title": "Bonding Curves",
+    "description": "Bonding curves are a powerful primitive for continuous token offerings, augmented bonding curves, and even AMM DEXes—enabling dynamic pricing and programmable liquidity."
+  },
+  "/docs/ecosystem/financial/defi/buyback-guarantees": {
+    "title": "Buy Back Guarantees",
+    "description": "Explore decentralized token sale scenarios where the seller provides buyback guarantees. These mechanisms enable programmable, trustless buybacks and composable DEX logic on Ergo."
+  },
+  "/docs/ecosystem/financial/defi/duckpools": {
+    "title": "Duckpools",
+    "description": "Duckpools is a decentralized liquidity pool and yield farming protocol on Ergo."
+  },
+  "/docs/ecosystem/financial/defi/ergoraffle": {
+    "title": "ErgoRaffle",
+    "description": "ErgoRaffle is a decentralized crowdfunding platform on Ergo that enables anyone to raise funds for projects, charities, academic plans, or business initiatives through…"
+  },
+  "/docs/ecosystem/financial/defi/exle": {
+    "title": "EXLE",
+    "description": "EXLE (formerly Ergo-Lend) is a person-to-person (P2P) lending platform on Ergo that enables global lending with easy-to-use tools for borrowing and lending money, leveraging…"
+  },
+  "/docs/ecosystem/financial/defi/flash-loans": {
+    "title": "Flash Loans in Ergo's eUTXO Model",
+    "description": "Exploring the compatibility, challenges, and implications of flash loans within Ergo's deterministic UTXO architecture."
+  },
+  "/docs/ecosystem/financial/defi/ico": {
+    "title": "Initial Coin Offerings (ICO)",
+    "description": "A fully-featured ICO contract on Ergo, demonstrating complex logic and multi-stage flows with minimal code. Explore how UTXO-based blockchains enable advanced DeFi primitives."
+  },
+  "/docs/ecosystem/financial/defi/index-coins": {
+    "title": "Index Coins",
+    "description": "Indexed tokens let investors diversify and gain exposure to multiple cryptocurrencies in a single asset—powered by dynamic market-making and transparent on-chain logic."
+  },
+  "/docs/ecosystem/financial/defi/insurance": {
+    "title": "Insurance",
+    "description": "The insurance sector is a significant part of the finance industry, helping manage the risk of losing assets due to unexpected or expected events."
+  },
+  "/docs/ecosystem/financial/defi/micro-credit": {
+    "title": "Micro Credit",
+    "description": "Decentralized microcredit and cooperative lending with programmable, transparent contracts on Ergo."
+  },
+  "/docs/ecosystem/financial/defi/multi-stage-protocols": {
+    "title": "Multi-Stage Protocols — Defi",
+    "description": "Explore how complex real-world scenarios are translated into multi-stage blockchain transactions using Ergo's eUTXO model and smart contract capabilities."
+  },
+  "/docs/ecosystem/financial/defi/mutual-credit": {
+    "title": "Mutual Credit System on Ergo",
+    "description": "A trustless, collateralized alternative currency system built on Ergo's eUTXO model, enabling decentralized trade through community-managed IOUs."
+  },
+  "/docs/ecosystem/financial/defi/optionpools": {
+    "title": "OptionPools",
+    "description": "OptionPools is a pool-to-peer AMM protocol for decentralized options trading on Ergo, leveraging the eUTXO model for security, efficiency, and on-chain pricing."
+  },
+  "/docs/ecosystem/financial/defi": {
+    "title": "Decentralized Finance (DeFi)",
+    "description": "Explore Ergo's open, permissionless DeFi ecosystem: lending, synthetics, crowdfunding, and more — all on a secure, decentralized blockchain."
+  },
+  "/docs/ecosystem/financial/defi/perpetual-tokens": {
+    "title": "Perpetual Tokens — Defi",
+    "description": "ErgoScript tokens designed to exist indefinitely, unless removed by garbage collection, enabling persistent token systems."
+  },
+  "/docs/ecosystem/financial/defi/pow-tokens": {
+    "title": "Proof-of-Work Backed Tokens",
+    "description": "Unique tokens on Ergo that require computational work to mint, enabling new forms of scarcity, spam resistance, and on-chain innovation."
+  },
+  "/docs/ecosystem/financial/defi/revenue-sharing": {
+    "title": "Ergo Profit-Sharing DApp",
+    "description": "A modular solution for decentralized profit/revenue sharing on Ergo."
+  },
+  "/docs/ecosystem/financial/defi/sigma-subscriptions": {
+    "title": "Sigma Subscriptions",
+    "description": "Sigma Subscriptions is a decentralized protocol for recurring payments and on-chain subscriptions on Ergo."
+  },
+  "/docs/ecosystem/financial/defi/sigmafi": {
+    "title": "SigmaFi",
+    "description": "SigmaFi is a decentralized DeFi protocol on Ergo, offering DEX, yield farming, lending, and DAO tools."
+  },
+  "/docs/ecosystem/financial/defi/sigmao": {
+    "title": "SigmaO",
+    "description": "SigmaO is an innovative decentralized stablecoin protocol on Ergo, designed to maintain a soft peg to a target asset using algorithmic mechanisms, oracles, and…"
+  },
+  "/docs/ecosystem/financial/defi/trustless-prediction-markets": {
+    "title": "Trustless Prediction Markets",
+    "description": "Permissionless and trustless prediction markets about any blockchain data, enabled by Ergo's UTXO model and data inputs."
+  },
+  "/docs/ecosystem/financial/degenerate-finance/auctioncoin": {
+    "title": "AuctionCoin",
+    "description": "A degenerate finance protocol that creates a continuous auction mechanism for ERG tokens, where users can bid on tokens in real-time auctions with dynamic pricing and automated…"
+  },
+  "/docs/ecosystem/financial/degenerate-finance/grand-gambit": {
+    "title": "Grand Gambit",
+    "description": "A degenerate finance protocol that creates a strategic chess-based gambling mechanism for ERG tokens, where users can bet on game outcomes with complex risk-reward dynamics and…"
+  },
+  "/docs/ecosystem/financial/degenerate-finance/hodlbox": {
+    "title": "HodlBox",
+    "description": "A unique platform designed to encourage long-term holding of Ergo (ERG) by offering users the opportunity to purchase \"treasure chests\" with varying locking options, rewarding…"
+  },
+  "/docs/ecosystem/financial/degenerate-finance/hodlcoin": {
+    "title": "HodlCoin",
+    "description": "A high-risk, high-reward game-theoretic protocol where users can deposit ERG into a common reserve (HODLing) or withdraw by burning HODL tokens with penalties, creating…"
+  },
+  "/docs/ecosystem/financial/degenerate-finance/lotteries": {
+    "title": "Lotteries",
+    "description": "A collection of degenerate finance protocols that create various lottery mechanisms for ERG tokens, offering users the chance to win prizes through transparent, provably fair…"
+  },
+  "/docs/ecosystem/financial/degenerate-finance/obolflip": {
+    "title": "ObolFlip",
+    "description": "A degenerate finance protocol that creates a coin-flipping mechanism for ERG tokens, where users can bet on binary outcomes with automated settlement and transparent results…"
+  },
+  "/docs/ecosystem/financial/degenerate-finance/optioncoin": {
+    "title": "OptionCoin",
+    "description": "A degenerate finance protocol that creates perpetual options on ERG price movements, allowing users to speculate on both upward and downward price trends with leveraged exposure…"
+  },
+  "/docs/ecosystem/financial/degenerate-finance": {
+    "title": "Degenerate Finance (DegFi)",
+    "description": "Explore high-risk, high-reward protocols and experimental financial games on Ergo. Not for the faint of heart!"
+  },
+  "/docs/ecosystem/financial/degenerate-finance/the-field": {
+    "title": "The Field",
+    "description": "A degenerate finance protocol that creates a farming simulation game for ERG tokens, where users can plant, grow, and harvest virtual crops with real economic consequences…"
+  },
+  "/docs/ecosystem/financial/dex/analog-ergo": {
+    "title": "Analog Ergo",
+    "description": "Analog Ergo is a cross-chain peer-to-peer marketplace project using cryptographic primitives as the basis for private, fungible, and decentralized trading—without intermediaries."
+  },
+  "/docs/ecosystem/financial/dex/crystal-pool": {
+    "title": "Crystal Pool",
+    "description": "Crystal Pool is a decentralized exchange (DEX) built on the Ergo blockchain, enabling real-time order-based trading directly on Layer 1."
+  },
+  "/docs/ecosystem/financial/dex/guapswap": {
+    "title": "GuapSwap — Dex",
+    "description": "GuapSwap is a fully decentralized smart contract profit swapping service on the Ergo blockchain."
+  },
+  "/docs/ecosystem/financial/dex/machina": {
+    "title": "Machina Finance",
+    "description": "Machina Finance is a revolutionary decentralized exchange (DEX) under development on Ergo."
+  },
+  "/docs/ecosystem/financial/dex/mew": {
+    "title": "Mew Finance",
+    "description": "Mew Finance is a decentralized finance (DeFi) platform operating on the Ergo Blockchain."
+  },
+  "/docs/ecosystem/financial/dex": {
+    "title": "Decentralised Exchanges (DEXs)",
+    "description": "Explore Ergo's DEX landscape: non-custodial, cross-chain, and innovative trading platforms for everyone."
+  },
+  "/docs/ecosystem/financial/dex/palmyra": {
+    "title": "Palmyra ComDEX",
+    "description": "Palmyra ComDEX, the flagship product of zenGate, is an innovative ecosystem that enables the tokenization and listing of certified commodities for spot and futures trading on a…"
+  },
+  "/docs/ecosystem/financial/dex/single-tx-swap": {
+    "title": "Single Transaction Swap",
+    "description": "Single Transaction Swap is a multisig trustless escrow service operating on the Ergo blockchain."
+  },
+  "/docs/ecosystem/financial/dex/spectrum": {
+    "title": "Spectrum Finance",
+    "description": "Spectrum is a pioneering open-source, cross-chain DEX reference on the eUTXO model."
+  },
+  "/docs/ecosystem/financial/dex/token-jay": {
+    "title": "Token Jay",
+    "description": "Token Jay is your one-stop solution for dealing with tokens on Ergo. It offers open, fully documented applications that are accessible to everyone."
+  },
+  "/docs/ecosystem/financial/dex/trade-house": {
+    "title": "Ergo Auction House",
+    "description": "The Ergo Auction House lets you buy and sell collectible tokens, art, and much more."
+  },
+  "/docs/ecosystem/financial/monetary-systems/basic-implementation": {
+    "title": "Basic Implementation of a Local Exchange Trading System (LETS)",
+    "description": "A minimal, extensible blueprint for building a LETS on Ergo using administrative and trade contracts, singleton tokens, and authenticated data structures."
+  },
+  "/docs/ecosystem/financial/monetary-systems/chaincash": {
+    "title": "ChainCash",
+    "description": "A decentralized monetary system that enables flexible money creation by combining trust and blockchain-backed assets."
+  },
+  "/docs/ecosystem/financial/monetary-systems/dexygold": {
+    "title": "DexyGold",
+    "description": "An innovative seigniorage-based stablecoin that leverages oracle price feeds to maintain a peg to USD/XAU (gold) price."
+  },
+  "/docs/ecosystem/financial/monetary-systems/gluon": {
+    "title": "Gluon W±",
+    "description": "A new stablecoin protocol that functions as the dual of a liquidity pool, addressing limitations in existing protocols like Djed and SigmaUSD."
+  },
+  "/docs/ecosystem/financial/monetary-systems/lets": {
+    "title": "Local Exchange Trading Systems (LETS)",
+    "description": "Innovative mutual credit associations that empower communities to create their own local currencies, fostering sustainable economies independent of traditional monetary systems."
+  },
+  "/docs/ecosystem/financial/monetary-systems": {
+    "title": "Monetary Systems",
+    "description": "Discover stablecoins, experimental protocols, and local exchange systems powering decentralized value on Ergo."
+  },
+  "/docs/ecosystem/financial/monetary-systems/sigmausd": {
+    "title": "SigmaUSD",
+    "description": "The first eUTxO-based stablecoin, implementing the AgeUSD protocol on Ergo."
+  },
+  "/docs/ecosystem/financial/monetary-systems/trustless-lets": {
+    "title": "Trustless Local Exchange Trading Systems (LETS)",
+    "description": "A fully decentralized LETS design on Ergo: no trusted membership, on-chain rules, and collateral-backed balances."
+  },
+  "/docs/ecosystem/financial": {
+    "title": "Ergo Financial Ecosystem",
+    "description": "The financial layer of Ergo: DEXs, stablecoins, DeFi, and experimental DegFi. Discover the protocols and innovations powering open finance on Ergo."
+  },
+  "/docs/ecosystem/infrastructure/oracles": {
+    "title": "Oracles on Ergo",
+    "description": "Decentralized oracle infrastructure connecting off-chain data with on-chain transactions."
+  },
+  "/docs/ecosystem/infrastructure": {
+    "title": "Ergo Infrastructure",
+    "description": "The backbone of the Ergo ecosystem: trustless cross-chain protocols, programmable PoW, decentralized oracles, and secure bridges."
+  },
+  "/docs/ecosystem/infrastructure/rosen-bridge": {
+    "title": "Rosen Bridge",
+    "description": "The future of cross-chain asset transfers. Open-source protocol for secure, efficient, and decentralized bridging between Ergo and other blockchains."
+  },
+  "/docs/ecosystem/infrastructure/sidechains": {
+    "title": "Sidechains on Ergo",
+    "description": "Sigma Chains and NiPoPoWs enable secure, scalable, and interoperable sidechains on Ergo, supporting cross-chain DeFi and rapid innovation."
+  },
+  "/docs/ecosystem/nfts/blitzTCG": {
+    "title": "Blitz TCG",
+    "description": "Blitz TCG is an innovative digital trading card game launched on Ergo and Cardano."
+  },
+  "/docs/ecosystem/nfts/Cyberverse": {
+    "title": "CyberVerse",
+    "description": "CyberVerse is an open-world, pixel-based game on Ergo, offering social and earning opportunities through blockchain integration, NFTs, custom tokens, and an in-game marketplace."
+  },
+  "/docs/ecosystem/nfts": {
+    "title": "Non-Fungible Tokens (NFTs) on Ergo",
+    "description": "Explore the NFT ecosystem on Ergo: decentralized marketplaces, gaming, and real-world applications—all powered by secure, transparent blockchain technology."
+  },
+  "/docs/ecosystem/nfts/pandaV": {
+    "title": "PandaV",
+    "description": "NFT access control and digital asset platform leveraging Ergo. Secure, decentralized, and transparent management of access rights and ownership using NFTs and blockchain."
+  },
+  "/docs/ecosystem/nfts/skyharbor": {
+    "title": "SkyHarbor",
+    "description": "A premier NFT marketplace on the Ergo blockchain, providing a comprehensive platform for buying, selling, and discovering unique digital art and collectibles with advanced…"
+  },
+  "/docs/ecosystem": {
+    "title": "Welcome to the Ergo Ecosystem",
+    "description": "The Ergo Ecosystem is a thriving hub of decentralized applications, infrastructure, and protocols empowering users, developers, and communities."
+  },
+  "/docs/ecosystem/privacy/ergomixer": {
+    "title": "ErgoMixer",
+    "description": "The first non-custodial, programmable, non-interactive mixer in the space."
+  },
+  "/docs/ecosystem/privacy": {
+    "title": "Ergo Privacy Ecosystem",
+    "description": "Explore privacy on Ergo: mixing, stealth addresses, and advanced cryptographic protocols. Learn how Ergo empowers users with on-chain privacy and anonymity."
+  },
+  "/docs/ecosystem/privacy/sigmajoin": {
+    "title": "Sigmajoin",
+    "description": "Sigmajoin is a next-generation privacy protocol for UTXO-based blockchains."
+  },
+  "/docs/ecosystem/privacy/stealth-addresses": {
+    "title": "Stealth Addresses",
+    "description": "Stealth Addresses ensure recipient privacy by generating unique, one-time addresses for every transaction."
+  },
+  "/docs/ecosystem/Standards/Analytics": {
+    "title": "Analytics",
+    "description": "For on-chain metrics such as P2PK count, you can refer to ergo.watch."
+  },
+  "/docs/ecosystem/Standards/Chat-Bridge": {
+    "title": "Chat Bridge",
+    "description": "We welcome all ecosystem projects to establish a channel that is bridged between their server/telegram using matterbridge."
+  },
+  "/docs/ecosystem/Standards/Community-Admin": {
+    "title": "Moderation Guide",
+    "description": "Maintaining a healthy and welcoming community is crucial for fostering productive discussions and collaboration."
+  },
+  "/docs/ecosystem/Standards/Community-Guidelines": {
+    "title": "Community Guidelines",
+    "description": "Welcome to our community! We believe in maintaining a positive and inclusive environment for all our members."
+  },
+  "/docs/ecosystem/Standards/Development": {
+    "title": "Development Standards & Best Practices",
+    "description": "Build projects that last — robust, open, and maintainable."
+  },
+  "/docs/ecosystem/Standards/ErgoTipper": {
+    "title": "ErgoTipper",
+    "description": "This page describes how to set up the ErgoTipperBot on each platform."
+  },
+  "/docs/ecosystem/Standards/Identity-Security": {
+    "title": "Identity & Security Standards",
+    "description": "Protect your project, your users, and yourself — by design."
+  },
+  "/docs/ecosystem/Standards/KYA": {
+    "title": "Know Your Assumptions (KYA) in Ergo",
+    "description": "The Ergo ecosystem embraces the KYA (Know Your Assumptions) model, promoting transparency and user awareness regarding the assumptions made when interacting with decentralized…"
+  },
+  "/docs/ecosystem/Standards": {
+    "title": "Ecosystem Standards & Best Practices",
+    "description": "Contributing to Ergo? This page gathers the essential standards, guides, and best practices for every project in the Ergo ecosystem. Browse the sections below:"
+  },
+  "/docs/ecosystem/tooling/arbit": {
+    "title": "Arbit",
+    "description": "Arbit is a simple and intuitive arbitrage platform designed for decentralized trading on the Ergo and Cardano blockchains."
+  },
+  "/docs/ecosystem/tooling/celaut": {
+    "title": "Celaut",
+    "description": "Celaut is a decentralized, peer-to-peer runtime for deploying and coordinating autonomous services and AI agents."
+  },
+  "/docs/ecosystem/tooling/crux-finance": {
+    "title": "Crux Finance",
+    "description": "Feature-rich DeFi portfolio management and trading platform for the Ergo ecosystem. Track, trade, analyze, and manage your assets in one place with advanced tools and seamless UX."
+  },
+  "/docs/ecosystem/tooling/ergonames": {
+    "title": "ErgoNames: Decentralized Naming System for Ergo",
+    "description": "ErgoNames is a decentralized naming system for the Ergo blockchain, allowing users to register human-readable names that can be associated with their Ergo addresses."
+  },
+  "/docs/ecosystem/tooling/grid-trading": {
+    "title": "Decentralized Grid Trading",
+    "description": "Decentralized grid trading is a powerful concept implemented on the Ergo blockchain."
+  },
+  "/docs/ecosystem/tooling/moria-finance": {
+    "title": "Moria Finance",
+    "description": "Moria Finance is a groundbreaking financial platform built on the Ergo blockchain, designed to revolutionize the way individual and corporate funds are managed."
+  },
+  "/docs/ecosystem/tooling/netnotes": {
+    "title": "Netnotes",
+    "description": "Netnotes is a cross-platform cryptocurrency management suite and reactive application framework."
+  },
+  "/docs/ecosystem/tooling/off-the-grid": {
+    "title": "Off the Grid",
+    "description": "A decentralized application (dApp) that builds on the grid trading contract proposed by kushti."
+  },
+  "/docs/ecosystem/tooling": {
+    "title": "Ergo Tooling — Ecosystem",
+    "description": "Explore the developer and user tools powering the Ergo ecosystem: DeFi protocols, naming, reputation, trading strategies, and more."
+  },
+  "/docs/ecosystem/tooling/reputation-system": {
+    "title": "Reputation System",
+    "description": "The Reputation System is a core component of Celaut, providing a decentralized, user-driven mechanism for managing trust."
+  },
+  "/docs/ecosystem/tooling/sigmarand": {
+    "title": "SigmaRand",
+    "description": "SigmaRand is a secure random number generation service for Ergo using the Commit-Reveal protocol."
+  },
+  "/docs/ecosystem/tooling/trading": {
+    "title": "Trading",
+    "description": "This page is under construction. More information about Trading tools and strategies will be available soon."
+  },
+  "/docs/ecosystem/tooling/tutorial": {
+    "title": "Getting Started with Off-the-Grid Ergo Trading Bot",
+    "description": "This guide provides a thorough walkthrough for setting up and operating the Off-the-Grid decentralized grid trading bot on the Ergo blockchain."
+  },
+  "/docs/introduction/audit": {
+    "title": "Pre-Launch Security Audit (2019)",
+    "description": "This page documents the original pre-mainnet cryptographic audit of Ergo, performed by Jean-Philippe Aumasson (veorq) in December 2019, before the protocol went live."
+  },
+  "/docs/introduction/autolykos": {
+    "title": "Autolykos",
+    "description": "Autolykos is Ergo's unique, ASIC-resistant Proof-of-Work algorithm, designed for fair mining and robust security."
+  },
+  "/docs/introduction/cbdc": {
+    "title": "Ergo: The Decentralised Bank Digital Currency For Everyone",
+    "description": "As the blockchain revolution gains steam, one of its most promising opportunities is Central Bank Digital Currencies (CBDCs)."
+  },
+  "/docs/introduction/devdao": {
+    "title": "Developer DAO (DevDAO)",
+    "description": "A decentralized autonomous organization focused on research, development, and maintenance of the Ergo protocol and its infrastructure."
+  },
+  "/docs/introduction/entities": {
+    "title": "Ergo Ecosystem Entities",
+    "description": "Meet the key organizations and community groups that drive the development, governance, and growth of the Ergo blockchain ecosystem."
+  },
+  "/docs/introduction/ergo-foundation": {
+    "title": "The Ergo Foundation",
+    "description": "The Ergo Foundation is a community-led, non-profit organization stewarding the development, adoption, and sustainability of the Ergo blockchain ecosystem."
+  },
+  "/docs/introduction/ergosummit": {
+    "title": "ErgoSummit",
+    "description": "For our fourth anniversary we hosted a jam-packed summit with two dozen videos. Check out the full playlist on YouTube."
+  },
+  "/docs/introduction/eutxo": {
+    "title": "Extended UTXO (eUTXO) Model",
+    "description": "Ergo utilizes the Extended UTXO (eUTXO) model, based on Bitcoin's original UTXO model but with enhanced capabilities that enable more expressive smart contracts."
+  },
+  "/docs/introduction/events": {
+    "title": "Ergo Events",
+    "description": "Ergo hosts a variety of events to engage with the community, share updates, and foster innovation."
+  },
+  "/docs/introduction/faq": {
+    "title": "Ergo FAQ",
+    "description": "Find answers to the most common questions about Ergo, its technology, ecosystem, wallets, and more. Use the search or browse the sections below."
+  },
+  "/docs/introduction/howey-test": {
+    "title": "The Howey Test and Ergo",
+    "description": "Please note, this page is solely an opinion to answer some questions within the community based on the established framework of the Howey Test and does not constitute investment…"
+  },
+  "/docs/introduction/key-features": {
+    "title": "Key Features",
+    "description": "Ergo is a next-generation smart contract platform that enables anyone to participate in the digital DeFi revolution now."
+  },
+  "/docs/introduction/light-clients": {
+    "title": "Light Clients and NIPoPoWs in Ergo",
+    "description": "Light Clients enhance blockchain accessibility and scalability."
+  },
+  "/docs/introduction/light-miners": {
+    "title": "Log-Space Mining — Introduction",
+    "description": "Log-Space Mining is an innovative concept that introduces a new approach to storing and accessing blockchain data, potentially revolutionizing the way miners and nodes operate…"
+  },
+  "/docs/introduction/misconceptions": {
+    "title": "Common Misconceptions",
+    "description": "This page aims to provide some clarity around some common misconceptions that have cropped up about Ergo."
+  },
+  "/docs/introduction/nipopow-sidechains": {
+    "title": "NiPoPoW Sidechains",
+    "description": "Non-Interactive Proofs of Proof-of-Work (NiPoPoWs) are a novel technology that enables trustless sidechains."
+  },
+  "/docs/introduction/nipopows": {
+    "title": "Non-interactive Proof-of-Proof-of-Work (NIPoPoWs)",
+    "description": "NIPoPoWs is a powerful cryptographic protocol integrated into the Ergo blockchain, enabling efficient authentication of blockchain events using proof-of-work."
+  },
+  "/docs/introduction/privacy": {
+    "title": "Understanding Zero-Knowledge Proofs and Sigma Protocols",
+    "description": "Ergo provides superior access to discrete log-based zero-knowledge proofs, enabling powerful privacy features and composable cryptographic protocols."
+  },
+  "/docs/introduction/privacy-guide": {
+    "title": "Privacy and Security in Bitcoin: Dispelling Myths and Enhancing User Protection",
+    "description": "Bitcoin is often thought of as an anonymous currency used by criminals and hackers."
+  },
+  "/docs/introduction/research-whitepapers": {
+    "title": "Research & White Papers",
+    "description": "Ergo's approach is grounded in peer-reviewed research and robust, well-tested solutions. Most innovations are formalized in papers and widely discussed in the community."
+  },
+  "/docs/introduction/resources": {
+    "title": "Essential Resources",
+    "description": "Core documents and guides that define Ergo's principles, security standards, and community practices."
+  },
+  "/docs/introduction/roadmap/atomic-composability": {
+    "title": "Atomic Composability",
+    "description": "Understanding atomic composability in Ergo's blockchain architecture."
+  },
+  "/docs/introduction/roadmap": {
+    "title": "Ergo Development Roadmap & History",
+    "description": "Ergo is a blockchain platform designed to provide a secure, efficient, and user-friendly environment for the development of decentralized applications and financial tools."
+  },
+  "/docs/introduction/roadmap/scaling-roadmap": {
+    "title": "Ergo Scaling Roadmap",
+    "description": "Join our discussions on scaling on Telegram or #layer2 on discord. We welcome all insights and contributions."
+  },
+  "/docs/introduction/roadmap/sub-blocks": {
+    "title": "Subblocks in Ergo",
+    "description": "Testing faster provisional inclusion feedback with input blocks while ordering blocks preserve final settlement."
+  },
+  "/docs/introduction/roadmap/sub-blocks/technical-details": {
+    "title": "Input Blocks and Ordering Blocks – Technical Details",
+    "description": "Deep dive into the technical implementation of sub-blocks and ordering blocks in Ergo."
+  },
+  "/docs/introduction/roadmap/transaction-speed": {
+    "title": "Transaction Speed",
+    "description": "Improvements and optimizations for Ergo transaction processing speed."
+  },
+  "/docs/introduction/sigmanauts": {
+    "title": "Sigmanauts: Empowering the Ergo Community",
+    "description": "The Sigmanauts Program is a grassroots initiative aimed at empowering individuals to take ownership of Ergo and help shape its future."
+  },
+  "/docs/introduction/social-contract": {
+    "title": "Ergo's Social Contract",
+    "description": "The Ergo protocol is very flexible and may be changed in the future by the community."
+  },
+  "/docs/introduction/storage-rent": {
+    "title": "Ergo's Demurrage (aka Storage Rent)",
+    "description": "Ergo's design emphasizes long-term economic sustainability."
+  },
+  "/docs/introduction/utxo-state": {
+    "title": "UTXO State",
+    "description": "The UTXO (Unspent Transaction Output) state is a fundamental concept in blockchain technology, especially for platforms like Ergo and Cardano."
+  },
+  "/docs/introduction/utxo-vs-account": {
+    "title": "Extending the Power of the UTXO Model",
+    "description": "Ergo utilizes the Extended UTXO (eUTXO) model, based on Bitcoin's original UTXO model but with enhanced capabilities that enable more expressive smart contracts."
+  },
+  "/docs/introduction/wallets": {
+    "title": "Choosing an Ergo Wallet — Introduction",
+    "description": "A wallet is your essential gateway to the Ergo ecosystem."
+  },
+  "/docs/miners/governance/forking/hard-forks": {
+    "title": "Hard Forks in Ergo",
+    "description": "In the context of the Ergo blockchain, a hard fork typically involves significant changes to the underlying consensus mechanism or core protocol rules, which require all nodes or…"
+  },
+  "/docs/miners/governance/forking": {
+    "title": "Forking",
+    "description": "Ergo's view is that disruptive hard forks should be avoided unless absolutely critical."
+  },
+  "/docs/miners/governance/forking/soft-forks": {
+    "title": "Soft Forks",
+    "description": "A soft fork is a backward-compatible protocol update that introduces new rules or deactivates existing ones without requiring a hard fork."
+  },
+  "/docs/miners/governance/forking/velvet-forks": {
+    "title": "Velvet Forks",
+    "description": "Velvet forking is a novel approach introduced in the paper \"A Wild Velvet Fork Appears!"
+  },
+  "/docs/miners/governance": {
+    "title": "Miner Governance",
+    "description": "Ergo's decentralized governance model empowers miners to guide network evolution through transparent voting mechanisms."
+  },
+  "/docs/miners/governance/voting": {
+    "title": "Voting Cycles and Types of Changes",
+    "description": "Votes on foundational changes, such as block version, span 32 epochs and demand a 90% miner consensus."
+  },
+  "/docs/miners/Miner-Tooling/cyti": {
+    "title": "CYTI",
+    "description": "CYTI in the Ergo Miner Tooling documentation."
+  },
+  "/docs/miners/Miner-Tooling/guapswap": {
+    "title": "GuapSwap — Miner Tooling",
+    "description": "GuapSwap in the Ergo Miner Tooling documentation."
+  },
+  "/docs/miners/Miner-Tooling/lithos": {
+    "title": "Lithos",
+    "description": "Lithos in the Ergo Miner Tooling documentation."
+  },
+  "/docs/miners/Miner-Tooling/log-space-mining": {
+    "title": "Log-Space Mining — Miner Tooling",
+    "description": "Log-Space Mining in the Ergo Miner Tooling documentation."
+  },
+  "/docs/miners/Miner-Tooling": {
+    "title": "Miner Tooling",
+    "description": "Explore decentralized apps and innovations designed to empower miners in the Ergo ecosystem."
+  },
+  "/docs/miners/Miner-Tooling/smartpools": {
+    "title": "Smartpools",
+    "description": "Smartpools in the Ergo Miner Tooling documentation."
+  },
+  "/docs/miners/mining-guides/host-a-pool": {
+    "title": "Host an Ergo Mining Pool",
+    "description": "Learn how to create and operate your own Ergo mining pool."
+  },
+  "/docs/miners/mining-guides/operating-systems": {
+    "title": "Mining Operating Systems",
+    "description": "Choose the right operating system for your Ergo mining setup. From beginner-friendly solutions to advanced configurations."
+  },
+  "/docs/miners/mining-guides/overclocking": {
+    "title": "GPU Overclocking for Ergo",
+    "description": "Maximize your Ergo mining performance with safe and effective GPU overclocking techniques. Optimize power efficiency while maintaining stability."
+  },
+  "/docs/miners/mining-guides": {
+    "title": "Mining Guides",
+    "description": "Complete step-by-step guides for mining Ergo using Autolykos2."
+  },
+  "/docs/miners/mining-guides/pools": {
+    "title": "Ergo Mining Pools",
+    "description": "Join forces with other miners to earn consistent Ergo rewards. Choose from established pools with different features, fees, and payout schemes."
+  },
+  "/docs/miners/mining-guides/software": {
+    "title": "Mining Software",
+    "description": "Essential software tools for mining Ergo with Autolykos2. Choose the right miner for your setup to maximize performance and profitability."
+  },
+  "/docs/miners/mining-guides/solo-mining/faq": {
+    "title": "Solo Mining FAQ",
+    "description": "Frequently asked questions about solo mining Ergo. Common issues and solutions."
+  },
+  "/docs/miners/mining-guides/solo-mining/miningcore": {
+    "title": "MiningCore Setup for Linux",
+    "description": "Complete guide to setting up MiningCore mining pool server on Linux with PostgreSQL database."
+  },
+  "/docs/miners/mining-guides/solo-mining/miningcore/windows": {
+    "title": "MiningCore Setup Tutorial on Windows 10",
+    "description": "This guide walks you through setting up MiningCore on a Windows 10 machine step-by-step. Follow these instructions to get your mining pool operational quickly and efficiently."
+  },
+  "/docs/miners/mining-guides/solo-mining": {
+    "title": "Solo Mining",
+    "description": "Solo mining is a method where you mine Ergo independently, without joining a mining pool."
+  },
+  "/docs/miners/mining-guides/solo-mining/stratum": {
+    "title": "ErgoStratum Server",
+    "description": "Stratum mining server for Ergo. Complete setup guide for hosting your own mining pool infrastructure."
+  },
+  "/docs/miners/mining-guides/solo-mining/withdraw": {
+    "title": "Withdraw",
+    "description": "How to withdraw your mining rewards from solo mining. Wallet setup and transaction guides."
+  },
+  "/docs/miners": {
+    "title": "Mining Ergo",
+    "description": "Ergo mining uses the Autolykos v2 algorithm, an ASIC-resistant, GPU-friendly proof-of-work system that ensures network decentralization and security."
+  },
+  "/docs/miners/resources": {
+    "title": "Mining Resources",
+    "description": "This page provides a collection of resources related to Ergo mining. It includes academic papers, code repositories, test vectors, and discussion threads."
+  },
+  "/docs/miners/Revenue": {
+    "title": "Miner Revenue Streams",
+    "description": "As Ergo's emission schedule concludes around 2045, ensuring continued miner incentivization is paramount."
+  },
+  "/docs": {
+    "title": "Docs",
+    "description": "Docs in the Ergo Ergo documentation."
+  },
+  "/docs/resources/documents": {
+    "title": "Documents & Resources",
+    "description": "Access official whitepapers, technical documentation, research papers, and comprehensive guides for the Ergo blockchain platform."
+  },
+  "/docs/resources": {
+    "title": "Resources",
+    "description": "Explore key documents and guides for the Ergo ecosystem. Use the tabs below to navigate between important resources and reference materials."
+  },
+  "/docs/why-ergo": {
+    "title": "Why Ergo?",
+    "description": "Ergo is a next-generation smart contract platform that ensures the economic freedom of ordinary people through secure, accessible, and decentralized financial tools."
+  }
+}

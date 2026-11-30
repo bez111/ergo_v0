@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "ネットワークの記録",
+      "recorded": "記録日",
       "title": "ライブネットワーク",
       "titleHighlight": "状態",
       "subtitle": "安定したベースレイヤー＝信頼性の高いスマートコントラクト",

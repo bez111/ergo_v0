@@ -155,15 +155,15 @@ export function formatBlockTime(metrics: NetworkMetrics): string {
 }
 
 export function formatActiveAddresses(metrics: NetworkMetrics): string {
-  return metrics.activeAddresses.value.toLocaleString()
+  return metrics.activeAddresses.value.toLocaleString("en-US")
 }
 
 export function formatActiveNodes(metrics: NetworkMetrics): string {
-  return metrics.activeNodes.value.toLocaleString()
+  return metrics.activeNodes.value.toLocaleString("en-US")
 }
 
 export function formatTransactionsPerDay(metrics: NetworkMetrics): string {
-  return `${metrics.transactionsPerDay.value.toLocaleString()}`
+  return `${metrics.transactionsPerDay.value.toLocaleString("en-US")}`
 }
 
 export function formatDifficulty(metrics: NetworkMetrics): string {
@@ -175,7 +175,7 @@ export function formatBlockReward(metrics: NetworkMetrics): string {
 }
 
 export function formatActiveMiners(metrics: NetworkMetrics): string {
-  return metrics.activeMiners.value.toLocaleString()
+  return metrics.activeMiners.value.toLocaleString("en-US")
 }
 
 export function formatMiningPools(metrics: NetworkMetrics): string {

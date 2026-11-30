@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Ergo topluluk portalı",
+    "filters": "Filtreler",
+    "type": "Tür",
+    "language": "Dil",
+    "all": "Tümü",
+    "popular": "Popüler aramalar",
+    "recent": "Son aramalar",
+    "clear": "Geçmişi temizle",
+    "matches": "Eşleşmeler",
+    "details": "Ayrıntılar",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "reset": "Görünümü sıfırla"
+  },
   "common": {
     "loading": "Yükleniyor...",
     "error": "Hata",

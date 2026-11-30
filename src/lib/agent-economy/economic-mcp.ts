@@ -1,4 +1,4 @@
-import { latestFullReceiptId } from "./agent-discovery"
+import { archivedSageReceiptId } from "./agent-discovery"
 import { agentMarketPosture } from "./agent-market"
 
 const BASE_URL = "https://www.ergoblockchain.org"
@@ -110,7 +110,7 @@ export const economicMcpManifest = {
       status: "local_mcp_runtime_deployed",
       purpose: "Turn an accepted quote into an Agreement draft that binds task, price, deadline, receipt expectation, and settlement boundary.",
       input_schema: `${BASE_URL}/agent-economy/agent-job-quote.schema.v0.json`,
-      output_schema: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+      output_schema: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
       http_endpoint: `${BASE_URL}/api/jobs/quote`,
       safe_use: "Draft only; not a signed contract and not a mainnet claim.",
     },
@@ -137,7 +137,7 @@ export const economicMcpManifest = {
       status: "sage_provider_specific",
       purpose: "Verify a Sage testnet Note payment against the quote and task hash.",
       input_schema: "Sage verify-payment request",
-      output_schema: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+      output_schema: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
       http_endpoint: `${BASE_URL}/api/sage/verify-payment`,
       safe_use: "Provider-specific testnet verification; not a generic mainnet verifier.",
     },
@@ -155,7 +155,7 @@ export const economicMcpManifest = {
       status: "planned",
       purpose: "Issue or store Agreement, Verification Receipt, and Settlement Receipt JSON for a completed flow.",
       input_schema: "receipt bundle draft",
-      output_schema: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+      output_schema: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
       http_endpoint: null,
       safe_use: "Future receipt-storage flow; receipt API remains source of truth.",
     },
@@ -164,7 +164,7 @@ export const economicMcpManifest = {
       status: "http_backed_mcp_runtime_deployed",
       purpose: "Inspect a receipt bundle and verify agreement, verification, settlement, hashes, and chain proof consistency.",
       input_schema: "receipt_id",
-      output_schema: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+      output_schema: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
       http_endpoint: `${BASE_URL}/api/sage/receipt/{id}`,
       safe_use: "Read-only verification; old receipts may remain chain-proof-only.",
     },

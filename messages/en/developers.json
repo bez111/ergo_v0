@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "Network snapshot",
+      "recorded": "Figures recorded on",
       "title": "Live Network",
       "titleHighlight": "Health",
       "subtitle": "Stable base layer = reliable smart contracts",

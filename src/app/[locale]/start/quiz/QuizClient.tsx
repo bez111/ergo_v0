@@ -245,7 +245,7 @@ const profiles: Record<string, Profile> = {
       {
         category: "DeFi Platforms",
         items: [
-          { name: "ErgoDex", description: "Decentralized exchange on Ergo's eUTXO", link: "https://app.ergodex.io" },
+          { name: "ErgoDex", description: "Historical eUTXO exchange design", link: "https://docs.ergoplatform.com/eco/spectrum/" },
           { name: "SigmaUSD", description: "Algorithmic stablecoin protocol", link: "/ecosystem/sigmausd" },
           { name: "Duckpools", description: "Lending and borrowing platform (testnet)", link: "/ecosystem/duckpools" },
         ],
@@ -261,12 +261,12 @@ const profiles: Record<string, Profile> = {
     nextSteps: [
       { text: "Install Nautilus Wallet", link: "/wallet" },
       { text: "Learn about SigmaUSD Stablecoin", link: "/ecosystem/sigmausd" },
-      { text: "Try ErgoDex", link: "https://app.ergodex.io" },
+      { text: "Read the ErgoDEX history", link: "https://docs.ergoplatform.com/eco/spectrum/" },
       { text: "Join DeFi Discussions on Discord", link: "https://discord.gg/ergo-platform" },
     ],
     communityChannels: [
       { name: "DeFi Discord Channels", link: "https://discord.gg/ergo-platform" },
-      { name: "ErgoDex Community", link: "https://app.ergodex.io" },
+      { name: "ErgoDEX documentation", link: "https://docs.ergoplatform.com/eco/spectrum/" },
       { name: "SigmaUSD Community", link: "/ecosystem/sigmausd" },
     ],
   },

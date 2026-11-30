@@ -2,28 +2,18 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
-import { useState } from "react"
-import { Link } from "@/i18n/navigation"
-import { getLocalizedMenuData, type MenuItem as MenuItemType, type MenuSection } from "@/app/[locale]/docs/menuData"
-import { usePathname } from "next/navigation"
-import { useRouter } from "@/i18n/navigation"
+import { useState, useSyncExternalStore } from "react"
+import { Link, usePathname } from "@/i18n/navigation"
+import { getLocalizedMenuData, type MenuItem as MenuItemType } from "@/app/[locale]/docs/menuData"
 import { LocalSearch } from "./search/LocalSearch"
 import { useTranslations } from "next-intl"
 
-interface SectionTab {
-  key: string;
-  label: string;
-  href: string;
-}
-
-function MenuItem({ item, level = 0, parentPath = "" }: { item: MenuItemType, level?: number, parentPath?: string }) {
+function MenuItem({ item, pathname, level = 0 }: { item: MenuItemType, pathname: string, level?: number }) {
   const [open, setOpen] = useState(false)
   const hasChildren = !!item.items?.length
-  const pathname = usePathname() || "";
-  const fullPath = item.href || parentPath;
   const isActive = item.href && pathname === item.href;
   const shouldForceOpen =
-    (item.title === "Tooling" && pathname.startsWith("/docs/miners/Miner-Tooling")) ||
+    (item.href === "/docs/miners/Miner-Tooling" && pathname.startsWith(item.href + "/")) ||
     (hasChildren && item.items?.some((child: MenuItemType) => child.href && pathname === child.href));
   const baseClass = level === 0
     ? `font-medium text-base text-gray-200 hover:text-orange-400${isActive ? " text-orange-400" : ""}`
@@ -48,19 +38,19 @@ function MenuItem({ item, level = 0, parentPath = "" }: { item: MenuItemType, le
           )}
         </div>
         {hasChildren && (
-          <span
+          <button
+            type="button" aria-label={item.title} aria-expanded={!!(open || shouldForceOpen)}
             className={`ml-2 transition-transform text-gray-400 ${(open || shouldForceOpen) ? "rotate-90" : ""}`}
             onClick={e => { e.stopPropagation(); setOpen(v => !v); }}
-            style={{ cursor: "pointer" }}
           >
             {">"}
-          </span>
+          </button>
         )}
       </div>
       {hasChildren && (open || shouldForceOpen) && (
         <div className="mt-1">
           {item.items?.map((child: MenuItemType, idx: number) => (
-            <MenuItem key={idx} item={child} level={level + 1} parentPath={fullPath} />
+            <MenuItem key={idx} item={child} level={level + 1} pathname={pathname} />
           ))}
         </div>
       )}
@@ -83,21 +73,15 @@ function getSectionKeyByPath(pathname: string) {
   return "Introduction";
 }
 
-export default function SidebarMenu() {
+// Next rewrites locale paths. Use the forwarded public path for SSR and hydration,
+// then follow client-side navigation without leaving a previous section selected.
+const subscribe = () => () => {};
+export default function SidebarMenu({ initialPath }: { initialPath: string }) {
   const t = useTranslations()
   const menuData = getLocalizedMenuData(t)
-  const pathname = usePathname() || "";
-  const router = useRouter();
-  const [openSection, setOpenSection] = useState(() => getSectionKeyByPath(pathname));
-  const activeSection = getSectionKeyByPath(pathname);
-
-  // Always open the section matching the current path
-  // const section = menuData.find((s: MenuSection) => typeof s.title === 'string' && s.title === openSection);
-
-  const handleSectionClick = (tab: SectionTab) => {
-    setOpenSection(tab.key);
-    router.push(tab.href);
-  };
+  const clientPath = usePathname();
+  const pathname = useSyncExternalStore(subscribe, () => clientPath || initialPath, () => initialPath);
+  const openSection = getSectionKeyByPath(pathname);
 
   return (
     <aside className="w-full max-w-xs bg-neutral-900 text-white p-0 pt-6 rounded-none border-r border-neutral-800 h-full overflow-auto">
@@ -109,23 +93,24 @@ export default function SidebarMenu() {
       {/* 4 Big Section Buttons + Accordions */}
       <div className="flex flex-col gap-3 px-6 pt-2 pb-4 mb-4 bg-neutral-900 z-10">
         {sectionTabs.map(tab => {
-          const section = menuData.find((s: MenuSection) => typeof s.title === 'string' && s.title === tab.key);
+          const section = menuData.find(s => s.id === tab.key);
           const isOpen = openSection === tab.key;
           return (
             <div key={tab.key}>
-              <button
-                onClick={() => handleSectionClick(tab)}
-                className={`w-full px-5 py-3 rounded-lg text-base font-bold uppercase tracking-wider shadow-sm transition-colors duration-150 text-left ${
-                  isOpen ? "bg-orange-400 text-white" : "bg-neutral-800 text-gray-300 hover:bg-orange-300 hover:text-black"
+              <Link
+                href={tab.href}
+                aria-current={isOpen ? "location" : undefined}
+                className={`block w-full px-5 py-3 rounded-lg text-base font-bold uppercase tracking-wider shadow-sm transition-colors duration-150 text-left ${
+                  isOpen ? "bg-orange-400 text-black" : "bg-neutral-800 text-gray-300 hover:bg-orange-300 hover:text-black"
                 }`}
               >
-                {tab.label}
-              </button>
+                {section?.title || tab.label}
+              </Link>
               {/* Подменю — без тайтла раздела */}
               {isOpen && section && (
                 <div className="pl-2 pt-2">
                   {section.items?.map((item: MenuItemType) => (
-                    <MenuItem key={item.title} item={item} level={1} parentPath={""} />
+                    <MenuItem key={item.title} item={item} level={1} pathname={pathname} />
                   ))}
                 </div>
               )}

@@ -120,7 +120,7 @@ export function BlogSectionHome({ posts = blogPosts }: { posts?: BlogPost[] }) {
                   </p>
 
                   {/* Meta */}
-                  <div className="flex items-center gap-4 text-sm text-neutral-500 pt-4 border-t border-neutral-800 group-hover:text-neutral-400 group-hover:border-neutral-700 transition-all duration-300">
+                  <div className="flex items-center gap-4 text-sm text-neutral-400 pt-4 border-t border-neutral-800 group-hover:text-neutral-300 group-hover:border-neutral-700 transition-all duration-300">
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4" />
                       <span>{post.readTime} min</span>

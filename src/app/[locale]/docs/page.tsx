@@ -3,7 +3,7 @@ import DocsClient from './DocsClient'
 import Script from 'next/script'
 import { generateDocsSchema } from './docs-schema'
 import { getTranslations } from 'next-intl/server'
-import { getAlternates, getCanonicalUrl } from '@/lib/seo'
+import { getCanonicalUrl } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         'max-snippet': -1,
       },
     },
-    alternates: getAlternates('/docs', locale),
+    alternates: { canonical: getCanonicalUrl('/docs', locale) },
   }
 }
 

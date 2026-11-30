@@ -1,9 +1,7 @@
+import { agentEconomySiteOrigin } from "@/lib/agent-economy/site-origin"
 import { NextResponse } from "next/server"
-import {
-  agentEconomyLiveSnapshot,
-  agentEconomyProofSnapshot,
-  sageActivitySnapshot,
-} from "@/lib/agent-economy/static-proof-snapshots"
+import { historicalPayments } from "@/lib/sage/receipts/historical"
+import { isVerifiedFullSageReceipt, verifiedSageEvidence } from "@/lib/sage/receipts/conformance"
 import { agentEntrypoints, recommendedAgentSummary } from "@/lib/agent-economy/agent-discovery"
 
 type ProofState = "live" | "pending" | "blocked" | "degraded"
@@ -63,25 +61,6 @@ interface SageReceiptBundleResponse {
     provider?: string
     path?: string
     saved_at?: string
-  }
-}
-
-interface LiveStatusResponse {
-  ok?: boolean
-  summary?: {
-    gates_live?: number
-    gates_total?: number
-    latest_full_receipt_id?: string | null
-    accord_conformance_level?: string | null
-    accord_conformance_evidence?: string | null
-    accord_registry_merged?: boolean
-    sage_widget_npm_version?: string | null
-    sage_widget_npm_published?: boolean
-    mainnet_gate_status?: string
-  }
-  posture?: {
-    label?: string
-    mainnet_ready?: boolean
   }
 }
 
@@ -152,17 +131,15 @@ export const dynamic = "force-dynamic"
 export const revalidate = 60
 
 const CANONICAL_SITE = "https://www.ergoblockchain.org"
-const KNOWN_FULL_RECEIPT_ID = "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
+const ARCHIVED_RECEIPT_ID = "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
 const MCP_HEALTH_URL = "https://mcp.ergoblockchain.org/health"
 const WIDGET_NPM_URL = "https://registry.npmjs.org/@ergoblockchain%2Fsage-widget/latest"
 const PROOF_EXPLORER_SCHEMA_URL = `${CANONICAL_SITE}/agent-economy/proof-explorer.schema.v0.json`
 
 export async function GET(req: Request) {
   const started = Date.now()
-  const requestOrigin = new URL(req.url).origin
-  const siteBaseUrl = trimSlash(process.env.AGENT_ECONOMY_LIVE_BASE_URL ?? requestOrigin)
+  const siteBaseUrl = agentEconomySiteOrigin(req.url)
 
-  const live = snapshotProbe<LiveStatusResponse>(agentEconomyLiveSnapshot)
   const [activityProbe, conformance, mcp, widget, mainnetGate] = await Promise.all([
     probeJson<SageActivityResponse>(`${siteBaseUrl}/api/sage/activity?limit=12`),
     probeJson<ConformanceEvidenceResponse>(`${siteBaseUrl}/evidence/sage/latest-evidence.json`),
@@ -170,15 +147,9 @@ export async function GET(req: Request) {
     probeJson<NpmPackageResponse>(WIDGET_NPM_URL),
     probeJson<MainnetGateResponse>(`${siteBaseUrl}/api/agent-economy/mainnet-gate`),
   ])
-  const activity =
-    activityProbe.ok &&
-    activityProbe.data?.ok === true &&
-    typeof activityProbe.data.total === "number" &&
-    activityProbe.data.total > 0
-      ? activityProbe
-      : snapshotProbe<SageActivityResponse>(sageActivitySnapshot)
-
-  const receiptIds = collectReceiptIds(live.data, conformance.data)
+  const evidencePassed = await verifiedSageEvidence(siteBaseUrl, conformance.data)
+  const activity = activityProbe
+  const receiptIds = collectReceiptIds(activity.data, conformance.data)
   const receiptProbes = await Promise.all(
     receiptIds.map((id) =>
       probeJson<SageReceiptBundleResponse>(
@@ -192,38 +163,33 @@ export async function GET(req: Request) {
       .map((probe) => probe.data)
       .filter(isReceiptBundle),
   )
-  const latestFullReceipt = receipts.find((receipt) => receipt.completeness === "full_receipt_bundle") ?? null
+  const latestFullReceipt = receipts.find(isVerifiedFullSageReceipt) ?? null
   const conformanceReceiptId = conformance.data?.receipt_id ?? null
   const conformanceReceipt = conformanceReceiptId
     ? receipts.find((receipt) => receipt.id === conformanceReceiptId) ?? null
     : null
   const receiptForVerify =
     latestFullReceipt?.id ??
-    live.data?.summary?.latest_full_receipt_id ??
     conformanceReceiptId ??
     receipts[0]?.id ??
-    KNOWN_FULL_RECEIPT_ID
+    ARCHIVED_RECEIPT_ID
 
   const dynamicProofs: ProofRecord[] = [
     ...receipts.map(receiptToProof),
-    conformanceToProof(conformance, {
+    conformanceToProof(conformance, evidencePassed, {
       receiptId: conformanceReceiptId ?? latestFullReceipt?.id ?? receipts[0]?.id ?? null,
       receipt: conformanceReceipt ?? (!conformanceReceiptId ? latestFullReceipt ?? receipts[0] ?? null : null),
     }),
     mcpToProof(mcp),
-    widgetToProof(widget, live.data?.summary?.sage_widget_npm_published === true),
+    widgetToProof(widget, false),
     mainnetGateToProof(mainnetGate),
     ...activityToProofs(activity.data),
   ]
-  const proofs = mergeProofRecords(dynamicProofs, agentEconomyProofSnapshot.proofs as ProofRecord[])
+  const proofs = dynamicProofs.sort(compareProofRecords)
   const receiptProofs = proofs.filter((proof) => proof.kind === "receipt_bundle")
   const fullReceiptProofs = receiptProofs.filter((proof) => proof.status === "full_receipt_bundle")
   const chainOnlyReceiptProofs = receiptProofs.filter((proof) => proof.status === "chain_proof_only")
-  const latestFullReceiptId =
-    latestFullReceipt?.id ??
-    fullReceiptProofs[0]?.identifiers.receipt_id ??
-    live.data?.summary?.latest_full_receipt_id ??
-    null
+  const latestFullReceiptId = latestFullReceipt?.id ?? null
 
   const body = {
     ok: true,
@@ -235,7 +201,7 @@ export async function GET(req: Request) {
     generated_at: new Date().toISOString(),
     took_ms: Date.now() - started,
     posture: {
-      label: live.data?.posture?.label ?? "testnet_live_proof",
+      label: "testnet_live_proof",
       mainnet_ready: false,
       note: "Public proof explorer for Ergo's testnet-first agent economy surfaces. API and JSON artifacts are evidence, not SEO landing pages.",
     },
@@ -248,12 +214,12 @@ export async function GET(req: Request) {
       conformance_receipt_id: conformanceReceiptId,
       conformance_receipt_resolved: proofs.some(
         (proof) =>
-          proof.kind === "conformance_evidence" &&
+          proof.kind === "conformance_evidence" && proof.state === "live" &&
           proof.checks.some((check) => check.label === "Referenced receipt API" && check.value === "full_receipt_bundle"),
       ),
-      gates_live: live.data?.summary?.gates_live ?? null,
-      gates_total: live.data?.summary?.gates_total ?? null,
-      mainnet_gate_status: mainnetGate.data?.status ?? live.data?.summary?.mainnet_gate_status ?? "closed",
+      gates_live: null,
+      gates_total: null,
+      mainnet_gate_status: mainnetGate.data?.status ?? "closed",
     },
     surfaces: {
       human_page: `${CANONICAL_SITE}/agent-economy/proofs`,
@@ -267,7 +233,6 @@ export async function GET(req: Request) {
     verify_steps: buildVerifySteps(receiptForVerify),
     proofs,
     probes: {
-      live: publicProbe(live),
       activity: publicProbe(activity),
       conformance: publicProbe(conformance),
       mcp: publicProbe(mcp),
@@ -323,13 +288,16 @@ function buildVerifySteps(receiptId: string): VerifyStep[] {
 }
 
 function collectReceiptIds(
-  live: LiveStatusResponse | null,
+  activity: SageActivityResponse | null,
   conformance: ConformanceEvidenceResponse | null,
 ) {
   const ids = new Set<string>()
-  ids.add(KNOWN_FULL_RECEIPT_ID)
-  addId(ids, live?.summary?.latest_full_receipt_id)
+  for (const payment of historicalPayments) ids.add(payment.id)
   addId(ids, conformance?.receipt_id)
+  for (const event of activity?.events ?? []) {
+    addId(ids, event.txId)
+    addId(ids, event.noteBoxId)
+  }
   return Array.from(ids).filter(isReceiptLookupId).slice(0, 10)
 }
 
@@ -341,37 +309,6 @@ function uniqueReceipts(receipts: SageReceiptBundleResponse[]) {
     seen.add(receipt.id)
     return true
   })
-}
-
-function mergeProofRecords(dynamicRecords: ProofRecord[], snapshotRecords: ProofRecord[]) {
-  const records = new Map<string, ProofRecord>()
-
-  for (const record of dynamicRecords) {
-    records.set(record.id, record)
-  }
-
-  for (const snapshot of snapshotRecords) {
-    const current = records.get(snapshot.id)
-    if (!current || shouldPreferSnapshotProof(current, snapshot)) {
-      records.set(snapshot.id, snapshot)
-    }
-  }
-
-  return Array.from(records.values()).sort(compareProofRecords)
-}
-
-function shouldPreferSnapshotProof(current: ProofRecord, snapshot: ProofRecord) {
-  if (snapshot.id.startsWith("receipt:")) {
-    return current.status !== "full_receipt_bundle" && snapshot.status === "full_receipt_bundle"
-  }
-
-  if (snapshot.id.startsWith("conformance:")) {
-    const currentReceiptCheck = current.checks.find((check) => check.label === "Referenced receipt API")
-    const snapshotReceiptCheck = snapshot.checks.find((check) => check.label === "Referenced receipt API")
-    return currentReceiptCheck?.value !== "full_receipt_bundle" && snapshotReceiptCheck?.value === "full_receipt_bundle"
-  }
-
-  return current.state === "degraded" && snapshot.state === "live"
 }
 
 function compareProofRecords(a: ProofRecord, b: ProofRecord) {
@@ -388,17 +325,19 @@ function compareProofRecords(a: ProofRecord, b: ProofRecord) {
 }
 
 function receiptToProof(receipt: SageReceiptBundleResponse): ProofRecord {
-  const full = receipt.completeness === "full_receipt_bundle"
+  const full = isVerifiedFullSageReceipt(receipt)
+  const archive = receipt.completeness === "legacy_hashes_only"
   const settled = receipt.status === "settled_on_chain"
   return {
     id: `receipt:${receipt.id}`,
     kind: "receipt_bundle",
-    title: full ? "Full Sage receipt bundle" : "Sage chain proof receipt",
+    title: full ? "Full Sage receipt bundle" : archive ? "Historical Sage receipt hashes" : "Sage chain payment record",
     state: full ? "live" : "pending",
-    status: receipt.completeness ?? "unknown",
+    status: !full && receipt.completeness === "full_receipt_bundle" ? "unverified_receipt" : receipt.completeness ?? "unknown",
     description: full
       ? "Agreement JSON, Verification Receipt JSON, Settlement Receipt JSON, and chain evidence resolve from one receipt API."
-      : "Explorer-backed chain proof exists, but durable Agreement and receipt JSON were not stored for this older id.",
+      : archive ? "The testnet settlement and three published artifact hashes are available. The original task and signed objects are private."
+      : "The explorer records the Note and its payment history.",
     updated_at: receipt.updated_at ?? receipt.created_at ?? null,
     primary_url: receipt.public_receipt_url ?? `${CANONICAL_SITE}/r/sage/${receipt.id}`,
     api_url: receipt.api_receipt_url ?? `${CANONICAL_SITE}/api/sage/receipt/${receipt.id}`,
@@ -439,10 +378,10 @@ function receiptToProof(receipt: SageReceiptBundleResponse): ProofRecord {
 
 function conformanceToProof(
   probe: ProbeResult<ConformanceEvidenceResponse>,
+  passed: boolean,
   resolution: ConformanceReceiptResolution,
 ): ProofRecord {
-  const passed = probe.data?.status === "passed" && Boolean(probe.data.achieved_level)
-  const receiptFull = resolution.receipt?.completeness === "full_receipt_bundle"
+  const receiptFull = isVerifiedFullSageReceipt(resolution.receipt)
   const receiptResolved = Boolean(resolution.receipt)
   const state: ProofState = passed ? (receiptFull ? "live" : "degraded") : "pending"
   const status = passed
@@ -451,24 +390,25 @@ function conformanceToProof(
       : receiptResolved
         ? "passed_but_receipt_is_not_full"
         : "passed_but_receipt_unreadable"
-    : probe.data?.status ?? probe.error ?? "unknown"
+    : "unverified_evidence"
   return {
     id: "conformance:sage-l1",
     kind: "conformance_evidence",
-    title: "Signed Sage Accord conformance",
+    title: passed && !receiptFull ? "Historical Sage Accord conformance" : "Sage Accord conformance",
     state,
     status,
     description: passed
       ? receiptFull
         ? "Signed L1 evidence binds Sage to a full receipt bundle and the Accord registry surface."
-        : "Signed L1 evidence is published, but the referenced receipt is not currently resolving as a full receipt bundle from the receipt API."
+        : "Published historical L1 evidence refers to an archived receipt. Current conformance requires a signed run tied to a new complete receipt."
       : "Conformance evidence is pending or unreachable.",
     updated_at: null,
     primary_url: probe.data?.signed_artifact_url ?? `${CANONICAL_SITE}/evidence/sage/latest-evidence.json`,
     api_url: `${CANONICAL_SITE}/evidence/sage/latest-evidence.json`,
     identifiers: {
       receipt_id: probe.data?.receipt_id ?? resolution.receiptId,
-      achieved_level: probe.data?.achieved_level ?? null,
+      achieved_level: receiptFull && passed ? probe.data?.achieved_level ?? null : null,
+      evidence_level: probe.data?.achieved_level ?? null,
       ready_for_registry: String(probe.data?.ready_for_registry ?? false),
       receipt_completeness: resolution.receipt?.completeness ?? null,
     },
@@ -479,7 +419,7 @@ function conformanceToProof(
         value: probe.data?.status ?? "missing",
       },
       {
-        label: "Conformance level",
+        label: "Published evidence level",
         state: probe.data?.achieved_level ? "live" : "pending",
         value: probe.data?.achieved_level ?? "not reported",
       },
@@ -668,16 +608,6 @@ function publicProbe<T>(probe: ProbeResult<T>) {
   }
 }
 
-function snapshotProbe<T>(data: T): ProbeResult<T> {
-  return {
-    ok: true,
-    status: 200,
-    ms: 0,
-    data,
-    error: null,
-  }
-}
-
 function addId(ids: Set<string>, id?: string | null) {
   if (id && isReceiptLookupId(id)) ids.add(id)
 }
@@ -688,8 +618,4 @@ function isReceiptLookupId(id: string) {
 
 function isReceiptBundle(value: SageReceiptBundleResponse | null): value is SageReceiptBundleResponse & { id: string } {
   return value?.ok === true && value.type === "sage.receipt_bundle.v1" && typeof value.id === "string"
-}
-
-function trimSlash(value: string) {
-  return value.replace(/\/+$/, "")
 }

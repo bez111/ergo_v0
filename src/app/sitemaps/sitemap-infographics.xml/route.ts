@@ -13,7 +13,7 @@ export async function GET() {
     url: `/infographics/${infographic.slug}`,
     priority: 0.7,
     changefreq: 'monthly' as const,
-    lastmod: infographic.publishDate || new Date().toISOString(),
+    lastmod: infographic.publishDate,
     image: {
       loc: infographic.fullImageUrl,
       title: infographic.title,

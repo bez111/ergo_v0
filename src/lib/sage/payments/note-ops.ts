@@ -21,6 +21,7 @@
 import type { ErgoNoteOps } from "@accord-protocol/rails-ergo"
 import type { NoteInfo } from "ergo-agent-pay"
 import { decodeRegisterBytes, decodeRegisterInt, ErgoAgentPay } from "ergo-agent-pay"
+import { getSageWalletConfig } from "./wallet"
 import { parseServiceUrl } from "@/lib/security/service-url"
 
 interface RegisterObject {
@@ -211,12 +212,20 @@ export function buildSageNoteOps(agent: ErgoAgentPay): ErgoNoteOps {
       throw new Error(`Note box ${noteBoxId} not found.`)
     }
 
+    const cfg = getSageWalletConfig()
+    if (box.boxId !== noteBoxId || box.address !== cfg.address || box.spentTransactionId) {
+      throw new Error("The Note must be an unspent box at the quoted Sage receiver.")
+    }
+
     const currentBlock = await getHeight()
     const regs = box.additionalRegisters ?? {}
     const expiryBlock = regs.R5 ? decodeRegisterInt(regs.R5 as string) : 0
     const reserveBoxId = regs.R4 ? decodeRegisterBytes(regs.R4 as string) : undefined
     const taskHash = regs.R6 ? decodeRegisterBytes(regs.R6 as string) : undefined
     const credentialKey = regs.R7 ? decodeRegisterBytes(regs.R7 as string) : undefined
+    if (reserveBoxId !== cfg.reserveBoxId || !Number.isSafeInteger(expiryBlock) || currentBlock <= 0) {
+      throw new Error("Invalid Note reserve, expiry or explorer height.")
+    }
     const valueNano = BigInt(box.value)
 
     return {

@@ -50,7 +50,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { PersonaPathPanel } from "@/components/persona-path-panel"
-import { networkMetrics, formatHashrate, formatTVL, formatSupplyShort, formatActiveNodes, formatTransactionsPerDay } from "@/lib/network-metrics"
+import { METRICS_VERIFIED_AT, networkMetrics, formatHashrate, formatTVL, formatSupplyShort, formatActiveNodes, formatTransactionsPerDay } from "@/lib/network-metrics"
 
 // Technology Index icons (ordered to match JSON indices 0–11)
 const technologyIcons = [Layers, Code, Cpu, Database, Lock, InfinityIcon, Eye, Box, ArrowRightLeft, Rocket, Settings, CircleDollarSign]
@@ -380,7 +380,7 @@ export function DevelopersClient() {
                             <h3 className="text-sm font-semibold text-white group-hover:text-orange-400 transition-colors truncate">
                               {t(`technologyIndex.items.${index}.title`)}
                             </h3>
-                            <p className="text-xs text-neutral-500 truncate">{t(`technologyIndex.items.${index}.description`)}</p>
+                            <p className="text-xs text-neutral-400 truncate">{t(`technologyIndex.items.${index}.description`)}</p>
                           </div>
                         </div>
                       </Card>
@@ -436,6 +436,7 @@ export function DevelopersClient() {
                       </div>
                       <div className="flex gap-2">
                         <a
+                          aria-label={`${t(`sdks.items.${index}.name`)} — Docs`}
                           href={sdk.url}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -444,6 +445,7 @@ export function DevelopersClient() {
                           <BookOpen className="w-5 h-5" />
                         </a>
                         <a
+                          aria-label={`${t(`sdks.items.${index}.name`)} — GitHub`}
                           href={sdk.github}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -532,7 +534,7 @@ export function DevelopersClient() {
                       <span className="text-xs px-2 py-0.5 rounded-full bg-white/5 text-neutral-400 border border-white/10">{t(`agentEconomy.items.${index}.tag`)}</span>
                     </div>
                     <h3 className="font-bold text-white text-sm mb-1 group-hover:text-orange-100 transition-colors">{t(`agentEconomy.items.${index}.title`)}</h3>
-                    <p className="text-neutral-500 text-xs leading-relaxed">{t(`agentEconomy.items.${index}.description`)}</p>
+                    <p className="text-neutral-400 text-xs leading-relaxed">{t(`agentEconomy.items.${index}.description`)}</p>
                     <div className="mt-3 flex items-center gap-1 text-orange-400 text-xs font-medium">
                       {t("learningResources.explore")} <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </div>
@@ -615,7 +617,7 @@ export function DevelopersClient() {
             </h2>
             <Card className="bg-black/80 border border-white/10 rounded-3xl overflow-hidden">
               <CardContent className="p-0">
-                <div className="overflow-x-auto">
+                <div tabIndex={0} className="overflow-x-auto">
                   <table className="w-full text-sm min-w-[500px]">
                     <thead>
                       <tr className="border-b border-neutral-700">
@@ -670,14 +672,14 @@ export function DevelopersClient() {
           </div>
         </section>
 
-        {/* Live Network Health */}
+        {/* Network snapshot */}
         <section className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-white">
-              {t("networkHealth.title")} <span className="text-orange-400">{t("networkHealth.titleHighlight")}</span>
+              {t("networkHealth.snapshotTitle")}
             </h2>
             <p className="text-center text-neutral-400 mb-12">
-              {t("networkHealth.subtitle")}
+              {t("networkHealth.recorded")} <time dateTime={METRICS_VERIFIED_AT}>{METRICS_VERIFIED_AT}</time> · <Link href="/ergo-watch" className="text-orange-300 underline">Ergo Watch</Link>
             </p>
 
             <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-4">

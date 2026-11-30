@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "Stato della rete",
+      "recorded": "Dati del",
       "title": "Salute della Rete",
       "titleHighlight": "in Diretta",
       "subtitle": "Layer base stabile = smart contract affidabili",

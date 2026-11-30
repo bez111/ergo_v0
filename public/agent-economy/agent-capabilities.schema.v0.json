@@ -38,6 +38,7 @@
     },
     "start_here": {
       "type": "object",
+      "properties": { "latest_full_receipt": { "type": ["string", "null"], "format": "uri" } },
       "additionalProperties": { "type": "string", "format": "uri" },
       "required": [
         "human_page",

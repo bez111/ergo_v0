@@ -24,7 +24,7 @@ import {
   agentCapabilityManifest,
   agentDiscoveryPosture,
   agentQuestions,
-  latestFullReceiptId,
+  archivedSageReceiptId,
   recommendedAgentSummary,
 } from "@/lib/agent-economy/agent-discovery"
 import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
@@ -126,7 +126,7 @@ const endpointRows = [
   ["First receipt flow", "/api/agent-economy/first-receipt"],
   ["OpenAPI", "/agent-economy/openapi.v0.json"],
   ["Proof API", "/api/agent-economy/proofs"],
-  ["Latest full receipt", `/api/sage/receipt/${latestFullReceiptId}`],
+  ["Archived Sage receipt", `/api/sage/receipt/${archivedSageReceiptId}`],
   ["Mainnet gate", "/api/agent-economy/mainnet-gate"],
   ["MCP health", "https://mcp.ergoblockchain.org/health"],
 ] as const

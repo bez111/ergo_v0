@@ -4,6 +4,24 @@ import createNextIntlPlugin from 'next-intl/plugin';
 // Подключаем next-intl
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
+// Static App Router pages embed their flight payload and hydration scripts in HTML.
+// The playground also instantiates WebAssembly. Only the development bundler needs JS eval.
+const codeGeneration = process.env.NODE_ENV === 'development' ? "'unsafe-eval'" : "'wasm-unsafe-eval'";
+const siteCsp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${codeGeneration} https://www.googletagmanager.com https://www.google-analytics.com`,
+  "script-src-attr 'none'",
+  "object-src 'none'",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: https: blob:",
+  "connect-src 'self' https://api.ergoplatform.com https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://vitals.vercel-insights.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 const agentsHost = 'agents.ergoblockchain.org';
 const agentsHostRoutes = [
   ['/', '/agent-economy/live'],
@@ -49,7 +67,8 @@ const nextConfig: NextConfig = {
 
   // Экспериментальные оптимизации
   experimental: {
-    optimizePackageImports: ['lucide-react', 'framer-motion', '@radix-ui/react-*', 'react-icons', 'mermaid'],
+    globalNotFound: true,
+    optimizePackageImports: ['lucide-react', 'framer-motion', '@radix-ui/react-*', 'react-icons'],
     webpackBuildWorker: false,
     optimizeCss: false,
   },
@@ -128,7 +147,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'X-XSS-Protection',
-            value: '1; mode=block',
+            value: '0',
           },
           {
             key: 'Referrer-Policy',
@@ -140,11 +159,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://api.ergoplatform.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://vitals.vercel-insights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
-          },
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+            value: siteCsp,
           },
         ],
       },
@@ -166,7 +181,7 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.ergoblockchain.org; img-src 'self' data:; frame-ancestors *; base-uri 'self'",
+            value: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors *; base-uri 'none'; form-action 'none'",
           },
           {
             key: 'Cache-Control',

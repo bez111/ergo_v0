@@ -145,7 +145,7 @@ export function FeatureComparisonSection() {
                       <td className="py-4 px-6">
                         <div>
                           <div className="text-white font-semibold">{item.feature}</div>
-                          <div className="text-sm text-gray-500">{item.description}</div>
+                          <div className="text-sm text-gray-400">{item.description}</div>
                         </div>
                       </td>
                       <td className="text-center py-4 px-6">
@@ -221,7 +221,7 @@ export function FeatureComparisonSection() {
                     <td className="py-6 px-6">
                       <div>
                         <div className="text-white font-semibold mb-1">{item.feature}</div>
-                        <div className="text-sm text-gray-500 font-mono">{item.description}</div>
+                        <div className="text-sm text-gray-400 font-mono">{item.description}</div>
                       </div>
                     </td>
                     <td className="text-center py-6 px-6">

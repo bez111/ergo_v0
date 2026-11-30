@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises"
 const FILES = [
   "messages/en/seo.json",
   "messages/en/home.json",
-  "src/app/layout.tsx",
+  "src/app/_components/site-document.tsx",
   "src/app/llms.txt/route.ts",
   "src/app/[locale]/agents/page.tsx",
   "src/app/[locale]/agent-economy/first-receipt/page.tsx",

@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Ergo 社群入口網站",
+    "filters": "篩選",
+    "type": "類型",
+    "language": "語言",
+    "all": "全部",
+    "popular": "熱門搜尋",
+    "recent": "最近搜尋",
+    "clear": "清除紀錄",
+    "matches": "符合結果",
+    "details": "詳細資料",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "reset": "重設畫面"
+  },
   "common": {
     "loading": "載入中...",
     "error": "錯誤",

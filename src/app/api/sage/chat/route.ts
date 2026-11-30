@@ -85,8 +85,9 @@ function sanitizeHistory(messages: unknown): ChatMessage[] {
         ((m as ChatMessage).role === "user" || (m as ChatMessage).role === "assistant") &&
         typeof (m as ChatMessage).content === "string" &&
         (m as ChatMessage).content.length > 0 &&
-        (m as ChatMessage).content.length < 4000,
+        (m as ChatMessage).content.length <= 4000,
     )
+    .map(({role, content}) => ({ role, content }))
 }
 
 export async function POST(req: Request) {
@@ -124,7 +125,7 @@ export async function POST(req: Request) {
     })
   }
 
-  const messages = sanitizeHistory(body.messages)
+  const messages = sanitizeHistory(body?.messages)
   if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
     return new Response(JSON.stringify({ error: "Last message must be from user." }), {
       status: 400,
@@ -140,7 +141,7 @@ export async function POST(req: Request) {
   // worst we should do is downgrade quality. (We log it so we can spot
   // a token-binding regression.)
   let premium = false
-  if (body.paymentToken) {
+  if (typeof body?.paymentToken === "string" && body.paymentToken.length <= 4096) {
     const tokenCheck = verifyPaymentToken(body.paymentToken)
     if (tokenCheck.ok && tokenCheck.payload) {
       const expected = hashQuestionForToken(latestUser)
@@ -148,7 +149,7 @@ export async function POST(req: Request) {
         premium = true
       } else {
         console.warn(
-          `[sage] payment token questionHash mismatch — falling back to free tier (quoteId=${tokenCheck.payload.quoteId})`,
+          `[sage] payment token questionHash mismatch — falling back to free tier`,
         )
       }
     } else {
@@ -225,17 +226,16 @@ export async function POST(req: Request) {
         const outRate = premium ? 15 : 5
         const costUsd = (inTok / 1_000_000) * inRate + (outTok / 1_000_000) * outRate
         console.log(
-          `[sage] tier=${premium ? "PREMIUM" : "free"} tokens=${inTok}/${outTok} cost=$${costUsd.toFixed(5)} stop=${finalMessage.stop_reason} q="${latestUser.slice(0, 80).replace(/\s+/g, " ")}"`,
+          `[sage] tier=${premium ? "PREMIUM" : "free"} tokens=${inTok}/${outTok} cost=$${costUsd.toFixed(5)} stop=${finalMessage.stop_reason}`,
         )
         send("done", {
           stopReason: finalMessage.stop_reason,
           inputTokens: inTok,
           outputTokens: outTok,
         })
-      } catch (err) {
-        const message = err instanceof Error ? err.message : "unknown error"
-        console.error(`[sage] error: ${message}`)
-        send("error", { message })
+      } catch {
+        console.error("[sage] Anthropic request failed")
+        send("error", { message: "The answer provider is unavailable. Please try again." })
       } finally {
         controller.close()
       }

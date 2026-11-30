@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Ergo コミュニティポータル",
+    "filters": "フィルター",
+    "type": "種類",
+    "language": "言語",
+    "all": "すべて",
+    "popular": "人気の検索",
+    "recent": "最近の検索",
+    "clear": "履歴を消去",
+    "matches": "一致箇所",
+    "details": "詳細",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "reset": "表示をリセット"
+  },
   "common": {
     "loading": "読み込み中...",
     "error": "エラー",

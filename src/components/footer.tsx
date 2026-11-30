@@ -61,6 +61,7 @@ interface FooterColumn {
 }
 
 export function Footer() {
+  const portalName = useTranslations("interfaceLabels")
   const t = useTranslations("footer")
   const localizedPath = useLocalizedPath()
 
@@ -215,7 +216,7 @@ export function Footer() {
       <div className="border-t border-primary/15 relative z-20">
         <div className="container px-4 sm:px-6 py-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-gray-500 font-mono text-center md:text-left">
-            © {new Date().getFullYear()} ERGO {t("platform") || "Platform"}.{" "}
+            © {new Date().getFullYear()} {portalName("publisher")}.{" "}
             <span className="text-gray-600">·</span>{" "}
             {t("openSource") || "Open source"}{" "}
             <span className="text-gray-600">·</span>{" "}

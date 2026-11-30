@@ -11,6 +11,7 @@
 
 import { NextRequest } from "next/server"
 import { buildSageQuote } from "@/lib/sage/payments/agreement"
+import { isReceiptStorageConfigured } from "@/lib/sage/receipts/storage"
 import { decidePremium } from "@/lib/sage/payments/gate"
 import { assertPaymentTokenKeyConfigured } from "@/lib/sage/payments/token"
 import { checkRateLimit, clientKey } from "@/lib/sage/rate-limit"
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
     return jsonError(400, "Invalid JSON body.")
   }
 
-  const question = (body.question ?? "").trim()
+  const question = typeof body?.question === "string" ? body.question.trim() : ""
   if (!question) return jsonError(400, "question is required")
   if (question.length > 4000) return jsonError(400, "question too long (max 4000 chars)")
 
@@ -50,6 +51,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    if (!isReceiptStorageConfigured()) return jsonError(503, "Sage payment receipt storage is unavailable.")
     assertPaymentTokenKeyConfigured()
   } catch (err) {
     const msg = err instanceof Error ? err.message : "payment token config error"

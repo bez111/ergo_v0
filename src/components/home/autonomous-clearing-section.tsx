@@ -83,7 +83,7 @@ export function AutonomousClearingSection({ locale }: { locale: string }) {
               {loop.map(([label, body], index) => (
                 <div key={label} className="min-h-[136px] bg-neutral-950/95 p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-400">
                       0{index + 1}
                     </span>
                     <span className="h-2 w-2 bg-orange-400" aria-hidden="true" />

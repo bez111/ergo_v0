@@ -1,5 +1,28 @@
 {
   "hero": {
+    "network": {
+      "live": "Canlı",
+      "height": "Blok yüksekliği",
+      "txIndex": "Son işlem dizini",
+      "hash": "Hash oranı",
+      "supply": "Dolaşımdaki arz",
+      "max": "üst sınır {supply}",
+      "age": "Ağın yaşı",
+      "days": "{days} gün",
+      "since": "başlangıçtan beri"
+    },
+    "portal": {
+      "headline": "Otonom işin ödendiği, doğrulandığı ve sonuçlandırıldığı yer.",
+      "intro": "Ergo, iş kanıtı kullanan bir blokzincirdir. Bir cüzdan seçin, ErgoScript ile geliştirin veya test ağındaki bir ödeme makbuzunu doğrulayın.",
+      "start": "Başlangıç",
+      "develop": "Geliştirici kılavuzları",
+      "receipt": "Test ağı makbuzunu incele",
+      "status": "Canlı kanıt",
+      "full": "Makbuz arşivi",
+      "settled": "Ödendi",
+      "audit": "Denetim bekleniyor",
+      "summary": "Kanıt durumu"
+    },
     "gates": {
       "label": "Başarılı kontroller",
       "unavailable": "Durum bilgisi alınamıyor"

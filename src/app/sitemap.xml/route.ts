@@ -27,7 +27,6 @@ function escapeXml(value: string) {
 }
 
 export async function GET() {
-  const lastModified = new Date().toISOString()
   const baseUrl = siteConfig.siteUrl.replace(/\/$/, '')
 
   const body = sitemapPaths
@@ -35,7 +34,6 @@ export async function GET() {
       return [
         '  <sitemap>',
         `    <loc>${escapeXml(`${baseUrl}${path}`)}</loc>`,
-        `    <lastmod>${lastModified}</lastmod>`,
         '  </sitemap>',
       ].join('\n')
     })

@@ -1,5 +1,6 @@
 
 /* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+import { maximumSupplyErg } from "@/lib/protocol-facts"
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
@@ -193,7 +194,7 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Database className="w-6 h-6 text-cyan-400" /> Total Supply and Allocation
           </h2>
-          <p className="text-gray-300 mb-4">Ergo's total supply is capped at <span className="font-semibold text-orange-300">97,739,925 ERGs</span>:</p>
+          <p className="text-gray-300 mb-4">Ergo's total supply is capped at <span className="font-semibold text-orange-300">{maximumSupplyErg} ERGs</span>:</p>
           <ul className="list-disc pl-6 text-gray-300 space-y-2">
             <li><span className="font-semibold text-cyan-300">Genesis State:</span> 1 ERG (no premine proof) + 4,330,791.5 ERG (Foundation Treasury)</li>
             <li><span className="font-semibold text-cyan-300">Miner Rewards:</span> 93,409,132 ERG for 2,080,800 blocks (see emission schedule)</li>

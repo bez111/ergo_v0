@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "Estado de la red",
+      "recorded": "Datos del",
       "title": "Salud de la Red",
       "titleHighlight": "en Vivo",
       "subtitle": "Capa base estable = contratos inteligentes confiables",

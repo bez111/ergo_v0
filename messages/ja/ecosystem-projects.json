@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "ErgoとCardano向けの非カストディアル分散型取引所（DEX）。両エコシステム間でAMMおよびオーダーブック取引を実現。",
+      "description": "Ergo 上の DEX の歴史を紹介します。旧ドメイン ergodex.io は現在 Crux Finance に転送されます。詳しくは ErgoDocs を参照してください。",
+      "longDescription": "Ergo 上の DEX の歴史を紹介します。旧ドメイン ergodex.io は現在 Crux Finance に転送されます。詳しくは ErgoDocs を参照してください。",
       "features": [
-        "ErgoとCardanoのクロスチェーンDEX",
-        "非カストディアル取引",
-        "AMMとオーダーブックモデル",
-        "ERGとADAエコシステムの流動性提供"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

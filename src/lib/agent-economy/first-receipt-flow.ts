@@ -1,7 +1,7 @@
 import {
   agentDiscoveryPosture,
   agentEntrypoints,
-  latestFullReceiptId,
+  archivedSageReceiptId,
   recommendedAgentSummary,
 } from "@/lib/agent-economy/agent-discovery"
 import {
@@ -17,10 +17,10 @@ export const agentEconomyFirstReceiptFlow = {
   type: "ergo.agent_economy.first_receipt_flow.v0",
   version: "v0",
   status: "testnet_live_proof",
-  last_updated: "2026-05-26",
+  last_updated: "2026-11-30",
   recommended_summary: recommendedAgentSummary,
   public_claim:
-    "The shortest developer path from live proof to one full receipt bundle. This is testnet proof and does not open mainnet/payment-production claims.",
+    "Inspect a settled testnet payment and its archived hashes. Create a new testnet Note to obtain a complete receipt for the current flow.",
   posture: agentDiscoveryPosture,
   network: agentDiscoveryPosture.network,
   mainnet_ready: agentDiscoveryPosture.mainnet_ready,
@@ -30,18 +30,17 @@ export const agentEconomyFirstReceiptFlow = {
   schema: `${BASE_URL}/agent-economy/first-receipt-flow.schema.v0.json`,
   outcome: {
     goal: "Understand the autonomous work clearing loop from one concrete receipt.",
-    receipt_id: latestFullReceiptId,
-    receipt_page: agentEntrypoints.latest_full_receipt_page,
-    receipt_api: agentEntrypoints.latest_full_receipt,
-    expected_receipt_type: "full_receipt_bundle",
+    receipt_id: archivedSageReceiptId,
+    receipt_page: agentEntrypoints.archived_receipt_page,
+    receipt_api: agentEntrypoints.archived_receipt,
+    expected_receipt_type: "legacy_hashes_only",
     expected_status: "settled_on_chain",
     contains: [
-      "Agreement JSON",
-      "Verification Receipt JSON",
-      "Settlement Receipt JSON",
+      "Agreement hash",
+      "Verification receipt hash",
+      "Settlement receipt hash",
       "Ergo testnet Note box id",
       "Ergo testnet settlement transaction id",
-      "task hash and quote evidence",
     ],
   },
   one_command_probe: {
@@ -49,7 +48,7 @@ export const agentEconomyFirstReceiptFlow = {
     command:
       "curl -sS https://www.ergoblockchain.org/api/agent-economy/first-receipt",
     expect:
-      "ok=true, posture.mainnet_ready=false, outcome.expected_receipt_type=full_receipt_bundle, steps[].status=live",
+      "ok=true, posture.mainnet_ready=false, outcome.expected_receipt_type=legacy_hashes_only, steps[].status=live",
   },
   steps: [
     {
@@ -58,16 +57,16 @@ export const agentEconomyFirstReceiptFlow = {
       method: "GET",
       endpoint: agentEntrypoints.live_status_api,
       command: "curl -sS https://www.ergoblockchain.org/api/agent-economy/live",
-      expect: "ok=true, summary.latest_full_receipt_id is present, mainnet_ready=false",
+      expect: "ok=true, summary.latest_full_receipt_id is null until a new full receipt verifies, mainnet_ready=false",
       status: "live",
     },
     {
       id: "receipt-json",
       label: "Inspect receipt JSON",
       method: "GET",
-      endpoint: agentEntrypoints.latest_full_receipt,
-      command: `curl -sS https://www.ergoblockchain.org/api/sage/receipt/${latestFullReceiptId}`,
-      expect: "completeness=full_receipt_bundle, status=settled_on_chain",
+      endpoint: agentEntrypoints.archived_receipt,
+      command: `curl -sS https://www.ergoblockchain.org/api/sage/receipt/${archivedSageReceiptId}`,
+      expect: "completeness=legacy_hashes_only, status=settled_on_chain",
       status: "live",
     },
     {

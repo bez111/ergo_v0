@@ -10,16 +10,8 @@ const localeMatrixFiles = [
   { file: "src/i18n/request.ts", label: "request.locales", pattern: /export const locales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
   { file: "src/i18n/routing.ts", label: "routing.locales", pattern: /const locales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
   { file: "src/lib/sitemap-utils.ts", label: "sitemap.locales", pattern: /export const sitemapLocales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
-  { file: "src/lib/seo/metadata.ts", label: "metadata.locales", pattern: /const ALL_LOCALES\s*=\s*\[([\s\S]*?)\]\s*as const/ },
   { file: "src/lib/i18n-seo.ts", label: "i18n-seo.locales", pattern: /export const locales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
 ]
-const hreflangByLocale = new Map([
-  ["zh-cn", "zh-CN"],
-  ["zh-tw", "zh-TW"],
-  ["pt-br", "pt-BR"],
-  ["ko-kr", "ko-KR"],
-])
-
 const sourceFragmentPatterns = [
   /['"]\s*,\s*(href|item|label|ctaLink|target|rel|className|author|stat|color)\s*:/,
   /pathname\.startsWith\(/,
@@ -230,59 +222,7 @@ function checkLocaleMatrix() {
     }
   }
 
-  checkRootAlternateLanguages()
-}
-
-function checkRootAlternateLanguages() {
-  const file = "src/app/layout.tsx"
-  const filePath = path.join(process.cwd(), file)
-  if (!fs.existsSync(filePath)) {
-    failures.push({ locale: "config", file, type: "missing_locale_config", path: "metadata.alternates.languages" })
-    return
-  }
-
-  const text = fs.readFileSync(filePath, "utf8")
-  const match = text.match(/alternates:\s*\{[\s\S]*?languages:\s*\{([\s\S]*?)\n\s*\},\s*\n\s*\}/)
-  if (!match) {
-    failures.push({ locale: "config", file, type: "unreadable_locale_config", path: "metadata.alternates.languages" })
-    return
-  }
-
-  const entries = [...match[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g)]
-  const actual = new Map(entries.map((entry) => [entry[1], entry[2]]))
-  const expected = new Map(
-    locales.map((locale) => [
-      hreflangByLocale.get(locale) ?? locale,
-      locale === sourceLocale ? "https://www.ergoblockchain.org" : `https://www.ergoblockchain.org/${locale}`,
-    ])
-  )
-
-  const actualKeys = [...actual.keys()].sort().join(",")
-  const expectedKeys = [...expected.keys()].sort().join(",")
-  if (actualKeys !== expectedKeys) {
-    failures.push({
-      locale: "config",
-      file,
-      type: "alternate_language_mismatch",
-      path: "metadata.alternates.languages",
-      expected: expectedKeys,
-      actual: actualKeys,
-    })
-  }
-
-  for (const [hreflang, expectedUrl] of expected) {
-    const actualUrl = actual.get(hreflang)
-    if (actualUrl && actualUrl !== expectedUrl) {
-      failures.push({
-        locale: "config",
-        file,
-        type: "alternate_language_url_mismatch",
-        path: `metadata.alternates.languages.${hreflang}`,
-        expected: expectedUrl,
-        actual: actualUrl,
-      })
-    }
-  }
+  // Rendered canonical and alternate URLs are validated by the site crawler.
 }
 
 function getJsonFiles(locale) {

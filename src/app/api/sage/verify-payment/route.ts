@@ -1,26 +1,19 @@
-/**
- * POST /api/sage/verify-payment
- *
- * Buyer has issued a Note on testnet. Body carries the quote that was
- * priced + the note_box_id. We verify the Note on-chain via rails-ergo,
- * settle (redeem) it, and return an HMAC-signed payment token the
- * widget echoes on its next /api/sage/chat call.
- */
-
 import { NextRequest } from "next/server"
-import { canonicalizeQuestion } from "@/lib/sage/payments/agreement"
+import { verifyBuyerQuote } from "@/lib/sage/payments/agreement"
 import { verifyAndSettle } from "@/lib/sage/payments/verify"
-import { hashQuestionForToken, signPaymentToken } from "@/lib/sage/payments/token"
+import { hashQuestionForToken, signPaymentToken, TOKEN_TTL_MS } from "@/lib/sage/payments/token"
 import { checkRateLimit, clientKey } from "@/lib/sage/rate-limit"
-import type { SageQuote } from "@/lib/sage/payments/types"
+import type { SageBuyerQuote, SageVerificationResult } from "@/lib/sage/payments/types"
 import { buildSageReceiptBundle, receiptAliases } from "@/lib/sage/receipts/bundle"
-import { saveReceiptBundle } from "@/lib/sage/receipts/storage"
+import { isReceiptStorageConfigured, loadReceiptBundle, saveReceiptBundle } from "@/lib/sage/receipts/storage"
+import { recoverSettlement, persistSettlement } from "@/lib/sage/receipts/recovery"
+import type { SageReceiptBundle } from "@/lib/sage/receipts/types"
 
 export const runtime = "nodejs"
 export const maxDuration = 60
 
 interface VerifyRequest {
-  quote?: SageQuote
+  quote?: Partial<SageBuyerQuote>
   question?: string
   noteBoxId?: string
 }
@@ -40,90 +33,97 @@ export async function POST(req: NextRequest) {
     return jsonError(400, "Invalid JSON body.")
   }
 
-  const { quote, question, noteBoxId } = body
-  if (!quote || !quote.quoteId) return jsonError(400, "quote required")
-  if (!question || question.length === 0) return jsonError(400, "question required")
-  if (!noteBoxId || !/^[0-9a-f]{64}$/i.test(noteBoxId)) {
-    return jsonError(400, "noteBoxId must be 64-char hex")
+  if (!body || typeof body !== "object" || !body.quote || typeof body.quote !== "object" ||
+      typeof body.question !== "string" || !body.question.trim() || body.question.length > 4000 ||
+      typeof body.noteBoxId !== "string" || !/^[0-9a-f]{64}$/i.test(body.noteBoxId)) {
+    return jsonError(400, "A quote, question and 64-character Note box id are required.")
   }
-
-  // Quote freshness: refuse anything past expiry — buyer can request a
-  // new quote and re-issue the Note. We don't try to grace-period this
-  // because the on-chain Note has its own block-relative deadline.
-  if (quote.expiresAt && new Date(quote.expiresAt).getTime() < Date.now()) {
-    return jsonError(410, "Quote expired. Request a new quote and reissue the Note.")
-  }
-
-  let result
+  if (!isReceiptStorageConfigured()) return jsonError(503, "Payment receipt storage is unavailable.")
+  const { question } = body
+  const noteBoxId = body.noteBoxId.toLowerCase()
+  let verifiedQuote
   try {
-    result = await verifyAndSettle({
-      quote,
-      question,
-      proof: { quoteId: quote.quoteId, noteBoxId },
-      // task_output is the bytes whose blake2b256 hash equals the
-      // Note's R6 (taskHash). The Note was issued with
-      //   R6 = blake2b256(canonicalize(question))
-      // so we send the same canonical string here. NOT the HMAC token-
-      // binding hash — that's a different surface entirely.
-      taskOutputDigest: canonicalizeQuestion(question),
-    })
-  } catch (err) {
-    return jsonError(500, err instanceof Error ? err.message : "verifyAndSettle threw")
+    verifiedQuote = await verifyBuyerQuote(body.quote, question)
+  } catch {
+    return jsonError(503, "Sage payment verification is unavailable.")
   }
-
-  if (!result.ok) {
-    return jsonError(402, result.error ?? "payment verification failed")
+  if (!verifiedQuote) {
+    return jsonError(400, "Use the original private Sage quote. If you already issued a Note with an older quote, keep its box id for support.")
   }
-
-  if (!result.agreement || !result.verificationReceipt || !result.settlementReceipt) {
-    return jsonError(500, "payment verified but receipt artifacts were not produced")
-  }
-
-  const network = (process.env.SAGE_NETWORK ?? "testnet") as "mainnet" | "testnet"
-  const receiptBundle = buildSageReceiptBundle({
-    quote,
-    question,
-    proof: { quoteId: quote.quoteId, noteBoxId },
-    result,
-    agreement: result.agreement,
-    network,
-  })
-  const storage = await saveReceiptBundle(receiptBundle, receiptAliases(receiptBundle))
-  if (!storage.ok && receiptStorageRequired()) {
-    console.error(
-      `[sage] paid quoteId=${quote.quoteId} receipt=${receiptBundle.id} storage=failed before token issuance reason=${storage.error ?? storage.reason ?? "unknown"}`,
-    )
-    return jsonError(503, "payment verified but receipt storage failed before premium token issuance", {
-      receiptId: receiptBundle.id,
-      receiptStorage: storage,
+  const { quote, taskOutput } = verifiedQuote
+  const proof = { quoteId: quote.quoteId, noteBoxId }
+  const network = "testnet"
+  async function respond(bundle: SageReceiptBundle, recover = false) {
+    if (bundle.privacy !== "opaque_task_v2" || bundle.quote.quoteId !== quote.quoteId ||
+        bundle.task.task_hash !== quote.taskHash || bundle.chain.note_box_id !== noteBoxId ||
+        bundle.network !== network) return jsonError(409, "The stored Note is bound to a different quote.")
+    const issuedAt = Date.parse(bundle.created_at)
+    if (!Number.isFinite(issuedAt) || Date.now() - issuedAt > TOKEN_TTL_MS) {
+      return jsonError(410, "The premium access period for this Note has ended.", { receiptId: bundle.id })
+    }
+    if (recover && bundle.status === "verified_pending_redemption") {
+      try {
+        bundle = await recoverSettlement(bundle)
+      } catch {
+        // A verified buyer retains access while the explorer or signer is unavailable.
+      }
+    }
+    const paymentToken = signPaymentToken({
+      quoteId: quote.quoteId, receiptId: bundle.id, questionHash: hashQuestionForToken(question),
+    }, issuedAt)
+    return jsonOk({
+      ok: true, paymentToken, receiptId: bundle.id, receiptUrl: bundle.public_receipt_url,
+      receiptApiUrl: bundle.api_receipt_url, settlementTxId: bundle.chain.settlement_tx_id,
+      accordSettlementId: bundle.accord.settlement_receipt_json?.settlement_id,
+      receiptStorage: { ok: true },
     })
   }
 
-  let token: string
+  const existing = await loadReceiptBundle(noteBoxId)
+  if (existing.bundle) return respond(existing.bundle, true)
+  if (existing.error) return jsonError(503, "Receipt storage is unavailable. Retry with the same Note.")
+  if (Date.parse(quote.expiresAt) < Date.now()) {
+    return jsonError(410, "This quote expired before verification. Keep any existing Note box id for support.")
+  }
+
+  function bundleFor(result: SageVerificationResult) {
+    if (!result.agreement) throw new Error("Missing verified agreement")
+    return buildSageReceiptBundle({ quote, proof, result, agreement: result.agreement, network })
+  }
+  let checkpoint: SageReceiptBundle | undefined
   try {
-    token = signPaymentToken({
-      quoteId: quote.quoteId,
-      receiptId: result.receiptId ?? quote.quoteId,
-      questionHash: hashQuestionForToken(question),
+    const result = await verifyAndSettle({
+      quote, proof, taskOutputDigest: taskOutput,
+      beforeSettlement: async (verified) => {
+        const pending = bundleFor(verified)
+        // Exactly one process gets permission to redeem this Note. A retry of an
+        // accepted request recovers the same entitlement, even after quote expiry.
+        const saved = await saveReceiptBundle(pending, [], true)
+        if (!saved.ok) throw new Error("Checkpoint unavailable")
+        checkpoint = pending
+      },
     })
-  } catch (err) {
-    return jsonError(500, err instanceof Error ? err.message : "payment token signing failed")
+    if (!result.ok) {
+      const concurrent = await loadReceiptBundle(noteBoxId)
+      if (concurrent.bundle) return respond(concurrent.bundle)
+      return jsonError(402, "The Note could not be verified against this quote.")
+    }
+    const receipt = bundleFor(result)
+    if (receipt.status === "settled_on_chain") {
+      const settled = await persistSettlement(receipt)
+      if (settled) return respond(settled)
+    } else {
+      await saveReceiptBundle(receipt, receiptAliases(receipt))
+      return respond(receipt)
+    }
+  } catch {
+    // Another worker may have won the create-only write, or our process may have
+    // lost the final write acknowledgement after a successful redemption.
   }
-
-  console.log(
-    `[sage] paid quoteId=${quote.quoteId} receipt=${receiptBundle.id} settleTx=${result.settlementTxId} storage=${storage.ok ? "saved" : storage.skipped ? "skipped" : "failed"} q="${question.slice(0, 60).replace(/\s+/g, " ")}"`,
-  )
-
-  return jsonOk({
-    ok: true,
-    paymentToken: token,
-    receiptId: receiptBundle.id,
-    receiptUrl: receiptBundle.public_receipt_url,
-    receiptApiUrl: receiptBundle.api_receipt_url,
-    settlementTxId: result.settlementTxId,
-    accordSettlementId: result.accordSettlementId,
-    receiptStorage: storage,
-  })
+  if (checkpoint) return respond(checkpoint)
+  const recovered = await loadReceiptBundle(noteBoxId)
+  if (recovered.bundle) return respond(recovered.bundle)
+  return jsonError(503, "Verification could not finish. Retry with the same quote and Note.")
 }
 
 function jsonOk(body: unknown) {
@@ -144,8 +144,4 @@ function jsonError(status: number, error: string, extras?: Record<string, unknow
         : {}),
     },
   })
-}
-
-function receiptStorageRequired(): boolean {
-  return process.env.SAGE_RECEIPT_STORAGE_REQUIRED === "true" || process.env.VERCEL_ENV === "production"
 }

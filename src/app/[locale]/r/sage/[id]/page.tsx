@@ -1,14 +1,7 @@
-/**
- * Public Sage receipt page.
- *
- * This page deliberately reads from /api/sage/receipt/<id> and does not
- * reconstruct its own version of the facts. The API route is the single
- * machine-readable source of truth; this component is only presentation.
- */
-
 import type { Metadata } from "next"
 import Link from "next/link"
-import { headers } from "next/headers"
+import { getCanonicalUrl } from "@/lib/seo/metadata"
+import { lookupPublicReceipt } from "@/lib/sage/receipts/lookup"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Check, ExternalLink, Sparkles } from "lucide-react"
 import type { SageReceiptBundle } from "@/lib/sage/receipts/types"
@@ -19,13 +12,17 @@ interface ReceiptPageProps {
 
 export async function generateMetadata({ params }: ReceiptPageProps): Promise<Metadata> {
   const { id } = await params
+  const canonical = getCanonicalUrl(`/r/sage/${encodeURIComponent(id)}`, "en")
   const short = id.slice(0, 12) + "..."
   return {
+    alternates: { canonical },
+    referrer: "no-referrer",
     title: `Sage receipt · ${short} — Ergo`,
     description:
       "Public receipt for a Sage premium-tier answer paid via an Accord Note on Ergo testnet.",
     robots: { index: true, follow: true },
     openGraph: {
+      url: canonical,
       title: `Sage receipt · ${short}`,
       description: "Premium-tier answer paid in testnet ERG via Accord receipts.",
       type: "article",
@@ -46,7 +43,7 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
   const settled = receipt.status === "settled_on_chain"
   const fullReceiptBundle = isFullReceiptBundle(receipt)
   const title = settled ? "Premium answer · paid" : "Premium answer · settlement pending"
-  const tone = fullReceiptBundle ? "Full Accord bundle" : "Chain proof only"
+  const tone = fullReceiptBundle ? "Full Accord bundle" : receipt.completeness === "legacy_hashes_only" ? "Historical receipt hashes" : "Chain proof only"
   const happenedAt = receipt.accord.settlement_receipt_json?.created_at ?? receipt.updated_at
 
   return (
@@ -92,17 +89,6 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
           The machine-readable receipt JSON is the source of truth for this page.
         </p>
 
-        {receipt.task.question ? (
-          <section className="mb-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-            <h2 className="mb-3 font-mono text-xs uppercase tracking-widest text-orange-400">
-              Agreement task
-            </h2>
-            <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-gray-200">
-              {receipt.task.question}
-            </p>
-          </section>
-        ) : null}
-
         <div className="mb-12 grid gap-3 md:gap-4">
           <KV label={settled ? "Settlement tx" : "Receipt id"} mono>
             {receipt.chain.settlement_explorer_url && receipt.chain.settlement_tx_id ? (
@@ -130,19 +116,19 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
 
           <KV label="Agreement" mono>
             <span className="break-all text-gray-300">
-              {receipt.accord.agreement_json?.agreement_id ?? "not stored"}
+              {receipt.accord.agreement_json?.agreement_id ?? "Unavailable in this public view"}
             </span>
           </KV>
 
           <KV label="Verification" mono>
             <span className="break-all text-gray-300">
-              {receipt.accord.verification_receipt_json?.receipt_id ?? "not stored"}
+              {receipt.accord.verification_receipt_json?.receipt_id ?? "Unavailable in this public view"}
             </span>
           </KV>
 
           <KV label="Settlement" mono>
             <span className="break-all text-gray-300">
-              {receipt.accord.settlement_receipt_json?.settlement_id ?? "not stored"}
+              {receipt.accord.settlement_receipt_json?.settlement_id ?? "Unavailable in this public view"}
             </span>
           </KV>
         </div>
@@ -152,9 +138,7 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
             Machine-readable source
           </h2>
           <p className="text-sm leading-relaxed text-gray-300">
-            The API endpoint contains the receipt bundle: chain evidence,
-            Agreement JSON, Verification Receipt JSON, and Settlement Receipt JSON
-            when durable storage is available.
+            The API returns chain evidence and any shareable signed Accord records for this receipt.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <a
@@ -186,10 +170,11 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
               Full receipt bundle loaded from durable storage. Other pages should
               link here or to the API, not duplicate these facts.
             </p>
+          ) : receipt.completeness === "legacy_hashes_only" ? (
+            <p>The original signed records contain private task text. Their hashes and payment evidence remain public.</p>
           ) : (
             <p>
-              This older receipt is rendered from public chain evidence because
-              no stored bundle was found for this id.
+              This receipt shows payment evidence from the public Ergo blockchain.
             </p>
           )}
           {receipt.note ? <p>{receipt.note}</p> : null}
@@ -200,15 +185,7 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
 }
 
 async function fetchReceipt(id: string): Promise<SageReceiptBundle | null> {
-  const h = await headers()
-  const host = h.get("x-forwarded-host") ?? h.get("host")
-  if (!host) return null
-  const proto = host.startsWith("localhost") || host.startsWith("127.0.0.1")
-    ? "http"
-    : h.get("x-forwarded-proto") ?? "https"
-  const res = await fetch(`${proto}://${host}/api/sage/receipt/${encodeURIComponent(id)}`, {
-    cache: "no-store",
-  })
+  const res = await lookupPublicReceipt(id)
   if (!res.ok) return null
   const body = (await res.json()) as unknown
   if (!isReceiptBundle(body)) return null

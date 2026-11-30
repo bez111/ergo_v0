@@ -46,7 +46,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       images: [{ url: `${origin}${SEO.image}`, width: 1200, height: 630, alt: SEO.title }],
       locale: getOgLocale(locale),
       publishedTime: "2024-01-01T00:00:00Z",
-      modifiedTime: new Date().toISOString(),
       authors: ["Ergo Team"],
       tags: ["Ergo", "Blockchain", "eUTXO", "Sigma Protocols", "DeFi"]
     },

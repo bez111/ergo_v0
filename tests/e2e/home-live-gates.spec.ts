@@ -60,6 +60,25 @@ test("the count expires between polls when generation and CDN age leave one seco
   expect(requests).toBe(initialRequests)
 })
 
+test("repeated responses with the same origin date cannot renew a snapshot", async ({ page }) => {
+  const generated = "2026-11-30T12:00:00Z"
+  await page.clock.install({ time: new Date(generated) })
+  await page.clock.pauseAt(new Date("2026-11-30T12:00:01Z"))
+  await page.route(liveEndpoint, route => route.fulfill({
+    headers: { date: "Mon, 30 Nov 2026 12:00:00 GMT", age: "0" },
+    json: { ok: true, generated_at: generated, summary: { gates_live: 2, gates_total: 4 } },
+  }))
+  await page.goto("/", { waitUntil: "domcontentloaded" })
+  const count = page.getByRole("link", { name: /live gates/i }).getByRole("status")
+  await expect(count).toHaveText("2 / 4")
+  for (let i = 0; i < 2; i++) {
+    await Promise.all([page.waitForResponse(liveEndpoint), page.clock.fastForward(60_000)])
+    await expect(count).toHaveText("2 / 4")
+  }
+  await page.clock.fastForward(60_001)
+  await expect(count).toHaveText("Status unavailable")
+})
+
 test("Russian homepage suppresses malformed and expired counts", async ({ page }) => {
   let expired = false
   await page.route(liveEndpoint, (route) => route.fulfill({

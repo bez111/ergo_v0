@@ -12,21 +12,10 @@ export default function LanguageSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
-  const nextIntlLocale = useLocale();
+  const locale = useLocale() as Locale;
   const t = useTranslations('language');
 
-  // Определяем текущую локаль на основе pathname
-  const getCurrentLocale = (): Locale => {
-    for (const loc of locales) {
-      if (loc !== 'en' && pathname.startsWith(`/${loc}`)) {
-        return loc;
-      }
-    }
-    return 'en'; // По умолчанию английский, если нет префикса
-  };
-
-  const locale = getCurrentLocale();
-  const currentLocaleConfig = localeConfig[locale as Locale];
+  const currentLocaleConfig = localeConfig[locale];
 
   // Закрываем меню при изменении pathname
   useEffect(() => {
@@ -73,6 +62,8 @@ export default function LanguageSwitcher() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 px-3 py-2 text-sm font-mono uppercase tracking-wider text-white hover:text-primary hover:bg-primary/10 transition-colors duration-200 rounded-md border border-primary/20 hover:border-primary/50"
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
         aria-label={t('switchLanguage') || 'Switch Language'}
       >
         <Globe className="h-4 w-4" />
@@ -113,7 +104,7 @@ export default function LanguageSwitcher() {
                   >
                     <div className="flex flex-col">
                       <span className="font-medium">{config.name}</span>
-                      <span className="text-xs text-gray-500 uppercase tracking-wider">
+                      <span className="text-xs text-gray-400 uppercase tracking-wider">
                         {config.hreflang}
                       </span>
                     </div>

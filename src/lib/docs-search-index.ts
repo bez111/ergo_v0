@@ -1,6 +1,7 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { menuData } from "@/app/[locale]/docs/menuData";
+import { menuData, getLocalizedMenuData } from "@/app/[locale]/docs/menuData";
+import docsMetadata from "./seo/docs-metadata.json";
 import { glossaryTerms } from "@/data/glossary";
 import { playbooks } from "@/data/playbooks";
 import { devPatterns } from "@/data/dev-patterns";
@@ -156,7 +157,7 @@ function generateTags(title: string, section: string, content?: string): string[
   return Array.from(tags);
 }
 
-export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
+export function buildDocsSearchIndex(t?: (key: string) => string, locale = "en"): DocsSearchIndexItem[] {
   const result: DocsSearchIndexItem[] = [];
 
   // ==========================================
@@ -165,10 +166,11 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
   interface DocMenuItem {
     href?: string
     title: string
+    description?: string
     items?: DocMenuItem[]
   }
 
-  function walk(items: DocMenuItem[], section: string, parents: string[] = [], type: DocsSearchIndexItem['type'] = 'docs') {
+  function walk(items: DocMenuItem[], section: string, parents: string[] = [], type: DocsSearchIndexItem['type'] = 'docs', language = locale) {
     for (const item of items) {
       if (item.href) {
         // Определяем тип контента
@@ -181,6 +183,8 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
         
         // Генерируем теги
         const tags = generateTags(item.title, section);
+        tags.push(...item.href.split(/[/-]/).filter(Boolean));
+        if (locale === 'ru' && item.href.includes('wallet')) tags.push('кошелёк', 'кошелек', 'кошельки', 'кошелька');
         
         // Базовый элемент
         const searchItem: DocsSearchIndexItem = {
@@ -190,7 +194,8 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
           parents: parents || [],
           type: contentType,
           tags,
-          language: 'en',
+          language,
+          excerpt: item.description,
           occurrences: [],
           totalOccurrences: 0
         };
@@ -214,14 +219,20 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
         result.push(searchItem);
       }
       if (item.items) {
-        walk(item.items, section, [...parents, item.title], type);
+        walk(item.items, section, [...parents, item.title], type, language);
       }
     }
   }
 
-  for (const section of menuData) {
+  for (const section of (t ? getLocalizedMenuData(t) : menuData)) {
     walk(section.items || [], section.title, []);
   }
+
+  const menuPaths = new Set(result.map(item => item.href));
+  const otherDocs = Object.entries(docsMetadata)
+    .filter(([href]) => !menuPaths.has(href))
+    .map(([href, metadata]) => ({ href, ...metadata }));
+  walk(otherDocs, "ErgoDocs", [], "docs", "en");
 
   // ==========================================
   // 2. Index Glossary Terms (250+ terms)
@@ -407,12 +418,14 @@ export function fuzzySearch(query: string, text: string): boolean {
 
 // Функция для поиска с учетом опечаток и подсчета вхождений
 export function searchWithTypos(query: string, items: DocsSearchIndexItem[]): DocsSearchIndexItem[] {
+  query = query.trim();
+  if (!query) return [];
   const results: DocsSearchIndexItem[] = [];
   const queryLower = query.toLowerCase();
   
   for (const item of items) {
     // Создаем полный текст для поиска
-    const fullText = `${item.title} ${item.parents.join(' ')} ${item.tags.join(' ')}`;
+    const fullText = `${item.title} ${item.parents.join(' ')} ${item.tags.join(' ')} ${item.excerpt ?? ''}`;
     
     // Ищем вхождения в полном тексте
     const occurrences = findOccurrences(fullText, query);
