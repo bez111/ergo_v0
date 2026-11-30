@@ -11,7 +11,7 @@ test.describe('Critical Smoke Paths', () => {
       for (const width of [280, 320]) {
         await page.setViewportSize({ width, height: 800 })
         const header = page.locator('header')
-        await expect(header.locator('a[href="/wallet"]')).toBeHidden()
+        await expect(header.locator('a[href="/wallet"]:visible')).toHaveCount(0)
         const overlap = await header.locator('a:visible, button:visible').evaluateAll(controls => {
           const boxes = controls.map(control => control.getBoundingClientRect()).sort((a, b) => a.left - b.left)
           return boxes.some((box, i) => box.left < 0 || box.right > window.innerWidth || (i > 0 && box.left < boxes[i - 1].right - 0.5))
@@ -48,8 +48,23 @@ test.describe('Critical Smoke Paths', () => {
     }
   })
 
-  test.describe('Desktop navigation without JavaScript', () => {
+  test.describe('Navigation without JavaScript', () => {
     test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } })
+
+    test('opens and closes the mobile drawer and follows a localized link', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/ru', { waitUntil: 'domcontentloaded' })
+      const menu = page.getByRole('button', { name: 'Открыть меню' })
+      const dialog = page.getByRole('dialog', { name: 'Основная навигация' })
+      await menu.click()
+      await expect(dialog.locator('a[href="/ru/wallet"]')).toBeVisible()
+      await dialog.getByRole('button', { name: 'Закрыть меню' }).click()
+      await expect(dialog).toBeHidden()
+      await menu.click()
+      await dialog.getByRole('button', { name: 'Разработчикам' }).click()
+      await dialog.locator('a[href="/ru/developers"]').click()
+      await expect(page).toHaveURL(/\/ru\/developers$/)
+    })
 
     test('opens each section and follows a localized link', async ({ page }) => {
       await page.goto('/ru', { waitUntil: 'domcontentloaded' })
