@@ -84,25 +84,21 @@ export function HeroFinal() {
             </p>
           </div>
 
-          <div className="relative mx-auto max-w-5xl">
-            <h1 className="sr-only">{staticHeadline}</h1>
-            <div
-              aria-hidden="true"
-              data-nosnippet
-              suppressHydrationWarning
-              className="mx-auto text-center font-mono font-extrabold text-white"
-              style={{
-                fontSize: "clamp(10px, 2.9vw, 42px)",
-                letterSpacing: "0",
-                lineHeight: 1,
-                maxWidth: "min(92vw, 1420px)",
-                whiteSpace: "nowrap",
-              }}
+          <div className="relative mx-auto w-full min-w-0 max-w-5xl">
+            <h1
+              aria-label={staticHeadline}
+              className="relative text-center font-mono text-[clamp(1.125rem,2.4vw,1.875rem)] leading-tight font-extrabold text-white [overflow-wrap:anywhere]"
             >
-              <span className="text-orange-500">&gt; </span>
-              {typedHeadline}
-              <span className="ml-1 text-orange-500 animate-pulse">_</span>
-            </div>
+              {/* The complete heading reserves its wrapped height throughout the typing loop. */}
+              <span className={typedHeadline === staticHeadline ? undefined : "invisible"}>
+                <TerminalLine text={staticHeadline} />
+              </span>
+              {typedHeadline !== staticHeadline && (
+                <span aria-hidden="true" data-nosnippet className="absolute inset-x-0 top-0">
+                  <TerminalLine text={typedHeadline} />
+                </span>
+              )}
+            </h1>
 
             <p
               className="mx-auto mt-6 text-neutral-300"
@@ -168,15 +164,21 @@ export function HeroFinal() {
   )
 }
 
+function TerminalLine({ text }: { text: string }) {
+  return (
+    <>
+      <span aria-hidden="true" className="text-orange-500">&gt;&nbsp;</span>
+      {text}
+      <span aria-hidden="true" className="text-orange-500 motion-safe:animate-pulse">_</span>
+    </>
+  )
+}
+
 function useTypewriterLoop(text: string) {
-  const [displayed, setDisplayed] = useState("")
+  const [displayed, setDisplayed] = useState(text)
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduceMotion) {
-      setDisplayed(text)
-      return
-    }
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     let timeout: ReturnType<typeof setTimeout>
     let frame = 0
@@ -217,9 +219,23 @@ function useTypewriterLoop(text: string) {
       timeout = setTimeout(tick, 180)
     }
 
-    setDisplayed("")
-    timeout = setTimeout(tick, 240)
-    return () => clearTimeout(timeout)
+    const restart = () => {
+      clearTimeout(timeout)
+      if (motion.matches) {
+        setDisplayed(text)
+        return
+      }
+      frame = 0
+      direction = "typing"
+      setDisplayed("")
+      timeout = setTimeout(tick, 240)
+    }
+    restart()
+    motion.addEventListener("change", restart)
+    return () => {
+      clearTimeout(timeout)
+      motion.removeEventListener("change", restart)
+    }
   }, [text])
 
   return displayed
