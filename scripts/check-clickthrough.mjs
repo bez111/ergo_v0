@@ -77,12 +77,13 @@ async function clickAndExpect({
   }
 }
 
-async function openAndAssert({ browser, viewport, name, start, action, assert }) {
+async function openAndAssert({ browser, viewport, name, start, prepare, action, assert }) {
   const page = await makePage(browser, viewport)
   try {
+    await prepare?.(page)
     await page.goto(`${BASE_URL}${start}`, { waitUntil: "domcontentloaded", timeout: NAVIGATION_TIMEOUT_MS })
     await page.waitForTimeout(1_200)
-    await action(page)
+    await action?.(page)
     await assert(page)
     record(true, `${viewport.width}w ${name}`, page.url())
   } catch (error) {
@@ -218,18 +219,66 @@ async function main() {
     name: "proof filters switch",
     start: "/agent-economy/proofs",
     action: async (page) => {
-      await page.locator('button:has-text("Receipts")').click()
+      await page.locator("article").filter({ hasText: "Public MCP endpoint", hasNotText: "Refreshing proof record" })
+        .waitFor({ state: "visible", timeout: NAVIGATION_TIMEOUT_MS })
     },
     assert: async (page) => {
-      const receiptCard = page.locator("article").filter({ hasText: /Historical Sage receipt hashes|Sage chain payment record|Full Sage receipt bundle/ }).first()
-      await receiptCard.waitFor({ state: "visible", timeout: ASSERTION_TIMEOUT_MS })
-
-      const mcpCard = page.locator('article:has-text("Public MCP endpoint")')
-      if ((await mcpCard.count()) > 0 && await mcpCard.first().isVisible()) {
-        throw new Error("receipt filter did not hide non-receipt cards")
+      const board = page.locator("section").filter({ has: page.getByRole("heading", { name: "Inspect the current proof set." }) })
+      const cards = board.locator("article")
+      const available = new Map()
+      for (const category of ["Receipt", "MCP"]) {
+        available.set(category, await cards.filter({ has: page.getByText(category, { exact: true }) }).count())
+      }
+      for (const [button, category] of [["Receipts", "Receipt"], ["MCP", "MCP"]]) {
+        const label = page.getByText(category, { exact: true })
+        await board.getByRole("button", { name: button, exact: true }).click()
+        if (available.get(category)) {
+          await cards.filter({ has: label }).first().waitFor({ state: "visible", timeout: ASSERTION_TIMEOUT_MS })
+        } else {
+          await board.getByText("No proof records match this filter.", { exact: true }).waitFor({ state: "visible" })
+        }
+        await cards.filter({ hasNot: label }).first().waitFor({ state: "hidden", timeout: ASSERTION_TIMEOUT_MS })
       }
     },
   })
+
+  const mcpRecord = {
+    id: "fixture-mcp", kind: "mcp_endpoint", title: "Test MCP record", state: "live", status: "live",
+    description: "Endpoint record used for the empty-category check.", updated_at: null,
+    primary_url: "/api/agent-economy/proofs", identifiers: {}, checks: [],
+  }
+  for (const scenario of [
+    { name: "empty receipt filter", proofs: [mcpRecord], message: "No proof records match this filter." },
+    { name: "empty catalog", proofs: [], message: "No proof records are available." },
+    { name: "unavailable catalog", status: 503, message: "Could not load proof records. The explorer will retry automatically." },
+  ]) {
+    await openAndAssert({
+      browser, viewport: desktop, name: "proof " + scenario.name, start: "/agent-economy/proofs",
+      prepare: (page) => page.route("**/api/agent-economy/proofs", (route) => route.fulfill({
+        status: scenario.status ?? 200,
+        json: scenario.status ? { ok: false } : {
+          ok: true, generated_at: "2026-01-01T00:00:00Z",
+          posture: { label: "testnet", mainnet_ready: false, note: "Testnet fixtures." },
+          summary: { proof_count: scenario.proofs.length, live_count: scenario.proofs.length, full_receipt_count: 0,
+            chain_only_receipt_count: 0, latest_full_receipt_id: null, gates_live: 0, gates_total: 0, mainnet_gate_status: "closed" },
+          surfaces: { human_page: "/agent-economy/proofs", machine_api: "/api/agent-economy/proofs",
+            live_hub: "/agent-economy/live", launch_kit: "/agent-economy/launch-kit" },
+          proofs: scenario.proofs,
+        },
+      })),
+      assert: async (page) => {
+        const board = page.locator("section").filter({ has: page.getByRole("heading", { name: "Inspect the current proof set." }) })
+        if (scenario.proofs?.length) {
+          await board.getByRole("heading", { name: mcpRecord.title }).waitFor({ state: "visible" })
+          await board.getByRole("button", { name: "Receipts", exact: true }).click()
+        }
+        await board.getByText(scenario.message, { exact: true }).waitFor({ state: "visible" })
+        await board.locator("article").first().waitFor({ state: "hidden" })
+        const shortlistMessage = scenario.status ? "Receipt data is unavailable." : "No receipts are available."
+        await page.getByText(shortlistMessage, { exact: true }).waitFor({ state: "visible" })
+      },
+    })
+  }
 
   await browser.close()
 

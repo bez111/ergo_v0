@@ -9,9 +9,11 @@ on:
   # Run on PRs that modify content/data files
   pull_request:
     paths:
-      - 'src/data/**'
-      - 'src/app/**/page.tsx'
+      - 'src/**'
       - 'messages/**'
+      - 'scripts/crawl-site.py'
+      - 'scripts/site-crawl-inputs.cjs'
+      - '.github/workflows/broken-links.yml'
 
 jobs:
   check-links:
@@ -48,7 +50,12 @@ jobs:
           curl --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3000 || exit 1
 
       - name: Verify internal links, fragments and metadata
-        run: npm run qa:site-crawl
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            npm run qa:site-crawl
+          else
+            npm run qa:site-crawl -- --all-locales
+          fi
 
       - name: Install external link checker
         run: npm install -g broken-link-checker
@@ -69,7 +76,7 @@ jobs:
             2>&1 | tee external-links.log
           
           # Count broken links
-          BROKEN=$(grep -c "BROKEN" external-links.log || echo "0")
+          BROKEN=$(grep -c "BROKEN" external-links.log || true)
           echo "broken_external=$BROKEN" >> $GITHUB_OUTPUT
           
           if [ "$BROKEN" -gt "0" ]; then

@@ -165,22 +165,27 @@ export function ProofExplorerClient({
 }) {
   const [data, setData] = useState<ProofExplorerResponse | null>(initialData)
   const [filter, setFilter] = useState<"all" | ProofRecord["kind"]>("all")
-  const [error, setError] = useState<string | null>(null)
+  const [refreshFailed, setRefreshFailed] = useState(false)
 
   useEffect(() => {
     let cancelled = false
+    let refreshing = false
 
     async function load() {
+      if (refreshing) return
+      refreshing = true
       try {
         const res = await fetch("/api/agent-economy/proofs", { cache: "no-store" })
         const body = await res.json() as ProofExplorerResponse
         if (!res.ok || body.ok !== true) throw new Error(`proof explorer ${res.status}`)
         if (!cancelled) {
           setData(body)
-          setError(null)
+          setRefreshFailed(false)
         }
-      } catch (err) {
-        if (!cancelled) setError(err instanceof Error ? err.message : "proof explorer unavailable")
+      } catch {
+        if (!cancelled) setRefreshFailed(true)
+      } finally {
+        refreshing = false
       }
     }
 
@@ -199,6 +204,8 @@ export function ProofExplorerClient({
   }, [data?.proofs, filter])
 
   const topReceipts = (data?.proofs ?? []).filter((proof) => proof.kind === "receipt_bundle").slice(0, 3)
+  const loading = !data && !refreshFailed
+  const unknownMetric = loading ? "…" : "—"
   const verifySteps = data?.verify_steps?.length ? data.verify_steps : FALLBACK_VERIFY_STEPS
 
   return (
@@ -287,19 +294,19 @@ export function ProofExplorerClient({
                       Proof posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
-                      {data?.posture.label.replace(/_/g, " ") ?? "testnet live proof"}
+                      {data?.posture.label.replace(/_/g, " ") ?? (loading ? "Loading proof records" : "Proof data unavailable")}
                     </div>
                   </div>
                   <ShieldCheck className="h-9 w-9 text-orange-300" />
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-                  {data?.posture.note ?? "Collecting public proof records from live endpoints."}
+                  {data?.posture.note ?? (loading ? "Collecting public proof records from live endpoints." : "The next refresh will retry the public API.")}
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <Metric label="Proofs" value={data ? String(data.summary.proof_count) : "..."} />
-                  <Metric label="Live" value={data ? String(data.summary.live_count) : "..."} />
-                  <Metric label="Full receipts" value={data ? String(data.summary.full_receipt_count) : "..."} />
-                  <Metric label="Mainnet" value={data?.summary.mainnet_gate_status ?? "closed"} />
+                  <Metric label="Proofs" value={data ? String(data.summary.proof_count) : unknownMetric} />
+                  <Metric label="Live" value={data ? String(data.summary.live_count) : unknownMetric} />
+                  <Metric label="Full receipts" value={data ? String(data.summary.full_receipt_count) : unknownMetric} />
+                  <Metric label="Mainnet" value={data?.summary.mainnet_gate_status ?? unknownMetric} />
                 </div>
               </div>
             </div>
@@ -372,6 +379,7 @@ export function ProofExplorerClient({
                   <button
                     key={item.value}
                     type="button"
+                    aria-pressed={filter === item.value}
                     onClick={() => setFilter(item.value)}
                     className={`shrink-0 rounded-md border px-3 py-2 font-mono text-[11px] uppercase tracking-widest transition-colors ${
                       filter === item.value
@@ -385,16 +393,19 @@ export function ProofExplorerClient({
               </div>
             </div>
 
-            {error ? (
-              <div className="mt-6 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-100">
-                {error}
-              </div>
+            {refreshFailed ? (
+              <p role="status" className="mt-6 rounded-md border border-amber-500/25 bg-amber-500/10 p-4 text-sm text-amber-200">
+                {data ? "Refresh failed. Showing the last available proof records." : "Could not load proof records. The explorer will retry automatically."}
+              </p>
             ) : null}
-
-            <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-2">
-              {(proofs.length > 0 ? proofs : skeletonProofs()).map((proof) => (
-                <ProofCard key={proof.id} proof={proof} loading={!data} />
-              ))}
+            <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-2" aria-busy={loading}>
+              {proofs.map((proof) => <ProofCard key={proof.id} proof={proof} />)}
+              {loading && <p role="status" className="text-sm text-neutral-400">Loading proof records…</p>}
+              {data && proofs.length === 0 && (
+                <p role="status" className="text-sm text-neutral-400">
+                  {filter === "all" ? "No proof records are available." : "No proof records match this filter."}
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -415,9 +426,12 @@ export function ProofExplorerClient({
               </p>
             </div>
             <div className="grid gap-3">
-              {(topReceipts.length > 0 ? topReceipts : skeletonProofs().slice(0, 2)).map((proof) => (
-                <CompactReceipt key={`receipt-${proof.id}`} proof={proof} />
-              ))}
+              {topReceipts.map((proof) => <CompactReceipt key={proof.id} proof={proof} />)}
+              {topReceipts.length === 0 && (
+                <p className="text-sm text-neutral-400">
+                  {data ? "No receipts are available." : loading ? "Loading receipts…" : "Receipt data is unavailable."}
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -459,10 +473,10 @@ function VerifyStep({
   )
 }
 
-function ProofCard({ proof, loading }: { proof: ProofRecord; loading: boolean }) {
+function ProofCard({ proof }: { proof: ProofRecord }) {
   const Icon = KIND_ICON[proof.kind]
   return (
-    <article className={`min-w-0 overflow-hidden rounded-lg border border-white/12 bg-[#030303]/95 p-5 shadow-[0_22px_70px_rgba(0,0,0,0.72)] backdrop-blur-md ${loading ? "animate-pulse" : ""}`}>
+    <article className="min-w-0 overflow-hidden rounded-lg border border-white/12 bg-[#030303]/95 p-5 shadow-[0_22px_70px_rgba(0,0,0,0.72)] backdrop-blur-md">
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
@@ -614,32 +628,6 @@ function ProofExplorerJsonLd({ data }: { data: ProofExplorerResponse | null }) {
       dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
     />
   )
-}
-
-function skeletonProofs(): ProofRecord[] {
-  return [
-    "Full Sage receipt bundle",
-    "Signed Sage Accord conformance",
-    "Public MCP endpoint",
-    "Sage embeddable widget package",
-  ].map((title, index) => ({
-    id: `skeleton-${index}`,
-    kind: index === 0 ? "receipt_bundle" : index === 1 ? "conformance_evidence" : index === 2 ? "mcp_endpoint" : "widget_package",
-    title,
-    state: "degraded",
-    status: "refreshing",
-    description: "Refreshing proof record from public endpoints.",
-    updated_at: null,
-    primary_url: "/api/agent-economy/proofs",
-    identifiers: {},
-    checks: [
-      {
-        label: "Probe",
-        state: "degraded",
-        value: "refreshing",
-      },
-    ],
-  }))
 }
 
 function shortId(id: string) {

@@ -29,7 +29,7 @@ READ_APIS = {
         "wallet-agent/reference-flow")
 } | {"/api/agents", "/api/agents/mcp-tools", "/api/agents/onboarding", "/api/agents/publish",
      "/api/agents/registry", "/api/agents/reputation", "/api/dev/services", "/api/dev/tools",
-     "/api/ergo-watch", "/api/ergo-watch/sigmausd", "/api/jobs", "/api/jobs/accept", "/api/jobs/quote",
+     "/api/ergo-watch", "/api/ergo-watch/sigmausd", "/api/jobs", "/api/jobs/accept", "/api/jobs/quote", "/api/protocol-facts",
      "/api/sage/accord", "/api/sage/activity", "/api/sage/signer-health"}
 
 

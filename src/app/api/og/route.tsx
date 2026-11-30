@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { NextRequest } from 'next/server'
 
-export const runtime = 'edge'
+export const runtime = 'nodejs'
 
 // Fonts - commented out for now as fonts might not exist
 /*
@@ -337,7 +337,7 @@ export async function GET(request: NextRequest) {
     }
 
     return new ImageResponse(
-      templates[template as keyof typeof templates] || templates.default,
+      template === 'blog' || template === 'technical' ? templates[template] : templates.default,
       {
         width: 1200,
         height: 630,
@@ -366,4 +366,4 @@ export async function GET(request: NextRequest) {
       status: 500,
     })
   }
-} 
+}
