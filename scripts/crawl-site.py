@@ -38,6 +38,7 @@ class Page(HTMLParser):
         super().__init__()
         self.links, self.ids, self.assets = set(), set(), set()
         self.alts, self.canonicals, self.robots, self.descriptions = [], [], [], []
+        self.language_links = []
         self.lang = self.title = ""
         self.in_title = False
 
@@ -54,7 +55,9 @@ class Page(HTMLParser):
         if "id" in a:
             self.ids.add(a["id"])
         if tag == "a":
-            if a.get("href"):
+            if a.get("href") and a.get("hreflang"):
+                self.language_links.append((a["hreflang"].lower(), a["href"]))
+            elif a.get("href"):
                 self.links.add(a["href"])
             if "name" in a:
                 self.ids.add(a["name"])
@@ -372,6 +375,16 @@ def main():
                         if len(sources[value[0]]) < 8:
                             sources[value[0]].add(path)
                 doc.assets.clear()
+                # The short PR crawl samples localized pages. Check the target of every
+                # language choice here, and request them all in the full locale crawl.
+                for code, href in doc.language_links:
+                    page_route = route(path)
+                    wanted = page_route if code == "en" else "/" + code + ("" if page_route == "/" else page_route)
+                    if code not in LOCALES or target(path, href) != target(path, wanted):
+                        errors[path].add(f"incorrect {code} language choice: {href}, expected {wanted}")
+                    if args.all_locales or href in expected_html:
+                        doc.links.add(href)
+                doc.language_links.clear()
                 for href in doc.links:
                     value = target(path, href)
                     if not value:

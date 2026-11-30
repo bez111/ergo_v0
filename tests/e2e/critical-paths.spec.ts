@@ -12,7 +12,7 @@ test.describe('Critical Smoke Paths', () => {
         await page.setViewportSize({ width, height: 800 })
         const header = page.locator('header')
         await expect(header.locator('a[href="/wallet"]:visible')).toHaveCount(0)
-        const overlap = await header.locator('a:visible, button:visible').evaluateAll(controls => {
+        const overlap = await header.locator('a:visible, button:visible, summary:visible').evaluateAll(controls => {
           const boxes = controls.map(control => control.getBoundingClientRect()).sort((a, b) => a.left - b.left)
           return boxes.some((box, i) => box.left < 0 || box.right > window.innerWidth || (i > 0 && box.left < boxes[i - 1].right - 0.5))
         })
@@ -44,6 +44,7 @@ test.describe('Critical Smoke Paths', () => {
       await page.keyboard.press('Escape')
       await expect(toggle).toBeFocused()
     } else {
+      await expect(developers).toHaveAttribute('aria-keyshortcuts', /ArrowDown/)
       await developers.focus()
       await page.keyboard.press('ArrowDown')
       await expect(nav.getByRole('link', { name: 'Developer guides' })).toBeFocused()

@@ -20,6 +20,9 @@ export function MainNav() {
         nav.current?.querySelectorAll("details[open]").forEach(group => group.removeAttribute("open"))
       }
     }
+    nav.current?.querySelectorAll("summary").forEach(trigger => {
+      trigger.setAttribute("aria-keyshortcuts", "ArrowDown ArrowUp Escape")
+    })
     document.addEventListener("pointerdown", dismissOutside)
     document.addEventListener("focusin", dismissOutside)
     return () => {
