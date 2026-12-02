@@ -171,8 +171,10 @@ const FALLBACK_VERIFY_STEPS: VerifyStepRecord[] = [
 ]
 
 export function ProofExplorerClient({
+  canonical,
   initialData = null,
 }: {
+  canonical: string
   initialData?: ProofExplorerResponse | null
 }) {
   const tr = useTranslations("developerTools.proofs")
@@ -224,7 +226,7 @@ export function ProofExplorerClient({
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">
-        <ProofExplorerJsonLd data={data} />
+        <ProofExplorerJsonLd data={data} canonical={canonical} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
@@ -611,7 +613,7 @@ function Metric({ label, value }: { label: string; value: string }) {
   )
 }
 
-function ProofExplorerJsonLd({ data }: { data: ProofExplorerResponse | null }) {
+function ProofExplorerJsonLd({ data, canonical }: { data: ProofExplorerResponse | null; canonical: string }) {
   const locale = useLocale()
   const tr = useTranslations("developerTools.proofs")
   const ld = {
@@ -621,7 +623,7 @@ function ProofExplorerJsonLd({ data }: { data: ProofExplorerResponse | null }) {
     description:
       tr("machineReadableProofExplorerForErgoTestnetAgent"),
     inLanguage: Intl.getCanonicalLocales(locale)[0],
-    url: `https://www.ergoblockchain.org${locale === "en" ? "" : "/" + locale}/agent-economy/proofs`,
+    url: canonical,
     distribution: {
       "@type": "DataDownload",
       encodingFormat: "application/json",

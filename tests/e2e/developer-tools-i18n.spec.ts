@@ -17,7 +17,7 @@ test("each developer workbench serves its own translated metadata and keeps its 
     const url = prefix + "/build/services"
     const response = await page.goto(url, { waitUntil: "commit" })
     expect(response?.status(), locale).toBe(200)
-    await expect(page).toHaveURL(location => location.pathname === url)
+    await expect(page).toHaveURL(url)
     const messages = tools(locale).services
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", messages.aLiveDeveloperWorkbenchForErgoTestnetFaucet)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(messages.fastErgoServicesForBuildersAgentsAndSupport)

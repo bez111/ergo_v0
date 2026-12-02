@@ -1,6 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
+import { siteConfig } from '@/config/site-config'
 import { getPathname, Link, usePathname } from '@/i18n/navigation'
 import { getLocalizedPath } from '@/lib/i18n-seo'
 import { ChevronRight, Home } from 'lucide-react'
@@ -145,7 +146,7 @@ export function Breadcrumbs({
   const pathname = usePathname()
   const locale = useLocale()
   const t = useTranslations('common')
-  const baseUrl = 'https://www.ergoblockchain.org'
+  const baseUrl = siteConfig.siteUrl
   
   // Determine breadcrumb items based on props
   let breadcrumbItems: BreadcrumbItem[]

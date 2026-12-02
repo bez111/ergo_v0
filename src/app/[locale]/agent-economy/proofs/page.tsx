@@ -50,6 +50,7 @@ export async function generateMetadata({
   }
 }
 
-export default function AgentEconomyProofsPage() {
-  return <ProofExplorerClient />
+export default async function AgentEconomyProofsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  return <ProofExplorerClient canonical={getCanonicalUrl("/agent-economy/proofs", locale)} />
 }
