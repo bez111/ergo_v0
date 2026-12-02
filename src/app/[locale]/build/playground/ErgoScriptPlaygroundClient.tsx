@@ -366,7 +366,7 @@ export function ErgoScriptPlaygroundClient() {
   const { source, constantsJson, network } = inputs ?? DEFAULT_INPUTS
   const [compilation, setCompilation] = useState<Compilation | null>(null)
   const [outputTab, setOutputTab] = useState<OutputTab>("tree")
-  const generation = useRef(0)
+  const activeRequest = useRef<symbol | null>(null)
   const scheduled = useRef<number | undefined>(undefined)
   const selectedExample = EXAMPLES.find(example => example.source === source)?.id ?? ""
 
@@ -406,16 +406,17 @@ export function ErgoScriptPlaygroundClient() {
   const runCompile = useCallback(async () => {
     if (!inputs) return
     window.clearTimeout(scheduled.current)
-    const request = ++generation.current
+    const request = Symbol()
+    activeRequest.current = request
     setCompilation({ inputs, status: "running" })
 
     try {
       const output = await compileSource(inputs.source, inputs.network, inputs.constantsJson, tr)
-      if (generation.current !== request) return
+      if (activeRequest.current !== request) return
       setCompilation({ inputs, status: "success", result: output })
       setOutputTab("tree")
     } catch (compileError) {
-      if (generation.current !== request) return
+      if (activeRequest.current !== request) return
       setCompilation({ inputs, status: "error", message: errorMessage(compileError, tr) })
     }
   }, [inputs, tr])
@@ -425,17 +426,22 @@ export function ErgoScriptPlaygroundClient() {
     scheduled.current = window.setTimeout(() => void runCompile(), 450)
     return () => {
       window.clearTimeout(scheduled.current)
-      generation.current++
+      activeRequest.current = null
     }
   }, [inputs, runCompile])
 
   const edit = (patch: Partial<PlaygroundInputs>) => {
-    setInputs(previous => {
-      if (!previous) return previous
-      const next = { ...previous, ...patch }
-      if (next.source === previous.source && next.constantsJson === previous.constantsJson && next.network === previous.network) return previous
-      return next
-    })
+    if (!inputs) return
+    const next = { ...inputs, ...patch }
+    if (
+      next.source === inputs.source &&
+      next.constantsJson === inputs.constantsJson &&
+      next.network === inputs.network
+    ) return
+
+    activeRequest.current = null
+    window.clearTimeout(scheduled.current)
+    setInputs(previous => previous && { ...previous, ...patch })
   }
 
   const selectExample = (id: string) => {
