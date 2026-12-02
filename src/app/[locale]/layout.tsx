@@ -12,6 +12,7 @@ import { getOgLocale } from "@/lib/seo/metadata";
 export { viewport } from "@/app/viewport";
 export const revalidate = 300;
 import { NextIntlClientProvider } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { siteConfig } from "@/config/site-config";
@@ -111,6 +112,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
 
+  setRequestLocale(locale);
   const messages = await getClientMessages(locale as Locale);
   const localeConfig = getLocaleConfig(locale);
   const isRtl = isRtlLocale(locale);

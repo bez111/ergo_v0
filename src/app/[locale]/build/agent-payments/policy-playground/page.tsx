@@ -1,5 +1,4 @@
-import { getTranslations } from "next-intl/server"
-import { useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Metadata } from "next"
 import { SlidersHorizontal } from "lucide-react"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
@@ -51,8 +50,10 @@ export async function generateMetadata({
   }
 }
 
-export default function WalletAgentPolicyPlaygroundPage() {
-  const tr = useTranslations("developerTools.policy")
+export default async function WalletAgentPolicyPlaygroundPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const tr = await getTranslations({ locale, namespace: "developerTools.policy" })
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">

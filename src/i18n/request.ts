@@ -53,8 +53,8 @@ async function loadMessages(locale: string): Promise<Record<string, unknown>> {
   return modules.reduce((acc, mod) => ({ ...acc, ...mod }), {});
 }
 
-export default getRequestConfig(async ({ locale }) => {
-  // Если locale не определен или не поддерживается, используем английский
+export default getRequestConfig(async ({ requestLocale }) => {
+  const locale = await requestLocale;
   const safeLocale = locale && (locales as readonly string[]).includes(locale) ? locale : 'en';
   
   return {

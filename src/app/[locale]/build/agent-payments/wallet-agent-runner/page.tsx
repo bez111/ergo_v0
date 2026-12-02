@@ -1,5 +1,4 @@
-import { getTranslations } from "next-intl/server"
-import { useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import {
@@ -114,8 +113,10 @@ export async function generateMetadata({
   }
 }
 
-export default function WalletAgentRunnerPage() {
-  const tr = useTranslations("developerTools.walletRunner")
+export default async function WalletAgentRunnerPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const tr = await getTranslations({ locale, namespace: "developerTools.walletRunner" })
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">

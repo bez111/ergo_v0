@@ -271,7 +271,8 @@ export async function generateMetadata({
   }
 }
 
-export default async function ErgoWatchPage() {
+export default async function ErgoWatchPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
   const snapshot = await getErgoWatchSnapshot()
   const failedHealth = snapshot.health.find(
     (item) => item.status === "stale" || item.status === "unavailable",
@@ -783,7 +784,7 @@ export default async function ErgoWatchPage() {
             </div>
 
             <div className="mt-6">
-              <DeveloperPanelMessages panel="lookup"><ErgoWatchLookupPanel /></DeveloperPanelMessages>
+              <DeveloperPanelMessages locale={locale} panel="lookup"><ErgoWatchLookupPanel /></DeveloperPanelMessages>
             </div>
           </div>
         </section>

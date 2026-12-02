@@ -1,5 +1,4 @@
-import { getTranslations } from "next-intl/server"
-import { useLocale, useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import {
@@ -84,11 +83,12 @@ export async function generateMetadata({
   }
 }
 
-export default function ErgoConnectPage() {
-  const locale = useLocale()
+export default async function ErgoConnectPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const canonical = getCanonicalUrl(PATH, locale)
   const inLanguage = Intl.getCanonicalLocales(locale)[0]
-  const tr = useTranslations("developerTools.ergoConnect")
+  const tr = await getTranslations({ locale, namespace: "developerTools.ergoConnect" })
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [

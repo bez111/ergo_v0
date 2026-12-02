@@ -63,3 +63,25 @@ test("the localized testnet widget and explorer keep their commands and API targ
   const link = page.getByRole("link", { name: lookup.confirmed + " " + lookup.confirmedDetail, exact: true })
   await expect(link).toHaveAttribute("href", "https://api.ergoplatform.com/api/v1/transactions/00ab")
 })
+
+test.describe("server-rendered developer tools", () => {
+  test.use({ javaScriptEnabled: false })
+
+  test("headings follow the route language before client JavaScript runs", async ({ page }, info) => {
+    const locale = ({ chromium: "ru", firefox: "tr", webkit: "ja", "Mobile Chrome": "de", "Mobile Safari": "zh-tw" } as Record<string, string>)[info.project.name] || "es"
+    const labels = tools(locale)
+    const pages = [
+      ["/build", labels.build.buildOnErgo],
+      ["/build/ergo-connect", labels.ergoConnect.connectWalletsDelegateSafelySettleWithProof],
+      ["/build/agent-payments/quickstart", labels.paymentQuickstart.buildYourFirstPaidAgentFlowOnErgoCaption],
+      ["/build/agent-payments/wallet-agent-runner", labels.walletRunner.aWalletAgentShouldProvePolicyBeforeIt],
+      ["/build/agent-payments/policy-playground", labels.policy.breakThePolicyBeforeAWalletEverSees],
+      ["/agents/registry", labels.registry.servicesAgentsCanInspectBeforeTheyBuyOr],
+    ]
+    test.setTimeout(90_000)
+    for (const [path, heading] of pages) {
+      await page.goto("/" + locale + path, { waitUntil: "domcontentloaded" })
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading)
+    }
+  })
+})

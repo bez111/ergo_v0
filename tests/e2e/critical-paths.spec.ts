@@ -118,7 +118,7 @@ test.describe('Critical Smoke Paths', () => {
   })
 
   test('blog exposes the Agent Economy Manifesto as the featured article', async ({ page }) => {
-    await page.goto('/blog')
+    await page.goto('/blog', { waitUntil: 'domcontentloaded' })
 
     await expect(page.getByRole('heading', { name: /Ergo Blog/i })).toBeVisible()
     await expect(page.getByRole('link', { name: /The Agent Economy Manifesto/i }).first()).toHaveAttribute(

@@ -1,5 +1,5 @@
-import { getTranslations } from "next-intl/server"
-import { useLocale, useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -66,11 +66,12 @@ export async function generateMetadata({
   }
 }
 
-export default function AgentServiceRegistryPage() {
-  const locale = useLocale()
+export default async function AgentServiceRegistryPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const canonical = getCanonicalUrl("/agents/registry", locale)
   const inLanguage = Intl.getCanonicalLocales(locale)[0]
-  const tr = useTranslations("developerTools.registry")
+  const tr = await getTranslations({ locale, namespace: "developerTools.registry" })
   const registryJsonLd = {
     "@context": "https://schema.org",
     "@graph": [

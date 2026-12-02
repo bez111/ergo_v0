@@ -1,5 +1,4 @@
-import { getTranslations } from "next-intl/server"
-import { useLocale, useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Metadata } from "next"
 import { siteConfig } from "@/config/site-config"
 import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
@@ -65,11 +64,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
 }
 
-export default function QuickstartPage() {
-  const locale = useLocale()
+export default async function QuickstartPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const inLanguage = Intl.getCanonicalLocales(locale)[0]
   const path = new URL(getCanonicalUrl(PATH, locale)).pathname
-  const tr = useTranslations("developerTools.quickstart")
+  const tr = await getTranslations({ locale, namespace: "developerTools.quickstart" })
   const FAQ_ITEMS = [
     {
       question: tr("whatIsFleetSDK"),

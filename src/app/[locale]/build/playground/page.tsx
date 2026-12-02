@@ -1,5 +1,5 @@
-import { getTranslations } from "next-intl/server"
-import { useLocale, useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import type { Metadata } from "next"
 import dynamic from "next/dynamic"
 import { siteConfig } from "@/config/site-config"
@@ -68,11 +68,12 @@ export async function generateMetadata({
   }
 }
 
-export default function ErgoScriptPlaygroundPage() {
-  const locale = useLocale()
+export default async function ErgoScriptPlaygroundPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const inLanguage = Intl.getCanonicalLocales(locale)[0]
   const path = new URL(getCanonicalUrl(PATH, locale)).pathname
-  const tr = useTranslations("developerTools.playground")
+  const tr = await getTranslations({ locale, namespace: "developerTools.playground" })
   const schemas = [
     createTechArticleSchema(path, {
       inLanguage,

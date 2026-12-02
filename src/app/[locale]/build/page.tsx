@@ -1,5 +1,4 @@
-import { getTranslations } from "next-intl/server"
-import { useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { createHubMetadata, getAlternates, getOgLocale } from "@/lib/seo/metadata"
 import { ArrowRight, Code2, Play, ReceiptText, ServerCog, TerminalSquare, WalletCards } from "lucide-react"
 import { Link } from "@/i18n/navigation"
@@ -14,8 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { ...metadata, alternates, openGraph: { ...metadata.openGraph, url: alternates.canonical, locale: getOgLocale(locale) } }
 }
 
-export default function BuildIndexPage() {
-  const tr = useTranslations("developerTools.build")
+export default async function BuildIndexPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const tr = await getTranslations({ locale, namespace: "developerTools.build" })
   const buildTools = [
     {
       title: tr("quickstart"),

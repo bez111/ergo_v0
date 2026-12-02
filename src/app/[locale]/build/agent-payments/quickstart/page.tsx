@@ -1,5 +1,4 @@
-import { getTranslations } from "next-intl/server"
-import { useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Metadata } from "next"
 import {
   ArrowRight,
@@ -155,8 +154,10 @@ export async function generateMetadata({
   }
 }
 
-export default function AgentPaymentQuickstartPage() {
-  const tr = useTranslations("developerTools.paymentQuickstart")
+export default async function AgentPaymentQuickstartPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const tr = await getTranslations({ locale, namespace: "developerTools.paymentQuickstart" })
   const steps: Array<{
     title: string
     body: string
