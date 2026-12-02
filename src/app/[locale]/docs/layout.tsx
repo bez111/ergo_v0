@@ -8,12 +8,11 @@ import { DocsLayoutClient } from "./DocsLayoutClient"
 
 export const dynamic = "force-dynamic"
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params
+export async function generateMetadata(): Promise<Metadata> {
   const pathname = (await headers()).get(docsPathHeader)
   if (!pathname) return {}
   const doc = documents[pathname as keyof typeof documents]
-  const canonical = getCanonicalUrl(pathname, locale)
+  const canonical = getCanonicalUrl(pathname, "en")
   return {
     alternates: { canonical },
     robots: { index: !shouldNoIndex(pathname), follow: true },

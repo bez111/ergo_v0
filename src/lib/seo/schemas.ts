@@ -92,6 +92,7 @@ export function createTechArticleSchema(path: string, config: TechArticleConfig)
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "@id": url,
+    ...(config.inLanguage && { inLanguage: config.inLanguage }),
     headline: config.headline,
     description: config.description,
     image: config.image ? (config.image.startsWith("http") ? config.image : `${BASE_URL}${config.image}`) : undefined,

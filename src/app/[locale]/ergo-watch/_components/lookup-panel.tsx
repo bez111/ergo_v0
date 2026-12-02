@@ -1,42 +1,41 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useTranslations } from "next-intl"
+import { useState } from "react"
 import { ExternalLink, Search } from "lucide-react"
 
 const ERGO_EXPLORER_API = "https://api.ergoplatform.com/api/v1"
 const ERGO_EXPLORER_V0_API = "https://api.ergoplatform.com/api/v0"
 
 export function ErgoWatchLookupPanel() {
+  const t = useTranslations("developerTools.lookup")
   const [query, setQuery] = useState("")
   const value = query.trim()
   const encoded = encodeURIComponent(value)
   const disabled = value.length === 0
 
-  const links = useMemo(
-    () => [
-      {
-        label: "Address boxes",
-        body: "Unspent boxes by Ergo address.",
-        href: `${ERGO_EXPLORER_API}/boxes/unspent/byAddress/${encoded}?limit=20`,
-      },
-      {
-        label: "Token boxes",
-        body: "Unspent boxes holding a token id.",
-        href: `${ERGO_EXPLORER_API}/boxes/unspent/byTokenId/${encoded}?limit=20`,
-      },
-      {
-        label: "Confirmed tx",
-        body: "Transaction lookup by id.",
-        href: `${ERGO_EXPLORER_API}/transactions/${encoded}`,
-      },
-      {
-        label: "Unconfirmed tx",
-        body: "Mempool transaction lookup by id.",
-        href: `${ERGO_EXPLORER_V0_API}/transactions/unconfirmed/${encoded}`,
-      },
-    ],
-    [encoded],
-  )
+  const links = [
+    {
+      label: t("address"),
+      body: t("addressDetail"),
+      href: `${ERGO_EXPLORER_API}/boxes/unspent/byAddress/${encoded}?limit=20`,
+    },
+    {
+      label: t("token"),
+      body: t("tokenDetail"),
+      href: `${ERGO_EXPLORER_API}/boxes/unspent/byTokenId/${encoded}?limit=20`,
+    },
+    {
+      label: t("confirmed"),
+      body: t("confirmedDetail"),
+      href: `${ERGO_EXPLORER_API}/transactions/${encoded}`,
+    },
+    {
+      label: t("unconfirmed"),
+      body: t("unconfirmedDetail"),
+      href: `${ERGO_EXPLORER_V0_API}/transactions/unconfirmed/${encoded}`,
+    },
+  ]
 
   return (
     <div className="rounded-3xl border border-white/8 bg-black/80 p-7 md:p-8">
@@ -46,12 +45,11 @@ export function ErgoWatchLookupPanel() {
         </div>
         <div>
           <p className="mb-2 font-mono text-xs uppercase tracking-widest text-orange-400">
-            Lookup
+            {t("eyebrow")}
           </p>
-          <h3 className="text-2xl font-extrabold text-white">Address, token or tx.</h3>
+          <h3 className="text-2xl font-extrabold text-white">{t("title")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-            Paste an Ergo address, token id, or transaction id. This opens raw public Explorer API
-            views so the site does not invent a second source of truth.
+            {t("description")}
           </p>
         </div>
       </div>
@@ -59,7 +57,8 @@ export function ErgoWatchLookupPanel() {
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Paste address, token id, or transaction id"
+        placeholder={t("input")}
+        aria-label={t("input")}
         className="mb-4 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 font-mono text-sm text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-orange-500/40"
       />
 

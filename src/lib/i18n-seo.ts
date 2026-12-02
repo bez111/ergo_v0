@@ -1,3 +1,5 @@
+import { isDocsPath } from '../i18n/docs-path'
+
 // International SEO helpers for Ergo Platform.
 // Keep this list aligned with src/i18n/request.ts and src/i18n/routing.ts.
 
@@ -146,6 +148,7 @@ export const urlPatterns = Object.fromEntries(
 export function generateHreflangLinks(pathname: string, currentLocale: Locale = defaultLocale) {
   void currentLocale
   const cleanPath = stripLocalePrefix(pathname)
+  if (isDocsPath(cleanPath)) return []
   const hreflangLinks: Array<{ hreflang: string; href: string }> = [
     {
       hreflang: 'x-default',
@@ -165,7 +168,7 @@ export function generateHreflangLinks(pathname: string, currentLocale: Locale = 
 
 export function getLocalizedPath(pathname: string, locale: Locale): string {
   const cleanPath = stripLocalePrefix(pathname)
-  if (locale === defaultLocale) {
+  if (locale === defaultLocale || isDocsPath(cleanPath)) {
     return cleanPath
   }
   return `/${locale}${cleanPath === '/' ? '' : cleanPath}`
@@ -211,6 +214,10 @@ export function generateSitemapEntries(pages: string[]) {
 
   for (const page of pages) {
     const cleanPage = stripLocalePrefix(page)
+    if (isDocsPath(cleanPage)) {
+      entries.push({ url: getCanonicalUrl(cleanPage, defaultLocale), lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 })
+      continue
+    }
     for (const locale of locales) {
       const localizedPath = getLocalizedPath(cleanPage, locale)
       const alternates: { [key: string]: string } = {}

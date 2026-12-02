@@ -5,7 +5,8 @@ import React, { useState, useRef, useEffect, useMemo } from "react";
 import { X, Search, FileText, Code, ExternalLink, Clock, Filter, Globe, BookOpen, MessageSquare, Calendar, Trash2, Lightbulb, Map, Layers, HelpCircle, Image, Pickaxe, Users } from "lucide-react";
 import { buildDocsSearchIndex, DocsSearchIndexItem, searchWithTypos } from "@/lib/docs-search-index";
 import { useSearchHistory } from "@/hooks/use-search-history";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, getPathname } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
 
 function highlight(text: string, query: string) {
   if (!query) return text;
@@ -176,7 +177,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
         e.preventDefault();
       }
       if (e.key === "Enter" && e.target === inputRef.current && flatResults[selected]) {
-        router.push(flatResults[selected].href);
+        router.push(getPathname({ locale, href: flatResults[selected].href }));
         onClose();
       }
       // Горячие клавиши для фильтров
@@ -187,7 +188,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
     };
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [open, flatResults, selected, onClose, showFilters, router]);
+  }, [open, flatResults, selected, onClose, showFilters, router, locale]);
 
   if (!open) return null;
 

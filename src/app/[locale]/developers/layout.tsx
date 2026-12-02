@@ -9,7 +9,7 @@ interface DevelopersLayoutProps {
 export default async function DevelopersLayout({ children, params }: DevelopersLayoutProps) {
   const { locale } = await params
   return (
-    <ScopedMessagesProvider locale={locale as Locale} files={['developers']}>
+    <ScopedMessagesProvider locale={locale as Locale} files={['developers', 'developer-tools']}>
       {children}
     </ScopedMessagesProvider>
   )

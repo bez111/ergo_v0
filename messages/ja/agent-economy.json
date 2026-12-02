@@ -8,7 +8,9 @@
       "titleEnd": "のための基盤レイヤー。",
       "description": "自律エージェントには支払い以上のものが必要です。クレジット、プログラマブルな受け入れルール、検証可能な決済 — すべて中央のカウンターパーティなしで。Ergo は、これに必要なプロトコルレベルのプリミティブを備えた数少ない決済レイヤーの一つです。",
       "ctaArchitecture": "アーキテクチャを見る",
-      "ctaDemos": "デモを見る"
+      "ctaDemos": "デモを見る",
+      "liveHub": "ライブ状況",
+      "openLiveHub": "ライブ状況を開く"
     },
     "problem": {
       "sectionLabel": "課題",
@@ -34,22 +36,22 @@
       }
     ],
     "creditUnlock": {
-      "sectionLabel": "The Unlock",
-      "heading": "Verifiable workflows are table stakes. Programmable credit is the unlock.",
-      "description": "A verifiable workflow proves that work happened. Programmable credit lets agents coordinate future work before final settlement: sub-agent budgets, task-conditioned Notes, reserve-backed claims, expiry rules and policy-constrained spending.",
-      "formula": "Payments move value. Verification proves work. Credit creates economic agency.",
+      "sectionLabel": "信用で実現できること",
+      "heading": "検証可能な作業フローを土台に、プログラム可能な信用が新たな取引を可能にします。",
+      "description": "検証可能なフローは作業の実施を証明します。プログラム可能な信用を使えば、最終決済前でも、子エージェントの予算、タスクを条件とする Note、準備金に裏付けられた請求権、期限、支出ポリシーを通じて今後の作業を調整できます。",
+      "formula": "支払いは価値を移転し、検証は作業の実施を証明します。信用によりエージェントは経済的に自律して行動できます。",
       "items": [
         {
-          "title": "Payments",
-          "body": "Agents pay for API calls, compute, data and tools without forcing every decision back through a human checkout."
+          "title": "支払い",
+          "body": "エージェントは人が毎回決済画面で操作しなくても、API 呼び出し、計算資源、データ、ツールに支払えます。"
         },
         {
-          "title": "Verification",
-          "body": "Receipts, task hashes and acceptance predicates define whether the agreed work actually happened."
+          "title": "検証",
+          "body": "受領証、タスクのハッシュ、受け入れ条件を照合することで、合意した作業が実際に行われたかどうかを確認できます。"
         },
         {
-          "title": "Credit",
-          "body": "Bounded, redeemable Notes let agents coordinate work now and settle later under explicit rules."
+          "title": "信用",
+          "body": "上限が定められ償還可能な Note により、エージェントは先に作業を調整し、その後に明示的なルールで決済できます。"
         }
       ]
     },

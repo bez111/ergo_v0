@@ -55,7 +55,7 @@ class Page(HTMLParser):
         if "id" in a:
             self.ids.add(a["id"])
         if tag == "a":
-            if a.get("href") and a.get("hreflang"):
+            if a.get("href") and a.get("hreflang") and "data-site-language" in a:
                 self.language_links.append((a["hreflang"].lower(), a["href"]))
             elif a.get("href"):
                 self.links.add(a["href"])
@@ -103,6 +103,10 @@ def language(path):
 def route(path):
     parts = path.partition("?")[0].strip("/").split("/")
     return "/" + "/".join(parts[1:] if parts[0] in LOCALES else parts)
+
+
+def is_doc(path):
+    return path == "/docs" or path.startswith("/docs/")
 
 
 def main():
@@ -248,9 +252,14 @@ def main():
                 # Static Unicode paths are represented percent-encoded on the wire.
                 public = target("/", prefix + original)[0]
                 destination = prefix + dest if dest.startswith("/") else dest
+                if prefix and is_doc(original):
+                    # Next redirects language-prefixed bookmarks before resolving historical slugs.
+                    destination = original
+                elif is_doc(dest):
+                    destination = dest
                 aliases[public] = destination
                 if config == "legacy-docs-redirects":
-                    aliases[public + ".md"] = public
+                    aliases[public + ".md"] = target("/", original)[0]
     resources = json.loads((ROOT / "src/config/legacy-resource-paths.json").read_text())
     localized_resources = {f"/{locale}{path}": path for locale in LOCALES[1:] for path in resources}
     aliases.update(localized_resources)
@@ -271,6 +280,10 @@ def main():
                          and not p.startswith("/api/") and "?" not in p}
         probes.update("/" + locale + ("" if p == "/" else p) for p in public_routes for locale in LOCALES[1:])
         expected_html |= probes
+    # Explicitly exercise localized bookmarks even though the UI links straight to English.
+    for path in probes:
+        if language(path) != "en" and is_doc(route(path)) and route(path) in docs_policy:
+            aliases.setdefault(path, route(path))
     pending |= static_routes | sitemap | images | search | probes
     seen_errors = set()
 
@@ -335,6 +348,8 @@ def main():
                 expected_lang = language(path)
                 if doc.lang != expected_lang:
                     errors[path].add(f"html lang={doc.lang!r}, expected {expected_lang}")
+                if is_doc(route(path)) and expected_lang != "en":
+                    errors[path].add("localized document served HTML rather than redirecting to English")
                 indexable = not any("noindex" in value.lower() for value in doc.robots)
                 if route(path) in docs_policy and docs_policy[route(path)] != indexable:
                     errors[path].add("rendered robots disagree with the configured docs policy")
@@ -344,7 +359,7 @@ def main():
                 candidates = [value.rstrip("/") for value in doc.canonicals]
                 # Nontranslated interfaces can canonically reference the English article.
                 allowed = {own}
-                if expected_lang != "en" and route(path) not in {"/", "/start", "/developers"} and not route(path).startswith("/docs"):
+                if path not in sitemap and expected_lang != "en" and route(path) not in {"/", "/start", "/developers"} and not is_doc(route(path)):
                     allowed.add((origin + route(path)).rstrip("/"))
                 if (indexable or path in sitemap or route(path).startswith("/docs")) and (len(candidates) != 1 or candidates[0] not in allowed):
                     errors[path].add(f"canonical={doc.canonicals!r}, expected {sorted(allowed)}")
@@ -352,7 +367,7 @@ def main():
                     if not doc.title.strip() or len(doc.descriptions) != 1 or not doc.descriptions[0].strip():
                         errors[path].add("missing title or unique description")
                     if path in sitemap:
-                        canonical_titles[doc.title.strip()].add(path)
+                        canonical_titles[expected_lang, doc.title.strip()].add(path)
                 alt_tags = set()
                 for code, href in doc.alts:
                     alt = target(path, href)
@@ -379,7 +394,8 @@ def main():
                 # language choice here, and request them all in the full locale crawl.
                 for code, href in doc.language_links:
                     page_route = route(path)
-                    wanted = page_route if code == "en" else "/" + code + ("" if page_route == "/" else page_route)
+                    localized_route = "" if page_route == "/" or is_doc(page_route) else page_route
+                    wanted = page_route if code == "en" else "/" + code + localized_route
                     if code not in LOCALES or target(path, href) != target(path, wanted):
                         errors[path].add(f"incorrect {code} language choice: {href}, expected {wanted}")
                     if args.all_locales or href in expected_html:
@@ -393,6 +409,8 @@ def main():
                     segments = urlsplit(dest).path.strip("/").split("/")
                     if len(segments) > 1 and segments[0] in LOCALES and segments[1] in LOCALES:
                         errors[path].add(f"navigation repeats the locale prefix: {href}")
+                    if language(dest) != "en" and is_doc(route(dest)):
+                        errors[path].add(f"navigation links to a locale-prefixed English document: {href}")
                     if not args.all_locales and expected_lang != "en":
                         continue
                     if language(dest) != "en" and route(dest).startswith("/api/"):

@@ -1,3 +1,4 @@
+import { DeveloperPanelMessages } from "@/components/i18n/developer-panel-messages"
 import type { Metadata } from "next"
 import {
   ArrowRight,
@@ -349,7 +350,7 @@ export default function SageWidgetPage() {
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <SageWidgetLiveDemo />
+            <DeveloperPanelMessages panel="widget"><SageWidgetLiveDemo /></DeveloperPanelMessages>
           </div>
         </section>
 

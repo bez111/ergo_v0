@@ -5,8 +5,8 @@
       "developers": "Entwickler"
     },
     "seo": {
-      "title": "Ergo-Entwickler — ErgoScript, SDKs, eUTXO-Muster & API | Auf Ergo entwickeln",
-      "description": "Sichere dApps auf Ergo bauen. ErgoScript erlernen, eUTXO-Muster erkunden, SDKs (Fleet, AppKit, sigma-rust) nutzen. Vorhersehbare Kosten und optionaler Datenschutz mit Sigma-Protokollen.",
+      "title": "Autonome Arbeit abrechnen mit ErgoScript, Belegen und eUTXO-Mustern – Ergo für Entwickler",
+      "description": "Entwickle die Abrechnung autonomer Arbeit auf Ergo mit dem Fleet SDK, ErgoScript-Prädikaten, programmierbarem Kredit, Belegpaketen und Wallet-Regeln. Prüfe die Nachweise im Testnet. Der Weg ins Mainnet setzt ein Audit voraus.",
       "keywords": [
         "Ergo-Entwickler",
         "ErgoScript",
@@ -15,27 +15,27 @@
         "auf Ergo entwickeln",
         "Ergo SDK",
         "Fleet SDK",
+        "ergo-agent-pay",
+        "Abrechnung autonomer Arbeit",
+        "Abrechnungsbelege für Agenten",
+        "Agentenzahlungen",
+        "Blockchain für KI-Agenten",
+        "Blockchain für autonome Agenten",
+        "Maschine-zu-Maschine-Zahlungen",
+        "SDK für autonome Agenten",
+        "Annahmeprädikate",
+        "Babel Fees",
+        "programmierbarer Kredit",
+        "Abrechnung zwischen Maschinen",
         "sigma-rust",
         "AppKit",
         "Blockchain-Entwicklung",
         "Sigma-Protokolle",
-        "Ergo API",
+        "Ergo-API",
         "dApp-Entwicklung",
-        "Ergo-Muster",
-        "Ergo-Playbooks",
-        "DeFi-Entwicklung",
-        "Ergo-Zuschüsse",
-        "ErgoScript-Tutorial",
-        "Sigma protocols",
-        "Ergo API",
-        "dApp development",
-        "agentic blockchain",
-        "Ergo grants",
-        "ErgoScript tutorial",
-        "dApp development",
-        "autonomous work clearing",
-        "Ergo grants",
-        "ErgoScript tutorial"
+        "Clearing autonomer Arbeit",
+        "Ergo-Förderprogramme",
+        "ErgoScript-Tutorial"
       ]
     },
     "schema": {
@@ -186,7 +186,7 @@
         },
         {
           "slug": "storage-rent",
-          "title": "Storage Rent",
+          "title": "Speichermiete",
           "description": "Zustandsnachhaltigkeit"
         },
         {
@@ -216,12 +216,12 @@
         },
         {
           "slug": "subblocks",
-          "title": "Subblocks",
+          "title": "Unterblöcke",
           "description": "Schnelle Bestätigungen"
         },
         {
           "slug": "velvet-forks",
-          "title": "Velvet Forks",
+          "title": "Velvet-Forks",
           "description": "Nahtlose Upgrades"
         },
         {
@@ -232,7 +232,7 @@
       ]
     },
     "sdks": {
-      "title": "SDKs &",
+      "title": "SDKs und",
       "titleHighlight": "Bibliotheken",
       "subtitle": "Wählen Sie das SDK für Ihre bevorzugte Sprache",
       "recommended": "Empfohlen",
@@ -277,7 +277,7 @@
           "tag": "Code"
         },
         {
-          "title": "Playbooks",
+          "title": "Praxisleitfäden",
           "description": "Schritt-für-Schritt-Entwicklungsleitfäden",
           "tag": "Leitfäden"
         },
@@ -290,7 +290,7 @@
     },
     "devTools": {
       "title": "Entwickler-",
-      "titleHighlight": "Tools",
+      "titleHighlight": "Werkzeuge",
       "explorer": {
         "title": "Explorer",
         "description": "Transaktionen & Blöcke inspizieren"
@@ -413,24 +413,24 @@
       "description": "Über neue SDKs, ErgoScript-Funktionen und Ökosystem-Entwicklungen informiert werden."
     },
     "agentEconomy": {
-      "badge": "Agent Economy",
-      "title": "Building for autonomous agents?",
-      "description": "Ergo is a strong reference settlement rail for programmable credit, acceptance predicates, and verifiable reserve-style flows — the layer agents need beyond basic payments.",
+      "badge": "Agentenökonomie",
+      "title": "Entwickelst du für autonome Agenten?",
+      "description": "Ergo bietet eine Referenz für die Abwicklung programmierbarer Kredite, für Annahmebedingungen und für überprüfbare Abläufe mit Reservedeckung. Damit erhalten Agenten neben Zahlungen weitere wirtschaftliche Möglichkeiten.",
       "items": [
         {
-          "title": "Agent Economy",
-          "description": "Why Ergo is the base layer for autonomous economic agents: credit, notes, programmable trust.",
-          "tag": "Overview"
+          "title": "Agentenökonomie",
+          "description": "Wie Ergo autonomen Wirtschaftsagenten eine Grundlage für Kredit, Notes und programmierbares Vertrauen bietet.",
+          "tag": "Überblick"
         },
         {
-          "title": "Agent Payments",
-          "description": "Technical architecture: Reserve · Note · Tracker · Predicate — with Fleet SDK code examples.",
-          "tag": "Architecture"
+          "title": "Zahlungen für Agenten",
+          "description": "Die technischen Bausteine Reserve, Note, Tracker und Predicate mit Codebeispielen für das Fleet SDK.",
+          "tag": "Architektur"
         },
         {
-          "title": "Testnet Demos",
-          "description": "Reference flows on Ergo testnet: API call payment, credit system, community reserve.",
-          "tag": "Testnet"
+          "title": "Testnet-Demos",
+          "description": "Referenzabläufe im Ergo-Testnet für die Bezahlung von API-Aufrufen, ein Kreditsystem und eine Gemeinschaftsreserve.",
+          "tag": "Testnetz"
         }
       ]
     }

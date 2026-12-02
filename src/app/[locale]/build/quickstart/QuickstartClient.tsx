@@ -184,6 +184,7 @@ function CodeBlock({ code, language, copiedLabel, copyLabel }: { code: string; l
 }
 
 export function QuickstartClient() {
+  const tr = useTranslations("developerTools.quickstart")
   const t = useTranslations('quickstartPage')
 
   const STEPS = [
@@ -253,7 +254,7 @@ export function QuickstartClient() {
           {/* Quick install */}
           <motion.div variants={fadeUp} className="max-w-xl mx-auto">
             <div className="flex items-center justify-between bg-black/60 border border-white/10 rounded-t-lg px-4 py-2">
-              <span className="text-xs text-gray-500 font-mono">bash</span>
+              <span className="text-xs text-gray-500 font-mono">{tr("bash")}</span>
             </div>
             <pre className="max-w-full overflow-x-auto bg-black/40 border border-t-0 border-white/10 rounded-b-lg px-4 py-3 text-sm font-mono text-orange-300 text-left">
               {STEP_1_CODE}
@@ -278,13 +279,13 @@ export function QuickstartClient() {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                  <h3 className="text-white font-bold text-base">Don&apos;t want to type? Clone the starter repo.</h3>
+                  <h3 className="text-white font-bold text-base">{tr("donAposTWantToTypeCloneThe")}</h3>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-orange-400 bg-orange-500/10 border border-orange-500/30 rounded-full px-2 py-0.5">
-                    10 examples
+                    {tr("10Examples")}
                   </span>
                 </div>
                 <p className="text-neutral-300 text-sm leading-relaxed">
-                  <code className="font-mono text-orange-300 text-xs">accord-protocol</code> ships 10 working examples (LangChain, OpenAI, CrewAI, AutoGen, Python, MCP) plus three SDK packages — TypeScript, Python, and a Model Context Protocol server. Each example is a self-contained, runnable folder.
+                  <code className="font-mono text-orange-300 text-xs">accord-protocol</code> {tr("ships10WorkingExamplesLangChainOpenAICrewAIAutoGen")}
                 </p>
               </div>
             </div>
@@ -294,7 +295,7 @@ export function QuickstartClient() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-mono font-semibold uppercase tracking-wider px-4 py-2.5 rounded-2xl border-2 border-orange-500 hover:border-orange-600 transition-all text-xs whitespace-nowrap"
             >
-              <span>View on GitHub</span>
+              <span>{tr("viewOnGitHub")}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -339,14 +340,14 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="text-[10px] uppercase tracking-widest font-mono text-orange-400">
-                Quickstart progress
+                {tr("quickstartProgress")}
               </span>
               <span className="text-[10px] font-mono text-gray-400">
                 {progress.hydrated ? `${progress.completed} / ${progress.total} done` : "—"}
               </span>
               {progress.hydrated && progress.completed === progress.total && (
                 <span className="text-[10px] uppercase tracking-widest font-mono text-orange-300">
-                  · ready to build
+                  {tr("readyToBuild")}
                 </span>
               )}
             </div>
@@ -366,7 +367,7 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
               className="shrink-0 inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-mono text-gray-400 hover:text-orange-300 px-2 py-1 rounded border border-white/10 hover:border-orange-500/40 transition-colors"
             >
               <RotateCcw className="w-3 h-3" />
-              Reset
+              {tr("reset")}
             </button>
           )}
         </div>
@@ -398,7 +399,7 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
                   <button
                     type="button"
                     onClick={() => progress.toggle(i)}
-                    aria-label={isDone ? "Mark step as not done" : "Mark step as done"}
+                    aria-label={isDone ? tr("markStepAsNotDone") : tr("markStepAsDone")}
                     className={`flex items-center justify-center w-10 h-10 rounded-lg shrink-0 transition-colors ${
                       isDone
                         ? "bg-orange-500/30 border border-orange-400 text-black"
@@ -430,7 +431,7 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
                     }`}
                   >
                     {isDone ? <CheckCircle className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
-                    {isDone ? "Done" : "Mark done"}
+                    {isDone ? tr("done") : tr("markDone")}
                   </button>
                 </div>
                 <CodeBlock code={STEP_CODES[i]} language={STEP_LANGUAGES[i]} copiedLabel={t('copied')} copyLabel={t('copy')} />

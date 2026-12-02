@@ -6,15 +6,15 @@ on:
     paths: ['messages/en/*.json']
   pull_request:
     branches: [main]
-    paths: ['messages/**/*.json', '.github/workflows/lokalise-sync.yml', 'lokalise.config.js', 'scripts/lokalise-cli.js', 'tests/unit/lokalise.test.cjs']
+    paths: ['messages/**/*.json', '.github/workflows/lokalise-sync.yml', 'lokalise.config.js', 'scripts/lokalise-cli.js', 'scripts/lokalise-pr.cjs', 'tests/unit/lokalise.test.cjs']
   workflow_dispatch:
     inputs:
       action:
         description: Action to perform
         required: true
-        default: download
+        default: qa-check
         type: choice
-        options: [download, upload, sync, qa-check]
+        options: [qa-check, status, download, upload, sync, seed-tools]
   schedule:
     - cron: '0 2 * * *'
 
@@ -34,10 +34,37 @@ jobs:
         with:
           node-version: '22'
       - run: npm run i18n:qa
+      - run: npm run i18n:sync -- --dry-run
       - run: node --test tests/unit/lokalise.test.cjs
 
-  upload:
+  status:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'status'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run i18n:status
+        env:
+          LOKALISE_PROJECT_ID: ${{ secrets.LOKALISE_PROJECT_ID }}
+          LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
+
+  seed-tools:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'seed-tools'
     needs: qa
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/lokalise-cli.js seed-tools
+        env:
+          LOKALISE_PROJECT_ID: ${{ secrets.LOKALISE_PROJECT_ID }}
+          LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
+
+  upload:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.action == 'sync' || inputs.action == 'upload'))
     runs-on: ubuntu-latest
     steps:
@@ -51,9 +78,9 @@ jobs:
           LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
 
   download:
-    needs: [qa, upload]
+    needs: upload
     if: >-
-      always() && needs.qa.result == 'success' &&
+      always() && !cancelled() &&
       (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' &&
       (inputs.action == 'download' || (inputs.action == 'sync' && needs.upload.result == 'success'))))
     runs-on: ubuntu-latest
@@ -70,11 +97,8 @@ jobs:
           LOKALISE_PROJECT_ID: ${{ secrets.LOKALISE_PROJECT_ID }}
           LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
       - run: npm run i18n:qa
-      - uses: peter-evans/create-pull-request@v7
-        with:
-          add-paths: messages/*/*.json
-          title: Update reviewed translations from Lokalise
-          commit-message: Update reviewed translations from Lokalise
-          body: Reviewed translations for the website. The workflow checked file structure and placeholders before opening this PR.
-          branch: lokalise/translation-update
-          delete-branch: true
+      - name: Save validated translations and open a pull request
+        run: node scripts/lokalise-pr.cjs
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}

@@ -1,6 +1,7 @@
 // Centralized Metadata Generation for Next.js
 // Single source of truth for all page metadata
 
+import { isDocsPath } from "@/i18n/docs-path"
 import { Metadata } from "next"
 import { siteConfig } from "@/config/site-config"
 import { locales, localeConfig, type Locale } from "@/lib/i18n-seo"
@@ -32,14 +33,24 @@ export function getOgLocale(locale: string): string {
   return OG_LOCALES[locale] || 'en_US'
 }
 
-// These interfaces currently ship their article body and controls in English.
-const englishOnlyRoutes = /^\/(?:legal|agents|jobs)(?:\/|$)|^\/agent-economy\//
+// These tools publish complete translations across the supported locales.
+export const translatedDeveloperRoutes: ReadonlySet<string> = new Set([
+  "/developers", "/build", "/build/playground", "/build/services", "/build/quickstart",
+  "/build/ergo-connect", "/build/agent-payments", "/build/agent-payments/quickstart",
+  "/build/agent-payments/policy-playground", "/build/agent-payments/wallet-agent-runner",
+  "/agents/registry", "/agent-economy/proofs",
+])
+
+function isEnglishOnly(path: string): boolean {
+  if (translatedDeveloperRoutes.has(path)) return false
+  return isDocsPath(path) || /^\/(?:legal|agents|jobs)(?:\/|$)|^\/agent-economy\//.test(path)
+}
 
 /**
  * Generate locale-aware canonical URL
  */
 export function getCanonicalUrl(path: string, locale: string): string {
-  if (locale === 'en' || englishOnlyRoutes.test(path)) {
+  if (locale === 'en' || isEnglishOnly(path)) {
     return `${BASE_URL}${path}`
   }
   return `${BASE_URL}/${locale}${path === "/" ? "" : path}`
@@ -47,7 +58,7 @@ export function getCanonicalUrl(path: string, locale: string): string {
 
 /** Only publish equivalents that render translated content. */
 export function getAlternates(path: string, locale: string, translated: readonly Locale[] = locales) {
-  const available = englishOnlyRoutes.test(path) ? ["en"] as const : translated
+  const available = isEnglishOnly(path) ? ["en"] as const : translated
   const localized = available.some(language => language === locale)
   const canonical = getCanonicalUrl(path, localized ? locale : "en")
   if (!localized || available.length === 1) return { canonical }

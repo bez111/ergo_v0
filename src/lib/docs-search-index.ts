@@ -1,6 +1,7 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { menuData, getLocalizedMenuData } from "@/app/[locale]/docs/menuData";
+import { isDocsPath } from "@/i18n/docs-path";
 import docsMetadata from "./seo/docs-metadata.json";
 import { glossaryTerms } from "@/data/glossary";
 import { playbooks } from "@/data/playbooks";
@@ -194,7 +195,7 @@ export function buildDocsSearchIndex(t?: (key: string) => string, locale = "en")
           parents: parents || [],
           type: contentType,
           tags,
-          language,
+          language: isDocsPath(item.href) ? "en" : language,
           excerpt: item.description,
           occurrences: [],
           totalOccurrences: 0

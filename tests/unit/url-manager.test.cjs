@@ -39,7 +39,7 @@ test("home and documentation canonicals use the public host and the effective lo
   assert.equal(getCanonicalUrl("/", "en"), origin + "/")
   assert.equal(getCanonicalUrl("/", "ru"), origin + "/ru")
   assert.equal(getCanonicalUrl("/docs/introduction", "en"), origin + "/docs/introduction")
-  assert.equal(getCanonicalUrl("/docs/introduction", "ru"), origin + "/ru/docs/introduction")
+  assert.equal(getCanonicalUrl("/docs/introduction", "ru"), origin + "/docs/introduction")
 })
 
 test("an English-only page keeps its English canonical and omits untranslated alternates", () => {
@@ -58,11 +58,13 @@ test("Next.js strips a trailing slash from the blog URL", async () => {
   assert.equal(response.headers.get("location"), origin + "/blog")
 })
 
-test("a legacy documentation redirect preserves the locale and query", () => {
-  const request = new NextRequest(origin + "/ru/docs/developers/anatomy/transactions/chained?ref=guide")
-  const response = proxy(request)
+test("localized documentation bookmarks redirect to English while preserving query parameters", async () => {
+  const url = origin + "/ru/docs/developers/anatomy/transactions/chained.md?ref=guide"
+  const response = await unstable_getResponseFromNextConfig({ nextConfig, url })
   assert.equal(response.status, 308)
-  assert.equal(response.headers.get("location"), origin + "/ru/docs/developers/data-model-apis/composing/chained-transaction?ref=guide")
+  assert.equal(response.headers.get("location"), origin + "/docs/developers/anatomy/transactions/chained?ref=guide")
+  const canonical = proxy(new NextRequest(response.headers.get("location")))
+  assert.equal(canonical.headers.get("location"), origin + "/docs/developers/data-model-apis/composing/chained-transaction?ref=guide")
 })
 
 test("a current document keeps its public URL and forwards its own path to metadata", () => {

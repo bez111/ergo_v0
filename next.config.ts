@@ -425,7 +425,12 @@ const nextConfig: NextConfig = {
 
       // Strip .md extension from old docs URLs
       { source: '/docs/:path*\\.md', destination: '/docs/:path*', permanent: true },
-      { source: '/:locale(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/docs/:path*\\.md', destination: '/:locale/docs/:path*', permanent: true },
+      { source: '/:locale(en|de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/docs/:path*\\.md', destination: '/docs/:path*', permanent: true },
+      // One public URL for English documentation, including static files and old bookmarks.
+      { source: '/:locale(ru|zh-cn|zh-tw|tr|ko-kr|es|pt-br|ja|de|fr|it)/docs/:path*', destination: '/docs/:path*', permanent: true },
+      // The English App Router segment also serves the internal rewrite from /docs.
+      { source: '/en/docs/:path*', destination: '/docs/:path*', permanent: true,
+        missing: [{ type: 'header', key: 'x-ergo-internal-locale-rewrite', value: '1' }] },
 
       // Old use-case URLs without /use-cases/ prefix
       { source: '/use/identity-reputation', destination: '/use/identity', permanent: true },

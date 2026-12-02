@@ -1,3 +1,4 @@
+import { DeveloperPanelMessages } from "@/components/i18n/developer-panel-messages"
 import type { Metadata } from "next"
 import {
   Activity,
@@ -782,7 +783,7 @@ export default async function ErgoWatchPage() {
             </div>
 
             <div className="mt-6">
-              <ErgoWatchLookupPanel />
+              <DeveloperPanelMessages panel="lookup"><ErgoWatchLookupPanel /></DeveloperPanelMessages>
             </div>
           </div>
         </section>

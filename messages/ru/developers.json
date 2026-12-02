@@ -5,37 +5,37 @@
       "developers": "Разработчики"
     },
     "seo": {
-      "title": "Ergo для разработчиков — ErgoScript, SDK, eUTXO-паттерны и API | Build on Ergo",
-      "description": "Создавайте безопасные dApp на Ergo: ErgoScript, eUTXO‑паттерны, SDK (Fleet, AppKit, sigma-rust) и практические ресурсы. Предсказуемые комиссии и опциональная приватность (Sigma).",
+      "title": "Клиринг автономной работы с ErgoScript, квитанциями и паттернами eUTXO — разработчикам Ergo",
+      "description": "Создавайте расчёты за автономную работу на Ergo с Fleet SDK, предикатами ErgoScript, программируемым кредитом, пакетами квитанций и политиками кошелька. Проверяйте доказательства в тестовой сети. Запуск в основной сети зависит от аудита.",
       "keywords": [
-        "Ergo разработчикам",
+        "разработчики Ergo",
         "ErgoScript",
         "eUTXO",
         "смарт-контракты",
+        "разработка на Ergo",
         "Ergo SDK",
         "Fleet SDK",
-        "AppKit",
+        "ergo-agent-pay",
+        "расчёты за автономную работу",
+        "квитанции о расчётах агентов",
+        "платежи агентов",
+        "блокчейн для ИИ-агентов",
+        "блокчейн для автономных агентов",
+        "межмашинные платежи",
+        "SDK для автономных агентов",
+        "предикаты приёмки",
+        "Babel Fees",
+        "программируемый кредит",
+        "межмашинные расчёты",
         "sigma-rust",
-        "разработка блокчейн",
-        "Sigma протоколы",
-        "Ergo API",
-        "dApp разработка",
-        "паттерны Ergo",
-        "гайд по ErgoScript",
-        "agent payments",
-        "AI agent blockchain",
-        "agentic blockchain",
-        "machine-to-machine settlement",
-        "machine-to-machine payments",
-        "sigma-rust",
         "AppKit",
-        "blockchain development",
-        "Sigma protocols",
-        "Ergo API",
-        "dApp development",
+        "разработка блокчейна",
+        "сигма-протоколы",
+        "API Ergo",
+        "разработка dApp",
         "клиринг автономной работы",
-        "Ergo grants",
-        "ErgoScript tutorial"
+        "гранты Ergo",
+        "учебное руководство по ErgoScript"
       ]
     },
     "schema": {
@@ -52,23 +52,23 @@
           "AppKit",
           "sigma-rust"
         ],
-        "proficiencyLevel": "Beginner",
-        "technicalAudience": "Developers, Engineers, Technical Founders",
+        "proficiencyLevel": "Начальный",
+        "technicalAudience": "Разработчики, инженеры и технические основатели проектов",
         "about": [
           {
             "name": "ErgoScript"
           },
           {
-            "name": "eUTXO Model"
+            "name": "Модель eUTXO"
           },
           {
-            "name": "Sigma Protocols"
+            "name": "Сигма-протоколы"
           },
           {
-            "name": "Blockchain Development"
+            "name": "Разработка блокчейна"
           },
           {
-            "name": "Smart Contracts"
+            "name": "Смарт-контракты"
           }
         ]
       },
@@ -191,7 +191,7 @@
         },
         {
           "slug": "privacy-features",
-          "title": "Sigma Protocols",
+          "title": "Сигма-протоколы",
           "description": "Доказывание нулевого знания"
         },
         {
@@ -221,7 +221,7 @@
         },
         {
           "slug": "velvet-forks",
-          "title": "Velvet Forks",
+          "title": "Бархатные форки",
           "description": "Непростые улучшения"
         },
         {
@@ -282,7 +282,7 @@
           "tag": "Руководства"
         },
         {
-          "title": "Glossary",
+          "title": "Глоссарий",
           "description": "Ключевые термины и концепции разъяснены",
           "tag": "Артикул"
         }
@@ -317,7 +317,7 @@
       "rows": [
         {
           "criterion": "Базовая модель",
-          "bitcoin": "ЕТХО",
+          "bitcoin": "UTXO",
           "ethereum": "Аккаунт",
           "ergo": "eUTXO"
         },
@@ -377,8 +377,8 @@
       "titleHighlight": "ЧАВО",
       "items": [
         {
-          "question": "Как начать строительство на Эрго?",
-          "answer": "Начните с изучения основ ErgoScript, установки среды разработки Ergo (Scala/JavaScript SDK), изучения примеров контрактов на GitHub, и присоединяйтесь к разработчику Discord для поддержки. Раздел /learn структурировал пути для новых разработчиков."
+          "question": "С чего начать разработку на Ergo?",
+          "answer": "Изучите основы ErgoScript и настройте среду разработки с SDK для Scala или JavaScript. На GitHub есть примеры контрактов, в Discord можно задать вопрос разработчикам, а в разделе /learn собраны учебные маршруты для начинающих."
         },
         {
           "question": "Какие языки программирования я могу использовать для Ergo?",
@@ -413,24 +413,24 @@
       "description": "Получайте уведомления о новых возможностях SDK, ErgoScript и об изменениях экосистем."
     },
     "agentEconomy": {
-      "badge": "Agent Economy",
-      "title": "Building for autonomous agents?",
-      "description": "Ergo is a strong reference settlement rail for programmable credit, acceptance predicates, and verifiable reserve-style flows — the layer agents need beyond basic payments.",
+      "badge": "Экономика агентов",
+      "title": "Разрабатываете приложения для автономных агентов?",
+      "description": "Ergo даёт агентам основу для расчётов с программируемым кредитом, условиями приёмки и проверяемым резервным обеспечением. Это позволяет им выходить за рамки обычных платежей.",
       "items": [
         {
-          "title": "Agent Economy",
-          "description": "Why Ergo is the base layer for autonomous economic agents: credit, notes, programmable trust.",
-          "tag": "Overview"
+          "title": "Экономика агентов",
+          "description": "Как кредит, ноты и программируемое доверие делают Ergo базовым уровнем для автономных экономических агентов.",
+          "tag": "Обзор"
         },
         {
-          "title": "Agent Payments",
-          "description": "Technical architecture: Reserve · Note · Tracker · Predicate — with Fleet SDK code examples.",
-          "tag": "Architecture"
+          "title": "Платежи агентов",
+          "description": "Устройство Reserve, Note, Tracker и Predicate с примерами кода на Fleet SDK.",
+          "tag": "Архитектура"
         },
         {
-          "title": "Testnet Demos",
-          "description": "Reference flows on Ergo testnet: API call payment, credit system, community reserve.",
-          "tag": "Testnet"
+          "title": "Демо в тестовой сети",
+          "description": "Примеры в тестовой сети Ergo: оплата вызова API, кредитная система и резерв сообщества.",
+          "tag": "Тестовая сеть"
         }
       ]
     }

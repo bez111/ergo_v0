@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { ChevronDown, Menu, Wallet, X } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Link, usePathname } from "@/i18n/navigation"
 import { isNavigationPath, mainNavItems } from "@/lib/navigation-data"
 import { cn } from "@/lib/utils"
@@ -15,6 +15,7 @@ export function MobileNav() {
   const trigger = useRef<HTMLButtonElement>(null)
   const drawer = useRef<HTMLDialogElement>(null)
   const pathname = usePathname()
+  const locale = useLocale()
   const t = useTranslations("navigation")
   const close = () => drawer.current?.close()
 
@@ -75,7 +76,7 @@ export function MobileNav() {
           ) : (
             <div key={item.label} className="border-b border-white/10">
               <Link href={item.href} onClick={close} aria-current={pathname === item.href ? "page" : undefined}
-                className={cn(row, isNavigationPath(pathname, item.href) && "text-orange-300")}>{t("menu." + item.label)}</Link>
+                className={cn(row, isNavigationPath(pathname, item.href) && "text-orange-300")}>{t("menu." + item.label)}{item.href === "/docs" && locale !== "en" && <span lang="en" className="ml-1 text-xs text-neutral-400">EN</span>}</Link>
             </div>
           ))}
         </nav>

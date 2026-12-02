@@ -1,5 +1,6 @@
 import docs from "@/lib/seo/docs-metadata.json"
 import { NextResponse } from 'next/server'
+import { translatedDeveloperRoutes } from '@/lib/seo/metadata'
 import { generateCanonicalSitemap, sitemapHeaders, filterIndexablePages } from '@/lib/sitemap-utils'
 
 export async function GET() {
@@ -92,7 +93,7 @@ export async function GET() {
     { url: '/legal/security', priority: 0.4, changefreq: 'yearly' as const },
   ]
 
-  const sitemap = generateCanonicalSitemap(filterIndexablePages(staticPages))
+  const sitemap = generateCanonicalSitemap(filterIndexablePages(staticPages), translatedDeveloperRoutes)
 
   return new NextResponse(sitemap, { headers: sitemapHeaders })
 }

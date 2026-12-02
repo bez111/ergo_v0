@@ -8,7 +8,9 @@
       "titleEnd": "ökonomische Agenten.",
       "description": "Autonome Agenten brauchen mehr als Zahlungen. Sie brauchen Kredit, programmierbare Annahmeregeln und überprüfbare Abwicklung — alles ohne zentrale Gegenpartei. Ergo ist eine der wenigen Settlement-Schichten mit den dafür nötigen Protokoll-Primitiven.",
       "ctaArchitecture": "Architektur ansehen",
-      "ctaDemos": "Demos ansehen"
+      "ctaDemos": "Demos ansehen",
+      "liveHub": "Live-Übersicht",
+      "openLiveHub": "Live-Übersicht öffnen"
     },
     "problem": {
       "sectionLabel": "Das Problem",
@@ -34,22 +36,22 @@
       }
     ],
     "creditUnlock": {
-      "sectionLabel": "The Unlock",
-      "heading": "Verifiable workflows are table stakes. Programmable credit is the unlock.",
-      "description": "A verifiable workflow proves that work happened. Programmable credit lets agents coordinate future work before final settlement: sub-agent budgets, task-conditioned Notes, reserve-backed claims, expiry rules and policy-constrained spending.",
-      "formula": "Payments move value. Verification proves work. Credit creates economic agency.",
+      "sectionLabel": "Was Kredit ermöglicht",
+      "heading": "Überprüfbare Abläufe sind die Grundlage. Programmierbarer Kredit eröffnet neue Möglichkeiten.",
+      "description": "Ein überprüfbarer Ablauf belegt die geleistete Arbeit. Mit programmierbarem Kredit können Agenten künftige Arbeit schon vor der endgültigen Abrechnung koordinieren: mit Budgets für Unteragenten, aufgabenabhängigen Notes, reservegedeckten Ansprüchen, Ablaufregeln und Ausgabenlimits.",
+      "formula": "Zahlungen übertragen Wert. Verifikation belegt die Arbeit. Kredit gibt Agenten wirtschaftlichen Handlungsspielraum.",
       "items": [
         {
-          "title": "Payments",
-          "body": "Agents pay for API calls, compute, data and tools without forcing every decision back through a human checkout."
+          "title": "Zahlungen",
+          "body": "Agenten bezahlen API-Aufrufe, Rechenleistung, Daten und Werkzeuge, ohne dass ein Mensch jeden Zahlungsvorgang einzeln ausführen muss."
         },
         {
-          "title": "Verification",
-          "body": "Receipts, task hashes and acceptance predicates define whether the agreed work actually happened."
+          "title": "Überprüfung",
+          "body": "Belege, Aufgaben-Hashes und Annahmebedingungen machen überprüfbar, ob die vereinbarte Arbeit tatsächlich geleistet wurde."
         },
         {
-          "title": "Credit",
-          "body": "Bounded, redeemable Notes let agents coordinate work now and settle later under explicit rules."
+          "title": "Kredit",
+          "body": "Mit begrenzten, einlösbaren Notes können Agenten Arbeit jetzt koordinieren und später nach klaren Regeln abrechnen."
         }
       ]
     },

@@ -8,7 +8,9 @@
       "titleEnd": "económicos autónomos.",
       "description": "Los agentes autónomos necesitan más que pagos. Necesitan crédito, reglas de aceptación programables y liquidación verificable — todo sin contraparte central. Ergo es una de las pocas capas de liquidación con las primitivas a nivel de protocolo necesarias para esto.",
       "ctaArchitecture": "Ver la arquitectura",
-      "ctaDemos": "Ver demos"
+      "ctaDemos": "Ver demos",
+      "liveHub": "Panel en directo",
+      "openLiveHub": "Abrir el panel en directo"
     },
     "problem": {
       "sectionLabel": "El problema",
@@ -34,22 +36,22 @@
       }
     ],
     "creditUnlock": {
-      "sectionLabel": "The Unlock",
-      "heading": "Verifiable workflows are table stakes. Programmable credit is the unlock.",
-      "description": "A verifiable workflow proves that work happened. Programmable credit lets agents coordinate future work before final settlement: sub-agent budgets, task-conditioned Notes, reserve-backed claims, expiry rules and policy-constrained spending.",
-      "formula": "Payments move value. Verification proves work. Credit creates economic agency.",
+      "sectionLabel": "Qué permite el crédito",
+      "heading": "Los flujos verificables son el punto de partida. El crédito programable amplía las posibilidades.",
+      "description": "Un flujo verificable demuestra que se hizo el trabajo. El crédito programable permite a los agentes coordinar tareas futuras antes de la liquidación final mediante presupuestos para subagentes, Notes condicionadas a la tarea, derechos respaldados por reservas, vencimientos y límites de gasto.",
+      "formula": "Los pagos transfieren valor. La verificación acredita el trabajo. El crédito da autonomía económica.",
       "items": [
         {
-          "title": "Payments",
-          "body": "Agents pay for API calls, compute, data and tools without forcing every decision back through a human checkout."
+          "title": "Pagos",
+          "body": "Los agentes pagan llamadas a una API, cómputo, datos y herramientas sin que una persona tenga que tramitar cada pago."
         },
         {
-          "title": "Verification",
-          "body": "Receipts, task hashes and acceptance predicates define whether the agreed work actually happened."
+          "title": "Verificación",
+          "body": "Los comprobantes, los hashes de las tareas y los predicados de aceptación permiten verificar si se realizó el trabajo acordado."
         },
         {
-          "title": "Credit",
-          "body": "Bounded, redeemable Notes let agents coordinate work now and settle later under explicit rules."
+          "title": "Crédito",
+          "body": "Las Notes con límites y condiciones de canje permiten coordinar el trabajo ahora y liquidarlo más adelante según reglas explícitas."
         }
       ]
     },

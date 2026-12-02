@@ -1,5 +1,7 @@
 "use client"
 
+import { useLocale, useTranslations } from "next-intl"
+
 import { useEffect, useMemo, useState } from "react"
 import NextLink from "next/link"
 import {
@@ -29,7 +31,7 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { devServiceCategories, devServices, stateLabel, type DevServiceCategory, type DevServiceState } from "@/lib/dev-services/catalog"
+import { devServiceCategories, devServices, type DevServiceCategory, type DevServiceState } from "@/lib/dev-services/catalog"
 import { cn } from "@/lib/utils"
 
 type ToolAction = "hash" | "address" | "box" | "tx" | "receipt"
@@ -63,10 +65,7 @@ interface ServiceIndex {
 const RECEIPT_EXAMPLE = "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
 const PUBLIC_TESTNET_FAUCET_URL = "https://testnet.ergofaucet.org/"
 
-const categories = Object.entries(devServiceCategories) as Array<[
-  DevServiceCategory,
-  { label: string; description: string },
-]>
+const categories = Object.keys(devServiceCategories) as DevServiceCategory[]
 
 const stateStyles: Record<DevServiceState, string> = {
   live: "border-orange-400/35 bg-orange-500/10 text-orange-100",
@@ -79,31 +78,31 @@ const toolExamples: Record<ToolAction, { label: string; icon: typeof Hash; place
   hash: {
     label: "Blake2b-256",
     icon: Hash,
-    placeholder: "Text or hex bytes",
+    placeholder: "textOrHexBytes",
     input: "Sage task acceptance hash",
   },
   address: {
-    label: "Address",
+    label: "address",
     icon: Fingerprint,
-    placeholder: "Ergo address",
+    placeholder: "ergoAddress",
     input: "",
   },
   box: {
-    label: "Box",
+    label: "box",
     icon: Boxes,
-    placeholder: "64-char box id",
+    placeholder: "64CharBoxId",
     input: "",
   },
   tx: {
-    label: "Transaction",
+    label: "transaction",
     icon: Search,
-    placeholder: "64-char transaction id",
+    placeholder: "64CharTransactionId",
     input: "",
   },
   receipt: {
-    label: "Receipt",
+    label: "receipt",
     icon: ReceiptText,
-    placeholder: "Sage receipt id",
+    placeholder: "sageReceiptId",
     input: RECEIPT_EXAMPLE,
   },
 }
@@ -113,6 +112,8 @@ export function DevServicesClient({
 }: {
   initialIndex?: ServiceIndex | null
 }) {
+  const tr = useTranslations("developerTools.services")
+  const locale = useLocale()
   const [index, setIndex] = useState<ServiceIndex | null>(initialIndex)
   const [indexError, setIndexError] = useState<string | null>(null)
   const [selectedCategory, setSelectedCategory] = useState<DevServiceCategory>("inspect")
@@ -135,14 +136,14 @@ export function DevServicesClient({
       try {
         const res = await fetch("/api/dev/services", { cache: "no-store" })
         const body = await res.json() as ServiceIndex
-        if (!res.ok || body.ok !== true) throw new Error(`service index ${res.status}`)
+        if (!res.ok || body.ok !== true) throw new Error(tr("serviceError", { status: res.status }))
         if (!cancelled) {
           setIndex(body)
           setIndexError(null)
         }
       } catch (error) {
         if (!cancelled) {
-          setIndexError(error instanceof Error ? error.message : "service index unavailable")
+          setIndexError(error instanceof Error ? error.message : tr("serviceIndexUnavailable"))
         }
       }
     }
@@ -153,7 +154,7 @@ export function DevServicesClient({
       cancelled = true
       clearInterval(id)
     }
-  }, [])
+  }, [tr])
 
   const visibleServices = useMemo(
     () => devServices.filter((service) => service.category === selectedCategory),
@@ -182,10 +183,14 @@ export function DevServicesClient({
         }),
       })
       const body = await res.json()
-      if (!res.ok || body.ok === false) throw new Error(body.error ?? `tool ${res.status}`)
+      if (!res.ok || body.ok === false) {
+        const detail = typeof body.error === "string" ? body.error : ""
+        const key = "apiErrors." + detail.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "")
+        throw new Error(detail && tr.has(key) ? tr(key) : detail || tr("toolError", { status: res.status }))
+      }
       setToolResult(body)
     } catch (error) {
-      setToolError(error instanceof Error ? error.message : "tool failed")
+      setToolError(error instanceof TypeError ? tr("networkError") : error instanceof Error ? error.message : tr("toolFailed"))
       setToolResult(null)
     } finally {
       setToolBusy(false)
@@ -200,10 +205,10 @@ export function DevServicesClient({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ address: faucetAddress }),
       })
-      const body = await readJsonResponse(res, "faucet")
+      const body = await readJsonResponse(res, tr("faucetName"), tr)
       setFaucetResult(body)
     } catch (error) {
-      setFaucetResult({ ok: false, error: error instanceof Error ? error.message : "faucet request failed" })
+      setFaucetResult({ ok: false, error: error instanceof Error ? error.message : tr("faucetRequestFailed") })
     } finally {
       setFaucetBusy(false)
     }
@@ -219,8 +224,10 @@ export function DevServicesClient({
   const faucetEnabled = index?.faucet.enabled === true
   const faucetFallbackUrl = index?.faucet.fallback_url ?? PUBLIC_TESTNET_FAUCET_URL
   const faucetReason =
-    index?.faucet.reason ??
-    "Internal payouts require a dedicated faucet backend and anti-abuse gate before they can be enabled."
+    index?.faucet.reason === "Set a dedicated faucet backend/wallet and anti-abuse gate before enabling payouts."
+      ? tr("faucetBackend")
+      : index?.faucet.reason ??
+    tr("internalPayoutsRequireADedicatedFaucetBackendAnd")
 
   return (
     <BackgroundWrapper>
@@ -229,8 +236,8 @@ export function DevServicesClient({
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Build", href: "/build" },
-                { name: "Developer Services", href: "/build/services" },
+                { name: tr("build"), href: "/build" },
+                { name: tr("developerServices"), href: "/build/services" },
               ]}
               className="mb-8 opacity-70"
             />
@@ -240,17 +247,17 @@ export function DevServicesClient({
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <Wrench className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Developer workbench
+                    {tr("developerWorkbench")}
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-                  Fast Ergo services for builders, agents, and support.
+                  {tr("fastErgoServicesForBuildersAgentsAndSupport")}
                 </h1>
                 <div className="mt-6 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
-                  <Metric label="Live" value={index ? String(index.counts.live) : "..."} />
-                  <Metric label="Machine" value={index ? String(index.counts.machine_readable) : "..."} />
-                  <Metric label="Guarded" value={index ? String(index.counts.guarded) : "..."} />
-                  <Metric label="Total" value={index ? String(index.counts.total) : String(devServices.length)} />
+                  <Metric label={tr("live")} value={index ? String(index.counts.live) : "..."} />
+                  <Metric label={tr("machine")} value={index ? String(index.counts.machine_readable) : "..."} />
+                  <Metric label={tr("guarded")} value={index ? String(index.counts.guarded) : "..."} />
+                  <Metric label={tr("total")} value={index ? String(index.counts.total) : String(devServices.length)} />
                 </div>
               </div>
 
@@ -258,33 +265,33 @@ export function DevServicesClient({
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                      Service index
+                      {tr("serviceIndex")}
                     </div>
                     <div className="mt-1 text-lg font-semibold text-white">
                       /api/dev/services
                     </div>
                     <div className="mt-2 text-sm leading-relaxed text-neutral-400">
-                      {indexError ? indexError : index ? `Updated ${new Date(index.generated_at).toLocaleTimeString()}` : "Loading probes"}
+                      {indexError ? indexError : index ? tr("updated", { time: new Date(index.generated_at).toLocaleTimeString(locale) }) : tr("loadingProbes")}
                     </div>
                   </div>
                   <NextLink
                     href="/api/dev/services"
                     className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-orange-500/30 bg-orange-500/10 text-orange-200 transition hover:bg-orange-500/20"
-                    aria-label="Open service index JSON"
+                    aria-label={tr("openServiceIndexJSON")}
                   >
                     <ExternalLink className="h-4 w-4" />
                   </NextLink>
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-2">
-                  <ProbeBadge label="Site" probe={index?.probes.site_health} />
-                  <ProbeBadge label="Agent" probe={index?.probes.agent_live} />
-                  <ProbeBadge label="Launch" probe={index?.probes.agent_launch_kit} />
-                  <ProbeBadge label="Policy" probe={index?.probes.wallet_agent_policy} />
-                  <ProbeBadge label="Runner" probe={index?.probes.wallet_agent_reference_flow} />
+                  <ProbeBadge label={tr("site")} probe={index?.probes.site_health} />
+                  <ProbeBadge label={tr("agent")} probe={index?.probes.agent_live} />
+                  <ProbeBadge label={tr("launch")} probe={index?.probes.agent_launch_kit} />
+                  <ProbeBadge label={tr("policy")} probe={index?.probes.wallet_agent_policy} />
+                  <ProbeBadge label={tr("runner")} probe={index?.probes.wallet_agent_reference_flow} />
                   <ProbeBadge label="MCP" probe={index?.probes.mcp_health} />
                   <ProbeBadge label="Blob" probe={index?.probes.receipt_storage} />
                   <ProbeBadge label="Accord" probe={index?.probes.sage_accord} />
-                  <ProbeBadge label="Lab" probe={index?.probes.wallet_agent_policy_playground} />
+                  <ProbeBadge label={tr("lab")} probe={index?.probes.wallet_agent_policy_playground} />
                 </div>
               </div>
             </div>
@@ -296,10 +303,10 @@ export function DevServicesClient({
             <aside className="space-y-4">
               <div className="rounded-lg border border-white/10 bg-black/70 p-3">
                 <div className="mb-3 px-2 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                  Service lanes
+                  {tr("serviceLanes")}
                 </div>
                 <div className="grid gap-2">
-                  {categories.map(([id, category]) => (
+                  {categories.map((id) => (
                     <button
                       key={id}
                       type="button"
@@ -312,9 +319,9 @@ export function DevServicesClient({
                       )}
                     >
                       <span>
-                        <span className="block text-sm font-semibold">{category.label}</span>
+                        <span className="block text-sm font-semibold">{tr(`categories.${id}.label`)}</span>
                         <span className="mt-1 block text-xs leading-relaxed text-neutral-500">
-                          {category.description}
+                          {tr(`categories.${id}.description`)}
                         </span>
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0 text-orange-300" />
@@ -327,15 +334,15 @@ export function DevServicesClient({
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <Droplets className="h-4 w-4 text-yellow-200" />
-                    <h2 className="text-sm font-semibold text-white">Testnet Faucet</h2>
+                    <h2 className="text-sm font-semibold text-white">{tr("testnetFaucet")}</h2>
                   </div>
                   <StatusPill state={faucetEnabled ? "live" : "guarded"} />
                 </div>
                 {!faucetEnabled ? (
                   <div className="mt-4 rounded-md border border-yellow-500/25 bg-black/55 p-3 text-sm leading-relaxed text-yellow-50/85">
-                    <div className="font-semibold text-yellow-100">Internal payouts are guarded.</div>
+                    <div className="font-semibold text-yellow-100">{tr("internalPayoutsAreGuarded")}</div>
                     <p className="mt-1 text-yellow-50/70">
-                      {faucetReason} Use the public Ergo testnet faucet while this site keeps payout signing outside the web runtime.
+                      {faucetReason} {tr("useThePublicErgoTestnetFaucetWhileThis")}
                     </p>
                     <a
                       href={faucetFallbackUrl}
@@ -343,15 +350,16 @@ export function DevServicesClient({
                       rel="noreferrer"
                       className="mt-3 inline-flex items-center gap-2 rounded-md border border-yellow-500/30 bg-yellow-500/10 px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-yellow-100 transition hover:bg-yellow-500/20"
                     >
-                      Open public faucet <ExternalLink className="h-3.5 w-3.5" />
+                      {tr("openPublicFaucet")} <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
                 ) : null}
                 <div className="mt-4 space-y-3">
                   <Input
+                    aria-label={tr("faucetAddressLabel")}
                     value={faucetAddress}
                     onChange={(event) => setFaucetAddress(event.target.value)}
-                    placeholder="Testnet address"
+                    placeholder={tr("testnetAddress")}
                     className="border-yellow-500/25 bg-black/55 font-mono text-sm"
                     disabled={!faucetEnabled}
                   />
@@ -362,12 +370,12 @@ export function DevServicesClient({
                     className="w-full bg-yellow-500 text-black hover:bg-yellow-400"
                   >
                     {faucetBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                    {faucetEnabled ? "Request test ERG" : "Payouts guarded"}
+                    {faucetEnabled ? tr("requestTestERG") : tr("payoutsGuarded")}
                   </Button>
                 </div>
                 {faucetResult ? (
                   <ResultBlock
-                    title="faucet response"
+                    title={tr("faucetResponse")}
                     value={faucetResult}
                     onCopy={() => copyJson(faucetResult, "faucet")}
                     copied={copied === "faucet"}
@@ -377,7 +385,7 @@ export function DevServicesClient({
             </aside>
 
             <div className="space-y-6">
-              <section className="grid gap-3 md:grid-cols-2" aria-label="Developer services">
+              <section className="grid gap-3 md:grid-cols-2" aria-label={tr("developerServicesCaption")}>
                 {visibleServices.map((service) => {
                   const Icon = service.icon
                   const external = service.href.startsWith("http")
@@ -389,16 +397,16 @@ export function DevServicesClient({
                         </div>
                         <StatusPill state={service.state} />
                       </div>
-                      <h3 className="mt-5 text-lg font-semibold text-white">{service.title}</h3>
+                      <h3 className="mt-5 text-lg font-semibold text-white">{tr(`catalog.${service.id}.title`)}</h3>
                       <p className="mt-2 min-h-[48px] text-sm leading-relaxed text-neutral-400">
-                        {service.summary}
+                        {tr(`catalog.${service.id}.summary`)}
                       </p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <Chip icon={service.machineReadable ? Bot : Gauge} label={service.machineReadable ? "JSON" : "UI"} />
-                        <Chip icon={Radio} label={service.latency} />
+                        <Chip icon={Radio} label={tr(`latency.${service.latency}`)} />
                       </div>
                       <div className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-orange-300">
-                        Open
+                        {tr("open")}
                         {external ? <ExternalLink className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />}
                       </div>
                     </div>
@@ -424,7 +432,7 @@ export function DevServicesClient({
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                      API workbench
+                      {tr("aPIWorkbench")}
                     </div>
                     <h2 className="mt-1 text-2xl font-bold text-white">/api/dev/tools</h2>
                   </div>
@@ -432,7 +440,7 @@ export function DevServicesClient({
                     href="/api/dev/tools"
                     className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-neutral-300 transition hover:border-orange-500/35 hover:text-orange-200"
                   >
-                    Examples <ExternalLink className="h-3.5 w-3.5" />
+                    {tr("examples")} <ExternalLink className="h-3.5 w-3.5" />
                   </NextLink>
                 </div>
 
@@ -454,7 +462,7 @@ export function DevServicesClient({
                         >
                           <span className="flex items-center gap-3">
                             <Icon className="h-4 w-4 text-orange-300" />
-                            <span className="text-sm font-semibold">{toolExamples[action].label}</span>
+                            <span className="text-sm font-semibold">{action === "hash" ? toolExamples[action].label : tr(toolExamples[action].label)}</span>
                           </span>
                           <ArrowRight className="h-4 w-4 text-neutral-500" />
                         </button>
@@ -465,14 +473,15 @@ export function DevServicesClient({
                   <div className="rounded-lg border border-white/10 bg-white/[0.025] p-4">
                     <div className="flex items-center gap-2">
                       <ToolIcon className="h-4 w-4 text-orange-300" />
-                      <h3 className="text-sm font-semibold text-white">{toolExamples[toolAction].label}</h3>
+                      <h3 className="text-sm font-semibold text-white">{toolAction === "hash" ? toolExamples[toolAction].label : tr(toolExamples[toolAction].label)}</h3>
                     </div>
 
                     <div className="mt-4 grid gap-3">
                       <textarea
                         value={toolInput}
                         onChange={(event) => setToolInput(event.target.value)}
-                        placeholder={toolExamples[toolAction].placeholder}
+                        aria-label={tr("inputLabel")}
+                        placeholder={tr(toolExamples[toolAction].placeholder)}
                         rows={toolAction === "hash" ? 5 : 2}
                         className="min-h-[88px] w-full resize-y rounded-md border border-white/10 bg-black/65 px-3 py-3 font-mono text-sm leading-relaxed text-white placeholder:text-neutral-600 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/35"
                       />
@@ -493,8 +502,8 @@ export function DevServicesClient({
                             <Segmented
                               value={network}
                               options={[
-                                ["testnet", "Testnet"],
-                                ["mainnet", "Mainnet"],
+                                ["testnet", tr("testnet")],
+                                ["mainnet", tr("mainnet")],
                               ]}
                               onChange={(value) => setNetwork(value as ErgoNetwork)}
                             />
@@ -508,7 +517,7 @@ export function DevServicesClient({
                           className="bg-orange-500 text-black hover:bg-orange-400"
                         >
                           {toolBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCcw className="h-4 w-4" />}
-                          Run
+                          {tr("run")}
                         </Button>
                       </div>
                     </div>
@@ -522,7 +531,7 @@ export function DevServicesClient({
 
                     {toolResult ? (
                       <ResultBlock
-                        title="tool response"
+                        title={tr("toolResponse")}
                         value={toolResult}
                         onCopy={() => copyJson(toolResult, "tool")}
                         copied={copied === "tool"}
@@ -539,13 +548,13 @@ export function DevServicesClient({
   )
 }
 
-async function readJsonResponse(res: Response, label: string): Promise<unknown> {
+async function readJsonResponse(res: Response, label: string, tr: ReturnType<typeof useTranslations>): Promise<unknown> {
   const text = await res.text()
   if (!text) {
     return {
       ok: false,
       status: res.status,
-      error: `${label} returned an empty response`,
+      error: tr("emptyResponse", { name: label }),
     }
   }
   try {
@@ -554,7 +563,7 @@ async function readJsonResponse(res: Response, label: string): Promise<unknown> 
     return {
       ok: false,
       status: res.status,
-      error: `${label} returned non-JSON response`,
+      error: tr("invalidResponse", { name: label }),
       raw: text.slice(0, 1_000),
     }
   }
@@ -570,6 +579,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 }
 
 function ProbeBadge({ label, probe }: { label: string; probe?: Probe }) {
+  const tr = useTranslations("developerTools.services")
   const ok = probe?.ok === true
   return (
     <div className={cn(
@@ -585,13 +595,14 @@ function ProbeBadge({ label, probe }: { label: string; probe?: Probe }) {
         <span className="text-xs font-semibold text-white">{label}</span>
       </div>
       <div className="mt-1 font-mono text-[10px] text-neutral-500">
-        {probe ? `${probe.status ?? "ERR"} / ${probe.ms}ms` : "pending"}
+        {probe ? `${probe.status ?? "ERR"} / ${probe.ms}ms` : tr("pending")}
       </div>
     </div>
   )
 }
 
 function StatusPill({ state }: { state: DevServiceState }) {
+  const tr = useTranslations("developerTools.services")
   const Icon = state === "live" ? CheckCircle2 : state === "guarded" ? ShieldCheck : ServerCog
   return (
     <span className={cn(
@@ -599,7 +610,7 @@ function StatusPill({ state }: { state: DevServiceState }) {
       stateStyles[state],
     )}>
       <Icon className="h-3 w-3" />
-      {stateLabel(state)}
+      {tr(`states.${state}`)}
     </span>
   )
 }
@@ -652,6 +663,7 @@ function ResultBlock({
   onCopy: () => void
   copied: boolean
 }) {
+  const tr = useTranslations("developerTools.services")
   return (
     <div className="mt-4 rounded-md border border-white/10 bg-black/75">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2">
@@ -662,7 +674,7 @@ function ResultBlock({
           className="inline-flex items-center gap-1.5 rounded border border-white/10 px-2 py-1 text-xs text-neutral-300 transition hover:border-orange-500/35 hover:text-orange-200"
         >
           <Copy className="h-3.5 w-3.5" />
-          {copied ? "Copied" : "Copy"}
+          {copied ? tr("copied") : tr("copy")}
         </button>
       </div>
       <pre className="max-h-[420px] overflow-auto p-3 text-xs leading-relaxed text-neutral-300">

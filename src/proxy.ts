@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { isDocsPath } from './i18n/docs-path';
 import { docsPathHeader, routing } from './i18n/routing';
 import docsAliases from './config/legacy-docs-redirects.json';
 import routeAliases from './config/legacy-route-redirects.json';
@@ -36,7 +37,7 @@ export function proxy(request: NextRequest) {
     }
     return NextResponse.next();
   }
-  if (routePath === '/docs' || routePath.startsWith('/docs/')) {
+  if (isDocsPath(routePath)) {
     // All rendering branches forward request.headers. Set this from the URL on
     // each pass, including the internal /en rewrite, before next-intl sees it.
     request.headers.set(docsPathHeader, routePath);
@@ -139,7 +140,7 @@ function getLegacyRedirectPath(pathname: string): string | null {
   const target = legacyRouteRedirects.get(route) ?? legacyDocsRedirects.get(route);
 
   if (!target) return null;
-  return locale && target.startsWith('/') ? `/${locale}${target}` : target;
+  return locale && target.startsWith('/') && !isDocsPath(target) ? `/${locale}${target}` : target;
 }
 
 function normalizePathname(pathname: string): string {

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 
 import { useMemo, useRef, useState } from "react"
 import {
@@ -38,13 +39,11 @@ interface VerifyResponse {
   error?: string
 }
 
-const DEMO_QUESTION =
-  "/deep explain how Accord receipts prove paid AI work on Ergo"
-
 export function SageWidgetLiveDemo() {
+  const t = useTranslations("developerTools.widget")
   const { sendEvent } = useAnalytics()
   const countedReceipts = useRef(new Set<string>())
-  const [question, setQuestion] = useState(DEMO_QUESTION)
+  const [question, setQuestion] = useState(() => t("sample"))
   const [noteBoxId, setNoteBoxId] = useState("")
   const [quote, setQuote] = useState<QuoteResponse | null>(null)
   const [verify, setVerify] = useState<VerifyResponse | null>(null)
@@ -55,6 +54,11 @@ export function SageWidgetLiveDemo() {
   const canVerify = useMemo(() => {
     return Boolean(quote?.quote && /^[0-9a-f]{64}$/i.test(noteBoxId.trim()))
   }, [noteBoxId, quote?.quote])
+
+  function reportError(key: "quoteError" | "verifyError" | "chatError" | "copyError", cause?: unknown) {
+    const detail = cause instanceof Error ? cause.message : ""
+    setError([t(key), detail].filter(Boolean).join(" "))
+  }
 
   async function requestQuote() {
     setBusy("quote")
@@ -74,14 +78,14 @@ export function SageWidgetLiveDemo() {
         body: JSON.stringify({ question }),
       })
       const body = (await response.json()) as QuoteResponse
-      if (!response.ok) throw new Error(body.error ?? `quote failed (${response.status})`)
+      if (!response.ok) throw new Error(body.error ?? t("httpStatus", { status: response.status }))
       if (body.quote) await saveBuyerQuote(question, body.quote)
       setQuote(body)
       if (!body.premium) {
         await streamChat()
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not request quote")
+      reportError("quoteError", err)
     } finally {
       setBusy(null)
     }
@@ -105,7 +109,7 @@ export function SageWidgetLiveDemo() {
         }),
       })
       const body = (await response.json()) as VerifyResponse
-      if (!response.ok) throw new Error(body.error ?? `verify failed (${response.status})`)
+      if (!response.ok) throw new Error(body.error ?? t("httpStatus", { status: response.status }))
       setVerify(body)
       if (body.ok && body.receiptId && !countedReceipts.current.has(body.receiptId)) {
         countedReceipts.current.add(body.receiptId)
@@ -115,7 +119,7 @@ export function SageWidgetLiveDemo() {
         await streamChat(body.paymentToken)
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not verify Note")
+      reportError("verifyError", err)
     } finally {
       setBusy(null)
     }
@@ -137,8 +141,8 @@ export function SageWidgetLiveDemo() {
       })
 
       if (!response.ok || !response.body) {
-        const text = await response.text()
-        throw new Error(text || `chat failed (${response.status})`)
+        const body = await response.json().catch(() => null)
+        throw new Error(typeof body?.error === "string" ? body.error : t("httpStatus", { status: response.status }))
       }
 
       const reader = response.body.getReader()
@@ -157,11 +161,11 @@ export function SageWidgetLiveDemo() {
           if (!dataLine) continue
           const data = JSON.parse(dataLine.slice(6)) as { text?: string; message?: string }
           if (data.text) setAnswer((current) => current + data.text)
-          if (data.message) setError(data.message)
+          if (data.message) reportError("chatError", new Error(data.message))
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not stream Sage answer")
+      reportError("chatError", err)
     } finally {
       setBusy(null)
     }
@@ -170,7 +174,11 @@ export function SageWidgetLiveDemo() {
   async function copyQuote() {
     if (!quote?.quote) return
     const { receiverAddress, reserveBoxId, deadline, price, taskHash } = quote.quote
-    await navigator.clipboard.writeText(JSON.stringify({ receiverAddress, reserveBoxId, deadline, price, taskHash }, null, 2))
+    try {
+      await navigator.clipboard.writeText(JSON.stringify({ receiverAddress, reserveBoxId, deadline, price, taskHash }, null, 2))
+    } catch (err) {
+      reportError("copyError", err)
+    }
   }
 
   return (
@@ -180,21 +188,18 @@ export function SageWidgetLiveDemo() {
           <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
             <MessageSquareText className="h-3.5 w-3.5 text-orange-300" />
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300">
-              Live host demo
+              {t("eyebrow")}
             </span>
           </div>
           <h2 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
-            Try the exact embed flow without hiding the wallet step.
+            {t("title")}
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-neutral-400">
-            This demo calls the production Sage APIs directly. The host app asks
-            for a quote, the user creates a testnet Note elsewhere, then the
-            host verifies the Note and receives a receipt link. The widget never
-            signs funds.
+            {t("description")}
           </p>
         </div>
         <div className="rounded-md border border-red-500/25 bg-red-500/[0.06] px-3 py-2 text-xs leading-relaxed text-red-100">
-          Testnet only. Mainnet stays audit-gated.
+          {t("network")}
         </div>
       </div>
 
@@ -202,7 +207,7 @@ export function SageWidgetLiveDemo() {
         <div className="space-y-4">
           <label className="block">
             <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-              Question
+              {t("question")}
             </span>
             <textarea
               value={question}
@@ -213,9 +218,8 @@ export function SageWidgetLiveDemo() {
           </label>
 
           <p className="text-sm leading-relaxed text-neutral-400">
-            Anthropic processes your question to generate an answer. Paying publishes the amount, wallet activity,
-            Note and transaction IDs, and a task commitment on Ergo testnet. Keep personal details and private keys out of chat.{" "}
-            <Link href="/legal/privacy#sage" className="underline">Privacy policy</Link>
+            {t("privacyNotice")}{" "}
+            <Link href="/legal/privacy#sage" className="underline">{t("privacy")}</Link>
           </p>
           <div className="flex flex-wrap gap-3">
             <button
@@ -225,7 +229,7 @@ export function SageWidgetLiveDemo() {
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-orange-500 px-4 font-mono text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy === "quote" ? <Loader2 className="h-4 w-4 animate-spin" /> : <WalletCards className="h-4 w-4" />}
-              Request quote
+              {t("request")}
             </button>
             <button
               type="button"
@@ -234,7 +238,7 @@ export function SageWidgetLiveDemo() {
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-4 font-mono text-xs font-bold uppercase tracking-[0.14em] text-neutral-200 transition hover:border-orange-400 hover:text-orange-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {busy === "chat" ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageSquareText className="h-4 w-4" />}
-              Stream paid answer
+              {t("stream")}
             </button>
           </div>
 
@@ -243,7 +247,7 @@ export function SageWidgetLiveDemo() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-                    Quote
+                    {t("quote")}
                   </div>
                   <div className="mt-1 text-sm font-semibold text-white">
                     {quote.quote.price} ERG · {quote.quote.deadline}
@@ -255,14 +259,14 @@ export function SageWidgetLiveDemo() {
                   className="inline-flex h-9 items-center gap-2 rounded-md border border-white/10 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-300 hover:border-orange-400 hover:text-orange-200"
                 >
                   <Clipboard className="h-3.5 w-3.5" />
-                  Copy wallet details
+                  {t("copy")}
                 </button>
               </div>
               <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2">
-                <QuoteField label="receiver" value={quote.quote.receiverAddress} />
-                <QuoteField label="reserve" value={quote.quote.reserveBoxId} />
-                <QuoteField label="task hash" value={quote.quote.taskHash} />
-                <QuoteField label="expires" value={quote.quote.expiresAt} />
+                <QuoteField label={t("receiver")} value={quote.quote.receiverAddress} />
+                <QuoteField label={t("reserve")} value={quote.quote.reserveBoxId} />
+                <QuoteField label={t("taskHash")} value={quote.quote.taskHash} />
+                <QuoteField label={t("expires")} value={quote.quote.expiresAt} />
               </dl>
             </div>
           )}
@@ -270,13 +274,13 @@ export function SageWidgetLiveDemo() {
           {quote?.quote && (
             <label className="block">
               <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-                Note box id
+                {t("note")}
               </span>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <input
                   value={noteBoxId}
                   onChange={(event) => setNoteBoxId(event.target.value)}
-                  placeholder="64-char Ergo testnet box id"
+                  placeholder={t("notePlaceholder")}
                   className="h-11 min-w-0 flex-1 rounded-md border border-white/10 bg-neutral-950 px-3 font-mono text-xs text-white outline-none transition placeholder:text-neutral-700 focus:border-orange-400"
                 />
                 <button
@@ -286,7 +290,7 @@ export function SageWidgetLiveDemo() {
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-orange-500/50 bg-orange-500/10 px-4 font-mono text-xs font-bold uppercase tracking-[0.14em] text-orange-100 transition hover:bg-orange-500/15 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {busy === "verify" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
-                  Verify
+                  {t("verify")}
                 </button>
               </div>
             </label>
@@ -296,18 +300,18 @@ export function SageWidgetLiveDemo() {
         <div className="space-y-4">
           <StatusLine
             live={Boolean(quote?.quote)}
-            label="Quote generated"
-            detail={quote?.rationale ?? "Run a premium-shaped prompt to request a quote."}
+            label={t("quoteStatus")}
+            detail={quote?.quote ? t("quoteReady") : t("quoteHint")}
           />
           <StatusLine
             live={Boolean(verify?.paymentToken)}
-            label="Payment verified"
-            detail={verify?.settlementTxId ? `Settlement tx ${short(verify.settlementTxId)}` : "Paste a Note box id after issuing the testnet Note."}
+            label={t("paymentStatus")}
+            detail={verify?.settlementTxId ? t("settlement", { id: short(verify.settlementTxId) }) : t("paymentHint")}
           />
           <StatusLine
             live={Boolean(verify?.receiptUrl)}
-            label="Receipt linked"
-            detail={verify?.receiptId ? short(verify.receiptId) : "Full receipt bundle appears after verification."}
+            label={t("receiptStatus")}
+            detail={verify?.receiptId ? short(verify.receiptId) : t("receiptHint")}
           />
 
           {verify?.receiptUrl && (
@@ -316,7 +320,7 @@ export function SageWidgetLiveDemo() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-orange-500 bg-orange-500 px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:bg-orange-400"
             >
               <ReceiptText className="h-4 w-4" />
-              Open receipt
+              {t("open")}
               <ArrowRight className="h-4 w-4" />
             </a>
           )}
@@ -324,16 +328,16 @@ export function SageWidgetLiveDemo() {
           {(answer || busy === "chat") && (
             <div className="rounded-md border border-white/10 bg-neutral-950 p-4">
               <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-                Sage answer
+                {t("answer")}
               </div>
               <p className="whitespace-pre-wrap text-sm leading-relaxed text-neutral-300">
-                {answer || "Streaming..."}
+                {answer || t("streaming")}
               </p>
             </div>
           )}
 
           {error && (
-            <div className="flex items-start gap-3 rounded-md border border-red-500/25 bg-red-500/[0.06] p-3 text-sm text-red-100">
+            <div role="alert" className="flex items-start gap-3 rounded-md border border-red-500/25 bg-red-500/[0.06] p-3 text-sm text-red-100">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>

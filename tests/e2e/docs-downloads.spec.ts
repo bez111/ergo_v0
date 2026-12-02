@@ -2,13 +2,13 @@ import { expect, test } from "@playwright/test"
 
 test.use({ javaScriptEnabled: false })
 
-test("the Russian documents page links to its mining guide and an embeddable whitepaper", async ({ page, request, baseURL }) => {
+test("a Russian bookmark opens English documents with working guide and PDF links", async ({ page, request, baseURL }) => {
   const origin = new URL(baseURL!).origin
   await page.route("**/*", route =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort()
   )
   await page.goto("/ru/docs/resources/documents", { waitUntil: "domcontentloaded" })
-  await expect(page.getByRole("link", { name: "Read the mining guide" })).toHaveAttribute("href", "/ru/docs/miners/mining-guides")
+  await expect(page.getByRole("link", { name: "Read the mining guide" })).toHaveAttribute("href", "/docs/miners/mining-guides")
 
   const frame = page.locator('iframe[title^="PDF:"]')
   await frame.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }))

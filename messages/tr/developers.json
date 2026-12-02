@@ -5,37 +5,37 @@
       "developers": "Geliştiriciler"
     },
     "seo": {
-      "title": "Ergo Geliştiricileri — ErgoScript, SDK'lar, eUTXO Kalıpları ve API | Ergo Üzerinde İnşa Et",
-      "description": "Ergo üzerinde güvenli dApp'ler oluşturun. ErgoScript öğrenin, eUTXO kalıplarını keşfedin, SDK'lara erişin (Fleet, AppKit, sigma-rust). Tahmin edilebilir maliyetler ve Sigma protokolleriyle isteğe bağlı gizlilik.",
+      "title": "Otonom iş takası geliştirme: ErgoScript, makbuzlar ve eUTXO kalıpları — Ergo geliştiricileri",
+      "description": "Fleet SDK, ErgoScript koşulları, programlanabilir kredi, makbuz paketleri ve cüzdan politikalarıyla Ergo üzerinde otonom işler için mutabakat geliştirin. Kanıt akışlarını test ağında doğrulayın. Ana ağa geçiş denetime bağlıdır.",
       "keywords": [
         "Ergo geliştiricileri",
         "ErgoScript",
         "eUTXO",
         "akıllı sözleşmeler",
-        "Ergo üzerinde inşa et",
+        "Ergo üzerinde geliştirme",
         "Ergo SDK",
         "Fleet SDK",
+        "ergo-agent-pay",
+        "otonom iş mutabakatı",
+        "ajan mutabakat makbuzları",
+        "ajan ödemeleri",
+        "yapay zekâ ajanları için blokzincir",
+        "otonom ajanlar için blokzincir",
+        "makineler arası ödemeler",
+        "otonom ajan SDK’sı",
+        "kabul koşulları",
+        "Babel Fees",
+        "programlanabilir kredi",
+        "makineler arası mutabakat",
         "sigma-rust",
         "AppKit",
-        "blok zinciri geliştirme",
+        "blokzincir geliştirme",
         "Sigma protokolleri",
-        "Ergo API",
+        "Ergo API’si",
         "dApp geliştirme",
-        "Ergo kalıpları",
-        "Ergo kılavuzları",
-        "DeFi geliştirme",
+        "otonom iş takası",
         "Ergo hibeleri",
-        "ErgoScript öğreticisi",
-        "Sigma protocols",
-        "Ergo API",
-        "dApp development",
-        "agentic blockchain",
-        "Ergo grants",
-        "ErgoScript tutorial",
-        "dApp development",
-        "autonomous work clearing",
-        "Ergo grants",
-        "ErgoScript tutorial"
+        "ErgoScript öğreticisi"
       ]
     },
     "schema": {
@@ -201,7 +201,7 @@
         },
         {
           "slug": "oracle-pools",
-          "title": "Oracle Pools",
+          "title": "Oracle havuzları",
           "description": "Merkezi olmayan veri beslemeleri"
         },
         {
@@ -211,7 +211,7 @@
         },
         {
           "slug": "babel-fees",
-          "title": "Babel Fees",
+          "title": "Babel ücretleri",
           "description": "Herhangi bir token ile ücret ödeyin"
         },
         {
@@ -413,24 +413,24 @@
       "description": "Yeni SDK'lar, ErgoScript özellikleri ve ekosistem gelişmeleri hakkında bildirim alın."
     },
     "agentEconomy": {
-      "badge": "Agent Economy",
-      "title": "Building for autonomous agents?",
-      "description": "Ergo is a strong reference settlement rail for programmable credit, acceptance predicates, and verifiable reserve-style flows — the layer agents need beyond basic payments.",
+      "badge": "Ajan ekonomisi",
+      "title": "Otonom ajanlar için mi geliştiriyorsunuz?",
+      "description": "Ergo, programlanabilir kredi, kabul koşulları ve rezerve dayalı doğrulanabilir işlemler için bir mutabakat modeli sunar. Böylece ajanlar temel ödemelerin ötesine geçebilir.",
       "items": [
         {
-          "title": "Agent Economy",
-          "description": "Why Ergo is the base layer for autonomous economic agents: credit, notes, programmable trust.",
-          "tag": "Overview"
+          "title": "Ajan ekonomisi",
+          "description": "Kredi, Note ve programlanabilir güvenin Ergo’yu otonom ekonomik ajanlar için nasıl bir temel haline getirdiğini öğrenin.",
+          "tag": "Genel bakış"
         },
         {
-          "title": "Agent Payments",
-          "description": "Technical architecture: Reserve · Note · Tracker · Predicate — with Fleet SDK code examples.",
-          "tag": "Architecture"
+          "title": "Ajan ödemeleri",
+          "description": "Fleet SDK kod örnekleriyle Reserve, Note, Tracker ve Predicate bileşenlerinin mimarisi.",
+          "tag": "Mimari"
         },
         {
-          "title": "Testnet Demos",
-          "description": "Reference flows on Ergo testnet: API call payment, credit system, community reserve.",
-          "tag": "Testnet"
+          "title": "Test ağı demoları",
+          "description": "Ergo test ağında API çağrısı ödemesi, kredi sistemi ve topluluk rezervi için örnek akışlar.",
+          "tag": "Test ağı"
         }
       ]
     }

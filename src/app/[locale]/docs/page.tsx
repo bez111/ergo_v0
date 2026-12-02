@@ -5,9 +5,9 @@ import { generateDocsSchema } from './docs-schema'
 import { getTranslations } from 'next-intl/server'
 import { getCanonicalUrl } from '@/lib/seo'
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'docs' })
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations({ locale: 'en', namespace: 'docs' })
+  const canonical = getCanonicalUrl('/docs', 'en')
 
   return {
     title: t('title'),
@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: t('title'),
       description: t('subtitle'),
       type: 'website',
-      url: getCanonicalUrl('/docs', locale),
+      url: canonical,
+      locale: 'en_US',
       images: [{
         url: '/og/hubs/developers.jpg',
         width: 1200,
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         'max-snippet': -1,
       },
     },
-    alternates: { canonical: getCanonicalUrl('/docs', locale) },
+    alternates: { canonical },
   }
 }
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type KeyboardEvent } from "react"
 import { ChevronDown } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Link, usePathname } from "@/i18n/navigation"
 import { isNavigationPath, mainNavItems } from "@/lib/navigation-data"
 import { cn } from "@/lib/utils"
@@ -12,6 +12,7 @@ const topLink = "inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 tex
 export function MainNav() {
   const t = useTranslations("navigation.menu")
   const pathname = usePathname()
+  const locale = useLocale()
   const nav = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -81,7 +82,7 @@ export function MainNav() {
               </details>
             ) : (
               <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined}
-                className={cn(topLink, isNavigationPath(pathname, item.href) && "text-orange-300")}>{t(item.label)}</Link>
+                className={cn(topLink, isNavigationPath(pathname, item.href) && "text-orange-300")}>{t(item.label)}{item.href === "/docs" && locale !== "en" && <span lang="en" className="ml-1 text-xs text-neutral-400">EN</span>}</Link>
             )}
           </li>
         ))}

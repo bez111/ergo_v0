@@ -8,7 +8,9 @@
       "titleEnd": "économiques autonomes.",
       "description": "Les agents autonomes ont besoin de plus que de paiements. Il leur faut du crédit, des règles d'acceptation programmables et un règlement vérifiable — sans contrepartie centrale. Ergo est l'une des rares couches de règlement à proposer les primitives au niveau du protocole nécessaires pour cela.",
       "ctaArchitecture": "Voir l'architecture",
-      "ctaDemos": "Voir les démos"
+      "ctaDemos": "Voir les démos",
+      "liveHub": "Tableau de bord en direct",
+      "openLiveHub": "Ouvrir le tableau de bord en direct"
     },
     "problem": {
       "sectionLabel": "Le problème",
@@ -34,22 +36,22 @@
       }
     ],
     "creditUnlock": {
-      "sectionLabel": "The Unlock",
-      "heading": "Verifiable workflows are table stakes. Programmable credit is the unlock.",
-      "description": "A verifiable workflow proves that work happened. Programmable credit lets agents coordinate future work before final settlement: sub-agent budgets, task-conditioned Notes, reserve-backed claims, expiry rules and policy-constrained spending.",
-      "formula": "Payments move value. Verification proves work. Credit creates economic agency.",
+      "sectionLabel": "Ce que permet le crédit",
+      "heading": "Les processus vérifiables sont un point de départ. Le crédit programmable ouvre de nouvelles possibilités.",
+      "description": "Un processus vérifiable prouve que le travail a eu lieu. Avant le règlement définitif, les agents peuvent organiser des tâches futures grâce au crédit programmable : budgets des sous-agents, Notes conditionnées à une tâche, créances adossées à des réserves, échéances et règles de dépense.",
+      "formula": "Les paiements transfèrent de la valeur. La vérification atteste le travail. Le crédit donne aux agents une autonomie économique.",
       "items": [
         {
-          "title": "Payments",
-          "body": "Agents pay for API calls, compute, data and tools without forcing every decision back through a human checkout."
+          "title": "Paiements",
+          "body": "Les agents règlent les appels API, le calcul, les données et les outils sans qu’une personne ait à effectuer chaque paiement."
         },
         {
-          "title": "Verification",
-          "body": "Receipts, task hashes and acceptance predicates define whether the agreed work actually happened."
+          "title": "Vérification",
+          "body": "Les reçus, les empreintes des tâches et les prédicats d’acceptation permettent de vérifier que le travail convenu a bien été effectué."
         },
         {
-          "title": "Credit",
-          "body": "Bounded, redeemable Notes let agents coordinate work now and settle later under explicit rules."
+          "title": "Crédit",
+          "body": "Les Notes plafonnées et remboursables permettent aux agents de coordonner le travail dès maintenant et de le régler plus tard selon des règles explicites."
         }
       ]
     },

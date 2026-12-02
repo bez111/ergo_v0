@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import type { Metadata } from "next"
 import {
   ArrowRight,
@@ -104,33 +106,6 @@ const policyShape = `{
   }
 }`
 
-const steps: Array<{
-  title: string
-  body: string
-  icon: LucideIcon
-}> = [
-  {
-    title: "Install the widget",
-    body: "Use the npm package for React, vanilla DOM, typed API clients, and receipt helpers.",
-    icon: PackageCheck,
-  },
-  {
-    title: "Ask for a quote",
-    body: "Premium-shaped requests return price, task hash, receiver, reserve, expiry, and deadline.",
-    icon: ClipboardCheck,
-  },
-  {
-    title: "Hand intent to wallet",
-    body: "The package emits a portable intent. Your app runs wallet policy and owns signing.",
-    icon: WalletCards,
-  },
-  {
-    title: "Verify and fetch receipt",
-    body: "Sage verifies the Note box id, streams the answer, and publishes the receipt bundle.",
-    icon: ReceiptText,
-  },
-]
-
 const rules = [
   "Use testnet only until external review and audit-bound mainnet script identity are published.",
   "Do not let the widget sign funds. Keep custody and wallet policy in the host app.",
@@ -144,16 +119,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const tr = await getTranslations({ locale, namespace: "developerTools.paymentQuickstart" })
 
   return {
-    title: "Build Your First Verifiable Agent Receipt / Paid Agent Flow on Ergo",
+    title: tr("buildYourFirstVerifiableAgentReceiptPaidAgent"),
     description:
-      "A developer quickstart for embedding Sage autonomous work settlement: install the package, request a quote, create a testnet Note, verify payment, and fetch the full receipt bundle.",
+      tr("aDeveloperQuickstartForEmbeddingSageAutonomousWork"),
     alternates: getAlternates("/build/agent-payments/quickstart", locale),
     openGraph: {
-      title: "Build Your First Verifiable Agent Receipt on Ergo",
+      title: tr("buildYourFirstVerifiableAgentReceiptOnErgo"),
       description:
-        "Install the Sage widget, emit a payment intent, verify an Ergo testnet Note, and fetch the full receipt bundle.",
+        tr("installTheSageWidgetEmitAPaymentIntent"),
       url: getCanonicalUrl("/build/agent-payments/quickstart", locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -161,7 +137,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/og/agent-economy.jpg`,
           width: 1200,
           height: 630,
-          alt: "Ergo verifiable agent receipt quickstart",
+          alt: tr("ergoVerifiableAgentReceiptQuickstart"),
         },
       ],
       type: "website",
@@ -169,9 +145,9 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: "Build Your First Paid Agent Flow on Ergo",
+      title: tr("buildYourFirstPaidAgentFlowOnErgo"),
       description:
-        "A practical quickstart for Sage quote, payment intent, Note verification, and receipt bundles.",
+        tr("aPracticalQuickstartForSageQuotePaymentIntent"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
       creator: "@ergoplatform",
       site: "@ergoplatform",
@@ -180,6 +156,34 @@ export async function generateMetadata({
 }
 
 export default function AgentPaymentQuickstartPage() {
+  const tr = useTranslations("developerTools.paymentQuickstart")
+  const steps: Array<{
+    title: string
+    body: string
+    icon: LucideIcon
+  }> = [
+    {
+      title: tr("installTheWidget"),
+      body: tr("useTheNpmPackageForReactVanillaDOM"),
+      icon: PackageCheck,
+    },
+    {
+      title: tr("askForAQuote"),
+      body: tr("premiumShapedRequestsReturnPriceTaskHashReceiver"),
+      icon: ClipboardCheck,
+    },
+    {
+      title: tr("handIntentToWallet"),
+      body: tr("thePackageEmitsAPortableIntentYourApp"),
+      icon: WalletCards,
+    },
+    {
+      title: tr("verifyAndFetchReceipt"),
+      body: tr("sageVerifiesTheNoteBoxIdStreamsThe"),
+      icon: ReceiptText,
+    },
+  ]
+
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">
@@ -188,9 +192,9 @@ export default function AgentPaymentQuickstartPage() {
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Build", href: "/build" },
-                { name: "Agent Payments", href: "/build/agent-payments" },
-                { name: "Quickstart", href: "/build/agent-payments/quickstart" },
+                { name: tr("build"), href: "/build" },
+                { name: tr("agentPayments"), href: "/build/agent-payments" },
+                { name: tr("quickstart"), href: "/build/agent-payments/quickstart" },
               ]}
               className="mb-8 opacity-70"
             />
@@ -200,38 +204,35 @@ export default function AgentPaymentQuickstartPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <TerminalSquare className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Developer quickstart
+                    {tr("developerQuickstart")}
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Build your first paid agent flow on Ergo.
+                  {tr("buildYourFirstPaidAgentFlowOnErgoCaption")}
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  This is the shortest honest path from a web app to Sage:
-                  quote a premium task, hand a structured intent to your wallet
-                  layer, verify the testnet Note, then fetch the machine-readable
-                  receipt bundle.
+                  {tr("thisIsTheShortestHonestPathFromA")}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
                     href="/agent-economy/sage-widget"
                     className="inline-flex items-center gap-2 rounded-lg border border-orange-500 bg-orange-500 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-black transition-colors hover:bg-orange-400"
                   >
-                    Open widget demo
+                    {tr("openWidgetDemo")}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/build/agent-payments/wallet-agent-runner"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Wallet runner
+                    {tr("walletRunner")}
                     <WalletCards className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/build/agent-payments/policy-playground"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Policy playground
+                    {tr("policyPlayground")}
                     <SlidersHorizontal className="h-4 w-4" />
                   </Link>
                   <a
@@ -240,7 +241,7 @@ export default function AgentPaymentQuickstartPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Package source
+                    {tr("packageSource")}
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </div>
@@ -250,11 +251,9 @@ export default function AgentPaymentQuickstartPage() {
                 <div className="flex items-start gap-3">
                   <ShieldAlert className="mt-1 h-5 w-5 shrink-0 text-red-200" />
                   <div>
-                    <h2 className="text-lg font-semibold text-red-50">Testnet first</h2>
+                    <h2 className="text-lg font-semibold text-red-50">{tr("testnetFirst")}</h2>
                     <p className="mt-3 text-sm leading-relaxed text-red-50/75">
-                      The live flow is useful because it is inspectable. It is
-                      not audited mainnet infrastructure. Keep real funds out of
-                      this path until the mainnet gate is explicitly opened.
+                      {tr("theLiveFlowIsUsefulBecauseItIs")}
                     </p>
                   </div>
                 </div>
@@ -275,29 +274,27 @@ export default function AgentPaymentQuickstartPage() {
           <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
-                Copy-paste path
+                {tr("copyPastePath")}
               </p>
               <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-                Start with the widget. Drop lower only when you need custom UX.
+                {tr("startWithTheWidgetDropLowerOnlyWhen")}
               </h2>
               <p className="mt-5 leading-relaxed text-neutral-400">
-                The React widget is the fastest surface for product teams. The
-                typed API clients are for wallets, agents, and custom developer
-                tools that need to own every screen and log line.
+                {tr("theReactWidgetIsTheFastestSurfaceFor")}
               </p>
             </div>
             <div className="grid gap-4">
-              <CodePanel title="Install" body={installCode} />
-              <CodePanel title="React paid widget" body={reactCode} />
+              <CodePanel title={tr("install")} body={installCode} />
+              <CodePanel title={tr("reactPaidWidget")} body={reactCode} />
             </div>
           </div>
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
-            <CodePanel title="Typed API flow" body={apiCode} />
-            <CodePanel title="Payment intent shape" body={intentShape} />
-            <CodePanel title="Policy-check shape" body={policyShape} />
+            <CodePanel title={tr("typedAPIFlow")} body={apiCode} />
+            <CodePanel title={tr("paymentIntentShape")} body={intentShape} />
+            <CodePanel title={tr("policyCheckShape")} body={policyShape} />
           </div>
         </section>
 
@@ -305,10 +302,10 @@ export default function AgentPaymentQuickstartPage() {
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_420px]">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
-                Operating rules
+                {tr("operatingRules")}
               </p>
               <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-                Keep the proof surface boring where it matters.
+                {tr("keepTheProofSurfaceBoringWhereItMatters")}
               </h2>
               <div className="mt-7 grid gap-3">
                 {rules.map((rule, index) => (
@@ -316,9 +313,9 @@ export default function AgentPaymentQuickstartPage() {
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-300" />
                     <div>
                       <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                        Rule {index + 1}
+                        {tr("rule")} {index + 1}
                       </div>
-                      <p className="mt-1 text-sm leading-relaxed text-neutral-200">{rule}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-neutral-200">{tr.raw(`rules.item${index + 1}`)}</p>
                     </div>
                   </div>
                 ))}
@@ -327,18 +324,15 @@ export default function AgentPaymentQuickstartPage() {
 
             <div className="rounded-lg border border-orange-500/25 bg-orange-500/[0.045] p-5">
               <FileJson2 className="h-7 w-7 text-orange-300" />
-              <h3 className="mt-5 text-xl font-semibold text-white">Receipt API is the truth</h3>
+              <h3 className="mt-5 text-xl font-semibold text-white">{tr("receiptAPIIsTheTruth")}</h3>
               <p className="mt-3 text-sm leading-relaxed text-orange-50/75">
-                After verification, link to the public receipt page for humans
-                and store the API receipt URL for machines. The receipt bundle
-                is where Agreement JSON, Verification Receipt JSON, and
-                Settlement Receipt JSON belong.
+                {tr("afterVerificationLinkToThePublicReceiptPage")}
               </p>
               <Link
                 href="/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
                 className="mt-5 inline-flex items-center gap-2 rounded-lg border border-orange-400/30 bg-orange-500/10 px-4 py-2 font-mono text-xs uppercase tracking-widest text-orange-100 hover:bg-orange-500/15"
               >
-                Inspect latest bundle
+                {tr("inspectLatestBundle")}
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -349,19 +343,16 @@ export default function AgentPaymentQuickstartPage() {
           <div className="mx-auto max-w-7xl rounded-lg border border-white/10 bg-black/65 p-6 sm:p-8">
             <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <h2 className="text-2xl font-bold text-white">Next after the quickstart</h2>
+                <h2 className="text-2xl font-bold text-white">{tr("nextAfterTheQuickstart")}</h2>
                 <p className="mt-3 max-w-3xl leading-relaxed text-neutral-400">
-                  Turn this into a wallet-specific integration: policy limits,
-                  ErgoPay or Fleet construction, local signing, transaction
-                  simulation, Note box discovery, verification, and receipt
-                  storage in your own app.
+                  {tr("turnThisIntoAWalletSpecificIntegrationPolicy")}
                 </p>
               </div>
               <Link
                 href="/agent-economy/live"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-orange-500 bg-orange-500 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-black transition-colors hover:bg-orange-400"
               >
-                View Live Hub
+                {tr("viewLiveHub")}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

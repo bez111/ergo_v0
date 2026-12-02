@@ -37,7 +37,7 @@ export const localeConfig = {
 async function loadMessages(locale: string): Promise<Record<string, unknown>> {
   const files = [
     'agent-economy', 'build', 'common', 'demos', 'home', 'blog', 'community', 'compare', 'content-hubs',
-    'developers', 'ecosystem', 'ecosystem-projects', 'events', 'faq', 'hodlers', 'infographics',
+    'developer-tools', 'developers', 'ecosystem', 'ecosystem-projects', 'events', 'faq', 'hodlers', 'infographics',
     'learn', 'manifesto', 'miners', 'misc', 'newsletter', 'patterns', 'seo', 'start',
     'technology', 'use', 'wallet'
   ];

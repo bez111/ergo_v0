@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import { useCallback, useEffect, useMemo, useState } from "react"
 import {
   AlertTriangle,
@@ -48,8 +50,8 @@ const presets: Array<{
 }> = [
   {
     id: "clean",
-    label: "Clean pass",
-    description: "Everything fits the policy.",
+    label: "cleanPass",
+    description: "everythingFitsThePolicy",
     state: {
       amount: "0.005000000",
       spentToday: "0.000000000",
@@ -66,8 +68,8 @@ const presets: Array<{
   },
   {
     id: "wrong-counterparty",
-    label: "Wrong counterparty",
-    description: "Recipient and reserve are outside local allowlists.",
+    label: "wrongCounterparty",
+    description: "recipientAndReserveAreOutsideLocalAllowlists",
     state: {
       amount: "0.005000000",
       spentToday: "0.000000000",
@@ -84,8 +86,8 @@ const presets: Array<{
   },
   {
     id: "over-cap",
-    label: "Over cap",
-    description: "Amount exceeds per-action policy and needs human confirmation.",
+    label: "overCap",
+    description: "amountExceedsPerActionPolicyAndNeedsHuman",
     state: {
       amount: "0.060000000",
       spentToday: "0.000000000",
@@ -102,8 +104,8 @@ const presets: Array<{
   },
   {
     id: "stale-no-receipt",
-    label: "Invalid hash/no receipt",
-    description: "Expiry window is too long, task hash is invalid, and receipt retention is missing.",
+    label: "invalidHashNoReceipt",
+    description: "expiryWindowIsTooLongTaskHashIs",
     state: {
       amount: "0.005000000",
       spentToday: "0.000000000",
@@ -120,8 +122,8 @@ const presets: Array<{
   },
   {
     id: "tampered-payload",
-    label: "Tampered payload",
-    description: "Unknown fields and malformed spend fail closed before signing.",
+    label: "tamperedPayload",
+    description: "unknownFieldsAndMalformedSpendFailClosedBefore",
     state: {
       amount: "0.005000000",
       spentToday: "0.000000000",
@@ -139,6 +141,7 @@ const presets: Array<{
 ]
 
 export function PolicyPlaygroundClient() {
+  const tr = useTranslations("developerTools.policy")
   const [state, setState] = useState<PlaygroundState>(presets[0].state)
   const [verdict, setVerdict] = useState<WalletAgentPolicyVerdict | null>(null)
   const [loading, setLoading] = useState(true)
@@ -197,15 +200,15 @@ export function PolicyPlaygroundClient() {
         signal,
       })
       const body = await response.json() as WalletAgentPolicyVerdict
-      if (!response.ok || body.ok !== true) throw new Error(`policy-check ${response.status}`)
+      if (!response.ok || body.ok !== true) throw new Error(tr("checkHttpError", { status: response.status }))
       setVerdict(body)
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return
-      setError(err instanceof Error ? err.message : "policy-check failed")
+      setError(err instanceof TypeError ? tr("checkFailed") : err instanceof Error ? err.message : tr("checkFailed"))
     } finally {
       if (!signal?.aborted) setLoading(false)
     }
-  }, [requestPayload])
+  }, [requestPayload, tr])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -234,7 +237,7 @@ export function PolicyPlaygroundClient() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                  Verdict
+                  {tr("verdict")}
                 </div>
                 <div className={`mt-2 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold ${
                   loading
@@ -251,14 +254,13 @@ export function PolicyPlaygroundClient() {
                   ) : (
                     <XCircle className="h-4 w-4" />
                   )}
-                  {loading ? "checking" : allowed ? "allowed" : "blocked"}
+                  {loading ? tr("loading") : allowed ? tr("verdictAllowed") : verdict ? tr("verdictBlocked") : tr("notChecked")}
                 </div>
               </div>
               <ShieldCheck className="h-8 w-8 text-orange-300" />
             </div>
             <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-              The API returns a machine-readable verdict only. It does not sign,
-              broadcast, custody funds, or replace the wallet confirmation UI.
+              {tr("theAPIReturnsAMachineReadableVerdictOnly")}
             </p>
             {error ? (
               <div className="mt-4 rounded-md border border-red-500/25 bg-red-500/[0.06] px-3 py-2 text-sm text-red-100">
@@ -270,7 +272,7 @@ export function PolicyPlaygroundClient() {
           <div className="rounded-lg border border-white/10 bg-black/70 p-5">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 text-orange-300" />
-              <h2 className="text-lg font-bold text-white">Presets</h2>
+              <h2 className="text-lg font-bold text-white">{tr("presets")}</h2>
             </div>
             <div className="mt-4 grid gap-2">
               {presets.map((preset) => (
@@ -281,10 +283,10 @@ export function PolicyPlaygroundClient() {
                   className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-3 text-left transition-colors hover:border-orange-500/35 hover:bg-orange-500/[0.045]"
                 >
                   <div className="font-mono text-xs uppercase tracking-widest text-orange-200">
-                    {preset.label}
+                    {tr(preset.label)}
                   </div>
                   <div className="mt-1 text-sm leading-relaxed text-neutral-400">
-                    {preset.description}
+                    {tr(preset.description)}
                   </div>
                 </button>
               ))}
@@ -292,64 +294,64 @@ export function PolicyPlaygroundClient() {
           </div>
 
           <div className="rounded-lg border border-white/10 bg-black/70 p-5">
-            <h2 className="text-lg font-bold text-white">Proposed action</h2>
+            <h2 className="text-lg font-bold text-white">{tr("proposedAction")}</h2>
             <div className="mt-5 grid gap-4">
-              <TextField label="Amount" value={state.amount} onChange={(amount) => setState((prev) => ({ ...prev, amount }))} />
-              <TextField label="Spent today" value={state.spentToday} onChange={(spentToday) => setState((prev) => ({ ...prev, spentToday }))} />
-              <TextField label="Fee" value={state.fee} onChange={(fee) => setState((prev) => ({ ...prev, fee }))} />
+              <TextField label={tr("amount")} value={state.amount} onChange={(amount) => setState((prev) => ({ ...prev, amount }))} />
+              <TextField label={tr("spentToday")} value={state.spentToday} onChange={(spentToday) => setState((prev) => ({ ...prev, spentToday }))} />
+              <TextField label={tr("fee")} value={state.fee} onChange={(fee) => setState((prev) => ({ ...prev, fee }))} />
               <ToggleGroup
-                label="Profile contract"
+                label={tr("profileContract")}
                 value={state.profileFault}
                 options={[
-                  { value: "clean", label: "strict" },
-                  { value: "unknown-field", label: "unknown" },
-                  { value: "bad-retention", label: "retention" },
+                  { value: "clean", label: tr("strict") },
+                  { value: "unknown-field", label: tr("unknown") },
+                  { value: "bad-retention", label: tr("retention") },
                 ]}
                 onChange={(profileFault) => setState((prev) => ({ ...prev, profileFault }))}
               />
               <ToggleGroup
-                label="Action payload"
+                label={tr("actionPayload")}
                 value={state.actionFault}
                 options={[
-                  { value: "clean", label: "strict" },
-                  { value: "unknown-field", label: "unknown" },
-                  { value: "bad-spend", label: "bad spend" },
+                  { value: "clean", label: tr("strict") },
+                  { value: "unknown-field", label: tr("unknown") },
+                  { value: "bad-spend", label: tr("badSpend") },
                 ]}
                 onChange={(actionFault) => setState((prev) => ({ ...prev, actionFault }))}
               />
               <ToggleGroup
-                label="Recipient"
+                label={tr("recipient")}
                 value={state.recipientMode}
                 options={[
-                  { value: "allowed", label: "allowlisted" },
-                  { value: "wrong", label: "wrong" },
+                  { value: "allowed", label: tr("allowlisted") },
+                  { value: "wrong", label: tr("wrong") },
                 ]}
                 onChange={(recipientMode) => setState((prev) => ({ ...prev, recipientMode }))}
               />
               <ToggleGroup
-                label="Reserve"
+                label={tr("reserve")}
                 value={state.reserveMode}
                 options={[
-                  { value: "allowed", label: "allowlisted" },
-                  { value: "wrong", label: "wrong" },
+                  { value: "allowed", label: tr("allowlisted") },
+                  { value: "wrong", label: tr("wrong") },
                 ]}
                 onChange={(reserveMode) => setState((prev) => ({ ...prev, reserveMode }))}
               />
               <RangeField
-                label="Expiry height delta"
+                label={tr("expiryHeightDelta")}
                 value={state.expiryHeightDelta}
                 min={1}
                 max={1200}
                 onChange={(expiryHeightDelta) => setState((prev) => ({ ...prev, expiryHeightDelta }))}
               />
-              <TextField label="Task hash" value={state.taskHash} onChange={(taskHash) => setState((prev) => ({ ...prev, taskHash }))} />
+              <TextField label={tr("taskHash")} value={state.taskHash} onChange={(taskHash) => setState((prev) => ({ ...prev, taskHash }))} />
               <CheckField
-                label="Human confirmed"
+                label={tr("humanConfirmed")}
                 checked={state.humanConfirmed}
                 onChange={(humanConfirmed) => setState((prev) => ({ ...prev, humanConfirmed }))}
               />
               <CheckField
-                label="Receipt expected"
+                label={tr("receiptExpected")}
                 checked={state.receiptExpected}
                 onChange={(receiptExpected) => setState((prev) => ({ ...prev, receiptExpected }))}
               />
@@ -358,7 +360,7 @@ export function PolicyPlaygroundClient() {
                 onClick={() => void runCheck()}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-orange-500 bg-orange-500 px-4 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-black transition-colors hover:bg-orange-400"
               >
-                Run check
+                {tr("runCheck")}
                 <RefreshCcw className="h-4 w-4" />
               </button>
             </div>
@@ -375,28 +377,28 @@ export function PolicyPlaygroundClient() {
               )}
               <div>
                 <h2 className="text-xl font-bold text-white">
-                  {allowed ? "This action can proceed to simulation." : "This action must stop before wallet UI."}
+                  {allowed ? tr("thisActionCanProceedToSimulation") : tr("thisActionMustStopBeforeWalletUI")}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-                  {verdict?.summary ?? "Waiting for the first policy verdict."}
+                  {verdict ? (tr.has(`verdictMessages.${verdict.summary}`) ? tr(`verdictMessages.${verdict.summary}`) : verdict.summary) : tr("waitingForTheFirstPolicyVerdict")}
                 </p>
               </div>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <ReasonPanel title="Reasons" items={verdict?.reasons ?? []} empty="No blocking reasons." tone="red" />
-              <ReasonPanel title="Warnings" items={verdict?.warnings ?? []} empty="No warnings." tone="orange" />
+              <ReasonPanel title={tr("reasons")} items={verdict?.reasons ?? []} empty={tr("noBlockingReasons")} tone="red" />
+              <ReasonPanel title={tr("warnings")} items={verdict?.warnings ?? []} empty={tr("noWarnings")} tone="orange" />
             </div>
           </div>
 
           <div className="grid gap-5 lg:grid-cols-2">
             <JsonPanel
-              title="Request payload"
+              title={tr("requestPayload")}
               body={requestJson}
               copied={copied === "request"}
               onCopy={() => void copy("request", requestJson)}
             />
             <JsonPanel
-              title="Verdict JSON"
+              title={tr("verdictJSON")}
               body={verdictJson}
               copied={copied === "verdict"}
               onCopy={() => void copy("verdict", verdictJson)}
@@ -406,13 +408,13 @@ export function PolicyPlaygroundClient() {
           <div className="rounded-lg border border-white/10 bg-black/70 p-5">
             <div className="flex items-center gap-2">
               <FileJson2 className="h-4 w-4 text-orange-300" />
-              <h2 className="text-lg font-bold text-white">Policy profile</h2>
+              <h2 className="text-lg font-bold text-white">{tr("policyProfile")}</h2>
             </div>
             <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-              <MiniStat label="Network" value={baseProfile.network} />
-              <MiniStat label="Daily cap" value={baseProfile.daily_spend_cap} />
-              <MiniStat label="Per action" value={baseProfile.per_action_spend_cap} />
-              <MiniStat label="Max fee" value={baseProfile.max_fee} />
+              <MiniStat label={tr("network")} value={baseProfile.network} />
+              <MiniStat label={tr("dailyCap")} value={baseProfile.daily_spend_cap} />
+              <MiniStat label={tr("perAction")} value={baseProfile.per_action_spend_cap} />
+              <MiniStat label={tr("maxFee")} value={baseProfile.max_fee} />
             </div>
           </div>
         </div>
@@ -524,6 +526,7 @@ function ReasonPanel({
   empty: string
   tone: "red" | "orange"
 }) {
+  const tr = useTranslations("developerTools.policy")
   return (
     <div className="rounded-lg border border-white/10 bg-white/[0.025] p-4">
       <h3 className="font-mono text-xs uppercase tracking-widest text-neutral-400">{title}</h3>
@@ -537,7 +540,7 @@ function ReasonPanel({
                 : "border-orange-500/20 bg-orange-500/[0.04] text-orange-100"
             }`}
           >
-            {item}
+            {tr.has(`verdictMessages.${item}`) ? tr(`verdictMessages.${item}`) : item}
           </div>
         )) : (
           <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-neutral-500">
@@ -560,6 +563,7 @@ function JsonPanel({
   copied: boolean
   onCopy: () => void
 }) {
+  const tr = useTranslations("developerTools.policy")
   return (
     <div className="overflow-hidden rounded-lg border border-white/10 bg-black/80">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
@@ -569,7 +573,7 @@ function JsonPanel({
           onClick={onCopy}
           className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.035] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-widest text-neutral-300 transition-colors hover:border-orange-500/35 hover:text-orange-100"
         >
-          {copied ? "copied" : "copy"}
+          {copied ? tr("copied") : tr("copy")}
           <Copy className="h-3.5 w-3.5" />
         </button>
       </div>
