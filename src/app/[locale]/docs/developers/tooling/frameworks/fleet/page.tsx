@@ -28,7 +28,7 @@ export default function FleetPage() {
         <li>🌲 Tree-shakeable</li>
       </ul>
       <p className="text-gray-300 mb-4">
-        For common usage patterns and examples, see the <a href="fleet-sdk-recipes.md" className="text-cyan-400 hover:underline">Fleet SDK Recipes</a>.
+        For common usage patterns and examples, see the <Link href="/docs/developers/tutorials/fleet-sdk-recipes" className="text-cyan-400 hover:underline">Fleet SDK Recipes</Link>.
       </p>
       <h2 className="text-2xl font-bold text-cyan-400 mb-4 mt-8">Examples</h2>
       <ul className="list-disc pl-6 text-gray-300 mb-8 space-y-1">

@@ -1,3 +1,4 @@
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import {
@@ -41,16 +42,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const tr = await getTranslations({ locale, namespace: "developerTools.ergoConnect" })
 
   return {
-    title: "ErgoConnect Wallet Boundary | Ergo",
+    title: tr("ergoConnectWalletBoundaryErgo"),
     description:
-      "A TrustConnect-style, CAIP-native wallet boundary spec for Ergo autonomous-work flows: wallet connection, ErgoAuth proof, ErgoPay handoff, policy checks, reduced transactions, receipts, and audit-gated mainnet posture.",
+      tr("aTrustConnectStyleCAIPNativeWalletBoundarySpec"),
     alternates: getAlternates(PATH, locale),
     openGraph: {
-      title: "ErgoConnect Wallet Boundary",
+      title: tr("ergoConnectWalletBoundary"),
       description:
-        "Connect wallets, delegate safely, sign only policy-approved intents, and attach each agent action to a verifiable receipt.",
+        tr("connectWalletsDelegateSafelySignOnlyPolicyApproved"),
       url: getCanonicalUrl(PATH, locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -58,7 +60,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/og/agent-economy.jpg`,
           width: 1200,
           height: 630,
-          alt: "ErgoConnect wallet boundary for autonomous work",
+          alt: tr("ergoConnectWalletBoundaryForAutonomousWork"),
         },
       ],
       type: "website",
@@ -66,9 +68,9 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: "ErgoConnect Wallet Boundary",
+      title: tr("ergoConnectWalletBoundary"),
       description:
-        "Wallet policy, ErgoAuth, ErgoPay, receipt expectations, and safe agent signing boundaries for Ergo testnet-first autonomous work.",
+        tr("walletPolicyErgoAuthErgoPayReceiptExpectationsAndSafe"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
       creator: "@ergoplatform",
       site: "@ergoplatform",
@@ -81,52 +83,60 @@ export async function generateMetadata({
   }
 }
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `${BASE_URL}${PATH}#webpage`,
-      name: "ErgoConnect Wallet Boundary",
-      url: `${BASE_URL}${PATH}`,
-      description:
-        "A testnet-first wallet boundary spec for autonomous work settlement on Ergo.",
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${BASE_URL}${PATH}#software`,
-      name: "ErgoConnect",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Web",
-      description: ergoConnectBoundary.positioning,
-      softwareVersion: ergoConnectBoundary.version,
-      url: `${BASE_URL}${PATH}`,
-    },
-    {
-      "@type": "Dataset",
-      "@id": `${BASE_URL}${PATH}#manifest`,
-      name: "ErgoConnect Wallet Boundary Manifest",
-      description: ergoConnectBoundary.purpose,
-      url: ergoConnectBoundary.canonical,
-      distribution: [
-        {
-          "@type": "DataDownload",
-          name: "ErgoConnect manifest JSON",
-          contentUrl: ergoConnectBoundary.canonical,
-          encodingFormat: "application/json",
-        },
-        {
-          "@type": "DataDownload",
-          name: "ErgoConnect schema",
-          contentUrl: ergoConnectBoundary.schema,
-          encodingFormat: "application/schema+json",
-        },
-      ],
-    },
-  ],
-}
+export default async function ErgoConnectPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const canonical = getCanonicalUrl(PATH, locale)
+  const inLanguage = Intl.getCanonicalLocales(locale)[0]
+  const tr = await getTranslations({ locale, namespace: "developerTools.ergoConnect" })
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${canonical}#webpage`,
+        inLanguage,
+        name: tr("ergoConnectWalletBoundary"),
+        url: canonical,
+        description:
+          tr("aTestnetFirstWalletBoundarySpecForAutonomous"),
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${canonical}#software`,
+        name: "ErgoConnect",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web",
+        description: tr("aTestnetFirstWalletBoundarySpecForAutonomous"),
+        inLanguage,
+        softwareVersion: ergoConnectBoundary.version,
+        url: canonical,
+      },
+      {
+        "@type": "Dataset",
+        "@id": `${canonical}#manifest`,
+        name: tr("ergoConnectWalletBoundaryManifest"),
+        description: tr("aTestnetFirstWalletBoundarySpecForAutonomous"),
+        inLanguage,
+        url: ergoConnectBoundary.canonical,
+        distribution: [
+          {
+            "@type": "DataDownload",
+            name: tr("ergoConnectManifestJSON"),
+            contentUrl: ergoConnectBoundary.canonical,
+            encodingFormat: "application/json",
+          },
+          {
+            "@type": "DataDownload",
+            name: tr("ergoConnectSchema"),
+            contentUrl: ergoConnectBoundary.schema,
+            encodingFormat: "application/schema+json",
+          },
+        ],
+      },
+    ],
+  }
 
-export default function ErgoConnectPage() {
   const spec = ergoConnectBoundary
   const visibleFlow = spec.flow.slice(0, 8)
 
@@ -143,7 +153,7 @@ export default function ErgoConnectPage() {
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Build", href: "/build" },
+                { name: tr("build"), href: "/build" },
                 { name: "ErgoConnect", href: PATH },
               ]}
               className="mb-8 opacity-70"
@@ -154,38 +164,35 @@ export default function ErgoConnectPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-black/70 px-3 py-1.5">
                   <WalletCards className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Wallet boundary for agents
+                    {tr("walletBoundaryForAgents")}
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Connect wallets. Delegate safely. Settle with proof.
+                  {tr("connectWalletsDelegateSafelySettleWithProof")}
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  ErgoConnect defines the boundary between a human-controlled
-                  Ergo wallet and autonomous-work agents: address proof, wallet
-                  policy, exact transaction handoff, signing approval, receipt
-                  retention, and settlement verification.
+                  {tr("ergoConnectDefinesTheBoundaryBetweenAHumanControlled")}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <BuildLink
                     href="/.well-known/ergo-connect.json"
                     className="inline-flex items-center gap-2 rounded-lg border border-orange-500 bg-orange-500 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-black transition-colors hover:bg-orange-400"
                   >
-                    Manifest JSON
+                    {tr("manifestJSON")}
                     <FileJson2 className="h-4 w-4" />
                   </BuildLink>
                   <BuildLink
                     href="/agent-economy/ergo-connect.schema.v0.json"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/70 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Schema
+                    {tr("schema")}
                     <FileJson2 className="h-4 w-4" />
                   </BuildLink>
                   <BuildLink
                     href="/build/agent-payments/policy-playground"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/70 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Policy playground
+                    {tr("policyPlayground")}
                     <ArrowRight className="h-4 w-4" />
                   </BuildLink>
                 </div>
@@ -195,22 +202,22 @@ export default function ErgoConnectPage() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                      Current posture
+                      {tr("currentPosture")}
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
-                      {spec.status.replace(/_/g, " ")}
+                      {tr("specStatus")}
                     </div>
                   </div>
                   <LockKeyhole className="h-9 w-9 text-orange-300" />
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-                  {spec.claim_boundary.public_language}
+                  {tr("claims.public_language")}
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <Metric label="Network" value={spec.posture.network} />
-                  <Metric label="Mainnet" value="closed" />
-                  <Metric label="Custody" value="false" />
-                  <Metric label="Signing" value="wallet boundary" />
+                  <Metric label={tr("network")} value={spec.posture.network} />
+                  <Metric label={tr("mainnet")} value={tr("closed")} />
+                  <Metric label={tr("custody")} value={tr("false")} />
+                  <Metric label={tr("signing")} value={tr("walletBoundary")} />
                 </div>
               </div>
             </div>
@@ -221,20 +228,20 @@ export default function ErgoConnectPage() {
           <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-3">
             <LanguagePanel
               icon={ShieldCheck}
-              title="Safe claim"
-              body={spec.claim_boundary.safe_claim}
+              title={tr("safeClaim")}
+              body={tr("claims.safe_claim")}
               tone="orange"
             />
             <LanguagePanel
               icon={XCircle}
-              title="Do not claim"
-              body={spec.claim_boundary.do_not_claim}
+              title={tr("doNotClaim")}
+              body={tr("claims.do_not_claim")}
               tone="red"
             />
             <LanguagePanel
               icon={LockKeyhole}
-              title="Security line"
-              body="Agents create intents and request policy checks; they never receive raw private keys or silent signing authority."
+              title={tr("securityLine")}
+              body={tr("agentsCreateIntentsAndRequestPolicyChecksThey")}
               tone="neutral"
             />
           </div>
@@ -243,9 +250,9 @@ export default function ErgoConnectPage() {
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
-              eyebrow="Signing path"
-              title="The wallet signs one approved action, not an agent's imagination."
-              body="ErgoConnect turns agent autonomy into reviewable stages: prove wallet control, define policy, create an intent, check the verdict, hand off exactly one transaction, then verify the receipt."
+              eyebrow={tr("signingPath")}
+              title={tr("theWalletSignsOneApprovedActionNotAn")}
+              body={tr("ergoConnectTurnsAgentAutonomyIntoReviewableStagesProve")}
             />
             <div className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               {visibleFlow.map((step, index) => {
@@ -260,7 +267,7 @@ export default function ErgoConnectPage() {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <h2 className="mt-4 text-lg font-bold text-white">{step}</h2>
+                    <h2 className="mt-4 text-lg font-bold text-white">{tr(`flow.item${index + 1}`)}</h2>
                   </div>
                 )
               })}
@@ -272,32 +279,32 @@ export default function ErgoConnectPage() {
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_1.05fr]">
             <div>
               <SectionHeader
-                eyebrow="CAIP namespace"
-                title="Ergo can be described in chain-agnostic agent language."
-                body="The point is not to claim a finished upstream integration. The point is to make Ergo accounts, assets, wallets, and payment intents explicit enough for agents and wallet libraries to inspect."
+                eyebrow={tr("cAIPNamespace")}
+                title={tr("ergoCanBeDescribedInChainAgnosticAgent")}
+                body={tr("thePointIsNotToClaimAFinished")}
               />
               <div className="mt-8 rounded-lg border border-white/10 bg-black/80 p-5">
-                <CodeLine label="namespace" value={spec.caip.namespace} />
-                <CodeLine label="mainnet" value={spec.caip.mainnet} />
-                <CodeLine label="testnet" value={spec.caip.testnet} />
-                <CodeLine label="account" value={spec.caip.account_format} />
-                <CodeLine label="asset" value={spec.caip.asset_format} />
+                <CodeLine label={tr("namespace")} value={spec.caip.namespace} />
+                <CodeLine label={tr("mainnetCaption")} value={spec.caip.mainnet} />
+                <CodeLine label={tr("testnet")} value={spec.caip.testnet} />
+                <CodeLine label={tr("account")} value={spec.caip.account_format} />
+                <CodeLine label={tr("asset")} value={spec.caip.asset_format} />
               </div>
             </div>
 
             <div>
               <SectionHeader
-                eyebrow="Signing surfaces"
-                title="Proof, handoff, policy."
-                body="Each surface has a different role. Keeping them separate is what prevents a quote, prompt, or remote tool from becoming a wallet."
+                eyebrow={tr("signingSurfaces")}
+                title={tr("proofHandoffPolicy")}
+                body={tr("eachSurfaceHasADifferentRoleKeepingThem")}
               />
               <div className="mt-8 grid gap-3">
                 {spec.signing_surfaces.map((surface) => (
                   <div key={surface.id} className="rounded-lg border border-white/10 bg-black/75 p-5">
-                    <h3 className="text-lg font-semibold text-white">{surface.label}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-400">{surface.role}</p>
+                    <h3 className="text-lg font-semibold text-white">{tr(`surfaces.${surface.id}.label`)}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-400">{tr(`surfaces.${surface.id}.role`)}</p>
                     <p className="mt-3 rounded-md border border-orange-500/20 bg-orange-500/[0.06] px-3 py-2 text-xs leading-relaxed text-orange-100">
-                      {surface.custody_boundary}
+                      {tr(`surfaces.${surface.id}.custody_boundary`)}
                     </p>
                   </div>
                 ))}
@@ -309,9 +316,9 @@ export default function ErgoConnectPage() {
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
-              eyebrow="Capability contract"
-              title="Capabilities are useful only if the boundary is explicit."
-              body="These are the callable pieces agents and developer tools can reason about. The manifest is intentionally conservative and keeps mainnet disabled."
+              eyebrow={tr("capabilityContract")}
+              title={tr("capabilitiesAreUsefulOnlyIfTheBoundaryIs")}
+              body={tr("theseAreTheCallablePiecesAgentsAndDeveloper")}
             />
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {spec.capabilities.map((capability) => (
@@ -319,9 +326,9 @@ export default function ErgoConnectPage() {
                   <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300/80">
                     {capability.id}
                   </div>
-                  <h3 className="mt-2 text-lg font-semibold text-white">{capability.label}</h3>
+                  <h3 className="mt-2 text-lg font-semibold text-white">{tr(`capabilities.${capability.id}.label`)}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-                    {capability.description}
+                    {tr(`capabilities.${capability.id}.description`)}
                   </p>
                 </div>
               ))}
@@ -333,20 +340,20 @@ export default function ErgoConnectPage() {
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <SectionHeader
-                eyebrow="Policy demo"
-                title="Agent cannot spend unless policy allows."
-                body="This is the first demo ErgoConnect should make obvious: an allowed testnet intent reaches a wallet handoff; a risky intent stops before signing."
+                eyebrow={tr("policyDemo")}
+                title={tr("agentCannotSpendUnlessPolicyAllows")}
+                body={tr("thisIsTheFirstDemoErgoConnectShouldMake")}
               />
               <div className="mt-8 grid gap-3">
-                <DemoPanel label="Allow case" value={spec.demo.allow_case} tone="allow" />
-                <DemoPanel label="Deny case" value={spec.demo.deny_case} tone="deny" />
-                <DemoPanel label="Expected result" value={spec.demo.expected_result} tone="neutral" />
+                <DemoPanel label={tr("allowCase")} value={tr("demoCases.allow_case")} tone="allow" />
+                <DemoPanel label={tr("denyCase")} value={tr("demoCases.deny_case")} tone="deny" />
+                <DemoPanel label={tr("expectedResult")} value={tr("demoCases.expected_result")} tone="neutral" />
               </div>
             </div>
 
             <div className="rounded-lg border border-white/10 bg-black/80 p-5">
               <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300">
-                Example policy
+                {tr("examplePolicy")}
               </div>
               <pre className="mt-4 overflow-x-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
                 {JSON.stringify(spec.example_policy, null, 2)}
@@ -358,9 +365,9 @@ export default function ErgoConnectPage() {
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
-              eyebrow="Package plan"
-              title="Small SDK surface first, production claims later."
-              body="The package plan is a developer target, not a published production guarantee. It should wrap ErgoAuth, ErgoPay, policy checks, and receipt verification without turning agents into custodians."
+              eyebrow={tr("packagePlan")}
+              title={tr("smallSDKSurfaceFirstProductionClaimsLater")}
+              body={tr("thePackagePlanIsADeveloperTargetNot")}
             />
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {spec.package_plan.map((pkg) => (
@@ -374,27 +381,27 @@ export default function ErgoConnectPage() {
               <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300">
-                    Local package skeleton
+                    {tr("localPackageSkeleton")}
                   </div>
                   <h2 className="mt-3 text-2xl font-bold text-white">
                     {spec.developer_package_skeleton.package_name}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-                    {spec.developer_package_skeleton.boundary}
+                    {tr("skeleton.boundary")}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <MiniBadge label={spec.developer_package_skeleton.status} />
-                    <MiniBadge label={`version ${spec.developer_package_skeleton.version}`} />
-                    <MiniBadge label="npm false" />
-                    <MiniBadge label="private true" />
+                    <MiniBadge label={tr("skeleton.status")} />
+                    <MiniBadge label={tr("versionNumber", { version: spec.developer_package_skeleton.version })} />
+                    <MiniBadge label={tr("npmFalse")} />
+                    <MiniBadge label={tr("privateTrue")} />
                   </div>
                 </div>
                 <div className="rounded-lg border border-white/10 bg-black/90 p-4">
-                  <CodeLine label="repo" value={spec.developer_package_skeleton.repo} />
-                  <CodeLine label="path" value={spec.developer_package_skeleton.path} />
-                  <CodeLine label="command" value={spec.developer_package_skeleton.command} />
+                  <CodeLine label={tr("repo")} value={spec.developer_package_skeleton.repo} />
+                  <CodeLine label={tr("path")} value={spec.developer_package_skeleton.path} />
+                  <CodeLine label={tr("command")} value={spec.developer_package_skeleton.command} />
                   <CodeLine
-                    label="hooks"
+                    label={tr("hooks")}
                     value={spec.developer_package_skeleton.exports.join(", ")}
                   />
                 </div>
@@ -406,23 +413,20 @@ export default function ErgoConnectPage() {
                 <div className="max-w-3xl">
                   <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-orange-300">
                     <ReceiptText className="h-4 w-4" />
-                    Next build step
+                    {tr("nextBuildStep")}
                   </div>
                   <h2 className="mt-3 text-2xl font-bold text-white">
-                    Turn the wallet boundary into a reference flow.
+                    {tr("turnTheWalletBoundaryIntoAReferenceFlow")}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-                    The next implementation layer is a small ErgoConnect kit:
-                    hooks for connection state, ErgoAuth proof, ErgoPay handoff,
-                    policy verdicts, and receipt verification around one
-                    testnet payment intent.
+                    {tr("theNextImplementationLayerIsASmallErgoConnect")}
                   </p>
                 </div>
                 <BuildLink
                   href="/build/agent-payments/wallet-agent-runner"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-orange-500 bg-orange-500 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-black transition hover:bg-orange-400"
                 >
-                  Reference runner
+                  {tr("referenceRunner")}
                   <ArrowRight className="h-4 w-4" />
                 </BuildLink>
               </div>

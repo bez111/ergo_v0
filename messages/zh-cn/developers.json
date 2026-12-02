@@ -5,37 +5,37 @@
       "developers": "开发者"
     },
     "seo": {
-      "title": "Ergo 开发者 — ErgoScript、SDK、eUTXO 模式与 API | Build on Ergo",
-      "description": "在 Ergo 上构建更安全的 dApp：学习 ErgoScript，使用 eUTXO 模式与 SDK（Fleet、AppKit、sigma-rust），并利用可预测的成本与可选隐私（Sigma）。",
+      "title": "开发自主工作清算系统：ErgoScript、收据和 eUTXO 模式｜Ergo 开发者",
+      "description": "通过 Fleet SDK、ErgoScript 谓词、可编程信用、收据包和钱包策略，在 Ergo 上构建自主工作结算系统。可在测试网上验证证明流程，主网上线须经审计。",
       "keywords": [
-        "Ergo developers",
+        "Ergo 开发者",
         "ErgoScript",
         "eUTXO",
-        "smart contracts",
+        "智能合约",
+        "在 Ergo 上开发",
         "Ergo SDK",
         "Fleet SDK",
-        "AppKit",
-        "sigma-rust",
-        "blockchain development",
-        "Sigma protocols",
-        "Ergo API",
-        "acceptance predicates",
+        "ergo-agent-pay",
+        "自主工作结算",
+        "智能体结算收据",
+        "智能体支付",
+        "面向 AI 智能体的区块链",
+        "面向自主智能体的区块链",
+        "机器间支付",
+        "自主智能体 SDK",
+        "验收谓词",
         "Babel Fees",
-        "programmable credit",
-        "machine-to-machine payments",
+        "可编程信用",
+        "机器间结算",
         "sigma-rust",
         "AppKit",
-        "blockchain development",
-        "Sigma protocols",
+        "区块链开发",
+        "Sigma 协议",
         "Ergo API",
-        "dApp development",
-        "agentic blockchain",
-        "Ergo grants",
-        "ErgoScript tutorial",
-        "dApp development",
-        "autonomous work clearing",
-        "Ergo grants",
-        "ErgoScript tutorial"
+        "去中心化应用开发",
+        "自主工作清算",
+        "Ergo 开发资助",
+        "ErgoScript 教程"
       ]
     },
     "schema": {
@@ -52,23 +52,23 @@
           "AppKit",
           "sigma-rust"
         ],
-        "proficiencyLevel": "Beginner",
-        "technicalAudience": "Developers, Engineers, Technical Founders",
+        "proficiencyLevel": "入门",
+        "technicalAudience": "开发者、工程师和技术创业者",
         "about": [
           {
             "name": "ErgoScript"
           },
           {
-            "name": "eUTXO Model"
+            "name": "eUTXO 模型"
           },
           {
-            "name": "Sigma Protocols"
+            "name": "Sigma 协议"
           },
           {
-            "name": "Blockchain Development"
+            "name": "区块链开发"
           },
           {
-            "name": "Smart Contracts"
+            "name": "智能合约"
           }
         ]
       },
@@ -123,20 +123,20 @@
       "titleHighlight": "Ergo",
       "items": [
         {
-          "title": "eUTXO Model: No Surprises",
-          "description": "No protocol-level reentrancy by construction. MEV-resistant by design exploitation. No hidden global state. Know exactly what your contract will cost before execution."
+          "title": "eUTXO 模型：执行结果可预期",
+          "description": "这种结构避免了协议层重入，无须依赖隐藏的全局状态，设计上也有助于抵御 MEV 利用。执行前即可确定合约成本。"
         },
         {
-          "title": "Sigma Protocols: Privacy Without PhD",
-          "description": "Built-in zero-knowledge proofs. Add privacy features without cryptography expertise. Ring signatures, threshold proofs, all native."
+          "title": "Sigma 协议：轻松开发隐私功能",
+          "description": "内置零知识证明，无须精通密码学就能添加隐私功能。环签名和门限证明均由协议原生支持。"
         },
         {
-          "title": "Proof-of-Work: No Chain Halts",
-          "description": "No rollbacks. No governance attacks. No validator cartels. Battle-tested security that just works."
+          "title": "工作量证明：保持网络运行",
+          "description": "经过实践检验的安全模型，避免链回滚、治理攻击和验证者串谋。"
         },
         {
-          "title": "Fair Launch: No Corporate BS",
-          "description": "Zero VC premines. Zero foundation tax. Build on a chain where the community actually owns the network."
+          "title": "公平启动，由社区拥有网络",
+          "description": "没有为风投机构预挖，也不征收基金会税。你可以在真正属于社区的网络上开发。"
         }
       ]
     },
@@ -148,18 +148,18 @@
       "steps": [
         {
           "step": 1,
-          "title": "Install Fleet SDK",
-          "description": "Add Fleet SDK to your JavaScript/TypeScript project"
+          "title": "安装 Fleet SDK",
+          "description": "将 Fleet SDK 添加到 JavaScript 或 TypeScript 项目。"
         },
         {
           "step": 2,
-          "title": "Connect to Ergo",
-          "description": "Initialize connection to Ergo network"
+          "title": "连接 Ergo",
+          "description": "初始化与 Ergo 网络的连接。"
         },
         {
           "step": 3,
-          "title": "Build Transaction",
-          "description": "Create your first Ergo transaction"
+          "title": "构建交易",
+          "description": "创建你的第一笔 Ergo 交易。"
         }
       ]
     },
@@ -171,63 +171,63 @@
       "items": [
         {
           "slug": "eutxo-model",
-          "title": "eUTXO Model",
-          "description": "Parallel smart contracts"
+          "title": "eUTXO 模型",
+          "description": "可并行执行的智能合约"
         },
         {
           "slug": "ergoscript",
           "title": "ErgoScript",
-          "description": "Safe smart contracts"
+          "description": "安全的智能合约"
         },
         {
           "slug": "secure-pow",
           "title": "Autolykos PoW",
-          "description": "ASIC-resistant mining"
+          "description": "抗 ASIC 挖矿"
         },
         {
           "slug": "storage-rent",
-          "title": "Storage Rent",
-          "description": "State sustainability"
+          "title": "存储租金",
+          "description": "维持链上状态的可持续性"
         },
         {
           "slug": "privacy-features",
-          "title": "Sigma Protocols",
-          "description": "Zero-knowledge proofs"
+          "title": "Sigma 协议",
+          "description": "零知识证明"
         },
         {
           "slug": "nipopows",
           "title": "NIPoPoWs",
-          "description": "Light clients & bridges"
+          "description": "轻客户端与跨链桥"
         },
         {
           "slug": "oracle-pools",
-          "title": "Oracle Pools",
-          "description": "Decentralized data feeds"
+          "title": "预言机池",
+          "description": "去中心化数据馈送"
         },
         {
           "slug": "native-tokens",
-          "title": "Native Tokens",
-          "description": "Protocol-level tokens"
+          "title": "原生代币",
+          "description": "协议层代币"
         },
         {
           "slug": "babel-fees",
-          "title": "Babel Fees",
+          "title": "Babel 手续费",
           "description": "Pay fees through supported token-to-ERG paths"
         },
         {
           "slug": "subblocks",
-          "title": "Subblocks",
-          "description": "Fast confirmations"
+          "title": "子区块",
+          "description": "快速确认"
         },
         {
           "slug": "velvet-forks",
-          "title": "Velvet Forks",
-          "description": "Seamless upgrades"
+          "title": "天鹅绒分叉",
+          "description": "平滑升级"
         },
         {
           "slug": "adaptive-emission",
-          "title": "Adaptive Emission",
-          "description": "Monetary policy"
+          "title": "自适应发行",
+          "description": "货币政策"
         }
       ]
     },
@@ -240,23 +240,23 @@
         {
           "name": "Fleet SDK",
           "language": "TypeScript / JavaScript",
-          "description": "Most popular SDK for web apps and Node.js projects",
+          "description": "常用于 Web 应用和 Node.js 项目的 SDK",
           "recommended": true
         },
         {
           "name": "AppKit",
           "language": "Java / Scala / Kotlin",
-          "description": "JVM SDK for backend services and Android apps"
+          "description": "适用于后端服务和 Android 应用的 JVM SDK"
         },
         {
           "name": "sigma-rust",
           "language": "Rust",
-          "description": "High-performance Rust implementation"
+          "description": "用 Rust 编写的高性能实现"
         },
         {
           "name": "ergpy",
           "language": "Python",
-          "description": "Python wrapper for Ergo development"
+          "description": "面向 Ergo 开发的 Python 封装库"
         }
       ]
     },
@@ -267,24 +267,24 @@
       "explore": "浏览",
       "items": [
         {
-          "title": "ErgoScript Course",
-          "description": "Learn the fundamentals of ErgoScript programming",
-          "tag": "Start Here"
+          "title": "ErgoScript 课程",
+          "description": "学习 ErgoScript 编程基础",
+          "tag": "从这里开始"
         },
         {
-          "title": "Dev Patterns",
-          "description": "Copy-paste smart contract blueprints",
-          "tag": "Code"
+          "title": "开发模式",
+          "description": "可直接复制使用的智能合约模板",
+          "tag": "代码"
         },
         {
-          "title": "Playbooks",
-          "description": "Step-by-step development guides",
-          "tag": "Guides"
+          "title": "实战手册",
+          "description": "分步开发指南",
+          "tag": "指南"
         },
         {
-          "title": "Glossary",
-          "description": "Key terms and concepts explained",
-          "tag": "Reference"
+          "title": "术语表",
+          "description": "了解重要术语和概念",
+          "tag": "参考"
         }
       ]
     },
@@ -316,32 +316,34 @@
       "readMore": "深入阅读：eUTXO vs 账户模型",
       "rows": [
         {
-          "criterion": "Base Model",
+          "criterion": "基础模型",
           "bitcoin": "UTXO",
-          "ethereum": "Account",
+          "ethereum": "账户模型",
           "ergo": "eUTXO"
         },
         {
-          "criterion": "Smart Contract Safety",
-          "bitcoin": "Limited",
-          "ethereum": "Reentrancy risks",
-          "ergo": "Predictable, safer"
+          "criterion": "智能合约安全性",
+          "bitcoin": "支持有限",
+          "ethereum": "存在重入风险",
+          "ergo": "行为可预期，更安全"
         },
         {
-          "criterion": "Privacy Features (L1)",
-          "bitcoin": "Transparent",
-          "ethereum": "Transparent",
-          "ergo": "Optional (Sigma)"
+          "criterion": "一层网络的隐私功能",
+          "bitcoin": "公开透明",
+          "ethereum": "公开透明",
+          "ergo": "可选隐私（Sigma）"
         },
         {
-          "criterion": "Fees & Predictability",
-          "bitcoin": "Volatile",
-          "ethereum": "High, unpredictable",
-          "ergo": "Low, predictable"
+          "criterion": "费用及其可预测性",
+          "bitcoin": "波动较大",
+          "ethereum": "费用较高且难以预测",
+          "ergo": "费用较低且可预测"
         }
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "网络快照",
+      "recorded": "数据记录日期",
       "title": "实时网络",
       "titleHighlight": "健康状况",
       "subtitle": "稳定的基础层 = 可靠的智能合约",
@@ -375,28 +377,28 @@
       "titleHighlight": "常见问题",
       "items": [
         {
-          "question": "How do I start building on Ergo?",
-          "answer": "Start by learning ErgoScript fundamentals, set up the Ergo development environment (Scala/JavaScript SDKs), explore example contracts on GitHub, and join the developer Discord for support. The /learn section has structured paths for new developers."
+          "question": "如何开始在 Ergo 上开发？",
+          "answer": "先学习 ErgoScript 基础，使用 Scala 或 JavaScript SDK 配置开发环境，再到 GitHub 查看合约示例。你可以加入开发者 Discord 寻求帮助，也可在 /learn 找到适合新手的学习路线。"
         },
         {
-          "question": "What programming languages can I use for Ergo?",
-          "answer": "ErgoScript is the native smart contract language. For app development, use: Scala/Java (Appkit SDK), JavaScript/TypeScript (Fleet SDK), Rust (sigma-rust), or Python (ergpy). Most developers start with Fleet SDK for web apps."
+          "question": "可以用哪些编程语言开发 Ergo 应用？",
+          "answer": "ErgoScript 是原生智能合约语言。应用开发可选用 Scala 或 Java（AppKit SDK）、JavaScript 或 TypeScript（Fleet SDK）、Rust（sigma-rust），或 Python（ergpy）。开发 Web 应用时，多数人从 Fleet SDK 入手。"
         },
         {
-          "question": "Is ErgoScript hard to learn?",
-          "answer": "ErgoScript has a learning curve different from Solidity. It's functional and declarative rather than imperative. If you know Scala or functional programming, it's easier. The eUTXO model requires new thinking but prevents entire classes of bugs (no reentrancy)."
+          "question": "ErgoScript 难学吗？",
+          "answer": "ErgoScript 采用函数式、声明式编程，与 Solidity 的命令式思路不同。熟悉 Scala 或函数式编程会更容易上手。eUTXO 模型需要新的思维方式，同时能从结构上避免重入等问题。"
         },
         {
-          "question": "What makes Ergo different for developers?",
-          "answer": "Ergo offers: eUTXO model (no protocol-level reentrancy by construction, predictable costs), Sigma Protocols (built-in privacy primitives), NiPoPoWs (light clients), and predictable ~$0.01 fees. Smart contracts are safer by design."
+          "question": "对开发者来说，Ergo 有什么不同？",
+          "answer": "Ergo 的 eUTXO 模型在结构上避免协议层重入，也让成本可预测。Sigma 协议提供原生隐私机制，NiPoPoW 支持轻客户端。手续费通常约为 0.01 美元，智能合约的设计也强调安全性。"
         },
         {
-          "question": "Where can I find ErgoScript code examples?",
-          "answer": "Check the /patterns page for copy-paste ready contract patterns, /playbooks for step-by-step guides, and docs.ergoplatform.com for the official reference. GitHub repos of ecosystem projects provide real-world examples."
+          "question": "在哪里可以找到 ErgoScript 代码示例？",
+          "answer": "在 /patterns 可以找到可复制的合约模式，/playbooks 提供分步指南，docs.ergoplatform.com 是官方参考文档。生态项目的 GitHub 仓库中也有实际应用示例。"
         },
         {
-          "question": "Are there grants for Ergo developers?",
-          "answer": "Yes! The Ergo Foundation offers grants for open-source projects, dApps, tooling, and research. Apply via GitHub or join the developer community to discuss your project first."
+          "question": "Ergo 开发者可以申请资助吗？",
+          "answer": "可以。Ergo 基金会为开源项目、去中心化应用、开发工具和研究提供资助。可通过 GitHub 申请，也可以先到开发者社区讨论项目。"
         }
       ]
     },
@@ -411,24 +413,24 @@
       "description": "获取新 SDK、ErgoScript 功能及生态系统进展的最新通知。"
     },
     "agentEconomy": {
-      "badge": "智能代理经济",
-      "title": "正在为自主智能代理构建应用？",
-      "description": "Ergo 是唯一内置可编程信用、接受谓词和可验证储备的结算层——提供超越基础支付的一切代理所需能力。",
+      "badge": "智能体经济",
+      "title": "在为自主智能体开发应用？",
+      "description": "Ergo 提供了一个结算参考框架，支持可编程信用、验收条件和可验证的储备金业务流程，让智能体能够开展基本支付以外的经济活动。",
       "items": [
         {
-          "title": "Agent Economy",
-          "description": "Why Ergo is the base layer for autonomous economic agents: credit, notes, programmable trust.",
-          "tag": "Overview"
+          "title": "智能体经济",
+          "description": "了解信用、Note 和可编程信任如何让 Ergo 成为自主经济智能体的基础层。",
+          "tag": "概览"
         },
         {
-          "title": "Agent Payments",
-          "description": "Technical architecture: Reserve · Note · Tracker · Predicate — with Fleet SDK code examples.",
-          "tag": "Architecture"
+          "title": "智能体支付",
+          "description": "通过 Fleet SDK 代码示例了解 Reserve、Note、Tracker 和 Predicate 的技术架构。",
+          "tag": "架构"
         },
         {
-          "title": "Testnet Demos",
-          "description": "Reference flows on Ergo testnet: API call payment, credit system, community reserve.",
-          "tag": "Testnet"
+          "title": "测试网演示",
+          "description": "查看 Ergo 测试网上的参考流程：API 调用付费、信用系统和社区储备金。",
+          "tag": "测试网"
         }
       ]
     }

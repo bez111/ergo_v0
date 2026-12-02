@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "Un exchange decentralizzato (DEX) non-custodial per Ergo e Cardano, che consente il trading AMM e order book su entrambi gli ecosistemi.",
+      "description": "Infrastruttura DEX storica di Ergo. Il vecchio dominio ergodex.io rimanda ora a Crux Finance. La storia del progetto è su ErgoDocs.",
+      "longDescription": "Infrastruttura DEX storica di Ergo. Il vecchio dominio ergodex.io rimanda ora a Crux Finance. La storia del progetto è su ErgoDocs.",
       "features": [
-        "DEX Cross-chain per Ergo & Cardano",
-        "Trading non-custodial",
-        "Modelli AMM e order book",
-        "Fornitura di liquidità per ecosistemi ERG e ADA"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

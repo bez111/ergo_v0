@@ -1,7 +1,8 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import type { SageQuote } from "@/lib/sage/payments/types"
+import { loadBuyerQuote, saveBuyerQuote } from "@/lib/sage/payments/browser-quote"
+import type { SageBuyerQuote } from "@/lib/sage/payments/types"
 
 export type PaymentStatus =
   | "idle"
@@ -13,7 +14,7 @@ export type PaymentStatus =
 
 interface PaymentState {
   status: PaymentStatus
-  quote: SageQuote | null
+  quote: SageBuyerQuote | null
   /** Reason the gate flagged this question as premium. */
   reason?: string
   rationale?: string
@@ -39,7 +40,7 @@ interface QuoteResponse {
   premium: boolean
   reason?: string
   rationale?: string
-  quote?: SageQuote
+  quote?: SageBuyerQuote
   error?: string
 }
 
@@ -62,6 +63,11 @@ export function useSagePayment() {
   const requestQuote = useCallback(async (question: string) => {
     setState({ ...initial, status: "requesting_quote" })
     try {
+      const original = await loadBuyerQuote(question)
+      if (original) {
+        setState({ ...initial, status: "awaiting_payment", quote: original })
+        return original
+      }
       const res = await fetch("/api/sage/quote", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -79,6 +85,7 @@ export function useSagePayment() {
         setState({ ...initial })
         return null
       }
+      await saveBuyerQuote(question, body.quote)
       setState({
         ...initial,
         status: "awaiting_payment",
@@ -96,12 +103,7 @@ export function useSagePayment() {
 
   const submitPayment = useCallback(
     async (noteBoxId: string, question: string) => {
-      const quote = await new Promise<SageQuote | null>((resolve) => {
-        setState((s) => {
-          resolve(s.quote)
-          return { ...s, status: "verifying", error: null }
-        })
-      })
+      const quote = state.quote
       if (!quote) {
         setState((s) => ({
           ...s,
@@ -111,7 +113,9 @@ export function useSagePayment() {
         return null
       }
 
+      setState((s) => ({ ...s, status: "verifying", error: null }))
       try {
+        await saveBuyerQuote(question, quote, true)
         const res = await fetch("/api/sage/verify-payment", {
           method: "POST",
           headers: { "content-type": "application/json" },
@@ -144,7 +148,7 @@ export function useSagePayment() {
         return null
       }
     },
-    [],
+    [state.quote],
   )
 
   const reset = useCallback(() => setState(initial), [])

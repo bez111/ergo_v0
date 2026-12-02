@@ -1,6 +1,7 @@
+import { getTranslations } from "next-intl/server"
 import type { Metadata } from "next"
 import { devServicesSnapshot } from "@/lib/agent-economy/static-proof-snapshots"
-import { getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { DevServicesClient } from "./DevServicesClient"
 
 const BASE_URL = "https://www.ergoblockchain.org"
@@ -11,16 +12,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const tr = await getTranslations({ locale, namespace: "developerTools.services" })
 
   return {
-    title: "Developer Services | Ergo",
+    title: tr("developerServicesErgo"),
     description:
-      "A live developer workbench for Ergo: testnet faucet surface, address inspector, box and transaction lookup, Sage receipt verification, Blake2b hashing, MCP status, and machine-readable service index.",
+      tr("aLiveDeveloperWorkbenchForErgoTestnetFaucet"),
     alternates: getAlternates("/build/services", locale),
     openGraph: {
-      title: "Ergo Developer Services",
+      title: tr("ergoDeveloperServices"),
       description:
-        "Fast helpers for builders: faucet, inspectors, receipt verifier, hashing, MCP, and live service status.",
+        tr("fastHelpersForBuildersFaucetInspectorsReceiptVerifier"),
       url: getCanonicalUrl("/build/services", locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -28,17 +30,17 @@ export async function generateMetadata({
           url: `${BASE_URL}/og/hubs/developers.jpg`,
           width: 1200,
           height: 630,
-          alt: "Ergo developer services workbench",
+          alt: tr("ergoDeveloperServicesWorkbench"),
         },
       ],
       type: "website",
-      locale: locale === "ru" ? "ru_RU" : "en_US",
+      locale: getOgLocale(locale),
     },
     twitter: {
       card: "summary_large_image",
-      title: "Ergo Developer Services",
+      title: tr("ergoDeveloperServices"),
       description:
-        "A compact workbench for Ergo builders: faucet, inspectors, receipt verifier, hashing, MCP, and live status.",
+        tr("aCompactWorkbenchForErgoBuildersFaucetInspectors"),
       images: [`${BASE_URL}/og/hubs/developers.jpg`],
     },
   }

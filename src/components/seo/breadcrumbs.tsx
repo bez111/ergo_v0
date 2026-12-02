@@ -1,8 +1,10 @@
 'use client'
 
-import Link from 'next/link'
+import { useLocale, useTranslations } from 'next-intl'
+import { siteConfig } from '@/config/site-config'
+import { getPathname, Link, usePathname } from '@/i18n/navigation'
+import { getLocalizedPath } from '@/lib/i18n-seo'
 import { ChevronRight, Home } from 'lucide-react'
-import { usePathname } from 'next/navigation'
 import Script from 'next/script'
 
 // Types
@@ -142,7 +144,9 @@ export function Breadcrumbs({
   className = ''
 }: BreadcrumbsProps) {
   const pathname = usePathname()
-  const baseUrl = 'https://www.ergoblockchain.org'
+  const locale = useLocale()
+  const t = useTranslations('common')
+  const baseUrl = siteConfig.siteUrl
   
   // Determine breadcrumb items based on props
   let breadcrumbItems: BreadcrumbItem[]
@@ -159,20 +163,29 @@ export function Breadcrumbs({
   }
   
   // Add home if requested
-  const finalItems = showHome 
-    ? [{ name: 'Home', href: '/' }, ...breadcrumbItems]
-    : breadcrumbItems
+  const itemsWithPaths = breadcrumbItems.map(item =>
+    item.href.startsWith('/') && !item.href.startsWith('//')
+      ? { ...item, href: getLocalizedPath(item.href, 'en') }
+      : item
+  )
+  const finalItems = showHome && itemsWithPaths[0]?.href !== '/'
+    ? [{ name: t('home'), href: '/' }, ...itemsWithPaths]
+    : itemsWithPaths
 
   // Generate JSON-LD schema
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "@id": `${baseUrl}${pathname}#breadcrumbs`,
+    "@id": `${baseUrl}${getPathname({ locale, href: pathname })}#breadcrumbs`,
     "itemListElement": finalItems.map((item, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      ...(item.href !== '#' && { "item": `${baseUrl}${item.href}` })
+      ...(item.href !== '#' && {
+        "item": new URL(item.href.startsWith('/') && !item.href.startsWith('//')
+          ? getPathname({ locale, href: item.href })
+          : item.href, baseUrl).href
+      })
     }))
   }
 
@@ -186,12 +199,12 @@ export function Breadcrumbs({
           type="application/ld+json" 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} 
         />
-        <nav aria-label="Breadcrumb" className="sr-only">
+        <nav aria-label={t('aria.breadcrumb')} className="sr-only">
           <ol>
             {finalItems.map((item, index) => (
               <li key={`${item.href}-${index}`}>
                 {item.href !== '#' ? (
-                  <a href={`${baseUrl}${item.href}`}>{item.name}</a>
+                  <Link href={item.href}>{item.name}</Link>
                 ) : (
                   <span aria-current="page">{item.name}</span>
                 )}
@@ -215,7 +228,7 @@ export function Breadcrumbs({
       />
       
       <nav 
-        aria-label="Breadcrumb"
+        aria-label={t('aria.breadcrumb')}
         className={`flex items-center flex-wrap gap-1 text-sm text-neutral-400 ${className}`}
       >
         {finalItems.map((item, index) => (
@@ -235,8 +248,8 @@ export function Breadcrumbs({
               >
                 {index === 0 && showHome ? (
                   <>
-                    <Home className="w-3.5 h-3.5" aria-label="Home" />
-                    <span className="sr-only">Home</span>
+                    <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="sr-only">{item.name}</span>
                   </>
                 ) : (
                   item.name

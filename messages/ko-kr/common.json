@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Ergo 커뮤니티 포털",
+    "filters": "필터",
+    "type": "유형",
+    "language": "언어",
+    "all": "전체",
+    "popular": "인기 검색어",
+    "recent": "최근 검색어",
+    "clear": "기록 삭제",
+    "matches": "검색 결과",
+    "details": "자세히",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "reset": "보기 초기화"
+  },
   "common": {
     "loading": "로딩 중...",
     "error": "오류",
@@ -362,6 +377,27 @@
     "caveat": "주의"
   },
   "navigation": {
+    "menu": {
+      "start": "시작하기",
+      "explore": "Ergo 둘러보기",
+      "developers": "개발자",
+      "docs": "문서",
+      "ecosystem": "앱과 생태계",
+      "technology": "Ergo의 작동 원리",
+      "learn": "학습 자료",
+      "mining": "채굴",
+      "blog": "블로그",
+      "use": "ERG 사용법",
+      "developerHub": "개발자 가이드",
+      "playground": "ErgoScript 플레이그라운드",
+      "tools": "API 및 도구",
+      "agents": "에이전트 경제",
+      "proofs": "테스트넷 증명",
+      "navLabel": "주 탐색 메뉴",
+      "toggle": "메뉴 열기",
+      "close": "메뉴 닫기",
+      "home": "Ergo 홈"
+    },
     "home": "홈",
     "build": "빌드",
     "playground": "Playground",

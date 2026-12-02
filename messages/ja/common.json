@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Ergo コミュニティポータル",
+    "filters": "フィルター",
+    "type": "種類",
+    "language": "言語",
+    "all": "すべて",
+    "popular": "人気の検索",
+    "recent": "最近の検索",
+    "clear": "履歴を消去",
+    "matches": "一致箇所",
+    "details": "詳細",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "reset": "表示をリセット"
+  },
   "common": {
     "loading": "読み込み中...",
     "error": "エラー",
@@ -362,6 +377,27 @@
     "caveat": "注意"
   },
   "navigation": {
+    "menu": {
+      "start": "はじめに",
+      "explore": "Ergoを知る",
+      "developers": "開発者向け",
+      "docs": "ドキュメント",
+      "ecosystem": "アプリとエコシステム",
+      "technology": "Ergoの仕組み",
+      "learn": "学習ガイド",
+      "mining": "マイニング",
+      "blog": "ブログ",
+      "use": "ERGの使い方",
+      "developerHub": "開発者ガイド",
+      "playground": "ErgoScriptプレイグラウンド",
+      "tools": "APIとツール",
+      "agents": "エージェント経済",
+      "proofs": "テストネット上の証明",
+      "navLabel": "メインナビゲーション",
+      "toggle": "メニューを開く",
+      "close": "メニューを閉じる",
+      "home": "Ergoのホーム"
+    },
     "home": "ホーム",
     "build": "構築",
     "playground": "Playground",

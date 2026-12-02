@@ -37,7 +37,7 @@ export const localeConfig = {
 async function loadMessages(locale: string): Promise<Record<string, unknown>> {
   const files = [
     'agent-economy', 'build', 'common', 'demos', 'home', 'blog', 'community', 'compare', 'content-hubs',
-    'developers', 'ecosystem', 'ecosystem-projects', 'events', 'faq', 'hodlers', 'infographics',
+    'developer-tools', 'developers', 'ecosystem', 'ecosystem-projects', 'events', 'faq', 'hodlers', 'infographics',
     'learn', 'manifesto', 'miners', 'misc', 'newsletter', 'patterns', 'seo', 'start',
     'technology', 'use', 'wallet'
   ];
@@ -53,8 +53,8 @@ async function loadMessages(locale: string): Promise<Record<string, unknown>> {
   return modules.reduce((acc, mod) => ({ ...acc, ...mod }), {});
 }
 
-export default getRequestConfig(async ({ locale }) => {
-  // Если locale не определен или не поддерживается, используем английский
+export default getRequestConfig(async ({ requestLocale }) => {
+  const locale = await requestLocale;
   const safeLocale = locale && (locales as readonly string[]).includes(locale) ? locale : 'en';
   
   return {

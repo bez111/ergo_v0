@@ -4,12 +4,15 @@ import React from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 
-export default function ConstraintsPage() {
+export default async function ConstraintsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const linkLocale = locale === "en" ? undefined : locale;
+
   return (
     <>
       <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-4 leading-tight pb-1">Mobile Build Constraints for Scala/JVM Components</h1>
       <div className="mb-6">
-        <Link href="/docs/developers/tooling/mobile" className="inline-flex items-center px-5 py-2 bg-cyan-500 rounded-xl font-semibold text-black hover:bg-cyan-600 transition-transform hover:scale-105">
+        <Link locale={linkLocale} href="/docs/developers/tooling/mobile" className="inline-flex items-center px-5 py-2 bg-cyan-500 rounded-xl font-semibold text-black hover:bg-cyan-600 transition-transform hover:scale-105">
           <ArrowLeft className="w-5 h-5 mr-2" />Back
         </Link>
       </div>
@@ -46,7 +49,7 @@ export default function ConstraintsPage() {
           <li><b>Gluon SubstrateVM (GraalVM):</b> Can compile Java/Scala applications into native iOS binaries.</li>
           <li><b>Kotlin Multiplatform Mobile (KMM):</b> While focused on Kotlin, it provides mechanisms for sharing code (potentially including Scala via JVM interop) between Android and iOS, often compiling to native code for iOS.</li>
         </ul>
-        <li><b>Sigma-Rust Bindings:</b> For core Ergo cryptographic operations, using the <a href="sigma-rust.md" className="text-cyan-400 hover:underline">iOS bindings provided by sigma-rust</a> is often the most practical approach for iOS development, avoiding the complexities of running a full JVM environment.</li>
+        <li><b>Sigma-Rust Bindings:</b> For core Ergo cryptographic operations, using the <Link locale={linkLocale} href="/docs/developers/tooling/sigma-rust" className="text-cyan-400 hover:underline">iOS bindings provided by sigma-rust</Link> is often the most practical approach for iOS development, avoiding the complexities of running a full JVM environment.</li>
       </ul>
       <h2 className="text-2xl font-bold text-cyan-400 mb-4 mt-8">General Recommendations & Resources</h2>
       <ul className="list-disc pl-6 text-gray-300 mb-4 space-y-1">

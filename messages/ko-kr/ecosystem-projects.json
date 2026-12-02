@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "Ergo 및 Cardano를 위한 비수탁형 분산형 거래소(DEX)로, 두 생태계에 걸쳐 AMM 및 주문장 거래를 가능하게 합니다.",
+      "description": "Ergo DEX의 역사적 인프라입니다. 기존 도메인 ergodex.io는 현재 Crux Finance로 연결됩니다. 프로젝트 이력은 ErgoDocs를 참조하세요.",
+      "longDescription": "Ergo DEX의 역사적 인프라입니다. 기존 도메인 ergodex.io는 현재 Crux Finance로 연결됩니다. 프로젝트 이력은 ErgoDocs를 참조하세요.",
       "features": [
-        "Ergo & Cardano 크로스체인 DEX",
-        "비수탁형 거래",
-        "AMM 및 주문장 모델",
-        "ERG 및 ADA 생태계 유동성 공급"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

@@ -26,6 +26,11 @@ export interface SageQuote {
   deadline: `+${number} blocks`
 }
 
+/** Kept by the buyer for verification and recovery. Never part of a public receipt. */
+export interface SageBuyerQuote extends SageQuote {
+  authorization: string
+}
+
 export interface SagePaymentProof {
   quoteId: string
   noteBoxId: string

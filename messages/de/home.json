@@ -1,5 +1,28 @@
 {
   "hero": {
+    "network": {
+      "live": "Live",
+      "height": "Blockhöhe",
+      "txIndex": "Letzter Transaktionsindex",
+      "hash": "Hashrate",
+      "supply": "Umlaufmenge",
+      "max": "von maximal {supply}",
+      "age": "Netzwerkalter",
+      "days": "{days} Tage",
+      "since": "seit dem Start"
+    },
+    "portal": {
+      "headline": "Wo autonome Arbeit bezahlt, belegt und abgerechnet wird.",
+      "intro": "Ergo ist eine Proof-of-Work-Blockchain. Wähle eine Wallet, entwickle mit ErgoScript oder prüfe einen Zahlungsbeleg im Testnetz.",
+      "start": "Erste Schritte",
+      "develop": "Entwicklerleitfäden",
+      "receipt": "Testnetz-Beleg prüfen",
+      "status": "Live-Nachweis",
+      "full": "Belegarchiv",
+      "settled": "Abgerechnet",
+      "audit": "Audit ausstehend",
+      "summary": "Nachweisstatus"
+    },
     "gates": {
       "label": "Bestandene Prüfungen",
       "unavailable": "Status nicht verfügbar"

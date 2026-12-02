@@ -96,6 +96,10 @@ const redirectRoutes = new Map([
   ["/miners-pools", "/miners"],
   ["/patterns/time-locked-contracts", "/patterns/ergo-block-height-time-lock"],
   ["/ru/ecosystem/market", "/ru/ergo-watch"],
+  ["/docs/developers/infrastructure/fleet", "/docs/developers/tooling/frameworks/fleet"],
+  ["/ru/docs/ecosystem/Community-Admin", "/ru/docs/ecosystem/Standards/Community-Admin"],
+  ["/questions/why-cant-ai-agents-use-stripe", "/blog/agents-cant-use-stripe"],
+  ["/ru/questions/how-babel-fees-work-agents", "/ru/learn/glossary/babel-fees-agent"],
 ])
 
 const failures = []

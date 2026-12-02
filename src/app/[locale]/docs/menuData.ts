@@ -9,6 +9,7 @@ export interface MenuItem {
 }
 
 export interface MenuSection {
+  id: string;
   title: string;
   items: MenuItem[];
 }
@@ -16,6 +17,7 @@ export interface MenuSection {
 export function getLocalizedMenuData(t: (key: string) => string): MenuSection[] {
   return [
     {
+      id: 'Introduction',
       title: t('docsMenu.introduction.title'),
       items: [
         { title: t('docsMenu.introduction.whyErgo'), href: "/docs/why-ergo" },
@@ -57,6 +59,7 @@ export function getLocalizedMenuData(t: (key: string) => string): MenuSection[] 
       ],
     },
     {
+      id: 'Ecosystem',
       title: t('docsMenu.ecosystem.title'),
       items: [
         {
@@ -98,6 +101,7 @@ export function getLocalizedMenuData(t: (key: string) => string): MenuSection[] 
       ],
     },
     {
+      id: 'Developers',
       title: t('docsMenu.developers.title'),
       items: [
         {
@@ -147,6 +151,7 @@ export function getLocalizedMenuData(t: (key: string) => string): MenuSection[] 
       ],
     },
     {
+      id: 'Miners',
       title: t('docsMenu.miners.title'),
       items: [
         {

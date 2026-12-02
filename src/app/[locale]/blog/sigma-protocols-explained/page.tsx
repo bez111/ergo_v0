@@ -58,7 +58,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       images: [{ url: `${origin}${SEO.image}`, width: 1200, height: 630, alt: "Sigma Protocols Explained - Zero-Knowledge Privacy Made Simple" }],
       locale: getOgLocale(locale),
       publishedTime: "2024-11-14T00:00:00Z",
-      modifiedTime: new Date().toISOString(),
       authors: ["Privacy Team"],
       tags: ["Sigma Protocols", "Zero Knowledge", "Privacy", "Cryptography", "Beginner Guide"]
     },

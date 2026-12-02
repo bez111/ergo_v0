@@ -15,6 +15,8 @@ export function LiveGateCount() {
     let disposed = false
     let request: AbortController | null = null
     let lastStarted = -Infinity
+    let latestGeneration = -Infinity
+    let generationDeadline = 0
     let expiresAt = 0
     let expiryTimer: number | undefined
 
@@ -35,7 +37,7 @@ export function LiveGateCount() {
       request = controller
       const timeout = window.setTimeout(() => controller.abort(), 15_000)
       try {
-        const response = await fetch("/api/agent-economy/live", { signal: controller.signal })
+        const response = await fetch("/api/agent-economy/live", { cache: "no-store", signal: controller.signal })
         if (!response.ok) throw new Error("Live status unavailable")
 
         const receivedAt = Date.now()
@@ -49,15 +51,18 @@ export function LiveGateCount() {
         const age = Number.isFinite(serverTime)
           ? Math.max(0, snapshotAge) + cacheAge
           : Math.max(snapshotAge, cacheAge)
-        const deadline = receivedAt + MAX_SNAPSHOT_AGE_MS - age
+        const candidateDeadline = receivedAt + MAX_SNAPSHOT_AGE_MS - age
+        const deadline = generated === latestGeneration ? Math.min(generationDeadline, candidateDeadline) : candidateDeadline
         const remaining = deadline - Date.now()
         if (body?.ok !== true || !Number.isSafeInteger(live) || !Number.isSafeInteger(total) ||
-            live < 0 || live > total || !Number.isFinite(age) ||
+            generated < latestGeneration || live < 0 || live > total || !Number.isFinite(age) ||
             cacheAge < 0 || snapshotAge < -1000 || remaining <= 0) {
           throw new Error("Invalid or expired gate summary")
         }
         if (disposed) return
         window.clearTimeout(expiryTimer)
+        latestGeneration = generated
+        generationDeadline = deadline
         expiresAt = deadline
         expiryTimer = window.setTimeout(expire, remaining)
         setCount(`${live} / ${total}`)

@@ -147,12 +147,12 @@ export function SageActivityFeed({
 
         <div className="rounded-2xl border border-white/8 bg-white/[0.015] divide-y divide-white/5 overflow-hidden">
           {loading && (
-            <div className="px-5 py-8 text-sm text-gray-500 font-mono text-center">
+            <div className="px-5 py-8 text-sm text-gray-400 font-mono text-center">
               Fetching activity from explorer
             </div>
           )}
           {!loading && events.length === 0 && (
-            <div className="px-5 py-8 text-sm text-gray-500 font-mono text-center">
+            <div className="px-5 py-8 text-sm text-gray-400 font-mono text-center">
               No on-chain activity yet — be the first to ask Sage a paid query.
             </div>
           )}
@@ -178,7 +178,7 @@ export function SageActivityFeed({
                   <div className="font-mono text-xs text-gray-300 truncate">
                     {evt.txId}
                   </div>
-                  <div className="text-[11px] text-gray-500 font-mono mt-0.5 flex items-center gap-2">
+                  <div className="text-[11px] text-gray-400 font-mono mt-0.5 flex items-center gap-2">
                     <span>block {evt.blockHeight.toLocaleString()}</span>
                     <span className="text-gray-700">·</span>
                     <time dateTime={new Date(evt.timestamp).toISOString()}>
@@ -193,9 +193,9 @@ export function SageActivityFeed({
                         ? evt.paymentNanoErg ?? evt.inflowNanoErg
                         : evt.inflowNanoErg,
                     )}{" "}
-                    <span className="text-gray-500 text-[10px] uppercase">erg</span>
+                    <span className="text-gray-400 text-[10px] uppercase">erg</span>
                   </div>
-                  <div className="flex items-center gap-1 text-[10px] uppercase tracking-widest font-mono text-gray-500 group-hover:text-orange-300 mt-0.5">
+                  <div className="flex items-center gap-1 text-[10px] uppercase tracking-widest font-mono text-gray-400 group-hover:text-orange-300 mt-0.5">
                     {isSettlement ? "receipt" : "explorer"}
                     <ArrowUpRight className="w-3 h-3" />
                   </div>
@@ -205,7 +205,7 @@ export function SageActivityFeed({
           })}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono text-gray-500">
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono text-gray-400">
           <Sparkles className="w-3.5 h-3.5 text-orange-400/60" />
           <span>
             Each <span className="text-orange-300">Settled</span> row is a Note
@@ -255,7 +255,7 @@ function Stat({
     <div
       className={`rounded-xl border px-4 py-3 ${accent ? "border-orange-500/30 bg-orange-500/[0.04]" : "border-white/8 bg-white/[0.015]"}`}
     >
-      <div className="text-[10px] uppercase tracking-widest text-gray-500 font-mono mb-1">
+      <div className="text-[10px] uppercase tracking-widest text-gray-400 font-mono mb-1">
         {label}
       </div>
       <div

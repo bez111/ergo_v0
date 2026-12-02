@@ -1,5 +1,28 @@
 {
   "hero": {
+    "network": {
+      "live": "실시간",
+      "height": "블록 높이",
+      "txIndex": "최근 거래 인덱스",
+      "hash": "해시레이트",
+      "supply": "유통량",
+      "max": "최대 {supply}",
+      "age": "네트워크 운영 기간",
+      "days": "{days}일",
+      "since": "출시 이후"
+    },
+    "portal": {
+      "headline": "자율 작업의 대가를 지급하고 결과를 증명하며 정산하는 곳.",
+      "intro": "Ergo는 작업 증명 블록체인입니다. 지갑을 선택하거나 ErgoScript로 개발하거나 테스트넷 결제 영수증을 확인해 보세요.",
+      "start": "시작하기",
+      "develop": "개발자 가이드",
+      "receipt": "테스트넷 영수증 확인",
+      "status": "실시간 증명",
+      "full": "영수증 기록",
+      "settled": "정산 완료",
+      "audit": "감사 대기 중",
+      "summary": "검증 상태"
+    },
     "gates": {
       "label": "통과한 검사",
       "unavailable": "상태를 확인할 수 없음"

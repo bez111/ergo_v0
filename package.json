@@ -6,8 +6,9 @@
   "version": "0.1.5",
   "private": true,
   "scripts": {
-    "dev": "node scripts/generate-version.js && node scripts/build-sage-index.mjs && node scripts/sync-monaco.mjs && npx next dev",
-    "build": "node scripts/generate-version.js && node scripts/build-icons.mjs && node scripts/build-sage-index.mjs && node scripts/sync-monaco.mjs && NODE_OPTIONS=--max-old-space-size=4096 npx next build --webpack",
+    "dev": "node scripts/generate-version.js && node scripts/build-docs-metadata.mjs && node scripts/build-sage-index.mjs && node scripts/sync-monaco.mjs && npx next dev",
+    "build": "node scripts/generate-version.js && node scripts/build-docs-metadata.mjs && node scripts/build-icons.mjs && node scripts/build-sage-index.mjs && node scripts/sync-monaco.mjs && NODE_OPTIONS=--max-old-space-size=4096 npx next build --webpack",
+    "postbuild": "node scripts/check-pdf-trace.mjs",
     "preflight:batch": "node scripts/final-batch-preflight.mjs",
     "sage:index": "node scripts/build-sage-index.mjs",
     "sage:wallet": "npm --prefix scripts/sage-signer install && npm --prefix scripts/sage-signer run bootstrap",
@@ -58,6 +59,7 @@
     "smoke:staging": "node scripts/staging-smoke.mjs",
     "check:clickthrough": "node scripts/check-clickthrough.mjs",
     "qa:mobile-crawl": "node scripts/mobile-crawl.mjs",
+    "qa:site-crawl": "python3 scripts/crawl-site.py",
     "qa:sitemap-crawl": "node scripts/mobile-crawl.mjs --status-only",
     "audit:blog": "node scripts/blog-content-audit.mjs",
     "audit:claims": "node scripts/content-claim-audit.mjs",
@@ -69,7 +71,8 @@
     "translate:ru": "node scripts/translate-json.js --all ru",
     "translate:zh": "node scripts/translate-json.js --all zh-cn",
     "crowdin:upload": "crowdin upload sources",
-    "crowdin:download": "crowdin download"
+    "crowdin:download": "crowdin download",
+    "test:sage": "node --test tests/unit/sage-payment.test.cjs"
   },
   "dependencies": {
     "@accord-protocol/core": "^0.4.2",
@@ -106,13 +109,12 @@
     "ergo-lib-wasm-browser": "^0.28.0",
     "express": "^5.3.0",
     "framer-motion": "^12.23.24",
-    "glob": "^10.4.5",
+    "glob": "^15.0.0",
     "gray-matter": "^4.0.3",
     "jsonpath-plus": "^10.3.0",
-    "katex": "^0.16.22",
+    "katex": "^0.19.1",
     "lucide-react": "^0.454.0",
-    "mermaid": "^11.10.1",
-    "monaco-editor": "^0.55.1",
+    "monaco-editor": "^0.58.0",
     "next": "^16.4.6",
     "next-intl": "^4.3.12",
     "next-mdx-remote": "^6.0.0",
@@ -128,7 +130,7 @@
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-html": "^16.0.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
     "web-vitals": "^5.1.0"
@@ -140,7 +142,10 @@
     "jsonpath-plus": "^10.3.0",
     "micromatch": "^4.0.8",
     "postcss": "^8.5.14",
-    "qs": "^6.17.1"
+    "qs": "^6.17.1",
+    "react-katex": {
+      "katex": "$katex"
+    }
   },
   "devDependencies": {
     "@mdx-js/loader": "^3.1.0",
@@ -156,6 +161,7 @@
     "critters": "^0.0.23",
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.4.6",
+    "jiti": "1.21.7",
     "tailwindcss": "^3.3.0",
     "typescript": "5.9.3"
   }

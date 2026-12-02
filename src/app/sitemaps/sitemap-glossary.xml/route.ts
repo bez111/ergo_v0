@@ -13,7 +13,7 @@ export async function GET() {
     url: `/learn/glossary/${term.slug}`,
     priority: 0.6,
     changefreq: 'monthly' as const,
-    lastmod: term.updatedDate || term.publishDate || new Date().toISOString()
+    lastmod: term.updatedDate || term.publishDate
   }))
 
   const allPages = [hubPage, ...termPages]

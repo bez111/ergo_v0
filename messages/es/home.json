@@ -1,5 +1,28 @@
 {
   "hero": {
+    "network": {
+      "live": "En vivo",
+      "height": "Altura de bloque",
+      "txIndex": "Último índice de transacción",
+      "hash": "Tasa de hash",
+      "supply": "En circulación",
+      "max": "de un máximo de {supply}",
+      "age": "Edad de la red",
+      "days": "{days} días",
+      "since": "desde el lanzamiento"
+    },
+    "portal": {
+      "headline": "Donde el trabajo autónomo se paga, se verifica y se liquida.",
+      "intro": "Ergo es una cadena de bloques de prueba de trabajo. Elige una cartera, desarrolla con ErgoScript o verifica un recibo de pago en la red de pruebas.",
+      "start": "Primeros pasos",
+      "develop": "Guías de desarrollo",
+      "receipt": "Verificar un recibo de prueba",
+      "status": "Prueba en vivo",
+      "full": "Archivo de recibos",
+      "settled": "Liquidado",
+      "audit": "Auditoría pendiente",
+      "summary": "Estado de las pruebas"
+    },
     "gates": {
       "label": "Comprobaciones superadas",
       "unavailable": "Estado no disponible"

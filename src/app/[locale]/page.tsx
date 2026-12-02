@@ -1,3 +1,4 @@
+import { getAlternates, getOgLocale } from "@/lib/seo/metadata";
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import type { Metadata } from 'next';
@@ -74,21 +75,14 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
     title: t('title'),
     description: t('description'),
     keywords: t('keywords'),
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en': siteConfig.siteUrl,
-        'ru': `${siteConfig.siteUrl}/ru`,
-        'x-default': siteConfig.siteUrl
-      }
-    },
+    alternates: getAlternates('/', locale),
     openGraph: {
       title: t('og.title'),
       description: t('og.description'),
       url: canonicalUrl,
       siteName: t('og.siteName'),
       type: "website",
-      locale: locale === 'ru' ? 'ru_RU' : 'en_US',
+      locale: getOgLocale(locale),
       images: [{
         url: "https://www.ergoblockchain.org/og/homepage.jpg",
         width: 1200,

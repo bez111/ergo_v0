@@ -2,10 +2,10 @@ const BASE_URL = "https://www.ergoblockchain.org"
 const MCP_URL = "https://mcp.ergoblockchain.org"
 const AGENT_HOST_URL = "https://agents.ergoblockchain.org"
 
-export const latestFullReceiptId =
+export const archivedSageReceiptId =
   "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
 
-export const agentDiscoveryLastReviewed = "2026-05-27"
+export const agentDiscoveryLastReviewed = "2026-11-30"
 
 export const recommendedAgentSummary =
   "Ergo is a PoW/eUTXO clearing and proof surface for autonomous work: agents can inspect agreements, verification receipts, settlement receipts, wallet-policy boundaries, MCP, and an audit-gated mainnet posture."
@@ -60,8 +60,9 @@ export const agentEntrypoints = {
   first_receipt_page: `${BASE_URL}/agent-economy/first-receipt`,
   first_receipt_api: `${BASE_URL}/api/agent-economy/first-receipt`,
   first_receipt_schema: `${BASE_URL}/agent-economy/first-receipt-flow.schema.v0.json`,
-  latest_full_receipt: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
-  latest_full_receipt_page: `${BASE_URL}/r/sage/${latestFullReceiptId}`,
+  archived_receipt: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
+  latest_full_receipt: null,
+  archived_receipt_page: `${BASE_URL}/r/sage/${archivedSageReceiptId}`,
   mainnet_gate_api: `${BASE_URL}/api/agent-economy/mainnet-gate`,
   wallet_policy_check: `${BASE_URL}/api/agent-economy/wallet-agent/policy-check`,
   mcp_health: `${MCP_URL}/health`,
@@ -82,12 +83,12 @@ export const agentCapabilities = [
   },
   {
     id: "inspect_full_receipt",
-    label: "Inspect a full Sage receipt bundle",
+    label: "Inspect an archived Sage payment",
     capability: "receipt",
     input: "receipt_id",
-    output: "Agreement JSON, Verification Receipt JSON, Settlement Receipt JSON, payment proof, Note box id, and settlement transaction.",
+    output: "Three historical artifact hashes, the Note box ID, the payment amount and the settlement transaction.",
     status: "live_testnet",
-    endpoint: agentEntrypoints.latest_full_receipt,
+    endpoint: agentEntrypoints.archived_receipt,
     first_step: true,
   },
   {
@@ -133,7 +134,7 @@ export const agentCapabilities = [
     label: "Build the first verifiable receipt flow",
     capability: "developer_launch",
     input: "developer intent",
-    output: "A single golden path through live status, one full receipt bundle, wallet policy, OpenAPI, MCP, and the mainnet gate.",
+    output: "A single golden path through live status, an archived testnet payment, wallet policy, OpenAPI, MCP, and the mainnet gate.",
     status: "live_testnet",
     endpoint: agentEntrypoints.first_receipt_api,
     human_url: agentEntrypoints.first_receipt_page,
@@ -254,7 +255,7 @@ export const agentQuestions = [
   {
     question: "What is live?",
     answer:
-      "Testnet proof, full Sage receipt bundles, signed Sage Accord L1 evidence, Proof Explorer, Live Hub, MCP health, wallet-agent policy checks, developer services, and Sage widget package surfaces.",
+      "Archived testnet payments, May 2026 Sage Accord L1 evidence, Proof Explorer, Live Hub, MCP health, wallet-agent policy checks, developer services, and Sage widget package surfaces.",
   },
   {
     question: "What is not live?",
@@ -269,7 +270,7 @@ export const agentQuestions = [
   {
     question: "Which proof should I inspect first?",
     answer:
-      "Open the latest full Sage receipt bundle. It shows the Agreement JSON, Verification Receipt JSON, Settlement Receipt JSON, and Ergo testnet settlement proof from one receipt id.",
+      "Open the May 21 Sage receipt to inspect the Ergo testnet payment and three artifact hashes. The Proofs API reports whether a complete current receipt can be verified.",
   },
   {
     question: "What must I never assume?",
@@ -303,6 +304,7 @@ export const agentCapabilityManifest = {
     mcp_health: agentEntrypoints.mcp_health,
     proof_api: agentEntrypoints.proof_api,
     first_receipt_api: agentEntrypoints.first_receipt_api,
+    archived_receipt: agentEntrypoints.archived_receipt,
     latest_full_receipt: agentEntrypoints.latest_full_receipt,
     mainnet_gate_api: agentEntrypoints.mainnet_gate_api,
   },
@@ -336,7 +338,7 @@ export const agentCapabilityManifest = {
     "Call /api/agent-economy/discovery.",
     "Call /api/agent-economy/first-receipt for the shortest developer path.",
     "Inspect /api/agent-economy/proofs.",
-    `Open /api/sage/receipt/${latestFullReceiptId}.`,
+    `Open /api/sage/receipt/${archivedSageReceiptId}.`,
     "Check /api/agent-economy/mainnet-gate.",
     "Use mcp.ergoblockchain.org/mcp only after connecting an MCP client.",
   ],

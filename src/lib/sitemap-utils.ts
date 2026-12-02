@@ -1,4 +1,5 @@
 // Sitemap utilities for multilingual support
+import { isDocsPath } from '@/i18n/docs-path'
 import { siteConfig } from '@/config/site-config'
 import { shouldNoIndex } from '@/lib/seo/noindex-config'
 
@@ -23,19 +24,20 @@ interface PageConfig {
  * Get full URL with locale prefix
  */
 export function getLocalizedUrl(path: string, locale: SitemapLocale): string {
-  if (locale === 'en') {
+  if (locale === 'en' || isDocsPath(path)) {
     return `${BASE_URL}${path}`
   }
-  return `${BASE_URL}/${locale}${path}`
+  return `${BASE_URL}/${locale}${path === "/" ? "" : path}`
 }
 
 /**
  * Generate xhtml:link elements for hreflang
  */
 function generateHreflangLinks(path: string): string {
+  if (isDocsPath(path)) return ''
   const links = sitemapLocales.map(locale => {
     const href = getLocalizedUrl(path, locale)
-    const hreflang = locale === 'en' ? 'en' : locale
+    const hreflang = Intl.getCanonicalLocales(locale)[0]
     return `      <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`
   })
   
@@ -49,16 +51,16 @@ function generateHreflangLinks(path: string): string {
  * Generate a single URL entry with all localized versions
  */
 export function generateMultilingualUrlEntry(page: PageConfig): string {
+  if (isDocsPath(page.url)) return generateCanonicalUrlEntry(page)
   const entries: string[] = []
-  const lastmod = page.lastmod || new Date().toISOString()
   const priority = page.priority ?? 0.8
   const changefreq = page.changefreq ?? 'weekly'
   
   for (const locale of sitemapLocales) {
     const loc = getLocalizedUrl(page.url, locale)
     entries.push(`  <url>
-    <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${loc}</loc>${page.lastmod ? `
+    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${generateHreflangLinks(page.url)}
@@ -99,28 +101,25 @@ function absoluteLoc(path: string): string {
  * should only submit self-canonical, indexable URLs.
  */
 export function generateCanonicalUrlEntry(page: PageConfig): string {
-  const lastmod = page.lastmod || new Date().toISOString()
   const priority = page.priority ?? 0.8
   const changefreq = page.changefreq ?? 'weekly'
 
   return `  <url>
-    <loc>${escapeXml(canonicalLoc(page.url))}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeXml(canonicalLoc(page.url))}</loc>${page.lastmod ? `
+    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`
 }
 
-/**
- * Generate complete canonical sitemap XML. This is intentionally English/root
- * canonical only to avoid submitting locale aliases that resolve to another
- * canonical URL and become "Alternate page with canonical tag" in Search Console.
- */
-export function generateCanonicalSitemap(pages: PageConfig[]): string {
-  const urlEntries = pages.map(page => generateCanonicalUrlEntry(page)).join('\n')
+/** Submit localized URLs only for routes with verified, self-canonical translations. */
+export function generateCanonicalSitemap(pages: PageConfig[], localizedPaths?: ReadonlySet<string>): string {
+  const urlEntries = pages.map(page => localizedPaths?.has(page.url)
+    ? generateMultilingualUrlEntry(page)
+    : generateCanonicalUrlEntry(page)).join('\n')
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${localizedPaths?.size ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''}>
 ${urlEntries}
 </urlset>`
 }
@@ -160,11 +159,10 @@ interface PageWithImage extends PageConfig {
  */
 export function generateMultilingualImageUrlEntry(page: PageWithImage): string {
   const entries: string[] = []
-  const lastmod = page.lastmod || new Date().toISOString()
   const priority = page.priority ?? 0.8
   const changefreq = page.changefreq ?? 'weekly'
   
-  for (const locale of sitemapLocales) {
+  for (const locale of isDocsPath(page.url) ? ['en'] as const : sitemapLocales) {
     const loc = getLocalizedUrl(page.url, locale)
     const imageTag = page.image ? `
     <image:image>
@@ -174,8 +172,8 @@ export function generateMultilingualImageUrlEntry(page: PageWithImage): string {
     </image:image>` : ''
     
     entries.push(`  <url>
-    <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${loc}</loc>${page.lastmod ? `
+    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${generateHreflangLinks(page.url)}${imageTag}
@@ -204,8 +202,7 @@ ${urlEntries}
  */
 export function generateCanonicalImageSitemap(pages: PageWithImage[]): string {
   const urlEntries = pages.map(page => {
-    const lastmod = page.lastmod || new Date().toISOString()
-    const priority = page.priority ?? 0.8
+      const priority = page.priority ?? 0.8
     const changefreq = page.changefreq ?? 'weekly'
     const imageTag = page.image ? `
     <image:image>
@@ -215,8 +212,8 @@ export function generateCanonicalImageSitemap(pages: PageWithImage[]): string {
     </image:image>` : ''
 
     return `  <url>
-    <loc>${escapeXml(canonicalLoc(page.url))}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeXml(canonicalLoc(page.url))}</loc>${page.lastmod ? `
+    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>${imageTag}
   </url>`

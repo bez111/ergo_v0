@@ -87,6 +87,7 @@ function hexPoints(cx: number, cy: number, r: number) {
 
 function MapClient() {
   const t = useTranslations('mapClient')
+  const labels = useTranslations('interfaceLabels')
   const [query, setQuery] = useState("")
   const [activeCats, setActiveCats] = useState<string[]>([...categories])
   const [scale, setScale] = useState(1)
@@ -283,12 +284,12 @@ function MapClient() {
         {/* Controls */}
         <div className="flex flex-col md:flex-row gap-3 items-center mb-4">
           <div className="flex-1 w-full md:w-auto">
-            <Input placeholder={t('controls.searchPlaceholder')} value={query} onChange={(e) => setQuery(e.target.value)} className="bg-neutral-900/80 border-neutral-700 h-11" />
+            <Input aria-label={t('controls.searchPlaceholder')} placeholder={t('controls.searchPlaceholder')} value={query} onChange={(e) => setQuery(e.target.value)} className="bg-neutral-900/80 border-neutral-700 h-11" />
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => setScale((s) => Math.min(2, s + 0.1))} className="border-neutral-700 text-neutral-200 hover:bg-neutral-900/60"><ZoomIn className="w-4 h-4" /></Button>
-            <Button variant="outline" onClick={() => setScale((s) => Math.max(0.5, s - 0.1))} className="border-neutral-700 text-neutral-200 hover:bg-neutral-900/60"><ZoomOut className="w-4 h-4" /></Button>
-            <Button variant="outline" onClick={() => { setScale(1); setOffset({ x: 0, y: 0 }) }} className="border-neutral-700 text-neutral-200 hover:bg-neutral-900/60"><RefreshCw className="w-4 h-4" /></Button>
+            <Button variant="outline" aria-label={labels("zoomIn")} onClick={() => setScale((s) => Math.min(2, s + 0.1))} className="border-neutral-700 text-neutral-200 hover:bg-neutral-900/60"><ZoomIn className="w-4 h-4" /></Button>
+            <Button variant="outline" aria-label={labels("zoomOut")} onClick={() => setScale((s) => Math.max(0.5, s - 0.1))} className="border-neutral-700 text-neutral-200 hover:bg-neutral-900/60"><ZoomOut className="w-4 h-4" /></Button>
+            <Button variant="outline" aria-label={labels("reset")} onClick={() => { setScale(1); setOffset({ x: 0, y: 0 }) }} className="border-neutral-700 text-neutral-200 hover:bg-neutral-900/60"><RefreshCw className="w-4 h-4" /></Button>
             <Button variant="outline" onClick={() => setShowFeatured((v) => !v)} className={`border-neutral-700 text-neutral-200 hover:bg-neutral-900/60 ${showFeatured ? "border-orange-500/50 text-orange-400" : ""}`}>
               <Star className="w-4 h-4 mr-1" /> {t('controls.trendingLabel')}
             </Button>

@@ -93,22 +93,22 @@ export function BlogFiltersNew({
   // const activeCategoryCount = categoryCounts[selectedCategory] || 0
 
   return (
-    <nav
+    <div
       className="sticky top-14 z-30"
       aria-label="Blog filters"
-      role="tablist"
+      role="group"
     >
       <div className="flex items-center gap-3 py-2">
           {/* Scrollable filter pills */}
           <div className="flex-1 overflow-x-auto scrollbar-none snap-x snap-mandatory">
-            <ul className="flex items-center gap-2 min-w-max" role="none">
+            <ul className="flex items-center gap-2 min-w-max" >
               {categories.map((category) => {
                 const isActive = selectedCategory === category.id
                 const postCount = categoryCounts[category.id] || 0
                 const IconComponent = category.icon
 
                 return (
-                  <li key={category.id} className="snap-start" role="none">
+                  <li key={category.id} className="snap-start">
                     <button
                       className={cn(
                         "h-9 px-3 rounded-xl border text-sm inline-flex items-center gap-2 transition-all duration-200",
@@ -117,8 +117,6 @@ export function BlogFiltersNew({
                           : "bg-black text-white/90 border-white/10 hover:border-orange-400/40 hover:bg-black/80"
                       )}
                       aria-pressed={isActive}
-                      role="tab"
-                      aria-selected={isActive}
                       onClick={() => onCategoryChange(category.id)}
                       title={`Filter by ${category.name}${postCount > 0 ? ` (${postCount} posts)` : ''}`}
                     >
@@ -234,6 +232,6 @@ export function BlogFiltersNew({
             </select>
           </div>
         </div>
-    </nav>
+    </div>
   )
 }

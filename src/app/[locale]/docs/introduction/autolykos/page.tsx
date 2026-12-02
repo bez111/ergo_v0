@@ -1,5 +1,6 @@
 
 /* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+import { maximumSupplyErg } from "@/lib/protocol-facts"
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
@@ -31,7 +32,10 @@ import {
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 
-export default function AutolykosPage() {
+export default async function AutolykosPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const linkLocale = locale === "en" ? undefined : locale;
+
   return (
     <Tabs defaultValue="overview" className="w-full">
       <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
@@ -66,7 +70,7 @@ export default function AutolykosPage() {
             Autolykos is Ergo's unique, ASIC-resistant Proof-of-Work algorithm, designed for fair mining and robust security. It underpins the Ergo blockchain, ensuring decentralization and long-term sustainability.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link
+            <Link locale={linkLocale}
               href="/docs"
               className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105"
             >
@@ -171,7 +175,7 @@ export default function AutolykosPage() {
             <Star className="w-6 h-6 text-orange-400" /> Ergo-First-Year-Token (EFYT)
           </h2>
           <p className="text-gray-300 mb-4">
-            Prior to the mainnet, <span className="font-semibold text-orange-300">Ergo-First-Year-Token</span> (EFYT) was in circulation and swapped with the treasury on launch. For comprehensive insights into EFYT, including its tokenomics and distribution strategy, please visit <Link href="/docs/miners" className="text-cyan-400 underline">this page</Link>.
+            Prior to the mainnet, <span className="font-semibold text-orange-300">Ergo-First-Year-Token</span> (EFYT) was in circulation and swapped with the treasury on launch. For comprehensive insights into EFYT, including its tokenomics and distribution strategy, please visit <Link locale={linkLocale} href="/docs/miners" className="text-cyan-400 underline">this page</Link>.
           </p>
           <ul className="list-disc pl-6 text-gray-300 mb-4 space-y-2">
             <li>EFYT was airdropped and listed on Waves DEX in May 2017 (100,000 initial supply).</li>
@@ -190,7 +194,7 @@ export default function AutolykosPage() {
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Database className="w-6 h-6 text-cyan-400" /> Total Supply and Allocation
           </h2>
-          <p className="text-gray-300 mb-4">Ergo's total supply is capped at <span className="font-semibold text-orange-300">97,739,925 ERGs</span>:</p>
+          <p className="text-gray-300 mb-4">Ergo's total supply is capped at <span className="font-semibold text-orange-300">{maximumSupplyErg} ERGs</span>:</p>
           <ul className="list-disc pl-6 text-gray-300 space-y-2">
             <li><span className="font-semibold text-cyan-300">Genesis State:</span> 1 ERG (no premine proof) + 4,330,791.5 ERG (Foundation Treasury)</li>
             <li><span className="font-semibold text-cyan-300">Miner Rewards:</span> 93,409,132 ERG for 2,080,800 blocks (see emission schedule)</li>
@@ -202,7 +206,7 @@ export default function AutolykosPage() {
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Shield className="w-6 h-6 text-blue-400" /> Ergo Foundation
           </h2>
-          <p className="text-gray-300 mb-4">The Foundation received <span className="font-semibold text-orange-300">4.43%</span> of total emission for protocol development, ecosystem growth, and social good. <Link href="/docs/introduction/ergo-foundation" className="text-cyan-400 underline">Transparency report</Link>.</p>
+          <p className="text-gray-300 mb-4">The Foundation received <span className="font-semibold text-orange-300">4.43%</span> of total emission for protocol development, ecosystem growth, and social good. <Link locale={linkLocale} href="/docs/introduction/ergo-foundation" className="text-cyan-400 underline">Transparency report</Link>.</p>
         </div>
         {/* Mining & Emission Duration Section */}
         <div className="bg-green-400/10 rounded-xl p-6 mb-8">
@@ -220,7 +224,7 @@ export default function AutolykosPage() {
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Coins className="w-6 h-6 text-orange-400" /> Sustaining Ergo Mining
           </h2>
-          <p className="text-gray-300 mb-4">After 2045, miners are incentivized by additional revenue streams (fees, storage rent, etc.) to secure the network. <Link href="/docs/introduction/storage-rent" className="text-cyan-400 underline">Learn more</Link>.</p>
+          <p className="text-gray-300 mb-4">After 2045, miners are incentivized by additional revenue streams (fees, storage rent, etc.) to secure the network. <Link locale={linkLocale} href="/docs/introduction/storage-rent" className="text-cyan-400 underline">Learn more</Link>.</p>
         </div>
         {/* Unique Aspects Section */}
         <div className="bg-neutral-900/50 rounded-xl p-6 mb-8">
@@ -318,7 +322,7 @@ export default function AutolykosPage() {
               <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Zap className="w-5 h-5" /> Introduction to 'Weak Blocks'
               </h4>
-              <p className="text-gray-300 mb-4">"Weak blocks" are block candidates with lower difficulty, propagated with new transactions to optimize bandwidth and speed up confirmations. They also help enable efficient sidechains. <a href="../uses/sidechains/weak-blocks.md" className="text-cyan-400 underline">Read more</a>.</p>
+              <p className="text-gray-300 mb-4">"Weak blocks" are block candidates with lower difficulty, propagated with new transactions to optimize bandwidth and speed up confirmations. They also help enable efficient sidechains. <Link locale={linkLocale} href="/docs/introduction/roadmap/sub-blocks" className="text-cyan-400 underline">Read more</Link>.</p>
             </div>
           </div>
         </div>

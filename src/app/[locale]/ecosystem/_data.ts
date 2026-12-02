@@ -109,25 +109,17 @@ If you held positions on Spectrum, follow the official sunset notice for current
     slug: "ergodex",
     name: "ErgoDex",
     category: "DEFI",
-    status: "OPERATIONAL",
-    description: "A non-custodial decentralized exchange (DEX) for Ergo and Cardano, enabling AMM and order-book trading across both ecosystems.",
-    longDescription: `ErgoDex is a pioneering non-custodial decentralized exchange built on the eUTXO model, providing seamless trading between Ergo and Cardano ecosystems. Unlike traditional DEXs that rely on centralized order matching, ErgoDex leverages the unique properties of the extended UTXO model to enable trustless, atomic swaps without intermediaries.
-
-The platform supports both Automated Market Maker (AMM) pools for passive liquidity provision and traditional order-book trading for precise price execution. This hybrid approach gives traders flexibility while maintaining the security guarantees of on-chain settlement. All trades execute directly on the blockchain, ensuring transparency and eliminating counterparty risk.
-
-ErgoDex represents a significant advancement in cross-chain DeFi infrastructure. By building on eUTXO rather than account-based models, the exchange achieves deterministic transaction outcomes, predictable fees, and enhanced security against common smart contract vulnerabilities. Liquidity providers can earn fees from both ERG and ADA trading pairs, making it an attractive option for yield generation across multiple blockchain ecosystems.`,
-    url: "https://www.ergodex.io/",
-    features: [
-      "Cross-chain DEX for Ergo & Cardano",
-      "Non-custodial trading",
-      "AMM and order-book models",
-      "Liquidity provision for ERG and ADA ecosystems"
-    ],
+    status: "SUNSET",
+    description: "Historical Ergo DEX infrastructure. The former ergodex.io domain now points to Crux Finance. See ErgoDocs for the project history.",
+    longDescription: "ErgoDEX contributed to the design of automated market makers on Ergo. This entry documents the historical project. ErgoDocs reports that the old domain moved to Crux Finance and describes the status of the remaining infrastructure.",
+    url: "#",
+    github: "https://github.com/spectrum-finance/ergo-dex",
+    features: ["eUTXO", "AMM", "ErgoScript"],
     technologies: ["eUTXO", "ErgoScript"],
     relatedTags: ["eUTXO", "DeFi", "Smart Contracts"],
-    lastVerified: "2026-05-08",
+    lastVerified: "2026-11-30",
     verificationSource: "site",
-    verificationStatus: "ok",
+    verificationStatus: "redirect",
     auditStatus: "unknown",
     fundsAtRisk: true,
   },
@@ -857,7 +849,6 @@ EXLE represents ongoing innovation in Ergo DeFi, exploring how traditional lendi
 // with its real status badge but is NOT promoted in the featured strip.
 export const featuredProjects: EcosystemProject[] = [
   projects.find(p => p.slug === "rosen-bridge")!,
-  projects.find(p => p.slug === "ergodex")!,
   // Mew Finance was previously featured but its external site has been
   // intermittently unavailable (502 during the 2026-05-08 audit pass).
   // Keep it in the main grid until two consecutive clean checks land.
@@ -945,7 +936,7 @@ export function getRelatedProjects(project: EcosystemProject, limit = 4): Ecosys
 export function sortProjectsForListing(input: EcosystemProject[]): EcosystemProject[] {
   const sorted = [...input].sort((a, b) => {
     // Pinned projects always go first in this exact order
-    const pinnedSlugs = ["rosen-bridge", "ergodex"]
+    const pinnedSlugs = ["rosen-bridge"]
     const pinnedA = pinnedSlugs.indexOf(a.slug)
     const pinnedB = pinnedSlugs.indexOf(b.slug)
     if (pinnedA !== -1 || pinnedB !== -1) {

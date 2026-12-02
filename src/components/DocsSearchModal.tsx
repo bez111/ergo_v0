@@ -1,10 +1,12 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars, jsx-a11y/alt-text, react-hooks/set-state-in-effect */
+import { useLocale, useTranslations } from "next-intl";
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { X, Search, FileText, Code, ExternalLink, Clock, Filter, Globe, BookOpen, MessageSquare, Calendar, Trash2, Lightbulb, Map, Layers, HelpCircle, Image, Pickaxe, Users } from "lucide-react";
 import { buildDocsSearchIndex, DocsSearchIndexItem, searchWithTypos } from "@/lib/docs-search-index";
 import { useSearchHistory } from "@/hooks/use-search-history";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, getPathname } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
 
 function highlight(text: string, query: string) {
   if (!query) return text;
@@ -77,6 +79,10 @@ const popularQueries = [
 
 export default function DocsSearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations();
+  const labels = useTranslations("interfaceLabels");
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
   const [selectedType, setSelectedType] = useState<string | null>(null);
@@ -84,22 +90,25 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
   const [selectedLanguage, setSelectedLanguage] = useState<string>("all");
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
   const inputRef = useRef<HTMLInputElement>(null);
-  const index = useMemo(() => buildDocsSearchIndex(), []);
+  const index = useMemo(() => (open ? buildDocsSearchIndex(t, locale) : []), [open, t, locale]);
   const { searchHistory, addToHistory, clearHistory } = useSearchHistory();
 
   useEffect(() => {
-    if (open && inputRef.current) {
-      // Небольшая задержка для гарантии, что модальное окно полностью отрендерилось
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 100);
+    if (open) {
+      const dialog = dialogRef.current;
+      const trigger = document.activeElement;
+      dialog?.showModal();
+      inputRef.current?.focus();
+      return () => {
+        dialog?.close();
+        if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+      };
     }
-    if (!open) {
-      setQuery("");
-      setSelected(0);
-      setSelectedType(null);
-      setShowFilters(false);
-    }
+    setQuery("");
+    setSelected(0);
+    setSelectedType(null);
+    setShowFilters(false);
+    return undefined;
   }, [open]);
 
   // Расширенный поиск с поддержкой fuzzy search
@@ -154,17 +163,21 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowDown") {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === "ArrowDown" && e.target === inputRef.current && flatResults.length) {
         setSelected(s => Math.min(s + 1, flatResults.length - 1));
         e.preventDefault();
       }
-      if (e.key === "ArrowUp") {
+      if (e.key === "ArrowUp" && e.target === inputRef.current) {
         setSelected(s => Math.max(s - 1, 0));
         e.preventDefault();
       }
-      if (e.key === "Enter" && flatResults[selected]) {
-        router.push(flatResults[selected].href);
+      if (e.key === "Enter" && e.target === inputRef.current && flatResults[selected]) {
+        router.push(getPathname({ locale, href: flatResults[selected].href }));
         onClose();
       }
       // Горячие клавиши для фильтров
@@ -173,21 +186,21 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
         setShowFilters(!showFilters);
       }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, flatResults, selected, onClose, showFilters, router]);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [open, flatResults, selected, onClose, showFilters, router, locale]);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center bg-black/70 backdrop-blur-sm">
+    <dialog ref={dialogRef} onCancel={onClose} aria-label={t("common.search")} className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-3 text-white backdrop:bg-black/70 backdrop:backdrop-blur-sm">
       <div 
-        className="w-full max-w-5xl mt-32 bg-[#101217] rounded-2xl shadow-2xl border border-neutral-800 relative"
+        className="w-full max-w-5xl mx-auto mt-12 sm:mt-32 bg-[#101217] rounded-2xl shadow-2xl border border-neutral-800 relative"
       >
         <button
           className="absolute top-4 right-4 text-gray-400 hover:text-orange-400 transition-colors"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("common.close")}
         >
           <X className="w-6 h-6" />
         </button>
@@ -197,7 +210,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
           <Search className="w-6 h-6 text-gray-400" />
           <input
             ref={inputRef}
-            type="text"
+            type="search"
             value={query}
             onChange={e => {
               setQuery(e.target.value);
@@ -208,14 +221,15 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                 addToHistory(query.trim());
               }
             }}
-            placeholder="Search documentation, code, tutorials..."
+            aria-label={t("common.search")}
+            placeholder={t("common.searchPlaceholder")}
             className="bg-transparent outline-none border-none w-full text-lg text-gray-200 placeholder-gray-400 font-medium"
-            autoFocus
           />
           <button
             onClick={() => setShowFilters(!showFilters)}
             className={`p-2 rounded-lg transition-colors ${showFilters ? 'bg-orange-400/20 text-orange-400' : 'text-gray-400 hover:text-orange-400'}`}
-            title="Toggle filters (Cmd+F)"
+            aria-expanded={showFilters}
+            aria-label={labels("filters")}
           >
             <Filter className="w-5 h-5" />
           </button>
@@ -227,7 +241,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
             <div className="flex flex-wrap gap-4">
               {/* Type Filter */}
               <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-400">Type:</span>
+                <span className="text-sm text-gray-400">{labels("type")}</span>
                 <div className="flex gap-1">
                   <button
                     onClick={() => setSelectedType(null)}
@@ -235,7 +249,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                       !selectedType ? 'bg-orange-400 text-black font-semibold' : 'bg-neutral-800 text-gray-300 hover:bg-neutral-700'
                     }`}
                   >
-                    All
+                    {labels("all")}
                   </button>
                   {allTypes.map(type => (
                     <button
@@ -254,16 +268,17 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
               
               {/* Language Filter */}
               <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-400">Language:</span>
+                <span className="text-sm text-gray-400">{labels("language")}</span>
                 <select
+                  aria-label={labels("language")}
                   value={selectedLanguage}
                   onChange={(e) => setSelectedLanguage(e.target.value)}
                   className="bg-neutral-800 text-gray-300 text-xs px-2 py-1 rounded border border-neutral-700"
                 >
-                  <option value="all">All Languages</option>
-                  <option value="en">English</option>
-                  <option value="ru">Русский</option>
-                  <option value="zh">中文</option>
+                  <option value="all">{labels("all")}</option>
+                  {[...new Set(index.map(item => item.language).filter((lang): lang is string => Boolean(lang)))].map(lang => (
+                    <option key={lang} value={lang}>{new Intl.DisplayNames([locale], { type: "language" }).of(lang)}</option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -273,26 +288,21 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
         {/* Results Count */}
         {query.trim() && (
           <div className="px-6 py-3 text-sm text-gray-400 border-b border-neutral-700">
-            {filtered.length} matching document{filtered.length !== 1 ? 's' : ''}
-            {filtered.length > 0 && (
-              <span className="text-gray-500 ml-2">
-                ({filtered.reduce((sum, item) => sum + item.totalOccurrences, 0)} total occurrences)
-              </span>
-            )}
+            {labels("matches")} · {filtered.length}
           </div>
         )}
 
         {/* Search Results */}
         <div className="max-h-[60vh] overflow-y-auto">
           {query.trim() && filtered.length === 0 && (
-            <div className="text-center text-gray-500 py-8">
-              <Search className="w-12 h-12 mx-auto mb-4 text-gray-600" />
-              <p className="text-lg font-medium">Nothing found</p>
-              <p className="text-sm text-gray-600 mt-1">Try another keyword or check spelling</p>
+            <div className="text-center text-gray-400 py-8">
+              <Search className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+              <p className="text-lg font-medium">{t("search.noResults")}</p>
+
               
               {/* Suggestions */}
               <div className="mt-6">
-                <p className="text-sm text-gray-500 mb-2">Popular searches:</p>
+                <p className="text-sm text-gray-400 mb-2">{labels("popular")}</p>
                 <div className="flex flex-wrap gap-2 justify-center">
                   {popularQueries.map(suggestion => (
                     <button
@@ -315,15 +325,15 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                 <div className="mb-6">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-semibold text-gray-300 flex items-center gap-2">
-                      <Clock className="w-4 h-4" /> Recent Searches
+                      <Clock className="w-4 h-4" /> {labels("recent")}
                     </h3>
                     <button
                       onClick={clearHistory}
-                      className="text-xs text-gray-500 hover:text-red-400 transition-colors flex items-center gap-1"
-                      title="Clear search history"
+                      className="text-xs text-gray-400 hover:text-red-400 transition-colors flex items-center gap-1"
+                      aria-label={labels("clear")}
                     >
                       <Trash2 className="w-3 h-3" />
-                      Clear
+                      {labels("clear")}
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -343,7 +353,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
               {/* Popular Searches */}
               <div>
                 <h3 className="text-sm font-semibold text-gray-300 mb-3 flex items-center gap-2">
-                  <Search className="w-4 h-4" /> Popular Searches
+                  <Search className="w-4 h-4" /> {labels("popular")}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {popularQueries.map(term => (
@@ -369,27 +379,23 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                 {items.map((item, i) => {
                   const idx = flatResults.indexOf(item);
                   return (
-                    <Link
+                    <div
                       key={item.href}
-                      href={item.href}
                       className={`flex items-start gap-3 px-6 py-4 transition-colors cursor-pointer
                         ${selected === idx ? "bg-orange-400/10 border-l-2 border-orange-400" : "hover:bg-neutral-800/50"}`}
                       onMouseEnter={() => setSelected(idx)}
-                      onClick={() => {
-                        onClose();
-                        if (query.trim()) {
-                          addToHistory(query.trim());
-                        }
-                      }}
                     >
                       <div className={`mt-0.5 flex-shrink-0 ${typeColors[item.type]}`}>
                         {typeIcons[item.type]}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2">
-                          <div className="text-base font-semibold text-gray-100">
+                          <Link href={item.href} className="text-base font-semibold text-gray-100 hover:underline" onClick={() => {
+                            if (query.trim()) addToHistory(query.trim());
+                            onClose();
+                          }}>
                             {highlight(item.title, query)}
-                          </div>
+                          </Link>
                           <span className={`px-2 py-0.5 text-xs rounded-full ${typeColors[item.type]} bg-neutral-800`}>
                             {item.type}
                           </span>
@@ -398,11 +404,11 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                         {/* Breadcrumb */}
                         <div className="text-sm text-gray-400 mb-2">
                           {item.parents.length > 0 && (
-                            <span className="text-gray-500">
+                            <span className="text-gray-400">
                               {item.parents.join(" / ")} /
                             </span>
                           )}
-                          <span className="text-gray-600">{item.href}</span>
+                          <span className="text-gray-400">{item.href}</span>
                         </div>
                         
                         {/* Excerpt */}
@@ -415,7 +421,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                         {/* Occurrences Count */}
                         {item.totalOccurrences > 0 && (
                           <div className="flex items-center justify-between mb-2">
-                            <div className="text-xs text-gray-500">
+                            <div className="text-xs text-gray-400">
                               {item.totalOccurrences} occurrence{item.totalOccurrences !== 1 ? 's' : ''} found
                             </div>
                             {item.totalOccurrences > 1 && (
@@ -427,7 +433,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                                 }}
                                 className="text-xs text-red-400 hover:text-red-300 cursor-pointer"
                               >
-                                {expandedItems.has(item.href) ? 'Hide details' : `${item.totalOccurrences - 1} more on this page`}
+                                {labels("details")} ({item.totalOccurrences})
                               </button>
                             )}
                           </div>
@@ -437,7 +443,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                         {expandedItems.has(item.href) && item.occurrences.length > 0 && (
                           <div className="mb-3 p-3 bg-neutral-800/50 rounded-lg border border-neutral-700">
                             <div className="text-xs text-gray-400 mb-2 font-semibold">
-                              All occurrences on this page:
+                              {labels("matches")}
                             </div>
                             {item.occurrences.slice(0, 5).map((occurrence, idx) => (
                               <div key={idx} className="mb-2 text-xs">
@@ -450,7 +456,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                               </div>
                             ))}
                             {item.occurrences.length > 5 && (
-                              <div className="text-xs text-gray-500">
+                              <div className="text-xs text-gray-400">
                                 ... and {item.occurrences.length - 5} more occurrences
                               </div>
                             )}
@@ -484,7 +490,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-xs text-gray-500 hover:text-orange-400 transition-colors"
+                                className="flex items-center gap-1 text-xs text-gray-400 hover:text-orange-400 transition-colors"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <ExternalLink className="w-3 h-3" />
@@ -494,7 +500,7 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
                           </div>
                         )}
                       </div>
-                    </Link>
+                    </div>
                   );
                 })}
               </div>
@@ -502,6 +508,6 @@ export default function DocsSearchModal({ open, onClose }: { open: boolean; onCl
           ))}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

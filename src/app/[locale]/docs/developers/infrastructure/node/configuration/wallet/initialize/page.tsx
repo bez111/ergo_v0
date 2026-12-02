@@ -49,9 +49,9 @@ export default function WalletInitializePage() {
             </p>
             <div className="mb-6">
               <Image 
-                src="https://user-images.githubusercontent.com/23208922/69916579-b7ca1680-1482-11ea-880e-251c8139a613.png" 
+                src="/docs-images/initialize/setting-api-key-in-swagger-ui.png"
                 alt="Setting API key in Swagger UI" 
-                width={1280} height={720}
+                width={897} height={673}
                 className="w-full rounded-lg border border-neutral-600 h-auto"
               />
               <p className="text-gray-400 text-sm mt-2 text-center">Setting API key in Swagger UI</p>
@@ -89,18 +89,18 @@ export default function WalletInitializePage() {
             </p>
             <div className="mb-6">
               <Image 
-                src="https://user-images.githubusercontent.com/23208922/69916584-d4fee500-1482-11ea-838c-e8aba9f41c76.png" 
+                src="/docs-images/initialize/initialize-wallet-form-in-swagger-ui.png"
                 alt="Initialize wallet form in Swagger UI" 
-                width={1280} height={720}
+                width={1002} height={756}
                 className="w-full rounded-lg border border-neutral-600 h-auto"
               />
               <p className="text-gray-400 text-sm mt-2 text-center">Initialize wallet form</p>
             </div>
             <div className="mb-6">
               <Image 
-                src="https://user-images.githubusercontent.com/23208922/69916693-2360b380-1484-11ea-9366-1bf9eb0f8b30.png" 
+                src="/docs-images/initialize/generated-mnemonic-sentence-output.png"
                 alt="Generated mnemonic sentence output" 
-                width={1280} height={720}
+                width={896} height={574}
                 className="w-full rounded-lg border border-neutral-600 h-auto"
               />
               <p className="text-gray-400 text-sm mt-2 text-center">Generated mnemonic sentence</p>
@@ -128,18 +128,18 @@ export default function WalletInitializePage() {
             </p>
             <div className="mb-6">
               <Image 
-                src="https://user-images.githubusercontent.com/23208922/71127599-66a37c00-2211-11ea-9b9e-9a69ac80c306.png" 
+                src="/docs-images/initialize/restore-wallet-form-in-swagger-ui.png"
                 alt="Restore wallet form in Swagger UI" 
-                width={1280} height={720}
+                width={1513} height={876}
                 className="w-full rounded-lg border border-neutral-600 h-auto"
               />
               <p className="text-gray-400 text-sm mt-2 text-center">Restore wallet form</p>
             </div>
             <div className="mb-6">
               <Image 
-                src="https://user-images.githubusercontent.com/23208922/71127600-673c1280-2211-11ea-95eb-7c775c59180d.png" 
+                src="/docs-images/initialize/successfully-restored-confirmation-screen.png"
                 alt="Successfully restored confirmation screen" 
-                width={1280} height={720}
+                width={1755} height={756}
                 className="w-full rounded-lg border border-neutral-600 h-auto"
               />
               <p className="text-gray-400 text-sm mt-2 text-center">Successfully restored confirmation</p>
@@ -167,9 +167,9 @@ export default function WalletInitializePage() {
             </p>
             <div className="mb-4">
               <Image 
-                src="https://user-images.githubusercontent.com/23208922/69978955-5b82f780-1553-11ea-85b6-413c63a46334.png" 
+                src="/docs-images/initialize/get-wallet-addresses-response-screenshot.png"
                 alt="Get wallet addresses response screenshot" 
-                width={1280} height={720}
+                width={1158} height={451}
                 className="w-full rounded-lg border border-neutral-600 h-auto"
               />
               <p className="text-gray-400 text-sm mt-2 text-center">Get wallet addresses</p>
@@ -188,9 +188,9 @@ export default function WalletInitializePage() {
             </p>
             <div className="mb-4">
               <Image 
-                src="https://user-images.githubusercontent.com/23208922/71127598-66a37c00-2211-11ea-9d53-f6d7738d1726.png" 
+                src="/docs-images/initialize/check-wallet-balance-response-screenshot.png"
                 alt="Check wallet balance response screenshot" 
-                width={1280} height={720}
+                width={1324} height={776}
                 className="w-full rounded-lg border border-neutral-600 h-auto"
               />
               <p className="text-gray-400 text-sm mt-2 text-center">Check wallet balance</p>
@@ -209,9 +209,9 @@ export default function WalletInitializePage() {
             </p>
             <div className="mb-4">
               <Image 
-                src="https://user-images.githubusercontent.com/23208922/71129066-a28c1080-2214-11ea-9806-7d768059980a.png" 
+                src="/docs-images/initialize/send-ergs-transaction-request-screenshot.png"
                 alt="Send ERGs transaction request screenshot" 
-                width={1280} height={720}
+                width={1380} height={754}
                 className="w-full rounded-lg border border-neutral-600 h-auto"
               />
               <p className="text-gray-400 text-sm mt-2 text-center">Send ERGs transaction</p>

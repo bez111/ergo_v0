@@ -20,7 +20,10 @@ if (next !== original) {
   console.log("Removed .next/dev/types/**/*.ts from tsconfig include")
 }
 
-const nextEnvOriginal = await readFile(nextEnvPath, "utf8")
+const nextEnvOriginal = await readFile(nextEnvPath, "utf8").catch(error => {
+  if (error.code === "ENOENT") return ""
+  throw error
+})
 const nextEnvNext = nextEnvOriginal
   .split("\n")
   .filter((line) => line.trim() !== nextEnvDevRoutesImport)

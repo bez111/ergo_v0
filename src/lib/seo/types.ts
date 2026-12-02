@@ -34,6 +34,7 @@ export interface FAQItem {
 }
 
 export interface TechArticleConfig {
+  inLanguage?: string
   headline: string
   description: string
   image?: string

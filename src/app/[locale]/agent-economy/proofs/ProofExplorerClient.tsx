@@ -1,5 +1,8 @@
 "use client"
 
+import { useLocale, useTranslations } from "next-intl"
+import englishTools from "../../../../../messages/en/developer-tools.json"
+
 import { useEffect, useMemo, useState } from "react"
 import {
   AlertTriangle,
@@ -85,6 +88,15 @@ interface VerifyStepRecord {
   url: string
 }
 
+// The API contract keeps its original strings for downstream clients. Map known
+// display values through the English catalogue and preserve new, unknown data.
+const proofMessageKeys = new Map<string, string>(Object.entries(englishTools.developerTools.proofs.api).map(([key, english]) => [english, key]))
+
+function translateProofValue(value: string, tr: ReturnType<typeof useTranslations>) {
+  const key = proofMessageKeys.get(value)
+  return key ? tr("api." + key) : value
+}
+
 const STATE_STYLE: Record<ProofState, string> = {
   live: "border-orange-500/35 bg-orange-500/10 text-orange-100",
   pending: "border-yellow-500/35 bg-yellow-500/10 text-yellow-100",
@@ -159,28 +171,36 @@ const FALLBACK_VERIFY_STEPS: VerifyStepRecord[] = [
 ]
 
 export function ProofExplorerClient({
+  canonical,
   initialData = null,
 }: {
+  canonical: string
   initialData?: ProofExplorerResponse | null
 }) {
+  const tr = useTranslations("developerTools.proofs")
   const [data, setData] = useState<ProofExplorerResponse | null>(initialData)
   const [filter, setFilter] = useState<"all" | ProofRecord["kind"]>("all")
-  const [error, setError] = useState<string | null>(null)
+  const [refreshFailed, setRefreshFailed] = useState(false)
 
   useEffect(() => {
     let cancelled = false
+    let refreshing = false
 
     async function load() {
+      if (refreshing) return
+      refreshing = true
       try {
         const res = await fetch("/api/agent-economy/proofs", { cache: "no-store" })
         const body = await res.json() as ProofExplorerResponse
         if (!res.ok || body.ok !== true) throw new Error(`proof explorer ${res.status}`)
         if (!cancelled) {
-          setData((current) => shouldUseProofUpdate(current, body) ? body : current)
-          setError(null)
+          setData(body)
+          setRefreshFailed(false)
         }
-      } catch (err) {
-        if (!cancelled) setError(err instanceof Error ? err.message : "proof explorer unavailable")
+      } catch {
+        if (!cancelled) setRefreshFailed(true)
+      } finally {
+        refreshing = false
       }
     }
 
@@ -199,20 +219,22 @@ export function ProofExplorerClient({
   }, [data?.proofs, filter])
 
   const topReceipts = (data?.proofs ?? []).filter((proof) => proof.kind === "receipt_bundle").slice(0, 3)
+  const loading = !data && !refreshFailed
+  const unknownMetric = loading ? "…" : "—"
   const verifySteps = data?.verify_steps?.length ? data.verify_steps : FALLBACK_VERIFY_STEPS
 
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">
-        <ProofExplorerJsonLd data={data} />
+        <ProofExplorerJsonLd data={data} canonical={canonical} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl min-w-0">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "Proof Explorer", href: "/agent-economy/proofs" },
+                { name: tr("agentEconomy"), href: "/agent-economy" },
+                { name: tr("proofExplorer"), href: "/agent-economy/proofs" },
               ]}
               className="mb-8 opacity-70"
             />
@@ -222,17 +244,14 @@ export function ProofExplorerClient({
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <ReceiptText className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Public proof explorer
+                    {tr("publicProofExplorer")}
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Receipts, endpoints, and gates a developer can verify.
+                  {tr("receiptsEndpointsAndGatesADeveloperCanVerify")}
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  This is the inspectable surface behind the Agent Economy story:
-                  full Sage receipt bundles, signed Accord evidence, MCP health,
-                  the embeddable widget, recent wallet activity, and the closed
-                  mainnet gate.
+                  {tr("thisIsTheInspectableSurfaceBehindTheAgent")}
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -242,7 +261,7 @@ export function ProofExplorerClient({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg border border-orange-500 bg-orange-500 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-black transition-colors hover:bg-orange-400"
                   >
-                    JSON proof API
+                    {tr("jSONProofAPI")}
                     <FileJson2 className="h-4 w-4" />
                   </a>
                   <a
@@ -251,7 +270,7 @@ export function ProofExplorerClient({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Discovery API
+                    {tr("discoveryAPI")}
                     <FileJson2 className="h-4 w-4" />
                   </a>
                   <a
@@ -267,14 +286,14 @@ export function ProofExplorerClient({
                     href="/agent-economy/live"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Live hub
+                    {tr("liveHub")}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/agent-economy/launch-kit"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Launch kit
+                    {tr("launchKit")}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -283,23 +302,23 @@ export function ProofExplorerClient({
               <div className="rounded-lg border border-white/12 bg-neutral-950/90 p-5 shadow-[0_22px_70px_rgba(0,0,0,0.52)] backdrop-blur-md">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                      Proof posture
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                      {tr("proofPosture")}
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
-                      {data?.posture.label.replace(/_/g, " ") ?? "testnet live proof"}
+                      {data ? translateProofValue(data.posture.label.replace(/_/g, " "), tr) : (loading ? tr("loadingProofRecords") : tr("proofDataUnavailable"))}
                     </div>
                   </div>
                   <ShieldCheck className="h-9 w-9 text-orange-300" />
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-                  {data?.posture.note ?? "Collecting public proof records from live endpoints."}
+                  {data ? translateProofValue(data.posture.note, tr) : (loading ? tr("collectingPublicProofRecordsFromLiveEndpoints") : tr("theNextRefreshWillRetryThePublicAPI"))}
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <Metric label="Proofs" value={data ? String(data.summary.proof_count) : "..."} />
-                  <Metric label="Live" value={data ? String(data.summary.live_count) : "..."} />
-                  <Metric label="Full receipts" value={data ? String(data.summary.full_receipt_count) : "..."} />
-                  <Metric label="Mainnet" value={data?.summary.mainnet_gate_status ?? "closed"} />
+                  <Metric label={tr("proofs")} value={data ? String(data.summary.proof_count) : unknownMetric} />
+                  <Metric label={tr("live")} value={data ? String(data.summary.live_count) : unknownMetric} />
+                  <Metric label={tr("fullReceipts")} value={data ? String(data.summary.full_receipt_count) : unknownMetric} />
+                  <Metric label={tr("mainnet")} value={data ? translateProofValue(data.summary.mainnet_gate_status, tr) : unknownMetric} />
                 </div>
               </div>
             </div>
@@ -310,20 +329,20 @@ export function ProofExplorerClient({
           <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[1fr_1fr_1fr]">
             <SurfaceCard
               icon={CheckCircle2}
-              title="Single source of truth"
-              body="Receipt facts live in /api/sage/receipt/<id>; pages render that API instead of inventing a second copy."
+              title={tr("singleSourceOfTruth")}
+              body={tr.raw("receiptFactsLiveInApiSageReceiptId")}
               href="/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
             />
             <SurfaceCard
               icon={GitBranch}
-              title="Signed conformance"
-              body="Sage L1 evidence is published as an inspectable artifact and linked from the proof surface."
+              title={tr("signedConformance")}
+              body={tr("inspectTheMay2026L1AttestationCurrentConformance")}
               href="/evidence/sage/latest-evidence.json"
             />
             <SurfaceCard
               icon={AlertTriangle}
-              title="Mainnet remains closed"
-              body="The explorer shows live testnet proof while keeping audit and mainnet language explicitly gated."
+              title={tr("mainnetRemainsClosed")}
+              body={tr("theExplorerShowsLiveTestnetProofWhileKeeping")}
               href="/agent-economy/trust"
             />
           </div>
@@ -335,22 +354,19 @@ export function ProofExplorerClient({
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                 <Code2 className="h-5 w-5 text-orange-300" />
               </div>
-              <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                Verify this yourself
+              <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                {tr("verifyThisYourself")}
               </div>
               <h2 className="mt-2 text-3xl font-bold text-white">
-                Four probes, no trust required.
+                {tr("fourProbesNoTrustRequired")}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-                The human page is only a reader. The useful contract is the
-                public JSON surface: proof board, receipt API, MCP health, and
-                schema. These commands are intentionally boring so wallets,
-                agents, docs, and reviewers can automate them.
+                {tr("theHumanPageIsOnlyAReaderThe")}
               </p>
             </div>
             <div className="grid min-w-0 gap-3">
               {verifySteps.map((step, index) => (
-                <VerifyStep key={step.id} index={index + 1} {...step} />
+                <VerifyStep key={step.id} index={index + 1} {...step} label={translateProofValue(step.label, tr)} expect={translateProofValue(step.expect, tr)} />
               ))}
             </div>
           </div>
@@ -360,11 +376,11 @@ export function ProofExplorerClient({
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                  Evidence records
+                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                  {tr("evidenceRecords")}
                 </div>
                 <h2 className="mt-2 text-3xl font-bold text-white">
-                  Inspect the current proof set.
+                  {tr("inspectTheCurrentProofSet")}
                 </h2>
               </div>
               <div className="flex min-w-0 max-w-full gap-2 overflow-x-auto pb-1">
@@ -372,6 +388,7 @@ export function ProofExplorerClient({
                   <button
                     key={item.value}
                     type="button"
+                    aria-pressed={filter === item.value}
                     onClick={() => setFilter(item.value)}
                     className={`shrink-0 rounded-md border px-3 py-2 font-mono text-[11px] uppercase tracking-widest transition-colors ${
                       filter === item.value
@@ -379,22 +396,25 @@ export function ProofExplorerClient({
                         : "border-white/10 bg-black/60 text-neutral-300 hover:border-orange-500/40 hover:bg-black/75 hover:text-orange-200"
                     }`}
                   >
-                    {item.label}
+                    {translateProofValue(item.label, tr)}
                   </button>
                 ))}
               </div>
             </div>
 
-            {error ? (
-              <div className="mt-6 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-100">
-                {error}
-              </div>
+            {refreshFailed ? (
+              <p role="status" className="mt-6 rounded-md border border-amber-500/25 bg-amber-500/10 p-4 text-sm text-amber-200">
+                {data ? tr("refreshFailedShowingTheLastAvailableProofRecords") : tr("couldNotLoadProofRecordsTheExplorerWill")}
+              </p>
             ) : null}
-
-            <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-2">
-              {(proofs.length > 0 ? proofs : skeletonProofs()).map((proof) => (
-                <ProofCard key={proof.id} proof={proof} loading={!data} />
-              ))}
+            <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-2" aria-busy={loading}>
+              {proofs.map((proof) => <ProofCard key={proof.id} proof={proof} />)}
+              {loading && <p role="status" className="text-sm text-neutral-300">{tr("loadingProofRecordsText")}</p>}
+              {data && proofs.length === 0 && (
+                <p role="status" className="text-sm text-neutral-400">
+                  {filter === "all" ? tr("noProofRecordsAreAvailable") : tr("noProofRecordsMatchThisFilter")}
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -402,49 +422,29 @@ export function ProofExplorerClient({
         <section className="border-t border-white/5 bg-black/55 px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                Receipt shortlist
+              <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                {tr("receiptShortlist")}
               </div>
               <h2 className="mt-2 text-3xl font-bold text-white">
-                Start with the receipts.
+                {tr("startWithTheReceipts")}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-                A developer should be able to open a receipt, follow its Note,
-                compare task hash, inspect Accord JSON, and then return to the
-                live cockpit.
+                {tr("aDeveloperShouldBeAbleToOpenA")}
               </p>
             </div>
             <div className="grid gap-3">
-              {(topReceipts.length > 0 ? topReceipts : skeletonProofs().slice(0, 2)).map((proof) => (
-                <CompactReceipt key={`receipt-${proof.id}`} proof={proof} />
-              ))}
+              {topReceipts.map((proof) => <CompactReceipt key={proof.id} proof={proof} />)}
+              {topReceipts.length === 0 && (
+                <p className="text-sm text-neutral-400">
+                  {data ? tr("noReceiptsAreAvailable") : loading ? tr("loadingReceipts") : tr("receiptDataIsUnavailable")}
+                </p>
+              )}
             </div>
           </div>
         </section>
       </main>
     </BackgroundWrapper>
   )
-}
-
-function shouldUseProofUpdate(
-  current: ProofExplorerResponse | null,
-  incoming: ProofExplorerResponse,
-) {
-  if (!current) return true
-
-  const currentFullReceipts = current.summary.full_receipt_count ?? 0
-  const incomingFullReceipts = incoming.summary.full_receipt_count ?? 0
-  if (currentFullReceipts > 0 && incomingFullReceipts === 0) return false
-
-  const currentLatestReceipt = current.summary.latest_full_receipt_id
-  const incomingLatestReceipt = incoming.summary.latest_full_receipt_id
-  if (currentLatestReceipt && !incomingLatestReceipt) return false
-
-  const currentLive = current.summary.live_count ?? 0
-  const incomingLive = incoming.summary.live_count ?? 0
-  if (currentLive >= 8 && incomingLive < currentLive - 2) return false
-
-  return true
 }
 
 function VerifyStep({
@@ -465,10 +465,10 @@ function VerifyStep({
           {index}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
             {label}
           </div>
-          <pre className="mt-2 max-w-full overflow-x-auto rounded-md border border-white/10 bg-black/65 p-3 text-xs leading-relaxed text-orange-100">
+          <pre tabIndex={0} className="mt-2 max-w-full overflow-x-auto rounded-md border border-white/10 bg-black/65 p-3 text-xs leading-relaxed text-orange-100">
             <code className="block w-max max-w-none">{command}</code>
           </pre>
           <p className="mt-3 text-sm leading-relaxed text-neutral-400">
@@ -480,72 +480,74 @@ function VerifyStep({
   )
 }
 
-function ProofCard({ proof, loading }: { proof: ProofRecord; loading: boolean }) {
+function ProofCard({ proof }: { proof: ProofRecord }) {
+  const tr = useTranslations("developerTools.proofs")
   const Icon = KIND_ICON[proof.kind]
   return (
-    <article className={`min-w-0 overflow-hidden rounded-lg border border-white/12 bg-[#030303]/95 p-5 shadow-[0_22px_70px_rgba(0,0,0,0.72)] backdrop-blur-md ${loading ? "animate-pulse" : ""}`}>
+    <article className="min-w-0 overflow-hidden rounded-lg border border-white/12 bg-[#030303]/95 p-5 shadow-[0_22px_70px_rgba(0,0,0,0.72)] backdrop-blur-md">
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
             <Icon className="h-5 w-5 text-orange-300" />
           </div>
           <div className="min-w-0">
-            <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-              {KIND_LABEL[proof.kind]}
+            <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+              {translateProofValue(KIND_LABEL[proof.kind], tr)}
             </div>
-            <h3 className="mt-1 break-words text-lg font-semibold text-white">{proof.title}</h3>
+            <h3 className="mt-1 break-words text-lg font-semibold text-white">{translateProofValue(proof.title, tr)}</h3>
           </div>
         </div>
         <span className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest ${STATE_STYLE[proof.state]}`}>
           <span className={`h-2 w-2 rounded-full ${STATE_DOT[proof.state]}`} />
-          {proof.state}
+          {translateProofValue(proof.state, tr)}
         </span>
       </div>
 
       <p className="mt-4 min-h-[58px] break-words text-sm leading-relaxed text-neutral-400">
-        {proof.description}
+        {translateProofValue(proof.description, tr)}
       </p>
 
       <div className="mt-5 grid min-w-0 gap-2 sm:grid-cols-2">
         {proof.checks.slice(0, 4).map((check) => (
-          <div key={`${proof.id}-${check.label}`} className="min-w-0 rounded-md border border-white/10 bg-black/85 p-3">
+          <div key={`${proof.id}-${translateProofValue(check.label, tr)}`} className="min-w-0 rounded-md border border-white/10 bg-black/85 p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                {check.label}
+              <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                {translateProofValue(check.label, tr)}
               </span>
               <span className={`h-2 w-2 rounded-full ${STATE_DOT[check.state]}`} />
             </div>
-            <div className="mt-2 break-all font-mono text-xs text-neutral-300" title={check.value}>
-              {check.value}
+            <div className="mt-2 break-all font-mono text-xs text-neutral-300" title={translateProofValue(check.value, tr)}>
+              {translateProofValue(check.value, tr)}
             </div>
           </div>
         ))}
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <ProofLink href={proof.primary_url} label="Open" />
+        <ProofLink href={proof.primary_url} label={tr("open")} />
         {proof.api_url ? <ProofLink href={proof.api_url} label="JSON" /> : null}
-        {proof.explorer_url ? <ProofLink href={proof.explorer_url} label="Explorer" /> : null}
+        {proof.explorer_url ? <ProofLink href={proof.explorer_url} label={tr("explorer")} /> : null}
       </div>
     </article>
   )
 }
 
 function CompactReceipt({ proof }: { proof: ProofRecord }) {
+  const tr = useTranslations("developerTools.proofs")
   const receiptId = proof.identifiers.receipt_id ?? proof.id
   return (
     <div className="rounded-lg border border-white/12 bg-neutral-950/90 p-4 shadow-[0_18px_54px_rgba(0,0,0,0.45)] backdrop-blur-md">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-            {proof.status}
+          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+            {translateProofValue(proof.status, tr)}
           </div>
           <div className="mt-1 break-all font-mono text-sm text-orange-100">
             {shortId(receiptId)}
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
-          <ProofLink href={proof.primary_url} label="Receipt" />
+          <ProofLink href={proof.primary_url} label={tr("receipt")} />
           {proof.api_url ? <ProofLink href={proof.api_url} label="API" /> : null}
         </div>
       </div>
@@ -575,7 +577,7 @@ function SurfaceCard({
         <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
           <Icon className="h-5 w-5 text-orange-300" />
         </div>
-        <ExternalLink className="h-4 w-4 text-neutral-500 transition-colors group-hover:text-orange-300" />
+        <ExternalLink className="h-4 w-4 text-neutral-400 transition-colors group-hover:text-orange-300" />
       </div>
       <h2 className="mt-5 text-lg font-semibold text-white">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-neutral-400">{body}</p>
@@ -605,26 +607,29 @@ function ProofLink({ href, label }: { href: string; label: string }) {
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-black/65 px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-lg font-semibold text-orange-100">{value}</div>
     </div>
   )
 }
 
-function ProofExplorerJsonLd({ data }: { data: ProofExplorerResponse | null }) {
+function ProofExplorerJsonLd({ data, canonical }: { data: ProofExplorerResponse | null; canonical: string }) {
+  const locale = useLocale()
+  const tr = useTranslations("developerTools.proofs")
   const ld = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Ergo Agent Economy Proof Explorer",
+    name: tr("ergoAgentEconomyProofExplorer"),
     description:
-      "Machine-readable proof explorer for Ergo testnet agent economy receipts, conformance evidence, MCP health, widget package state, and audit gate status.",
-    url: "https://www.ergoblockchain.org/agent-economy/proofs",
+      tr("machineReadableProofExplorerForErgoTestnetAgent"),
+    inLanguage: Intl.getCanonicalLocales(locale)[0],
+    url: canonical,
     distribution: {
       "@type": "DataDownload",
       encodingFormat: "application/json",
       contentUrl: "https://www.ergoblockchain.org/api/agent-economy/proofs",
     },
-    measurementTechnique: "public API probes and receipt bundle inspection",
+    measurementTechnique: tr("publicAPIProbesAndReceiptBundleInspection"),
     dateModified: data?.generated_at,
   }
 
@@ -635,32 +640,6 @@ function ProofExplorerJsonLd({ data }: { data: ProofExplorerResponse | null }) {
       dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
     />
   )
-}
-
-function skeletonProofs(): ProofRecord[] {
-  return [
-    "Full Sage receipt bundle",
-    "Signed Sage Accord conformance",
-    "Public MCP endpoint",
-    "Sage embeddable widget package",
-  ].map((title, index) => ({
-    id: `skeleton-${index}`,
-    kind: index === 0 ? "receipt_bundle" : index === 1 ? "conformance_evidence" : index === 2 ? "mcp_endpoint" : "widget_package",
-    title,
-    state: "degraded",
-    status: "refreshing",
-    description: "Refreshing proof record from public endpoints.",
-    updated_at: null,
-    primary_url: "/api/agent-economy/proofs",
-    identifiers: {},
-    checks: [
-      {
-        label: "Probe",
-        state: "degraded",
-        value: "refreshing",
-      },
-    ],
-  }))
 }
 
 function shortId(id: string) {

@@ -14,17 +14,17 @@ const platformCards = [
   {
     title: "AppKit",
     content: "A library for polyglot development of Ergo Applications",
-    url: "appkit.md"
+    url: "/docs/developers/tooling/frameworks/appkit"
   },
   {
     title: "Mosaik",
     content: "UI system for dApps",
-    url: "mosaik/intro.md"
+    url: "/docs/developers/tooling/mosaik"
   },
   {
     title: "sigma-rust",
     content: "iOS bindings are implemented in sigma-rust",
-    url: "sigma-rust.md"
+    url: "/docs/developers/tooling/sigma-rust"
   }
 ];
 
@@ -39,7 +39,7 @@ function CardGrid({ items }: { items: IosCardItem[] }) {
   return (
     <div className="grid md:grid-cols-2 gap-6 mb-8">
       {items.map((item) => (
-        <a
+        <Link
           key={item.title}
           href={item.url}
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[140px] cursor-pointer group relative"
@@ -53,7 +53,7 @@ function CardGrid({ items }: { items: IosCardItem[] }) {
           <div className="text-cyan-400 font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-3 right-3 hover:underline">
             Learn more
           </div>
-        </a>
+        </Link>
       ))}
     </div>
   );

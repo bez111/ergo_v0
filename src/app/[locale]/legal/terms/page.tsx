@@ -45,7 +45,7 @@ export default function TermsPage() {
               <strong>Nothing on this Site constitutes financial, investment, tax, or legal advice.</strong>
               Information about ERG, mining, DeFi, NFTs, or other topics is provided for educational purposes only.
               You are solely responsible for your own decisions. Cryptocurrency markets are volatile and risky — see our{" "}
-              <Link href="/legal/risk" className="text-orange-400 hover:underline">Risk Disclosure</Link>.
+              <Link href="/legal/risk" className="text-orange-400 underline underline-offset-2">Risk Disclosure</Link>.
             </p>
           </section>
 
@@ -80,7 +80,7 @@ export default function TermsPage() {
             <p>
               Most code samples, documentation, and articles on the Site are released under open-source licenses (typically MIT or CC-BY).
               Source repository:{" "}
-              <a href="https://github.com/ergoplatform" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">github.com/ergoplatform</a>.
+              <a href="https://github.com/ergoplatform" className="text-orange-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">github.com/ergoplatform</a>.
             </p>
           </section>
 
@@ -93,7 +93,7 @@ export default function TermsPage() {
             <h2 className="text-2xl font-bold text-white mt-8 mb-3">8. Contact</h2>
             <p>
               Questions about these Terms: see our{" "}
-              <Link href="/legal/security" className="text-orange-400 hover:underline">Security &amp; Contact</Link> page.
+              <Link href="/legal/security" className="text-orange-400 underline underline-offset-2">Security &amp; Contact</Link> page.
             </p>
           </section>
         </div>

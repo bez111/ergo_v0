@@ -13,7 +13,7 @@
 
 import { createHmac, timingSafeEqual } from "node:crypto"
 
-const TOKEN_TTL_MS = 30 * 60 * 1000 // 30 min — enough for a deep research thread
+export const TOKEN_TTL_MS = 30 * 60 * 1000 // 30 min — enough for a deep research thread
 
 interface TokenPayload {
   quoteId: string
@@ -40,8 +40,17 @@ export function assertPaymentTokenKeyConfigured(): void {
   void getKey()
 }
 
-export function signPaymentToken(payload: Omit<TokenPayload, "issuedAt">): string {
-  const full: TokenPayload = { ...payload, issuedAt: Date.now() }
+export function quoteAuthorization(fields: readonly string[]): string {
+  return createHmac("sha256", getKey()).update(JSON.stringify(["sage-buyer-quote-v2", ...fields])).digest("hex")
+}
+
+export function matchesAuthorization(actual: unknown, expected: string): boolean {
+  return typeof actual === "string" && /^[0-9a-f]{64}$/.test(actual) &&
+    timingSafeEqual(Buffer.from(actual, "hex"), Buffer.from(expected, "hex"))
+}
+
+export function signPaymentToken(payload: Omit<TokenPayload, "issuedAt">, issuedAt = Date.now()): string {
+  const full: TokenPayload = { ...payload, issuedAt }
   const body = base64urlEncode(JSON.stringify(full))
   const sig = base64urlEncode(createHmac("sha256", getKey()).update(body).digest())
   return `${body}.${sig}`

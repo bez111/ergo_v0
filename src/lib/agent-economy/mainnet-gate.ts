@@ -12,25 +12,25 @@ export const agentEconomyMainnetGate = {
   type: "ergo.agent_economy.mainnet_gate.v0",
   version: "v0",
   status: "closed" as MainnetGateState,
-  last_reviewed: "2026-05-24",
+  last_reviewed: "2026-11-30",
   public_claim:
     "Testnet live proof only. Do not claim production or mainnet readiness until every blocker is open.",
   blockers: [
     {
       id: "post-blob-full-receipt",
       label: "Post-Blob full Sage receipt bundle",
-      state: "open",
+      state: "pending",
       owner: "wallet",
       detail:
-        "A post-Blob paid Sage flow produced a durable full receipt bundle with Agreement, Verification Receipt, and Settlement Receipt JSON.",
+        "A new payment must produce a complete signed receipt under the current privacy format.",
     },
     {
       id: "accord-conformance-signed",
       label: "Signed Accord conformance evidence",
-      state: "open",
+      state: "pending",
       owner: "repo",
       detail:
-        "L1 conformance passed against the full receipt bundle and a signed public evidence artifact is published.",
+        "The May 2026 L1 artifact is archived. A fresh signed conformance result must reference a current complete receipt.",
     },
     {
       id: "exact-contract-identity",
@@ -78,7 +78,8 @@ export const agentEconomyMainnetGate = {
     "permanent signer endpoint",
   ],
   artifacts: {
-    full_receipt_bundle:
+    full_receipt_bundle: null,
+    archived_receipt:
       "https://www.ergoblockchain.org/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
     signed_conformance_result:
       "https://www.ergoblockchain.org/evidence/sage/conformance-l1-2026-05-21.signed.json",

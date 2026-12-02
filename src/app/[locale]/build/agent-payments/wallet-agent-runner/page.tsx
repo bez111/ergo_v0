@@ -1,3 +1,5 @@
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import {
   ArrowRight,
@@ -75,16 +77,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const tr = await getTranslations({ locale, namespace: "developerTools.walletRunner" })
 
   return {
-    title: "Wallet-Agent Reference Runner | Ergo Agent Payments",
+    title: tr("walletAgentReferenceRunnerErgoAgentPayments"),
     description:
-      "A testnet-first reference runner for local wallet agents on Ergo: load policy, check payment intent, simulate an exact transaction, sign locally, verify, and retain receipts.",
+      tr("aTestnetFirstReferenceRunnerForLocalWallet"),
     alternates: getAlternates("/build/agent-payments/wallet-agent-runner", locale),
     openGraph: {
-      title: "Ergo Wallet-Agent Reference Runner",
+      title: tr("ergoWalletAgentReferenceRunner"),
       description:
-        "The practical developer path for host-owned wallet agents: policy verdict, exact transaction simulation, local signing, and receipt retention.",
+        tr("thePracticalDeveloperPathForHostOwnedWallet"),
       url: getCanonicalUrl("/build/agent-payments/wallet-agent-runner", locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -92,7 +95,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/og/agent-economy.jpg`,
           width: 1200,
           height: 630,
-          alt: "Ergo wallet-agent reference runner",
+          alt: tr("ergoWalletAgentReferenceRunnerCaption"),
         },
       ],
       type: "website",
@@ -100,9 +103,9 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: "Ergo Wallet-Agent Reference Runner",
+      title: tr("ergoWalletAgentReferenceRunner"),
       description:
-        "Policy verdict, exact simulation, host-owned wallet signing, and receipt retention for Ergo testnet agent payments.",
+        tr("policyVerdictExactSimulationHostOwnedWalletSigning"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
       creator: "@ergoplatform",
       site: "@ergoplatform",
@@ -110,7 +113,10 @@ export async function generateMetadata({
   }
 }
 
-export default function WalletAgentRunnerPage() {
+export default async function WalletAgentRunnerPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const tr = await getTranslations({ locale, namespace: "developerTools.walletRunner" })
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">
@@ -119,9 +125,9 @@ export default function WalletAgentRunnerPage() {
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Build", href: "/build" },
-                { name: "Agent Payments", href: "/build/agent-payments" },
-                { name: "Wallet-Agent Runner", href: "/build/agent-payments/wallet-agent-runner" },
+                { name: tr("build"), href: "/build" },
+                { name: tr("agentPayments"), href: "/build/agent-payments" },
+                { name: tr("walletAgentRunner"), href: "/build/agent-payments/wallet-agent-runner" },
               ]}
               className="mb-8 opacity-70"
             />
@@ -131,38 +137,35 @@ export default function WalletAgentRunnerPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <WalletCards className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Reference runner
+                    {tr("referenceRunner")}
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  A wallet agent should prove policy before it asks for a signature.
+                  {tr("aWalletAgentShouldProvePolicyBeforeIt")}
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  This reference flow is the practical bridge between the Sage
-                  widget, local wallet policy, exact transaction simulation,
-                  and durable receipts. It is testnet-first and deliberately
-                  non-custodial.
+                  {tr("thisReferenceFlowIsThePracticalBridgeBetween")}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href="/api/agent-economy/wallet-agent/reference-flow"
+                  <a
+                    href={new URL(walletAgentReferenceFlow.entrypoints.machine_api).pathname}
                     className="inline-flex items-center gap-2 rounded-lg border border-orange-500 bg-orange-500 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-black transition-colors hover:bg-orange-400"
                   >
-                    Reference JSON
+                    {tr("referenceJSON")}
                     <FileJson2 className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    href="/api/agent-economy/wallet-agent/policy-check"
+                  </a>
+                  <a
+                    href={new URL(walletAgentReferenceFlow.entrypoints.policy_check_api).pathname}
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Policy-check API
+                    {tr("policyCheckAPI")}
                     <ShieldCheck className="h-4 w-4" />
-                  </Link>
+                  </a>
                   <Link
                     href="/build/agent-payments/policy-playground"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Try playground
+                    {tr("tryPlayground")}
                     <SlidersHorizontal className="h-4 w-4" />
                   </Link>
                 </div>
@@ -172,22 +175,22 @@ export default function WalletAgentRunnerPage() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                      Current status
+                      {tr("currentStatus")}
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
-                      {walletAgentReferenceFlow.status.replace(/_/g, " ")}
+                      {tr("flowStatus")}
                     </div>
                   </div>
                   <LockKeyhole className="h-9 w-9 text-orange-300" />
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-                  {walletAgentReferenceFlow.public_claim}
+                  {tr("publicClaim")}
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <MiniStat label="Custody" value="host-owned" />
-                  <MiniStat label="Network" value="testnet" />
-                  <MiniStat label="Signer" value="local wallet" />
-                  <MiniStat label="Mainnet" value="closed" />
+                  <MiniStat label={tr("custody")} value={tr("hostOwned")} />
+                  <MiniStat label={tr("network")} value={tr("testnet")} />
+                  <MiniStat label={tr("signer")} value={tr("localWallet")} />
+                  <MiniStat label={tr("mainnet")} value={tr("closed")} />
                 </div>
               </div>
             </div>
@@ -197,9 +200,9 @@ export default function WalletAgentRunnerPage() {
         <section className="px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
-              eyebrow="Flow"
-              title="The reference runner is a narrow corridor."
-              body="Every stage has one actor, one output, and one reason to exist. That makes the flow easier to inspect, test, and reject before signing."
+              eyebrow={tr("flow")}
+              title={tr("theReferenceRunnerIsANarrowCorridor")}
+              body={tr("everyStageHasOneActorOneOutputAnd")}
             />
             <div className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {walletAgentReferenceFlow.stages.map((stage, index) => {
@@ -214,13 +217,13 @@ export default function WalletAgentRunnerPage() {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <h2 className="mt-4 text-lg font-bold text-white">{stage.label}</h2>
+                    <h2 className="mt-4 text-lg font-bold text-white">{tr(`stages.${stage.id}.label`)}</h2>
                     <div className="mt-1 font-mono text-[11px] uppercase tracking-widest text-orange-200">
-                      {stage.actor.replace(/_/g, " ")}
+                      {tr(`stages.${stage.id}.actor`)}
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-neutral-400">{stage.rule}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-neutral-400">{tr(`stages.${stage.id}.rule`)}</p>
                     <div className="mt-4 rounded-md border border-white/10 bg-white/[0.025] px-3 py-2 font-mono text-xs text-neutral-300">
-                      {stage.output}
+                      {tr(`stages.${stage.id}.output`)}
                     </div>
                   </div>
                 )
@@ -233,33 +236,33 @@ export default function WalletAgentRunnerPage() {
           <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <SectionHeader
-                eyebrow="Runner skeleton"
-                title="The wallet layer owns the dangerous part."
-                body="The page, widget, and API can help produce intent and verdicts. They do not receive seed phrases, broad signing rights, or custody authority."
+                eyebrow={tr("runnerSkeleton")}
+                title={tr("theWalletLayerOwnsTheDangerousPart")}
+                body={tr("thePageWidgetAndAPICanHelpProduce")}
               />
               <div className="mt-7 grid gap-3">
-                {walletAgentReferenceFlow.hard_boundaries.map((boundary) => (
+                {walletAgentReferenceFlow.hard_boundaries.map((boundary, index) => (
                   <div key={boundary} className="flex gap-3 rounded-lg border border-red-500/20 bg-red-500/[0.035] p-4">
                     <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-red-200" />
-                    <p className="text-sm leading-relaxed text-neutral-300">{boundary}</p>
+                    <p className="text-sm leading-relaxed text-neutral-300">{tr(`boundaries.item${index + 1}`)}</p>
                   </div>
                 ))}
               </div>
             </div>
-            <CodePanel title="Reference skeleton" body={runnerCode} />
+            <CodePanel title={tr("referenceSkeleton")} body={runnerCode} />
           </div>
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
-            <CodePanel title="Intent to policy action" body={intentMap} />
+            <CodePanel title={tr("intentToPolicyAction")} body={intentMap} />
             <div className="rounded-lg border border-white/10 bg-black/70 p-5">
-              <h2 className="text-xl font-bold text-white">Reference checks</h2>
+              <h2 className="text-xl font-bold text-white">{tr("referenceChecks")}</h2>
               <div className="mt-5 grid gap-3">
-                {walletAgentReferenceFlow.reference_checks.map((check) => (
+                {walletAgentReferenceFlow.reference_checks.map((check, index) => (
                   <div key={check} className="flex gap-3 rounded-lg border border-white/10 bg-white/[0.025] p-4">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-300" />
-                    <p className="text-sm leading-relaxed text-neutral-300">{check}</p>
+                    <p className="text-sm leading-relaxed text-neutral-300">{tr(`checks.item${index + 1}`)}</p>
                   </div>
                 ))}
               </div>
@@ -270,28 +273,39 @@ export default function WalletAgentRunnerPage() {
         <section className="border-t border-white/5 bg-black/50 px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
-              eyebrow="Entrypoints"
-              title="Human docs and machine contracts point to the same flow."
-              body="The runner is intentionally redundant with the API contracts. A developer can read the page, while an agent or test harness can inspect the JSON."
+              eyebrow={tr("entrypoints")}
+              title={tr("humanDocsAndMachineContractsPointToThe")}
+              body={tr("theRunnerIsIntentionallyRedundantWithTheAPI")}
             />
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {Object.entries(walletAgentReferenceFlow.entrypoints).map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-black/70 p-5 transition-colors hover:border-orange-500/35 hover:bg-orange-500/[0.035]"
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <h2 className="font-mono text-xs uppercase tracking-widest text-orange-200">
-                      {label.replace(/_/g, " ")}
-                    </h2>
-                    <ExternalLink className="h-4 w-4 text-orange-300" />
-                  </div>
-                  <p className="mt-4 break-words text-sm leading-relaxed text-neutral-400">{href}</p>
-                </a>
-              ))}
+              {Object.entries(walletAgentReferenceFlow.entrypoints).map(([label, href]) => {
+                const usage = getEndpointUsage(href)
+                if (usage) {
+                  return (
+                    <div key={label} className="rounded-lg border border-white/10 bg-black/70 p-5">
+                      <h2 className="font-mono text-xs uppercase tracking-widest text-orange-200">{tr("receiptAPITemplate")}</h2>
+                      <code className="mt-4 block break-all text-sm text-neutral-400">{usage}</code>
+                    </div>
+                  )
+                }
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-white/10 bg-black/70 p-5 transition-colors hover:border-orange-500/35 hover:bg-orange-500/[0.035]"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <h2 className="font-mono text-xs uppercase tracking-widest text-orange-200">
+                        {label.replace(/_/g, " ")}
+                      </h2>
+                      <ExternalLink className="h-4 w-4 text-orange-300" />
+                    </div>
+                    <p className="mt-4 break-words text-sm leading-relaxed text-neutral-400">{href}</p>
+                  </a>
+                )
+              })}
             </div>
           </div>
         </section>

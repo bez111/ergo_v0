@@ -1,7 +1,7 @@
 
 /* eslint-disable react/no-unescaped-entities */
 import React from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { ArrowLeft, Palette, ExternalLink } from 'lucide-react';
 import { CodeBlock } from "@/components/ui";
 
@@ -48,7 +48,7 @@ export default function ArtworkContractPage() {
         <section>
           <h2 className="text-2xl font-bold text-white mb-4">Motivation</h2>
           <p className="text-gray-300 mb-4">
-            With the discovery that we can easily use spent boxes in contracts (<a href="https://www.ergoforum.org/t/ergoscript-design-patterns/222/23?u=anon_real" className="text-pink-400 hover:text-pink-300 underline">see here</a>), some new features are introduced for artworks and can be extended further in the future. This EIP is an extension of <a href="#asset-standard" className="text-pink-400 hover:text-pink-300 underline">Asset standard</a> and tends to standardize artwork issuance in particular.
+            With the discovery that we can easily use spent boxes in contracts (<a href="https://www.ergoforum.org/t/ergoscript-design-patterns/222/23?u=anon_real" className="text-pink-400 hover:text-pink-300 underline">see here</a>), some new features are introduced for artworks and can be extended further in the future. This EIP is an extension of <Link href="/docs/developers/data-model-apis/assets/standards/asset-standard" className="text-pink-400 hover:text-pink-300 underline">Asset standard</Link> and tends to standardize artwork issuance in particular.
           </p>
         </section>
 
@@ -58,18 +58,18 @@ export default function ArtworkContractPage() {
             There are two important boxes in the issuance process of an artwork.
           </p>
           <ul className="list-disc list-inside space-y-2 text-gray-300 ml-4 mb-4">
-            <li>The issuance box, which follows <a href="#asset-standard" className="text-pink-400 hover:text-pink-300 underline">Asset standard</a> depending on the type of artwork.</li>
+            <li>The issuance box, which follows <Link href="/docs/developers/data-model-apis/assets/standards/asset-standard" className="text-pink-400 hover:text-pink-300 underline">Asset standard</Link> depending on the type of artwork.</li>
             <li>The issuer box, which is the first input of the transaction that is issuing the artwork. In particular, the box with the same ID as the artwork's token ID.</li>
           </ul>
           <p className="text-gray-300 mb-4">
             Now we will discuss why the issuer box is important and define a standard for it.
           </p>
           <p className="text-gray-300 mb-4">
-            The issuer box is important because it has the same ID as the artwork's token ID and we can include it (although it is spent) in our transactions either in <a href="#registers" className="text-pink-400 hover:text-pink-300 underline">registers</a> or as context data. This means that we can prove/verify certain features that an artwork may have using this box. The following is the v1 standard for this box - which may be extended in the future (refer to Design V2 part).
+            The issuer box is important because it has the same ID as the artwork's token ID and we can include it (although it is spent) in our transactions either in <Link href="/docs/developers/data-model-apis/registers" className="text-pink-400 hover:text-pink-300 underline">registers</Link> or as context data. This means that we can prove/verify certain features that an artwork may have using this box. The following is the v1 standard for this box - which may be extended in the future (refer to Design V2 part).
           </p>
           <ul className="list-disc list-inside space-y-2 text-gray-300 ml-4 mb-4">
             <li><code className="bg-neutral-800 px-2 py-1 rounded text-pink-300">R4</code> of this box is an <code className="bg-neutral-800 px-2 py-1 rounded text-pink-300">Int</code>, showing 1000 * royalty percentage of the artwork. e.g, 20 for 2% royalty. If <code className="bg-neutral-800 px-2 py-1 rounded text-pink-300">R4</code> of the issuer box of an artowrk is empty or non-positive, then royalty is considered to be 0%.</li>
-            <li>In the current design of the <a href="#auction-contract" className="text-pink-400 hover:text-pink-300 underline">Auction contranct</a>, proposition bytes of this box is the contract that the royalty percentage will be sent to. This is a suboptimal design because of AOT costing mechanism which is supposed to be replaced with JIT costing with a soft-fork that will happen with v5.0 of <a href="https://github.com/ergoplatform/ergo" className="text-pink-400 hover:text-pink-300 underline">ergo node</a>.</li>
+            <li>In the current design of the <Link href="/docs/developers/data-model-apis/assets/standards/auction-contract" className="text-pink-400 hover:text-pink-300 underline">Auction contract</Link>, proposition bytes of this box is the contract that the royalty percentage will be sent to. This is a suboptimal design because of AOT costing mechanism which is supposed to be replaced with JIT costing with a soft-fork that will happen with v5.0 of <a href="https://github.com/ergoplatform/ergo" className="text-pink-400 hover:text-pink-300 underline">ergo node</a>.</li>
           </ul>
           <p className="text-gray-300 mb-4">
             As mentioned, royalty amount will go to the propositiona bytes of the issuer box. In the case of a simple proxy contract (proposition bytes of the issuer box), this means that the artist will receive the royalty share. However, the proxy contract may enforce the royalty to go to any other complex contract - e.g., 20% to the artist, and 80% to some charity.

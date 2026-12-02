@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from 'react'
-import { Download, ExternalLink, FileText, Loader2 } from 'lucide-react'
+import { Download, ExternalLink, FileText } from 'lucide-react'
+import { getDocumentUrl, type Document } from '@/lib/documents-data'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
@@ -24,14 +25,7 @@ export function PDFViewer({
   showDownload = true,
   showExternalLink = true 
 }: PDFViewerProps) {
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
-
-  const handleLoad = () => setLoading(false)
-  const handleError = () => {
-    setLoading(false)
-    setError(true)
-  }
 
   const downloadUrl = src.startsWith('/') ? src : `/api/pdf/${src}`
   const viewUrl = downloadUrl
@@ -93,12 +87,6 @@ export function PDFViewer({
       
       <CardContent className="p-0">
         <div className="relative" style={{ height }}>
-          {loading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/60">
-              <Loader2 className="w-8 h-8 text-orange-400 animate-spin" />
-            </div>
-          )}
-          
           {error ? (
             <div className="flex items-center justify-center h-full bg-black/60 text-center p-8">
               <div>
@@ -116,8 +104,7 @@ export function PDFViewer({
             <iframe
               src={viewUrl}
               className="w-full h-full rounded-b-3xl"
-              onLoad={handleLoad}
-              onError={handleError}
+              onError={() => setError(true)}
               title={`PDF: ${title}`}
               loading="lazy"
             />
@@ -128,30 +115,18 @@ export function PDFViewer({
   )
 }
 
-// Компонент для списка PDF документов
-interface PDFListProps {
-  documents: Array<{
-    title: string
-    description: string
-    path: string
-    category: string
-    size?: string
-    pages?: number
-  }>
-}
-
-export function PDFList({ documents }: PDFListProps) {
+export function PDFList({ documents }: { documents: Document[] }) {
   return (
     <div className="grid gap-4">
-      {documents.map((doc, index) => (
-        <Card key={index} className="bg-black/80 border border-white/10 rounded-2xl hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
+      {documents.map((doc) => (
+        <Card key={doc.filename} className="bg-black/80 border border-white/10 rounded-2xl hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
                   <FileText className="w-5 h-5 text-orange-400" />
                   <h3 className="text-white font-semibold">{doc.title}</h3>
-                  <span className="px-2 py-1 rounded-full text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20">
+                  <span className="px-2 py-1 rounded-full text-xs capitalize bg-orange-500/10 text-orange-400 border border-orange-500/20">
                     {doc.category}
                   </span>
                 </div>
@@ -170,7 +145,7 @@ export function PDFList({ documents }: PDFListProps) {
                   className="border-orange-500/30 text-orange-400 hover:bg-orange-500/10"
                 >
                   <a 
-                    href={`/api/pdf/${doc.path}`} 
+                    href={getDocumentUrl(doc.filename)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -186,8 +161,8 @@ export function PDFList({ documents }: PDFListProps) {
                   className="border-white/20 text-white hover:bg-white/10"
                 >
                   <a 
-                    href={`/api/pdf/${doc.path}`} 
-                    download={doc.title}
+                    href={getDocumentUrl(doc.filename)}
+                    download={doc.filename}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

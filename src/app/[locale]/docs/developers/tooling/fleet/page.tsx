@@ -2,12 +2,15 @@ import React from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Info } from "lucide-react";
 
-export default function FleetPage() {
+export default async function FleetPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const linkLocale = locale === "en" ? undefined : locale;
+
   return (
     <>
       <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-6 leading-tight pb-1">Fleet</h1>
       <div className="mb-6">
-        <Link
+        <Link locale={linkLocale}
           href="/docs/developers/tooling/programming-languages/javascript"
           className="inline-flex items-center px-5 py-2 bg-cyan-500 rounded-xl font-semibold text-black hover:bg-cyan-600 transition-transform hover:scale-105"
         >
@@ -26,7 +29,7 @@ export default function FleetPage() {
         <li>🌲 Tree-shakeable</li>
       </ul>
       <p className="text-gray-300 mb-4">
-        For common usage patterns and examples, see the <a href="fleet-sdk-recipes.md" className="text-cyan-400 hover:underline">Fleet SDK Recipes</a>.
+        For common usage patterns and examples, see the <Link locale={linkLocale} href="/docs/developers/tutorials/fleet-sdk-recipes" className="text-cyan-400 hover:underline">Fleet SDK Recipes</Link>.
       </p>
       <h2 className="text-2xl font-bold text-cyan-400 mb-4 mt-8">Examples</h2>
       <ul className="list-disc pl-6 text-gray-300 mb-8 space-y-1">

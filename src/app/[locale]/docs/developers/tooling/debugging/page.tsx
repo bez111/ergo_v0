@@ -65,9 +65,9 @@ export default function DebuggingPage() {
               <ol className="list-decimal pl-6 space-y-4">
                 <li>
                   <strong>Thorough Unit {`&`} Integration Testing:</strong> This is the most crucial aspect. Use testing frameworks provided by SDKs like{' '}
-                  <a href="../lang/scala.md" className="text-cyan-400 hover:underline">Appkit (Scala)</a>,{' '}
-                  <a href="fleet-sdk-recipes.md" className="text-cyan-400 hover:underline">Fleet SDK (JS/TS)</a>, or{' '}
-                  <a href="../lang/rust.md" className="text-cyan-400 hover:underline">Sigma-Rust</a>{' '}
+                  <Link href="/docs/developers/tooling/frameworks/appkit" className="text-cyan-400 hover:underline">Appkit (Scala)</Link>,{' '}
+                  <Link href="/docs/developers/tutorials/fleet-sdk-recipes" className="text-cyan-400 hover:underline">Fleet SDK (JS/TS)</Link>, or{' '}
+                  <Link href="/docs/developers/tooling/sigma-rust" className="text-cyan-400 hover:underline">Sigma-Rust</Link>{' '}
                   to simulate transaction scenarios off-chain.
                   <ul className="list-disc pl-6 mt-2 space-y-1">
                     <li>Cover expected behavior (happy paths).</li>
@@ -103,17 +103,17 @@ export default function DebuggingPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
-                  <strong><a href="scala-debugging.md" className="text-cyan-400 hover:underline">Scala-Based Debugging</a>:</strong>{' '}
+                  <strong><a href="https://docs.ergoplatform.com/dev/scs/debugging/scala-debugging/" className="text-cyan-400 hover:underline">Scala-Based Debugging</a>:</strong>{' '}
                   Leverage Scala's debugging tools by testing your contract logic within the JVM environment (e.g., using Appkit or{' '}
                   <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400">sigmastate-interpreter</code> tests). This is often the most effective way to step through logic off-chain.
                 </li>
                 <li>
-                  <strong><a href="on-chain-mechanisms.md" className="text-cyan-400 hover:underline">On-Chain Mechanisms (Limited)</a>:</strong>{' '}
+                  <strong><a href="https://docs.ergoplatform.com/dev/scs/debugging/on-chain-mechanisms/" className="text-cyan-400 hover:underline">On-Chain Mechanisms (Limited)</a>:</strong>{' '}
                   Understand the limited tools available for insights during on-chain execution, such as the experimental{' '}
                   <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400">debug()</code> function and analyzing transaction failure logs.
                 </li>
                 <li>
-                  <strong><a href="external-tools.md" className="text-cyan-400 hover:underline">External Tools {`&`} Simulators</a>:</strong>{' '}
+                  <strong><a href="https://docs.ergoplatform.com/dev/scs/debugging/external-tools/" className="text-cyan-400 hover:underline">External Tools {`&`} Simulators</a>:</strong>{' '}
                   Utilize off-chain simulators (like the Spectrum Finance simulator) and other tools (SDK playgrounds, online editors) to test and analyze script behavior in controlled environments.
                 </li>
               </ul>
@@ -140,9 +140,9 @@ export default function DebuggingPage() {
                   </a>
                 </li>
                 <li>
-                  <a href="ergoscript.md" className="text-cyan-400 hover:underline">
+                  <Link href="/docs/developers/ergoscript-languages" className="text-cyan-400 hover:underline">
                     ErgoScript Language Overview
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="https://www.ergoforum.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">
@@ -175,7 +175,7 @@ export default function DebuggingPage() {
             <div className="text-gray-300 mb-6">
               <p className="mb-4">
                 The core idea is to represent your ErgoScript contract logic as Scala code, typically within a testing environment like ScalaTest or JUnit, often using frameworks like{' '}
-                <a href="scala.md" className="text-cyan-400 hover:underline">Appkit</a> or the testing utilities within{' '}
+                <Link href="/docs/developers/tooling/frameworks/appkit" className="text-cyan-400 hover:underline">Appkit</Link> or the testing utilities within{' '}
                 <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400">sigmastate-interpreter</code> itself. This allows you to simulate the blockchain context ({' '}
                 <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400">Context</code>,{' '}
                 <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400">Box</code>,{' '}
@@ -384,7 +384,7 @@ property("atomic exchange spec") {
             <div className="text-gray-300 mb-6">
               <p>
                 These on-chain mechanisms offer limited visibility compared to traditional debugging but can provide valuable clues when troubleshooting transaction failures. They should be used in conjunction with robust{' '}
-                <a href="debugging.md#core-principles-best-practices" className="text-cyan-400 hover:underline">
+                <a href="https://docs.ergoplatform.com/dev/scs/debugging/#core-principles-best-practices" className="text-cyan-400 hover:underline">
                   off-chain testing and simulation
                 </a>.
               </p>
@@ -443,9 +443,9 @@ property("atomic exchange spec") {
                   <ul className="list-disc pl-6 mt-2 space-y-2">
                     <li>
                       <strong>SDK:</strong>{' '}
-                      <a href="fleet.md" className="text-cyan-400 hover:underline">
+                      <Link href="/docs/developers/tooling/fleet" className="text-cyan-400 hover:underline">
                         Fleet SDK (JS/TS)
-                      </a>
+                      </Link>
                     </li>
                     <li>
                       <strong>Potential Features:</strong> The Fleet SDK ecosystem may include online playgrounds or command-line REPL (Read-Eval-Print Loop) tools that allow developers to quickly test small ErgoScript fragments, context construction, or serialization/deserialization logic. <em>(Check the official Fleet SDK documentation and website for available tools).</em>
@@ -487,7 +487,7 @@ property("atomic exchange spec") {
               </p>
               <p className="mb-4">
                 Using these external tools effectively complements the core practices of{' '}
-                <a href="debugging.md#core-principles-best-practices" className="text-cyan-400 hover:underline">
+                <a href="https://docs.ergoplatform.com/dev/scs/debugging/#core-principles-best-practices" className="text-cyan-400 hover:underline">
                   thorough testing and careful design
                 </a>.
               </p>

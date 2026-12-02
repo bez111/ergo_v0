@@ -76,7 +76,7 @@ export default function MosaikPage() {
  "onClick": "replaceLabel"
 }`}</CodeBlock>
       <p className="text-gray-300 mb-4">If you click this label in the desktop application, you will see that the view changes:</p>
-      <img src="../../../assets/img/mosaik/tutorial1-2.png" alt="Mosaik 2" className="rounded-xl border border-neutral-700 mb-6" />
+      <img src="/docs-images/mosaik/tutorial1-2.png" alt="Mosaik 2" className="rounded-xl border border-neutral-700 mb-6" />
       <p className="text-gray-300 mb-4">This was caused by the onClick attribute defined on the JSON above. It references “replaceLabel”. When you look at the list of defined actions, you’ll find this action declared as follows:</p>
       <CodeBlock language="json">{`{
 

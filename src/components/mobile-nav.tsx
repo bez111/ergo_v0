@@ -1,142 +1,91 @@
 "use client"
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import * as React from "react"
-import { Link } from "@/i18n/navigation"
-import { usePathname } from "next/navigation"
+import { useEffect, useRef } from "react"
+import { ChevronDown, Menu, Wallet, X } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
+import { Link, usePathname } from "@/i18n/navigation"
+import { isNavigationPath, mainNavItems } from "@/lib/navigation-data"
 import { cn } from "@/lib/utils"
-import { useTranslations } from "next-intl"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu } from "lucide-react"
 
-interface MobileNavProps {
-  items: {
-    title: string
-    href?: string
-    description?: string
-    disabled?: boolean
-    children?: {
-      title: string
-      href: string
-      description?: string
-    }[]
-  }[]
-}
+const drawerId = "ergo-mobile-nav"
+const row = "flex min-h-12 w-full items-center rounded-md px-3 py-3 text-left text-lg font-medium leading-snug text-neutral-100 focus-visible:outline-2 focus-visible:outline-orange-400"
 
-export function MobileNav({ items }: MobileNavProps) {
-  const [open, setOpen] = React.useState(false)
+export function MobileNav() {
+  const trigger = useRef<HTMLButtonElement>(null)
+  const drawer = useRef<HTMLDialogElement>(null)
   const pathname = usePathname()
+  const locale = useLocale()
   const t = useTranslations("navigation")
+  const close = () => drawer.current?.close()
 
-  // Function to get translated navigation title
-  const getNavTitle = (title: string) => {
-    // Hardcode "Start Here" to avoid localization issues
-    if (title === "Start Here") {
-      return "Start Here"
-    }
-    if (title === "Agents") {
-      return "Agents"
-    }
-    if (title === "First Receipt" || title === "First Receipt Flow") {
-      return title
-    }
-    if (title === "ErgoConnect") {
-      return "ErgoConnect"
-    }
-    if (title === "Publish Service") {
-      return "Publish Service"
-    }
-    if (title === "Reputation Graph") {
-      return "Reputation Graph"
-    }
-    if (title === "Accept Job") {
-      return "Accept Job"
-    }
-    if (title === "Quote Job") {
-      return "Quote Job"
-    }
-    
-    const titleKey = title.toLowerCase()
-    
-    try {
-      return t(titleKey) || title
-    } catch (error) {
-      // Fallback to original title if translation fails
-      return title
-    }
-  }
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)")
+    const closeOnDesktop = () => { if (desktop.matches) drawer.current?.close() }
+    desktop.addEventListener("change", closeOnDesktop)
+    return () => desktop.removeEventListener("change", closeOnDesktop)
+  }, [])
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden">
-          <Menu className="h-6 w-6" />
-          <span className="sr-only">Toggle menu</span>
-        </Button>
-      </SheetTrigger>
-      <SheetContent
-        side="right"
-        className="flex h-[100dvh] max-h-[100dvh] w-[min(92vw,26rem)] flex-col overflow-hidden border-l border-orange-500/20 bg-black/95 px-0 pb-0 pt-0 text-white backdrop-blur-xl sm:max-w-sm"
-        aria-label="Mobile navigation menu"
-      >
-        <div className="shrink-0 border-b border-white/10 bg-black/80 px-6 pb-4 pt-[calc(1.25rem+env(safe-area-inset-top))]">
-          <Link href="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Go to homepage">
-            <span className="font-bold text-xl text-[hsl(30,98%,50%)]">ERGO</span>
+    <>
+      <Button ref={trigger} type="button" variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t("menu.toggle")}
+        aria-haspopup="dialog" aria-controls={drawerId} {...{ commandfor: drawerId, command: "show-modal" }}
+        onClick={event => {
+          // Safari does not focus a tapped button before opening its dialog.
+          event.currentTarget.focus({ preventScroll: true })
+          if (!("commandForElement" in event.currentTarget)) drawer.current?.showModal()
+        }}>
+        <Menu className="size-6" aria-hidden="true" />
+      </Button>
+      <dialog id={drawerId} ref={drawer} aria-label={t("menu.navLabel")}
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-[min(92vw,24rem)] max-w-full flex-col overflow-hidden border-l border-white/15 bg-neutral-950 p-0 text-white shadow-2xl open:flex backdrop:bg-black/80"
+        onClose={event => {
+          event.currentTarget.querySelectorAll("details[open]").forEach(group => group.removeAttribute("open"))
+          trigger.current?.focus({ preventScroll: true })
+        }}
+        onClick={event => {
+          if (event.target === event.currentTarget && event.clientX < event.currentTarget.getBoundingClientRect().left) close()
+        }}>
+        <div className="flex items-center justify-between border-b border-white/10 pl-6 pr-3 pt-[env(safe-area-inset-top)]">
+          <Link href="/" aria-label={t("menu.home")} onClick={close} className="py-4 text-xl font-bold tracking-tight text-orange-400">ERGO</Link>
+          <form method="dialog">
+            <button type="submit" aria-label={t("menu.close")} className="grid size-11 place-items-center rounded-md text-neutral-300 hover:text-white focus-visible:outline-2 focus-visible:outline-orange-400">
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+        <nav aria-label={t("menu.navLabel")} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+          {mainNavItems.map(item => "children" in item ? (
+            <details key={item.label} name="ergo-mobile-sections" className="group border-b border-white/10">
+              <summary role="button" className={cn(row, "cursor-pointer list-none justify-between gap-3 group-open:text-orange-300 [&::-webkit-details-marker]:hidden",
+                item.children.some(link => isNavigationPath(pathname, link.href)) && "text-orange-300")}>
+                <span>{t("menu." + item.label)}</span>
+                <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-neutral-400 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+              </summary>
+              <ul className="pb-2">
+                {item.children.map(({ label, href, icon: Icon }) => (
+                  <li key={href}>
+                    <Link href={href} onClick={close} aria-current={pathname === href ? "page" : undefined}
+                      className="flex min-h-11 items-center gap-3 rounded-lg px-4 py-2 text-sm text-neutral-300 hover:bg-white/[.07] hover:text-white focus-visible:outline-2 focus-visible:outline-orange-400 aria-[current=page]:text-orange-300">
+                      <Icon className="size-4 shrink-0 text-neutral-400" aria-hidden="true" /><span>{t("menu." + label)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            <div key={item.label} className="border-b border-white/10">
+              <Link href={item.href} onClick={close} aria-current={pathname === item.href ? "page" : undefined}
+                className={cn(row, isNavigationPath(pathname, item.href) && "text-orange-300")}>{t("menu." + item.label)}{item.href === "/docs" && locale !== "en" && <span lang="en" className="ml-1 text-xs text-neutral-400">EN</span>}</Link>
+            </div>
+          ))}
+        </nav>
+        <div className="border-t border-white/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <Link href="/wallet" onClick={close} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-orange-400 px-4 py-2 font-semibold text-black hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
+            <Wallet className="size-4" aria-hidden="true" /><span>{t("getWallet")}</span>
           </Link>
         </div>
-        <nav
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 [scrollbar-color:rgba(249,115,22,0.55)_transparent] [scrollbar-width:thin] [-webkit-overflow-scrolling:touch]"
-          role="navigation"
-          aria-label="Main navigation"
-        >
-          <div className="flex flex-col space-y-3">
-            {items.map((item) =>
-              item.children ? (
-                <Accordion key={item.title} type="single" collapsible className="w-full">
-                  <AccordionItem value={item.title} className="border-b-0">
-                    <AccordionTrigger className="min-h-[46px] max-w-full rounded-md border border-white/8 bg-white/[0.025] px-3 py-3 text-left text-base leading-snug no-underline hover:no-underline data-[state=open]:border-orange-500/30 data-[state=open]:bg-orange-500/10 data-[state=open]:text-orange-200">
-                      {getNavTitle(item.title)}
-                    </AccordionTrigger>
-                    <AccordionContent className="pb-1 pt-2">
-                      <div className="flex flex-col space-y-1 pl-2">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                              "flex min-h-[42px] max-w-full items-center rounded-md border border-transparent px-3 py-2.5 text-sm leading-snug transition-colors hover:border-orange-500/20 hover:bg-orange-500/10 hover:text-orange-100",
-                              pathname === child.href ? "border-orange-500/25 bg-orange-500/10 text-orange-100" : "text-foreground/65",
-                            )}
-                          >
-                            {getNavTitle(child.title)}
-                          </Link>
-                        ))}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              ) : (
-                <Link
-                  key={item.title}
-                  href={item.href || "#"}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "flex min-h-[46px] max-w-full items-center rounded-md border border-white/8 bg-white/[0.025] px-3 py-3 text-base leading-snug transition-colors hover:border-orange-500/20 hover:bg-orange-500/10 hover:text-orange-100",
-                    pathname === item.href ? "border-orange-500/25 bg-orange-500/10 text-orange-100" : "text-foreground/70",
-                    item.disabled && "opacity-50 pointer-events-none",
-                  )}
-                >
-                  {getNavTitle(item.title)}
-                </Link>
-              ),
-            )}
-          </div>
-        </nav>
-      </SheetContent>
-    </Sheet>
+      </dialog>
+    </>
   )
 }

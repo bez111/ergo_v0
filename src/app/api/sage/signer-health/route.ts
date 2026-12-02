@@ -21,16 +21,22 @@ const DEFAULT_TIMEOUT_MS = 2_500
 export async function GET() {
   const signerUrl = process.env.SAGE_SIGNER_URL
   const healthUrl = signerUrl ? signerHealthUrl(signerUrl) : null
-  const [latestOps] = await Promise.all([loadLatestSignerOpsEvent()])
+  const latestOps = await loadLatestSignerOpsEvent()
+  const latest = latestOps.event
   const ops = {
     policy: signerOpsPolicy(),
-    latest_event: latestOps.ok ? latestOps.event : null,
+    latest_event: latestOps.ok && latest ? {
+      type: latest.type, version: latest.version, kind: latest.kind, created_at: latest.created_at,
+      network: latest.network, signer_configured: latest.signer_configured,
+      ...(latest.receipt_id && /^[a-f0-9]{64}$/i.test(latest.receipt_id) ? { receipt_id: latest.receipt_id } : {}),
+      ...(latest.settlement_tx_id && /^[a-f0-9]{64}$/i.test(latest.settlement_tx_id) ? { settlement_tx_id: latest.settlement_tx_id } : {}),
+    } : null,
     latest_event_status: latestOps.ok
       ? "recorded"
       : latestOps.configured
         ? "none_or_unavailable"
         : "storage_not_configured",
-    latest_event_error: latestOps.ok ? null : latestOps.error ?? latestOps.reason ?? null,
+    latest_event_error: latestOps.error ? "Could not read signer status." : null,
   }
 
   if (!healthUrl) {
@@ -87,7 +93,7 @@ export async function GET() {
       },
       { headers: noStoreHeaders() },
     )
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       {
         ok: true,
@@ -98,7 +104,7 @@ export async function GET() {
         settlement_mode: "verify_only_fallback",
         checked_ms: Date.now() - started,
         ops,
-        error: error instanceof Error ? error.message : "signer health probe failed",
+        error: "Signer health probe failed.",
       },
       { headers: noStoreHeaders() },
     )

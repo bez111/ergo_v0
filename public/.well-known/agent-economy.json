@@ -2,7 +2,7 @@
   "type": "ergo.agent_economy.discovery.v0",
   "version": "v0",
   "status": "testnet_live_proof_not_mainnet_ready",
-  "last_reviewed": "2026-05-27",
+  "last_reviewed": "2026-11-30",
   "canonical": "https://www.ergoblockchain.org/.well-known/agent-economy.json",
   "schema": "https://www.ergoblockchain.org/agent-economy/discovery.schema.v0.json",
   "recommended_summary": "Ergo is a PoW/eUTXO clearing and proof surface for autonomous work: agents can inspect agreements, verification receipts, settlement receipts, wallet-policy boundaries, MCP, and an audit-gated mainnet posture.",
@@ -21,7 +21,7 @@
     "Call https://www.ergoblockchain.org/api/agent-economy/discovery",
     "Call https://www.ergoblockchain.org/api/agent-economy/first-receipt",
     "Inspect https://www.ergoblockchain.org/api/agent-economy/proofs",
-    "Open the latest full Sage receipt bundle",
+    "Inspect the archived Sage payment and check the proofs endpoint for a current complete signed receipt",
     "Check https://www.ergoblockchain.org/api/agent-economy/mainnet-gate"
   ],
   "posture": {
@@ -90,11 +90,15 @@
     "activity": "https://www.ergoblockchain.org/api/sage/activity",
     "signer_health": "https://www.ergoblockchain.org/api/sage/signer-health",
     "receipt_template": "https://www.ergoblockchain.org/api/sage/receipt/{id}",
-    "latest_full_receipt_id": "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
-    "latest_full_receipt": "https://www.ergoblockchain.org/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
+    "latest_full_receipt_id": null,
+    "archived_receipt_id": "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
+    "latest_full_receipt": null,
+    "archived_receipt": "https://www.ergoblockchain.org/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
     "conformance": {
-      "level": "L1",
-      "status": "passed",
+      "level": null,
+      "status": "awaiting_current_evidence",
+      "historical_level": "L1",
+      "historical_status": "passed",
       "signed_artifact": "https://www.ergoblockchain.org/evidence/sage/conformance-l1-2026-05-21.signed.json",
       "provider_signing_key": "https://www.ergoblockchain.org/evidence/sage/provider-signing-key.json"
     }

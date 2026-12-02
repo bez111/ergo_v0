@@ -1,12 +1,13 @@
+import { ergoProtocolFacts, maximumSupplyErg } from "@/lib/protocol-facts"
 import { NextResponse } from 'next/server'
 
 export const revalidate = 86400 // 24h
 
 const BASE_URL = 'https://www.ergoblockchain.org'
-const LAST_UPDATED = '2026-05-27'
+const LAST_UPDATED = ergoProtocolFacts.maximumSupply.checkedOn
 
 export async function GET() {
-  const content = `# Ergo Platform
+  const content = `# Ergo Blockchain community portal
 
 > Last updated: ${LAST_UPDATED}
 > Canonical URL: ${BASE_URL}/llms.txt
@@ -14,10 +15,15 @@ export async function GET() {
 
 Ergo is a PoW/eUTXO clearing layer and public proof surface for autonomous work. It combines Bitcoin-style UTXO accounting with expressive smart contracts through ErgoScript, Sigma Protocols, native tokens, Storage Rent and NiPoPoWs, and the site now exposes machine-readable proof surfaces for receipts, wallet policy, MCP, and audit-gated settlement.
 
+Publisher: ${ergoProtocolFacts.publisher.name} (${ergoProtocolFacts.publisher.source}).
+Protocol facts, sources and verification dates: ${BASE_URL}/api/protocol-facts
+Maximum supply source: ${ergoProtocolFacts.maximumSupply.source}
+Sage payment examples run on testnet. Current mainnet release status: ${ergoProtocolFacts.sage.mainnetStatusUrl}
+
 ## Key Facts
 
 - **Token**: ERG
-- **Max supply**: 97,739,925 ERG
+- **Max supply**: ${maximumSupplyErg} ERG
 - **Launch**: July 2019, fair launch; no ICO, no VC allocation and no pre-mine
 - **Consensus**: Proof of Work using Autolykos v2
 - **Block time**: about 2 minutes

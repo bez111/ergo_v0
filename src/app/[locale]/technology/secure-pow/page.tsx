@@ -246,9 +246,9 @@ export default function SecurePowPage() {
                       </Link>
                     </Button>
                     <Button asChild variant="outline" className="border-white/20 text-white hover:bg-white/10 hover:border-orange-400/40 px-6 py-3 rounded-xl">
-                      <Link href="/api/pdf/documents/Ergo-%20A%20Resilient%20Platform%20For%20Contractual%20Money.pdf">
+                      <a href="/api/pdf/documents/Ergo-%20A%20Resilient%20Platform%20For%20Contractual%20Money.pdf">
                         {t("buttons.readWhitepaper")}
-                      </Link>
+                      </a>
                     </Button>
                   </div>
                 </div>

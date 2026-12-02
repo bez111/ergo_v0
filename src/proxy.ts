@@ -1,7 +1,14 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { routing } from './i18n/routing';
+import { isDocsPath } from './i18n/docs-path';
+import { docsPathHeader, routing } from './i18n/routing';
+import docsAliases from './config/legacy-docs-redirects.json';
+import routeAliases from './config/legacy-route-redirects.json';
+import resourceAliases from './config/legacy-resource-paths.json';
+
+const legacyDocsRedirects = new Map(Object.entries(docsAliases));
+const legacyResourcePaths = new Set(resourceAliases);
 
 const intlProxy = createMiddleware(routing);
 const localeHeaderName = 'X-NEXT-INTL-LOCALE';
@@ -14,49 +21,27 @@ const localePrefixes = new Set([
   'tr', 'ko-kr', 'es', 'pt-br',
   'ja', 'de', 'fr', 'it',
 ]);
-const legacyRouteRedirects = new Map<string, string>([
-  ['/blog/agent-economy-live-proof-site-update', '/blog/ergo-live-proof-surface-agent-economy'],
-  ['/blog/assurance-contracts', '/patterns/ergo-crowdfunding-assurance-contract'],
-  ['/blog/cross-chain-swaps', '/patterns/ergo-cross-chain-atomic-swap'],
-  ['/blog/deflationary-tokens', '/patterns/ergo-token-burning-supply-control'],
-  ['/blog/stealth-addresses', '/patterns/ergo-privacy-one-time-address'],
-  ['/blog/vesting-contracts', '/patterns/ergo-block-height-time-lock'],
-  ['/compare/ergo-vs-ethereum-classic', '/compare/ergo-vs-ethereum'],
-  ['/compare/ergo-vs-vc-chain', '/compare/ergo-vs-vc-chains'],
-  ['/ecosystem/financial', '/docs/ecosystem/financial'],
-  ['/ecosystem/market', '/ergo-watch'],
-  ['/ecosystem/partnerships', '/ecosystem'],
-  ['/ecosystem/spectrum', '/ecosystem/spectrum-finance'],
-  ['/infographics/storage-rent-vs-state-bloat-ergo', '/infographics/ergo-storage-rent-preventing-blockchain-bloat-rewarding-miners'],
-  ['/learn/glossary/registers', '/learn/glossary/boxes'],
-  ['/learn/glossary/utxo', '/learn/glossary/eutxo'],
-  ['/miners-calculator', '/miners'],
-  ['/miners-pools', '/miners'],
-  ['/patterns/amm-contracts', '/patterns/ergo-amm-liquidity-pool'],
-  ['/patterns/liquidity-pool', '/patterns/ergo-amm-liquidity-pool'],
-  ['/patterns/multi-signature', '/patterns/ergo-multisig-wallet-m-of-n'],
-  ['/patterns/ring-signatures', '/patterns/ergo-privacy-one-time-address'],
-  ['/patterns/stealth-addresses', '/patterns/ergo-privacy-one-time-address'],
-  ['/patterns/time-locked-contracts', '/patterns/ergo-block-height-time-lock'],
-  ['/playbooks/defi-developer', '/playbooks/build-defi-on-ergo'],
-  ['/playbooks/privacy-developer', '/playbooks/private-transaction-ergomixer'],
-  ['/playbooks/smart-contract-developer', '/patterns'],
-  ['/start/mining', '/miners'],
-  ['/technology/ergomixer', '/use/privacy'],
-  ['/technology/sigma-protocols', '/technology/privacy-features'],
-  ['/topics/ergo-tokenomics', '/topics/ergo-sustainability'],
-  ['/topics/ergoscript', '/topics/ergo-technology'],
-  ['/topics/eutxo', '/topics/ergo-technology'],
-  ['/topics/privacy', '/topics/ergo-privacy'],
-  ['/topics/technology', '/topics/ergo-technology'],
-  ['/use/guides', '/use'],
-  ['/use/storage-rent', '/technology/storage-rent'],
-  ['/экосистема', '/ecosystem'],
-]);
+const legacyRouteRedirects = new Map(Object.entries(routeAliases).map(([path, destination]) => [encodeURI(path), destination]));
 
 export function proxy(request: NextRequest) {
   const host = normalizeHost(request.headers.get('host'));
   const path = request.nextUrl.pathname;
+  const currentPath = normalizePathname(path);
+  const firstSegment = currentPath.split('/')[1];
+  const routePath = localePrefixes.has(firstSegment) ? currentPath.slice(firstSegment.length + 1) : currentPath;
+  if (localePrefixes.has(firstSegment) && routePath.startsWith('/api/')) {
+    if ((request.method === 'GET' || request.method === 'HEAD') && legacyResourcePaths.has(routePath)) {
+      const url = request.nextUrl.clone();
+      url.pathname = routePath;
+      return NextResponse.redirect(url, 308);
+    }
+    return NextResponse.next();
+  }
+  if (isDocsPath(routePath)) {
+    // All rendering branches forward request.headers. Set this from the URL on
+    // each pass, including the internal /en rewrite, before next-intl sees it.
+    request.headers.set(docsPathHeader, routePath);
+  }
 
   if (request.headers.get(internalLocaleRewriteHeader) === '1') {
     const requestHeaders = new Headers(request.headers);
@@ -73,13 +58,14 @@ export function proxy(request: NextRequest) {
 
   const legacyRedirectPath = getLegacyRedirectPath(path);
   if (legacyRedirectPath) {
+    if (legacyRedirectPath.startsWith('https://')) {
+      return NextResponse.redirect(legacyRedirectPath, 308);
+    }
     const url = request.nextUrl.clone();
     url.pathname = legacyRedirectPath;
     return NextResponse.redirect(url, 308);
   }
 
-  const currentPath = normalizePathname(request.nextUrl.pathname);
-  const firstSegment = currentPath.split('/').filter(Boolean)[0];
   if (firstSegment && localePrefixes.has(firstSegment)) {
     return intlProxy(request);
   }
@@ -151,10 +137,10 @@ function getLegacyRedirectPath(pathname: string): string | null {
   const maybeLocale = parts[0];
   const locale = maybeLocale && localePrefixes.has(maybeLocale) ? maybeLocale : null;
   const route = locale ? `/${parts.slice(1).join('/')}` : normalized;
-  const target = legacyRouteRedirects.get(route);
+  const target = legacyRouteRedirects.get(route) ?? legacyDocsRedirects.get(route);
 
   if (!target) return null;
-  return locale ? `/${locale}${target}` : target;
+  return locale && target.startsWith('/') && !isDocsPath(target) ? `/${locale}${target}` : target;
 }
 
 function normalizePathname(pathname: string): string {
@@ -168,6 +154,7 @@ export const config = {
   // Match app routes while excluding APIs, Next internals, Vercel internals,
   // admin routes, and static assets with file extensions.
   matcher: [
-    '/((?!api|admin|_next|_vercel|.*\\..*).*)'
+    '/((?!api|admin|_next|_vercel|.*\\..*).*)',
+    '/:locale(en|ru|zh-cn|zh-tw|tr|ko-kr|es|pt-br|ja|de|fr|it)/api/pdf/documents/:filename'
   ]
 };

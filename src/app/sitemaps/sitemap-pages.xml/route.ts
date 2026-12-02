@@ -1,4 +1,6 @@
+import docs from "@/lib/seo/docs-metadata.json"
 import { NextResponse } from 'next/server'
+import { translatedDeveloperRoutes } from '@/lib/seo/metadata'
 import { generateCanonicalSitemap, sitemapHeaders, filterIndexablePages } from '@/lib/sitemap-utils'
 
 export async function GET() {
@@ -29,7 +31,7 @@ export async function GET() {
     { url: '/learn/glossary', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/start', priority: 0.7, changefreq: 'weekly' as const },
     { url: '/start/introduction', priority: 0.6, changefreq: 'monthly' as const },
-    { url: '/docs', priority: 0.6, changefreq: 'weekly' as const },
+    ...Object.keys(docs).map(url => ({ url, priority: 0.6, changefreq: 'monthly' as const })),
     { url: '/wallet', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/start/community', priority: 0.7, changefreq: 'monthly' as const },
     { url: '/start/comparison', priority: 0.7, changefreq: 'monthly' as const },
@@ -63,7 +65,6 @@ export async function GET() {
     { url: '/agent-economy/launch-kit', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/agent-economy/proofs', priority: 0.9, changefreq: 'hourly' as const },
     { url: '/agent-economy/roadmap', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/agent-economy/metrics', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/agent-economy/trust', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/agent-economy/review-pack', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/agent-economy/wallet-agent', priority: 0.8, changefreq: 'weekly' as const },
@@ -92,7 +93,7 @@ export async function GET() {
     { url: '/legal/security', priority: 0.4, changefreq: 'yearly' as const },
   ]
 
-  const sitemap = generateCanonicalSitemap(filterIndexablePages(staticPages))
+  const sitemap = generateCanonicalSitemap(filterIndexablePages(staticPages), translatedDeveloperRoutes)
 
   return new NextResponse(sitemap, { headers: sitemapHeaders })
 }

@@ -8,7 +8,9 @@
       "titleEnd": "economic agents.",
       "description": "Autonomous agents need more than payments. They need credit, programmable acceptance rules, and verifiable settlement — all without a central counterparty. Ergo is one of the few settlement layers with the protocol-level primitives needed for this.",
       "ctaArchitecture": "See the architecture",
-      "ctaDemos": "View demos"
+      "ctaDemos": "View demos",
+      "liveHub": "Live Hub",
+      "openLiveHub": "Open Live Hub"
     },
     "problem": {
       "sectionLabel": "The Problem",

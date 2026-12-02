@@ -1,5 +1,9 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { PDFList, PDFViewer } from "@/components/pdf/pdf-viewer"
+import { coreDocuments, ergoWhitepaper, getDocumentUrl } from "@/lib/documents-data"
+import { getPathname } from "@/i18n/navigation"
+import type { Locale } from "@/i18n/request"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FileText, BookOpen, Microscope, Code } from "lucide-react"
 
@@ -9,51 +13,8 @@ export const metadata: Metadata = {
   keywords: ["Ergo whitepaper", "blockchain research", "technical documentation", "ErgoScript guides"],
 }
 
-// Пример структуры документов
-const documents = [
-  {
-    title: "Ergo Platform Whitepaper",
-    description: "The foundational document describing Ergo's architecture, consensus mechanism, and key innovations.",
-    path: "whitepapers/ergo-whitepaper.pdf",
-    category: "Whitepaper",
-    size: "2.1 MB",
-    pages: 45
-  },
-  {
-    title: "ErgoScript Language Reference",
-    description: "Complete reference guide for ErgoScript smart contract language with examples and best practices.",
-    path: "technical/ergoscript-reference.pdf", 
-    category: "Technical",
-    size: "1.8 MB",
-    pages: 32
-  },
-  {
-    title: "Sigma Protocols Research Paper",
-    description: "Academic paper on Sigma protocols implementation and cryptographic foundations in Ergo.",
-    path: "research/sigma-protocols-research.pdf",
-    category: "Research", 
-    size: "3.2 MB",
-    pages: 67
-  },
-  {
-    title: "eUTXO Model Deep Dive",
-    description: "Technical analysis of the extended UTXO model and its advantages for smart contract development.",
-    path: "technical/eutxo-model-analysis.pdf",
-    category: "Technical",
-    size: "1.5 MB", 
-    pages: 28
-  },
-  {
-    title: "Mining Guide & Pool Setup",
-    description: "Comprehensive guide for setting up Ergo mining operations and pool configurations.",
-    path: "guides/mining-setup-guide.pdf",
-    category: "Guide",
-    size: "2.7 MB",
-    pages: 41
-  }
-]
-
-export default function DocumentsPage() {
+export default async function DocumentsPage({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params
   return (
     <BackgroundWrapper>
       <div className="container mx-auto px-4 py-16">
@@ -104,16 +65,24 @@ export default function DocumentsPage() {
           {/* Documents List */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-8">Available Documents</h2>
-            <PDFList documents={documents} />
+            <PDFList documents={coreDocuments} />
+            <div className="mt-4 rounded-2xl border border-white/10 bg-black/80 p-6">
+              <h3 className="font-semibold text-white">Mining Guide &amp; Pool Setup</h3>
+              <p className="mt-2 text-sm text-neutral-400">Set up mining software, choose a pool, or configure solo mining.</p>
+              <Link href={getPathname({ locale, href: "/docs/miners/mining-guides" })} className="mt-3 inline-block text-orange-400 underline">
+                Read the mining guide
+              </Link>
+            </div>
           </div>
 
           {/* Example PDF Viewer */}
           <div className="mb-12">
             <h2 className="text-3xl font-bold text-white mb-8">Featured Document</h2>
             <PDFViewer 
-              src="/api/pdf/whitepapers/ergo-whitepaper.pdf"
-              title="Ergo Platform Whitepaper"
-              description="The foundational document describing Ergo's architecture and innovations"
+              src={getDocumentUrl(ergoWhitepaper.filename)}
+              title={ergoWhitepaper.title}
+              description={ergoWhitepaper.description}
+              downloadName={ergoWhitepaper.filename}
               height="800px"
             />
           </div>

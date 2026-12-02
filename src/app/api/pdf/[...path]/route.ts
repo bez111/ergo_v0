@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { ergoWhitepaper } from '@/lib/documents-data'
 import { readFile, stat } from 'fs/promises'
 import { basename, extname, isAbsolute, relative, resolve } from 'path'
 
@@ -9,7 +10,10 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    const { path } = await params
+    const { path: requestedPath } = await params
+    const path = requestedPath.join('/') === 'whitepapers/ergo-whitepaper.pdf'
+      ? ['documents', ergoWhitepaper.filename]
+      : requestedPath
     const filePath = resolve(DOCS_DIR, ...path)
     const relativePath = relative(DOCS_DIR, filePath)
     

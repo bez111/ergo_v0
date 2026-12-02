@@ -1,3 +1,4 @@
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Metadata } from "next"
 import { SlidersHorizontal } from "lucide-react"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
@@ -13,16 +14,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const tr = await getTranslations({ locale, namespace: "developerTools.policy" })
 
   return {
-    title: "Wallet-Agent Policy Playground | Ergo Agent Payments",
+    title: tr("walletAgentPolicyPlaygroundErgoAgentPayments"),
     description:
-      "An interactive policy-check playground for Ergo wallet-agent flows. Change amount, recipient, reserve, expiry and receipt settings, then inspect the allow/deny verdict.",
+      tr("anInteractivePolicyCheckPlaygroundForErgoWallet"),
     alternates: getAlternates("/build/agent-payments/policy-playground", locale),
     openGraph: {
-      title: "Ergo Wallet-Agent Policy Playground",
+      title: tr("ergoWalletAgentPolicyPlayground"),
       description:
-        "Test the machine-readable wallet-agent policy verdict before a host-owned wallet is asked to sign.",
+        tr("testTheMachineReadableWalletAgentPolicyVerdict"),
       url: getCanonicalUrl("/build/agent-payments/policy-playground", locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -30,7 +32,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/og/agent-economy.jpg`,
           width: 1200,
           height: 630,
-          alt: "Ergo wallet-agent policy playground",
+          alt: tr("ergoWalletAgentPolicyPlaygroundCaption"),
         },
       ],
       type: "website",
@@ -38,9 +40,9 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: "Ergo Wallet-Agent Policy Playground",
+      title: tr("ergoWalletAgentPolicyPlayground"),
       description:
-        "Change a proposed wallet action and inspect the policy-check verdict in real time.",
+        tr("changeAProposedWalletActionAndInspectThe"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
       creator: "@ergoplatform",
       site: "@ergoplatform",
@@ -48,7 +50,10 @@ export async function generateMetadata({
   }
 }
 
-export default function WalletAgentPolicyPlaygroundPage() {
+export default async function WalletAgentPolicyPlaygroundPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const tr = await getTranslations({ locale, namespace: "developerTools.policy" })
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">
@@ -57,9 +62,9 @@ export default function WalletAgentPolicyPlaygroundPage() {
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Build", href: "/build" },
-                { name: "Agent Payments", href: "/build/agent-payments" },
-                { name: "Policy Playground", href: "/build/agent-payments/policy-playground" },
+                { name: tr("build"), href: "/build" },
+                { name: tr("agentPayments"), href: "/build/agent-payments" },
+                { name: tr("policyPlayground"), href: "/build/agent-payments/policy-playground" },
               ]}
               className="mb-8 opacity-70"
             />
@@ -68,17 +73,14 @@ export default function WalletAgentPolicyPlaygroundPage() {
               <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                 <SlidersHorizontal className="h-3.5 w-3.5 text-orange-300" />
                 <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                  Try the policy verdict
+                  {tr("tryThePolicyVerdict")}
                 </span>
               </div>
               <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                Break the policy before a wallet ever sees it.
+                {tr("breakThePolicyBeforeAWalletEverSees")}
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                This playground calls the same policy-check API used by the
-                wallet-agent reference runner. Change the proposed action and
-                watch the verdict explain exactly why a local agent may proceed
-                or must stop.
+                {tr("thisPlaygroundCallsTheSamePolicyCheckAPI")}
               </p>
             </div>
           </div>

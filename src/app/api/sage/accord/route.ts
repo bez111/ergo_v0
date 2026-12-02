@@ -3,7 +3,6 @@ import {
   failingSageConformanceChecks,
   validateSageReceiptBundle,
 } from "@/lib/sage/receipts/conformance"
-import { normalizeSageReceiptBundleForAccordV0 } from "@/lib/sage/receipts/bundle"
 import { loadReceiptBundle } from "@/lib/sage/receipts/storage"
 import type { SageReceiptBundle } from "@/lib/sage/receipts/types"
 
@@ -27,7 +26,9 @@ export async function GET() {
       provider: "sage",
       protocol: "accord",
       version: "v0",
-      level: "L1",
+      level: null,
+      conformance_status: "awaiting_current_evidence",
+      historical_evidence_level: "L1",
       target: ACCORD_TARGET_URL,
       agreement_template: AGREEMENT_TEMPLATE_URL,
       conformance_evidence: "https://www.ergoblockchain.org/evidence/sage/conformance-l1-2026-05-20.signed.json",
@@ -44,7 +45,7 @@ export async function GET() {
         },
       },
       notes:
-        "POST without Accord headers returns a 402 challenge. POST with x-accord-agreement-id and x-accord-payment={\"receipt_id\":\"...\"} validates the stored Sage receipt bundle. Signed L1 conformance evidence is published for the first post-Blob full receipt bundle.",
+        "POST without Accord headers returns a 402 challenge. POST with x-accord-agreement-id and x-accord-payment={\"receipt_id\":\"...\"} validates the stored Sage receipt bundle. The May 2026 L1 attestation is historical. Current conformance requires a new signed run tied to a complete receipt.",
     },
     {
       headers: {
@@ -84,20 +85,19 @@ export async function POST(req: Request) {
 
   const stored = await loadReceiptBundle(receiptId)
   if (!stored.ok || !stored.bundle) {
-    return accordError(402, "UNKNOWN_AGREEMENT", stored.error ?? stored.reason ?? "Receipt not found.", {
+    return accordError(402, "UNKNOWN_AGREEMENT", "Receipt not found.", {
       accord_agreement_id: agreementId,
       receipt_id: receiptId,
       storage_configured: stored.configured,
     })
   }
 
-  const bundle = normalizeSageReceiptBundleForAccordV0(stored.bundle)
+  const bundle = stored.bundle
   const agreement = bundle.accord.agreement_json
   if (!agreement || agreement.agreement_id !== agreementId) {
     return accordError(402, "UNKNOWN_AGREEMENT", "Receipt does not contain the requested agreement.", {
       accord_agreement_id: agreementId,
       receipt_id: receiptId,
-      receipt_agreement_id: agreement?.agreement_id ?? null,
     })
   }
 
@@ -106,7 +106,7 @@ export async function POST(req: Request) {
     return accordError(422, "VERIFICATION_REJECTED", "Stored receipt bundle failed Sage Accord checks.", {
       accord_agreement_id: agreementId,
       receipt_id: receiptId,
-      checks: failingSageConformanceChecks(validation),
+      checks: failingSageConformanceChecks(validation).map(({ id, result }) => ({ id, result })),
     })
   }
 
@@ -152,7 +152,7 @@ function accordOk(bundle: SageReceiptBundle) {
         receipt_url: bundle.public_receipt_url,
         receipt_api_url: bundle.api_receipt_url,
         status: bundle.status,
-        completeness: bundle.completeness,
+        completeness: bundle.privacy === "opaque_task_v2" ? bundle.completeness : "legacy_hashes_only",
       },
       _meta: {
         accord_agreement_id: bundle.accord.agreement_json?.agreement_id,

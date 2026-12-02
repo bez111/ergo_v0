@@ -1,6 +1,7 @@
 // Centralized JSON-LD Schema Generators
 // Single source of truth for all structured data
 
+import { ergoProtocolFacts } from "@/lib/protocol-facts"
 import { siteConfig } from "@/config/site-config"
 import type {
   BreadcrumbItem,
@@ -24,7 +25,8 @@ const BASE_URL = siteConfig.siteUrl
 
 const publisher = {
   "@type": "Organization",
-  name: "Ergo Platform",
+  "@id": `${BASE_URL}#organization`,
+  name: ergoProtocolFacts.publisher.name,
   url: BASE_URL,
   logo: {
     "@type": "ImageObject",
@@ -34,7 +36,8 @@ const publisher = {
 
 const author = {
   "@type": "Organization",
-  name: "Ergo Platform",
+  "@id": `${BASE_URL}#organization`,
+  name: ergoProtocolFacts.publisher.name,
   url: BASE_URL,
 }
 
@@ -89,11 +92,12 @@ export function createTechArticleSchema(path: string, config: TechArticleConfig)
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "@id": url,
+    ...(config.inLanguage && { inLanguage: config.inLanguage }),
     headline: config.headline,
     description: config.description,
     image: config.image ? (config.image.startsWith("http") ? config.image : `${BASE_URL}${config.image}`) : undefined,
-    datePublished: config.datePublished || "2024-01-01",
-    dateModified: config.dateModified || new Date().toISOString().split("T")[0],
+    datePublished: config.datePublished,
+    dateModified: config.dateModified,
     author,
     publisher,
     mainEntityOfPage: url,
@@ -218,7 +222,8 @@ export function createWebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${BASE_URL}#website`,
-    name: "Ergo Platform",
+    name: ergoProtocolFacts.publisher.name,
+    about: { "@type": "Thing", name: "Ergo blockchain", url: "https://ergoplatform.org/" },
     url: BASE_URL,
     description: "PoW/eUTXO clearing layer and public proof surface for autonomous work, verifiable receipts, wallet policy, DeFi, privacy, ErgoScript smart contracts, ERG, GPU mining, and audit-gated settlement",
     keywords: "Ergo blockchain, ERG, proof of work, eUTXO, ErgoScript, Sigma Protocols, Autolykos, GPU mining, Babel Fees, Storage Rent, NiPoPoWs, Oracle Pools, DeFi, UTXO DeFi, privacy, sound money, no premine, cypherpunk blockchain, MEV resistance, autonomous work clearing, AI agent payments, verifiable receipts",
@@ -243,24 +248,10 @@ export function createOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${BASE_URL}#organization`,
-    name: "Ergo Platform",
-    alternateName: ["Ergo", "ERG", "Ergo Blockchain"],
+    name: ergoProtocolFacts.publisher.name,
     url: BASE_URL,
     logo: `${BASE_URL}/logo.png`,
-    foundingDate: "2017",
-    founders: [{
-      "@type": "Person",
-      name: "Alex Chepurnoy",
-      sameAs: "https://twitter.com/chepurnoy",
-    }],
-    sameAs: [
-      "https://github.com/ergoplatform",
-      "https://twitter.com/ergoplatformorg",
-      "https://t.me/ergoplatform",
-      "https://discord.gg/ergo",
-      "https://www.reddit.com/r/ergonauts/",
-      "https://www.youtube.com/@ErgoPlatform",
-    ],
+    publishingPrinciples: ergoProtocolFacts.publisher.source,
   }
 }
 

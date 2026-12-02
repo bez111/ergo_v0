@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Ergo topluluk portalı",
+    "filters": "Filtreler",
+    "type": "Tür",
+    "language": "Dil",
+    "all": "Tümü",
+    "popular": "Popüler aramalar",
+    "recent": "Son aramalar",
+    "clear": "Geçmişi temizle",
+    "matches": "Eşleşmeler",
+    "details": "Ayrıntılar",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "reset": "Görünümü sıfırla"
+  },
   "common": {
     "loading": "Yükleniyor...",
     "error": "Hata",
@@ -362,6 +377,27 @@
     "caveat": "Çekince"
   },
   "navigation": {
+    "menu": {
+      "start": "İlk adımlar",
+      "explore": "Ergo’yu keşfet",
+      "developers": "Geliştiriciler",
+      "docs": "Belgeler",
+      "ecosystem": "Uygulamalar ve ekosistem",
+      "technology": "Ergo nasıl çalışır?",
+      "learn": "Öğrenme merkezi",
+      "mining": "Madencilik",
+      "blog": "Blog",
+      "use": "ERG kullanımı",
+      "developerHub": "Geliştirici rehberleri",
+      "playground": "ErgoScript deneme ortamı",
+      "tools": "API’ler ve araçlar",
+      "agents": "Ajan ekonomisi",
+      "proofs": "Test ağı kanıtları",
+      "navLabel": "Ana gezinme",
+      "toggle": "Menüyü aç",
+      "close": "Menüyü kapat",
+      "home": "Ergo ana sayfası"
+    },
     "home": "Ana sayfa",
     "build": "İnşa et",
     "playground": "Playground",

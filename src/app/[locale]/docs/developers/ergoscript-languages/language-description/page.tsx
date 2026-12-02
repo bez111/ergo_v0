@@ -396,7 +396,7 @@ class PreHeader {
   def votes: Coll[Byte]
 }`}</CodeBlock>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">Box Type</h3>
+        <h3 id="box-type" className="text-xl font-bold text-cyan-400 mb-3">Box Type</h3>
         <div className="text-gray-300 mb-6 max-w-2xl">
           Box represents a unit of storage in Ergo blockchain. It contains 10 registers (indexed 0-9). First 4 are mandatory and the others are optional.
         </div>

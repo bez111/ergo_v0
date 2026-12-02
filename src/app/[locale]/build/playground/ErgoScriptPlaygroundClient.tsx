@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import dynamic from "next/dynamic"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { loader, type BeforeMount, type OnMount } from "@monaco-editor/react"
@@ -21,20 +23,27 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
+import { version } from "@/lib/version"
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react").then((mod) => mod.default), {
   ssr: false,
-  loading: () => (
+  loading: function LoadingEditor() {
+    const tr = useTranslations("developerTools.playground")
+    return (
     <div className="flex h-[560px] min-h-[420px] items-center justify-center bg-black/40 text-sm text-neutral-400">
       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-      Preparing editor
+      {tr("preparingEditor")}
     </div>
-  ),
+    )
+  },
 })
 
-loader.config({
+// The AMD entrypoint has a stable filename but imports build-specific assets.
+const monacoLoaderConfig = {
   paths: { vs: "/monaco/vs" },
-})
+  urlArgs: "build=" + encodeURIComponent(version.generatedAt),
+}
+loader.config(monacoLoaderConfig)
 
 const STORAGE_KEY = "ergoscript-playground-v1"
 
@@ -71,12 +80,12 @@ interface CompileResult {
 const EXAMPLES: Example[] = [
   {
     id: "anyone-can-spend",
-    label: "Anyone can spend",
+    label: "anyoneCanSpend",
     source: `{ sigmaProp(true) }`,
   },
   {
     id: "height-lock",
-    label: "Height lock",
+    label: "heightLock",
     source: `{
   val deadline = 1500000
   sigmaProp(HEIGHT > deadline && SELF.value >= 1000000L)
@@ -84,12 +93,12 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "output-guard",
-    label: "Output guard",
+    label: "outputGuard",
     source: `{ sigmaProp(OUTPUTS.size > 0 && OUTPUTS(0).value >= 1000000L) }`,
   },
   {
     id: "threshold-shape",
-    label: "Threshold shape",
+    label: "thresholdShape",
     source: `{ sigmaProp(allOf(Coll(HEIGHT > 1000, OUTPUTS.size > 0))) }`,
   },
 ]
@@ -102,24 +111,29 @@ function bytesToHex(bytes: Uint8Array): string {
     .join("")
 }
 
-function errorMessage(error: unknown): string {
+function errorMessage(error: unknown, tr: ReturnType<typeof useTranslations>): string {
   if (error instanceof Error) return error.message || error.name
   if (typeof error === "string") return error
-  return "Unknown compiler error"
+  return tr("unknownCompilerError")
 }
 
-function parseConstantsMap(raw: string): Record<string, string> {
+function parseConstantsMap(raw: string, tr: ReturnType<typeof useTranslations>): Record<string, string> {
   const trimmed = raw.trim()
   if (!trimmed) return {}
 
-  const parsed = JSON.parse(trimmed) as unknown
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(trimmed)
+  } catch {
+    throw new Error(tr("invalidJson"))
+  }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new Error("Constants must be a JSON object.")
+    throw new Error(tr("constantsMustBeAJSONObject"))
   }
 
   for (const [key, value] of Object.entries(parsed)) {
     if (typeof value !== "string") {
-      throw new Error(`Constant "${key}" must be a hex string.`)
+      throw new Error(tr("constantHex", { name: key }))
     }
   }
 
@@ -214,12 +228,12 @@ function configureMonaco(monaco: Parameters<BeforeMount>[0]) {
   })
 }
 
-async function compileSource(source: string, network: PlaygroundNetwork, constantsJson: string): Promise<CompileResult> {
+async function compileSource(source: string, network: PlaygroundNetwork, constantsJson: string, tr: ReturnType<typeof useTranslations>): Promise<CompileResult> {
   const [{ compile }, wasm] = await Promise.all([
     import("@fleet-sdk/compiler"),
     import("ergo-lib-wasm-browser"),
   ])
-  const map = parseConstantsMap(constantsJson)
+  const map = parseConstantsMap(constantsJson, tr)
   const tree = compile(source, {
     network,
     version: 1,
@@ -268,7 +282,7 @@ async function compileSource(source: string, network: PlaygroundNetwork, constan
       wasmTree.free()
     }
   } catch (error) {
-    sigmaError = errorMessage(error)
+    sigmaError = errorMessage(error, tr)
   }
 
   return {
@@ -309,11 +323,12 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 }
 
 function FieldRow({ label, value, mono = true }: { label: string; value: string; mono?: boolean }) {
+  const tr = useTranslations("developerTools.playground")
   return (
     <div className="grid gap-2 border-b border-white/10 py-3 last:border-b-0 sm:grid-cols-[118px_minmax(0,1fr)_40px] sm:items-center">
-      <div className="text-xs uppercase tracking-[0.18em] text-neutral-500">{label}</div>
+      <div className="text-xs uppercase tracking-[0.18em] text-neutral-400">{label}</div>
       <div className={cn("min-w-0 break-all text-sm text-neutral-200", mono && "font-mono")}>{value}</div>
-      <CopyButton value={value} label={`Copy ${label}`} />
+      <CopyButton value={value} label={tr("copyField", { name: label })} />
     </div>
   )
 }
@@ -335,6 +350,7 @@ function StatusPill({ ok, children }: { ok: boolean; children: React.ReactNode }
 }
 
 export function ErgoScriptPlaygroundClient() {
+  const tr = useTranslations("developerTools.playground")
   const [source, setSource] = useState(DEFAULT_SOURCE)
   const [constantsJson, setConstantsJson] = useState("")
   const [network, setNetwork] = useState<PlaygroundNetwork>("testnet")
@@ -375,16 +391,16 @@ export function ErgoScriptPlaygroundClient() {
     setError(null)
 
     try {
-      const output = await compileSource(source, network, constantsJson)
+      const output = await compileSource(source, network, constantsJson, tr)
       setResult(output)
       setOutputTab("tree")
     } catch (compileError) {
       setResult(null)
-      setError(errorMessage(compileError))
+      setError(errorMessage(compileError, tr))
     } finally {
       setRunning(false)
     }
-  }, [constantsJson, network, source])
+  }, [constantsJson, network, source, tr])
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -452,16 +468,16 @@ export function ErgoScriptPlaygroundClient() {
     }
     if (outputTab === "sigma") {
       return [
-        result.prettyTree ? `pretty_tree:\n${result.prettyTree}` : "pretty_tree: unavailable",
+        result.prettyTree ? `pretty_tree:\n${result.prettyTree}` : `pretty_tree: ${tr("unavailable")}`,
         "",
-        `template_bytes: ${result.templateHex || "unavailable"}`,
+        `template_bytes: ${result.templateHex || tr("unavailable")}`,
         "",
         `constants:\n${JSON.stringify(result.constants, null, 2)}`,
       ].join("\n")
     }
 
     return result.ergoTreeHex
-  }, [outputTab, result])
+  }, [outputTab, result, tr])
 
   const hasCleanSigmaPass = Boolean(result?.sigmaAddress && result.sigmaAddress === result.fleetAddress)
 
@@ -470,8 +486,8 @@ export function ErgoScriptPlaygroundClient() {
       <main className="container mx-auto max-w-7xl px-4 pb-16 pt-8">
         <Breadcrumbs
           items={[
-            { name: "Build", href: "/build/agent-payments" },
-            { name: "ErgoScript Playground", href: "/build/playground" },
+            { name: tr("build"), href: "/build/agent-payments" },
+            { name: tr("ergoScriptPlayground"), href: "/build/playground" },
           ]}
           className="mb-6 opacity-70"
         />
@@ -480,14 +496,14 @@ export function ErgoScriptPlaygroundClient() {
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-orange-200">
               <TerminalSquare className="h-3.5 w-3.5" />
-              Browser compiler
+              {tr("browserCompiler")}
             </div>
-            <h1 className="text-3xl font-semibold tracking-normal text-white md:text-5xl">ErgoScript Playground</h1>
+            <h1 className="text-3xl font-semibold tracking-normal text-white md:text-5xl">{tr("ergoScriptPlayground")}</h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <label className="relative">
-              <span className="sr-only">Example</span>
+              <span className="sr-only">{tr("example")}</span>
               <select
                 value={selectedExample}
                 onChange={(event) => selectExample(event.target.value)}
@@ -495,7 +511,7 @@ export function ErgoScriptPlaygroundClient() {
               >
                 {EXAMPLES.map((example) => (
                   <option key={example.id} value={example.id}>
-                    {example.label}
+                    {tr(example.label)}
                   </option>
                 ))}
               </select>
@@ -505,7 +521,7 @@ export function ErgoScriptPlaygroundClient() {
             <div className="inline-grid h-10 grid-cols-2 rounded-md border border-white/10 bg-black/60 p-1">
               {(["testnet", "mainnet"] as const).map((item) => (
                 <button
-                  key={item}
+                  key={tr(`networkNames.${item}`)}
                   type="button"
                   onClick={() => setNetwork(item)}
                   className={cn(
@@ -513,7 +529,7 @@ export function ErgoScriptPlaygroundClient() {
                     network === item ? "bg-orange-500 text-black" : "text-neutral-400 hover:text-neutral-100",
                   )}
                 >
-                  {item}
+                  {tr(`networkNames.${item}`)}
                 </button>
               ))}
             </div>
@@ -522,8 +538,8 @@ export function ErgoScriptPlaygroundClient() {
               type="button"
               onClick={reset}
               className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-neutral-300 transition hover:border-orange-400/50 hover:text-orange-300"
-              title="Reset"
-              aria-label="Reset"
+              title={tr("reset")}
+              aria-label={tr("reset")}
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -533,8 +549,8 @@ export function ErgoScriptPlaygroundClient() {
               onClick={download}
               disabled={!result}
               className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-neutral-300 transition hover:border-orange-400/50 hover:text-orange-300 disabled:cursor-not-allowed disabled:opacity-40"
-              title="Download JSON"
-              aria-label="Download JSON"
+              title={tr("downloadJSON")}
+              aria-label={tr("downloadJSON")}
             >
               <Download className="h-4 w-4" />
             </button>
@@ -546,7 +562,7 @@ export function ErgoScriptPlaygroundClient() {
               className="inline-flex h-10 items-center gap-2 rounded-md bg-orange-500 px-4 text-sm font-semibold text-black transition hover:bg-orange-400 disabled:cursor-wait disabled:opacity-70"
             >
               {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-              Compile
+              {tr("compile")}
             </button>
           </div>
         </section>
@@ -558,7 +574,7 @@ export function ErgoScriptPlaygroundClient() {
                 <FileCode2 className="h-4 w-4 text-orange-300" />
                 <span className="font-mono">contract.es</span>
               </div>
-              <div className="text-xs uppercase tracking-[0.18em] text-neutral-600">{source.length} chars</div>
+              <div className="text-xs uppercase tracking-[0.18em] text-neutral-400">{tr("characterCount", { count: source.length })}</div>
             </div>
             <MonacoEditor
               height="620px"
@@ -569,6 +585,7 @@ export function ErgoScriptPlaygroundClient() {
               onMount={handleEditorMount}
               onChange={(value) => setSource(value ?? "")}
               options={{
+                ariaLabel: tr("editorInput"),
                 automaticLayout: true,
                 minimap: { enabled: false },
                 fontSize: 14,
@@ -585,15 +602,15 @@ export function ErgoScriptPlaygroundClient() {
           <div className="grid gap-4">
             <div className="rounded-lg border border-white/10 bg-black/50 p-4">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-neutral-300">Status</h2>
+                <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-neutral-300">{tr("status")}</h2>
                 {running ? (
-                  <StatusPill ok={false}>Compiling</StatusPill>
+                  <StatusPill ok={false}>{tr("compiling")}</StatusPill>
                 ) : error ? (
-                  <StatusPill ok={false}>Blocked</StatusPill>
+                  <StatusPill ok={false}>{tr("blocked")}</StatusPill>
                 ) : result ? (
-                  <StatusPill ok={hasCleanSigmaPass}>Compiled</StatusPill>
+                  <StatusPill ok={hasCleanSigmaPass}>{tr("compiled")}</StatusPill>
                 ) : (
-                  <StatusPill ok={false}>Idle</StatusPill>
+                  <StatusPill ok={false}>{tr("idle")}</StatusPill>
                 )}
               </div>
 
@@ -604,17 +621,17 @@ export function ErgoScriptPlaygroundClient() {
               ) : (
                 <div className="space-y-2 text-sm text-neutral-300">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-neutral-500">Network</span>
-                    <span className="font-mono text-orange-200">{network}</span>
+                    <span className="text-neutral-400">{tr("network")}</span>
+                    <span className="font-mono text-orange-200">{tr(`networkNames.${network}`)}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-neutral-500">Compiler</span>
-                    <span className="text-right font-mono text-xs text-neutral-300">{result?.compiler ?? "ready after compile"}</span>
+                    <span className="text-neutral-400">{tr("compiler")}</span>
+                    <span className="text-right font-mono text-xs text-neutral-300">{result?.compiler ?? tr("readyAfterCompile")}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-neutral-500">sigma-rust</span>
+                    <span className="text-neutral-400">sigma-rust</span>
                     <span className={cn("text-right font-mono text-xs", hasCleanSigmaPass ? "text-emerald-300" : "text-amber-200")}>
-                      {result?.sigmaError ? "WASM parse warning" : result ? "WASM verified" : "ready after compile"}
+                      {result?.sigmaError ? tr("wASMParseWarning") : result ? tr("wASMVerified") : tr("readyAfterCompile")}
                     </span>
                   </div>
                 </div>
@@ -626,23 +643,23 @@ export function ErgoScriptPlaygroundClient() {
                 <div className="inline-grid grid-cols-3 rounded-md border border-white/10 bg-neutral-950 p-1">
                   {(["tree", "address", "sigma"] as const).map((tab) => (
                     <button
-                      key={tab}
+                      key={tr(`tabs.${tab}`)}
                       type="button"
                       onClick={() => setOutputTab(tab)}
                       className={cn(
                         "rounded px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] transition",
-                        outputTab === tab ? "bg-white text-black" : "text-neutral-500 hover:text-neutral-100",
+                        outputTab === tab ? "bg-white text-black" : "text-neutral-400 hover:text-neutral-100",
                       )}
                     >
-                      {tab}
+                      {tr(`tabs.${tab}`)}
                     </button>
                   ))}
                 </div>
-                {outputValue ? <CopyButton value={outputValue} label="Copy output" /> : null}
+                {outputValue ? <CopyButton value={outputValue} label={tr("copyOutput")} /> : null}
               </div>
 
               <pre className="max-h-[330px] min-h-[210px] overflow-auto whitespace-pre-wrap break-all p-4 font-mono text-xs leading-relaxed text-neutral-200">
-                {outputValue || "No output"}
+                {outputValue || tr("noOutput")}
               </pre>
             </div>
 
@@ -651,21 +668,21 @@ export function ErgoScriptPlaygroundClient() {
                 <>
                   <FieldRow label="P2S" value={result.address} />
                   <FieldRow label="ErgoTree" value={result.ergoTreeHex} />
-                  <FieldRow label="Compiled" value={result.compiledAt} mono={false} />
+                  <FieldRow label={tr("compiled")} value={result.compiledAt} mono={false} />
                 </>
               ) : (
-                <div className="grid min-h-[159px] content-center gap-2 py-3 text-sm text-neutral-500">
+                <div className="grid min-h-[159px] content-center gap-2 py-3 text-sm text-neutral-400">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs uppercase tracking-[0.18em]">P2S</span>
-                    <span className="font-mono text-xs">run compile</span>
+                    <span className="font-mono text-xs">{tr("runCompile")}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs uppercase tracking-[0.18em]">ErgoTree</span>
-                    <span className="font-mono text-xs">run compile</span>
+                    <span className="font-mono text-xs">{tr("runCompile")}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs uppercase tracking-[0.18em]">Compiled</span>
-                    <span className="font-mono text-xs">run compile</span>
+                    <span className="text-xs uppercase tracking-[0.18em]">{tr("compiled")}</span>
+                    <span className="font-mono text-xs">{tr("runCompile")}</span>
                   </div>
                 </div>
               )}
@@ -673,12 +690,13 @@ export function ErgoScriptPlaygroundClient() {
 
             <div className="rounded-lg border border-white/10 bg-black/50">
               <div className="flex h-11 items-center justify-between border-b border-white/10 px-4">
-                <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-neutral-300">Constants</h2>
+                <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-neutral-300">{tr("constants")}</h2>
                 <Link href="/docs/developers/ergoscript-languages" className="text-xs text-orange-300 hover:text-orange-200">
-                  Docs
+                  {tr("docs")}
                 </Link>
               </div>
               <textarea
+                aria-label={tr("constantsInput")}
                 value={constantsJson}
                 onChange={(event) => setConstantsJson(event.target.value)}
                 spellCheck={false}

@@ -88,8 +88,8 @@ export default function OffChainServicesPage() {
                 <li><b>Complex Transaction Construction:</b> Assembling protocol-specific inputs/outputs.</li>
                 <li><b>State Management:</b> Tracking app state (order books, user data).</li>
                 <li><b>Event Monitoring:</b> Watch for chain events &amp; trigger actions.</li>
-                <li><b>Data Indexing:</b> Efficient blockchain queries (<Link href="../tutorials/blockchain-indexing" className="text-blue-400 hover:underline">Indexing Guide</Link>).</li>
-                <li><b>Wallet Interaction:</b> Fetching addresses, signing (<Link href="../wallet/eip-standards" className="text-blue-400 hover:underline">EIP-0012</Link>, <Link href="../wallet/payments/ergopay/ergo-pay" className="text-blue-400 hover:underline">ErgoPay</Link>).</li>
+                <li><b>Data Indexing:</b> Efficient blockchain queries (<Link href="/docs/developers/infrastructure/node/configuration/indexed-node-api" className="text-blue-400 hover:underline">Indexed Node API guide</Link>).</li>
+                <li><b>Wallet Interaction:</b> Fetching addresses, signing (<Link href="/docs/developers/infrastructure/wallets/eip-standards-overview" className="text-blue-400 hover:underline">EIP-0012</Link>, <Link href="/docs/developers/tooling/payments/ergopay/ergo-pay" className="text-blue-400 hover:underline">ErgoPay</Link>).</li>
                 <li><b>Automation:</b> Bots for liquidation/arbitrage.</li>
                 <li><b>External Integrations:</b> Off-chain data/API connectivity.</li>
               </ul>
@@ -145,7 +145,7 @@ watchForBoxes();
 `}
                 </pre>
                 <p className="text-gray-300">
-                  <b>Cross-chain example:</b> <Link href="../../eco/rosen/watcher" className="text-blue-400 hover:underline">Rosen Bridge Watchers</Link> monitor deposit events on other blockchains and relay to Ergo.
+                  <b>Cross-chain example:</b> <Link href="/docs/ecosystem/infrastructure/rosen-bridge" className="text-blue-400 hover:underline">Rosen Bridge Watchers</Link> monitor deposit events on other blockchains and relay to Ergo.
                 </p>
               </div>
               {/* Bots / Agents */}
@@ -185,7 +185,7 @@ updateOraclePrice();
 `}
                 </pre>
                 <p className="text-gray-300">
-                  <b>See:</b> <Link href="../../eco/oracles-v2" className="text-blue-400 hover:underline">Oracle Pools V2</Link>
+                  <b>See:</b> <Link href="/docs/ecosystem/infrastructure/oracles" className="text-blue-400 hover:underline">Oracle Pools V2</Link>
                 </p>
               </div>
               {/* Backend APIs */}
@@ -230,7 +230,7 @@ app.listen(3000, () => console.log('API running'));
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
                 <h3 className="text-lg font-bold text-green-300 mb-3">4. Indexer Services</h3>
                 <p className="text-gray-300 mb-2">
-                  Dedicated services for processing/storing blockchain data efficiently. See: <Link href="../tutorials/blockchain-indexing" className="text-blue-400 hover:underline">Indexing Guide</Link>
+                  Dedicated services for processing/storing blockchain data efficiently. See: <Link href="/docs/developers/infrastructure/node/configuration/indexed-node-api" className="text-blue-400 hover:underline">Indexed Node API guide</Link>
                 </p>
               </div>
             </div>
@@ -247,9 +247,9 @@ app.listen(3000, () => console.log('API running'));
                 <thead>
                   <tr className="text-cyan-400 border-b border-neutral-600">
                     <th className="py-2 px-2">Feature / SDK</th>
-                    <th className="py-2 px-2"><Link href="fleet" className="hover:underline text-blue-400">Fleet SDK (JS/TS)</Link></th>
-                    <th className="py-2 px-2"><Link href="sigma-rust" className="hover:underline text-blue-400">Sigma-Rust</Link></th>
-                    <th className="py-2 px-2"><Link href="appkit" className="hover:underline text-blue-400">Appkit (Scala)</Link></th>
+                    <th className="py-2 px-2"><Link href="/docs/developers/tooling/frameworks/fleet" className="hover:underline text-blue-400">Fleet SDK (JS/TS)</Link></th>
+                    <th className="py-2 px-2"><Link href="/docs/developers/tooling/sigma-rust" className="hover:underline text-blue-400">Sigma-Rust</Link></th>
+                    <th className="py-2 px-2"><Link href="/docs/developers/tooling/frameworks/appkit" className="hover:underline text-blue-400">Appkit (Scala)</Link></th>
                   </tr>
                 </thead>
                 <tbody className="text-gray-300">
@@ -309,19 +309,19 @@ async fn get_node_height() {
               <ul className="list-disc ml-6 text-gray-300 space-y-1 mb-3">
                 <li>
                   <b>
-                    <Link href="../wallet/eip-standards" className="text-blue-400 hover:underline">EIP-0012 (dApp Connector)</Link>:
+                    <Link href="/docs/developers/infrastructure/wallets/eip-standards-overview" className="text-blue-400 hover:underline">EIP-0012 (dApp Connector)</Link>:
                   </b>
                   &nbsp;Browser/mobile wallet standard. Enables UI-initiated address/signing actions.
                 </li>
                 <li>
                   <b>
-                    <Link href="../wallet/payments/ergopay/ergo-pay" className="text-blue-400 hover:underline">ErgoPay (EIP-0020)</Link>:
+                    <Link href="/docs/developers/tooling/payments/ergopay/ergo-pay" className="text-blue-400 hover:underline">ErgoPay (EIP-0020)</Link>:
                   </b>
                   &nbsp;QR/deeplink protocol. Enables backends or services to request signing from mobile wallets, even outside browser.
                 </li>
               </ul>
               <p className="text-gray-300">
-                <b>See:</b> <Link href="../wallet/payments/ergopay/ep-tutorial" className="text-blue-400 hover:underline">ErgoPay Tutorial</Link>
+                <b>See:</b> <Link href="/docs/developers/tooling/payments/ergopay/tutorial" className="text-blue-400 hover:underline">ErgoPay Tutorial</Link>
               </p>
             </div>
           </div>
@@ -441,10 +441,10 @@ async fn get_node_height() {
             </h2>
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
               <ul className="list-disc ml-6 text-blue-300 space-y-1">
-                <li><Link href="fleet" className="hover:underline">Fleet SDK</Link>, <Link href="sigma-rust" className="hover:underline">Sigma-Rust</Link>, <Link href="appkit" className="hover:underline">Appkit</Link></li>
-                <li><Link href="../wallet/eip-standards" className="hover:underline">EIP-0012 (dApp Connector)</Link>, <Link href="../wallet/payments/ergopay/ergo-pay" className="hover:underline">EIP-0020 (ErgoPay)</Link>, <a href="https://github.com/ergoplatform/eips" target="_blank" rel="noopener noreferrer" className="hover:underline">Official EIP Repo</a></li>
-                <li><Link href="../tutorials/blockchain-indexing" className="hover:underline">Indexing Guide</Link>, <a href="https://github.com/ergoplatform/scanner" target="_blank" rel="noopener noreferrer" className="hover:underline">Ergo Scanner</a></li>
-                <li><Link href="swagger" className="hover:underline">Node API Swagger UI</Link></li>
+                <li><Link href="/docs/developers/tooling/frameworks/fleet" className="hover:underline">Fleet SDK</Link>, <Link href="/docs/developers/tooling/sigma-rust" className="hover:underline">Sigma-Rust</Link>, <Link href="/docs/developers/tooling/frameworks/appkit" className="hover:underline">Appkit</Link></li>
+                <li><Link href="/docs/developers/infrastructure/wallets/eip-standards-overview" className="hover:underline">EIP-0012 (dApp Connector)</Link>, <Link href="/docs/developers/tooling/payments/ergopay/ergo-pay" className="hover:underline">EIP-0020 (ErgoPay)</Link>, <a href="https://github.com/ergoplatform/eips" target="_blank" rel="noopener noreferrer" className="hover:underline">Official EIP Repo</a></li>
+                <li><Link href="/docs/developers/infrastructure/node/configuration/indexed-node-api" className="hover:underline">Indexed Node API guide</Link>, <a href="https://github.com/ergoplatform/scanner" target="_blank" rel="noopener noreferrer" className="hover:underline">Ergo Scanner</a></li>
+                <li><Link href="/docs/developers/infrastructure/node/configuration/swagger-ui" className="hover:underline">Node API Swagger UI</Link></li>
                 <li><a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="hover:underline">Ergo Discord</a>, <a href="https://www.ergoforum.org/" target="_blank" rel="noopener noreferrer" className="hover:underline">Ergo Forum</a></li>
               </ul>
             </div>
@@ -831,7 +831,7 @@ sudo docker-compose logs -f`}
                 The utilities are built with a focus on performance, security, and ease of use. They offer a wide range of features, including transaction building, signing, and serialization, as well as various cryptographic functions.
               </p>
               <p className="text-gray-300">
-                For more information on working in Rust, see the <a href="sigma-rust" className="text-blue-400 hover:underline">Sigma Rust documentation</a>.
+                For more information on working in Rust, see the <Link href="/docs/developers/tooling/sigma-rust" className="text-blue-400 hover:underline">Sigma Rust documentation</Link>.
               </p>
             </div>
           </div>
@@ -942,7 +942,7 @@ let builder = TransactionBuilder::new();
                   <h3 className="text-lg font-semibold text-blue-300 mb-2">Official Resources</h3>
                   <ul className="list-disc ml-6 text-gray-300 space-y-1">
                     <li><a href="https://github.com/ergoplatform/ergo-utilities-rust" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">GitHub Repository</a> - Source code and issues</li>
-                    <li><a href="sigma-rust" className="text-blue-400 hover:underline">Sigma Rust Documentation</a> - Core Rust libraries</li>
+                    <li><Link href="/docs/developers/tooling/sigma-rust" className="text-blue-400 hover:underline">Sigma Rust Documentation</Link> - Core Rust libraries</li>
                     <li><a href="https://docs.rs/ergo-utilities" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Rust Documentation</a> - API reference</li>
                   </ul>
                 </div>
@@ -971,7 +971,7 @@ let builder = TransactionBuilder::new();
             </h2>
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-6">
               <p className="text-gray-300 mb-4">
-                <a href="https://github.com/GetBlok-io/GetBlok-Plasma" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">GetBlok Plasma</a> is a library on top of Ergo <a href="appkit" className="text-blue-400 hover:underline">Appkit</a> that provides an abstraction layer to simplify the process of integrating AVL Trees (AKA Plasma) into off-chain code. The goal is to give developers an easy way to use this Layer-2 scaling solution in contracts, off-chain code, and distributed systems managing the Plasma itself. GetBlok Plasma uses the default versioned storage implementation powered by LevelDB, with another SwayDB implementation in the works. <strong>This allows for distributed systems to keep track of the key-value pairs held in digests stored on-chain.</strong>
+                <a href="https://github.com/GetBlok-io/GetBlok-Plasma" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">GetBlok Plasma</a> is a library on top of Ergo <Link href="/docs/developers/tooling/frameworks/appkit" className="text-blue-400 hover:underline">Appkit</Link> that provides an abstraction layer to simplify the process of integrating AVL Trees (AKA Plasma) into off-chain code. The goal is to give developers an easy way to use this Layer-2 scaling solution in contracts, off-chain code, and distributed systems managing the Plasma itself. GetBlok Plasma uses the default versioned storage implementation powered by LevelDB, with another SwayDB implementation in the works. <strong>This allows for distributed systems to keep track of the key-value pairs held in digests stored on-chain.</strong>
               </p>
               <p className="text-gray-300 mb-4">
                 See these documents to get started:

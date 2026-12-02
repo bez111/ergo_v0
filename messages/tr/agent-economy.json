@@ -8,7 +8,9 @@
       "titleEnd": "için temel katman.",
       "description": "Otonom ajanların ödemeden fazlasına ihtiyacı vardır. Krediye, programlanabilir kabul kurallarına ve doğrulanabilir uzlaşmaya — hepsi merkezi bir karşı taraf olmadan. Ergo, bunun için gereken protokol seviyesindeki primitiflere sahip az sayıdaki uzlaşma katmanından biridir.",
       "ctaArchitecture": "Mimariyi gör",
-      "ctaDemos": "Demoları gör"
+      "ctaDemos": "Demoları gör",
+      "liveHub": "Canlı durum merkezi",
+      "openLiveHub": "Canlı durum merkezini aç"
     },
     "problem": {
       "sectionLabel": "Sorun",
@@ -34,22 +36,22 @@
       }
     ],
     "creditUnlock": {
-      "sectionLabel": "The Unlock",
-      "heading": "Verifiable workflows are table stakes. Programmable credit is the unlock.",
-      "description": "A verifiable workflow proves that work happened. Programmable credit lets agents coordinate future work before final settlement: sub-agent budgets, task-conditioned Notes, reserve-backed claims, expiry rules and policy-constrained spending.",
-      "formula": "Payments move value. Verification proves work. Credit creates economic agency.",
+      "sectionLabel": "Kredinin sağladıkları",
+      "heading": "Doğrulanabilir iş akışları temeli oluşturur. Programlanabilir kredi yeni olanaklar sağlar.",
+      "description": "Doğrulanabilir bir iş akışı, işin yapıldığını kanıtlar. Programlanabilir kredi sayesinde ajanlar nihai mutabakattan önce alt ajan bütçeleri, göreve bağlı Note’lar, rezerv teminatlı alacaklar, vade kuralları ve politikayla sınırlı harcamalar aracılığıyla ilerideki işleri koordine edebilir.",
+      "formula": "Ödeme değeri aktarır. Doğrulama işi kanıtlar. Kredi ekonomik hareket alanı açar.",
       "items": [
         {
-          "title": "Payments",
-          "body": "Agents pay for API calls, compute, data and tools without forcing every decision back through a human checkout."
+          "title": "Ödemeler",
+          "body": "Ajanlar her ödeme için bir insanın ödeme ekranına dönmesini gerektirmeden API çağrıları, işlem gücü, veri ve araçlar için ödeme yapar."
         },
         {
-          "title": "Verification",
-          "body": "Receipts, task hashes and acceptance predicates define whether the agreed work actually happened."
+          "title": "Doğrulama",
+          "body": "Makbuzlar, görev özetleri ve kabul koşulları, kararlaştırılan işin gerçekten yapılıp yapılmadığını belirler."
         },
         {
-          "title": "Credit",
-          "body": "Bounded, redeemable Notes let agents coordinate work now and settle later under explicit rules."
+          "title": "Kredi",
+          "body": "Sınırları belirlenmiş ve itfa edilebilir Note’lar, ajanların işi şimdi koordine etmesine ve daha sonra açık kurallara göre mutabakat sağlamasına olanak tanır."
         }
       ]
     },

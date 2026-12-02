@@ -7,7 +7,6 @@ export async function GET() {
     url: '/topics',
     priority: 0.9,
     changefreq: 'daily' as const,
-    lastmod: new Date().toISOString()
   }
   
   const topicPages = topics.map(topic => ({

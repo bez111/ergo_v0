@@ -29,7 +29,7 @@ export async function generateMetadata({
   return {
     title: "Build First Agent Receipt | Ergo",
     description:
-      "One golden path for developers and agents: inspect the latest full Sage receipt bundle, run wallet policy, read OpenAPI/MCP, and verify the closed mainnet gate.",
+      "One golden path for developers and agents: inspect the May 21 archived Sage payment, run wallet policy, read OpenAPI/MCP, and verify the closed mainnet gate.",
     alternates: getAlternates(PATH, locale),
     openGraph: {
       title: "Build First Agent Receipt on Ergo",
@@ -59,7 +59,7 @@ export async function generateMetadata({
     },
     other: {
       "ai-content-type": "first-receipt-flow",
-      "ai-topic": "Ergo first receipt flow, full receipt bundle, wallet policy check, OpenAPI, MCP, mainnet gate",
+      "ai-topic": "Ergo first receipt flow, archived receipt, wallet policy check, OpenAPI, MCP, mainnet gate",
     },
   }
 }
@@ -70,13 +70,13 @@ const jsonLd = {
     {
       "@type": "HowTo",
       "@id": `${BASE_URL}${PATH}#howto`,
-      name: "Build the first verifiable agent receipt on Ergo",
+      name: "Inspect a verifiable agent receipt on Ergo",
       description:
-        "A testnet-first developer path for inspecting a full Sage receipt bundle, running wallet policy, and reading the mainnet gate.",
+        "A testnet-first developer path for inspecting the archived Sage payment, running wallet policy, and reading the mainnet gate.",
       totalTime: "PT5M",
       supply: [
         "Ergo Agent Economy live status API",
-        "Full Sage receipt bundle",
+        "Archived Sage payment",
         "Wallet-agent policy check",
         "OpenAPI contract",
         "MCP health endpoint",
@@ -134,13 +134,10 @@ export default function FirstReceiptPage() {
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Build around one receipt first.
+                  Inspect a settled testnet receipt.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  Start from one settled testnet receipt, not from the whole API
-                  catalog. Inspect the agreement, verification, settlement,
-                  wallet policy, MCP health, and mainnet gate before writing
-                  integration code.
+                  Start with the May 21 testnet payment. Follow its Note and settlement transaction, inspect the three artifact hashes, then check wallet policy and the mainnet gate.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <FlowLink
@@ -158,10 +155,10 @@ export default function FirstReceiptPage() {
                     <ExternalLink className="h-4 w-4" />
                   </FlowLink>
                   <FlowLink
-                    href="/agent-economy/launch-kit"
+                    href="/agent-economy/sage-widget#create-testnet-receipt"
                     className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/70 px-5 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-neutral-200 transition-colors hover:border-orange-500/45 hover:bg-orange-500/10"
                   >
-                    Launch kit
+                    Create your own testnet receipt
                     <ArrowRight className="h-4 w-4" />
                   </FlowLink>
                 </div>
@@ -252,7 +249,7 @@ export default function FirstReceiptPage() {
               <SectionHeader
                 eyebrow="Receipt object"
                 title="The receipt is the demo."
-                body="A transaction hash says value moved. The receipt bundle says what was agreed, how it was verified, and how it settled."
+                body="The archive links the payment to three historical artifact hashes. New receipts can carry complete signed objects without exposing the question."
               />
               <FlowLink
                 href={flow.outcome.receipt_api}

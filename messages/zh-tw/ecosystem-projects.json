@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "一個非託管去中心化交易所（DEX），支援Ergo和Cardano，實現跨兩個生態系統的AMM和訂單簿交易。",
+      "description": "Ergo 上早期的 DEX 基礎設施。舊網域 ergodex.io 現已導向 Crux Finance。專案歷史請參閱 ErgoDocs。",
+      "longDescription": "Ergo 上早期的 DEX 基礎設施。舊網域 ergodex.io 現已導向 Crux Finance。專案歷史請參閱 ErgoDocs。",
       "features": [
-        "Ergo & Cardano跨鏈DEX",
-        "非託管交易",
-        "AMM和訂單簿模型",
-        "ERG和ADA生態系統流動性供應"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

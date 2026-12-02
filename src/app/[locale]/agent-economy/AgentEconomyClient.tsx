@@ -137,6 +137,7 @@ const fadeUp = {
 
 export function AgentEconomyClient() {
   const t = useTranslations("agentEconomy")
+  const common = useTranslations("common")
 
   const stripeProblemItems = t.raw("stripeProblemItems") as Array<{ title: string; body: string }>
   const whyErgoItems = t.raw("whyErgoItems") as Array<{ title: string; body: string; href: string }>
@@ -203,7 +204,7 @@ export function AgentEconomyClient() {
                     href="/agent-economy/start"
                     className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500 hover:border-orange-600 transition-all text-sm"
                   >
-                    <span>Start building</span>
+                    <span>{common("startBuilding")}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </motion.div>
@@ -221,7 +222,7 @@ export function AgentEconomyClient() {
                     href="/agent-economy/live"
                     className="inline-flex items-center gap-2 bg-transparent hover:bg-orange-500/10 text-orange-400 font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500/50 hover:border-orange-500 transition-all text-sm"
                   >
-                    <span>Live Hub</span>
+                    <span>{t("hero.liveHub")}</span>
                     <BarChart3 className="w-4 h-4" />
                   </Link>
                 </motion.div>
@@ -508,7 +509,7 @@ export function AgentEconomyClient() {
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-white text-sm">{layer.label}</span>
-                            <span className="text-neutral-500 text-xs font-mono">
+                            <span className="text-neutral-400 text-xs font-mono">
                               — {layer.sublabel}
                             </span>
                           </div>
@@ -520,7 +521,7 @@ export function AgentEconomyClient() {
                       {layer.status === "live" ? (
                         <CheckCircle className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
                       ) : (
-                        <span className="text-xs font-mono text-neutral-500 flex-shrink-0 mt-0.5 border border-neutral-700 rounded-full px-2 py-0.5">
+                        <span className="text-xs font-mono text-neutral-400 flex-shrink-0 mt-0.5 border border-neutral-700 rounded-full px-2 py-0.5">
                           {t("stack.badgeOpen")}
                         </span>
                       )}
@@ -785,9 +786,9 @@ export function AgentEconomyClient() {
             </div>
 
             <div className="mt-10 text-center">
-              <p className="text-neutral-500 text-sm">
+              <p className="text-neutral-400 text-sm">
                 Building on Ergo?{" "}
-                <a href="#builder-form" className="text-orange-400 hover:text-orange-300 transition-colors">
+                <a href="#builder-form" className="underline underline-offset-4 text-orange-400 hover:text-orange-300 transition-colors">
                   Get listed
                 </a>
               </p>
@@ -809,6 +810,7 @@ export function AgentEconomyClient() {
 }
 
 function LiveCockpit() {
+  const t = useTranslations("agentEconomy.hero")
   return (
     <section id="live-cockpit" className="py-24 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -850,7 +852,7 @@ function LiveCockpit() {
               href="/agent-economy/live"
               className="mt-5 inline-flex items-center gap-2 rounded-xl border border-orange-500/35 bg-orange-500/10 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-orange-200 transition-colors hover:border-orange-500/60 hover:bg-orange-500/15"
             >
-              Open Live Hub
+              {t("openLiveHub")}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

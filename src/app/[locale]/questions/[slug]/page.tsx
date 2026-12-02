@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { QuestionPageClient } from './QuestionPageClient'
 import { getQuestionBySlug, getRelatedQuestions, getAllQuestionSlugs, type QuestionEntry } from '@/data/questions'
 import { type QuestionsTranslations } from '@/data/questions-i18n'
+import { getCanonicalUrl, getOgLocale } from "@/lib/seo/metadata"
 import { siteConfig } from '@/config/site-config'
 import { createBreadcrumbSchema, createFAQSchema, createHowToSchema, createTechArticleSchema } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
@@ -53,6 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
+  const contentLocale = question === baseQuestion ? "en" : locale
+  const canonical = getCanonicalUrl(`/questions/${slug}`, contentLocale)
   const title = question.seoTitle || question.query
   const description = question.seoDescription || question.shortAnswer
 
@@ -63,7 +66,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `${siteConfig.siteUrl}/questions/${slug}`,
+      url: canonical,
+      locale: getOgLocale(contentLocale),
       siteName: 'Ergo Blockchain',
       type: 'article',
       images: [{ url: `${siteConfig.siteUrl}/og/blog-default.svg`, width: 1200, height: 630, alt: question.query }]
@@ -74,7 +78,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [`${siteConfig.siteUrl}/og/blog-default.svg`]
     },
-    alternates: { canonical: `${siteConfig.siteUrl}/questions/${slug}` },
+    alternates: { canonical },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } }
   }
 }

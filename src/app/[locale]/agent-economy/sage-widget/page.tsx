@@ -1,3 +1,4 @@
+import { DeveloperPanelMessages } from "@/components/i18n/developer-panel-messages"
 import type { Metadata } from "next"
 import {
   ArrowRight,
@@ -219,7 +220,8 @@ const releaseChecklist = [
   "Keep mainnet wording closed until external audit evidence exists",
 ]
 
-export default function SageWidgetPage() {
+export default async function SageWidgetPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">
@@ -349,7 +351,7 @@ export default function SageWidgetPage() {
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <SageWidgetLiveDemo />
+            <DeveloperPanelMessages locale={locale} panel="widget"><SageWidgetLiveDemo /></DeveloperPanelMessages>
           </div>
         </section>
 

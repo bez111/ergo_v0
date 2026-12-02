@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getAllBlogPostsWithUploaded } from '@/app/[locale]/blog/_lib/uploaded-posts'
-import { menuData } from '@/app/[locale]/docs/menuData'
+import docsMetadata from '@/lib/seo/docs-metadata.json'
+import { menuData, type MenuItem } from '@/app/[locale]/docs/menuData'
 
 // Generate a comprehensive search index for SEO and site search
 export async function GET() {
@@ -29,36 +30,33 @@ export async function GET() {
   }))
   
   // Index documentation pages
-  interface MenuItem {
-    href?: string
-    label?: string
-    description?: string
-    items?: MenuItem[]
-  }
-  
   const docsIndex: Record<string, unknown>[] = []
   const flattenDocs = (items: MenuItem[], parent = '') => {
     items.forEach((item: MenuItem) => {
-      if (item.href && item.label) {
+      if (item.href && (item.href === "/docs" || item.href.startsWith("/docs/")) && item.title) {
         docsIndex.push({
           id: `doc-${item.href}`,
           type: 'documentation',
-          title: item.label,
-          description: item.description || `Documentation for ${item.label}`,
+          title: item.title,
+          description: item.description || `Documentation for ${item.title}`,
           url: item.href,
           absoluteUrl: `${baseUrl}${item.href}`,
           parent: parent,
           priority: item.href.includes('/developers') ? 0.6 : 0.5,
           changeFrequency: 'monthly',
-          keywords: [item.label.toLowerCase(), 'documentation', 'ergo', 'guide'].join(', ')
+          keywords: [item.title.toLowerCase(), 'documentation', 'ergo', 'guide'].join(', ')
         })
       }
       if (item.items) {
-        flattenDocs(item.items, item.label || '')
+        flattenDocs(item.items, item.title || '')
       }
     })
   }
-  flattenDocs(menuData as MenuItem[])
+  flattenDocs(menuData)
+  const menuPaths = new Set(docsIndex.map(item => item.url))
+  flattenDocs(Object.entries(docsMetadata)
+    .filter(([href]) => !menuPaths.has(href))
+    .map(([href, metadata]) => ({ href, ...metadata })))
   
   // Index main pages with enhanced SEO data
   const mainPages = [

@@ -9,7 +9,7 @@ interface BuildLayoutProps {
 export default async function BuildLayout({ children, params }: BuildLayoutProps) {
   const { locale } = await params
   return (
-    <ScopedMessagesProvider locale={locale as Locale} files={['build']}>
+    <ScopedMessagesProvider locale={locale as Locale} files={['build', 'developer-tools']}>
       {children}
     </ScopedMessagesProvider>
   )

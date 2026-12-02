@@ -1,5 +1,6 @@
+import { getTranslations } from "next-intl/server"
 import type { Metadata } from "next"
-import { getCanonicalUrl, getAlternates } from "@/lib/seo"
+import { getCanonicalUrl, getAlternates, getOgLocale } from "@/lib/seo"
 import { AgentPaymentsClient } from "./AgentPaymentsClient"
 
 const BASE_URL = "https://www.ergoblockchain.org"
@@ -10,11 +11,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const tr = await getTranslations({ locale, namespace: "developerTools.payments" })
 
   return {
-    title: "Autonomous Work Clearing & Agent Payment Architecture | Ergo",
+    title: tr("autonomousWorkClearingAgentPaymentArchitectureErgo"),
     description:
-      "Technical reference for autonomous work clearing and agent payments on Ergo: Reserve, Note, Tracker, Acceptance Predicate, Fleet SDK examples, receipts, and audit-gated settlement boundaries.",
+      tr("technicalReferenceForAutonomousWorkClearingAndAgent"),
     keywords: [
       // Architecture / technical
       "autonomous work clearing architecture",
@@ -58,9 +60,9 @@ export async function generateMetadata({
     ],
     alternates: getAlternates("/build/agent-payments", locale),
     openGraph: {
-      title: "Autonomous Work Clearing & Agent Payments on Ergo",
+      title: tr("autonomousWorkClearingAgentPaymentsOnErgo"),
       description:
-        "Reserve · Note · Tracker · Predicate — four primitives for building verifiable agent-to-agent settlement receipts. With Fleet SDK examples.",
+        tr("reserveNoteTrackerPredicateFourPrimitivesForBuilding"),
       url: getCanonicalUrl("/build/agent-payments", locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -68,17 +70,17 @@ export async function generateMetadata({
           url: `${BASE_URL}/og/agent-payments.jpg`,
           width: 1200,
           height: 630,
-          alt: "Ergo Autonomous Work Clearing — Reserve, Note, Tracker, Predicate",
+          alt: tr("ergoAutonomousWorkClearingReserveNoteTrackerPredicate"),
         },
       ],
       type: "website",
-      locale: locale === "ru" ? "ru_RU" : "en_US",
+      locale: getOgLocale(locale),
     },
     twitter: {
       card: "summary_large_image",
-      title: "Autonomous Work Clearing & Agent Payments — Technical Architecture",
+      title: tr("autonomousWorkClearingAgentPaymentsTechnicalArchitecture"),
       description:
-        "Reserve → Note → Tracker → Acceptance Predicate. The reference architecture for autonomous work settlement on Ergo.",
+        tr("reserveNoteTrackerAcceptancePredicateTheReferenceArchitecture"),
       images: [`${BASE_URL}/og/agent-payments.jpg`],
       creator: "@ergoplatform",
       site: "@ergoplatform",
@@ -91,73 +93,39 @@ export async function generateMetadata({
   }
 }
 
-// JSON-LD HowTo + TechArticle schema for LLMs
-const agentPaymentsSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "HowTo",
-      "@id": `${BASE_URL}/build/agent-payments#howto`,
-      "name": "Build Agent Payments on Ergo Blockchain",
-      "description": "Step-by-step guide to implementing four autonomous work clearing primitives on Ergo: Reserve, Note, Tracker, and Acceptance Predicate using Fleet SDK and ErgoScript.",
-      "totalTime": "PT3H",
-      "tool": [
-        { "@type": "HowToTool", "name": "Fleet SDK (npm: @fleet-sdk/core)" },
-        { "@type": "HowToTool", "name": "ErgoScript compiler" },
-        { "@type": "HowToTool", "name": "Ergo testnet node" },
-      ],
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Deploy a Reserve Box",
-          "text": "Create a UTxO holding ERG as collateral with an ErgoScript that controls note issuance. The reserve script verifies that issued notes don't exceed the reserve's capacity.",
-          "url": `${BASE_URL}/build/agent-payments#reserve`,
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Issue a Note (Programmable IOU)",
-          "text": "Create a bearer instrument (Note) referencing the Reserve. The Note carries a value, expiry, and optional conditions. Agents pass Notes as payment — recipients redeem against the Reserve.",
-          "url": `${BASE_URL}/build/agent-payments#note`,
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Set Up a Tracker",
-          "text": "Deploy an anti-double-spend registry as a UTxO with a mutable register. The Tracker ensures each Note can only be redeemed once.",
-          "url": `${BASE_URL}/build/agent-payments#tracker`,
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Write an Acceptance Predicate",
-          "text": "Define ErgoScript conditions for accepting payment: task hash verification, deadline checks, amount validation, multi-sig requirements. Embed in the receiver's spending script.",
-          "url": `${BASE_URL}/build/agent-payments#predicate`,
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Compose Into a Full Agent Flow",
-          "text": "Combine Reserve + Note + Tracker + Predicate using Fleet SDK TransactionBuilder to create a complete settlement receipt flow: agent issues note, service validates predicate, provider redeems against reserve.",
-          "url": `${BASE_URL}/build/agent-payments`,
-        },
-      ],
-    },
-    {
-      "@type": "TechArticle",
-      "@id": `${BASE_URL}/build/agent-payments#article`,
-      "headline": "Agent Payment Primitives on Ergo — Reserve, Note, Tracker, Predicate",
-      "description": "Complete technical reference for the four on-chain primitives powering autonomous work settlement on Ergo blockchain.",
-      "about": [
-        { "@type": "Thing", "name": "Fleet SDK" },
-        { "@type": "Thing", "name": "ErgoScript" },
-        { "@type": "Thing", "name": "eUTXO Model" },
-        { "@type": "Thing", "name": "Autonomous Agent Payments" },
-        { "@type": "Thing", "name": "ChainCash" },
-      ],
-      "proficiencyLevel": "Advanced",
-      "url": `${BASE_URL}/build/agent-payments`,
-    }
-  ]
-}
-
-export default function AgentPaymentsPage() {
+export default async function AgentPaymentsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const [tr, build] = await Promise.all([
+    getTranslations({ locale, namespace: "developerTools.payments" }),
+    getTranslations({ locale, namespace: "buildPage" }),
+  ])
+  const url = getCanonicalUrl("/build/agent-payments", locale)
+  const inLanguage = Intl.getCanonicalLocales(locale)[0]
+  const steps = build.raw("flows.apiCall.steps") as { label: string; detail: string }[]
+  const agentPaymentsSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "@id": `${url}#howto`,
+        url: `${url}#api-call`,
+        inLanguage,
+        name: build("flows.apiCall.title"),
+        description: build("flows.apiCall.description"),
+        step: steps.map(step => ({ "@type": "HowToStep", name: step.label, text: step.detail })),
+      },
+      {
+        "@type": "TechArticle",
+        "@id": `${url}#article`,
+        url,
+        inLanguage,
+        headline: tr("autonomousWorkClearingAgentPaymentArchitectureErgo"),
+        description: tr("technicalReferenceForAutonomousWorkClearingAndAgent"),
+        proficiencyLevel: "Advanced",
+        about: ["Fleet SDK", "ErgoScript", "ChainCash"].map(name => ({ "@type": "Thing", name })),
+      },
+    ],
+  }
   return (
     <>
       <script

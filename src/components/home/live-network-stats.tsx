@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useLocale, useTranslations } from "next-intl"
+import { ergoProtocolFacts } from "@/lib/protocol-facts"
 import { Activity, Blocks, Zap, TrendingUp, Coins, RefreshCw, ArrowRight } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 
@@ -12,27 +13,19 @@ interface ErgoV1Info {
 
 interface ErgoV0Info {
   supply: number
-  transactionAverage: number
   hashRate: number
 }
 
 interface LiveStats {
   height: number
-  totalTxs: number
-  avgTxPerDay: number
+  txIndex: number
   hashRateTH: number
   supplyERG: number
-  uptimeDays: number
+  networkAgeDays: number
 }
 
-const LAUNCH_DATE = new Date("2019-07-01")
-const MAX_SUPPLY = 97_739_924
-
-function formatNumber(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`
-  return n.toLocaleString()
-}
+const LAUNCH_DATE = new Date(ergoProtocolFacts.launch.date)
+const MAX_SUPPLY = ergoProtocolFacts.maximumSupply.value
 
 function StatCard({
   icon: Icon,
@@ -59,8 +52,8 @@ function StatCard({
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse shrink-0" />
           )}
         </div>
-        <div className="text-gray-500 text-xs leading-none mt-0.5">{label}</div>
-        {sub && <div className="text-gray-600 text-xs leading-none mt-0.5">{sub}</div>}
+        <div className="text-gray-400 text-xs leading-none mt-0.5">{label}</div>
+        {sub && <div className="text-gray-400 text-xs leading-none mt-0.5">{sub}</div>}
       </div>
     </div>
   )
@@ -68,55 +61,61 @@ function StatCard({
 
 export function LiveNetworkStats() {
   const [stats, setStats] = useState<LiveStats | null>(null)
-  const [loading, setLoading] = useState(true)
-
-  async function fetchStats() {
-    try {
-      const [v1Res, v0Res] = await Promise.all([
-        fetch("https://api.ergoplatform.com/api/v1/info", { cache: "no-store" }),
-        fetch("https://api.ergoplatform.com/api/v0/info", { cache: "no-store" }),
-      ])
-
-      if (!v1Res.ok || !v0Res.ok) return
-
-      const v1: ErgoV1Info = await v1Res.json()
-      const v0: ErgoV0Info = await v0Res.json()
-
-      const uptimeDays = Math.floor(
-        (Date.now() - LAUNCH_DATE.getTime()) / (1000 * 60 * 60 * 24)
-      )
-
-      setStats({
-        height: v1.height,
-        totalTxs: v1.maxTxGix,
-        avgTxPerDay: v0.transactionAverage,
-        hashRateTH: Math.round(v0.hashRate / 1e12),
-        supplyERG: Math.floor(v0.supply / 1e9),
-        uptimeDays,
-      })
-    } catch {
-      // silently fail — show nothing if API unreachable
-    } finally {
-      setLoading(false)
-    }
-  }
+  const locale = useLocale()
+  const t = useTranslations("hero.network")
+  const compact = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 2 })
 
   useEffect(() => {
-    fetchStats()
-    const interval = setInterval(fetchStats, 30_000) // refresh every 30s
-    return () => clearInterval(interval)
+    let active = true
+    let request: AbortController | undefined
+    let lastUpdated = 0
+
+    async function refresh() {
+      if (document.hidden || request) return
+      if (Date.now() - lastUpdated > 45_000) setStats(null)
+      request = new AbortController()
+      const options = { cache: "no-store", signal: request.signal } as const
+      const timeout = window.setTimeout(() => request?.abort(), 12_000)
+      try {
+        const [latest, network] = await Promise.all([
+          fetch("https://api.ergoplatform.com/api/v1/info", options),
+          fetch("https://api.ergoplatform.com/api/v0/info", options),
+        ])
+        if (!latest.ok || !network.ok) throw new Error("Network data unavailable")
+        const [v1, v0]: [ErgoV1Info, ErgoV0Info] = await Promise.all([latest.json(), network.json()])
+        if (![v1.height, v1.maxTxGix, v0.supply, v0.hashRate].every(n => Number.isFinite(n) && n >= 0)) {
+          throw new Error("Invalid network metrics")
+        }
+        if (active) {
+          lastUpdated = Date.now()
+          setStats({
+            height: v1.height, txIndex: v1.maxTxGix, hashRateTH: v0.hashRate / 1e12,
+            supplyERG: v0.supply / 1e9,
+            networkAgeDays: Math.floor((lastUpdated - LAUNCH_DATE.getTime()) / 86_400_000),
+          })
+        }
+      } catch {
+        if (active) setStats(null)
+      } finally {
+        window.clearTimeout(timeout)
+        request = undefined
+      }
+    }
+    void refresh()
+    const interval = window.setInterval(refresh, 30_000)
+    document.addEventListener("visibilitychange", refresh)
+    return () => {
+      active = false
+      request?.abort()
+      window.clearInterval(interval)
+      document.removeEventListener("visibilitychange", refresh)
+    }
   }, [])
 
-  if (loading || !stats) return null
+  if (!stats) return null
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.6 }}
-        className="border-y border-white/8 bg-black/60 backdrop-blur-sm"
-      >
+    <div className="border-y border-white/10 bg-black/90">
         {/* Outer flex pins the Ergo Watch CTA to the right at all viewport
             widths and keeps it OUTSIDE the horizontally scrollable stat
             strip. Previously the CTA sat inside the scroll container as
@@ -126,45 +125,40 @@ export function LiveNetworkStats() {
             click land on the container, not the anchor. */}
         <div className="container mx-auto px-4">
           <div className="flex items-stretch gap-2">
-            <div className="flex items-center overflow-x-auto scrollbar-hide flex-1 min-w-0">
+            <div tabIndex={0} className="flex items-center overflow-x-auto scrollbar-hide flex-1 min-w-0">
               {/* Live indicator */}
               <div className="flex items-center gap-2 px-4 py-3 border-r border-white/10 shrink-0">
                 <Activity className="w-3.5 h-3.5 text-green-400" />
-                <span className="text-green-400 text-xs font-medium uppercase tracking-wider">Live</span>
+                <span className="text-green-400 text-xs font-medium uppercase tracking-wider">{t("live")}</span>
               </div>
 
               <StatCard
                 icon={Blocks}
-                label="Block height"
-                value={stats.height.toLocaleString()}
+                label={t("height")}
+                value={stats.height.toLocaleString(locale)}
                 live
               />
               <StatCard
                 icon={TrendingUp}
-                label="Transactions"
-                value={formatNumber(stats.totalTxs)}
-              />
-              <StatCard
-                icon={Activity}
-                label="Avg tx/day"
-                value={stats.avgTxPerDay.toLocaleString()}
+                label={t("txIndex")}
+                value={stats.txIndex.toLocaleString(locale)}
               />
               <StatCard
                 icon={Zap}
-                label="Hash rate"
-                value={`${stats.hashRateTH} TH/s`}
+                label={t("hash")}
+                value={`${stats.hashRateTH.toLocaleString(locale, { maximumSignificantDigits: 3 })} TH/s`}
               />
               <StatCard
                 icon={Coins}
-                label="Circulating"
-                value={`${formatNumber(stats.supplyERG)} ERG`}
-                sub={`of ${formatNumber(MAX_SUPPLY)} max`}
+                label={t("supply")}
+                value={`${compact.format(stats.supplyERG)} ERG`}
+                sub={t("max", { supply: compact.format(MAX_SUPPLY) })}
               />
               <StatCard
                 icon={RefreshCw}
-                label="Uptime"
-                value={`${stats.uptimeDays.toLocaleString()} days`}
-                sub="since launch"
+                label={t("age")}
+                value={t("days", { days: stats.networkAgeDays.toLocaleString(locale) })}
+                sub={t("since")}
               />
             </div>
 
@@ -189,7 +183,6 @@ export function LiveNetworkStats() {
             </Link>
           </div>
         </div>
-      </motion.div>
-    </AnimatePresence>
+    </div>
   )
 }

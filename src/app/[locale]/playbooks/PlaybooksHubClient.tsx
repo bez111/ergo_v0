@@ -207,7 +207,7 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                   variant={selectedCluster === "all" ? "default" : "outline"}
                   onClick={() => setSelectedCluster("all")}
                   className={`min-h-[44px] px-4 py-2 text-sm ${selectedCluster === "all"
-                    ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-500"
+                    ? "bg-orange-500 hover:bg-orange-400 text-black border-orange-500"
                     : "border-white/20 text-neutral-300 hover:text-white hover:border-orange-500/50 active:bg-orange-500/20"
                   }`}
                   role="radio"
@@ -224,7 +224,7 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                       variant={selectedCluster === cluster.id ? "default" : "outline"}
                       onClick={() => setSelectedCluster(cluster.id)}
                       className={`min-h-[44px] px-4 py-2 text-sm ${selectedCluster === cluster.id 
-                        ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-500" 
+                        ? "bg-orange-500 hover:bg-orange-400 text-black border-orange-500"
                         : "border-white/20 text-neutral-300 hover:text-white hover:border-orange-500/50 active:bg-orange-500/20"
                       }`}
                       role="radio"

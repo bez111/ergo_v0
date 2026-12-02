@@ -5,37 +5,37 @@
       "developers": "開発者"
     },
     "seo": {
-      "title": "Ergo開発者 — ErgoScript、SDK、eUTXOパターン＆API | Ergoで開発",
-      "description": "Ergoで安全なdAppを開発しましょう。ErgoScriptを学び、eUTXOパターンを探求し、SDK（Fleet、AppKit、sigma-rust）にアクセスできます。Sigmaプロトコルによる予測可能なコストとオプションのプライバシー。",
+      "title": "自律型作業の清算を実装する：ErgoScript、受領証、eUTXO パターン｜Ergo 開発者向け",
+      "description": "Fleet SDK、ErgoScript の述語、プログラム可能な信用、受領証バンドル、ウォレットポリシーを使って自律型作業の決済を構築します。テストネットの証拠を検証でき、メインネットへの移行には監査が必要です。",
       "keywords": [
-        "Ergo開発者",
+        "Ergo 開発者",
         "ErgoScript",
         "eUTXO",
         "スマートコントラクト",
-        "Ergoで開発",
+        "Ergo での開発",
         "Ergo SDK",
         "Fleet SDK",
+        "ergo-agent-pay",
+        "自律型作業の決済",
+        "エージェントの決済受領証",
+        "エージェントの支払い",
+        "AI エージェント向けブロックチェーン",
+        "自律型エージェント向けブロックチェーン",
+        "マシン間決済",
+        "自律型エージェント SDK",
+        "受け入れ述語",
+        "Babel Fees",
+        "プログラム可能な信用",
+        "マシン間の清算",
         "sigma-rust",
         "AppKit",
         "ブロックチェーン開発",
-        "Sigmaプロトコル",
+        "シグマプロトコル",
         "Ergo API",
-        "dApp開発",
-        "Ergoパターン",
-        "Ergoプレイブック",
-        "DeFi開発",
-        "Ergoグラント",
-        "ErgoScriptチュートリアル",
-        "Sigma protocols",
-        "Ergo API",
-        "dApp development",
-        "agentic blockchain",
-        "Ergo grants",
-        "ErgoScript tutorial",
-        "dApp development",
-        "autonomous work clearing",
-        "Ergo grants",
-        "ErgoScript tutorial"
+        "dApp 開発",
+        "自律型作業の清算",
+        "Ergo の助成金",
+        "ErgoScript チュートリアル"
       ]
     },
     "schema": {
@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "ネットワークの記録",
+      "recorded": "記録日",
       "title": "ライブネットワーク",
       "titleHighlight": "状態",
       "subtitle": "安定したベースレイヤー＝信頼性の高いスマートコントラクト",
@@ -411,24 +413,24 @@
       "description": "新しいSDK、ErgoScriptの機能、エコシステムの動向についての通知を受け取りましょう。"
     },
     "agentEconomy": {
-      "badge": "Agent Economy",
-      "title": "Building for autonomous agents?",
-      "description": "Ergo is a strong reference settlement rail for programmable credit, acceptance predicates, and verifiable reserve-style flows — the layer agents need beyond basic payments.",
+      "badge": "エージェント経済",
+      "title": "自律型エージェント向けに開発していますか？",
+      "description": "Ergo は、プログラム可能な信用、受け入れ条件、準備金を使った検証可能な取引のための決済基盤を提供します。これにより、エージェントは単純な支払いを超えた取引を行えます。",
       "items": [
         {
-          "title": "Agent Economy",
-          "description": "Why Ergo is the base layer for autonomous economic agents: credit, notes, programmable trust.",
-          "tag": "Overview"
+          "title": "エージェント経済",
+          "description": "信用、Note、プログラム可能な信頼によって Ergo が自律型経済エージェントの基盤になる仕組み。",
+          "tag": "概要"
         },
         {
-          "title": "Agent Payments",
-          "description": "Technical architecture: Reserve · Note · Tracker · Predicate — with Fleet SDK code examples.",
-          "tag": "Architecture"
+          "title": "エージェントの支払い",
+          "description": "Reserve、Note、Tracker、Predicate の構成を Fleet SDK のコード例とともに解説します。",
+          "tag": "アーキテクチャ"
         },
         {
-          "title": "Testnet Demos",
-          "description": "Reference flows on Ergo testnet: API call payment, credit system, community reserve.",
-          "tag": "Testnet"
+          "title": "テストネットのデモ",
+          "description": "Ergo テストネット上で API 呼び出しへの支払い、信用システム、コミュニティ準備金の実例を確認できます。",
+          "tag": "テストネット"
         }
       ]
     }

@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const existingServer = process.env.PLAYWRIGHT_BASE_URL
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -12,7 +14,7 @@ export default defineConfig({
     ['junit', { outputFile: 'test-results/junit.xml' }]
   ],
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: existingServer || 'http://localhost:3000',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -41,7 +43,7 @@ export default defineConfig({
     },
   ],
 
-  webServer: {
+  webServer: existingServer ? undefined : {
     command: process.env.CI ? 'npm start' : 'npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,

@@ -1,3 +1,4 @@
+import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import {
@@ -255,17 +256,7 @@ export default function EconomicMcpPage() {
                     {tool.safe_use}
                   </div>
                   {tool.http_endpoint ? (
-                    <SurfaceLink
-                      href={
-                        tool.http_endpoint.includes("{id}")
-                          ? economicMcpManifest.tools[10].output_schema
-                          : tool.http_endpoint
-                      }
-                      className="mt-4 inline-flex min-w-0 items-center gap-2 font-mono text-xs text-orange-300 hover:text-orange-200"
-                    >
-                      <span className="min-w-0 break-all sm:truncate">{tool.http_endpoint}</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                    </SurfaceLink>
+                    <ToolEndpoint href={tool.http_endpoint} example={tool.name === "ergo_verify_receipt" ? tool.output_schema : undefined} />
                   ) : null}
                 </div>
               ))}
@@ -317,6 +308,21 @@ export default function EconomicMcpPage() {
         </section>
       </main>
     </BackgroundWrapper>
+  )
+}
+
+function ToolEndpoint({ href, example }: { href: string; example?: string }) {
+  const usage = getEndpointUsage(href)
+  const className = "mt-4 inline-flex min-w-0 items-center gap-2 break-all font-mono text-xs text-orange-300"
+  return usage ? (
+    <div>
+      <code className={className}>{usage}</code>
+      {example && <SurfaceLink href={example} className="ml-2 text-xs text-orange-300 underline">Example receipt</SurfaceLink>}
+    </div>
+  ) : (
+    <SurfaceLink href={href} className={className}>
+      {href} <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+    </SurfaceLink>
   )
 }
 

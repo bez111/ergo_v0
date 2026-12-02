@@ -302,7 +302,7 @@ export function MinersClient() {
             <p className="text-center text-neutral-400 mb-2">
               Manually-verified snapshot — not a live feed.
             </p>
-            <p className="text-center text-neutral-500 text-xs mb-2">
+            <p className="text-center text-neutral-400 text-xs mb-2">
               Verified {METRICS_VERIFIED_AT} against {METRICS_VERIFIED_SOURCE}.
             </p>
             <p className="text-center text-orange-400 text-sm mb-12">
@@ -705,7 +705,7 @@ export function MinersClient() {
                         <span className="text-neutral-400">{t('pools.payment')}</span>
                         <span className="text-white font-medium">{pool.paymentSystem}</span>
                       </div>
-                      <p className="text-[11px] text-neutral-500 leading-snug pt-1 border-t border-neutral-800">
+                      <p className="text-[11px] text-neutral-400 leading-snug pt-1 border-t border-neutral-800">
                         Live hashrate / miner count is volatile — verify on the
                         pool&apos;s own page before mining.
                       </p>
@@ -767,7 +767,7 @@ export function MinersClient() {
 
             <Card className="bg-black/80 border border-white/10 rounded-3xl overflow-hidden">
               <CardContent className="p-0">
-                <div className="overflow-x-auto">
+                <div tabIndex={0} className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-neutral-800">
@@ -841,7 +841,7 @@ export function MinersClient() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                <div className="overflow-x-auto scroll-shadow-x">
+                <div tabIndex={0} className="overflow-x-auto scroll-shadow-x">
                   <table className="w-full text-sm min-w-[900px]">
                     <caption className="sr-only">Mining platform comparison</caption>
                     <thead>

@@ -59,7 +59,7 @@ export default function PredefinedTypesPage() {
       <div className="space-y-8">
         {/* Boolean Type */}
         <section className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700">
-          <h2 className="text-2xl font-bold mb-4">Boolean</h2>
+          <h2 id="boolean" className="text-2xl font-bold mb-4">Boolean</h2>
           <p className="text-gray-300">The Boolean type represents true/false values.</p>
         </section>
 

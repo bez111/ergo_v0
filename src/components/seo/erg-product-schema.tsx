@@ -1,3 +1,4 @@
+import { ergoProtocolFacts } from "@/lib/protocol-facts"
 import { siteConfig } from '@/config/site-config'
 
 interface ERGData {
@@ -36,18 +37,13 @@ export function ERGProductSchema({
       name: 'Ergo Platform',
       logo: `${siteConfig.siteUrl}/logo.png`,
     },
-    manufacturer: {
-      '@type': 'Organization',
-      name: 'Ergo Platform',
-      url: siteConfig.siteUrl,
-    },
     additionalProperty: [
       { '@type': 'PropertyValue', name: 'Symbol', value: 'ERG' },
       { '@type': 'PropertyValue', name: 'Consensus Mechanism', value: 'Proof of Work (Autolykos v2)' },
-      { '@type': 'PropertyValue', name: 'Max Supply', value: '97739925', unitText: 'ERG' },
+      { '@type': 'PropertyValue', name: 'Max Supply', value: ergoProtocolFacts.maximumSupply.value, unitText: 'ERG' },
       { '@type': 'PropertyValue', name: 'Block Time', value: '120', unitText: 'seconds' },
       { '@type': 'PropertyValue', name: 'Smart Contract Language', value: 'ErgoScript' },
-      { '@type': 'PropertyValue', name: 'Launch Date', value: '2019-07-01' },
+      { '@type': 'PropertyValue', name: 'Launch Date', value: ergoProtocolFacts.launch.date },
       { '@type': 'PropertyValue', name: 'Fair Launch', value: 'true' },
       { '@type': 'PropertyValue', name: 'Pre-mine', value: 'false' },
       ...(circulatingSupply

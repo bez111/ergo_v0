@@ -282,20 +282,14 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
 
             {/* Terms List */}
             {sortedLetters.length > 0 ? (
-              <motion.section
-                key={`${categoryFilter}-${difficultyFilter}-${searchQuery}`}
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-              >
+              <section>
                 {sortedLetters.map((letter) => (
                   <div key={letter} id={`letter-${letter}`} className="mb-12">
-                    <motion.h2
-                      variants={itemVariants}
+                    <h2
                       className="text-3xl font-bold text-orange-400 mb-6 border-b border-white/10 pb-2"
                     >
                       {letter}
-                    </motion.h2>
+                    </h2>
 
                     <div className="grid md:grid-cols-2 gap-4">
                       {groupedTerms[letter].map((term) => {
@@ -304,7 +298,7 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                         const difficultyStyle = difficultyColors[term.difficulty];
 
                         return (
-                          <motion.div key={term.slug} variants={itemVariants}>
+                          <div key={term.slug}>
                             <Link
                               href={`/learn/glossary/${term.slug}`}
                               className="block group"
@@ -341,13 +335,13 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                                 </p>
                               </div>
                             </Link>
-                          </motion.div>
+                          </div>
                         );
                       })}
                     </div>
                   </div>
                 ))}
-              </motion.section>
+              </section>
             ) : (
               <motion.div
                 variants={itemVariants}

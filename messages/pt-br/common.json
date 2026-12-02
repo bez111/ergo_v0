@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Portal da comunidade Ergo",
+    "filters": "Filtros",
+    "type": "Tipo",
+    "language": "Idioma",
+    "all": "Todos",
+    "popular": "Buscas populares",
+    "recent": "Buscas recentes",
+    "clear": "Limpar histórico",
+    "matches": "Ocorrências",
+    "details": "Detalhes",
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar",
+    "reset": "Restaurar visualização"
+  },
   "common": {
     "loading": "Carregando...",
     "error": "Erro",
@@ -362,6 +377,27 @@
     "caveat": "Ressalva"
   },
   "navigation": {
+    "menu": {
+      "start": "Primeiros passos",
+      "explore": "Explorar a Ergo",
+      "developers": "Desenvolvedores",
+      "docs": "Documentação",
+      "ecosystem": "Apps e ecossistema",
+      "technology": "Como a Ergo funciona",
+      "learn": "Centro de aprendizado",
+      "mining": "Mineração",
+      "blog": "Blog",
+      "use": "Como usar ERG",
+      "developerHub": "Guias de desenvolvimento",
+      "playground": "Laboratório de ErgoScript",
+      "tools": "APIs e ferramentas",
+      "agents": "Economia de agentes",
+      "proofs": "Provas na rede de testes",
+      "navLabel": "Navegação principal",
+      "toggle": "Abrir menu",
+      "close": "Fechar menu",
+      "home": "Página inicial da Ergo"
+    },
     "home": "Início",
     "build": "Construir",
     "playground": "Playground",

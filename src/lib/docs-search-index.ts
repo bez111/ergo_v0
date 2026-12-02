@@ -1,6 +1,8 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { menuData } from "@/app/[locale]/docs/menuData";
+import { menuData, getLocalizedMenuData } from "@/app/[locale]/docs/menuData";
+import { isDocsPath } from "@/i18n/docs-path";
+import docsMetadata from "./seo/docs-metadata.json";
 import { glossaryTerms } from "@/data/glossary";
 import { playbooks } from "@/data/playbooks";
 import { devPatterns } from "@/data/dev-patterns";
@@ -156,7 +158,7 @@ function generateTags(title: string, section: string, content?: string): string[
   return Array.from(tags);
 }
 
-export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
+export function buildDocsSearchIndex(t?: (key: string) => string, locale = "en"): DocsSearchIndexItem[] {
   const result: DocsSearchIndexItem[] = [];
 
   // ==========================================
@@ -165,10 +167,11 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
   interface DocMenuItem {
     href?: string
     title: string
+    description?: string
     items?: DocMenuItem[]
   }
 
-  function walk(items: DocMenuItem[], section: string, parents: string[] = [], type: DocsSearchIndexItem['type'] = 'docs') {
+  function walk(items: DocMenuItem[], section: string, parents: string[] = [], type: DocsSearchIndexItem['type'] = 'docs', language = locale) {
     for (const item of items) {
       if (item.href) {
         // Определяем тип контента
@@ -181,6 +184,8 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
         
         // Генерируем теги
         const tags = generateTags(item.title, section);
+        tags.push(...item.href.split(/[/-]/).filter(Boolean));
+        if (locale === 'ru' && item.href.includes('wallet')) tags.push('кошелёк', 'кошелек', 'кошельки', 'кошелька');
         
         // Базовый элемент
         const searchItem: DocsSearchIndexItem = {
@@ -190,7 +195,8 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
           parents: parents || [],
           type: contentType,
           tags,
-          language: 'en',
+          language: isDocsPath(item.href) ? "en" : language,
+          excerpt: item.description,
           occurrences: [],
           totalOccurrences: 0
         };
@@ -214,14 +220,20 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
         result.push(searchItem);
       }
       if (item.items) {
-        walk(item.items, section, [...parents, item.title], type);
+        walk(item.items, section, [...parents, item.title], type, language);
       }
     }
   }
 
-  for (const section of menuData) {
+  for (const section of (t ? getLocalizedMenuData(t) : menuData)) {
     walk(section.items || [], section.title, []);
   }
+
+  const menuPaths = new Set(result.map(item => item.href));
+  const otherDocs = Object.entries(docsMetadata)
+    .filter(([href]) => !menuPaths.has(href))
+    .map(([href, metadata]) => ({ href, ...metadata }));
+  walk(otherDocs, "ErgoDocs", [], "docs", "en");
 
   // ==========================================
   // 2. Index Glossary Terms (250+ terms)
@@ -365,9 +377,22 @@ export function buildDocsSearchIndex(): DocsSearchIndexItem[] {
     { title: "Introduction to Ergo", href: "/start/introduction", section: "Start", excerpt: "Learn the basics of Ergo blockchain and its unique features", tags: ["Introduction", "Basics", "Getting Started"] },
     { title: "Blockchain Comparison", href: "/start/comparison", section: "Start", excerpt: "How Ergo compares to other blockchain platforms", tags: ["Comparison", "Analysis", "Blockchains"] },
     { title: "Wallets", href: "/wallet", section: "Use", excerpt: "Choose and set up an Ergo wallet: Nautilus, Yoroi, and more", tags: ["Wallets", "Nautilus", "Yoroi", "Storage"] },
-    { title: "DeFi on Ergo", href: "/use/defi", section: "Use", excerpt: "Decentralized finance: DEXs, lending, stablecoins on Ergo", tags: ["DeFi", "DEX", "Lending", "Finance"] },
+    { title: t?.("navigation.earn with defi") ?? "Earn with DeFi", href: "/use/defi", section: "Use", excerpt: "Explore exchanges, lending and stablecoins on Ergo.", tags: ["Earn with DeFi", "DeFi on Ergo", "DEX", "Lending", "Децентрализованные финансы", "Заработок в DeFi"] },
     { title: "Privacy Tools", href: "/use/privacy", section: "Use", excerpt: "Privacy features: ErgoMixer, Sigma protocols, confidential transactions", tags: ["Privacy", "ErgoMixer", "Sigma", "Confidential"] },
     { title: "Bridges", href: "/use/bridges", section: "Use", excerpt: "Cross-chain bridges: Rosen Bridge, wrapped assets", tags: ["Bridges", "Cross-chain", "Rosen", "Wrapped"] },
+    { title: "Agents", href: "/agents", section: "Agent Economy", excerpt: "Discover Ergo endpoints and manifests for autonomous agents.", tags: ["Agents", "Agent discovery", "Каталог агентов", "Автономные агенты"] },
+    { title: t?.("navigation.clearing") ?? "Clearing", href: "/agent-economy/clearing", section: "Agent Economy", excerpt: "How credit, work and receipts fit together in clearing.", tags: ["Clearing", "Settlement", "Клиринг", "Расчёты агентов"] },
+    { title: t?.("navigation.interop") ?? "Interop", href: "/agent-economy/interop", section: "Agent Economy", excerpt: "How agent payment protocols connect to Ergo.", tags: ["Interop", "Interoperability", "Совместимость", "Совместимость протоколов"] },
+    { title: t?.("navigation.ecosystem map") ?? "Ecosystem Map", href: "/ecosystem/map", section: "Ecosystem", excerpt: "Browse the ecosystem map of Ergo projects.", tags: ["Ecosystem Map", "Project map", "Карта экосистемы", "Карта проектов"] },
+    { title: t?.("navigation.ecosystem grants & funding") ?? "Ecosystem Grants & Funding", href: "/ecosystem/grants", section: "Ecosystem", excerpt: "Find grants, bounties and funding for ecosystem builders.", tags: ["Ecosystem Grants & Funding", "Grants", "Funding", "Гранты", "Финансирование"] },
+    { title: t?.("navigation.topics") ?? "Topics", href: "/topics", section: "Learn", excerpt: "Browse Ergo guides and resources by topic.", tags: ["Topics", "Topic hubs", "Темы", "Темы Ergo"] },
+    { title: t?.("navigation.q&a hub") ?? "Q&A Hub", href: "/questions", section: "Learn", excerpt: "Questions and answers about using and building on Ergo.", tags: ["Q&A Hub", "Questions", "Вопросы и ответы", "Вопросы"] },
+    { title: t?.("navigation.faq") ?? "FAQ", href: "/faq", section: "Learn", excerpt: "Frequently asked questions about the Ergo blockchain.", tags: ["FAQ", "Frequently asked questions", "ЧаВо", "Частые вопросы"] },
+    { title: "Agent Jobs Board", href: "/jobs", section: "Agent Economy", excerpt: "Browse jobs and their participation requirements.", tags: ["Jobs", "Jobs board", "Задания", "Задания для агентов"] },
+    { title: "Accept Job", href: "/jobs/accept", section: "Agent Economy", excerpt: "Validate a worker’s intent to accept a job.", tags: ["Accept Job", "Accept a job", "Принять задание", "Отклик на задание"] },
+    { title: "Quote Job", href: "/jobs/quote", section: "Agent Economy", excerpt: "Prepare a quote for an agent job.", tags: ["Quote Job", "Quote a job", "Оценить задание", "Предложить цену"] },
+    { title: "Publish Service", href: "/agents/publish", section: "Agent Economy", excerpt: "Validate a service manifest before submitting it for review.", tags: ["Publish Service", "Publish a service", "Опубликовать сервис", "Публикация сервиса"] },
+    { title: "Reputation Graph", href: "/agents/reputation", section: "Agent Economy", excerpt: "Explore provider and verifier reputation from receipts.", tags: ["Reputation Graph", "Agent reputation", "Граф репутации", "Репутация агентов"] },
     { title: "Stablecoins", href: "/use/stablecoins", section: "Use", excerpt: "Stablecoins on Ergo: SigmaUSD, algorithmic stability", tags: ["Stablecoins", "SigmaUSD", "Algorithmic", "Stability"] },
   ];
 
@@ -407,12 +432,14 @@ export function fuzzySearch(query: string, text: string): boolean {
 
 // Функция для поиска с учетом опечаток и подсчета вхождений
 export function searchWithTypos(query: string, items: DocsSearchIndexItem[]): DocsSearchIndexItem[] {
+  query = query.trim();
+  if (!query) return [];
   const results: DocsSearchIndexItem[] = [];
   const queryLower = query.toLowerCase();
   
   for (const item of items) {
     // Создаем полный текст для поиска
-    const fullText = `${item.title} ${item.parents.join(' ')} ${item.tags.join(' ')}`;
+    const fullText = `${item.title} ${item.parents.join(' ')} ${item.tags.join(' ')} ${item.excerpt ?? ''}`;
     
     // Ищем вхождения в полном тексте
     const occurrences = findOccurrences(fullText, query);

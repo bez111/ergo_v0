@@ -13,7 +13,7 @@ export async function GET() {
     url: `/compare/ergo-vs-${comparison.slug}`,
     priority: 0.7,
     changefreq: 'monthly' as const,
-    lastmod: comparison.publishDate || new Date().toISOString()
+    lastmod: comparison.publishDate
   }))
 
   const allPages = [hubPage, ...comparisonPages]

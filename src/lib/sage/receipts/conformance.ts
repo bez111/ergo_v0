@@ -1,4 +1,5 @@
 import {
+  signingHashRaw,
   validateAgreement,
   validateSettlementReceipt,
   validateVerificationReceipt,
@@ -6,8 +7,10 @@ import {
   type AccordVerificationReceipt,
   type ValidationResult,
 } from "@accord-protocol/core"
+import providerSigningKey from "../../../../public/evidence/sage/provider-signing-key.json"
+import { ed25519 } from "@noble/curves/ed25519"
 import { prefixedAccordHash } from "./artifacts"
-import type { SageReceiptBundle } from "./types"
+import type { SageReceiptBundle, SageReceiptSignature } from "./types"
 
 export type SageConformanceCheckResult = "pass" | "fail"
 
@@ -70,6 +73,9 @@ export function validateSageReceiptBundle(bundle: SageReceiptBundle): SageReceip
       agreement,
     }),
   )
+
+  add("signature.verification.valid", hasValidSignature(verification))
+  add("signature.settlement.valid", hasValidSignature(settlement))
 
   const agreementHash = prefixedAccordHash(agreement)
   const verificationHash = prefixedAccordHash(verification)
@@ -158,5 +164,63 @@ function summarise(checks: SageConformanceCheck[]): SageReceiptConformanceResult
   return {
     ok: checks.every((check) => check.result === "pass"),
     checks,
+  }
+}
+
+function hasValidSignature(receipt: { signature?: SageReceiptSignature }): boolean {
+  const signature = receipt.signature
+  if (!signature || signature.scheme !== "ed25519" ||
+      !/^0x[0-9a-f]{64}$/i.test(signature.public_key) ||
+      !/^0x[0-9a-f]{128}$/i.test(signature.signature)) return false
+  try {
+    return ed25519.verify(signature.signature.slice(2), signingHashRaw(receipt), signature.public_key.slice(2))
+  } catch {
+    return false
+  }
+}
+
+/** An archive or a historical status snapshot cannot pass the current full-receipt check. */
+export function isVerifiedFullSageReceipt(value: unknown): value is SageReceiptBundle {
+  const bundle = value as SageReceiptBundle | null
+  if (!bundle?.ok || bundle.privacy !== "opaque_task_v2" || bundle.status !== "settled_on_chain" ||
+      bundle.completeness !== "full_receipt_bundle") return false
+  try {
+    return validateSageReceiptBundle(bundle).ok
+  } catch {
+    return false
+  }
+}
+
+interface PublishedEvidence {
+  status?: string
+  achieved_level?: string | null
+  receipt_id?: string | null
+  signed_artifact_url?: string | null
+  ready_for_registry?: boolean
+}
+
+/** The index links to a signed artifact. Its copied signature belongs to that artifact. */
+export async function verifiedSageEvidence(
+  origin: string,
+  index: PublishedEvidence | null,
+  fetchEvidence: (url: URL, init: { signal: AbortSignal }) => Promise<Response> = fetch,
+): Promise<boolean> {
+  if (index?.status !== "passed" || index.achieved_level !== "L1" || !index.ready_for_registry ||
+      !index.receipt_id || !index.signed_artifact_url) return false
+  try {
+    const file = new URL(index.signed_artifact_url)
+    if (file.origin !== "https://www.ergoblockchain.org" ||
+        !/^\/evidence\/sage\/conformance-l1-[\w-]+\.signed\.json$/.test(file.pathname)) return false
+    const res = await fetchEvidence(new URL(file.pathname, origin), { signal: AbortSignal.timeout(3500) })
+    if (!res.ok) return false
+    const artifact = await res.json()
+    return artifact.type === "sage.conformance_result.v0" && artifact.status === "passed" &&
+      artifact.achieved_level === "L1" && artifact.receipt_id === index.receipt_id &&
+      artifact.sage?.passed === true && artifact.accord_l1_exit_code === 0 &&
+      Array.isArray(artifact.accord_l1?.levels) &&
+      artifact.accord_l1.levels.some((level: { level?: string; passed?: boolean }) => level?.level === "L1" && level.passed === true) &&
+      artifact.signature?.public_key === providerSigningKey.public_key && hasValidSignature(artifact)
+  } catch {
+    return false
   }
 }

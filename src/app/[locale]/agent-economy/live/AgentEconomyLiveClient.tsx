@@ -356,7 +356,7 @@ export function AgentEconomyLiveClient({
               </div>
 
               <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-                {(status?.lifecycle ?? fallbackLifecycle()).map((stage, index) => (
+                {(status?.lifecycle ?? []).map((stage, index) => (
                   <LifecycleStageCard key={stage.id} stage={stage} index={index} />
                 ))}
               </div>
@@ -422,9 +422,7 @@ export function AgentEconomyLiveClient({
                     <div>
                       <h2 className="font-semibold text-yellow-50">Protocol pass runway</h2>
                       <p className="mt-2 text-sm leading-relaxed text-yellow-50/75">
-                        Full receipt and signed L1 evidence are live. The next
-                        unlock is an audit-bound mainnet script identity plus
-                        an external review artifact.
+                        The May 2026 L1 attestation is archived. The live check requires a complete signed receipt from the current payment flow. Mainnet also requires external review and an audit-bound script identity.
                       </p>
                       <Link
                         href="/agent-economy/trust"
@@ -509,7 +507,7 @@ export function AgentEconomyLiveClient({
                     </span>
                   </div>
                   <div className="mt-4 space-y-3">
-                    {(status?.mainnet_gate?.blockers ?? fallbackMainnetBlockers()).slice(0, 4).map((blocker) => (
+                    {(status?.mainnet_gate?.blockers ?? []).slice(0, 4).map((blocker) => (
                       <div key={blocker.id} className="border-t border-white/10 pt-3">
                         <div className="flex items-center justify-between gap-3">
                           <div className="text-sm font-medium text-white">{blocker.label}</div>
@@ -601,7 +599,7 @@ function StatusRow({
     </>
   )
 
-  if (external) {
+  if (external || href.startsWith("/api/")) {
     return (
       <a
         href={href}
@@ -669,7 +667,7 @@ function LifecycleStageCard({
     </>
   )
 
-  if (external) {
+  if (external || stage.evidence_href.startsWith("/api/") || stage.evidence_href.endsWith(".json")) {
     return (
       <a
         href={stage.evidence_href}
@@ -742,105 +740,4 @@ function skeletonGates(): LiveGate[] {
     detail: "Refreshing first status response",
     href: "/api/agent-economy/live",
   }))
-}
-
-function fallbackLifecycle(): NonNullable<LiveStatusResponse["lifecycle"]> {
-  return [
-    {
-      id: "intent",
-      label: "Intent captured",
-      state: "live",
-      detail: "Sage accepts a user question and canonicalizes the task.",
-      evidence_href: "/api/sage/chat",
-    },
-    {
-      id: "quote",
-      label: "Accord quote",
-      state: "live",
-      detail: "The provider endpoint describes payment and receipt expectations.",
-      evidence_href: "/api/sage/accord",
-    },
-    {
-      id: "note",
-      label: "Ergo Note payment",
-      state: "live",
-      detail: "At least one testnet paid flow exists in activity.",
-      evidence_href: "/api/sage/activity",
-    },
-    {
-      id: "receipt",
-      label: "Full receipt bundle",
-      state: "live",
-      detail: "Post-Blob full receipt bundle is settled and published.",
-      evidence_href: "/api/sage/receipt/f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81",
-    },
-    {
-      id: "conformance",
-      label: "Accord conformance",
-      state: "live",
-      detail: "Signed Sage L1 conformance evidence is published.",
-      evidence_href: "/evidence/sage/conformance-l1-2026-05-21.signed.json",
-    },
-    {
-      id: "mcp",
-      label: "MCP tool surface",
-      state: "live",
-      detail: "Public MCP DNS and health endpoint are live.",
-      evidence_href: "https://mcp.ergoblockchain.org/health",
-    },
-    {
-      id: "widget",
-      label: "Embeddable widget",
-      state: "live",
-      detail: "Sage widget v0.3.0 is published for payment intents and host-owned wallet flows.",
-      evidence_href: "/agent-economy/sage-widget",
-    },
-    {
-      id: "launch-kit",
-      label: "Developer launch kit",
-      state: "live",
-      detail: "A five-minute developer path and JSON launch manifest are published.",
-      evidence_href: "/agent-economy/launch-kit",
-    },
-    {
-      id: "mainnet",
-      label: "Mainnet/audit gate",
-      state: "blocked",
-      detail: "Mainnet language stays closed until audit evidence exists.",
-      evidence_href: "/api/agent-economy/mainnet-gate",
-    },
-  ]
-}
-
-function fallbackMainnetBlockers() {
-  return [
-    {
-      id: "post-blob-full-receipt",
-      label: "Post-Blob full receipt",
-      state: "open",
-      owner: "wallet",
-      detail: "First post-Blob full receipt bundle is published.",
-    },
-    {
-      id: "accord-conformance-signed",
-      label: "Signed conformance",
-      state: "open",
-      owner: "repo",
-      detail: "Signed Sage L1 evidence is published.",
-    },
-    {
-      id: "exact-contract-identity",
-      label: "Exact script identity",
-      state: "pending",
-      owner: "audit",
-      detail: "Testnet observed identity is published; audit-bound mainnet identity is still required.",
-    },
-    {
-      id: "external-audit-manifests",
-      label: "Audit manifests",
-      state: "pending",
-      owner: "audit",
-      detail: "Draft scope is published; signed external review is still required.",
-    },
-  ]
 }

@@ -34,9 +34,6 @@ export const metadata: Metadata = {
   title: 'Ergo Key Features - eUTXO, Storage Rent, ErgoScript & More',
   description: 'Discover Ergo\'s key features: Extended UTXO model, Storage Rent for sustainability, ErgoScript smart contracts, Sigma Protocols, NIPoPoWs, and Autolykos PoW algorithm.',
   keywords: ['ergo features', 'eutxo model', 'storage rent', 'ergoscript', 'sigma protocols', 'nipopows', 'autolykos', 'blockchain features', 'smart contracts', 'proof of work'],
-  alternates: {
-    canonical: 'https://www.ergoblockchain.org/docs/introduction/key-features'
-  },
   openGraph: {
     title: 'Ergo Key Features - Revolutionary Blockchain Technology',
     description: 'Explore Ergo\'s revolutionary features: eUTXO model, Storage Rent, ErgoScript, and advanced cryptographic protocols.',

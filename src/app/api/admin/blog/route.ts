@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { revalidatePath, revalidateTag } from "next/cache"
 import sharp from "sharp"
+import { localesWithPrefix } from "@/i18n/request"
 import { blogPosts } from "@/app/[locale]/blog/_lib/blog-data"
 import { checkBlogAdminAuth, isBlogAdminConfigured } from "@/lib/blog-cms/auth"
 import { normalizeBlogSlug, parseBlogMarkdown } from "@/lib/blog-cms/markdown"
@@ -13,7 +14,6 @@ import type { BlogCmsStatus } from "@/lib/blog-cms/types"
 
 export const runtime = "nodejs"
 
-const LOCALES = ["en", "ru", "de", "fr", "tr", "ko", "zh"]
 const MAX_MARKDOWN_BYTES = 1024 * 1024
 const MAX_HERO_BYTES = 12 * 1024 * 1024
 const MAX_HERO_PIXELS = 40_000_000
@@ -161,7 +161,7 @@ function revalidateBlogSurfaces(slug: string): void {
   revalidatePath("/sitemaps/sitemap-blog.xml")
   revalidatePath("/api/search-index")
 
-  for (const locale of LOCALES) {
+  for (const locale of localesWithPrefix) {
     revalidatePath(`/${locale}`)
     revalidatePath(`/${locale}/blog`)
     revalidatePath(`/${locale}/blog/${slug}`)

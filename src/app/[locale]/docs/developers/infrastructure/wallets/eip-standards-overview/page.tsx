@@ -27,7 +27,7 @@ export default function EipStandardsOverviewPage() {
 
       <h2 className="text-2xl font-bold mb-4 mt-8">Supported Wallets (EIP-0012)</h2>
       <ul className="list-disc pl-6 text-gray-300 mb-4">
-        <li><b><a href="nautilus.md" className="text-cyan-400 hover:underline">Nautilus Wallet</a></b> (Browser Extension)</li>
+        <li><b><Link href="/docs/developers/infrastructure/wallets/nautilus" className="text-cyan-400 hover:underline">Nautilus Wallet</Link></b> (Browser Extension)</li>
         <li><b>Ergo Mobile Wallet (Android/iOS)</b></li>
       </ul>
       <p className="text-gray-300 mb-4">

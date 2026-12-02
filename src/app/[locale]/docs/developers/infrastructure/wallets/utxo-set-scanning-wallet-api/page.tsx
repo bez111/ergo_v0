@@ -163,7 +163,7 @@ export default function UtxoSetScanningWalletApiPage() {
           For mixing scripts, see Section 3.3.1 of <a href="https://ergoplatform.org/docs/AdvancedErgoScriptTutorial.pdf" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Advanced ErgoScript Tutorial</a>. To find her half-mix coin in the mixing application, Alice can simply watch for her public key. Then she is watching for this box, and once the box is spent, she figures out the outputs of the spending transaction and adds her output manually to the wallet. Bob can on his side can track a large enough part of the half-mix script not including Alice's pubkey u.
         </li>
         <li><b>LETS</b><br />
-          We consider a trusted LETS as described <a href="trustless-lets.md" className="text-blue-400 hover:underline">here</a>.<br />
+          We consider a trusted LETS as described <Link href="/docs/ecosystem/financial/monetary-systems/trustless-lets" className="text-blue-400 hover:underline">here</Link>.<br />
           Management contract uses a singleton token, as does the exchange contract as well. Thus for both the managers and the user, boxes can be tracked via <code>CONTAINS_ASSET()</code> filter.
         </li>
       </ul>

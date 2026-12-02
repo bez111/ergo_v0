@@ -4,7 +4,6 @@
 
 import React from "react";
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 
 export default function BabelFeesHowToPage() {
@@ -74,14 +73,6 @@ export default function BabelFeesHowToPage() {
           </ol>
         </div>
 
-        <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4 mb-4">
-          <Image 
-            src="https://storage.googleapis.com/ergo-cms-media/babel_liquidity_1_adbeccffe1/babel_liquidity_1_adbeccffe1.png" 
-            alt="Babel Liquidity Setup screenshot" 
-            width={1280} height={720}
-            className="w-full h-auto rounded-lg" 
-          />
-        </div>
 
         <p className="text-gray-300">
           This provides a Babel Fee bank box, which anyone can use to trade the digital asset for <code className="bg-neutral-700 px-1 py-0.5 rounded">$ERG</code> to pay for transactions. Building the transaction is handled within a wallet that supports Babel Fees.
@@ -92,17 +83,9 @@ export default function BabelFeesHowToPage() {
       <div className="bg-purple-400/10 border border-purple-400/20 rounded-xl p-6">
         <h2 className="text-2xl font-bold mb-4 text-purple-400">Using Babel Fee Bank Boxes</h2>
         <p className="text-gray-300 mb-4">
-          Using Babel Fee Boxes is simple. Nautilus, for example, allows you to pick a token to pay a fee based on what is in your wallet, and it selects the best rate from the Babel Fee bank boxes available on the blockchain. In the case below, the token SigUSD is being used to swap for the necessary amount of <code className="bg-neutral-700 px-1 py-0.5 rounded">$ERG</code> to pay for the transaction. The process of choosing to pay with Babel fees is as simple as selecting the native asset from a pull-down list.
+          Using Babel Fee Boxes is simple. Nautilus, for example, allows you to pick a token to pay a fee based on what is in your wallet, and it selects the best rate from the Babel Fee bank boxes available on the blockchain. For example, SigUSD can be used to swap for the necessary amount of <code className="bg-neutral-700 px-1 py-0.5 rounded">$ERG</code> to pay for the transaction. The process of choosing to pay with Babel fees is as simple as selecting the native asset from a pull-down list.
         </p>
 
-        <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4 mb-4">
-          <Image 
-            src="https://storage.googleapis.com/ergo-cms-media/babel_nautilius_1_0203d2c22a/babel_nautilius_1_0203d2c22a.png" 
-            alt="Babel Fees in Nautilus Wallet screenshot" 
-            width={1280} height={720}
-            className="w-full h-auto rounded-lg" 
-          />
-        </div>
       </div>
 
       {/* Conclusion */}

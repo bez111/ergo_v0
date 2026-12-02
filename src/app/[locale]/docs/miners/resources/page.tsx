@@ -1,5 +1,6 @@
 
 /* eslint-disable react/no-unescaped-entities */
+import { maximumSupplyErg } from "@/lib/protocol-facts"
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
@@ -303,7 +304,7 @@ export default function MinersResourcesPage() {
           <div className="grid md:grid-cols-3 gap-4 mb-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
               <h4 className="font-semibold text-blue-400 mb-2">Total Supply</h4>
-              <p className="text-2xl font-bold text-white mb-1">97,739,925</p>
+              <p className="text-2xl font-bold text-white mb-1">{maximumSupplyErg}</p>
               <p className="text-sm text-gray-300">ERG tokens (fixed supply)</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">

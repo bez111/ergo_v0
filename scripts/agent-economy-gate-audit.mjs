@@ -391,7 +391,7 @@ for (const required of [
   "'/agent-economy/launch-kit'",
   "'/agent-economy/proofs'",
   "'/agent-economy/roadmap'",
-  "'/agent-economy/metrics'",
+  "'/ergo-watch'",
   "'/agent-economy/trust'",
   "'/agent-economy/review-pack'",
   "'/agent-economy/wallet-agent'",
@@ -406,6 +406,7 @@ for (const required of [
 ]) {
   assert(sitemapPagesSource.includes(required), `sitemap-pages is missing: ${required}`)
 }
+assert(!sitemapPagesSource.includes("'/agent-economy/metrics'"), "sitemap must list the /ergo-watch canonical, not its metrics redirect")
 
 for (const required of [
   "pageUrl: '/agent-economy/start'",
@@ -559,7 +560,7 @@ assert(
 )
 assert(
     releaseWatchlist.watch_targets?.some((target) => target.id === "mcp-health") &&
-    releaseWatchlist.watch_targets?.some((target) => target.id === "sage-full-receipt") &&
+    releaseWatchlist.watch_targets?.some((target) => target.id === "sage-full-receipt" && target.expect_json?.["summary.conformance_receipt_resolved"] === true) &&
     releaseWatchlist.watch_targets?.some((target) => target.id === "agent-start") &&
     releaseWatchlist.watch_targets?.some((target) => target.id === "agent-proof-explorer") &&
     releaseWatchlist.watch_targets?.some((target) => target.id === "agent-roadmap") &&
@@ -699,7 +700,7 @@ assert(
     agentEconomyDiscovery.surfaces?.dev_services_api === "https://www.ergoblockchain.org/api/dev/services" &&
     agentEconomyDiscovery.surfaces?.dev_tools_api === "https://www.ergoblockchain.org/api/dev/tools" &&
     agentEconomyDiscovery.surfaces?.openapi === "https://www.ergoblockchain.org/agent-economy/openapi.v0.json" &&
-    agentEconomyDiscovery.sage?.latest_full_receipt?.includes("/api/sage/receipt/") &&
+    (agentEconomyDiscovery.sage?.latest_full_receipt ?? agentEconomyDiscovery.sage?.archived_receipt)?.includes("/api/sage/receipt/") &&
     agentEconomyDiscovery.mcp?.streamable_http === "https://mcp.ergoblockchain.org/mcp",
   "agent economy discovery descriptor must link discovery API, roadmap API, launch kit API, dev tools APIs, proof API, latest receipt, and MCP endpoint",
 )
@@ -744,10 +745,12 @@ assert(
 )
 const accordProviderDescriptor = readJson("public/.well-known/accord")
 assert(
-  accordProviderDescriptor.status === "conformance_l1_signed_testnet" &&
+  accordProviderDescriptor.status === "awaiting_current_signed_testnet_evidence" &&
     accordProviderDescriptor.posture?.mainnet_ready === false &&
-    accordProviderDescriptor.evidence?.conformance?.level === "L1" &&
-    accordProviderDescriptor.evidence?.conformance?.status === "passed",
+    accordProviderDescriptor.evidence?.conformance?.historical_level === "L1" &&
+    accordProviderDescriptor.evidence?.conformance?.historical_status === "passed" &&
+    accordProviderDescriptor.evidence?.conformance?.level === null &&
+    accordProviderDescriptor.evidence?.latest_full_receipt_id === null,
   "Sage Accord provider descriptor must point to signed testnet L1 evidence without opening mainnet",
 )
 const agentEconomyOpenApi = readJson("public/agent-economy/openapi.v0.json")
@@ -998,12 +1001,10 @@ assert(
 )
 
 const completed = [
-  "post-blob-full-receipt",
-  "accord-conformance-signed",
   "signer-ops-runbook",
   "mcp-dns",
 ]
-const pending = ["exact-contract-identity", "external-audit-manifests"]
+const pending = ["post-blob-full-receipt", "accord-conformance-signed", "exact-contract-identity", "external-audit-manifests"]
 
 for (const id of completed) {
   assert(blockerState(gateSource, id) === "open", `${id} should be completed/open`)
@@ -1085,6 +1086,6 @@ if (failures.length > 0) {
 }
 
 console.log("agent economy gate audit clean")
-console.log("completed = 4")
-console.log("pending = 2")
+console.log(`completed = ${completed.length}`)
+console.log(`pending = ${pending.length}`)
 console.log("mainnet_ready = false")

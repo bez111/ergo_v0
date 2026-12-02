@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 import { siteConfig } from "@/config/site-config"
 import { faqData, getFAQByLevel, beginnerCategories, technicalCategories } from "@/data/faq"
@@ -10,38 +11,34 @@ export const revalidate = 86400
 
 const PATH = "/faq"
 
-// SEO Configuration
-const SEO = {
-  title: "Ergo FAQ — Answers to 50+ Common Questions | Ergo",
-  description: "50+ answered questions about Ergo blockchain. Wallets, mining, DeFi, privacy, eUTXO, ErgoScript — find what you need in seconds.",
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "faq" })
+  const title = t("title")
+  const description = t("subtitle")
   const url = getCanonicalUrl(PATH, locale)
   return {
-    title: SEO.title,
-    description: SEO.description,
+    title,
+    description,
     alternates: getAlternates(PATH, locale),
     openGraph: {
       type: "website",
       url,
       siteName: "Ergo",
-      title: "Ergo FAQ — Answers to 50+ Common Questions",
-      description: "50+ answered questions about Ergo blockchain. Wallets, mining, DeFi, privacy — find what you need in seconds.",
+      title,
+      description,
       images: [{ url: `${siteConfig.siteUrl}/og/faq.jpg`, width: 1200, height: 630 }],
       locale: getOgLocale(locale),
     },
     twitter: {
       card: "summary_large_image",
-      title: "Ergo FAQ — Answers to 50+ Common Questions",
-      description: "50+ answered questions about Ergo. Wallets, mining, DeFi, privacy — find answers in seconds.",
+      title,
+      description,
       images: [`${siteConfig.siteUrl}/og/faq.jpg`],
       creator: siteConfig.twitterHandle,
       site: siteConfig.twitterHandle
     },
     robots: { index: true, follow: true },
-    other: { "og:locale": "en_US" },
   }
 }
 

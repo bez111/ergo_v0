@@ -1,5 +1,3 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
 import React from "react";
@@ -23,9 +21,14 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
-export default function OraclesPage() {
+export default async function OraclesPage({ searchParams }: {
+  searchParams: Promise<{ tab?: string | string[] }>
+}) {
+  const { tab } = await searchParams;
+  const initialTab = typeof tab === "string" && ["oracle-pools-v2", "mixicles", "comparison"].includes(tab) ? tab : "overview";
+
   return (
-    <Tabs defaultValue="overview" className="w-full">
+    <Tabs key={initialTab} defaultValue={initialTab} className="w-full">
       <TabsList className="grid w-full grid-cols-4 mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Info className="w-4 h-4" /> Overview

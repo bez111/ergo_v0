@@ -1,376 +1,303 @@
 #!/usr/bin/env node
-/* eslint-disable @typescript-eslint/no-require-imports, @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-require-imports */
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { setTimeout: delay } = require('node:timers/promises');
+const config = require('../lokalise.config');
 
-/**
- * Lokalise CLI Helper
- * Principal Localization Architect Implementation
- */
-
-const { execSync } = require('child_process');
-const fs = require('fs');
-const path = require('path');
-
-// Configuration
-const config = {
-  projectId: process.env.LOKALISE_PROJECT_ID,
-  apiToken: process.env.LOKALISE_API_TOKEN,
-  messagesDir: './messages',
-  backupDir: './messages/backup'
-};
-
-// Colors for console output
-const colors = {
-  reset: '\x1b[0m',
-  bright: '\x1b[1m',
-  red: '\x1b[31m',
-  green: '\x1b[32m',
-  yellow: '\x1b[33m',
-  blue: '\x1b[34m',
-  magenta: '\x1b[35m',
-  cyan: '\x1b[36m'
-};
-
-function log(message, color = 'reset') {
-  console.log(`${colors[color]}${message}${colors.reset}`);
+const root = path.resolve(__dirname, '..');
+const messages = path.join(root, 'messages');
+// Documentation is maintained in English. Navigation labels pointing to it are part of the UI.
+const documentationRoots = new Set(['docs', 'docsMenu', 'docsResources']);
+function sourceCatalog(catalog = messages) {
+  const entries = fs.readdirSync(path.join(catalog, 'en'), { withFileTypes: true });
+  return new Map(entries.filter(entry => entry.isFile() && entry.name.endsWith('.json') && !/^docs(?:-|\.json$)/i.test(entry.name))
+    .map(entry => entry.name).sort().map(filename => {
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/.test(filename) || filename === 'en.json') {
+        throw Error('Unsupported namespace filename: ' + filename);
+      }
+      const data = readJson(path.join(catalog, 'en', filename));
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('Invalid source catalog: ' + filename);
+      return [filename, Object.fromEntries(Object.entries(data).filter(([key]) => !documentationRoots.has(key)))];
+    }).filter(([, data]) => Object.keys(data).length));
 }
-
-function error(message) {
-  log(`❌ ${message}`, 'red');
+function catalogLocales(catalog) {
+  return fs.readdirSync(catalog, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
 }
-
-function success(message) {
-  log(`✅ ${message}`, 'green');
+const localeAliases = { ko: 'ko-kr', 'zh-hans': 'zh-cn', 'zh-hant': 'zh-tw' };
+function websiteLocale(iso) {
+  const code = iso.replaceAll('_', '-').toLowerCase();
+  return localeAliases[code] || code;
 }
+const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
-function info(message) {
-  log(`ℹ️  ${message}`, 'blue');
-}
-
-function warning(message) {
-  log(`⚠️  ${message}`, 'yellow');
-}
-
-// Check if Lokalise CLI is installed
-function checkLokaliseInstalled() {
-  try {
-    execSync('lokalise2 --version', { stdio: 'pipe' });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-// Install Lokalise CLI
-function installLokalise() {
-  info('Installing Lokalise CLI...');
-  try {
-    execSync('curl -sfL https://raw.githubusercontent.com/lokalise/lokalise-cli-2-go/master/install.sh | sh', { stdio: 'inherit' });
-    execSync('sudo mv ./bin/lokalise2 /usr/local/bin/lokalise2', { stdio: 'inherit' });
-    success('Lokalise CLI installed successfully');
-  } catch (err) {
-    error('Failed to install Lokalise CLI');
-    process.exit(1);
-  }
-}
-
-// Validate configuration
-function validateConfig() {
-  if (!config.projectId) {
-    error('LOKALISE_PROJECT_ID environment variable is required');
-    process.exit(1);
-  }
-  
-  if (!config.apiToken) {
-    error('LOKALISE_API_TOKEN environment variable is required');
-    process.exit(1);
-  }
-}
-
-// Create backup
-function createBackup() {
-  info('Creating backup...');
-  
-  if (!fs.existsSync(config.backupDir)) {
-    fs.mkdirSync(config.backupDir, { recursive: true });
-  }
-  
-  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const backupSubDir = path.join(config.backupDir, timestamp);
-  fs.mkdirSync(backupSubDir, { recursive: true });
-  
-  const files = fs.readdirSync(config.messagesDir)
-    .filter(file => file.endsWith('.json') && file !== 'backup');
-  
-  files.forEach(file => {
-    const src = path.join(config.messagesDir, file);
-    const dest = path.join(backupSubDir, file);
-    fs.copyFileSync(src, dest);
+async function request(endpoint, body) {
+  const { LOKALISE_PROJECT_ID: projectId, LOKALISE_API_TOKEN: token } = process.env;
+  if (!projectId || !token) throw Error('Set LOKALISE_PROJECT_ID and LOKALISE_API_TOKEN for remote commands.');
+  const response = await fetch('https://api.lokalise.com/api2/projects/' + encodeURIComponent(projectId) + endpoint, {
+    method: body ? 'POST' : 'GET', redirect: 'error', signal: AbortSignal.timeout(60_000),
+    headers: { 'X-Api-Token': token, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
   });
-  
-  success(`Backup created: ${backupSubDir}`);
-  return backupSubDir;
+  if (!response.ok) throw Error(`Lokalise ${endpoint}: HTTP ${response.status}`);
+  return response.json();
 }
 
-// Upload source file to Lokalise
-function uploadSource() {
-  info('Uploading source file to Lokalise...');
-  
-  const sourceFile = path.join(config.messagesDir, 'en.json');
-  
-  if (!fs.existsSync(sourceFile)) {
-    error('Source file messages/en.json not found');
-    process.exit(1);
+async function waitForProcess(id) {
+  if (!id) throw Error('Lokalise did not return a process ID.');
+  const deadline = Date.now() + 15 * 60_000;
+  while (Date.now() < deadline) {
+    const { process: job } = await request('/processes/' + encodeURIComponent(id));
+    if (job.status === 'finished') return job.details;
+    if (['failed', 'cancelled'].includes(job.status)) throw Error(`Lokalise process ${id}: ${job.status}`);
+    await delay(3000);
   }
-  
-  // Validate JSON
-  try {
-    JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
-  } catch (err) {
-    error(`Invalid JSON in source file: ${err.message}`);
-    process.exit(1);
-  }
-  
-  const command = [
-    'lokalise2 file upload',
-    `--project-id=${config.projectId}`,
-    `--token=${config.apiToken}`,
-    `--file=${sourceFile}`,
-    '--lang-iso=en',
-    '--replace-modified=true',
-    '--tag-inserted-keys=true',
-    '--tag-updated-keys=true',
-    '--apply-tm=true',
-    '--poll=true',
-    '--poll-timeout=120s'
-  ].join(' ');
-  
-  try {
-    execSync(command, { stdio: 'inherit' });
-    success('Source file uploaded successfully');
-  } catch (err) {
-    error('Failed to upload source file');
-    process.exit(1);
+  throw Error('Timed out waiting for Lokalise process ' + id);
+}
+
+// A reviewed-only export can omit individual array items. Named indexes keep the
+// original position intact when Lokalise serializes a partial JSON object.
+function stringsForUpload(node) {
+  if (typeof node === 'string') return node;
+  if (!node || typeof node !== 'object') return undefined;
+  return Object.fromEntries(Object.entries(node).map(([key, value]) =>
+    [Array.isArray(node) ? '@' + key : key, stringsForUpload(value)]
+  ).filter(([, value]) => value !== undefined));
+}
+
+async function uploadFile(filename, source, options) {
+  const data = Buffer.from(JSON.stringify(stringsForUpload(source))).toString('base64');
+  const result = await request('/files/upload', { ...config.upload, ...options, filename, data });
+  await waitForProcess(result.process?.process_id);
+  console.log('Uploaded', filename, 'for', options.lang_iso);
+}
+
+async function upload() {
+  for (const [filename, source] of sourceCatalog()) {
+    await uploadFile(filename, source, { lang_iso: 'en' });
   }
 }
 
-// Download translations from Lokalise
-function downloadTranslations() {
-  info('Downloading translations from Lokalise...');
-  
-  createBackup();
-  
-  const command = [
-    'lokalise2 file download',
-    `--project-id=${config.projectId}`,
-    `--token=${config.apiToken}`,
-    '--format=json',
-    '--original-filenames=false',
-    '--bundle-structure=%LANG_ISO%.json',
-    `--dest=${config.messagesDir}/`,
-    '--export-empty-as=skip',
-    '--export-sort=first_added',
-    '--filter-data=reviewed'
-  ].join(' ');
-  
-  try {
-    execSync(command, { stdio: 'inherit' });
-    success('Translations downloaded successfully');
-    
-    // Validate downloaded files
-    validateDownloadedFiles();
-  } catch (err) {
-    error('Failed to download translations');
-    process.exit(1);
+async function checkProject() {
+  const project = await request('');
+  if (project.project_id !== process.env.LOKALISE_PROJECT_ID.split(':')[0] || project.base_language_iso !== 'en') {
+    throw Error('Configured Lokalise project does not identify itself as the selected English-source project.');
   }
 }
 
-// Validate downloaded files
-function validateDownloadedFiles() {
-  info('Validating downloaded files...');
-  
-  const files = fs.readdirSync(config.messagesDir)
-    .filter(file => file.endsWith('.json') && file !== 'backup');
-  
-  let hasErrors = false;
-  
-  files.forEach(file => {
-    const filePath = path.join(config.messagesDir, file);
-    try {
-      JSON.parse(fs.readFileSync(filePath, 'utf8'));
-      success(`${file} is valid`);
-    } catch (err) {
-      error(`${file} is invalid: ${err.message}`);
-      hasErrors = true;
+async function projectLanguages() {
+  const codes = [];
+  for (let page = 1; ; page++) {
+    const { languages } = await request('/languages?limit=500&page=' + page);
+    for (const language of languages) codes.push(language.lang_iso);
+    if (languages.length < 500) return codes;
+  }
+}
+
+async function seedTools(dryRun = false) {
+  const filename = 'developer-tools.json';
+  // Upload the base language first, so every target maps to the same namespaced keys.
+  const locales = ['en', ...catalogLocales(messages).filter(locale => locale !== 'en').sort()];
+  const catalogs = locales.map(locale => {
+    const { developerTools } = readJson(path.join(messages, locale, filename));
+    if (!developerTools || !Object.keys(developerTools).length) throw Error('Empty developer tools catalog: ' + locale);
+    return { locale, source: { developerTools } };
+  });
+  if (dryRun && (!process.env.LOKALISE_PROJECT_ID || !process.env.LOKALISE_API_TOKEN)) {
+    console.log('Offline seed plan for', filename, 'in', locales.join(', '));
+    return;
+  }
+
+  await checkProject();
+  const languages = await projectLanguages();
+  // Resolve every target before creating the first import job. A project may use custom ISO codes.
+  const uploads = catalogs.map(({ locale, source }) => {
+    const candidates = languages.filter(iso => websiteLocale(iso) === locale);
+    if (candidates.length !== 1) throw Error('Expected one Lokalise language for ' + locale + ', found ' + candidates.length);
+    return { lang_iso: candidates[0], source };
+  });
+  if (dryRun) {
+    console.log('Seed targets verified for', filename, ':', uploads.map(upload => upload.lang_iso).join(', '));
+    return;
+  }
+  for (const { lang_iso, source } of uploads) {
+    await uploadFile(filename, source, { lang_iso, skip_detect_lang_iso: true, replace_modified: false });
+  }
+}
+
+function setCatalogValue(target, key, value) {
+  if (value !== undefined) Object.defineProperty(target, key, {
+    value, enumerable: true, writable: true, configurable: true,
+  });
+}
+
+function applyReviewed(source, target, patch, location, legacy = false) {
+  if (typeof source === 'string') {
+    if (patch === undefined) return target;
+    if (typeof patch !== 'string') throw Error('Expected reviewed text at ' + location);
+    return patch.trim() ? patch : target;
+  }
+  if (!source || typeof source !== 'object') return target === undefined ? source : target;
+  const array = Array.isArray(source);
+  // Legacy partial arrays have no indexes. A namespaced export can restore them safely.
+  if (array && legacy) return target;
+  if (patch !== undefined && (!patch || typeof patch !== 'object' || Array.isArray(patch))) {
+    throw Error('Invalid reviewed object at ' + location);
+  }
+  if (array && patch && Object.keys(patch).some(key => !/^@(0|[1-9][0-9]*)$/.test(key))) {
+    throw Error('Invalid array index at ' + location);
+  }
+  const result = target ?? (array ? [] : {});
+  // Keep existing untranslated strings. Recreate non-text metadata when a node is new.
+  for (const [key, child] of Object.entries(source)) {
+    const exportedKey = array ? '@' + key : key;
+    const value = patch && Object.hasOwn(patch, exportedKey) ? patch[exportedKey] : undefined;
+    const hasLocal = Object.hasOwn(result, key);
+    if (value === undefined && hasLocal) continue;
+    const next = applyReviewed(child, hasLocal ? result[key] : undefined, value, location + '/' + key, legacy);
+    setCatalogValue(result, key, next);
+  }
+  return result;
+}
+
+function unzip(args) {
+  return execFileSync('unzip', args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+}
+
+function importBundle(archive, catalog = messages, originalContents = new Map()) {
+  const sources = sourceCatalog(catalog);
+  const locales = catalogLocales(catalog);
+  const owners = new Map();
+  for (const [file, data] of sources) {
+    for (const key of Object.keys(data)) owners.set(key, owners.has(key) ? null : file);
+  }
+  const pending = new Map();
+  const seen = new Set();
+  const entries = unzip(['-Z1', path.resolve(archive)]).trimEnd().split(/\r?\n/);
+  // Import the old monolithic export first. A reviewed namespace always takes priority.
+  entries.sort((a, b) => Number(b.endsWith('/en.json')) - Number(a.endsWith('/en.json')));
+  for (const entry of entries) {
+    const match = /^([a-zA-Z_-]+)\/([A-Za-z0-9][A-Za-z0-9._-]*\.json)$/.exec(entry);
+    if (!match) continue;
+    const filename = match[2];
+    const legacy = filename === 'en.json';
+    if (!legacy && !sources.has(filename)) continue;
+    const locale = websiteLocale(match[1]);
+    if (locale === 'en' || !locales.includes(locale)) continue;
+    const id = locale + '/' + filename;
+    if (seen.has(id)) throw Error('Duplicate locale/namespace in export: ' + id);
+    seen.add(id);
+    const patch = JSON.parse(unzip(['-p', path.resolve(archive), entry]));
+    if (!patch || typeof patch !== 'object' || Array.isArray(patch)) throw Error('Invalid JSON catalog: ' + entry);
+    for (const [key, translation] of Object.entries(patch)) {
+      const owner = legacy ? owners.get(key) : filename;
+      if (!owner || !Object.hasOwn(sources.get(owner), key)) continue;
+      const file = path.join(catalog, locale, owner);
+      if (!pending.has(file)) pending.set(file, fs.existsSync(file) ? readJson(file) : {});
+      const target = pending.get(file);
+      const source = sources.get(owner)[key];
+      const next = applyReviewed(source, Object.hasOwn(target, key) ? target[key] : undefined, translation, entry + '/' + key, legacy);
+      setCatalogValue(target, key, next);
     }
-  });
-  
-  if (hasErrors) {
-    error('Some files are invalid. Please check the errors above.');
-    process.exit(1);
   }
-  
-  success('All downloaded files are valid');
+  if (!seen.size) throw Error('Export contains no reviewed locale/namespace files. Check uploaded filenames and review coverage.');
+  const changed = [];
+  for (const [file, target] of pending) {
+    const data = applyReviewed(sources.get(path.basename(file)), target, undefined, file);
+    const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+    if (before !== null && JSON.stringify(JSON.parse(before)) === JSON.stringify(data)) continue;
+    const relative = path.relative(catalog, file);
+    originalContents.set(relative, before);
+    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+    changed.push(relative);
+  }
+  console.log(`Reviewed export: ${seen.size} matching files, ${changed.length} changed.`);
+  return changed;
 }
 
-// Show project status
-function showStatus() {
-  info('Fetching project status...');
-  
-  const command = [
-    'lokalise2 project retrieve',
-    `--project-id=${config.projectId}`,
-    `--token=${config.apiToken}`
-  ].join(' ');
-  
+async function download() {
+  const sourceFiles = [...sourceCatalog().keys()];
+  const { process_id: id } = await request('/files/async-download', { ...config.download, filter_filenames: [...sourceFiles, 'en.json'] });
+  const { download_url: signedUrl } = await waitForProcess(id);
+  if (!signedUrl || new URL(signedUrl).protocol !== 'https:') throw Error('Invalid export URL.');
+  // Signed storage URLs do not receive the Lokalise token.
+  const response = await fetch(signedUrl, { signal: AbortSignal.timeout(120_000) });
+  if (!response.ok) throw Error('Downloading export: HTTP ' + response.status);
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'ergo-lokalise-'));
   try {
-    execSync(command, { stdio: 'inherit' });
-  } catch (err) {
-    error('Failed to fetch project status');
-    process.exit(1);
+    const archive = path.join(scratch, 'translations.zip');
+    fs.writeFileSync(archive, Buffer.from(await response.arrayBuffer()));
+    const staged = path.join(scratch, 'messages');
+    fs.cpSync(messages, staged, { recursive: true });
+    fs.symlinkSync(path.join(root, 'src'), path.join(scratch, 'src'), 'dir');
+    const originalContents = new Map();
+    const changed = importBundle(archive, staged, originalContents);
+    execFileSync(process.execPath, [path.join(root, 'scripts/localization-audit.mjs')], { cwd: scratch, stdio: 'inherit' });
+    for (const file of changed) {
+      const destination = path.join(messages, file);
+      const current = fs.existsSync(destination) ? fs.readFileSync(destination, 'utf8') : null;
+      if (current !== originalContents.get(file)) throw Error('A local translation changed during import; retry: ' + file);
+    }
+    for (const file of changed) {
+      const destination = path.join(messages, file);
+      const tmp = destination + '.lokalise-' + process.pid;
+      fs.copyFileSync(path.join(staged, file), tmp, fs.constants.COPYFILE_EXCL);
+      fs.renameSync(tmp, destination);
+    }
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
   }
 }
 
-// Show available languages
-function showLanguages() {
-  info('Fetching available languages...');
-  
-  const command = [
-    'lokalise2 language list',
-    `--project-id=${config.projectId}`,
-    `--token=${config.apiToken}`
-  ].join(' ');
-  
-  try {
-    execSync(command, { stdio: 'inherit' });
-  } catch (err) {
-    error('Failed to fetch languages');
-    process.exit(1);
-  }
-}
-
-// Run quality check
-function runQualityCheck() {
-  info('Running quality check...');
-  
-  // Run local analysis
-  try {
-    execSync('node scripts/analyze-i18n.js', { stdio: 'inherit' });
-  } catch (err) {
-    warning('Local analysis failed, continuing with Lokalise QA...');
-  }
-  
-  // Run Lokalise QA
-  const command = [
-    'lokalise2 task list',
-    `--project-id=${config.projectId}`,
-    `--token=${config.apiToken}`,
-    '--filter-statuses=queued,in_progress'
-  ].join(' ');
-  
-  try {
-    execSync(command, { stdio: 'inherit' });
-  } catch (err) {
-    error('Failed to fetch QA tasks');
-    process.exit(1);
-  }
-}
-
-// Show help
-function showHelp() {
-  log('\n🌍 Lokalise CLI Helper', 'cyan');
-  log('Principal Localization Architect Implementation\n', 'bright');
-  
-  log('Usage:', 'yellow');
-  log('  node scripts/lokalise-cli.js <command>\n');
-  
-  log('Commands:', 'yellow');
-  log('  upload     Upload source file (en.json) to Lokalise');
-  log('  download   Download all translations from Lokalise');
-  log('  sync       Upload source and download translations');
-  log('  status     Show project status');
-  log('  languages  Show available languages');
-  log('  qa         Run quality assurance check');
-  log('  install    Install Lokalise CLI');
-  log('  help       Show this help message\n');
-  
-  log('Environment Variables:', 'yellow');
-  log('  LOKALISE_PROJECT_ID    Your Lokalise project ID');
-  log('  LOKALISE_API_TOKEN     Your Lokalise API token\n');
-  
-  log('Examples:', 'yellow');
-  log('  node scripts/lokalise-cli.js upload');
-  log('  node scripts/lokalise-cli.js download');
-  log('  node scripts/lokalise-cli.js sync');
-}
-
-// Main function
-function main() {
-  const command = process.argv[2];
-  
-  if (!command || command === 'help') {
-    showHelp();
+async function status(dryRun = false) {
+  const files = [...sourceCatalog().keys()];
+  const locales = catalogLocales(messages);
+  console.log(`English UI sources: ${files.length} files. Website locales: ${locales.length}.`);
+  const missing = ['LOKALISE_PROJECT_ID', 'LOKALISE_API_TOKEN'].filter(name => !process.env[name]);
+  if (missing.length) {
+    const reason = 'Missing ' + missing.join(', ') + '.';
+    if (!dryRun) throw Error(reason);
+    console.log('Offline plan only. ' + reason);
     return;
   }
-  
-  if (command === 'install') {
-    installLokalise();
-    return;
+  await checkProject();
+  const remote = new Set();
+  for (let page = 1; ; page++) {
+    const { files: rows } = await request('/files?limit=100&page=' + page);
+    if (!Array.isArray(rows)) throw Error('Invalid file listing in Lokalise response.');
+    for (const row of rows) remote.add(row.filename);
+    if (rows.length < 100) break;
   }
-  
-  // Check if Lokalise CLI is installed
-  if (!checkLokaliseInstalled()) {
-    error('Lokalise CLI is not installed. Run: node scripts/lokalise-cli.js install');
-    process.exit(1);
+  const available = new Set((await projectLanguages()).map(websiteLocale));
+  const missingFiles = files.filter(file => !remote.has(file));
+  const missingLocales = locales.filter(code => !available.has(code));
+  console.log(`Live access verified. Source files present: ${files.length - missingFiles.length}/${files.length}. Supported languages: ${locales.length - missingLocales.length}/${locales.length}.`);
+  if (missingFiles.length) console.log('New source filenames for the next upload:', missingFiles.join(', '));
+  if (missingLocales.length) console.log('Languages absent from the remote project:', missingLocales.join(', '));
+}
+
+async function main(command, flags = []) {
+  if (flags.length) {
+    if (flags.length === 1 && flags[0] === '--dry-run') {
+      if (command === 'seed-tools') return seedTools(true);
+      if (['upload', 'download', 'sync'].includes(command)) return status(true);
+    }
+    throw Error('Unsupported arguments: ' + flags.join(' '));
   }
-  
-  // Validate configuration
-  validateConfig();
-  
   switch (command) {
-    case 'upload':
-      uploadSource();
-      break;
-      
-    case 'download':
-      downloadTranslations();
-      break;
-      
-    case 'sync':
-      uploadSource();
-      setTimeout(() => {
-        info('Waiting 30 seconds for processing...');
-        downloadTranslations();
-      }, 30000);
-      break;
-      
-    case 'status':
-      showStatus();
-      break;
-      
-    case 'languages':
-      showLanguages();
-      break;
-      
-    case 'qa':
-      runQualityCheck();
-      break;
-      
-    default:
-      error(`Unknown command: ${command}`);
-      showHelp();
-      process.exit(1);
+    case 'seed-tools': return seedTools();
+    case 'upload': return upload();
+    case 'download': return download();
+    case 'sync': await upload(); return download();
+    case 'status': return status();
+    case 'languages': return console.log((await projectLanguages()).join(', '));
+    case 'qa': return execFileSync(process.execPath, ['scripts/localization-audit.mjs'], { cwd: root, stdio: 'inherit' });
+    case 'install': unzip(['-v']); return console.log('Ready. The sync uses Node fetch and system unzip.');
+    case undefined: case 'help': return console.log('Usage: node scripts/lokalise-cli.js upload|download|sync|seed-tools [--dry-run], status|languages|qa|install');
+    default: throw Error('Unknown command: ' + command);
   }
 }
-
-// Run if called directly
-if (require.main === module) {
-  main();
-}
-
-module.exports = {
-  uploadSource,
-  downloadTranslations,
-  showStatus,
-  showLanguages,
-  runQualityCheck
-}; 
+if (require.main === module) main(process.argv[2], process.argv.slice(3)).catch(error => { console.error(error.message); process.exitCode = 1; });
+module.exports = { stringsForUpload, applyReviewed, importBundle, sourceCatalog, main };

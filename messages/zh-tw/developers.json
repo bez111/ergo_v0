@@ -5,37 +5,37 @@
       "developers": "開發者"
     },
     "seo": {
-      "title": "Ergo 開發者 — ErgoScript、SDKs、eUTXO 模式與 API | 在 Ergo 上開發",
-      "description": "在 Ergo 上開發安全的 dApp。學習 ErgoScript，探索 eUTXO 模式，存取 SDKs（Fleet、AppKit、sigma-rust）。可預測的費用和可選隱私，採用 Sigma 協議。",
+      "title": "開發自主工作清算系統：ErgoScript、收據與 eUTXO 模式｜Ergo 開發者",
+      "description": "運用 Fleet SDK、ErgoScript 述詞、可程式化信用、收據套件和錢包政策，在 Ergo 上打造自主工作結算系統。可以在測試網上驗證證明流程，主網上線須經稽核。",
       "keywords": [
         "Ergo 開發者",
         "ErgoScript",
         "eUTXO",
-        "智能合約",
+        "智慧合約",
         "在 Ergo 上開發",
         "Ergo SDK",
         "Fleet SDK",
+        "ergo-agent-pay",
+        "自主工作結算",
+        "代理人結算收據",
+        "代理人支付",
+        "AI 代理人區塊鏈",
+        "自主代理人區塊鏈",
+        "機器間支付",
+        "自主代理人 SDK",
+        "驗收述詞",
+        "Babel Fees",
+        "可程式化信用",
+        "機器間結算",
         "sigma-rust",
         "AppKit",
         "區塊鏈開發",
         "Sigma 協議",
         "Ergo API",
-        "dApp 開發",
-        "Ergo 模式",
-        "Ergo 操作手冊",
-        "DeFi 開發",
-        "Ergo 補助金",
-        "ErgoScript 教程",
-        "Sigma protocols",
-        "Ergo API",
-        "dApp development",
-        "agentic blockchain",
-        "Ergo grants",
-        "ErgoScript tutorial",
-        "dApp development",
-        "autonomous work clearing",
-        "Ergo grants",
-        "ErgoScript tutorial"
+        "去中心化應用程式開發",
+        "自主工作清算",
+        "Ergo 開發補助",
+        "ErgoScript 教學"
       ]
     },
     "schema": {
@@ -211,7 +211,7 @@
         },
         {
           "slug": "babel-fees",
-          "title": "Babel Fees",
+          "title": "Babel 手續費",
           "description": "使用任何代幣支付費用"
         },
         {
@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "網路快照",
+      "recorded": "資料記錄日期",
       "title": "即時網路",
       "titleHighlight": "健康狀況",
       "subtitle": "穩定的基礎層 = 可靠的智能合約",
@@ -411,24 +413,24 @@
       "description": "獲取有關新 SDKs、ErgoScript 功能和生態系統發展的通知。"
     },
     "agentEconomy": {
-      "badge": "Agent Economy",
-      "title": "Building for autonomous agents?",
-      "description": "Ergo is a strong reference settlement rail for programmable credit, acceptance predicates, and verifiable reserve-style flows — the layer agents need beyond basic payments.",
+      "badge": "代理人經濟",
+      "title": "正在為自主代理人開發應用程式嗎？",
+      "description": "Ergo 提供結算參考架構，支援可程式化信用、驗收條件與可驗證的準備金運作流程，讓代理人能從事基本支付以外的經濟活動。",
       "items": [
         {
-          "title": "Agent Economy",
-          "description": "Why Ergo is the base layer for autonomous economic agents: credit, notes, programmable trust.",
-          "tag": "Overview"
+          "title": "代理人經濟",
+          "description": "瞭解信用、Note 與可程式化信任如何讓 Ergo 成為自主經濟代理人的基礎層。",
+          "tag": "概覽"
         },
         {
-          "title": "Agent Payments",
-          "description": "Technical architecture: Reserve · Note · Tracker · Predicate — with Fleet SDK code examples.",
-          "tag": "Architecture"
+          "title": "代理人支付",
+          "description": "搭配 Fleet SDK 程式碼範例，瞭解 Reserve、Note、Tracker 和 Predicate 的技術架構。",
+          "tag": "架構"
         },
         {
-          "title": "Testnet Demos",
-          "description": "Reference flows on Ergo testnet: API call payment, credit system, community reserve.",
-          "tag": "Testnet"
+          "title": "測試網示範",
+          "description": "查看 Ergo 測試網上的參考流程：API 呼叫付費、信用系統與社群準備金。",
+          "tag": "測試網"
         }
       ]
     }

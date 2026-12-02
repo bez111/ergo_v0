@@ -5,37 +5,37 @@
       "developers": "Développeurs"
     },
     "seo": {
-      "title": "Développeurs Ergo — ErgoScript, SDKs, Modèles eUTXO & API | Construire sur Ergo",
-      "description": "Construisez des dApps sécurisées sur Ergo. Apprenez ErgoScript, explorez les modèles eUTXO, accédez aux SDKs (Fleet, AppKit, sigma-rust). Coûts prévisibles et confidentialité optionnelle avec les protocoles Sigma.",
+      "title": "Compensation du travail autonome avec ErgoScript, reçus et modèles eUTXO – Développeurs Ergo",
+      "description": "Développez le règlement du travail autonome sur Ergo avec le SDK Fleet, les prédicats ErgoScript, le crédit programmable, les dossiers de reçus et les règles du portefeuille. Vérifiez les preuves sur le réseau de test. Le passage au réseau principal est soumis à un audit.",
       "keywords": [
         "développeurs Ergo",
         "ErgoScript",
         "eUTXO",
         "contrats intelligents",
-        "construire sur Ergo",
-        "SDK Ergo",
+        "développer sur Ergo",
+        "Ergo SDK",
         "Fleet SDK",
+        "ergo-agent-pay",
+        "règlement du travail autonome",
+        "reçus de règlement des agents",
+        "paiements des agents",
+        "blockchain pour agents IA",
+        "blockchain pour agents autonomes",
+        "paiements entre machines",
+        "SDK pour agents autonomes",
+        "prédicats d’acceptation",
+        "Babel Fees",
+        "crédit programmable",
+        "règlement entre machines",
         "sigma-rust",
         "AppKit",
         "développement blockchain",
         "protocoles Sigma",
         "API Ergo",
-        "développement dApp",
-        "modèles Ergo",
-        "guides pratiques Ergo",
-        "développement DeFi",
+        "développement de dApps",
+        "compensation du travail autonome",
         "subventions Ergo",
-        "tutoriel ErgoScript",
-        "Sigma protocols",
-        "Ergo API",
-        "dApp development",
-        "agentic blockchain",
-        "Ergo grants",
-        "ErgoScript tutorial",
-        "dApp development",
-        "autonomous work clearing",
-        "Ergo grants",
-        "ErgoScript tutorial"
+        "tutoriel ErgoScript"
       ]
     },
     "schema": {
@@ -186,7 +186,7 @@
         },
         {
           "slug": "storage-rent",
-          "title": "Storage Rent",
+          "title": "Loyer de stockage",
           "description": "Durabilité de l'état"
         },
         {
@@ -201,7 +201,7 @@
         },
         {
           "slug": "oracle-pools",
-          "title": "Oracle Pools",
+          "title": "Pools d’oracles",
           "description": "Flux de données décentralisés"
         },
         {
@@ -211,7 +211,7 @@
         },
         {
           "slug": "babel-fees",
-          "title": "Babel Fees",
+          "title": "Frais Babel",
           "description": "Payer les frais avec n'importe quel token"
         },
         {
@@ -221,7 +221,7 @@
         },
         {
           "slug": "velvet-forks",
-          "title": "Velvet Forks",
+          "title": "Bifurcations de velours",
           "description": "Mises à jour transparentes"
         },
         {
@@ -232,7 +232,7 @@
       ]
     },
     "sdks": {
-      "title": "SDKs &",
+      "title": "SDK et",
       "titleHighlight": "Bibliothèques",
       "subtitle": "Choisissez le SDK pour votre langage préféré",
       "recommended": "Recommandé",
@@ -342,6 +342,8 @@
       ]
     },
     "networkHealth": {
+      "snapshotTitle": "État du réseau",
+      "recorded": "Données du",
       "title": "Santé du réseau",
       "titleHighlight": "en direct",
       "subtitle": "Couche de base stable = contrats intelligents fiables",
@@ -366,7 +368,7 @@
       },
       "github": {
         "title": "GitHub",
-        "subtitle": "Open source",
+        "subtitle": "Code source ouvert",
         "description": "Explorez le code source et contribuez aux protocoles principaux."
       }
     },
@@ -411,24 +413,24 @@
       "description": "Soyez informé des nouveaux SDKs, fonctionnalités ErgoScript et développements de l'écosystème."
     },
     "agentEconomy": {
-      "badge": "Agent Economy",
-      "title": "Building for autonomous agents?",
-      "description": "Ergo is a strong reference settlement rail for programmable credit, acceptance predicates, and verifiable reserve-style flows — the layer agents need beyond basic payments.",
+      "badge": "Économie des agents",
+      "title": "Vous développez pour des agents autonomes ?",
+      "description": "Ergo offre un cadre de référence pour régler des crédits programmables, définir des conditions d’acceptation et vérifier des opérations adossées à des réserves. Ces fonctions étendent les possibilités des agents au-delà du paiement.",
       "items": [
         {
-          "title": "Agent Economy",
-          "description": "Why Ergo is the base layer for autonomous economic agents: credit, notes, programmable trust.",
-          "tag": "Overview"
+          "title": "Économie des agents",
+          "description": "Comment Ergo sert de base aux agents économiques autonomes grâce au crédit, aux Notes et à la confiance programmable.",
+          "tag": "Vue d’ensemble"
         },
         {
-          "title": "Agent Payments",
-          "description": "Technical architecture: Reserve · Note · Tracker · Predicate — with Fleet SDK code examples.",
+          "title": "Paiements des agents",
+          "description": "L’architecture de Reserve, Note, Tracker et Predicate, avec des exemples de code utilisant le SDK Fleet.",
           "tag": "Architecture"
         },
         {
-          "title": "Testnet Demos",
-          "description": "Reference flows on Ergo testnet: API call payment, credit system, community reserve.",
-          "tag": "Testnet"
+          "title": "Démos du réseau de test",
+          "description": "Exemples sur le réseau de test Ergo : paiement d’un appel API, système de crédit et réserve communautaire.",
+          "tag": "Réseau de test"
         }
       ]
     }

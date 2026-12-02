@@ -4,9 +4,9 @@ export function BackgroundWrapper({ children }: { children: React.ReactNode }) {
       {/* Preload critical background image for LCP */}
       <link 
         rel="preload" 
-        href="/cyberpunk-grid.png" 
+        href="/cyberpunk-grid.webp"
         as="image" 
-        type="image/png"
+        type="image/webp"
         fetchPriority="high"
       />
       
@@ -14,7 +14,7 @@ export function BackgroundWrapper({ children }: { children: React.ReactNode }) {
       <div 
         className="fixed inset-0 pointer-events-none opacity-30"
         style={{
-          backgroundImage: 'url(/cyberpunk-grid.png)',
+          backgroundImage: 'url(/cyberpunk-grid.webp)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',

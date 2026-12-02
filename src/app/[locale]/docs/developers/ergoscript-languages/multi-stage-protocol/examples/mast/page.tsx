@@ -66,9 +66,9 @@ export default function MASTPage() {
             </p>
             <ol className="list-decimal list-inside space-y-2 ml-4">
               <li>Each condition (A, B, C) is treated as a separate script fragment.</li>
-              <li>These fragments are serialized to their <a href="../ergotree.md" className="text-cyan-400 hover:underline">ErgoTree</a> byte representation (<code className="bg-neutral-700 px-2 py-0.5 rounded">Coll[Byte]</code>).</li>
+              <li>These fragments are serialized to their <Link href="/docs/developers/ergoscript-languages/ergoscript-vs-ergotree" className="text-cyan-400 hover:underline">ErgoTree</Link> byte representation (<code className="bg-neutral-700 px-2 py-0.5 rounded">Coll[Byte]</code>).</li>
               <li>Each byte representation is hashed (e.g., using <code className="bg-neutral-700 px-2 py-0.5 rounded">blake2b256</code>).</li>
-              <li>These hashes are arranged as leaves in a <a href="merkle-tree.md" className="text-cyan-400 hover:underline">Merkle Tree</a>.</li>
+              <li>These hashes are arranged as leaves in a <Link href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-cyan-400 hover:underline">Merkle Tree</Link>.</li>
               <li>The <strong>Merkle root</strong> of this tree is calculated and stored in the main locking script of the box (often as a constant).</li>
             </ol>
             <p>
@@ -578,7 +578,7 @@ val signedTx = prover.sign(unsignedTx)`, 'spendingTx')}
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Merkleized Finite State Machines (MFSMs)</h2>
           <div className="text-gray-300 space-y-4">
             <p>
-              The MAST concept can be combined with <a href="fsm-example.md" className="text-cyan-400 hover:underline">Finite State Machines (FSMs)</a> for complex multi-stage contracts:
+              The MAST concept can be combined with <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol/examples/fsm" className="text-cyan-400 hover:underline">Finite State Machines (FSMs)</Link> for complex multi-stage contracts:
             </p>
             <ol className="list-decimal list-inside space-y-2 ml-4">
               <li><strong>State Transitions as Branches:</strong> Each possible state transition logic in an FSM can be represented as a separate script branch in a Merkle tree.</li>
@@ -599,13 +599,13 @@ val signedTx = prover.sign(unsignedTx)`, 'spendingTx')}
               </li>
               <li><strong>Related Primitives:</strong>
                 <ul className="list-disc list-inside space-y-2 ml-8 mt-2">
-                  <li><a href="lang-spec.md#PredefinedFunctions" className="text-cyan-400 hover:underline">Context Extension (getVar, executeFromVar)</a></li>
-                  <li><a href="lang-spec.md#box-type" className="text-cyan-400 hover:underline">Register Execution (executeFromSelfReg)</a></li>
+                  <li><Link href="/docs/developers/ergoscript-languages/language-description#PredefinedFunctions" className="text-cyan-400 hover:underline">Context Extension (getVar, executeFromVar)</Link></li>
+                  <li><Link href="/docs/developers/ergoscript-languages/language-description#box-type" className="text-cyan-400 hover:underline">Register Execution (executeFromSelfReg)</Link></li>
                 </ul>
               </li>
               <li><strong>Conceptual Docs:</strong>
                 <ul className="list-disc list-inside space-y-2 ml-8 mt-2">
-                  <li><a href="../../data-model/structures/merkle/merkle-tree.md" className="text-cyan-400 hover:underline">Merkle Trees</a></li>
+                  <li><Link href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-cyan-400 hover:underline">Merkle Trees</Link></li>
                 </ul>
               </li>
             </ul>

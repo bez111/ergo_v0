@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "Eine nicht-verwahrende dezentrale Börse (DEX) für Ergo und Cardano, die AMM- und Orderbuch-Handel über beide Ökosysteme ermöglicht.",
+      "description": "Historische DEX-Infrastruktur auf Ergo. Die frühere Domain ergodex.io verweist jetzt auf Crux Finance. Die Projektgeschichte steht in ErgoDocs.",
+      "longDescription": "Historische DEX-Infrastruktur auf Ergo. Die frühere Domain ergodex.io verweist jetzt auf Crux Finance. Die Projektgeschichte steht in ErgoDocs.",
       "features": [
-        "Cross-Chain-DEX für Ergo & Cardano",
-        "Nicht-verwahrter Handel",
-        "AMM- und Orderbuch-Modelle",
-        "Liquiditätsbereitstellung für ERG- und ADA-Ökosysteme"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

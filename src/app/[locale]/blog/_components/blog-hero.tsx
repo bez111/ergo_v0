@@ -106,7 +106,7 @@ export function BlogHero({ featuredPost }: BlogHeroProps) {
 
           {/* CTA Visual Button - now just a styled span, not a link */}
           <span
-            className="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-orange-500 group-hover:bg-orange-400 transition-all duration-200"
+            className="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold text-black bg-orange-500 group-hover:bg-orange-400 transition-all duration-200"
             aria-hidden="true"
           >
             Read article 

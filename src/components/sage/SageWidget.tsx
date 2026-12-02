@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { X, Send, RotateCcw, Sparkles } from "lucide-react"
@@ -257,6 +259,7 @@ export function SageWidget() {
                     placeholder="Ask about Ergo, receipts, Notes…"
                     disabled={isStreaming}
                     aria-label="Message Sage"
+                    aria-describedby="sage-privacy"
                     className="
                       flex-1 bg-transparent text-white text-sm font-mono
                       placeholder:text-gray-600 resize-none outline-none
@@ -285,9 +288,10 @@ export function SageWidget() {
                     </button>
                   )}
                 </div>
-                <div className="mt-2 px-1 text-[10px] font-mono uppercase tracking-widest text-gray-600">
-                  Free tier · Deep questions promote to premium · Beta
-                </div>
+                <p id="sage-privacy" className="mt-2 px-1 text-xs leading-relaxed text-gray-400">
+                  Anthropic processes your message and recent chat history to answer. Keep private keys and personal details out of chat.{" "}
+                  <Link className="underline" href="/legal/privacy#sage">Privacy policy</Link>
+                </p>
               </form>
             </motion.div>
           </>

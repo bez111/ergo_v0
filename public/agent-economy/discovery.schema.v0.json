@@ -79,14 +79,14 @@
         "conformance"
       ],
       "properties": {
-        "latest_full_receipt_id": { "type": "string", "minLength": 64 },
+        "latest_full_receipt_id": { "type": ["string", "null"], "minLength": 64 },
         "conformance": {
           "type": "object",
           "additionalProperties": true,
           "required": ["level", "status", "signed_artifact"],
           "properties": {
-            "level": { "const": "L1" },
-            "status": { "const": "passed" },
+            "level": { "enum": ["L1", null] },
+            "status": { "enum": ["passed", "awaiting_current_evidence"] },
             "signed_artifact": { "type": "string", "format": "uri" }
           }
         }

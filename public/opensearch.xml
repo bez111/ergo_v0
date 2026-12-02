@@ -5,8 +5,8 @@
   <Description>Search Ergo blockchain — docs, glossary, blog, agent economy</Description>
   <Tags>ergo blockchain crypto agent-economy defi</Tags>
   <InputEncoding>UTF-8</InputEncoding>
-  <Image width="32" height="32" type="image/png">https://www.ergoblockchain.org/icon-32x32.png</Image>
-  <Image width="64" height="64" type="image/png">https://www.ergoblockchain.org/icon-64x64.png</Image>
+  <Image width="32" height="32" type="image/png">https://www.ergoblockchain.org/favicon-32.png</Image>
+  <Image width="48" height="48" type="image/png">https://www.ergoblockchain.org/favicon-48.png</Image>
   <Url type="text/html"
        method="get"
        template="https://www.ergoblockchain.org/search?q={searchTerms}"/>

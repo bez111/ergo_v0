@@ -11,12 +11,12 @@
       ]
     },
     "ergodex": {
-      "description": "Ergo ve Cardano için saklama gerektirmeyen merkeziyetsiz borsa (DEX). Her iki ekosistemde AMM ve emir defteri ticaretini mümkün kılar.",
+      "description": "Ergo üzerindeki eski DEX altyapısı. Önceki ergodex.io alan adı artık Crux Finance sitesine yönlendiriyor. Projenin geçmişi ErgoDocs’ta yer alıyor.",
+      "longDescription": "Ergo üzerindeki eski DEX altyapısı. Önceki ergodex.io alan adı artık Crux Finance sitesine yönlendiriyor. Projenin geçmişi ErgoDocs’ta yer alıyor.",
       "features": [
-        "Ergo & Cardano Zincirler Arası DEX",
-        "Saklama gerektirmeyen ticaret",
-        "AMM ve emir defteri modelleri",
-        "ERG ve ADA ekosistemleri için likidite sağlama"
+        "eUTXO",
+        "AMM",
+        "ErgoScript"
       ]
     },
     "sigmausd": {

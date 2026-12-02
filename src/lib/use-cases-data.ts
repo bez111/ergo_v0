@@ -75,8 +75,8 @@ export const useCases: UseCase[] = [
     featured: true,
     supportedProjects: [
       {
-        name: "ErgoDex",
-        url: "https://app.ergodex.io",
+        name: "ErgoDEX (historical design)",
+        url: "https://docs.ergoplatform.com/eco/spectrum/",
       },
       {
         name: "SigmaUSD",

@@ -366,7 +366,7 @@ export default function WalletsPage() {
             <li className="flex items-start gap-3">
               <FileText className="w-5 h-5 text-yellow-400 mt-1 flex-shrink-0" />
               <div>
-                <strong>PDF Guide:</strong> <a href="./Ergo_Wallet_Wonderland_Exploring_Wallets__Needs.pdf" className="text-blue-400 hover:underline">Ergo Wallet Wonderland: Exploring the Best Wallet for Your Needs</a> (May require update)
+                <strong>Wallet guide:</strong> <Link href="/wallet" className="text-blue-400 hover:underline">Compare Ergo wallets for mobile, desktop, browser, and hardware devices</Link>
               </div>
             </li>
             <li className="flex items-start gap-3">

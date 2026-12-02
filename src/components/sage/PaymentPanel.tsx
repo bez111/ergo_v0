@@ -187,9 +187,8 @@ export function PaymentPanel({
 
           <KV label="Deadline" value={quote.deadline} mono />
           <KV label="Reserve" value={`${quote.reserveBoxId.slice(0, 12)}…`} mono />
-          <p className="text-[11px] leading-relaxed text-gray-500">
-            Full paid receipts are public by receipt id and include the Agreement,
-            Verification Receipt, and Settlement Receipt JSON for this testnet proof.
+          <p className="text-xs leading-relaxed text-gray-400">
+            Paying creates a public testnet record of the amount, wallet activity, Note and transaction IDs, and a task commitment. New receipts and redemption transactions omit your question text. To retry after reloading, enter the same question and Note box id in this tab.
           </p>
         </div>
       )}

@@ -239,7 +239,7 @@ export default function BlogClientStable({
               <button
                 onClick={loadMore}
                 disabled={loading}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/50 text-white font-medium rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-400 disabled:bg-orange-500/50 text-black font-medium rounded-lg transition-colors"
               >
                 {loading ? (
                   <>

@@ -16,12 +16,12 @@ const platformCards = [
   {
     title: "JS/TS",
     content: "Frontend development with JavaScript, TypeScript",
-    url: "../lang/js.md"
+    url: "/docs/developers/tooling/programming-languages/javascript"
   },
   {
     title: "Rust",
     content: "Sigma Rust can be used in front-end development",
-    url: "../lang/rust.md"
+    url: "/docs/developers/tooling/programming-languages/rust"
   }
 ];
 
@@ -29,12 +29,12 @@ const paymentCards = [
   {
     title: "ErgoPay",
     content: "Ergo's dApp connector for non-web wallet applications",
-    url: "../wallet/payments/ergopay/ergo-pay.md"
+    url: "/docs/developers/tooling/payments/ergopay/ergo-pay"
   },
   {
     title: "dApp Connector",
     content: "For web-based wallets (Nautilus/SAFEW)",
-    url: "../wallet/payments/dApp.md"
+    url: "/docs/developers/tooling/payments/dapp-connector"
   }
 ];
 

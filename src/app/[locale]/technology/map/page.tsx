@@ -1,3 +1,4 @@
+import { getAlternates } from "@/lib/seo/metadata";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import TechnologyMapClient from "./TechnologyMapClient";
@@ -14,11 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     namespace: "technology.map.seo",
   });
 
+  const alternates = getAlternates("/technology/map", locale)
   return {
+    alternates,
     title: t("title"),
     description: t("description"),
     keywords: t("keywords"),
     openGraph: {
+      url: alternates.canonical,
       title: t("ogTitle"),
       description: t("ogDescription"),
       type: "website",
@@ -56,7 +60,6 @@ export default async function TechnologyMapPage({ params }: Props) {
     "description": t("subtitle"),
     "image": "https://www.ergoblockchain.org/og/technology.jpg",
     "datePublished": "2024-12-15",
-    "dateModified": new Date().toISOString().split('T')[0],
     "author": {
       "@type": "Organization",
       "@id": "https://www.ergoblockchain.org#organization",

@@ -1,4 +1,4 @@
-import { latestFullReceiptId } from "./agent-discovery"
+import { archivedSageReceiptId } from "./agent-discovery"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const MCP_URL = "https://mcp.ergoblockchain.org"
@@ -71,7 +71,7 @@ export const agentServiceRegistry = {
         human: `${BASE_URL}/agent-economy/sage-widget`,
         quote_api: `${BASE_URL}/api/sage/quote`,
         verify_payment_api: `${BASE_URL}/api/sage/verify-payment`,
-        receipt_example: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+        receipt_example: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
         proof_explorer: `${BASE_URL}/agent-economy/proofs`,
       },
       pricing: {
@@ -90,10 +90,10 @@ export const agentServiceRegistry = {
         task_hash: "blake2b256",
         deadline_required: true,
         max_expiry_blocks: 120,
-        receipt_schema: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+        receipt_schema: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
       },
       evidence: {
-        latest_receipt: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+        latest_receipt: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
         proof_api: `${BASE_URL}/api/agent-economy/proofs`,
         conformance: `${BASE_URL}/evidence/sage/latest-evidence.json`,
       },
@@ -199,7 +199,7 @@ export const agentServiceRegistry = {
       endpoints: {
         human: `${BASE_URL}/agent-economy/first-receipt`,
         kit: KIT_URL,
-        receipt_example: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+        receipt_example: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
       },
       pricing: {
         mode: "template",
@@ -217,7 +217,7 @@ export const agentServiceRegistry = {
         task_hash: "blake2b256",
         deadline_required: true,
         max_expiry_blocks: 120,
-        receipt_schema: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+        receipt_schema: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
       },
       evidence: {
         kit: KIT_URL,
@@ -319,7 +319,7 @@ export const exampleAgentServiceManifest = {
   receipt_schema: `${BASE_URL}/agent-economy/first-receipt-flow.schema.v0.json`,
   evidence: {
     source: "https://github.com/buildonergo/agent-economy-kit",
-    example_receipt: `${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`,
+    example_receipt: `${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`,
   },
   posture: {
     network: "ergo_testnet",
@@ -399,7 +399,7 @@ export const agentJobsBoard = {
       receipt_required: true,
       deadline: "2026-06-10T00:00:00Z",
       network: "ergo_testnet",
-      links: [`${BASE_URL}/api/sage/receipt/${latestFullReceiptId}`, `${BASE_URL}/agent-economy/proofs`],
+      links: [`${BASE_URL}/api/sage/receipt/${archivedSageReceiptId}`, `${BASE_URL}/agent-economy/proofs`],
     },
     {
       id: "openapi-schema-lint-v1",

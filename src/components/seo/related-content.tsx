@@ -59,8 +59,9 @@ export function RelatedContent({
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {links && links.length > 0 ? links.map((link, index) => (
-            <Link 
+          {links && links.length > 0 ? links.map((link, index) => {
+            const ResourceLink = link.href.startsWith("/api/") ? "a" : Link
+            return <ResourceLink
               key={index}
               href={link.href}
               className="block group hover:bg-white/5 rounded-lg p-3 transition-colors"
@@ -92,8 +93,8 @@ export function RelatedContent({
                 </div>
                 <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-orange-400 transition-colors" />
               </div>
-            </Link>
-          )) : (
+            </ResourceLink>
+          }) : (
             <div className="text-center py-4">
               <p className="text-gray-400 text-sm">No related content available</p>
             </div>

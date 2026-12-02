@@ -1,18 +1,13 @@
 // Centralized Metadata Generation for Next.js
 // Single source of truth for all page metadata
 
+import { isDocsPath } from "@/i18n/docs-path"
 import { Metadata } from "next"
 import { siteConfig } from "@/config/site-config"
+import { locales, localeConfig, type Locale } from "@/lib/i18n-seo"
 import type { PageSEOConfig } from "./types"
 
 const BASE_URL = siteConfig.siteUrl
-
-// Must match src/i18n/request.ts — keep in sync
-const ALL_LOCALES = [
-  'en', 'ru', 'zh-cn', 'zh-tw',
-  'tr', 'ko-kr', 'es', 'pt-br',
-  'ja', 'de', 'fr', 'it'
-] as const
 
 // Open Graph locale codes (ISO 639-1 + ISO 3166-1) per Facebook/OG spec
 const OG_LOCALES: Record<string, string> = {
@@ -38,30 +33,42 @@ export function getOgLocale(locale: string): string {
   return OG_LOCALES[locale] || 'en_US'
 }
 
+// These tools publish complete translations across the supported locales.
+export const translatedDeveloperRoutes: ReadonlySet<string> = new Set([
+  "/developers", "/build", "/build/playground", "/build/services", "/build/quickstart",
+  "/build/ergo-connect", "/build/agent-payments", "/build/agent-payments/quickstart",
+  "/build/agent-payments/policy-playground", "/build/agent-payments/wallet-agent-runner",
+  "/agents/registry", "/agent-economy/proofs",
+])
+
+function isEnglishOnly(path: string): boolean {
+  if (translatedDeveloperRoutes.has(path)) return false
+  return isDocsPath(path) || /^\/(?:legal|agents|jobs)(?:\/|$)|^\/agent-economy\//.test(path)
+}
+
 /**
  * Generate locale-aware canonical URL
  */
 export function getCanonicalUrl(path: string, locale: string): string {
-  if (locale === 'en') {
+  if (locale === 'en' || isEnglishOnly(path)) {
     return `${BASE_URL}${path}`
   }
-  return `${BASE_URL}/${locale}${path}`
+  return `${BASE_URL}/${locale}${path === "/" ? "" : path}`
 }
 
-/**
- * Generate alternates object with canonical and hreflang alternates for all 12 locales
- */
-export function getAlternates(path: string, locale: string) {
-  const languages: Record<string, string> = {}
-  for (const l of ALL_LOCALES) {
-    languages[l] = l === 'en' ? `${BASE_URL}${path}` : `${BASE_URL}/${l}${path}`
-  }
-  languages['x-default'] = `${BASE_URL}${path}`
+/** Only publish equivalents that render translated content. */
+export function getAlternates(path: string, locale: string, translated: readonly Locale[] = locales) {
+  const available = isEnglishOnly(path) ? ["en"] as const : translated
+  const localized = available.some(language => language === locale)
+  const canonical = getCanonicalUrl(path, localized ? locale : "en")
+  if (!localized || available.length === 1) return { canonical }
 
-  return {
-    canonical: getCanonicalUrl(path, locale),
-    languages,
+  const languages: Record<string, string> = {}
+  for (const language of available) {
+    languages[localeConfig[language].hreflang] = getCanonicalUrl(path, language)
   }
+  languages["x-default"] = getCanonicalUrl(path, "en")
+  return { canonical, languages }
 }
 
 /**
@@ -116,7 +123,7 @@ export function createMetadata(config: PageSEOConfig): Metadata {
       }],
       ...(type === "article" && {
         publishedTime,
-        modifiedTime: modifiedTime || new Date().toISOString(),
+        modifiedTime,
         authors,
         section,
       }),
@@ -207,7 +214,6 @@ export function createBlogMetadata(
     keywords,
     type: "article",
     ...(publishedTime && { publishedTime }),
-    modifiedTime: new Date().toISOString(),
     section: "Technology",
   })
 }

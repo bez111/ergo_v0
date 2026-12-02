@@ -131,7 +131,7 @@ export function TestimonialsSection() {
                     </div>
                     <div>
                       <div className="text-white font-semibold">{testimonial.author}</div>
-                      <div className="text-sm text-gray-500">{testimonial.role}</div>
+                      <div className="text-sm text-gray-400">{testimonial.role}</div>
                     </div>
                   </div>
                 </div>
@@ -189,7 +189,7 @@ export function TestimonialsSection() {
                     <div className="text-white font-semibold group-hover:text-orange-400 transition-colors duration-200">
                       {testimonial.author}
                     </div>
-                    <div className="text-sm text-gray-500 font-mono mb-2">
+                    <div className="text-sm text-gray-400 font-mono mb-2">
                       {testimonial.role}
                     </div>
                     <div className="flex items-center gap-1 text-xs text-orange-400">
@@ -207,7 +207,7 @@ export function TestimonialsSection() {
             transition={{ delay: isInitialized ? 0.8 : 0 }}
             className="text-center mt-12"
           >
-            <p className="text-gray-500 font-mono text-sm">
+            <p className="text-gray-400 font-mono text-sm">
               Join thousands of developers, miners, and users building on Ergo
             </p>
           </motion.div>

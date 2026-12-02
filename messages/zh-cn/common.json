@@ -1,4 +1,19 @@
 {
+  "interfaceLabels": {
+    "publisher": "Ergo 社区门户",
+    "filters": "筛选",
+    "type": "类型",
+    "language": "语言",
+    "all": "全部",
+    "popular": "热门搜索",
+    "recent": "最近搜索",
+    "clear": "清除历史记录",
+    "matches": "匹配结果",
+    "details": "详情",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "reset": "重置视图"
+  },
   "common": {
     "loading": "加载中...",
     "error": "错误",
@@ -362,6 +377,27 @@
     "caveat": "注意"
   },
   "navigation": {
+    "menu": {
+      "start": "入门指南",
+      "explore": "了解 Ergo",
+      "developers": "开发者",
+      "docs": "文档",
+      "ecosystem": "应用与生态",
+      "technology": "Ergo 的工作原理",
+      "learn": "学习中心",
+      "mining": "挖矿",
+      "blog": "博客",
+      "use": "如何使用 ERG",
+      "developerHub": "开发者指南",
+      "playground": "ErgoScript 试验场",
+      "tools": "API 与工具",
+      "agents": "智能体经济",
+      "proofs": "测试网证明",
+      "navLabel": "主导航",
+      "toggle": "打开菜单",
+      "close": "关闭菜单",
+      "home": "Ergo 首页"
+    },
     "home": "首页",
     "build": "构建",
     "playground": "Playground",

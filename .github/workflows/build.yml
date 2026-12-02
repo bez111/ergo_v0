@@ -23,5 +23,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run offline regression tests
+        run: node --test tests/unit/*.test.cjs
+
+      - name: Audit production dependencies
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm --prefix scripts/sage-signer audit --omit=dev --audit-level=high
+
+      - name: Check security contact expiry
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          const file = readFileSync('public/.well-known/security.txt', 'utf8')
+          const expiry = Date.parse(file.match(/^Expires: (.+)$/m)?.[1])
+          if (!(expiry > Date.now() + 30 * 86400_000)) {
+            throw Error('Review the published security contacts and renew security.txt before it expires.')
+          }
+          JS
+
       - name: Build
         run: npm run build

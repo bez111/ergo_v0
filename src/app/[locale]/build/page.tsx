@@ -1,65 +1,77 @@
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { createHubMetadata, getAlternates, getOgLocale } from "@/lib/seo/metadata"
 import { ArrowRight, Code2, Play, ReceiptText, ServerCog, TerminalSquare, WalletCards } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 
-const buildTools = [
-  {
-    title: "Quickstart",
-    description: "Start building on Ergo with the shortest path through tools, docs, and first transactions.",
-    href: "/build/quickstart",
-    icon: TerminalSquare,
-    label: "Start here",
-  },
-  {
-    title: "ErgoScript Playground",
-    description: "Compile examples, inspect P2S output, and validate ErgoTree flow in the browser.",
-    href: "/build/playground",
-    icon: Code2,
-    label: "Open tool",
-  },
-  {
-    title: "Agent Payments",
-    description: "Follow the Accord/Sage payment path from quote to receipt and on-chain evidence.",
-    href: "/build/agent-payments",
-    icon: ReceiptText,
-    label: "Inspect flow",
-  },
-  {
-    title: "ErgoConnect",
-    description: "Define the wallet boundary for agents: ErgoAuth proof, ErgoPay handoff, policy verdicts, and receipt expectations.",
-    href: "/build/ergo-connect",
-    icon: WalletCards,
-    label: "Read spec",
-  },
-  {
-    title: "Developer Services",
-    description: "Use the faucet surface, address inspector, box/tx lookup, receipt verifier, hasher, and service index.",
-    href: "/build/services",
-    icon: ServerCog,
-    label: "Open workbench",
-  },
-]
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const tr = await getTranslations({ locale, namespace: "developerTools.build" })
+  const metadata = createHubMetadata("/build", tr("buildOnErgo"), tr("metaDescription"))
+  const alternates = getAlternates("/build", locale)
+  return { ...metadata, alternates, openGraph: { ...metadata.openGraph, url: alternates.canonical, locale: getOgLocale(locale) } }
+}
 
-export default function BuildIndexPage() {
+export default async function BuildIndexPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const tr = await getTranslations({ locale, namespace: "developerTools.build" })
+  const buildTools = [
+    {
+      title: tr("quickstart"),
+      description: tr("startBuildingOnErgoWithTheShortestPath"),
+      href: "/build/quickstart",
+      icon: TerminalSquare,
+      label: tr("startHere"),
+    },
+    {
+      title: tr("ergoScriptPlayground"),
+      description: tr("compileExamplesInspectP2SOutputAndValidateErgoTree"),
+      href: "/build/playground",
+      icon: Code2,
+      label: tr("openTool"),
+    },
+    {
+      title: tr("agentPayments"),
+      description: tr("followTheAccordSagePaymentPathFromQuote"),
+      href: "/build/agent-payments",
+      icon: ReceiptText,
+      label: tr("inspectFlow"),
+    },
+    {
+      title: "ErgoConnect",
+      description: tr("defineTheWalletBoundaryForAgentsErgoAuthProof"),
+      href: "/build/ergo-connect",
+      icon: WalletCards,
+      label: tr("readSpec"),
+    },
+    {
+      title: tr("developerServices"),
+      description: tr("useTheFaucetSurfaceAddressInspectorBoxTx"),
+      href: "/build/services",
+      icon: ServerCog,
+      label: tr("openWorkbench"),
+    },
+  ]
+
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">
-        <Breadcrumbs items={[{ name: "Build", href: "/build" }]} variant="hidden" />
+        <Breadcrumbs items={[{ name: tr("build"), href: "/build" }]} variant="hidden" />
 
         <section className="px-4 pb-16 pt-28">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
                 <Play className="h-3.5 w-3.5" />
-                Developer entrypoint
+                {tr("developerEntrypoint")}
               </div>
               <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-                Build on Ergo
+                {tr("buildOnErgo")}
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-300">
-                One place for the practical builder path: quickstart, live
-                ErgoScript experiments, and the agent-payment proof stack.
+                {tr("onePlaceForThePracticalBuilderPathQuickstart")}
               </p>
             </div>
 

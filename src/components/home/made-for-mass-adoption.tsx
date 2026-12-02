@@ -150,7 +150,7 @@ export function MadeForMassAdoption() {
               className="rounded-2xl border border-white/8 bg-black/50 p-3"
               aria-label={`${path.title} next steps`}
             >
-              <p className="mb-2 truncate font-mono text-[11px] uppercase tracking-widest text-neutral-500">
+              <p className="mb-2 truncate font-mono text-[11px] uppercase tracking-widest text-neutral-400">
                 {path.title}
               </p>
               <div className="flex flex-wrap gap-2">

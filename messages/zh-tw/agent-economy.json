@@ -8,7 +8,9 @@
       "titleEnd": "經濟智能體的基礎層。",
       "description": "自主智能體需要的不只是支付。它們需要信用、可程式化的接受規則和可驗證的結算——且無需中心化對手方。Ergo 是少數在協定層具備實現這一切所需原語的結算層之一。",
       "ctaArchitecture": "查看架構",
-      "ctaDemos": "瀏覽展示"
+      "ctaDemos": "瀏覽展示",
+      "liveHub": "即時狀態中心",
+      "openLiveHub": "開啟即時狀態中心"
     },
     "problem": {
       "sectionLabel": "問題所在",
@@ -34,22 +36,22 @@
       }
     ],
     "creditUnlock": {
-      "sectionLabel": "The Unlock",
-      "heading": "Verifiable workflows are table stakes. Programmable credit is the unlock.",
-      "description": "A verifiable workflow proves that work happened. Programmable credit lets agents coordinate future work before final settlement: sub-agent budgets, task-conditioned Notes, reserve-backed claims, expiry rules and policy-constrained spending.",
-      "formula": "Payments move value. Verification proves work. Credit creates economic agency.",
+      "sectionLabel": "信用帶來的能力",
+      "heading": "可驗證的工作流程是基礎，可程式化信用讓代理人能執行更多業務。",
+      "description": "可驗證的流程能證明工作已完成。可程式化信用讓代理人在最終結算前就能協調未來的工作，例如設定子代理人預算、依任務條件兌付的 Note、由準備金擔保的債權、到期規則與支出限制。",
+      "formula": "支付移轉價值，驗證證明工作，信用讓代理人能自主從事經濟活動。",
       "items": [
         {
-          "title": "Payments",
-          "body": "Agents pay for API calls, compute, data and tools without forcing every decision back through a human checkout."
+          "title": "支付",
+          "body": "代理人可以支付 API 呼叫、算力、資料與工具費用，無須每次都由人手動結帳。"
         },
         {
-          "title": "Verification",
-          "body": "Receipts, task hashes and acceptance predicates define whether the agreed work actually happened."
+          "title": "驗證",
+          "body": "收據、任務雜湊與驗收條件可用來確認約定的工作是否已完成。"
         },
         {
-          "title": "Credit",
-          "body": "Bounded, redeemable Notes let agents coordinate work now and settle later under explicit rules."
+          "title": "信用",
+          "body": "設有額度限制且可兌付的 Note，讓代理人先協調工作，再依明確規則完成結算。"
         }
       ]
     },

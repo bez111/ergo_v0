@@ -136,7 +136,7 @@ export function ClusterRelatedContent({
                     <Icon className="w-5 h-5 text-orange-400" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-xs font-medium text-neutral-500 uppercase tracking-wider">
+                    <span className="text-xs font-medium text-neutral-400 uppercase tracking-wider">
                       {label}
                     </span>
                     <h3 className="text-base font-semibold text-white group-hover:text-orange-400 transition-colors truncate">
@@ -185,7 +185,7 @@ export function ClusterRelatedCompact({
                 href={link.url}
                 className="flex items-center gap-2 text-sm text-neutral-300 hover:text-orange-400 transition-colors group"
               >
-                <Icon className="w-4 h-4 text-neutral-500 group-hover:text-orange-400 transition-colors" />
+                <Icon className="w-4 h-4 text-neutral-400 group-hover:text-orange-400 transition-colors" />
                 <span className="truncate">{link.title}</span>
               </Link>
             </li>

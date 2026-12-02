@@ -18,6 +18,8 @@ jobs:
   e2e-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
     
     steps:
       - name: Checkout
@@ -37,8 +39,6 @@ jobs:
         
       - name: Build application
         run: npm run build
-        env:
-          NEXT_PUBLIC_SITE_URL: http://localhost:3000
           
       - name: Run E2E tests
         run: npx playwright test --project=chromium
@@ -198,45 +198,15 @@ jobs:
       - name: Wait for server
         run: npx wait-on http://localhost:3000 --timeout 60000
         
-      - name: Check for broken links
-        run: |
-          npm install -g broken-link-checker
-          
-          echo "Checking for broken internal links..."
-          
-          # Check key pages for broken links (internal only, exclude external)
-          blc http://localhost:3000 \
-            --recursive \
-            --exclude-external \
-            --ordered \
-            --filter-level 2 \
-            --host-requests 5 \
-            --requests 20 \
-            > broken-links-report.txt 2>&1 || true
-          
-          # Show summary
-          echo "=== Broken Links Summary ==="
-          grep -E 'BROKEN|^Finished!' broken-links-report.txt | tail -50
-          
-          # Count broken links
-          BROKEN_COUNT=$(sed -nE 's/^Finished! .* ([0-9]+) broken\.$/\1/p' broken-links-report.txt | tail -1)
-          if [ -z "$BROKEN_COUNT" ]; then
-            echo "Link checker did not produce a crawl summary."
-            exit 1
-          fi
-          echo "Total broken links found: $BROKEN_COUNT"
-          
-          if [ "$BROKEN_COUNT" -gt "10" ]; then
-            echo "Warning: More than 10 broken links found!"
-            exit 1
-          fi
-          
+      - name: Verify rendered links, fragments and metadata
+        run: npm run qa:site-crawl
+
       - name: Upload broken links report
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: broken-links-report
-          path: broken-links-report.txt
+          path: artifacts/site-crawl.json
           retention-days: 7
 
   # ============================================
