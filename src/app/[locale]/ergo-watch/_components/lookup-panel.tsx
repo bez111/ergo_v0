@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import { ExternalLink, Search } from "lucide-react"
 
 const ERGO_EXPLORER_API = "https://api.ergoplatform.com/api/v1"
@@ -10,6 +10,10 @@ const ERGO_EXPLORER_V0_API = "https://api.ergoplatform.com/api/v0"
 export function ErgoWatchLookupPanel() {
   const t = useTranslations("developerTools.lookup")
   const [query, setQuery] = useState("")
+  // Restore input entered before React attached its event handlers.
+  const readInitialQuery = useCallback((input: HTMLInputElement | null) => {
+    if (input) setQuery(input.value)
+  }, [])
   const value = query.trim()
   const encoded = encodeURIComponent(value)
   const disabled = value.length === 0
@@ -55,7 +59,8 @@ export function ErgoWatchLookupPanel() {
       </div>
 
       <input
-        value={query}
+        ref={readInitialQuery}
+        defaultValue=""
         onChange={(event) => setQuery(event.target.value)}
         placeholder={t("input")}
         aria-label={t("input")}

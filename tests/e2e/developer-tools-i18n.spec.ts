@@ -85,3 +85,12 @@ test.describe("server-rendered developer tools", () => {
     }
   })
 })
+
+test("developer API links and public schemas share their original URLs across languages", async ({ page }) => {
+  await page.goto("/de/agent-economy/launch-kit", { waitUntil: "domcontentloaded" })
+  await expect(page.locator('a[href="/api/agent-economy/discovery"]').first()).toBeAttached()
+  await page.goto("/fr/build/ergo-connect", { waitUntil: "domcontentloaded" })
+  await expect(page.locator('a[href="/.well-known/ergo-connect.json"]').first()).toBeAttached()
+  await expect(page.locator('a[href="/agent-economy/ergo-connect.schema.v0.json"]').first()).toBeAttached()
+  await expect(page.locator('a[href^="/fr/api/"], a[href^="/fr/.well-known/"]')).toHaveCount(0)
+})

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-const origin = "https://www.ergoblockchain.org"
+const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://www.ergoblockchain.org"
 const locales = ["en", "ru", "zh-cn", "zh-tw", "tr", "ko-kr", "es", "pt-br", "ja", "de", "fr", "it"]
 const tools = { "/agents/registry": "WebPage", "/agent-economy/proofs": "Dataset" }
 
