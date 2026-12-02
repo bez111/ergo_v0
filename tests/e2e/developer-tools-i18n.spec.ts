@@ -86,9 +86,11 @@ test.describe("server-rendered developer tools", () => {
   test("the playground waits for the browser before accepting input", async ({ page }) => {
     const messages = tools("en").playground
     await page.goto("/build/playground", { waitUntil: "domcontentloaded" })
-    await expect(page.getByRole("combobox", { name: messages.example })).toBeDisabled()
-    await expect(page.getByRole("button", { name: messages.compile, exact: true })).toBeDisabled()
-    await expect(page.getByRole("textbox", { name: messages.constantsInput })).toBeDisabled()
+    // Next can stream these controls in a hidden boundary before revealing them.
+    // Inspect the actual form controls in the server response regardless of visibility.
+    await expect(page.locator("select").filter({ has: page.locator('option[value="height-lock"]') })).toBeDisabled()
+    await expect(page.locator("button").and(page.getByText(messages.compile, { exact: true }))).toBeDisabled()
+    await expect(page.getByLabel(messages.constantsInput, { exact: true })).toBeDisabled()
   })
 
   test("headings follow the route language before client JavaScript runs", async ({ page }, info) => {
