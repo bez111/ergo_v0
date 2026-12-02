@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 
 import dynamic from "next/dynamic"
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { loader, type BeforeMount, type OnMount } from "@monaco-editor/react"
 import { Network } from "@fleet-sdk/core"
 import {
@@ -103,7 +103,18 @@ const EXAMPLES: Example[] = [
   },
 ]
 
-const DEFAULT_SOURCE = EXAMPLES[1].source
+interface PlaygroundInputs {
+  source: string
+  constantsJson: string
+  network: PlaygroundNetwork
+}
+
+const DEFAULT_INPUTS: PlaygroundInputs = { source: EXAMPLES[1].source, constantsJson: "", network: "testnet" }
+
+type Compilation =
+  | { inputs: PlaygroundInputs; status: "running" }
+  | { inputs: PlaygroundInputs; status: "success"; result: CompileResult }
+  | { inputs: PlaygroundInputs; status: "error"; message: string }
 
 function bytesToHex(bytes: Uint8Array): string {
   return Array.from(bytes)
@@ -351,98 +362,98 @@ function StatusPill({ ok, children }: { ok: boolean; children: React.ReactNode }
 
 export function ErgoScriptPlaygroundClient() {
   const tr = useTranslations("developerTools.playground")
-  const [source, setSource] = useState(DEFAULT_SOURCE)
-  const [constantsJson, setConstantsJson] = useState("")
-  const [network, setNetwork] = useState<PlaygroundNetwork>("testnet")
-  const [result, setResult] = useState<CompileResult | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [running, setRunning] = useState(false)
-  const [selectedExample, setSelectedExample] = useState(EXAMPLES[1].id)
+  const [inputs, setInputs] = useState<PlaygroundInputs | null>(null)
+  const { source, constantsJson, network } = inputs ?? DEFAULT_INPUTS
+  const [compilation, setCompilation] = useState<Compilation | null>(null)
   const [outputTab, setOutputTab] = useState<OutputTab>("tree")
+  const activeRequest = useRef<symbol | null>(null)
+  const scheduled = useRef<number | undefined>(undefined)
+  const selectedExample = EXAMPLES.find(example => example.source === source)?.id ?? ""
+
+  // A result belongs to the exact input snapshot that the compiler received.
+  const current = compilation?.inputs === inputs ? compilation : null
+  const result = current?.status === "success" ? current.result : null
+  const error = current?.status === "error" ? current.message : null
+  const running = current?.status === "running"
 
   useEffect(() => {
+    let restored = DEFAULT_INPUTS
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
-      if (!raw) return
-      const saved = JSON.parse(raw) as Partial<{
-        constantsJson: string
-        network: PlaygroundNetwork
-        source: string
-      }>
-
-      if (saved.source) setSource(saved.source)
-      if (saved.constantsJson !== undefined) setConstantsJson(saved.constantsJson)
-      if (saved.network === "mainnet" || saved.network === "testnet") setNetwork(saved.network)
+      if (raw) {
+        const saved = JSON.parse(raw) as Partial<PlaygroundInputs> | null
+        restored = {
+          source: typeof saved?.source === "string" ? saved.source : DEFAULT_INPUTS.source,
+          constantsJson: typeof saved?.constantsJson === "string" ? saved.constantsJson : DEFAULT_INPUTS.constantsJson,
+          network: saved?.network === "mainnet" ? "mainnet" : "testnet",
+        }
+      }
     } catch {
-      /* ignore stored playground state */
+      /* A blocked storage area or malformed record should not prevent editing. */
     }
+    setInputs(restored)
   }, [])
 
   useEffect(() => {
+    if (!inputs) return
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ source, constantsJson, network }))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(inputs))
     } catch {
       /* ignore localStorage errors */
     }
-  }, [constantsJson, network, source])
+  }, [inputs])
 
   const runCompile = useCallback(async () => {
-    setRunning(true)
-    setError(null)
+    if (!inputs) return
+    window.clearTimeout(scheduled.current)
+    const request = Symbol()
+    activeRequest.current = request
+    setCompilation({ inputs, status: "running" })
 
     try {
-      const output = await compileSource(source, network, constantsJson, tr)
-      setResult(output)
+      const output = await compileSource(inputs.source, inputs.network, inputs.constantsJson, tr)
+      if (activeRequest.current !== request) return
+      setCompilation({ inputs, status: "success", result: output })
       setOutputTab("tree")
     } catch (compileError) {
-      setResult(null)
-      setError(errorMessage(compileError, tr))
-    } finally {
-      setRunning(false)
+      if (activeRequest.current !== request) return
+      setCompilation({ inputs, status: "error", message: errorMessage(compileError, tr) })
     }
-  }, [constantsJson, network, source, tr])
+  }, [inputs, tr])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      void runCompile()
-    }, 450)
+    if (!inputs) return
+    scheduled.current = window.setTimeout(() => void runCompile(), 450)
+    return () => {
+      window.clearTimeout(scheduled.current)
+      activeRequest.current = null
+    }
+  }, [inputs, runCompile])
 
-    return () => window.clearTimeout(timer)
-  }, [runCompile])
+  const edit = (patch: Partial<PlaygroundInputs>) => {
+    if (!inputs) return
+    const next = { ...inputs, ...patch }
+    if (
+      next.source === inputs.source &&
+      next.constantsJson === inputs.constantsJson &&
+      next.network === inputs.network
+    ) return
 
-  const selectExample = (id: string) => {
-    const example = EXAMPLES.find((item) => item.id === id)
-    if (!example) return
-    setSelectedExample(id)
-    setSource(example.source)
-    setConstantsJson("")
+    activeRequest.current = null
+    window.clearTimeout(scheduled.current)
+    setInputs(previous => previous && { ...previous, ...patch })
   }
 
-  const reset = () => {
-    setSelectedExample(EXAMPLES[1].id)
-    setSource(DEFAULT_SOURCE)
-    setConstantsJson("")
-    setNetwork("testnet")
-    setError(null)
+  const selectExample = (id: string) => {
+    const example = EXAMPLES.find(item => item.id === id)
+    if (example) edit({ source: example.source, constantsJson: "" })
   }
 
   const download = () => {
-    let constants: unknown = constantsJson
-    try {
-      constants = constantsJson ? JSON.parse(constantsJson) : {}
-    } catch {
-      constants = constantsJson
-    }
-
-    const payload = JSON.stringify(
-      {
-        source,
-        constants,
-        result,
-      },
-      null,
-      2,
-    )
+    if (!current || current.status !== "success") return
+    const { source, constantsJson } = current.inputs
+    const constants: unknown = constantsJson.trim() ? JSON.parse(constantsJson) : {}
+    const payload = JSON.stringify({ source, constants, result: current.result }, null, 2)
     const blob = new Blob([payload], { type: "application/json" })
     const href = URL.createObjectURL(blob)
     const anchor = document.createElement("a")
@@ -506,9 +517,11 @@ export function ErgoScriptPlaygroundClient() {
               <span className="sr-only">{tr("example")}</span>
               <select
                 value={selectedExample}
+                disabled={!inputs}
                 onChange={(event) => selectExample(event.target.value)}
                 className="h-10 appearance-none rounded-md border border-white/10 bg-black/60 pl-3 pr-9 text-sm text-neutral-100 outline-none transition hover:border-orange-400/50 focus:border-orange-400"
               >
+                {!selectedExample && <option disabled value="">{tr("example")}</option>}
                 {EXAMPLES.map((example) => (
                   <option key={example.id} value={example.id}>
                     {tr(example.label)}
@@ -523,7 +536,8 @@ export function ErgoScriptPlaygroundClient() {
                 <button
                   key={tr(`networkNames.${item}`)}
                   type="button"
-                  onClick={() => setNetwork(item)}
+                  disabled={!inputs}
+                  onClick={() => edit({ network: item })}
                   className={cn(
                     "rounded px-3 text-xs font-medium uppercase tracking-[0.16em] transition",
                     network === item ? "bg-orange-500 text-black" : "text-neutral-400 hover:text-neutral-100",
@@ -536,7 +550,8 @@ export function ErgoScriptPlaygroundClient() {
 
             <button
               type="button"
-              onClick={reset}
+              disabled={!inputs}
+              onClick={() => edit(DEFAULT_INPUTS)}
               className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-neutral-300 transition hover:border-orange-400/50 hover:text-orange-300"
               title={tr("reset")}
               aria-label={tr("reset")}
@@ -558,7 +573,7 @@ export function ErgoScriptPlaygroundClient() {
             <button
               type="button"
               onClick={runCompile}
-              disabled={running}
+              disabled={!inputs || running}
               className="inline-flex h-10 items-center gap-2 rounded-md bg-orange-500 px-4 text-sm font-semibold text-black transition hover:bg-orange-400 disabled:cursor-wait disabled:opacity-70"
             >
               {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
@@ -583,9 +598,10 @@ export function ErgoScriptPlaygroundClient() {
               value={source}
               beforeMount={configureMonaco}
               onMount={handleEditorMount}
-              onChange={(value) => setSource(value ?? "")}
+              onChange={(value) => edit({ source: value ?? "" })}
               options={{
                 ariaLabel: tr("editorInput"),
+                readOnly: !inputs,
                 automaticLayout: true,
                 minimap: { enabled: false },
                 fontSize: 14,
@@ -698,7 +714,8 @@ export function ErgoScriptPlaygroundClient() {
               <textarea
                 aria-label={tr("constantsInput")}
                 value={constantsJson}
-                onChange={(event) => setConstantsJson(event.target.value)}
+                disabled={!inputs}
+                onChange={(event) => edit({ constantsJson: event.target.value })}
                 spellCheck={false}
                 suppressHydrationWarning
                 className="h-32 w-full resize-none bg-transparent p-4 font-mono text-xs leading-relaxed text-neutral-200 outline-none placeholder:text-neutral-700"

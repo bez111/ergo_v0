@@ -37,14 +37,30 @@ test("the localized ErgoScript editor compiles an example and explains invalid c
   await page.goto("/" + locale + "/build/playground", { waitUntil: "domcontentloaded" })
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(messages.ergoScriptPlayground)
   const examples = page.getByRole("combobox", { name: messages.example })
-  await examples.selectOption("anyone-can-spend")
   const compile = page.getByRole("button", { name: messages.compile, exact: true })
+  const download = page.getByRole("button", { name: messages.downloadJSON })
+  await expect(download).toBeEnabled({ timeout: 20_000 })
+  await expect(examples).toHaveValue("height-lock")
+
+  // Hold the automatic compilation so the previous result cannot hide a stale export.
+  const now = Date.now()
+  await page.clock.install({ time: new Date(now) })
+  await page.clock.pauseAt(new Date(now + 60_000))
+  await examples.selectOption("anyone-can-spend")
+  await expect(download).toBeDisabled()
+  await page.clock.resume()
   await compile.click()
-  await expect(page.getByRole("button", { name: messages.downloadJSON })).toBeEnabled({ timeout: 20_000 })
+  const [file] = await Promise.all([page.waitForEvent("download"), download.click()])
+  const payload = JSON.parse(readFileSync(await file.path(), "utf8"))
+  expect(payload.source).toBe("{ sigmaProp(true) }")
+  expect(payload.result.ergoTreeHex).toBe("1906010101d17300")
+  expect(payload.result.fleetAddress).toBe("2bG5vMjTtD5nJzoY8U")
+  expect(payload.result.sigmaAddress).toBe(payload.result.fleetAddress)
   await expect(page.locator("main").getByRole("link", { name: messages.docs, exact: true })).toHaveAttribute("href", "/docs/developers/ergoscript-languages")
   await page.getByRole("textbox", { name: messages.constantsInput, exact: true }).fill("{")
   await compile.click()
   await expect(page.getByText(messages.invalidJson, { exact: true })).toBeVisible()
+  await expect(download).toBeDisabled()
 })
 
 test("the localized testnet widget and explorer keep their commands and API targets", async ({ page }) => {
@@ -66,6 +82,16 @@ test("the localized testnet widget and explorer keep their commands and API targ
 
 test.describe("server-rendered developer tools", () => {
   test.use({ javaScriptEnabled: false })
+
+  test("the playground waits for the browser before accepting input", async ({ page }) => {
+    const messages = tools("en").playground
+    await page.goto("/build/playground", { waitUntil: "domcontentloaded" })
+    // Next can stream these controls in a hidden boundary before revealing them.
+    // Inspect the actual form controls in the server response regardless of visibility.
+    await expect(page.locator("select").filter({ has: page.locator('option[value="height-lock"]') })).toBeDisabled()
+    await expect(page.locator("button").and(page.getByText(messages.compile, { exact: true }))).toBeDisabled()
+    await expect(page.getByLabel(messages.constantsInput, { exact: true })).toBeDisabled()
+  })
 
   test("headings follow the route language before client JavaScript runs", async ({ page }, info) => {
     const locale = ({ chromium: "ru", firefox: "tr", webkit: "ja", "Mobile Chrome": "de", "Mobile Safari": "zh-tw" } as Record<string, string>)[info.project.name] || "es"
