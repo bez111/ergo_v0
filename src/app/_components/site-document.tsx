@@ -3,13 +3,9 @@ import type { Metadata } from "next"
 import "@/app/globals.css"
 import { siteConfig } from "@/config/site-config";
 import { ConsentedAnalytics } from "@/components/analytics/consent";
-import { SEOMonitor } from "@/components/seo/seo-monitor";
 import { Suspense } from "react";
 import { createOrganizationSchema, createWebSiteSchema } from "@/lib/seo";
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas";
-
-
-
 
 const rootTitle = "Ergo — Public Proof Surface for Autonomous Work";
 const rootDescription =
@@ -153,8 +149,6 @@ const siteSchemaGraph = {
   "@graph": [createOrganizationSchema(), createWebSiteSchema()],
 }
 
-const seoMonitorEnabled = process.env.NEXT_PUBLIC_SEO_MONITOR === "true"
-
 export function SiteDocument({
   children, lang, dir = "ltr",
 }: {
@@ -178,7 +172,6 @@ export function SiteDocument({
         <Suspense>
           <ConsentedAnalytics />
         </Suspense>
-        {seoMonitorEnabled ? <SEOMonitor enabled debug={process.env.NODE_ENV === 'development'} /> : null}
         {children}
       </body>
     </html>

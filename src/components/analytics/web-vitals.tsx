@@ -32,24 +32,6 @@ export function WebVitals({ debug = false }: WebVitalsProps) {
           }
         })
       }
-
-      // Send to custom analytics endpoint (optional)
-      if (process.env.NODE_ENV === 'production') {
-        fetch('/api/analytics/web-vitals', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: metric.name,
-            value: metric.value,
-            id: metric.id,
-            delta: metric.delta,
-            rating: metric.rating,
-            navigationType: metric.navigationType,
-            url: window.location.origin + window.location.pathname,
-            timestamp: Date.now()
-          })
-        }).catch(console.error)
-      }
     }
 
     // Measure Core Web Vitals (FID was deprecated in favor of INP)
@@ -71,4 +53,3 @@ export function WebVitals({ debug = false }: WebVitalsProps) {
   return null
 }
 
-// Type declaration removed - using centralized declaration from google-analytics.tsx
