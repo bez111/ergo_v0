@@ -8,7 +8,7 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
-COPY signer.mjs ./
+COPY signer.mjs policy.mjs ./
 EXPOSE 8911
 CMD ["node", "signer.mjs"]
 

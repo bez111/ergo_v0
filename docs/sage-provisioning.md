@@ -79,7 +79,7 @@ Save the output. We'll use it twice (Vercel + local `.env.local`).
 ## Step 4 — Vercel env vars
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo8
+cd "$(git rev-parse --show-toplevel)"
 
 # Required: Sage wallet
 vercel env add SAGE_WALLET_ADDRESS production

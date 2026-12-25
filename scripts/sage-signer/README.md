@@ -115,15 +115,29 @@ signatures, policy rejects, rate limiting, and the circuit-breaker state.
 `POST /sign` with body `{ "unsignedTx": <EIP-12 unsigned tx> }`.
 Returns `{ "signedTx": <signed tx> }` on success, `{ "error": "..." }` on failure.
 
-The signer also enforces a basic policy:
+The signer enforces its policy (`policy.mjs`) on the data that ends up under the
+signature: box scripts, values, tokens and box ids. An `address` field in the
+request is ignored, and anything that cannot be read exactly is refused.
+
 - Abort at startup when `SAGE_EXPECTED_WALLET_ADDRESS` / `SAGE_WALLET_ADDRESS`
-  is set and does not match the seed-derived signer address.
-- Reject txs that send more than `SAGE_MAX_SINGLE_TX` nanoERG to non-self recipients.
+  is set and does not match the seed-derived signer address, when a limit is not a
+  whole number, when `SAGE_NETWORK` is neither `testnet` nor `mainnet`, or when
+  mainnet is selected without a whitelist.
+- Reject txs that send more than `SAGE_MAX_SINGLE_TX_NANOERG` out of the wallet.
+  The miner fee counts towards the cap.
+- Reject txs that move or burn tokens held by the wallet.
+- Reject txs that pay a script outside `SAGE_WHITELIST_ADDRS`, when it is set. The
+  wallet itself and the miner fee contract are always allowed.
 - Reject oversized request bodies using `SAGE_SIGNER_MAX_BODY_BYTES`.
 - Rate-limit authorized signing requests with `SAGE_SIGNER_MAX_REQUESTS_PER_MINUTE`.
 - Fail closed after `SAGE_SIGNER_FAILURE_TRIP_THRESHOLD` consecutive signing failures, then cool down for `SAGE_SIGNER_FAILURE_COOLDOWN_MS`.
-- Reject txs whose outputs include addresses not in `SAGE_WHITELIST_ADDRS`.
 - Log every signing decision with timestamp, request id, tx hash, and failure reason for audit. Secrets are never printed.
+
+The same key controls the matching mainnet address. Keep mainnet funds away from a
+seed that a testnet signer uses.
+
+`node --test tests/unit/sage-signer-policy.test.cjs` checks the policy from the
+repository root.
 
 ## Implementation
 
