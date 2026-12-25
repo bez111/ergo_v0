@@ -1,11 +1,10 @@
 "use client"
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { useState, useSyncExternalStore } from "react"
 import { Link, usePathname } from "@/i18n/navigation"
 import { getLocalizedMenuData, type MenuItem as MenuItemType } from "@/app/[locale]/docs/menuData"
-import { LocalSearch } from "./search/LocalSearch"
+import { openSiteSearch } from "@/lib/site-search/open"
+import { Search } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 function MenuItem({ item, pathname, level = 0 }: { item: MenuItemType, pathname: string, level?: number }) {
@@ -18,10 +17,8 @@ function MenuItem({ item, pathname, level = 0 }: { item: MenuItemType, pathname:
   const baseClass = level === 0
     ? `font-medium text-base text-gray-200 hover:text-orange-400${isActive ? " text-orange-400" : ""}`
     : `font-normal text-sm text-gray-400 hover:text-orange-300${isActive ? " text-orange-300" : ""}`;
-  const handleLinkClick = (e: React.MouseEvent) => {
-    if (hasChildren) {
-      setOpen(true);
-    }
+  const handleLinkClick = () => {
+    if (hasChildren) setOpen(true);
   };
   return (
     <div className={`py-0.5 ${level > 0 ? "ml-4" : ""}`}> 
@@ -87,7 +84,15 @@ export default function SidebarMenu({ initialPath }: { initialPath: string }) {
     <aside className="w-full max-w-xs bg-neutral-900 text-white p-0 pt-6 rounded-none border-r border-neutral-800 h-full overflow-auto">
       {/* Search Section */}
       <div className="px-6 pb-4">
-        <LocalSearch />
+        <button
+          type="button"
+          onClick={openSiteSearch}
+          className="flex w-full items-center gap-2 rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-2.5 text-left text-sm text-gray-300 transition-colors hover:border-orange-400"
+        >
+          <Search className="size-4 shrink-0" aria-hidden="true" />
+          <span className="flex-1">{t("search.placeholder")}</span>
+          <kbd className="rounded border border-neutral-600 px-1.5 py-0.5 text-xs text-gray-400">⌘K</kbd>
+        </button>
       </div>
       
       {/* 4 Big Section Buttons + Accordions */}

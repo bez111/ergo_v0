@@ -14,3 +14,37 @@ test("the Russian search dialog finds wallet docs and returns keyboard focus", a
   await expect(dialog).toHaveCount(0)
   await expect(trigger).toBeFocused()
 })
+
+test("the docs share the site search: one dialog, keyboard selection, no invented previews", async ({ page, isMobile }) => {
+  await page.goto("/docs/introduction/autolykos")
+  await page.waitForLoadState("networkidle")
+  await page.keyboard.press("Control+k")
+  const dialog = page.getByRole("dialog")
+  await expect(dialog).toHaveCount(1)
+  const field = dialog.getByRole("searchbox")
+  await field.fill("autolikos")
+  await expect(dialog.getByRole("link", { name: /autolykos/i }).first()).toBeVisible()
+  await expect(dialog).not.toContainText("Feature 1")
+  await field.fill("wallet")
+  await expect(dialog.getByRole("link").first()).toHaveAttribute("href", "/wallet")
+  await field.press("Enter")
+  await expect(page).toHaveURL(/\/wallet$/)
+  await expect(dialog).toHaveCount(0)
+
+  if (!isMobile) {
+    await page.goto("/docs/introduction/autolykos")
+    await page.locator("aside").getByRole("button", { name: /search documentation/i }).click()
+    await expect(dialog.getByRole("searchbox")).toBeFocused()
+  }
+})
+
+test("search still answers when its index cannot be loaded", async ({ page }) => {
+  await page.route("**/api/site-search/**", route => route.abort())
+  await page.goto("/")
+  await page.waitForLoadState("networkidle")
+  await page.keyboard.press("Control+k")
+  await page.getByRole("dialog").getByRole("searchbox").fill("storage rent")
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(/\/search\?q=storage%20rent$/)
+  await expect(page.getByRole("link", { name: /storage rent/i }).first()).toBeVisible()
+})

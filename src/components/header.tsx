@@ -1,7 +1,5 @@
 "use client"
 
-/* eslint-disable @typescript-eslint/no-unused-vars, react-hooks/set-state-in-effect */
-
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -10,33 +8,28 @@ import { MobileNav } from "@/components/mobile-nav"
 import { Search, Wallet } from "lucide-react"
 import { useState, useEffect } from "react"
 import { useTranslations } from "next-intl"
-import dynamic from "next/dynamic";
+import dynamic from "next/dynamic"
+import { OPEN_SITE_SEARCH } from "@/lib/site-search/open"
+import LanguageSwitcher from "./language-switcher"
 
-const DocsSearchModal = dynamic(() => import("./DocsSearchModal"), { ssr: false });
-import LanguageSwitcher from "./language-switcher";
+const SiteSearchDialog = dynamic(() => import("./search/SiteSearchDialog"), { ssr: false })
 
 export function Header() {
   const t = useTranslations("navigation")
   const [scrolled, setScrolled] = useState(false)
   const [glitchActive, setGlitchActive] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false)
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
+  const [searchOpen, setSearchOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   useEffect(() => {
-    if (!isMounted) return
     // Random glitch effect
     const glitchInterval = setInterval(() => {
       if (Math.random() > 0.7) {
@@ -46,18 +39,23 @@ export function Header() {
     }, 3000)
 
     return () => clearInterval(glitchInterval)
-  }, [isMounted])
+  }, [])
 
-  // Cmd+K / Ctrl+K to open search
+  // Cmd+K / Ctrl+K, or a request from another component, opens search
   useEffect(() => {
+    const open = () => setSearchOpen(true)
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
-        setSearchOpen(true)
+        open()
       }
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener(OPEN_SITE_SEARCH, open)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener(OPEN_SITE_SEARCH, open)
+    }
   }, [])
 
   return (
@@ -126,7 +124,7 @@ export function Header() {
         {/* With rgba(0,0,0,0.2) this scanline not visible */}
         {/* <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.2)_50%,transparent_100%)] bg-size-[100%_4px] animate-scanline pointer-events-none"></div> */}
       </header>
-      {searchOpen && <DocsSearchModal open onClose={() => setSearchOpen(false)} />}
+      {searchOpen && <SiteSearchDialog onClose={() => setSearchOpen(false)} />}
     </>
   )
 }

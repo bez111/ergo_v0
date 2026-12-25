@@ -5,14 +5,12 @@ const root = process.cwd()
 const maxKb = Number.parseInt(process.env.HEAVY_ASSET_MAX_KB ?? "1024", 10)
 const scanDirs = ["public/infographics", "public/og"]
 const sourceDirs = ["src", "messages"]
-const sourceFiles = ["public/search-index.json"]
 const originalExts = new Set([".png", ".jpg", ".jpeg"])
 
 const sourceText = sourceDirs
   .filter((dir) => fs.existsSync(path.join(root, dir)))
   .flatMap((dir) => collectFiles(path.join(root, dir)))
   .filter((file) => /\.(ts|tsx|js|jsx|md|mdx|json)$/.test(file))
-  .concat(sourceFiles.map((file) => path.join(root, file)).filter((file) => fs.existsSync(file)))
   .map((file) => fs.readFileSync(file, "utf8"))
   .join("\n")
 

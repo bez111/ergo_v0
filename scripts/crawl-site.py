@@ -206,8 +206,8 @@ def main():
             if value[1]:
                 fragments[value].add("header search")
 
-    # The API and the static search file have separate consumers and URL inventories.
-    for index in ("/api/search-index", "/api/search.json", "/search-index.json"):
+    # Each search API has its own consumers and URL inventory.
+    for index in ("/api/search-index", "/api/search.json", "/api/site-search/en"):
         status, _, payload, _ = request(index, full=True)
         if status != 200:
             errors[index].add(f"HTTP {status}")
@@ -218,9 +218,9 @@ def main():
         elif index == "/api/search.json":
             entries = data["pages"]
         else:
-            entries = data
+            entries = data["items"]
         for entry in entries:
-            value = target("/", entry["url"])
+            value = target("/", entry.get("url") or entry["href"])
             if value and include(value[0]):
                 search.add(value[0])
                 if value[1]:
