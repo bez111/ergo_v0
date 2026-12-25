@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server"
 import type { Metadata } from "next"
 import { getCanonicalUrl, getAlternates, getOgLocale } from "@/lib/seo"
 import { AgentPaymentsClient } from "./AgentPaymentsClient"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
@@ -128,10 +129,7 @@ export default async function AgentPaymentsPage({ params }: { params: Promise<{ 
   }
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(agentPaymentsSchema) }}
-      />
+      <JsonLd data={agentPaymentsSchema} />
       <AgentPaymentsClient />
     </>
   )

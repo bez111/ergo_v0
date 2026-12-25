@@ -1,4 +1,5 @@
 import "server-only"
+import { createHash } from "node:crypto"
 import { get, put } from "@vercel/blob"
 import { parseBlogMarkdown, type ParsedBlogMarkdown } from "./markdown"
 import type { BlogCmsEntry, BlogCmsIndex, BlogCmsStatus } from "./types"
@@ -24,12 +25,15 @@ export function isBlogCmsStorageConfigured(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN)
 }
 
+/** The index for readers. A storage outage hides uploaded articles and leaves the rest of the site up. */
 export async function getBlogCmsIndex(options: { includeDrafts?: boolean } = {}): Promise<BlogCmsIndex> {
-  const empty = emptyIndex()
-  if (!isBlogCmsStorageConfigured()) return empty
+  if (!isBlogCmsStorageConfigured()) return emptyIndex()
 
-  const index = (await readJsonBlob<BlogCmsIndex>(INDEX_PATH)) ?? empty
-  const entries = (index.entries ?? [])
+  const index = await readIndex().catch((error) => {
+    console.error("[blog-cms] could not read the index:", error instanceof Error ? error.message : error)
+    return emptyIndex()
+  })
+  const entries = index.entries
     .filter((entry) => options.includeDrafts || entry.status === "published")
     .sort(compareEntries)
 
@@ -51,12 +55,11 @@ export async function getBlogCmsArticle(
 } | null> {
   if (!isBlogCmsStorageConfigured()) return null
 
-  const index = await getBlogCmsIndex({ includeDrafts: options.includeDrafts })
-  const entry = index.entries.find((item) => item.slug === slug)
-  if (!entry) return null
-
-  const markdown = await readTextBlob(entry.markdownPath)
-  if (!markdown) return null
+  // An outage throws here. The page then keeps its last rendered version instead of turning into a 404.
+  const { entries } = await readIndex()
+  const entry = entries.find((item) => item.slug === slug && (options.includeDrafts || item.status === "published"))
+  const markdown = entry ? await readBlob(entry.markdownPath) : null
+  if (!entry || !markdown) return null
 
   const parsed = parseBlogMarkdown(markdown, entry.slug)
   return {
@@ -87,7 +90,8 @@ export async function saveBlogCmsArticle(input: SaveBlogCmsArticleInput): Promis
   const storagePrefix = `${BLOG_CMS_PREFIX}/${slug}`
   const markdownPath = `${storagePrefix}/article.md`
   const bundlePath = `${storagePrefix}/bundle.json`
-  const existingIndex = await getBlogCmsIndex({ includeDrafts: true })
+  // Fail here when the index cannot be read. Saving on top of an empty one would drop every other article.
+  const existingIndex = await readIndex()
   const existing = existingIndex.entries.find((entry) => entry.slug === slug)
 
   const hero = input.hero
@@ -95,8 +99,8 @@ export async function saveBlogCmsArticle(input: SaveBlogCmsArticleInput): Promis
         alt: input.hero.alt,
         width: 1200,
         height: 630,
-        jpgUrl: await putPublicBlob(`${storagePrefix}/hero.jpg`, input.hero.jpg, "image/jpeg"),
-        webpUrl: await putPublicBlob(`${storagePrefix}/hero.webp`, input.hero.webp, "image/webp"),
+        jpgUrl: await putPublicBlob(`${storagePrefix}/hero-${contentHash(input.hero.jpg)}.jpg`, input.hero.jpg, "image/jpeg"),
+        webpUrl: await putPublicBlob(`${storagePrefix}/hero-${contentHash(input.hero.webp)}.webp`, input.hero.webp, "image/webp"),
       }
     : existing?.hero
 
@@ -180,23 +184,27 @@ async function putPublicBlob(path: string, body: Buffer, contentType: string): P
   return blob.url
 }
 
-async function readJsonBlob<T>(path: string): Promise<T | null> {
-  const text = await readTextBlob(path)
-  if (!text) return null
-  return JSON.parse(text) as T
+/** Browsers and the image optimizer keep a hero for a year, so a new picture needs a new name. */
+function contentHash(body: Buffer): string {
+  return createHash("sha256").update(body).digest("hex").slice(0, 12)
 }
 
-async function readTextBlob(path: string): Promise<string | null> {
-  try {
-    const result = await get(path, {
-      access: "private",
-      useCache: false,
-      token: process.env.BLOB_READ_WRITE_TOKEN,
-    })
-    if (!result?.stream) return null
-    return new Response(result.stream as ReadableStream<Uint8Array>).text()
-  } catch {
-    return null
-  }
+/** The stored index, or an empty one before the first article. Throws when storage cannot answer. */
+async function readIndex(): Promise<BlogCmsIndex> {
+  const text = await readBlob(INDEX_PATH)
+  if (text === null) return emptyIndex()
+  const index = JSON.parse(text) as BlogCmsIndex
+  if (!Array.isArray(index?.entries)) throw new Error("the stored index has no entries list")
+  return index
 }
 
+/** Returns null only when the file does not exist. */
+async function readBlob(path: string): Promise<string | null> {
+  const result = await get(path, {
+    access: "private",
+    useCache: false,
+    token: process.env.BLOB_READ_WRITE_TOKEN,
+    abortSignal: AbortSignal.timeout(10_000),
+  })
+  return result?.stream ? new Response(result.stream as ReadableStream<Uint8Array>).text() : null
+}

@@ -17,6 +17,7 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentServiceRegistry, type AgentService } from "@/lib/agent-economy/agent-market"
 import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
@@ -114,10 +115,7 @@ export default async function AgentServiceRegistryPage({ params }: { params: Pro
   return (
     <BackgroundWrapper>
       <main className="min-h-screen text-white">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(registryJsonLd) }}
-        />
+        <JsonLd data={registryJsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />

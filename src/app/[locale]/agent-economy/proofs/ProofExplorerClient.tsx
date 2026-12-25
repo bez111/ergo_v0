@@ -23,6 +23,7 @@ import {
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
+import { JsonLd } from "@/components/seo/json-ld"
 
 type ProofState = "live" | "pending" | "blocked" | "degraded"
 
@@ -634,11 +635,7 @@ function ProofExplorerJsonLd({ data, canonical }: { data: ProofExplorerResponse 
   }
 
   return (
-    <script
-      type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-    />
+    <JsonLd data={ld} />
   )
 }
 

@@ -30,6 +30,7 @@ import {
   type ProviderProfile,
 } from "@/lib/agents/registry"
 import { siteConfig } from "@/config/site-config"
+import { JsonLd } from "@/components/seo/json-ld"
 
 export const dynamic = "force-dynamic"
 export const revalidate = 3600
@@ -351,10 +352,6 @@ function ItemListJsonLd({ providers }: { providers: ProviderProfile[] }) {
     })),
   }
   return (
-    <script
-      type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-    />
+    <JsonLd data={ld} />
   )
 }

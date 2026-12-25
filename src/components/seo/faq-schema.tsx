@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/seo/json-ld"
 "use client"
 
 interface FAQItem {
@@ -29,9 +30,6 @@ export function FAQSchema({ faqs, pageUrl }: FAQSchemaProps) {
   }
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-    />
+    <JsonLd data={faqSchema} />
   )
 }

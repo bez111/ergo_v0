@@ -2,6 +2,7 @@ import { getAlternates } from "@/lib/seo/metadata";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import TechnologyMapClient from "./TechnologyMapClient";
+import { JsonLd } from "@/components/seo/json-ld";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -149,18 +150,9 @@ export default async function TechnologyMapPage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(techArticleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={techArticleSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={faqSchema} />
       <TechnologyMapClient />
     </>
   );

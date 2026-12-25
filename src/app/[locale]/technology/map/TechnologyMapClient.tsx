@@ -10,7 +10,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import Script from "next/script"
 import {
   ChevronRight,
   ChevronDown,
@@ -45,6 +44,7 @@ import {
 import { Link } from "@/i18n/navigation"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
+import { JsonLd } from "@/components/seo/json-ld"
 
 interface TechnologyNode {
   id: string
@@ -425,7 +425,7 @@ function FAQSection() {
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
     >
-      <Script id="tech-map-faq-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <JsonLd data={faqJsonLd} />
       <h2 id="faq-heading" className="text-4xl font-bold text-center mb-8 text-white">
         Frequently Asked Questions
       </h2>

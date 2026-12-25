@@ -18,6 +18,15 @@ export interface ParsedBlogMarkdown {
 
 const WORDS_PER_MINUTE = 220
 
+// gray-matter runs a "---js" front matter block as code. Articles only need YAML.
+const YAML_ONLY = {
+  engines: {
+    javascript: () => {
+      throw new Error("Front matter must be YAML")
+    },
+  },
+}
+
 export function normalizeBlogSlug(value: string): string {
   const raw = value
     .trim()
@@ -36,7 +45,7 @@ export function normalizeBlogSlug(value: string): string {
 }
 
 export function parseBlogMarkdown(markdown: string, slugOverride?: string): ParsedBlogMarkdown {
-  const { data, content } = matter(markdown)
+  const { data, content } = matter(markdown, YAML_ONLY)
   const today = new Date().toISOString().slice(0, 10)
 
   const title = stringValue(data.title) ?? extractH1(content) ?? "Untitled article"

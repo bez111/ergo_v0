@@ -17,9 +17,9 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { useMemo, useState } from "react"
-import Script from "next/script"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { useTranslations } from "next-intl"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const trackIds = ["foundations", "developer", "topics", "privacy", "research"] as const
 type TrackId = typeof trackIds[number]
@@ -237,7 +237,7 @@ export default function LearnClient() {
 
         <section className="px-4 py-16">
           <div className="max-w-5xl mx-auto">
-            <Script id="learn-faq-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+            <JsonLd data={faqJsonLd} />
             <h2 className="text-3xl font-bold text-white text-center mb-8">{t("faq.title")}</h2>
             <div className="space-y-4">
               {faqs.map((faq) => (

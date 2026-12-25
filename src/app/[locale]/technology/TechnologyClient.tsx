@@ -48,11 +48,11 @@ import { useState, useEffect, useMemo } from "react"
 import Head from "next/head"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
-import Script from "next/script"
 import { useTranslations } from "next-intl"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { technologyTopics, categoryLabels, categoryColors, type TechnologyTopic } from "@/data/technology-topics"
+import { JsonLd } from "@/components/seo/json-ld"
 
 export default function TechnologyPage() {
   const t = useTranslations('technology')
@@ -287,7 +287,7 @@ export default function TechnologyPage() {
 
     return (
       <section aria-labelledby="faq-heading" className="max-w-5xl mx-auto">
-        <Script id="faq-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <JsonLd data={faqJsonLd} />
         <h2 id="faq-heading" className="text-4xl font-bold text-center mb-4 md:mb-6 text-white">Frequently Asked Questions</h2>
         <div className="space-y-4">
               {faqs.map((faq, index) => (

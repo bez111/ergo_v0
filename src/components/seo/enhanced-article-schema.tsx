@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/seo/json-ld"
 interface ArticleData {
   headline: string
   description: string
@@ -91,9 +92,6 @@ export function EnhancedArticleSchema({
   }
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-    />
+    <JsonLd data={articleSchema} />
   )
 } 

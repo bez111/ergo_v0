@@ -1,5 +1,6 @@
 import { ergoProtocolFacts } from "@/lib/protocol-facts"
 import { siteConfig } from '@/config/site-config'
+import { JsonLd } from "@/components/seo/json-ld"
 
 interface ERGData {
   currentPrice?: number
@@ -82,9 +83,6 @@ export function ERGProductSchema({
   }
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ergSchema) }}
-    />
+    <JsonLd data={ergSchema} />
   )
 }

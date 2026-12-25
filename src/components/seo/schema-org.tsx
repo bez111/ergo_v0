@@ -16,6 +16,7 @@ import {
   DefinedTermSet,
   BreadcrumbList,
 } from '@/types/schema'
+import { JsonLd } from "@/components/seo/json-ld"
 
 type SchemaType = 
   | 'Organization'
@@ -62,9 +63,6 @@ export function SchemaOrg({ type, data }: SchemaOrgProps) {
   }
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <JsonLd data={schema} />
   )
 } 

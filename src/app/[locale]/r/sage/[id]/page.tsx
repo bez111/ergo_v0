@@ -5,6 +5,7 @@ import { lookupPublicReceipt } from "@/lib/sage/receipts/lookup"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Check, ExternalLink, Sparkles } from "lucide-react"
 import type { SageReceiptBundle } from "@/lib/sage/receipts/types"
+import { JsonLd } from "@/components/seo/json-ld"
 
 interface ReceiptPageProps {
   params: Promise<{ locale: string; id: string }>
@@ -259,11 +260,7 @@ function SchemaJsonLd({ receipt }: { receipt: SageReceiptBundle }) {
     url: receipt.public_receipt_url,
   }
   return (
-    <script
-      type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-    />
+    <JsonLd data={ld} />
   )
 }
 

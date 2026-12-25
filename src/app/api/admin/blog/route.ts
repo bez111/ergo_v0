@@ -66,7 +66,15 @@ export async function POST(request: NextRequest) {
   }
 
   const markdown = await markdownFile.text()
-  const parsed = parseBlogMarkdown(markdown, slugOverride)
+  let parsed
+  try {
+    parsed = parseBlogMarkdown(markdown, slugOverride)
+  } catch (error) {
+    return NextResponse.json(
+      { ok: false, error: `Could not read the front matter: ${error instanceof Error ? error.message : "invalid YAML"}` },
+      { status: 400 },
+    )
+  }
 
   if (!parsed.slug) {
     return NextResponse.json({ ok: false, error: "Could not derive a valid slug" }, { status: 400 })
@@ -92,12 +100,16 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const entry = await saveBlogCmsArticle({
-    markdown,
-    parsed,
-    status,
-    hero,
-  })
+  let entry
+  try {
+    entry = await saveBlogCmsArticle({ markdown, parsed, status, hero })
+  } catch (error) {
+    console.error("[blog-cms] save failed:", error instanceof Error ? error.message : error)
+    return NextResponse.json(
+      { ok: false, error: "Storage did not accept the article. Nothing was removed; please try again." },
+      { status: 502 },
+    )
+  }
 
   revalidateBlogSurfaces(entry.slug)
 

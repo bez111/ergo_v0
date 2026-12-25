@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getCanonicalUrl, getAlternates, getOgLocale } from "@/lib/seo"
 import { AgentEconomyClient } from "./AgentEconomyClient"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
@@ -211,10 +212,7 @@ const agentEconomySchema = {
 export default function AgentEconomyPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(agentEconomySchema) }}
-      />
+      <JsonLd data={agentEconomySchema} />
       <AgentEconomyClient />
     </>
   )

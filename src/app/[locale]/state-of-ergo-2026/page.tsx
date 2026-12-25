@@ -29,6 +29,7 @@ import {
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { siteConfig } from "@/config/site-config"
+import { JsonLd } from "@/components/seo/json-ld"
 
 export const dynamic = "force-static"
 
@@ -204,11 +205,7 @@ export default function StateOfErgoPage() {
 
   return (
     <BackgroundWrapper>
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-      />
+      <JsonLd data={ld} />
       <article className="min-h-screen text-gray-200 px-4 py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "State of Ergo 2026", href: "/state-of-ergo-2026" }]} />

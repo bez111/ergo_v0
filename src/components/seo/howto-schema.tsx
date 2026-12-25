@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/seo/json-ld"
 interface HowToStep {
   name: string
   text: string
@@ -63,9 +64,6 @@ export function HowToSchema({
   }
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-    />
+    <JsonLd data={howToSchema} />
   )
 } 

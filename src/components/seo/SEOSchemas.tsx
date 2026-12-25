@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/seo/json-ld"
 /**
  * SEOSchemas - Server-compatible JSON-LD rendering utilities
  * 
@@ -37,11 +38,7 @@ export function SEOSchemas({ schemas }: SEOSchemasProps) {
   return (
     <>
       {schemas.map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <JsonLd key={index} data={schema} />
       ))}
     </>
   )
@@ -52,10 +49,7 @@ export function SEOSchemas({ schemas }: SEOSchemasProps) {
  */
 export function renderSchemaScript(schema: object) {
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <JsonLd data={schema} />
   )
 }
 
@@ -66,11 +60,7 @@ export function renderSchemaScripts(schemas: object[]) {
   return (
     <>
       {schemas.map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <JsonLd key={index} data={schema} />
       ))}
     </>
   )

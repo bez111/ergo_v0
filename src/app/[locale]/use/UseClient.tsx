@@ -12,10 +12,10 @@ import { useCases as data } from "./_data"
 import { useTranslations } from "next-intl"
 import { useLocalizedPath } from "@/hooks/use-localized-path"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import Script from "next/script"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const iconNode = {
   coins: <Coins className="w-6 h-6 text-orange-400" aria-hidden="true" focusable="false" />,
@@ -56,7 +56,7 @@ export default function UseClient() {
 
     return (
       <section aria-labelledby="faq-heading" className="max-w-5xl mx-auto py-16 px-4">
-        <Script id="use-faq-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <JsonLd data={faqJsonLd} />
         <h2 id="faq-heading" className="text-4xl font-bold text-center mb-8 text-white">
           {t('faq.title')}
         </h2>

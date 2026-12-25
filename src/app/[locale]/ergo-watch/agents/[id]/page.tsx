@@ -29,6 +29,7 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { getProvider, type ProviderProfile } from "@/lib/agents/registry"
 import { siteConfig } from "@/config/site-config"
+import { JsonLd } from "@/components/seo/json-ld"
 
 interface PageProps {
   params: Promise<{ locale: string; id: string }>
@@ -508,10 +509,6 @@ function SchemaJsonLd({ profile }: { profile: ProviderProfile }) {
     }))
   }
   return (
-    <script
-      type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-    />
+    <JsonLd data={ld} />
   )
 }
