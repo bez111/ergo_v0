@@ -1,3 +1,4 @@
+import { shareResult } from "@/lib/share-result"
 import { agentEconomyProbeFetch, agentEconomySiteOrigin } from "./site-origin"
 
 export interface ProbeResult<T = unknown> {
@@ -47,5 +48,30 @@ export function createAgentEconomyProbes(request: Request) {
     })
   }
 
-  return { siteBaseUrl: agentEconomySiteOrigin(request.url), fetchResource, probeJson, probePage }
+  /** Reachability only. The body is discarded. */
+  function probeStatus(url: string, timeoutMs = 2_500) {
+    return probe<null>(url, async response => {
+      await response.body?.cancel()
+      return null
+    }, timeoutMs)
+  }
+
+  return { siteBaseUrl: agentEconomySiteOrigin(request.url), fetchResource, probeJson, probePage, probeStatus }
+}
+
+/** What a public status response says about a probe. The probed body stays out of it. */
+export function publicProbe({ ok, status, ms, error }: ProbeResult) {
+  return { ok, status, ms, error }
+}
+
+const share = shareResult<unknown>(60_000)
+
+/**
+ * Build a status report at most once a minute per instance. Each report makes
+ * dozens of requests, and a query string would otherwise bypass the CDN cache.
+ * Preview reports depend on the visitor's deployment session and are not shared.
+ */
+export function shareStatusReport<T>(name: string, request: Request, build: () => Promise<T>): Promise<T> {
+  if (process.env.VERCEL_ENV === "preview") return build()
+  return share(`${name} ${agentEconomySiteOrigin(request.url)}`, build) as Promise<T>
 }

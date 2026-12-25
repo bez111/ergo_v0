@@ -1,15 +1,14 @@
 import { ErgoAddress, Network } from "@fleet-sdk/core"
 import { NextResponse } from "next/server"
+import { faucetConfigured, faucetEnabled } from "@/lib/dev-services/faucet"
+import { readJsonObject, RequestBodyError } from "@/lib/http/read-json"
+import { clientKey, createRateLimiter, retryAfterSeconds } from "@/lib/rate-limit"
 import { parseServiceUrl } from "@/lib/security/service-url"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-interface FaucetRequest {
-  address?: string
-  turnstileToken?: string
-}
-
+const MAX_BODY_BYTES = 8 * 1024
 const WINDOW_MS = 60 * 60 * 1000
 const MAX_REQUESTS_PER_WINDOW = 2
 const PUBLIC_TESTNET_FAUCET_URL = "https://testnet.ergofaucet.org/"
@@ -20,7 +19,7 @@ const REQUIRED_BACKEND_ENV = [
   "ERGO_TESTNET_FAUCET_BACKEND_TOKEN=<shared secret>",
   "ERGO_TESTNET_FAUCET_TURNSTILE_SECRET=<optional anti-abuse gate>",
 ] as const
-const memoryRateLimit = new Map<string, { count: number; resetAt: number }>()
+const checkRateLimit = createRateLimiter({ max: MAX_REQUESTS_PER_WINDOW, windowMs: WINDOW_MS })
 
 export async function GET() {
   try {
@@ -37,34 +36,36 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    let body: FaucetRequest
+    let body: Record<string, unknown>
     try {
-      body = (await req.json()) as FaucetRequest
-    } catch {
-      return jsonError(400, "Invalid JSON body.", faucetUnavailableExtras())
+      body = await readJsonObject(req, MAX_BODY_BYTES)
+    } catch (error) {
+      if (!(error instanceof RequestBodyError)) throw error
+      return jsonError(error.status, error.message, faucetUnavailableExtras())
     }
 
-    const address = body.address?.trim() ?? ""
+    const address = typeof body.address === "string" ? body.address.trim() : ""
     const inspected = inspectTestnetAddress(address)
     if (!inspected.ok) {
-      return jsonError(400, inspected.error, { address, ...faucetUnavailableExtras() })
+      return jsonError(400, inspected.error, { address: address.slice(0, 200), ...faucetUnavailableExtras() })
     }
 
-    const rate = checkRateLimit(clientKey(req))
-    if (!rate.allowed) {
+    if (!faucetEnabled()) {
+      return jsonError(503, "Faucet payouts are not enabled yet.", faucetUnavailableExtras())
+    }
+
+    const limit = checkRateLimit(clientKey(req))
+    if (!limit.allowed) {
+      const retryAfter = retryAfterSeconds(limit)
       return jsonError(429, "Faucet rate limit hit. Try again later.", {
-        retry_after_seconds: Math.ceil((rate.resetAt - Date.now()) / 1000),
+        retry_after_seconds: retryAfter,
         ...faucetUnavailableExtras(),
-      })
+      }, { "Retry-After": String(retryAfter) })
     }
 
     const turnstile = await verifyTurnstile(body.turnstileToken, req)
     if (!turnstile.ok) {
       return jsonError(403, turnstile.error, faucetUnavailableExtras())
-    }
-
-    if (!faucetEnabled()) {
-      return jsonError(503, "Faucet payouts are not enabled yet.", faucetUnavailableExtras())
     }
 
     const backend = readFaucetBackendUrl()
@@ -129,10 +130,10 @@ function inspectTestnetAddress(address: string): { ok: true } | { ok: false; err
   return { ok: true }
 }
 
-async function verifyTurnstile(token: string | undefined, req: Request): Promise<{ ok: true } | { ok: false; error: string }> {
+async function verifyTurnstile(token: unknown, req: Request): Promise<{ ok: true } | { ok: false; error: string }> {
   const secret = process.env.ERGO_TESTNET_FAUCET_TURNSTILE_SECRET
   if (!secret) return { ok: true }
-  if (!token) return { ok: false, error: "turnstileToken required" }
+  if (typeof token !== "string" || !token) return { ok: false, error: "turnstileToken required" }
 
   const form = new FormData()
   form.set("secret", secret)
@@ -151,34 +152,6 @@ async function verifyTurnstile(token: string | undefined, req: Request): Promise
   } catch {
     return { ok: false, error: "Turnstile verification unavailable" }
   }
-}
-
-function checkRateLimit(key: string) {
-  const now = Date.now()
-  const current = memoryRateLimit.get(key)
-  if (!current || current.resetAt <= now) {
-    const next = { count: 1, resetAt: now + WINDOW_MS }
-    memoryRateLimit.set(key, next)
-    return { allowed: true, resetAt: next.resetAt }
-  }
-  current.count += 1
-  return { allowed: current.count <= MAX_REQUESTS_PER_WINDOW, resetAt: current.resetAt }
-}
-
-function clientKey(req: Request) {
-  return (
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "local"
-  )
-}
-
-function faucetEnabled() {
-  return process.env.ERGO_TESTNET_FAUCET_ENABLED === "true" && faucetConfigured()
-}
-
-function faucetConfigured() {
-  return Boolean(process.env.ERGO_TESTNET_FAUCET_BACKEND_URL && process.env.ERGO_TESTNET_FAUCET_BACKEND_TOKEN)
 }
 
 function faucetAmountNanoErg() {
@@ -201,10 +174,15 @@ function readFaucetBackendUrl(): { ok: true; url: URL } | { ok: false; error: st
   }
 }
 
-function jsonError(status: number, error: string, extras?: Record<string, unknown>) {
-  return NextResponse.json({ ok: false, error, ...(extras ?? {}) }, {
+function jsonError(
+  status: number,
+  error: string,
+  extras?: Record<string, unknown>,
+  headers?: Record<string, string>,
+) {
+  return NextResponse.json({ ok: false, error, ...extras }, {
     status,
-    headers: { "Cache-Control": "no-store" },
+    headers: { "Cache-Control": "no-store", ...headers },
   })
 }
 

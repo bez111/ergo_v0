@@ -3,37 +3,22 @@ import { NextRequest } from 'next/server'
 
 export const runtime = 'nodejs'
 
-// Fonts - commented out for now as fonts might not exist
-/*
-const fontBold = fetch(
-  new URL('../../../../public/fonts/Inter-Bold.ttf', import.meta.url)
-).then((res) => res.arrayBuffer())
-
-const fontRegular = fetch(
-  new URL('../../../../public/fonts/Inter-Regular.ttf', import.meta.url)
-).then((res) => res.arrayBuffer())
-*/
-
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    
-    // Get parameters
-    const title = searchParams.get('title') || 'Ergo Platform'
-    const description = searchParams.get('description') || 'Resilient DeFi Blockchain'
-    const category = searchParams.get('category') || 'Technology'
-    const author = searchParams.get('author')
-    const date = searchParams.get('date')
+    // Longer text would not fit the card, and laying it out costs CPU time.
+    const text = (name: string, maxLength: number) => {
+      const value = searchParams.get(name)?.trim() ?? ''
+      return value.length > maxLength ? `${value.slice(0, maxLength - 1).trimEnd()}…` : value
+    }
+
+    const title = text('title', 120) || 'Ergo Platform'
+    const description = text('description', 200) || 'Resilient DeFi Blockchain'
+    const category = text('category', 40) || 'Technology'
+    const author = text('author', 60)
+    const date = text('date', 30)
     const template = searchParams.get('template') || 'default'
     
-    // Fonts disabled for now - use system fonts
-    /*
-    const [fontDataBold, fontDataRegular] = await Promise.all([
-      fontBold,
-      fontRegular,
-    ])
-    */
-
     // Different templates for different content types
     const templates = {
       default: (
@@ -341,23 +326,6 @@ export async function GET(request: NextRequest) {
       {
         width: 1200,
         height: 630,
-        // Fonts disabled for now - will use default system fonts
-        /*
-        fonts: [
-          {
-            name: 'Inter',
-            data: fontDataBold,
-            style: 'normal',
-            weight: 700,
-          },
-          {
-            name: 'Inter',
-            data: fontDataRegular,
-            style: 'normal',
-            weight: 400,
-          },
-        ],
-        */
       }
     )
   } catch (e: unknown) {

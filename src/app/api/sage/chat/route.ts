@@ -1,6 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk"
+import { readJsonObject, RequestBodyError } from "@/lib/http/read-json"
+import { checkSageRateLimit, clientKey, retryAfterSeconds } from "@/lib/rate-limit"
+import { MAX_QUESTION_CHARS, modelHistory } from "@/lib/sage/history"
 import { retrieve, formatContext } from "@/lib/sage/retrieve"
-import { checkRateLimit, clientKey } from "@/lib/sage/rate-limit"
 import { decidePremium } from "@/lib/sage/payments/gate"
 import {
   hashQuestionForToken,
@@ -11,29 +13,16 @@ import {
 export const runtime = "nodejs"
 export const maxDuration = 60
 
-// Free tier — Haiku 4.5, short answers, light retrieval.
-const MODEL_FREE = "claude-haiku-4-5-20251001"
-const MAX_TOKENS_FREE = 800
-const RAG_K_FREE = 5
+// Free tier: short answers, light retrieval. Premium tier: deeper retrieval and
+// longer answers, only for a request that carries a valid Sage payment token.
+// The rates are USD per million tokens and feed the cost estimate in the log.
+const TIERS = {
+  free: { model: "claude-haiku-4-5-20251001", maxTokens: 800, documents: 5, inputRate: 1, outputRate: 5 },
+  premium: { model: "claude-sonnet-4-6", maxTokens: 2400, documents: 10, inputRate: 3, outputRate: 15 },
+} as const
 
-// Premium tier — Sonnet 4.6, deeper retrieval, longer answers. Only
-// enabled when the request carries a valid Sage payment token.
-const MODEL_PREMIUM = "claude-sonnet-4-6"
-const MAX_TOKENS_PREMIUM = 2400
-const RAG_K_PREMIUM = 10
-
-const MAX_HISTORY = 12
-
-interface ChatMessage {
-  role: "user" | "assistant"
-  content: string
-}
-
-interface ChatRequest {
-  messages?: unknown
-  /** HMAC token from /api/sage/verify-payment — promotes the call to the premium tier. */
-  paymentToken?: string
-}
+/** Twelve turns of the longest text that the model history keeps, in any script. */
+const MAX_BODY_BYTES = 512 * 1024
 
 const SYSTEM_PROMPT_BASE = `You are Sage, the agent-economy concierge for Ergo (https://www.ergoblockchain.org).
 
@@ -63,8 +52,7 @@ const FREE_TIER_TAIL = `\n\nTier: FREE. Keep answers under 250 words. One short 
 const PREMIUM_TIER_TAIL = `\n\nTier: PREMIUM (the user paid in testnet ERG via an Accord Note for this answer). Take the full context window — go up to 2000 tokens if the question warrants it. Walk through reasoning step-by-step. When code questions come, still don't invent SDK calls (rule 4 stands), but you may sketch ErgoScript pseudo-syntax that compiles in spirit and link to the canonical source. Show your sources inline.`
 
 function buildPrompt(latestUserMessage: string, premium: boolean): string {
-  const k = premium ? RAG_K_PREMIUM : RAG_K_FREE
-  const docs = retrieve(latestUserMessage, k)
+  const docs = retrieve(latestUserMessage, TIERS[premium ? "premium" : "free"].documents)
   const context = formatContext(docs)
   const tail = premium ? PREMIUM_TIER_TAIL : FREE_TIER_TAIL
   const base = `${SYSTEM_PROMPT_BASE}${tail}`
@@ -73,67 +61,35 @@ function buildPrompt(latestUserMessage: string, premium: boolean): string {
     : `${base}\n\n(No indexed context matched this query — answer "I don't have that in the indexed docs" if you can't honestly answer from general Ergo knowledge.)`
 }
 
-function sanitizeHistory(messages: unknown): ChatMessage[] {
-  if (!Array.isArray(messages)) return []
-  return messages
-    .slice(-MAX_HISTORY)
-    .filter(
-      (m): m is ChatMessage =>
-        typeof m === "object" &&
-        m !== null &&
-        ("role" in m) &&
-        ((m as ChatMessage).role === "user" || (m as ChatMessage).role === "assistant") &&
-        typeof (m as ChatMessage).content === "string" &&
-        (m as ChatMessage).content.length > 0 &&
-        (m as ChatMessage).content.length <= 4000,
-    )
-    .map(({role, content}) => ({ role, content }))
-}
-
 export async function POST(req: Request) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return new Response(
-      JSON.stringify({ error: "Sage is offline (missing ANTHROPIC_API_KEY)." }),
-      { status: 503, headers: { "content-type": "application/json" } },
-    )
-  }
+  if (!process.env.ANTHROPIC_API_KEY) return jsonError(503, "Sage is offline (missing ANTHROPIC_API_KEY).")
 
-  const rl = checkRateLimit(clientKey(req))
+  const rl = checkSageRateLimit(clientKey(req))
   if (!rl.allowed) {
-    return new Response(
-      JSON.stringify({
-        error: "Rate limit: 10 questions/minute. Take a breath, try again in a moment.",
-        resetAt: rl.resetAt,
-      }),
-      {
-        status: 429,
-        headers: {
-          "content-type": "application/json",
-          "retry-after": String(Math.max(1, Math.ceil((rl.resetAt - Date.now()) / 1000))),
-        },
-      },
+    return jsonError(
+      429,
+      "Rate limit: 10 questions/minute. Take a breath, try again in a moment.",
+      { resetAt: rl.resetAt },
+      { "retry-after": String(retryAfterSeconds(rl)) },
     )
   }
 
-  let body: ChatRequest
+  let body: Record<string, unknown>
   try {
-    body = (await req.json()) as ChatRequest
-  } catch {
-    return new Response(JSON.stringify({ error: "Invalid JSON body." }), {
-      status: 400,
-      headers: { "content-type": "application/json" },
-    })
+    body = await readJsonObject(req, MAX_BODY_BYTES)
+  } catch (error) {
+    if (error instanceof RequestBodyError) return jsonError(error.status, error.message)
+    throw error
   }
 
-  const messages = sanitizeHistory(body?.messages)
-  if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
-    return new Response(JSON.stringify({ error: "Last message must be from user." }), {
-      status: 400,
-      headers: { "content-type": "application/json" },
-    })
+  const question = Array.isArray(body.messages) ? body.messages.at(-1)?.content : undefined
+  if (typeof question === "string" && question.length > MAX_QUESTION_CHARS) {
+    return jsonError(400, `Question too long (max ${MAX_QUESTION_CHARS} characters).`)
   }
-
-  const latestUser = messages[messages.length - 1].content
+  const messages = modelHistory(body.messages)
+  const latest = messages.at(-1)
+  if (latest?.role !== "user") return jsonError(400, "Last message must be from user.")
+  const latestUser = latest.content
 
   // Premium routing: a valid token whose questionHash matches the
   // current question promotes the call. Any mismatch falls back to the
@@ -141,7 +97,7 @@ export async function POST(req: Request) {
   // worst we should do is downgrade quality. (We log it so we can spot
   // a token-binding regression.)
   let premium = false
-  if (typeof body?.paymentToken === "string" && body.paymentToken.length <= 4096) {
+  if (typeof body.paymentToken === "string" && body.paymentToken.length <= 4096) {
     const tokenCheck = verifyPaymentToken(body.paymentToken)
     if (tokenCheck.ok && tokenCheck.payload) {
       const expected = hashQuestionForToken(latestUser)
@@ -170,27 +126,25 @@ export async function POST(req: Request) {
   ) {
     const decision = decidePremium(latestUser, messages)
     if (decision.isPremium) {
-      return new Response(
-        JSON.stringify({
-          error: "premium_payment_required",
-          reason: decision.reason,
-          rationale: decision.rationale,
-        }),
-        { status: 402, headers: { "content-type": "application/json" } },
-      )
+      return jsonError(402, "premium_payment_required", {
+        reason: decision.reason,
+        rationale: decision.rationale,
+      })
     }
   }
 
   const system = buildPrompt(latestUser, premium)
-  const model = premium ? MODEL_PREMIUM : MODEL_FREE
-  const maxTokens = premium ? MAX_TOKENS_PREMIUM : MAX_TOKENS_FREE
+  const { model, maxTokens, inputRate, outputRate } = TIERS[premium ? "premium" : "free"]
 
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
   const encoder = new TextEncoder()
+  let upstream: ReturnType<typeof client.messages.stream> | undefined
+  let readerLeft = false
   const stream = new ReadableStream({
     async start(controller) {
       const send = (event: string, data: unknown) => {
+        if (readerLeft) return
         controller.enqueue(
           encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`),
         )
@@ -201,18 +155,18 @@ export async function POST(req: Request) {
       send("tier", { tier: premium ? "premium" : "free", model })
 
       try {
-        const upstream = client.messages.stream({
-          model,
-          max_tokens: maxTokens,
-          system,
-          messages,
-        })
+        upstream = client.messages.stream(
+          { model, max_tokens: maxTokens, system, messages },
+          { signal: req.signal },
+        )
 
+        let answered = false
         for await (const event of upstream) {
           if (
             event.type === "content_block_delta" &&
             event.delta.type === "text_delta"
           ) {
+            answered ||= event.delta.text.trim().length > 0
             send("delta", { text: event.delta.text })
           }
         }
@@ -220,25 +174,33 @@ export async function POST(req: Request) {
         const finalMessage = await upstream.finalMessage()
         const inTok = finalMessage.usage.input_tokens
         const outTok = finalMessage.usage.output_tokens
-        // Approximate cost. Free = Haiku 4.5 ($1/$5 per M). Premium =
-        // Sonnet 4.6 ($3/$15 per M as of 2026-05). Logged for ops grep.
-        const inRate = premium ? 3 : 1
-        const outRate = premium ? 15 : 5
-        const costUsd = (inTok / 1_000_000) * inRate + (outTok / 1_000_000) * outRate
+        const costUsd = (inTok * inputRate + outTok * outputRate) / 1_000_000
         console.log(
           `[sage] tier=${premium ? "PREMIUM" : "free"} tokens=${inTok}/${outTok} cost=$${costUsd.toFixed(5)} stop=${finalMessage.stop_reason}`,
         )
-        send("done", {
-          stopReason: finalMessage.stop_reason,
-          inputTokens: inTok,
-          outputTokens: outTok,
-        })
-      } catch {
-        console.error("[sage] Anthropic request failed")
+        if (answered) {
+          send("done", {
+            stopReason: finalMessage.stop_reason,
+            inputTokens: inTok,
+            outputTokens: outTok,
+          })
+        } else {
+          send("error", { message: "There is no answer to this question. Try to phrase it differently." })
+        }
+      } catch (error) {
+        // The reader left: the request to the provider is already aborted.
+        if (readerLeft || req.signal.aborted) return
+        const status = error instanceof Anthropic.APIError ? error.status : undefined
+        console.error(`[sage] Anthropic request failed${status ? ` with HTTP ${status}` : ""}`)
         send("error", { message: "The answer provider is unavailable. Please try again." })
       } finally {
-        controller.close()
+        if (!readerLeft) controller.close()
       }
+    },
+    cancel() {
+      // Nobody reads the rest of the answer, so stop paying for it.
+      readerLeft = true
+      upstream?.abort()
     },
   })
 
@@ -249,4 +211,13 @@ export async function POST(req: Request) {
       "x-accel-buffering": "no",
     },
   })
+}
+
+function jsonError(
+  status: number,
+  error: string,
+  extras?: Record<string, unknown>,
+  headers?: Record<string, string>,
+) {
+  return Response.json({ error, ...extras }, { status, headers: { "cache-control": "no-store", ...headers } })
 }

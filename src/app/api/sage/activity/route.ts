@@ -7,7 +7,8 @@
  * thesis ("we eat our own food") is visibly proven, not just claimed.
  *
  * No auth, no rate limit — explorer data is already public; we just shape
- * it into Sage-domain language.
+ * it into Sage-domain language. Any origin may read it: the embeddable widget
+ * runs in a sandboxed iframe, which has the opaque origin "null".
  */
 
 import { NextResponse } from "next/server"
@@ -16,9 +17,11 @@ import { fetchSageActivity } from "@/lib/sage/explorer/fetch-tx"
 export const runtime = "nodejs"
 export const revalidate = 30
 
+const anyOrigin = { "access-control-allow-origin": "*" }
+
 export async function GET(req: Request) {
-  const url = new URL(req.url)
-  const limit = Math.min(Number(url.searchParams.get("limit") ?? "8"), 25)
+  const requested = Number.parseInt(new URL(req.url).searchParams.get("limit") ?? "", 10)
+  const limit = Number.isInteger(requested) ? Math.min(Math.max(requested, 1), 25) : 8
 
   const SAGE_NETWORK = (process.env.SAGE_NETWORK ?? "testnet") as "mainnet" | "testnet"
   const SAGE_ADDRESS = process.env.SAGE_WALLET_ADDRESS
@@ -33,13 +36,13 @@ export async function GET(req: Request) {
         events: [],
         error: "SAGE_WALLET_ADDRESS not configured",
       },
-      { headers: { "cache-control": "no-store" } },
+      { headers: { "cache-control": "no-store", ...anyOrigin } },
     )
   }
 
   const result = await fetchSageActivity(SAGE_ADDRESS, limit, SAGE_NETWORK)
 
   return NextResponse.json(result, {
-    headers: { "cache-control": "public, max-age=30, s-maxage=30" },
+    headers: { "cache-control": "public, max-age=30, s-maxage=30", ...anyOrigin },
   })
 }

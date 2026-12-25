@@ -196,7 +196,7 @@ async function fetchBoxFromAddressList(
   try {
     const res = await fetch(
       `${apiBase}/boxes/unspent/byAddress/${address}?limit=200`,
-      { next: { revalidate: 60 } },
+      { next: { revalidate: 60 }, signal: AbortSignal.timeout(4000) },
     )
     if (!res.ok) return undefined
     const body = (await res.json()) as {
@@ -275,7 +275,8 @@ export interface SageActivityResult {
  * The classifier is deliberately heuristic — the explorer doesn't tell us
  * "this is a settle"; we infer from input shape:
  *  - any input with R4 + R5 + R6 registers → a Note was the input → settlement
- *  - else → issuance / transfer (good enough for the feed)
+ *  - an output to Sage with those registers → a Note was created → issuance
+ *  - else → transfer
  */
 export async function fetchSageActivity(
   receiver: string,
@@ -286,7 +287,7 @@ export async function fetchSageActivity(
   try {
     const res = await fetch(
       `${base}/addresses/${receiver}/transactions?limit=${Math.min(limit, 50)}`,
-      { next: { revalidate: 30 } },
+      { next: { revalidate: 30 }, signal: AbortSignal.timeout(4000) },
     )
     if (!res.ok) {
       return { ok: false, network, receiver, total: 0, events: [], error: `explorer ${res.status}` }
@@ -321,7 +322,7 @@ export async function fetchSageActivity(
         .reduce((s, o) => s + o.value, 0)
       const type: SageActivityType = noteInput
         ? "settlement"
-        : inflow > 0
+        : noteOutput
           ? "issuance"
           : "transfer"
       return {
