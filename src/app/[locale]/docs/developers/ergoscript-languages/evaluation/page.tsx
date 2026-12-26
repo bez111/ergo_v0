@@ -1,10 +1,10 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Calculator } from "lucide-react";
 import 'katex/dist/katex.min.css';
-import { InlineMath, BlockMath } from 'react-katex';
+import { InlineMath, BlockMath } from "@/components/math";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/evaluation")
 
 export default function EvaluationPage() {
   return (
@@ -76,7 +76,7 @@ export default function EvaluationPage() {
             <summary className="cursor-pointer list-none">
               <div className="flex items-center gap-2">
                 <div className="text-yellow-400 group-open:rotate-90 transition-transform">▶</div>
-                <h3 className="text-xl font-semibold inline">Definition 1</h3>
+                <h2 className="text-xl font-semibold inline">Definition 1</h2>
               </div>
             </summary>
             <div className="mt-4 pl-6 space-y-4">
@@ -103,7 +103,7 @@ export default function EvaluationPage() {
               are the denotations of values of the type <InlineMath math="A" />.
             </p>
             <p>
-              Thus the type <Link href="/docs/developers/ergoscript-languages/predefined-types#boolean" className="text-blue-400 hover:text-blue-300 underline">
+              Thus the type <Link aria-label="Boolean" href="/docs/developers/ergoscript-languages/predefined-types#boolean" className="text-blue-400 hover:text-blue-300 underline">
               <InlineMath math="\mathrm{Boolean}" /></Link> denotes the 2-element set <InlineMath math="\{\mathrm{true},\mathrm{false}\}" />, 
               because there are two values of type <InlineMath math="\mathrm{Boolean}" />. Likewise the type <InlineMath math="(T_1,\dots,T_n)" /> 
               denotes <InlineMath math="([\![T_1]\!],\dots,[\![T_n]\!])" /> because a value of type <InlineMath math="(T_1,\dots,T_n)" /> 
@@ -132,7 +132,7 @@ export default function EvaluationPage() {
             <summary className="cursor-pointer list-none">
               <div className="flex items-center gap-2">
                 <div className="text-yellow-400 group-open:rotate-90 transition-transform">▶</div>
-                <h3 className="text-xl font-semibold inline">Definition 2</h3>
+                <h2 className="text-xl font-semibold inline">Definition 2</h2>
               </div>
             </summary>
             <div className="mt-4 pl-6 space-y-4">

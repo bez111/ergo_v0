@@ -1,8 +1,6 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities, jsx-a11y/alt-text */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, jsx-a11y/alt-text */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ExternalLink,
   CheckCircle,
@@ -18,20 +16,10 @@ import {
   Activity,
   Store,
   Image,
-  Palette,
-  Tag,
-  Search,
-  Filter,
-  Heart,
-  Eye,
-  Download,
-  Upload,
-  Share2,
-  Grid3X3,
-  List,
-  Calendar
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/nfts/skyharbor")
 
 export default function SkyHarborPage() {
   return (
@@ -227,11 +215,11 @@ export default function SkyHarborPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Traditional Art Market</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Traditional Art Market</h3>
             <p className="text-gray-300 text-sm">Physical galleries with limited accessibility and high barriers to entry</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">SkyHarbor Approach</h4>
+            <h3 className="font-bold text-purple-400 mb-2">SkyHarbor Approach</h3>
             <p className="text-gray-300 text-sm">Digital marketplace with global accessibility and community-driven curation</p>
           </div>
         </div>
@@ -250,11 +238,11 @@ export default function SkyHarborPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Marketplace Interface</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Marketplace Interface</h3>
             <p className="text-gray-300 text-sm">Browse, search, and filter NFTs with advanced discovery tools</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Trading Dashboard</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Trading Dashboard</h3>
             <p className="text-gray-300 text-sm">Manage bids, track transactions, and monitor portfolio performance</p>
           </div>
         </div>

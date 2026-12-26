@@ -1,8 +1,10 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import React from "react";
 import { Link } from "@/i18n/navigation";
-import { BookOpen, Hammer, Camera, Package, LifeBuoy, HelpCircle, Cpu, Smartphone, Dock, ChevronRight, ChevronLeft } from "lucide-react";
+import { BookOpen, Hammer, Package, LifeBuoy, HelpCircle, Cpu, Smartphone, Dock, ChevronRight, ChevronLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup")
 
 const installSections = [
   {
@@ -101,7 +103,7 @@ function SectionGrid({ sections }: { sections: Section[] }) {
               className="pointer-events-auto absolute right-6 bottom-6 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center text-cyan-400 font-semibold hover:underline"
               tabIndex={-1}
             >
-              Learn more <ChevronRight className="w-4 h-4 ml-1" />
+              Learn more<span className="sr-only">: {section.title}</span> <ChevronRight className="w-4 h-4 ml-1" />
             </Link>
           </div>
         );

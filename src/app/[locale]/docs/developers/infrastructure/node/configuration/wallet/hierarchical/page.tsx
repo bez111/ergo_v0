@@ -1,14 +1,23 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  ChevronRight, Wallet, Key, Lock, Database, 
-  Shield, Settings, ExternalLink, FileText, AlertCircle,
-  CheckCircle, ArrowRight, GitBranch
+import {
+  ChevronRight,
+  Wallet,
+  Key,
+  Lock,
+  Database,
+  Shield,
+  Settings,
+  ExternalLink,
+  FileText,
+  AlertCircle,
+  CheckCircle,
+  GitBranch,
 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/wallet/hierarchical")
 
 export default function HierarchicalKeysPage() {
   return (
@@ -54,23 +63,23 @@ export default function HierarchicalKeysPage() {
             </div>
             <div className="grid md:grid-cols-5 gap-4 text-sm">
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3">
-                <h4 className="font-bold text-blue-400 mb-1">m</h4>
+                <h3 className="font-bold text-blue-400 mb-1">m</h3>
                 <p className="text-gray-300 text-xs">Master key</p>
               </div>
               <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-3">
-                <h4 className="font-bold text-green-400 mb-1">44'</h4>
+                <h3 className="font-bold text-green-400 mb-1">44'</h3>
                 <p className="text-gray-300 text-xs">BIP-44 standard</p>
               </div>
               <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-3">
-                <h4 className="font-bold text-purple-400 mb-1">coin_type'</h4>
+                <h3 className="font-bold text-purple-400 mb-1">coin_type'</h3>
                 <p className="text-gray-300 text-xs">Coin identifier</p>
               </div>
               <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-3">
-                <h4 className="font-bold text-orange-400 mb-1">change</h4>
+                <h3 className="font-bold text-orange-400 mb-1">change</h3>
                 <p className="text-gray-300 text-xs">External/internal</p>
               </div>
               <div className="bg-cyan-500/10 border border-cyan-500/20 rounded-lg p-3">
-                <h4 className="font-bold text-cyan-400 mb-1">address_index</h4>
+                <h3 className="font-bold text-cyan-400 mb-1">address_index</h3>
                 <p className="text-gray-300 text-xs">Address number</p>
               </div>
             </div>
@@ -155,7 +164,7 @@ export default function HierarchicalKeysPage() {
               Ergo node uses a secret root key (derived from seed) for the <em>change</em> address. After switching to EIP-3, supported by CoinBarn and Yoroi around that time, the node switched to the same change address as in the wallets, thus deriving an address corresponding to <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-400">m/44'/429'/0'/0/0</code>. (originally <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-400">m/1/2</code>)
             </p>
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-              <a href="https://www.ergoforum.org/t/an-issue-with-change-address-of-node-wallet/2940" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline font-semibold">Read More</a>
+              <a href="https://www.ergoforum.org/t/an-issue-with-change-address-of-node-wallet/2940" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline font-semibold">Forum thread: an issue with the change address of the node wallet</a>
             </div>
           </div>
         </section>
@@ -338,7 +347,7 @@ export default function HierarchicalKeysPage() {
               href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+              className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
             >
               <ExternalLink className="w-5 h-5 mr-2" /> BIP-32 Specification
             </a>
@@ -346,7 +355,7 @@ export default function HierarchicalKeysPage() {
               href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 bg-green-500 rounded-xl font-semibold text-white hover:bg-green-600 transition-transform hover:scale-105"
+              className="inline-flex items-center px-6 py-3 bg-green-500 rounded-xl font-semibold text-black hover:bg-green-600 transition-transform hover:scale-105"
             >
               <ExternalLink className="w-5 h-5 mr-2" /> BIP-39 Specification
             </a>

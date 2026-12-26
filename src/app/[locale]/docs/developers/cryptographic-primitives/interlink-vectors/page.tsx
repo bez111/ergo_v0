@@ -1,9 +1,10 @@
-
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft, Shield, Link as LinkIcon, GitBranch, Database } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/interlink-vectors")
 
 export default function InterlinkVectorsPage() {
   return (
@@ -30,10 +31,10 @@ export default function InterlinkVectorsPage() {
             Overview
           </h2>
           <p className="text-gray-300 mb-6">
-            Interlink vectors are a fundamental component of the <a href="/docs/developers/cryptographic-primitives/popow" className="text-blue-400 hover:text-blue-300 underline">Proof-of-Proof-of-Work (PoPow) protocol</a> in the Ergo blockchain. These vectors allow lightweight clients to verify the correctness of the blockchain without needing to download and validate the entire chain. By storing references to previous block headers at varying heights, interlink vectors create a hierarchical structure that supports efficient validation and compression of blockchain data, making them particularly useful for devices with limited resources such as mobile phones or IoT devices.
+            Interlink vectors are a fundamental component of the <Link href="/docs/developers/cryptographic-primitives/popow" className="text-blue-400 hover:text-blue-300 underline">Proof-of-Proof-of-Work (PoPow) protocol</Link> in the Ergo blockchain. These vectors allow lightweight clients to verify the correctness of the blockchain without needing to download and validate the entire chain. By storing references to previous block headers at varying heights, interlink vectors create a hierarchical structure that supports efficient validation and compression of blockchain data, making them particularly useful for devices with limited resources such as mobile phones or IoT devices.
           </p>
           <p className="text-gray-300 mb-6">
-            Interlink vectors work in conjunction with <a href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle trees</a> and PoPow proofs to ensure that the blockchain follows the longest chain rule, which is critical for maintaining the security and integrity of the network.
+            Interlink vectors work in conjunction with <Link href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle trees</Link> and PoPow proofs to ensure that the blockchain follows the longest chain rule, which is critical for maintaining the security and integrity of the network.
           </p>
         </section>
 

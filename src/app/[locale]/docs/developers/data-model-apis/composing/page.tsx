@@ -1,11 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
-import { Network, Box, Database, Eye, FileText, Settings, ExternalLink } from "lucide-react";
+import { Network, Settings, ExternalLink } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/composing")
 
 export default function ComposingTransactionsPage() {
   return (
@@ -73,7 +72,7 @@ export default function ComposingTransactionsPage() {
           <Link href="/docs/developers/data-model-apis/composing/chained-transaction" className="group">
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                   <Network className="w-6 h-6 text-purple-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-purple-400">Sending A Chained Transaction</h3>
@@ -90,7 +89,7 @@ export default function ComposingTransactionsPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction" className="group">
             <div className="bg-pink-500/10 border border-pink-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-pink-500/20 rounded-lg flex items-center justify-center">
                   <Settings className="w-6 h-6 text-pink-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-pink-400">Interacting with an Ergo Wallet</h3>
@@ -137,7 +136,7 @@ export default function ComposingTransactionsPage() {
                 <a href="https://github.com/ThierryM1212/transaction-builder/" className="inline-flex items-center text-purple-300 hover:text-purple-200 text-sm" target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="w-4 h-4 mr-1" /> GitHub
                 </a>
-                <span className="text-gray-500">|</span>
+                <span className="text-gray-400">|</span>
                 <a href="https://youtu.be/0VhfY7osT2k" className="inline-flex items-center text-pink-300 hover:text-pink-200 text-sm" target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="w-4 h-4 mr-1" /> Video
                 </a>

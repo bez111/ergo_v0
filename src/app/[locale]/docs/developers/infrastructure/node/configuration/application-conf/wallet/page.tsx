@@ -1,18 +1,14 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Wallet, 
-  Lock, 
-  Database, 
-  Settings, 
-  ChevronRight, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Lock,
+  Database,
+  Settings,
+  ChevronRight,
   ExternalLink,
   Shield,
   Key,
-  FileText,
   Globe,
   Coins,
   Filter,
@@ -21,9 +17,11 @@ import {
   Info,
   User,
   Server,
-  Building
+  Building,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/application-conf/wallet")
 
 export default function WalletConfigPage() {
   return (
@@ -223,7 +221,7 @@ export default function WalletConfigPage() {
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-indigo-400/10 border border-indigo-400/20 rounded-lg p-4">
-                <h4 className="font-bold text-indigo-400 mb-2">Maximum Inputs</h4>
+                <h3 className="font-bold text-indigo-400 mb-2">Maximum Inputs</h3>
                 <code className="text-indigo-400 font-mono block mb-2">maxInputs = 100</code>
                 <p className="text-gray-300 text-sm">
                   The <code className="bg-neutral-800 px-2 py-1 rounded text-indigo-400">maxInputs</code> setting determines the maximum number of inputs a transaction can have.
@@ -231,7 +229,7 @@ export default function WalletConfigPage() {
               </div>
               
               <div className="bg-indigo-400/10 border border-indigo-400/20 rounded-lg p-4">
-                <h4 className="font-bold text-indigo-400 mb-2">Optimal Inputs</h4>
+                <h3 className="font-bold text-indigo-400 mb-2">Optimal Inputs</h3>
                 <code className="text-indigo-400 font-mono block mb-2">optimalInputs = 3</code>
                 <p className="text-gray-300 text-sm">
                   The <code className="bg-neutral-800 px-2 py-1 rounded text-indigo-400">optimalInputs</code> setting specifies the preferred number of inputs for a transaction.
@@ -307,23 +305,23 @@ export default function WalletConfigPage() {
             
             <div className="grid md:grid-cols-3 gap-4">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+                <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                   <User className="w-4 h-4" /> User
-                </h4>
+                </h3>
                 <p className="text-gray-300 text-sm">For ordinary usage</p>
               </div>
               
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+                <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                   <Building className="w-4 h-4" /> Exchange
-                </h4>
+                </h3>
                 <p className="text-gray-300 text-sm">For high load situations, consuming ~20MB of RAM for Bloom filters</p>
               </div>
               
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+                <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                   <Server className="w-4 h-4" /> App Server
-                </h4>
+                </h3>
                 <p className="text-gray-300 text-sm">In between user and exchange profiles</p>
               </div>
             </div>

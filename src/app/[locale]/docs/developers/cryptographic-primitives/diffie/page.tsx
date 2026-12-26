@@ -1,11 +1,12 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-import React from "react";
-import { ArrowLeft, Shield } from "lucide-react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { BlockMath, InlineMath } from "react-katex";
+import { BlockMath } from "@/components/math";
 import "katex/dist/katex.min.css";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/diffie")
 
 export default function DiffiePage() {
   return (
@@ -74,7 +75,7 @@ export default function DiffiePage() {
         </p>
 
         <p className="text-gray-300 mb-6">
-          In ErgoScript, this transformation is implemented as <strong><a href="/docs/developers/ergoscript-languages/global-functions#provedhtuple" className="text-orange-400 hover:text-orange-300">proveDHTuple</a>(g, h, u, v)</strong>, allowing users to generate non-interactive proofs of Diffie-Hellman tuples.
+          In ErgoScript, this transformation is implemented as <strong><Link href="/docs/developers/ergoscript-languages/global-functions#provedhtuple" className="text-orange-400 hover:text-orange-300">proveDHTuple</Link>(g, h, u, v)</strong>, allowing users to generate non-interactive proofs of Diffie-Hellman tuples.
         </p>
 
         <hr className="border-neutral-700 my-8" />
@@ -94,7 +95,7 @@ export default function DiffiePage() {
 
         <h4 className="text-xl font-bold mb-4 text-white">Comparison with Other Platforms:</h4>
 
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700">
             <thead>
               <tr className="bg-neutral-800">
@@ -114,7 +115,7 @@ export default function DiffiePage() {
         </div>
 
         <p className="text-gray-300 mb-6">
-          For more information, see <a href="/docs/ecosystem/privacy/ergomixer" className="text-orange-400 hover:text-orange-300">ErgoMixer</a>.
+          For more information, see <Link href="/docs/ecosystem/privacy/ergomixer" className="text-orange-400 hover:text-orange-300">ErgoMixer</Link>.
         </p>
 
         <h3 className="text-2xl font-bold mb-4 text-white">Stealth Addresses</h3>
@@ -129,7 +130,7 @@ export default function DiffiePage() {
         </ul>
 
         <p className="text-gray-300 mb-6">
-          For more details, refer to the <a href="/docs/ecosystem/privacy/stealth-addresses" className="text-orange-400 hover:text-orange-300">Stealth Addresses</a> page.
+          For more details, refer to the <Link href="/docs/ecosystem/privacy/stealth-addresses" className="text-orange-400 hover:text-orange-300">Stealth Addresses</Link> page.
         </p>
 
         <hr className="border-neutral-700 my-8" />
@@ -213,8 +214,8 @@ export default function DiffiePage() {
         </p>
 
         <ul className="list-disc list-inside space-y-2 text-gray-300 mb-6">
-          <li><a href="/docs/ecosystem/privacy/ergomixer" className="text-orange-400 hover:text-orange-300">ErgoMixer</a></li>
-          <li><a href="/docs/ecosystem/privacy/stealth-addresses" className="text-orange-400 hover:text-orange-300">Stealth Addresses</a></li>
+          <li><Link href="/docs/ecosystem/privacy/ergomixer" className="text-orange-400 hover:text-orange-300">ErgoMixer</Link></li>
+          <li><Link href="/docs/ecosystem/privacy/stealth-addresses" className="text-orange-400 hover:text-orange-300">Stealth Addresses</Link></li>
         </ul>
       </div>
     </>

@@ -1,7 +1,7 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/tooling/basics-tutorial")
 
 const basicsChecklist = [
   "Install a supported SDK and connect it to a node or explorer API.",

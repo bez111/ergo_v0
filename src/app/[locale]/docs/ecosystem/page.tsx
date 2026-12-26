@@ -1,7 +1,6 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
-import Head from "next/head";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   Rocket,
   Settings,
@@ -20,9 +19,11 @@ import {
   GitBranch,
   Zap,
   Brain,
-  Code
+  Code,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem")
 
 export default function EcosystemPage() {
   const ecosystemSections = [
@@ -129,11 +130,6 @@ export default function EcosystemPage() {
 
   return (
     <>
-      <Head>
-        <title>Ergo Ecosystem - Explore the Ergo Universe</title>
-        <meta name="description" content="Explore the thriving Ergo ecosystem: robust infrastructure, DeFi, privacy, NFTs, governance, and tooling for builders and users." />
-        <meta name="keywords" content="ergo ecosystem, decentralized applications, defi, privacy, nft, governance, developer tools, blockchain" />
-      </Head>
 
       {/* Hero Section */}
       <div className="mb-12">

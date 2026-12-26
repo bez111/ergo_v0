@@ -1,32 +1,26 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { 
-  Coins, 
-  Shield, 
-  Code, 
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Shield,
+  Code,
   ExternalLink,
   ChevronRight,
-  Lock,
   Cpu,
-  Database,
   CheckCircle,
   Zap,
   Users,
-  Globe,
   GitBranch,
   Brain,
   GitCommit,
-  Network,
-  FileText,
-  Play,
   BookOpen,
   Atom,
   TrendingUp,
   AlertTriangle,
-  Target
+  Target,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/monetary-systems/gluon")
 
 export default function GluonPage() {
   return (
@@ -225,11 +219,11 @@ export default function GluonPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Liquidity Pools</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Liquidity Pools</h3>
             <p className="text-gray-300 text-sm">Two assets remain in the pool, traditional AMM approach</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Gluon W±</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Gluon W±</h3>
             <p className="text-gray-300 text-sm">One asset in reserve, generated assets outside, dual approach</p>
           </div>
         </div>
@@ -289,11 +283,11 @@ export default function GluonPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Buying Stablecoins</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Buying Stablecoins</h3>
             <p className="text-gray-300 text-sm">Combination of fission and beta decay operations</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Selling Stablecoins</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Selling Stablecoins</h3>
             <p className="text-gray-300 text-sm">Reverse operations through fusion and beta decay</p>
           </div>
         </div>

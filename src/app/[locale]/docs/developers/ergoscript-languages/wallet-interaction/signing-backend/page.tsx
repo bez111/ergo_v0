@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check, Server } from "lucide-react";
+import { ArrowLeft,Server } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "javascript" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/wallet-interaction/signing-backend")
 
 export default function SigningBackendPage() {
   return (
@@ -68,7 +36,7 @@ export default function SigningBackendPage() {
           In this use case, you may need to mint a token and send it to a user when their address is funded. To achieve this, it is recommended to define a wallet on your backend that can sign the transactions. The following code snippet demonstrates how this can be done:
         </div>
 
-        <CodeBlock language="javascript">{`import SignerWallet from '../src/services/WalletFromMnemonics';
+        <CodeBlock className="mb-6 border border-neutral-700" language="javascript">{`import SignerWallet from '../src/services/WalletFromMnemonics';
 
 // Example transaction
 const unsignedTx = {
@@ -89,7 +57,7 @@ const signedTx = wallet.sign(unsignedTx);
           In this use case, an off-chain bot is responsible for withdrawing funds from a contract. Similar to the previous use case, you will need a backend wallet to sign the transactions. The code snippet below illustrates how to achieve this:
         </div>
 
-        <CodeBlock language="javascript">{`import SignerWallet from '../src/services/WalletFromMnemonics';
+        <CodeBlock className="mb-6 border border-neutral-700" language="javascript">{`import SignerWallet from '../src/services/WalletFromMnemonics';
 
 // Example transaction
 const unsignedTx = {

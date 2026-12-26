@@ -1,17 +1,12 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   MessageCircle,
   Info,
-  ListChecks,
   Database,
   Users,
-  Link as LucideLink,
-  ArrowRight,
   Shield,
   GitBranch,
   Zap,
@@ -32,15 +27,17 @@ import {
   Wallet,
   Target,
   DollarSign,
-  BookOpen
+  BookOpen,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
+export const metadata = docsMetadata("/docs/ecosystem/infrastructure/rosen-bridge")
+
 export default function RosenBridgePage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-7 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <GitBranch className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -74,13 +71,13 @@ export default function RosenBridgePage() {
             The future of cross-chain asset transfers. Open-source protocol for secure, efficient, and decentralized bridging between Ergo and other blockchains.
           </p>
           <div className="flex flex-wrap gap-4 mb-6">
-            <a
+            <Link
               href="/docs/ecosystem/infrastructure"
               className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"></path></svg>
               Back to Infrastructure
-            </a>
+            </Link>
             <a
               href="https://t.me/rosen_bridge"
               target="_blank"
@@ -90,7 +87,7 @@ export default function RosenBridgePage() {
               <ExternalLink className="w-5 h-5 mr-2" /> Join Telegram
             </a>
             <Link
-              href="https://rosenbridge.io"
+              href="https://rosen.tech"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"
@@ -117,7 +114,7 @@ export default function RosenBridgePage() {
             href="https://t.me/rosen_bridge"
             target="_blank"
             rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 bg-cyan-600 rounded-lg font-semibold text-white hover:bg-cyan-700 transition-colors"
+              className="inline-flex items-center px-4 py-2 bg-cyan-700 rounded-lg font-semibold text-white hover:bg-cyan-800 transition-colors"
           >
               <MessageCircle className="w-4 h-4 mr-2" />
               Join Rosen Telegram
@@ -128,9 +125,9 @@ export default function RosenBridgePage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Shield className="w-5 h-5 text-orange-400" /> Architecture
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Rosen Bridge uses a unique architecture with <strong>Watchers</strong> and <strong>Guards</strong>. Watchers monitor blockchain activities and report to Guards, who process events and execute actions.
             </p>
@@ -151,9 +148,9 @@ export default function RosenBridgePage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Lock className="w-5 h-5 text-cyan-400" /> No Smart Contracts
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               One of the unique aspects is that it eliminates the need for deploying smart contracts on other chains. Consensus is achieved on Ergo by Guards.
             </p>
@@ -181,9 +178,9 @@ export default function RosenBridgePage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
                 <Coins className="w-4 h-4" /> Token Transfers
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Seamlessly transfer coins and tokens between Ergo and any other compatible blockchain.
               </p>
@@ -194,9 +191,9 @@ export default function RosenBridgePage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                 <Network className="w-4 h-4" /> Scalable Design
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Allows addition of new chains through independent modules while prioritizing user transaction success.
               </p>
@@ -207,9 +204,9 @@ export default function RosenBridgePage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <KeyRound className="w-4 h-4" /> RSN Token
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 The Rosen Token (RSN) serves as sybil resistance mechanism, fee distribution system, and access control.
               </p>
@@ -488,7 +485,7 @@ export default function RosenBridgePage() {
               href="https://t.me/rosen_bridge"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg font-semibold text-white hover:bg-orange-700 transition-colors"
+              className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg font-semibold text-black hover:bg-orange-700 transition-colors"
             >
               <MessageCircle className="w-4 h-4 mr-2" />
               Join Rosen Community
@@ -515,14 +512,14 @@ export default function RosenBridgePage() {
           {/* Prerequisites Section */}
           <Accordion type="multiple" className="mb-8">
             <AccordionItem value="prerequisites">
-              <AccordionTrigger className="text-2xl font-bold flex items-center gap-2">
+              <AccordionTrigger headingLevel={2} className="text-2xl font-bold flex items-center gap-2">
                 <Info className="w-6 h-6 text-yellow-400" /> Rosen Watcher Prerequisites
               </AccordionTrigger>
               <AccordionContent>
                 <div className="mb-6">
-                  <h3 className="text-lg font-semibold mb-2 flex items-center gap-2 text-orange-400">
+                  <h2 className="text-lg font-semibold mb-2 flex items-center gap-2 text-orange-400">
                     <Cpu className="w-5 h-5" /> Recommended Hardware Requirements
-                  </h3>
+                  </h2>
                   <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
                     <li>CPU: 2 cores</li>
                     <li>RAM: 2 GB</li>
@@ -530,17 +527,17 @@ export default function RosenBridgePage() {
                   </ul>
                 </div>
                 <div className="mb-6">
-                  <h3 className="text-lg font-semibold mb-2 flex items-center gap-2 text-cyan-400">
+                  <h2 className="text-lg font-semibold mb-2 flex items-center gap-2 text-cyan-400">
                     <Database className="w-5 h-5" /> Ergo Node
-                  </h3>
+                  </h2>
                   <p className="text-gray-300 text-sm mb-2">If you aren't running an explorer, you will need to run a node with <b>extraIndex</b> enabled. This setting, if set to true, allows the node to store all transactions, boxes, and addresses in an index. <b>extraCacheSize</b> sets the number of recently used extra indexes kept in memory.</p>
                   <div className="bg-neutral-900/80 border border-neutral-700 rounded-lg p-4 mb-2">
-                    <pre className="text-yellow-200 text-xs overflow-x-auto whitespace-pre-line">{`extraIndex = false
+                    <pre tabIndex={0} className="text-yellow-200 text-xs overflow-x-auto whitespace-pre-line">{`extraIndex = false
 extraCacheSize = 500`}</pre>
                   </div>
                   <p className="text-gray-400 text-xs mb-2">With your complete config looking something like this:</p>
                   <div className="bg-neutral-900/80 border border-neutral-700 rounded-lg p-4 mb-2">
-                    <pre className="text-yellow-200 text-xs overflow-x-auto whitespace-pre-line">{`ergo {
+                    <pre tabIndex={0} className="text-yellow-200 text-xs overflow-x-auto whitespace-pre-line">{`ergo {
     node {
         mining = false
         extraIndex = true
@@ -557,9 +554,9 @@ scorex {
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold mb-2 flex items-center gap-2 text-cyan-400">
+                  <h2 className="text-lg font-semibold mb-2 flex items-center gap-2 text-cyan-400">
                     <Settings className="w-5 h-5" /> Docker Compose
-                  </h3>
+                  </h2>
                   <p className="text-gray-300 text-sm mb-2">Docker Compose is a tool used for defining and running multi-container Docker applications. It uses YAML files to configure the application's services and performs the creation and start-up process of all the containers with a single command. Docker Compose is particularly useful for development, testing, and staging environments, as well as CI workflows.</p>
                   <p className="text-gray-300 text-sm mb-2">The recommended method for installing Docker Compose is to install Docker Desktop, which includes Docker Compose, Docker Engine, and Docker CLI. These are all necessary components for running multi-container Docker applications.</p>
                   <a href="https://docs.docker.com/desktop/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline text-sm inline-flex items-center gap-1">
@@ -573,7 +570,7 @@ scorex {
           {/* Watcher Setup Guides */}
           <Accordion type="multiple" className="mb-8">
             <AccordionItem value="ergo-watcher-setup">
-              <AccordionTrigger className="text-2xl font-bold flex items-center gap-2">
+              <AccordionTrigger headingLevel={2} className="text-2xl font-bold flex items-center gap-2">
                 <Settings className="w-6 h-6 text-orange-400" /> Ergo Rosen Bridge Watcher Setup
               </AccordionTrigger>
               <AccordionContent>
@@ -584,37 +581,37 @@ scorex {
                   <p className="text-orange-200 text-sm italic">This section is adapted from the `deploy-docker.md` in the Rosen Bridge documentation.</p>
                 </div>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">1. Clone the Repository and Prepare the Environment</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">1. Clone the Repository and Prepare the Environment</h3>
                 <p className="text-gray-300 mb-3">First, clone the operational repository and navigate to the watcher directory:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`git clone https://github.com/rosen-bridge/operation.git
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`git clone https://github.com/rosen-bridge/operation.git
 cd operation/watcher/`}</pre>
                 <p className="text-gray-300 mb-3">Create and configure the environment file from the provided template:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">{`cp env.template .env
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">{`cp env.template .env
 # Edit the .env file to set POSTGRES_PASSWORD, POSTGRES_USER, POSTGRES_DB, and POSTGRES_PORT`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">2. Configure Environment Variables and Permissions</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">2. Configure Environment Variables and Permissions</h3>
                 <p className="text-gray-300 mb-3">Set up necessary environment variables in the `.env` file and adjust file permissions:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`POSTGRES_PASSWORD=your_password    # Random alphanumeric password (no special characters)
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`POSTGRES_PASSWORD=your_password    # Random alphanumeric password (no special characters)
 POSTGRES_USER=your_user            # Random username
 POSTGRES_DB=your_db                # Random database name
 POSTGRES_PORT=5432                 # Default is 5432, can be changed`}</pre>
                 <p className="text-gray-300 mb-3">Adjust permissions and create `local.yaml`:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`sudo chown -R 3000:3000 logs
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`sudo chown -R 3000:3000 logs
 touch config/local.yaml`}</pre>
                 <p className="text-gray-300 mb-3">For <b>macOS</b> users, set permissions for the logs directory:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">{`sudo chmod -R 707 logs`}</pre>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">{`sudo chmod -R 707 logs`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">3. (Optional) Configure Docker for ARM Devices</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">3. (Optional) Configure Docker for ARM Devices</h3>
                 <p className="text-gray-300 mb-4">If you are deploying on Raspberry Pi or other ARM devices, ensure Docker is set up to support ARM architecture.</p>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">4. Pull Docker Images and Start the Watcher</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">4. Pull Docker Images and Start the Watcher</h3>
                 <p className="text-gray-300 mb-3">Before starting the watcher, pull the necessary Docker images and run the service:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">{`docker compose pull
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">{`docker compose pull
 docker compose up -d`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">5. Configure `local.yaml` for Ergo</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">5. Configure `local.yaml` for Ergo</h3>
                 <p className="text-gray-300 mb-3">Set up the `local.yaml` configuration file specifically for the Ergo network:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`network: ergo
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`network: ergo
 api:
   apiKeyHash: 'YOUR_API_KEY_HASH'
 ergo:
@@ -628,15 +625,15 @@ observation:
   validThreshold: 720`}</pre>
                 <p className="text-gray-300 mb-4">Replace placeholders with your actual values and URLs according to your setup requirements.</p>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">6. Start the Watcher and Monitor</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">6. Start the Watcher and Monitor</h3>
                 <p className="text-gray-300 mb-3">After configuring all files and setting up the environment, start the watcher:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`docker compose up -d`}</pre>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-3 overflow-x-auto">{`docker compose up -d`}</pre>
                 <p className="text-gray-300 mb-3">Access the watcher UI by visiting:</p>
                 <p className="text-gray-300 mb-4"><a href="http://localhost:3030" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline font-semibold">http://localhost:3030</a></p>
                 <p className="text-gray-300 mb-4">Use this dashboard to monitor network information and health status.</p>
 
                 <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-4">
-                  <h5 className="font-bold text-yellow-400 mb-2">Notes</h5>
+                  <h4 className="font-bold text-yellow-400 mb-2">Notes</h4>
                   <ul className="list-disc pl-6 text-gray-300 text-sm space-y-1">
                     <li>Adjust the `apiKeyHash` and `mnemonic` in `local.yaml` or via the `.env` file for security.</li>
                     <li>Ensure your Docker environment is properly configured, especially for ARM-based deployments.</li>
@@ -648,7 +645,7 @@ observation:
             </AccordionItem>
             {/* Здесь можно добавить другие AccordionItem для других сетапов */}
             <AccordionItem value="bitcoin-watcher-setup">
-              <AccordionTrigger className="text-2xl font-bold flex items-center gap-2">
+              <AccordionTrigger headingLevel={2} className="text-2xl font-bold flex items-center gap-2">
                 <Settings className="w-6 h-6 text-orange-400" /> Bitcoin Rosen Bridge Watcher Setup
               </AccordionTrigger>
               <AccordionContent>
@@ -659,66 +656,66 @@ observation:
                   <p className="text-orange-200 text-sm italic">This section is adapted from the <code>deploy-docker.md</code> section in the Rosen Bridge documentation.</p>
                 </div>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Docker Setup</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Docker Setup</h3>
                 <ol className="list-decimal pl-6 text-gray-300 mb-4 space-y-2">
                   <li>
                     <b>Clone the Operation repository and navigate to the watcher directory:</b>
-                    <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`git clone https://github.com/rosen-bridge/operation.git
+                    <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`git clone https://github.com/rosen-bridge/operation.git
 cd operation/watcher/`}</pre>
                   </li>
                   <li>
                     <b>Create your environment file <code>.env</code> based on the <code>env.template</code> file:</b>
-                    <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`cp env.template .env`}</pre>
+                    <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`cp env.template .env`}</pre>
                     <div className="bg-neutral-900/60 border-l-4 border-cyan-400 p-3 mb-2 rounded text-cyan-200 text-xs">
                       To view hidden <code>.env</code> files later, use <b>ls -a</b>.
                     </div>
                   </li>
                 </ol>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Environment Variable Configurations</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Environment Variable Configurations</h3>
                 <p className="text-gray-300 mb-2">Configure the required environment variables in the <code>.env</code> file (ensure no spaces after the '=' sign):</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`POSTGRES_PASSWORD=your_random_password
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`POSTGRES_PASSWORD=your_random_password
 POSTGRES_USER=your_random_username
 POSTGRES_DB=your_random_db_name
 POSTGRES_PORT=5432`}</pre>
                 <p className="text-gray-300 mb-2">Set permissions and create the <code>local.yaml</code> file in the <code>config</code> directory:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`sudo chown -R 3000:3000 logs
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`sudo chown -R 3000:3000 logs
 touch config/local.yaml`}</pre>
                 <p className="text-gray-300 mb-2">For <b>MacOS</b> users, set 707 permission for the logs directory:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">{`sudo chmod -R 707 logs`}</pre>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">{`sudo chmod -R 707 logs`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Working with Docker</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Working with Docker</h3>
                 <div className="mb-4">
                   <b>Checking logs</b>
-                  <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose logs`}</pre>
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose logs`}</pre>
                   <b>Updating your watcher</b>
-                  <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose pull
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose pull
 docker compose down
 docker compose up -d`}</pre>
                   <b>Restarting your watcher</b>
-                  <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose up -d`}</pre>
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose up -d`}</pre>
                   <b>no configuration files provided: not found</b>
                   <div className="bg-neutral-900/60 border-l-4 border-yellow-400 p-3 mb-2 rounded text-yellow-200 text-xs">
                     Ensure you're in the correct directory. You should execute docker compose commands from within the <code>operation/watcher</code> folder.
                   </div>
                   <b>Dumping databases</b>
-                  <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose down
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose down
 docker volume remove watcher_postgres-data
 # ---edit block height in YAML after this step
 docker compose up -d`}</pre>
                   <b>Clearing Volumes</b>
-                  <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose down --volumes
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose down --volumes
 docker compose up -d`}</pre>
                   <b>Clean Slate</b>
-                  <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker ps -a
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker ps -a
 docker compose down
 docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3
 # Then delete the folder and start fresh`}</pre>
                 </div>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Note for Raspberry Pi ARM Users</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Note for Raspberry Pi ARM Users</h3>
                 <p className="text-gray-300 mb-2">To run the watcher on an ARM-based Raspberry Pi, use an ARM-based DB image. Update your <code>docker-compose.yml</code>:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`services:
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`services:
   db:
     # image: rapidfort/postgresql:16.0.0
     image: arm64v8/postgres:16.0
@@ -726,30 +723,30 @@ docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3
       # - postgres-data:/bitnami/postgresql
       - postgres-data:/var/lib/postgresql/data/`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Pull Docker Images and Run Service</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose pull`}</pre>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Pull Docker Images and Run Service</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose pull`}</pre>
                 <p className="text-gray-300 mb-2">Set up your <code>local.yaml</code> using the instructions in the next section (Local Config). After saving changes, run the container:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose up -d`}</pre>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`docker compose up -d`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Local Config</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Local Config</h3>
                 <p className="text-gray-300 mb-2">To start your watcher, configure the <code>local.yaml</code> file.</p>
                 <b>Specify the Target Network</b>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`network: bitcoin`}</pre>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`network: bitcoin`}</pre>
                 <b>API Configuration</b>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`api:
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`api:
   apiKeyHash: "YOUR_API_KEY_HASH"`}</pre>
                 <div className="bg-neutral-900/60 border-l-4 border-cyan-400 p-3 mb-2 rounded text-cyan-200 text-xs">
                   To secure action-based APIs (e.g., lock, unlock), set a unique and robust API key hash using the Blake2b algorithm.<br />
                   You can generate the hash using the Rosen CLI:
-                  <pre className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`npx @rosen-bridge/cli blake2b-hash YOUR_API_KEY`}</pre>
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`npx @rosen-bridge/cli blake2b-hash YOUR_API_KEY`}</pre>
                   Or with Docker:
-                  <pre className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`docker run -it --rm node:18.16 npx --yes @rosen-bridge/cli blake2b-hash YOUR_API_KEY`}</pre>
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`docker run -it --rm node:18.16 npx --yes @rosen-bridge/cli blake2b-hash YOUR_API_KEY`}</pre>
                 </div>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Bitcoin Configuration</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Bitcoin Configuration</h3>
                 <p className="text-gray-300 mb-2">Choose your information source for the Bitcoin network and specify connection info.</p>
                 <b>RPC Example:</b>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`bitcoin:
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`bitcoin:
   type: rpc
   rpc:
     url: "YOUR_RPC_URL"
@@ -762,48 +759,48 @@ docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3
                   Configure <code>bitcoin.conf</code> in the appropriate directory for your OS.<br />
                   Generate RPC username and password using <a href="https://jlopp.github.io/bitcoin-core-rpc-auth-generator/" className="text-cyan-400 underline">this RPC auth generator</a>.<br />
                   Paste the <code>rpcauth</code> line and add:
-                  <pre className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`server=1
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`server=1
 rpcbind=0.0.0.0
 rpcallowip=0.0.0.0/0
 txindex=1
 rest=1`}</pre>
                   For security, limit <code>rpcallowip</code> to Docker network:
-                  <pre className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`rpcallowip=172.16.0.0/12`}</pre>
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`rpcallowip=172.16.0.0/12`}</pre>
                   Restart Bitcoin Core:
-                  <pre className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`bitcoin-cli stop
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`bitcoin-cli stop
 bitcoind -daemon`}</pre>
                   Verify sync:
-                  <pre className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`bitcoin-cli getblockchaininfo`}</pre>
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`bitcoin-cli getblockchaininfo`}</pre>
                   <b>Important:</b> A pruned Bitcoin node is not compatible. The watcher requires <code>txindex=1</code>.<br />
                   To speed up sync: <code>dbcache=4096</code> (adjust to your RAM).<br />
                   As of June 2024, the Bitcoin blockchain size is ~657GB.<br />
                   Only use full-node, txindex=1 snapshots.<br />
                   Monitor sync progress: <code>bitcoin-cli getblockchaininfo</code> (look for <code>verificationprogress: 1.000000</code>).<br />
                   If resources are limited, run Bitcoin node on a separate machine and update your <code>local.yaml</code> accordingly.
-                  <pre className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`bitcoin:
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`bitcoin:
   type: rpc
   rpc:
     url: "http://<user>:<password>@<remote-ip>:8332"`}</pre>
                   Set <code>rpcallowip</code> in bitcoin.conf to allow the watcher machine's IP.<br />
                   To enable transaction broadcasting (optional, for debugging):
-                  <pre className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`zmqpubrawtx=tcp://0.0.0.0:28332`}</pre>
+                  <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-xs text-orange-300 mb-2 overflow-x-auto">{`zmqpubrawtx=tcp://0.0.0.0:28332`}</pre>
                 </div>
                 <b>Or use esplora:</b>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`bitcoin:
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`bitcoin:
   type: esplora
   esplora:
     url: https://mempool.space`}</pre>
                 <b>Set your watcher's initial height:</b>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`initial:
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`initial:
   height: LATEST_BITCOIN_HEIGHT`}</pre>
                 <b>Customize observation confirmation and validity threshold:</b>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`observation:
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`observation:
   confirmation: 2
   validThreshold: 72`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Ergo Configuration</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Ergo Configuration</h3>
                 <p className="text-gray-300 mb-2">Even if running a Bitcoin Watcher, you must configure the Ergo section.</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`ergo:
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`ergo:
   mnemonic: "YOUR_WALLET_MNEMONIC"
   type: node
   node:
@@ -815,8 +812,8 @@ bitcoind -daemon`}</pre>
     confirmation: 10
     validThreshold: 720`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Example Configuration for Bitcoin Watcher</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`network: bitcoin
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Example Configuration for Bitcoin Watcher</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">{`network: bitcoin
 api:
   apiKeyHash: "YOUR_API_KEY_HASH"
 ergo:
@@ -837,7 +834,7 @@ observation:
   confirmation: 2
   validThreshold: 72`}</pre>
 
-                <h4 className="text-xl font-semibold text-cyan-400 mb-3">Get Your Watcher Permit</h4>
+                <h3 className="text-xl font-semibold text-cyan-400 mb-3">Get Your Watcher Permit</h3>
                 <p className="text-gray-300 mb-2">After setup and running your watcher, access the watcher UI at <a href="http://localhost:3030" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline font-semibold">http://localhost:3030</a>.<br />Here you can view network info, assets, health, and perform actions.<br />To activate your watcher, use the <b>LOCK</b> action and use assets from the watcher wallet for registration and obtaining reporting permits.<br />Top up your wallet with the required ERG and RSN amounts to receive permits.</p>
                 <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-4 mb-4">
                   <b>As a watcher, your responsibilities:</b>
@@ -864,9 +861,9 @@ observation:
             <AccordionItem value="operational">
               <AccordionTrigger className="text-xl font-semibold">Operational</AccordionTrigger>
               <AccordionContent>
-                <h4 className="font-semibold text-cyan-400 mb-2 mt-4">Role and Rewards</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2 mt-4">Role and Rewards</h3>
                 <p className="text-gray-300 mb-2">Watchers are essential for accurate reporting and receive <span className="text-orange-400 font-semibold">70% of transaction fees</span> as rewards for successful and accurate reporting. (while 30% goes to the guard set). 25% of the emission is also reserved for 'Event-Based Emission (Rewards)'.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Who can become a Watcher?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Who can become a Watcher?</h3>
                 <p className="text-gray-300 mb-2">Anyone. You can actively contribute to the expansion and security audit of the Rosen Bridge by becoming a Watcher. Watchers receive rewards for accurate reporting.</p>
                 <ol className="list-decimal pl-6 text-gray-300 mb-2">
                   <li>Configure and run the Watcher app for your desired network (In progress, so stay tuned!).</li>
@@ -874,12 +871,12 @@ observation:
                   <li>Put in collateral and receive reporting permits.</li>
                   <li>Enjoy reporting and getting rewards.</li>
                 </ol>
-                <h4 className="font-semibold text-cyan-400 mb-2">Is there a limit on the number of watchers?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Is there a limit on the number of watchers?</h3>
                 <p className="text-gray-300 mb-2">77 is the one repo's capacity and cannot be changed, but we'll open other repos. So technically, we can have any number of repos that each has 77 watchers. However, in long run one or two repos is sufficient for each network.</p>
                 <p className="text-gray-300 mb-2">A minimum of <span className="text-orange-400 font-semibold">60%+1</span> of the total number of watchers is required to trigger an event, adjustable by the guard set.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Can I run multiple watchers?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Can I run multiple watchers?</h3>
                 <p className="text-gray-300 mb-2">Yes, but it incurs financial considerations to prevent abuse. Each instance needs a unique folder and WATCHER_PORT.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Do I need to do anything after setup?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Do I need to do anything after setup?</h3>
                 <p className="text-gray-300 mb-2">You don't need to manually watch and approve transactions, the software will handle everything automatically, you just need to ensure the watcher keeps running.</p>
                 <ol className="list-decimal pl-6 text-gray-300 mb-2">
                   <li>Observe an event and wait a bit.</li>
@@ -888,16 +885,16 @@ observation:
                   <li>Wait for guards stuff, especially target chain tx and reward tx submission.</li>
                   <li>Get rewards.</li>
                 </ol>
-                <h4 className="font-semibold text-cyan-400 mb-2 mt-6">Interacting with a headless server</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2 mt-6">Interacting with a headless server</h3>
                 <p className="text-gray-300 mb-2">To interact with a headless server, you can use SSH (Secure Shell) to establish a secure connection. You can also forward ports to access specific services on the server. In the example below, we are using SSH to forward the local port 3030 to port 3030 on the server. This allows us to access a service running on port 3030 of the server as if it was running on our local machine.</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">ssh -L 3030:127.0.0.1:3030 user@watcher-server</pre>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-4 overflow-x-auto">ssh -L 3030:127.0.0.1:3030 user@watcher-server</pre>
                 <ul className="list-disc pl-6 text-gray-400 text-sm mb-4">
                   <li><b>ssh</b> is the command to start the SSH client program.</li>
                   <li><b>-L 3030:127.0.0.1:3030</b> specifies that the local port 3030 should be forwarded to port 3030 on the server. 127.0.0.1 is the loopback IP address, which refers to the server itself in this context.</li>
                   <li><b>user@watcher-server</b> specifies the username and the server to connect to. Replace user with your actual username and watcher-server with the actual hostname or IP address of your server.</li>
                 </ul>
                 <div className="bg-yellow-900/30 border-l-4 border-yellow-400 p-4 mb-6 rounded">
-                  <h4 className="font-bold text-yellow-300 mb-2 flex items-center gap-2"><Shield className="w-4 h-4" /> Security Considerations</h4>
+                  <h3 className="font-bold text-yellow-300 mb-2 flex items-center gap-2"><Shield className="w-4 h-4" /> Security Considerations</h3>
                   <ul className="list-disc pl-6 text-yellow-100 text-sm">
                     <li>Keep your watcher machine and Docker installation updated with the latest security patches.</li>
                     <li>Do not reuse your watcher's RPC password anywhere else.</li>
@@ -908,7 +905,7 @@ observation:
                   </ul>
                 </div>
                 <div className="bg-cyan-900/30 border-l-4 border-cyan-400 p-4 mb-6 rounded">
-                  <h4 className="font-bold text-cyan-300 mb-2 flex items-center gap-2"><Info className="w-4 h-4" /> Monitoring and Alerting</h4>
+                  <h3 className="font-bold text-cyan-300 mb-2 flex items-center gap-2"><Info className="w-4 h-4" /> Monitoring and Alerting</h3>
                   <p className="text-cyan-100 text-sm mb-2">Maintaining high watcher uptime is critical to avoid collateral penalties. Consider setting up external monitoring and alerting:</p>
                   <ul className="list-disc pl-6 text-cyan-100 text-sm">
                     <li>Use services like Uptime Robot or Pingdom to monitor your watcher's web UI and alert you if it goes down.</li>
@@ -917,14 +914,14 @@ observation:
                   </ul>
                 </div>
                 <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8">
-                  <h4 className="font-bold text-orange-300 mb-2 flex items-center gap-2"><Settings className="w-4 h-4" /> Using a Config File for Environment Variables</h4>
+                  <h3 className="font-bold text-orange-300 mb-2 flex items-center gap-2"><Settings className="w-4 h-4" /> Using a Config File for Environment Variables</h3>
                   <p className="text-gray-300 mb-2">Instead of specifying environment variables in the docker-compose.yml file, you can use a separate <b>.env</b> file. This keeps your compose file cleaner and allows for easier management of environment variables.</p>
-                  <pre className="bg-neutral-800 rounded p-4 text-sm text-orange-200 mb-2 overflow-x-auto">CURRENT_NETWORK=BITCOIN
+                  <pre tabIndex={0} className="bg-neutral-800 rounded p-4 text-sm text-orange-200 mb-2 overflow-x-auto">CURRENT_NETWORK=BITCOIN
 DATABASE_URL=file:/app/services/watcher/data/database/data.sqlite
 HTTP_PORT=3030
 LOGGER_LEVEL=info</pre>
                   <p className="text-gray-300 mb-2">Update your <b>docker-compose.yml</b> to reference these variables:</p>
-                  <pre className="bg-neutral-800 rounded p-4 text-sm text-orange-200 mb-2 overflow-x-auto">services:
+                  <pre tabIndex={0} className="bg-neutral-800 rounded p-4 text-sm text-orange-200 mb-2 overflow-x-auto">services:
   service:
     image: rapidfort/postgresql:16.0.0
     container_name: watcher_btc
@@ -938,96 +935,96 @@ LOGGER_LEVEL=info</pre>
             <AccordionItem value="collateral">
               <AccordionTrigger className="text-xl font-semibold">Collateral, Permits and Reporting</AccordionTrigger>
               <AccordionContent>
-                <h4 className="font-semibold text-cyan-400 mb-2 mt-4">Collateral Requirements</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2 mt-4">Collateral Requirements</h3>
                 <p className="text-gray-300 mb-2">Each instance requires <span className="text-orange-400 font-semibold">800 ERG</span> and <span className="text-orange-400 font-semibold">30,000 RSN</span> as collateral. This collateral is fully redeemable and the amount is adjustable.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">How do I redeem my collateral?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">How do I redeem my collateral?</h3>
                 <p className="text-gray-300 mb-2">You can redeem it after redeeming your last permit token, but if you have unsettled reports, you must wait until those permits are returned.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Permit Acquisition</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Permit Acquisition</h3>
                 <p className="text-gray-300 mb-2">To report, watchers must acquire permits, costing an additional <span className="text-orange-400 font-semibold">3,000 RSN</span>. Multiple permits are necessary for reporting concurrent events, and permits can be seized if reports are found fraudulent.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Reporting Process</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Reporting Process</h3>
                 <ol className="list-decimal pl-6 text-gray-300 mb-2">
                   <li>Watchers report deposit events as part of a collective effort.</li>
                   <li>A consensus among watchers on an event triggers a final report and guard intervention.</li>
                   <li>Guards take necessary actions based on these reports.</li>
                   <li>Watchers involved in successful cross-chain settlements are rewarded.</li>
                 </ol>
-                <h4 className="font-semibold text-cyan-400 mb-2">What if my report is successful?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">What if my report is successful?</h3>
                 <p className="text-gray-300 mb-2">You'll receive rewards and your staked amount will be returned.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">What if my report is incorrect and uncorroborated?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">What if my report is incorrect and uncorroborated?</h3>
                 <p className="text-gray-300 mb-2">You'll get a refund of your stake without any additional penalties.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">What are the consequences of collusion and fraud in reporting?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">What are the consequences of collusion and fraud in reporting?</h3>
                 <p className="text-gray-300 mb-2">Colluding watchers will lose the amount they staked.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Are permits spent or staked for reporting?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Are permits spent or staked for reporting?</h3>
                 <p className="text-gray-300 mb-2">Permits are staked, not spent, and can be managed through your dashboard.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Can I adjust my permits?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Can I adjust my permits?</h3>
                 <p className="text-gray-300 mb-2">Yes, you can increase or decrease your permits at any time and redeem them when leaving.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">How many permits are needed for concurrent reporting?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">How many permits are needed for concurrent reporting?</h3>
                 <p className="text-gray-300 mb-2">The number depends on bridge activity, with about 160 needed to report one transaction per minute.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Do I still need RSN on Ergo to be a watcher on another chain?</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Do I still need RSN on Ergo to be a watcher on another chain?</h3>
                 <p className="text-gray-300 mb-2">Yes, all permit operations are conducted on the Ergo platform, and Rosen's logic is Ergo-based.</p>
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="troubleshooting">
               <AccordionTrigger className="text-xl font-semibold">Troubleshooting</AccordionTrigger>
             <AccordionContent>
-                <h4 className="font-semibold text-cyan-400 mb-2">UI Errors</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">UI Errors</h3>
                 <p className="text-gray-300 mb-2"><b>scanner is out of sync</b><br/>Your scanner is out of sync. You need to wait until it scan all blocks. The service runs every 3 minutes or so. Depending on when it calls and blocks produced it may drop a block sync here and there but catches up in most cases.<br/>Alternatively you can delete docker volumes and restart your watcher with newer initial height. Then it doesn't need to scan that much blocks to be synced.</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose down --volumes</pre>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose down --volumes</pre>
                 <p className="text-gray-300 mb-2">Then update the local.yaml initial height. Then rerun the watcher.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Permit Health Broken</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Permit Health Broken</h3>
                 <p className="text-gray-300 mb-2">By default, the permit health warning parameter is set to 100. This is adjustable locally by adding the following into your local.yaml and adjusting as neccessary:</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">healthCheck:
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">healthCheck:
   permit:
      warnCommitmentCount: 1 # amount of permits left before giving a warning
      criticalCommitmentCount: 0 # amount of permits left it is critical</pre>
                 <p className="text-gray-300 mb-2">warnCommitmentCount will change the warning to yellow when the available Permits reduce to the number.<br/>criticalCommitmentCount will change to red when the available Permits reduce to this number.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">watcher-db-1 is unhealthy</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">watcher-db-1 is unhealthy</h3>
                 <ul className="list-disc pl-6 text-gray-300 mb-2">
                   <li>dependency failed to start: container watcher-db-1 is unhealthy</li>
                   <li>Your .env file might be missing? turn on view file extensions like in the video, are you sure it's .env and not .env.txt?</li>
                   <li>update your local.yaml with the current ergo blockheight</li>
                 </ul>
                 <p className="text-gray-300 mb-2">As a last resort, some users are reporting that this issue can be fixed by pruning existing images and rebuilding</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker system prune -a</pre>
-                <h4 className="font-semibold text-cyan-400 mb-2">Lock, Unlock 500 Error</h4>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker system prune -a</pre>
+                <h3 className="font-semibold text-cyan-400 mb-2">Lock, Unlock 500 Error</h3>
                 <p className="text-gray-300 mb-2">If you're receiving a 500 Error while trying to lock or unlock your ERG and/or RSN, it could possibly be from having an insufficient box value on chain. This is fixed in the latest release, please update if you have not done so already.</p>
                 <p className="text-gray-300 mb-2">Update with</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker-compose pull
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker-compose pull
 docker-compose down
 docker-compose up -d</pre>
                 <p className="text-gray-300 mb-2">please check your service logs first. If you see a warning indicating "Box value BoxValue(1100000) is too low, minimum value for box size of ..."<br/>To rectify, add the following to your local.yaml in the "ergo:" section with one tab indent. (should be the same indent as initialHeight).</p>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">  minBoxValue: '2000000'</pre>
-                <h4 className="font-semibold text-cyan-400 mb-2">UnhandeledPromiseRejection</h4>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">  minBoxValue: '2000000'</pre>
+                <h3 className="font-semibold text-cyan-400 mb-2">UnhandeledPromiseRejection</h3>
                 <p className="text-gray-300 mb-2">UnhandeledPromiseRejection, promise rejected with reason Object.....LifeCycle script start failed<br/>There is a issue in ogmios roll backward after a fork. Fix is a work in progress.</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">The requested image's platform (linux/amd64) does not match the detected host platform</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">The requested image's platform (linux/amd64) does not match the detected host platform</h3>
                 <p className="text-gray-300 mb-2">Incompatiblility with certain ARM chips in Rasberry Pi's and (ARM mac mini m1 Asahi linux: see this PR)</p>
             </AccordionContent>
           </AccordionItem>
             <AccordionItem value="docker">
               <AccordionTrigger className="text-xl font-semibold">Working with Docker</AccordionTrigger>
             <AccordionContent>
-                <h4 className="font-semibold text-cyan-400 mb-2">Checking logs</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose logs</pre>
-                <h4 className="font-semibold text-cyan-400 mb-2">Updating your watcher</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker-compose pull
+                <h3 className="font-semibold text-cyan-400 mb-2">Checking logs</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose logs</pre>
+                <h3 className="font-semibold text-cyan-400 mb-2">Updating your watcher</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker-compose pull
 docker-compose down
 docker-compose up -d</pre>
-                <h4 className="font-semibold text-cyan-400 mb-2">Restarting your watcher</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose up -d</pre>
-                <h4 className="font-semibold text-cyan-400 mb-2">no configuration files provided: not found</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Restarting your watcher</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose up -d</pre>
+                <h3 className="font-semibold text-cyan-400 mb-2">no configuration files provided: not found</h3>
                 <p className="text-gray-300 mb-2">Check you're in the correct directory. You should be executing docker compose commands from within the operation/watcher folder</p>
-                <h4 className="font-semibold text-cyan-400 mb-2">Dumping databases</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose down
+                <h3 className="font-semibold text-cyan-400 mb-2">Dumping databases</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose down
 docker volume remove watcher_postgres-data
 #---edit block height in YAML after this step
 docker compose up -d</pre>
-                <h4 className="font-semibold text-cyan-400 mb-2">Clearing Volumes</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose down --volumes
+                <h3 className="font-semibold text-cyan-400 mb-2">Clearing Volumes</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose down --volumes
 docker compose up -d</pre>
-                <h4 className="font-semibold text-cyan-400 mb-2">Re-initiate the Watcher with</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose up -d</pre>
-                <h4 className="font-semibold text-cyan-400 mb-2">Clean Slate</h4>
-                <pre className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker ps -a
+                <h3 className="font-semibold text-cyan-400 mb-2">Re-initiate the Watcher with</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker compose up -d</pre>
+                <h3 className="font-semibold text-cyan-400 mb-2">Clean Slate</h3>
+                <pre tabIndex={0} className="bg-neutral-900/80 rounded p-4 text-sm text-orange-300 mb-2 overflow-x-auto">docker ps -a
 docker compose down
 docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3</pre>
                 <p className="text-gray-300">then delete the folder and start fresh</p>
@@ -1212,7 +1209,7 @@ docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3</pre>
               </summary>
               <div className="px-6 pb-6 pt-2 text-gray-300 text-base">
                 <h4 className="font-semibold text-cyan-400 mb-2">Token Breakdown</h4>
-                <div className="overflow-x-auto mb-4">
+                <div tabIndex={0} className="overflow-x-auto mb-4">
                   <table className="min-w-full text-sm text-gray-300 border border-neutral-700 rounded-xl overflow-hidden">
                     <thead className="bg-neutral-800">
                       <tr>
@@ -1444,7 +1441,7 @@ docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3</pre>
                   <AccordionItem value="ergo">
                     <AccordionTrigger className="text-lg font-semibold text-orange-300">Ergo Network</AccordionTrigger>
             <AccordionContent>
-                      <div className="overflow-x-auto mb-4">
+                      <div tabIndex={0} className="overflow-x-auto mb-4">
                         <table className="min-w-full text-sm text-gray-300 border border-neutral-700 rounded-xl overflow-hidden">
                           <thead className="bg-neutral-800">
                             <tr>
@@ -1480,7 +1477,7 @@ docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3</pre>
                   <AccordionItem value="cardano">
                     <AccordionTrigger className="text-lg font-semibold text-cyan-300">Cardano Network</AccordionTrigger>
             <AccordionContent>
-                      <div className="overflow-x-auto mb-4">
+                      <div tabIndex={0} className="overflow-x-auto mb-4">
                         <table className="min-w-full text-sm text-gray-300 border border-neutral-700 rounded-xl overflow-hidden">
                           <thead className="bg-neutral-800">
                             <tr>
@@ -1507,7 +1504,7 @@ docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3</pre>
                   <AccordionItem value="bitcoin">
                     <AccordionTrigger className="text-lg font-semibold text-yellow-300">Bitcoin Network</AccordionTrigger>
             <AccordionContent>
-                      <div className="overflow-x-auto mb-4">
+                      <div tabIndex={0} className="overflow-x-auto mb-4">
                         <table className="min-w-full text-sm text-gray-300 border border-neutral-700 rounded-xl overflow-hidden">
                           <thead className="bg-neutral-800">
                             <tr>
@@ -1525,7 +1522,7 @@ docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3</pre>
                   <AccordionItem value="ethereum">
                     <AccordionTrigger className="text-lg font-semibold text-purple-300">Ethereum Network</AccordionTrigger>
             <AccordionContent>
-                      <div className="overflow-x-auto mb-4">
+                      <div tabIndex={0} className="overflow-x-auto mb-4">
                         <table className="min-w-full text-sm text-gray-300 border border-neutral-700 rounded-xl overflow-hidden">
                           <thead className="bg-neutral-800">
                             <tr>
@@ -1543,7 +1540,7 @@ docker rm CONTAINERID1 CONTAINERID2 CONTAINERID3</pre>
                   <AccordionItem value="bsc">
                     <AccordionTrigger className="text-lg font-semibold text-yellow-400">Binance Smart Chain Network</AccordionTrigger>
             <AccordionContent>
-                      <div className="overflow-x-auto mb-4">
+                      <div tabIndex={0} className="overflow-x-auto mb-4">
                         <table className="min-w-full text-sm text-gray-300 border border-neutral-700 rounded-xl overflow-hidden">
                           <thead className="bg-neutral-800">
                             <tr>

@@ -1,7 +1,7 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/tooling/bundled-dapps")
 
 const bundleChecklist = [
   "Keep contract constants, network selection, and explorer/node endpoints outside the UI build when possible.",

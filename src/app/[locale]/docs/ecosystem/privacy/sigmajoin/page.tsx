@@ -1,18 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
-import {
-  Shield,
-  ExternalLink,
-  BookOpen,
-  Info,
-  ChevronRight,
-  Users,
-  Zap,
-  ArrowRight,
-  ListChecks
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Shield, ExternalLink, BookOpen, Info, ChevronRight, Users, Zap, ArrowRight, ListChecks } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/privacy/sigmajoin")
 
 export default function SigmajoinPage() {
   return (
@@ -67,7 +59,7 @@ export default function SigmajoinPage() {
       </div>
 
       {/* Comparison Table: ZeroJoin vs Sigmajoin */}
-      <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8 overflow-x-auto">
+      <div tabIndex={0} className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8 overflow-x-auto">
         <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
           <ListChecks className="w-6 h-6 text-pink-400" /> ZeroJoin vs Sigmajoin
         </h2>
@@ -203,7 +195,7 @@ export default function SigmajoinPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-cyan-400 mb-2">Sigmajoin Whitepaper</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">Sigmajoin Whitepaper</h3>
             <p className="text-gray-300 text-sm">Read the full technical documentation and proofs.</p>
           </a>
           <a
@@ -212,7 +204,7 @@ export default function SigmajoinPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-pink-400 mb-2">Forum: Outsourceable Mix</h4>
+            <h3 className="font-bold text-pink-400 mb-2">Forum: Outsourceable Mix</h3>
             <p className="text-gray-300 text-sm">Discussion of outsourceable mixing in Sigmajoin.</p>
           </a>
           <a
@@ -221,7 +213,7 @@ export default function SigmajoinPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-pink-400 mb-2">Forum: Stealth Transfer</h4>
+            <h3 className="font-bold text-pink-400 mb-2">Forum: Stealth Transfer</h3>
             <p className="text-gray-300 text-sm">How stealth transfers work in Sigmajoin.</p>
           </a>
         </div>

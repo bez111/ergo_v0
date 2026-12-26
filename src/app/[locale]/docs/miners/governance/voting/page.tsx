@@ -1,7 +1,9 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react"
+import { docsMetadata } from "@/lib/seo/docs-metadata"
 import { Link } from "@/i18n/navigation"
+
+export const metadata = docsMetadata("/docs/miners/governance/voting")
 
 export default function VotingPage() {
   return (
@@ -70,7 +72,7 @@ export default function VotingPage() {
         </a>
       </p>
 
-      <div className="overflow-x-auto mb-8">
+      <div tabIndex={0} className="overflow-x-auto mb-8">
         <table className="min-w-full border border-neutral-800 text-left">
           <thead className="bg-neutral-900/50">
             <tr>

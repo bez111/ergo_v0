@@ -1,35 +1,26 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
-  Wallet,
-  Smartphone,
-  Monitor,
-  Globe,
   Shield,
   FileText,
   Server,
   CheckCircle,
-  XCircle,
   AlertTriangle,
   Info,
   ExternalLink,
-  Download,
-  Lock,
   Users,
-  Zap,
   Database,
   Code,
   Smartphone as Mobile,
   Monitor as Desktop,
   Globe as Browser,
-  Shield as Security,
-  BookOpen
+  BookOpen,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets")
 
 export default function WalletsPage() {
   return (
@@ -72,7 +63,7 @@ export default function WalletsPage() {
         <div className="flex items-start gap-3">
           <AlertTriangle className="w-6 h-6 text-yellow-400 mt-1 flex-shrink-0" />
           <div>
-            <h3 className="text-lg font-semibold text-yellow-400 mb-2">Disclaimer</h3>
+            <h2 className="text-lg font-semibold text-yellow-400 mb-2">Disclaimer</h2>
             <p className="text-gray-300">
               The wallets listed here are primarily developed and maintained by independent teams within the Ergo community. Always download software from official sources linked here and practice strong security habits (like safeguarding your seed phrase). This information is for guidance only; conduct your own research before entrusting funds to any wallet.
             </p>
@@ -90,7 +81,7 @@ export default function WalletsPage() {
           <AccordionContent>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-                <h3 className="text-lg font-semibold text-green-300 mb-3">Ergo Mobile Wallet (Terminus on iOS)</h3>
+                <h2 className="text-lg font-semibold text-green-300 mb-3">Ergo Mobile Wallet (Terminus on iOS)</h2>
                 <p className="text-gray-300 mb-4">
                   A user-friendly, feature-rich mobile wallet. Supports ERG, tokens, NFTs, creating offline ("cold") wallets, and ErgoPay QR code scanning. A community favorite.
                 </p>
@@ -103,7 +94,7 @@ export default function WalletsPage() {
                     href="https://play.google.com/store/apps/details?id=org.ergoplatform.android"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 bg-green-600 rounded-lg text-white hover:bg-green-700 transition-colors"
+                    className="inline-flex items-center px-4 py-2 bg-green-700 rounded-lg text-white hover:bg-green-800 transition-colors"
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
                     Google Play
@@ -112,7 +103,7 @@ export default function WalletsPage() {
                     href="https://apps.apple.com/us/app/terminus-wallet-ergo/id1643137927"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 bg-green-600 rounded-lg text-white hover:bg-green-700 transition-colors"
+                    className="inline-flex items-center px-4 py-2 bg-green-700 rounded-lg text-white hover:bg-green-800 transition-colors"
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
                     App Store
@@ -120,7 +111,7 @@ export default function WalletsPage() {
                 </div>
               </div>
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-                <h3 className="text-lg font-semibold text-green-300 mb-3">Minotaur Wallet</h3>
+                <h2 className="text-lg font-semibold text-green-300 mb-3">Minotaur Wallet</h2>
                 <p className="text-gray-300 mb-4">
                   Offers advanced features like multi-signature capabilities (requiring multiple approvals for transactions).
                 </p>
@@ -130,10 +121,10 @@ export default function WalletsPage() {
                 </div>
                 <Link
                   href="/docs/developers/infrastructure/wallets/minotaur"
-                  className="inline-flex items-center px-4 py-2 bg-green-600 rounded-lg text-white hover:bg-green-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 bg-green-700 rounded-lg text-white hover:bg-green-800 transition-colors"
                 >
                   <Info className="w-4 h-4 mr-2" />
-                  Learn More
+                  Learn More<span className="sr-only">: Minotaur Wallet</span>
                 </Link>
               </div>
             </div>
@@ -147,7 +138,7 @@ export default function WalletsPage() {
           </AccordionTrigger>
           <AccordionContent>
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-              <h3 className="text-lg font-semibold text-purple-300 mb-3">Nautilus Wallet</h3>
+              <h2 className="text-lg font-semibold text-purple-300 mb-3">Nautilus Wallet</h2>
               <p className="text-gray-300 mb-4">
                 A very popular browser extension wallet (similar to MetaMask). Enables seamless connection to Ergo dApps. Manages ERG, tokens, and NFTs. Includes privacy features and transaction optimization.
               </p>
@@ -160,7 +151,7 @@ export default function WalletsPage() {
                 className="inline-flex items-center px-4 py-2 bg-purple-600 rounded-lg text-white hover:bg-purple-700 transition-colors"
               >
                 <Info className="w-4 h-4 mr-2" />
-                Learn More
+                Learn More<span className="sr-only">: Nautilus Wallet</span>
               </Link>
             </div>
           </AccordionContent>
@@ -174,7 +165,7 @@ export default function WalletsPage() {
           <AccordionContent>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-                <h3 className="text-lg font-semibold text-blue-300 mb-3">Satergo Wallet</h3>
+                <h2 className="text-lg font-semibold text-blue-300 mb-3">Satergo Wallet</h2>
                 <p className="text-gray-300 mb-4">
                   A desktop wallet specifically designed to run alongside a full Ergo Node. Provides a user-friendly interface for managing funds while contributing to network decentralization.
                 </p>
@@ -187,11 +178,11 @@ export default function WalletsPage() {
                   className="inline-flex items-center px-4 py-2 bg-blue-600 rounded-lg text-white hover:bg-blue-700 transition-colors"
                 >
                   <Info className="w-4 h-4 mr-2" />
-                  Learn More
+                  Learn More<span className="sr-only">: Satergo Wallet</span>
                 </Link>
               </div>
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-                <h3 className="text-lg font-semibold text-blue-300 mb-3">Node Wallet (Core)</h3>
+                <h2 className="text-lg font-semibold text-blue-300 mb-3">Node Wallet (Core)</h2>
                 <p className="text-gray-300 mb-4">
                   The basic wallet functionality built into the core Ergo reference node software. Accessed via command line or API.
                 </p>
@@ -219,7 +210,7 @@ export default function WalletsPage() {
           <AccordionContent>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-                <h3 className="text-lg font-semibold text-orange-300 mb-3">SAFEW Wallet</h3>
+                <h2 className="text-lg font-semibold text-orange-300 mb-3">SAFEW Wallet</h2>
                 <p className="text-gray-300 mb-4">
                   A web-based wallet (accessed via a website, requires careful URL verification). Offers advanced features like ErgoMixer integration (for enhanced privacy) and developer tools.
                 </p>
@@ -229,14 +220,14 @@ export default function WalletsPage() {
                 </div>
                 <Link
                   href="/docs/developers/infrastructure/wallets/safew"
-                  className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg text-white hover:bg-orange-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg text-black hover:bg-orange-700 transition-colors"
                 >
                   <Info className="w-4 h-4 mr-2" />
-                  Learn More
+                  Learn More<span className="sr-only">: SafeW</span>
                 </Link>
               </div>
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-                <h3 className="text-lg font-semibold text-orange-300 mb-3">Ergo Paper Wallet</h3>
+                <h2 className="text-lg font-semibold text-orange-300 mb-3">Ergo Paper Wallet</h2>
                 <p className="text-gray-300 mb-4">
                   A method to generate wallet keys offline and print them on paper (or save securely offline). Provides maximum security from online threats.
                 </p>
@@ -246,7 +237,7 @@ export default function WalletsPage() {
                 </div>
                 <Link
                   href="/docs/developers/infrastructure/wallets/paper-wallet"
-                  className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg text-white hover:bg-orange-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg text-black hover:bg-orange-700 transition-colors"
                 >
                   <FileText className="w-4 h-4 mr-2" />
                   Generate
@@ -263,7 +254,7 @@ export default function WalletsPage() {
           <Database className="w-6 h-6 mr-3" />
           Quick Comparison Table
         </h2>
-        <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-neutral-600">

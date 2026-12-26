@@ -1,10 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { Shield, FileText, Hash, Database, Layers, CheckCircle, Zap, Lock } from "lucide-react";
+import { Shield, FileText, Hash, Database, Layers, Zap } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/block-adproofs")
 
 export default function BlockADProofsPage() {
   return (
@@ -20,10 +20,10 @@ export default function BlockADProofsPage() {
       </div>
 
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
-        <h3 className="text-lg font-semibold mb-3 text-blue-400 flex items-center gap-2">
+        <h2 className="text-lg font-semibold mb-3 text-blue-400 flex items-center gap-2">
           <Shield className="w-5 h-5" />
           In the right place?
-        </h3>
+        </h2>
         <p className="text-gray-300">
           <b>ADProofs</b>, short for Authenticated Data Proofs, are a crucial component of Ergo's <Link href="/docs/developers/data-model-apis/block-header" className="text-orange-400 hover:underline">block structure</Link> that allows for efficient and secure <Link href="/docs/developers/ergoscript-languages/wallet-interaction/validation" className="text-orange-400 hover:underline">validation</Link> of <Link href="/docs/developers/data-model-apis/block-transactions" className="text-orange-400 hover:underline">transactions</Link> without requiring full blockchain download. They are particularly beneficial for "<Link href="/docs/developers/ergoscript-languages/wallet-interaction" className="text-orange-400 hover:underline">light clients</Link>" – <Link href="/docs/developers/ergoscript-languages/wallet-interaction" className="text-orange-400 hover:underline">wallets</Link> or <Link href="/docs/developers/ergoscript-languages/wallet-interaction" className="text-orange-400 hover:underline">nodes</Link> that don't store the entire blockchain.
         </p>
@@ -93,7 +93,7 @@ export default function BlockADProofsPage() {
                 <h3 className="font-semibold text-purple-300 group-hover:underline">Merkle Tree</h3>
               </div>
               <p className="text-gray-300 text-sm">
-                A tree-like data structure where each leaf node represents a piece of data (in this case, a transaction or a <Link href="/docs/developers/data-model-apis" className="text-orange-400 hover:underline">box</Link>) and each non-leaf node is a hash of its child nodes. This structure allows for efficient verification of data inclusion.
+                A tree-like data structure where each leaf node represents a piece of data (in this case, a transaction or a box) and each non-leaf node is a hash of its child nodes. This structure allows for efficient verification of data inclusion.
               </p>
             </Link>
           </div>

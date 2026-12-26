@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/language-description")
 
 export default function LanguageDescriptionPage() {
   return (
@@ -78,7 +46,7 @@ export default function LanguageDescriptionPage() {
           The following example shows how source code of ErgoScript contract can be used to create new transaction using <a href="https://github.com/ergoplatform/ergo-appkit" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Appkit</a>, see <a href="https://github.com/aslesarenko/ergo-appkit-examples/blob/master/java-examples/src/main/java/org/ergoplatform/appkit/examples/FreezeCoin.java" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">FreezeCoin.java</a> for more details.
         </div>
 
-        <CodeBlock>{`// To create transaction we use a builder obtained from the context
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`// To create transaction we use a builder obtained from the context
 // the builder keeps relationship with the context to access necessary blockchain data.
 UnsignedTransactionBuilder txB = ctx.newTxBuilder();
 
@@ -170,7 +138,7 @@ OutBox newBox = txB.outBoxBuilder()
           The type constructors <code className="bg-neutral-800 px-1 rounded">Coll</code>, <code className="bg-neutral-800 px-1 rounded">(_,_)</code> can be used to construct complex types as in the following example.
         </div>
 
-        <CodeBlock>{`{
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`{
   val keyValues = OUTPUTS(0).R4[Coll[(Int, (Byte, Long))]].get
   ...
 }`}</CodeBlock>
@@ -180,7 +148,7 @@ OutBox newBox = txB.outBoxBuilder()
           Literals are used to introduce values of some types directly in program text like in the following example:
         </div>
 
-        <CodeBlock>{`val unit: Unit = ()       // unit constant
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`val unit: Unit = ()       // unit constant
 val long: Int = 10        // integer value literal
 val bool: Boolean = true  // logical literal
 val arr = Coll(1, 2, 3)   // constructs a collection with given items
@@ -212,7 +180,7 @@ val str = "abc"           // string of characters`}</CodeBlock>
           Every numeric type has the following methods:
         </div>
 
-        <CodeBlock>{`/** Base supertype for all numeric types. */
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Base supertype for all numeric types. */
 class Numeric {
   /** Convert this Numeric value to Byte. 
    * @throws ArithmeticException if overflow happens. 
@@ -242,7 +210,7 @@ class Numeric {
           All the predefined numeric types inherit Numeric class and its methods. They can be thought of as being pre-defined, like the following:
         </div>
 
-        <CodeBlock>{`class Byte extends Numeric
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`class Byte extends Numeric
 class Short extends Numeric
 class Int extends Numeric
 class Long extends Numeric
@@ -271,7 +239,7 @@ class BigInt extends Numeric`}</CodeBlock>
           The following listing shows the methods of pre-defined <code className="bg-neutral-800 px-1 rounded">Context</code>, <code className="bg-neutral-800 px-1 rounded">Header</code>, <code className="bg-neutral-800 px-1 rounded">PreHeader</code> types.
         </div>
 
-        <CodeBlock>{`/** Represents data available in ErgoScript using CONTEXT global variable */
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Represents data available in ErgoScript using CONTEXT global variable */
 class Context {
   /** Height (block number) of the block which is currently being validated. */
   def HEIGHT: Int
@@ -314,7 +282,7 @@ class Context {
   def minerPubKey: Coll[Byte] 
 }`}</CodeBlock>
 
-        <CodeBlock>{`/** Represents data of the block headers available in scripts. */
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Represents data of the block headers available in scripts. */
 class Header {  
   /** Bytes representation of ModifierId of this Header */
   def id: Coll[Byte]
@@ -371,7 +339,7 @@ class Header {
   def votes: Coll[Byte]
 }`}</CodeBlock>
 
-        <CodeBlock>{`/** Only header fields that can be predicted by a miner. */
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Only header fields that can be predicted by a miner. */
 class PreHeader { 
   /** Block version, to be increased on every soft and hardfork. */
   def version: Byte
@@ -401,7 +369,7 @@ class PreHeader {
           Box represents a unit of storage in Ergo blockchain. It contains 10 registers (indexed 0-9). First 4 are mandatory and the others are optional.
         </div>
 
-        <CodeBlock>{`/** Representation of Ergo boxes used during execution of ErgoTree operations. */
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Representation of Ergo boxes used during execution of ErgoTree operations. */
 class Box {
   /** Box monetary value in NanoErg */
   def value: Long 
@@ -527,12 +495,12 @@ class Box {
           Besides properties, every box can have up to 10 numbered registers. The following syntax is supported to access registers on box objects:
         </div>
 
-        <CodeBlock>{`box.R3[Int].get          // access R3 register, check that its value of type Int and return it
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`box.R3[Int].get          // access R3 register, check that its value of type Int and return it
 box.R3[Int].isDefined    // check that value of R3 is defined and has type Int
 box.R3[Int].getOrElse(d) // access R3 register, check that its value of type Int, return it if defined, otherwise return d`}</CodeBlock>
 
         <h3 className="text-xl font-bold text-cyan-400 mb-3">GroupElement</h3>
-        <CodeBlock>{`/** Base class for points on elliptic curves. */
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Base class for points on elliptic curves. */
 class GroupElement {
   /** Exponentiate this GroupElement to the given number.
     * @param k The power.
@@ -554,7 +522,7 @@ class GroupElement {
 }`}</CodeBlock>
 
         <h3 className="text-xl font-bold text-cyan-400 mb-3">AvlTree</h3>
-        <CodeBlock>{`/** Type of data which efficiently authenticates potentially huge dataset having key-value dictionary interface.
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Type of data which efficiently authenticates potentially huge dataset having key-value dictionary interface.
   * Only root hash of dynamic AVL+ tree, tree height, key length, optional value length, and access flags are stored
   * in an instance of the datatype.
   *
@@ -681,7 +649,7 @@ class AvlTree {
 }`}</CodeBlock>
 
         <h3 className="text-xl font-bold text-cyan-400 mb-3">Option[T]</h3>
-        <CodeBlock>{`/** Represents optional values. Instances of Option
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Represents optional values. Instances of Option
  *  are either an instance of Some(x) or the value None.
  */
 class Option[A] {
@@ -727,7 +695,7 @@ class Option[A] {
 }`}</CodeBlock>
 
         <h3 className="text-xl font-bold text-cyan-400 mb-3">Coll[T]</h3>
-        <CodeBlock>{`/** Indexed (zero-based) collection of elements of type A 
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Indexed (zero-based) collection of elements of type A 
   * @tparam A the collection element type
   */
 class Coll[A] {
@@ -870,20 +838,20 @@ class Coll[A] {
           Each item can be accessed by constant index, for example:
         </div>
 
-        <CodeBlock>{`val myOutput = OUTPUTS(0)
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`val myOutput = OUTPUTS(0)
 val myInput = INPUTS(0)`}</CodeBlock>
 
         <div className="text-gray-300 mb-6 max-w-2xl">
           Any collection have the <code className="bg-neutral-800 px-1 rounded">size</code> property which returns the number of elements in the collection.
         </div>
 
-        <CodeBlock>{`val size = OUTPUTS.size`}</CodeBlock>
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`val size = OUTPUTS.size`}</CodeBlock>
 
         <div className="text-gray-300 mb-6 max-w-2xl">
           The following script check the existence of some element in the collection satisfying some predicate (condition):
         </div>
 
-        <CodeBlock>{`val ok = OUTPUTS.exists { (box: Box) => box.value > 1000 }`}</CodeBlock>
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`val ok = OUTPUTS.exists { (box: Box) => box.value > 1000 }`}</CodeBlock>
 
         <h2 className="text-2xl font-bold text-cyan-400 mb-4" id="PredefinedFunctions">Predefined Global Functions</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
@@ -894,7 +862,7 @@ val myInput = INPUTS(0)`}</CodeBlock>
           The following function declarations are automatically imported into any script:
         </div>
 
-        <CodeBlock>{`/** Returns true if all the elements in collection are true. */
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** Returns true if all the elements in collection are true. */
 def allOf(conditions: Coll[Boolean]): Boolean
 
 /** Returns true if at least on element of the conditions is true */

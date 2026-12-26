@@ -1,15 +1,22 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { 
-  ChevronRight, Wallet, Key, Lock, Unlock, 
-  Settings, ExternalLink, FileText, AlertCircle,
-  CheckCircle, ArrowRight, Shield
+import {
+  ChevronRight,
+  Wallet,
+  Key,
+  Unlock,
+  Settings,
+  ExternalLink,
+  FileText,
+  AlertCircle,
+  CheckCircle,
+  ArrowRight,
 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/wallet/initialize")
 
 export default function WalletInitializePage() {
   return (
@@ -58,11 +65,11 @@ export default function WalletInitializePage() {
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">1. Initialize a new wallet</h4>
+                <h3 className="font-bold text-green-400 mb-2">1. Initialize a new wallet</h3>
                 <p className="text-gray-300 text-sm">If this is your first time running the node, choose this option to generate a new mnemonic sentence.</p>
               </div>
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">2. Restore an existing wallet</h4>
+                <h3 className="font-bold text-blue-400 mb-2">2. Restore an existing wallet</h3>
                 <p className="text-gray-300 text-sm">If you have an existing wallet and want to access its funds, choose this option and provide your previously saved mnemonic sentence.</p>
               </div>
             </div>
@@ -228,7 +235,7 @@ export default function WalletInitializePage() {
             Make sure to copy the mnemonic sentence accurately and store it securely offline. You will need this exact sentence (and the optional passphrase, if used) to restore your wallet later or on a different device.
           </p>
           <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-            <h4 className="font-bold text-red-400 mb-2">⚠️ Important Security Notes:</h4>
+            <h3 className="font-bold text-red-400 mb-2">⚠️ Important Security Notes:</h3>
             <ul className="space-y-2 text-gray-300 text-sm">
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 bg-red-400 rounded-full"></span>

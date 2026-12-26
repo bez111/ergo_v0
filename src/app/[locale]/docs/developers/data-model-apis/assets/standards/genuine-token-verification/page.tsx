@@ -1,8 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Shield, ExternalLink } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/standards/genuine-token-verification")
 
 export default function GenuineTokenVerificationPage() {
   return (
@@ -10,7 +12,7 @@ export default function GenuineTokenVerificationPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-xl flex items-center justify-center">
             <Shield className="w-8 h-8 text-green-400" />
           </div>
           <div>
@@ -35,7 +37,7 @@ export default function GenuineTokenVerificationPage() {
             href="https://github.com/ergoplatform/eips/blob/master/eip-0021.md"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-xl transition-colors duration-200"
           >
             <ExternalLink className="w-4 h-4" />
             View EIP-0021
@@ -146,7 +148,7 @@ export default function GenuineTokenVerificationPage() {
             <div>
               <h3 className="text-xl font-semibold text-green-400 mb-4">Genuine tokens</h3>
               
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full border-collapse border border-neutral-700">
                   <thead>
                     <tr className="bg-neutral-800">
@@ -177,7 +179,7 @@ export default function GenuineTokenVerificationPage() {
             <div>
               <h3 className="text-xl font-semibold text-red-400 mb-4">Blocked tokens</h3>
               
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full border-collapse border border-neutral-700">
                   <thead>
                     <tr className="bg-neutral-800">

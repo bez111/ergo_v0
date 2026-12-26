@@ -1,8 +1,8 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { FileText, GitBranch, PenTool, Server, CheckCircle, Database, Coins, Layers } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/composing/wallet-interaction")
 
 export default function WalletInteractionPage() {
   return (
@@ -28,10 +28,10 @@ export default function WalletInteractionPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction/format" className="group">
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                   <FileText className="w-6 h-6 text-purple-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-purple-400">Format</h3>
+                <h2 className="text-lg font-semibold text-purple-400">Format</h2>
               </div>
               <p className="text-gray-300 text-sm">
                 Understand the transaction format and structure for wallet interactions.
@@ -45,10 +45,10 @@ export default function WalletInteractionPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction/merkle-tree" className="group">
             <div className="bg-pink-500/10 border border-pink-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-pink-500/20 rounded-lg flex items-center justify-center">
                   <GitBranch className="w-6 h-6 text-pink-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-pink-400">Merkle Tree</h3>
+                <h2 className="text-lg font-semibold text-pink-400">Merkle Tree</h2>
               </div>
               <p className="text-gray-300 text-sm">
                 Learn about Merkle trees and their role in transaction verification.
@@ -62,10 +62,10 @@ export default function WalletInteractionPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction/signing" className="group">
             <div className="bg-cyan-500/10 border border-cyan-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center">
                   <PenTool className="w-6 h-6 text-cyan-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-cyan-400">Signing</h3>
+                <h2 className="text-lg font-semibold text-cyan-400">Signing</h2>
               </div>
               <p className="text-gray-300 text-sm">
                 Master the process of signing transactions with wallet integration.
@@ -79,10 +79,10 @@ export default function WalletInteractionPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction/signing-backend" className="group">
             <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <Server className="w-6 h-6 text-green-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-green-400">Signing Backend</h3>
+                <h2 className="text-lg font-semibold text-green-400">Signing Backend</h2>
               </div>
               <p className="text-gray-300 text-sm">
                 Implement backend transaction signing for secure wallet operations.
@@ -96,10 +96,10 @@ export default function WalletInteractionPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction/validation" className="group">
             <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-yellow-500/20 rounded-lg flex items-center justify-center">
                   <CheckCircle className="w-6 h-6 text-yellow-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-yellow-400">Validation</h3>
+                <h2 className="text-lg font-semibold text-yellow-400">Validation</h2>
               </div>
               <p className="text-gray-300 text-sm">
                 Validate transactions and ensure proper wallet interaction protocols.
@@ -113,10 +113,10 @@ export default function WalletInteractionPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction/data-inputs" className="group">
             <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                   <Database className="w-6 h-6 text-orange-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-orange-400">Data Inputs</h3>
+                <h2 className="text-lg font-semibold text-orange-400">Data Inputs</h2>
               </div>
               <p className="text-gray-300 text-sm">
                 Utilize data inputs for enhanced transaction functionality.
@@ -130,10 +130,10 @@ export default function WalletInteractionPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction/fees" className="group">
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
                   <Coins className="w-6 h-6 text-blue-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-blue-400">Fees</h3>
+                <h2 className="text-lg font-semibold text-blue-400">Fees</h2>
               </div>
               <p className="text-gray-300 text-sm">
                 Calculate and manage transaction fees for wallet operations.
@@ -147,10 +147,10 @@ export default function WalletInteractionPage() {
           <Link href="/docs/developers/data-model-apis/composing/wallet-interaction/unified-transactions" className="group">
             <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-red-500/20 rounded-lg flex items-center justify-center">
                   <Layers className="w-6 h-6 text-red-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-red-400">Unified Transactions</h3>
+                <h2 className="text-lg font-semibold text-red-400">Unified Transactions</h2>
               </div>
               <p className="text-gray-300 text-sm">
                 Create unified transactions for complex wallet interactions.

@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/sigma-rust/constrained")
 
 export default function SigmaRustConstrainedPage() {
   return (
@@ -18,7 +18,7 @@ export default function SigmaRustConstrainedPage() {
           Back
         </Link>
       </div>
-      <p className="text-gray-300 mb-4">The standard <a href="/docs/developers/tooling/sigma-rust" className="text-cyan-400 hover:underline">sigma-rust</a> library provides comprehensive tools for working with Ergo protocols and data structures in Rust. However, environments like hardware wallets or embedded systems often have strict limitations on code size, memory usage, and available libraries (especially the standard library, <code>std</code>).</p>
+      <p className="text-gray-300 mb-4">The standard <Link href="/docs/developers/tooling/sigma-rust" className="text-cyan-400 hover:underline">sigma-rust</Link> library provides comprehensive tools for working with Ergo protocols and data structures in Rust. However, environments like hardware wallets or embedded systems often have strict limitations on code size, memory usage, and available libraries (especially the standard library, <code>std</code>).</p>
       <p className="text-gray-300 mb-4">This guide outlines strategies and considerations for adapting <code>sigma-rust</code> for such resource-constrained environments.</p>
       <h2 className="text-2xl font-bold text-cyan-400 mb-4 mt-8">Challenges</h2>
       <ul className="list-disc pl-6 text-gray-300 mb-4 space-y-1">

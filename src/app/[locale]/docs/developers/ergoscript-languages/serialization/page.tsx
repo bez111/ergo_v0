@@ -1,12 +1,12 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Package } from "lucide-react";
 import 'katex/dist/katex.min.css';
-import { InlineMath, BlockMath } from 'react-katex';
+import { InlineMath, BlockMath } from "@/components/math";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/serialization")
 
 export default function SerializationPage() {
   return (
@@ -101,7 +101,7 @@ export default function SerializationPage() {
           {/* Table 1: Serialization limits */}
           <div className="mt-6">
             <h3 className="text-xl font-semibold mb-3">Table 1: Serialization limits</h3>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="min-w-full border border-neutral-700">
                 <thead>
                   <tr className="bg-neutral-800">
@@ -154,7 +154,7 @@ export default function SerializationPage() {
           {/* Table 2: Serialization formats */}
           <div className="mt-6">
             <h3 className="text-xl font-semibold mb-3">Table 2: Serialization formats</h3>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="min-w-full border border-neutral-700">
                 <thead>
                   <tr className="bg-neutral-800">
@@ -302,7 +302,7 @@ export default function SerializationPage() {
           {/* Table 3: Serialization Notation */}
           <div className="mt-6">
             <h3 className="text-xl font-semibold mb-3">Table 3: Serialization Notation</h3>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="min-w-full border border-neutral-700">
                 <thead>
                   <tr className="bg-neutral-800">
@@ -391,7 +391,7 @@ export default function SerializationPage() {
           {/* Table 4: Distribution of type codes */}
           <div className="mb-6">
             <h4 className="text-lg font-semibold mb-2">Table 4: Distribution of type codes between Data and Function types</h4>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="min-w-full border border-neutral-700">
                 <thead>
                   <tr className="bg-neutral-800">
@@ -437,7 +437,7 @@ export default function SerializationPage() {
           {/* Table 5: Embeddable Types */}
           <div className="mb-6">
             <h4 className="text-lg font-semibold mb-2">Table 5: Embeddable Types</h4>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="min-w-full border border-neutral-700">
                 <thead>
                   <tr className="bg-neutral-800">
@@ -498,7 +498,7 @@ export default function SerializationPage() {
           {/* Table 6: Code Ranges of Data Types */}
           <div className="mb-6">
             <h4 className="text-lg font-semibold mb-2">Table 6: Code Ranges of Data Types</h4>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="min-w-full border border-neutral-700">
                 <thead>
                   <tr className="bg-neutral-800">
@@ -731,7 +731,7 @@ export default function SerializationPage() {
           {/* Table 7: Type Serialization Examples */}
           <div className="mt-6">
             <h4 className="text-lg font-semibold mb-2">Table 7: Type Serialization Examples</h4>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="min-w-full border border-neutral-700">
                 <thead>
                   <tr className="bg-neutral-800">

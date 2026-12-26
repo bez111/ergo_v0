@@ -1,7 +1,8 @@
-"use client";
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Cpu } from "lucide-react";
+import { ArrowLeft,Cpu } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/predefined-functions", { description: "The list of functions and operations that are built into ErgoTree, with their codes and descriptions." })
 
 export default function ErgoTreePredefinedFunctionsPage() {
   return (
@@ -22,11 +23,11 @@ export default function ErgoTreePredefinedFunctionsPage() {
       </div>
 
       <div className="text-lg text-gray-300 mb-8 max-w-2xl">
-        <p className="mb-2">This page is a WIP. Please see <a href="https://storage.googleapis.com/ergo-cms-media/docs/ErgoTree.pdf" target="_blank" rel="noopener noreferrer" className="underline text-cyan-400 hover:text-orange-400">ErgoTree.pdf</a> for full details.</p>
+        <p className="mb-2">This page is a WIP. Please see <a href="https://ergoplatform.org/docs/ErgoTree.pdf" target="_blank" rel="noopener noreferrer" className="underline text-cyan-400 hover:text-orange-400">ErgoTree.pdf</a> for full details.</p>
         <p className="text-base text-gray-400">Below is a list of built-in functions and operations in ErgoTree.</p>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-900/80 shadow-xl mb-12">
+      <div tabIndex={0} className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-900/80 shadow-xl mb-12">
         <table className="min-w-full text-sm text-left text-gray-200">
           <thead className="bg-neutral-800/60 text-gray-300">
             <tr>

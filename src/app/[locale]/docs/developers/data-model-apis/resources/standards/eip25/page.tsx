@@ -1,11 +1,11 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Link as LinkIcon, FileText, AlertTriangle, CheckCircle, Code, DollarSign, MessageSquare } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/resources/standards/eip25")
 
 export default function EIP25Page() {
   return (
@@ -16,17 +16,15 @@ export default function EIP25Page() {
       </h1>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/resources/standards" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/resources/standards" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Standards</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* EIP Metadata */}
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
             <FileText className="w-6 h-6 text-blue-400" />
           </div>
           <h2 className="text-2xl font-bold text-blue-400">EIP-0025: URI scheme for payment requests</h2>
@@ -48,7 +46,7 @@ export default function EIP25Page() {
       {/* Motivation */}
       <div className="bg-purple-400/10 border border-purple-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
             <LinkIcon className="w-6 h-6 text-purple-400" />
           </div>
           <h2 className="text-2xl font-bold text-purple-400">Motivation</h2>
@@ -62,7 +60,7 @@ export default function EIP25Page() {
         <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
           <h3 className="text-lg font-semibold mb-2 text-purple-300">Key Difference from ErgoPay</h3>
           <p className="text-gray-300">
-            In difference to <a href="/docs/developers/data-model-apis/resources/standards/eip20" className="text-orange-400 hover:underline">Ergo Pay (EIP-0020)</a>, this URI scheme does not contain a prepared transaction that the wallet should sign or discard. Instead, it contains the data that the wallet application should use to fill its payment form. The user can change the details when needed. The wallet will build the transaction, so this scheme is easier to handle on static websites or in e-mails.
+            In difference to <Link href="/docs/developers/data-model-apis/resources/standards/eip20" className="text-orange-400 hover:underline">Ergo Pay (EIP-0020)</Link>, this URI scheme does not contain a prepared transaction that the wallet should sign or discard. Instead, it contains the data that the wallet application should use to fill its payment form. The user can change the details when needed. The wallet will build the transaction, so this scheme is easier to handle on static websites or in e-mails.
           </p>
         </div>
       </div>
@@ -70,13 +68,13 @@ export default function EIP25Page() {
       {/* Format */}
       <div className="bg-indigo-400/10 border border-indigo-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-indigo-500/20 rounded-lg flex items-center justify-center">
             <Code className="w-6 h-6 text-indigo-400" />
           </div>
           <h2 className="text-2xl font-bold text-indigo-400">Format</h2>
         </div>
         
-        <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto mb-6">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto mb-6">
           <CodeBlock language="typescript">
     {`ergourn        = "ergo:" ergoaddress [ "?" ergoparams ]
 ergoaddress    = *base58
@@ -115,7 +113,7 @@ tokenparam     = "token-" qchar *qchar "=" *digit [ "." *digit ]`}
       {/* Tokens */}
       <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
             <DollarSign className="w-6 h-6 text-green-400" />
           </div>
           <h2 className="text-2xl font-bold text-green-400">Tokens</h2>
@@ -134,7 +132,7 @@ tokenparam     = "token-" qchar *qchar "=" *digit [ "." *digit ]`}
       {/* Examples */}
       <div className="bg-teal-400/10 border border-teal-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-teal-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-teal-500/20 rounded-lg flex items-center justify-center">
             <CheckCircle className="w-6 h-6 text-teal-400" />
           </div>
           <h2 className="text-2xl font-bold text-teal-400">Examples</h2>
@@ -170,7 +168,7 @@ tokenparam     = "token-" qchar *qchar "=" *digit [ "." *digit ]`}
       {/* Wallet Processing Guidelines */}
       <div className="bg-orange-400/10 border border-orange-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
             <AlertTriangle className="w-6 h-6 text-orange-400" />
           </div>
           <h2 className="text-2xl font-bold text-orange-400">Wallet Processing Guidelines</h2>
@@ -210,7 +208,7 @@ tokenparam     = "token-" qchar *qchar "=" *digit [ "." *digit ]`}
       {/* Comparison with ErgoPay */}
       <div className="bg-cyan-400/10 border border-cyan-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center">
             <MessageSquare className="w-6 h-6 text-cyan-400" />
           </div>
           <h2 className="text-2xl font-bold text-cyan-400">Comparison with ErgoPay</h2>
@@ -248,9 +246,9 @@ tokenparam     = "token-" qchar *qchar "=" *digit [ "." *digit ]`}
           <div>
             <h3 className="text-lg font-semibold mb-3 text-gray-300">Related EIPs</h3>
             <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
-              <li><a href="/docs/developers/data-model-apis/resources/standards/eip20" className="text-orange-400 hover:underline">EIP-0020: ErgoPay Protocol</a></li>
-              <li><a href="/docs/developers/data-model-apis/resources/standards/eip17" className="text-orange-400 hover:underline">EIP-0017: Proxy Contracts</a></li>
-              <li><a href="/docs/developers/data-model-apis/address_types" className="text-orange-400 hover:underline">Address Types</a></li>
+              <li><Link href="/docs/developers/data-model-apis/resources/standards/eip20" className="text-orange-400 hover:underline">EIP-0020: ErgoPay Protocol</Link></li>
+              <li><Link href="/docs/developers/data-model-apis/resources/standards/eip17" className="text-orange-400 hover:underline">EIP-0017: Proxy Contracts</Link></li>
+              <li><Link href="/docs/developers/data-model-apis/address_types" className="text-orange-400 hover:underline">Address Types</Link></li>
             </ul>
           </div>
           <div>

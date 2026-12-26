@@ -1,9 +1,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/other-signatures/threshold/3-out-of-5")
 
 export default function ThreeOutOfFiveThresholdPage() {
   return (
@@ -67,7 +69,7 @@ atLeast(
         </p>
 
         <div className="bg-neutral-800/30 border border-neutral-700/50 rounded-xl p-6 mb-8">
-          <h3 className="text-2xl font-bold mb-4 text-white">Key Features</h3>
+          <h2 className="text-2xl font-bold mb-4 text-white">Key Features</h2>
           <ul className="list-disc list-inside space-y-2 text-gray-300">
             <li><strong>Privacy:</strong> No one can determine which specific member signed the transaction</li>
             <li><strong>Flexibility:</strong> Any 3 out of 5 members can authorize a transaction</li>
@@ -77,7 +79,7 @@ atLeast(
         </div>
 
         <div className="bg-neutral-800/30 border border-neutral-700/50 rounded-xl p-6">
-          <h3 className="text-2xl font-bold mb-4 text-white">Use Cases</h3>
+          <h2 className="text-2xl font-bold mb-4 text-white">Use Cases</h2>
           <ul className="list-disc list-inside space-y-2 text-gray-300">
             <li><strong>Corporate Wallets:</strong> Requiring multiple executives to approve transactions</li>
             <li><strong>DAO Governance:</strong> Distributed decision-making for fund management</li>

@@ -1,4 +1,6 @@
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+
+export const metadata = docsMetadata("/docs/ecosystem/Standards/Analytics")
 
 export default function AnalyticsPage() {
   return (

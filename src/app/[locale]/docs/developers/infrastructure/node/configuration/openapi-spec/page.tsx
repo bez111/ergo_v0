@@ -1,5 +1,8 @@
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ExternalLink } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/openapi-spec")
 
 export default function OpenAPISpecPage() {
   return (
@@ -73,7 +76,7 @@ export default function OpenAPISpecPage() {
             <div className="mb-6">
               <h5 className="text-md font-medium text-gray-300 mb-2">Shell</h5>
               <div className="bg-slate-900/80 border border-slate-600 rounded p-4">
-                <pre className="text-sm text-green-400 overflow-x-auto">
+                <pre tabIndex={0} className="text-sm text-green-400 overflow-x-auto">
 {`## You can also use wget
 curl -X DEFAULT /utxo/getSnapshotsInfo`}
                 </pre>
@@ -84,7 +87,7 @@ curl -X DEFAULT /utxo/getSnapshotsInfo`}
             <div className="mb-6">
               <h5 className="text-md font-medium text-gray-300 mb-2">HTTP</h5>
               <div className="bg-slate-900/80 border border-slate-600 rounded p-4">
-                <pre className="text-sm text-green-400 overflow-x-auto">
+                <pre tabIndex={0} className="text-sm text-green-400 overflow-x-auto">
 {`DEFAULT /utxo/getSnapshotsInfo HTTP/1.1`}
                 </pre>
               </div>
@@ -94,7 +97,7 @@ curl -X DEFAULT /utxo/getSnapshotsInfo`}
             <div className="mb-6">
               <h5 className="text-md font-medium text-gray-300 mb-2">JavaScript</h5>
               <div className="bg-slate-900/80 border border-slate-600 rounded p-4">
-                <pre className="text-sm text-green-400 overflow-x-auto">
+                <pre tabIndex={0} className="text-sm text-green-400 overflow-x-auto">
 {`fetch('/utxo/getSnapshotsInfo',
 {
   method: 'DEFAULT'
@@ -113,7 +116,7 @@ curl -X DEFAULT /utxo/getSnapshotsInfo`}
             <div className="mb-6">
               <h5 className="text-md font-medium text-gray-300 mb-2">Ruby</h5>
               <div className="bg-slate-900/80 border border-slate-600 rounded p-4">
-                <pre className="text-sm text-green-400 overflow-x-auto">
+                <pre tabIndex={0} className="text-sm text-green-400 overflow-x-auto">
 {`require 'rest-client'
 require 'json'
 
@@ -130,7 +133,7 @@ p JSON.parse(result)`}
             <div className="mb-6">
               <h5 className="text-md font-medium text-gray-300 mb-2">Python</h5>
               <div className="bg-slate-900/80 border border-slate-600 rounded p-4">
-                <pre className="text-sm text-green-400 overflow-x-auto">
+                <pre tabIndex={0} className="text-sm text-green-400 overflow-x-auto">
 {`import requests
 
 r = requests.default('/utxo/getSnapshotsInfo')
@@ -144,7 +147,7 @@ print(r.json())`}
             <div className="mb-6">
               <h5 className="text-md font-medium text-gray-300 mb-2">PHP</h5>
               <div className="bg-slate-900/80 border border-slate-600 rounded p-4">
-                <pre className="text-sm text-green-400 overflow-x-auto">
+                <pre tabIndex={0} className="text-sm text-green-400 overflow-x-auto">
 {`<?php
 
 require 'vendor/autoload.php';
@@ -176,7 +179,7 @@ try {
             <div className="mb-6">
               <h5 className="text-md font-medium text-gray-300 mb-2">Java</h5>
               <div className="bg-slate-900/80 border border-slate-600 rounded p-4">
-                <pre className="text-sm text-green-400 overflow-x-auto">
+                <pre tabIndex={0} className="text-sm text-green-400 overflow-x-auto">
 {`URL obj = new URL("/utxo/getSnapshotsInfo");
 HttpURLConnection con = (HttpURLConnection) obj.openConnection();
 con.setRequestMethod("DEFAULT");
@@ -198,7 +201,7 @@ System.out.println(response.toString());`}
             <div className="mb-6">
               <h5 className="text-md font-medium text-gray-300 mb-2">Go</h5>
               <div className="bg-slate-900/80 border border-slate-600 rounded p-4">
-                <pre className="text-sm text-green-400 overflow-x-auto">
+                <pre tabIndex={0} className="text-sm text-green-400 overflow-x-auto">
 {`package main
 
 import (

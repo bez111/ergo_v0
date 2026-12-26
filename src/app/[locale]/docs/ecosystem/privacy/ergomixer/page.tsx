@@ -1,39 +1,38 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
 import {
-  Shuffle,
-  EyeOff,
-  KeyRound,
-  UserCheck,
-  Info,
-  BookOpen,
-  FileText,
-  HelpCircle,
-  Smartphone,
-  ChevronRight,
-  ExternalLink,
-  CheckCircle,
-  Clock,
-  Shield,
-  AlertTriangle,
-  X,
-  AlertCircle,
-  Rocket,
-  Download,
-  Terminal,
-  Globe,
-  Lightbulb
+Shuffle,
+EyeOff,
+KeyRound,
+UserCheck,
+Info,
+BookOpen,
+HelpCircle,
+Smartphone,
+ChevronRight,
+ExternalLink,
+CheckCircle,
+Clock,
+Shield,
+AlertTriangle,
+X,
+AlertCircle,
+Rocket,
+Download,
+Terminal,
+Globe,
+Lightbulb,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/privacy/ergomixer")
 
 export default function ErgoMixerPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Info className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -68,7 +67,7 @@ export default function ErgoMixerPage() {
               <ChevronRight className="w-5 h-5 mr-2" /> Back to Privacy
             </Link>
             <a
-              href="https://ergomixer.com/"
+              href="https://github.com/ergoMixer/ergoMixBack/releases"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-black hover:bg-blue-600 transition-transform hover:scale-105"
@@ -145,7 +144,7 @@ export default function ErgoMixerPage() {
                 <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="https://ergoplatform.org/en/blog/2021-11-10-ergomixer-eli5/" target="_blank" rel="noopener noreferrer" className="hover:underline">ErgoMixer ELI5</a>
               </li>
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="https://ergoplatform.org/docs/technical-paper.pdf" target="_blank" rel="noopener noreferrer" className="hover:underline">Technical Paper</a>
+                <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="/api/pdf/documents/Zerojoin-%20Combining%20Zerocoin%20and%20CoinJoin.pdf" target="_blank" rel="noopener noreferrer" className="hover:underline">ZeroJoin: Combining Zerocoin and CoinJoin (paper)</a>
               </li>
             </ul>
           </div>
@@ -742,7 +741,7 @@ export default function ErgoMixerPage() {
           </div>
 
           {/* Comparison Table */}
-          <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8 overflow-x-auto">
+          <div tabIndex={0} className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-neutral-700">

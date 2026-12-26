@@ -1,20 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
-import {
-  Star,
-  Users,
-  Globe,
-  Code,
-  ExternalLink,
-  ChevronRight,
-  BookOpen,
-  CheckCircle,
-  Layers
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Star, Users, Globe, Code, ExternalLink, ChevronRight, BookOpen, CheckCircle, Layers } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/ergonames")
 
 export default function ErgoNamesPage() {
   return (
@@ -48,9 +38,9 @@ export default function ErgoNamesPage() {
       {/* Key Features Grid */}
       <div className="grid md:grid-cols-2 gap-6 mb-12">
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Star className="w-5 h-5 text-yellow-400" /> Register Unique Names
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             Register unique, human-readable names on the Ergo blockchain and associate them with your Ergo addresses.
           </p>
@@ -66,9 +56,9 @@ export default function ErgoNamesPage() {
           </ul>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Users className="w-5 h-5 text-blue-400" /> Address Association
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             Associate registered names with Ergo addresses and resolve names to addresses for easy transactions.
           </p>
@@ -84,9 +74,9 @@ export default function ErgoNamesPage() {
           </ul>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Globe className="w-5 h-5 text-green-400" /> Decentralized & Censorship-Resistant
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             Built on the Ergo blockchain, ErgoNames is decentralized, censorship-resistant, and open-source.
           </p>
@@ -102,9 +92,9 @@ export default function ErgoNamesPage() {
           </ul>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Code className="w-5 h-5 text-purple-400" /> Open-Source & Extensible
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             ErgoNames is open-source and designed for integration with wallets and dApps, supporting a better user experience across the Ergo ecosystem.
           </p>

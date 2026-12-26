@@ -1,36 +1,26 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import { maximumSupplyErg } from "@/lib/protocol-facts"
-import React from "react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { maximumSupplyErg } from "@/lib/protocol-facts";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
 import {
-  Database,
-  Zap,
-  BookOpen,
-  FileText,
-  CheckCircle,
-  AlertTriangle,
-  ExternalLink,
-  Layers,
-  Shield,
-  Info,
-  Cpu,
-  KeyRound,
-  Globe,
-  Wallet,
-  ArrowRight,
-  Star,
-  Package,
-  Repeat,
-  Code,
-  Network,
-  Coins,
-  Lock,
-  ShieldQuestionIcon,
-  Clock,
+Database,
+Zap,
+BookOpen,
+CheckCircle,
+AlertTriangle,
+ExternalLink,
+Layers,
+Shield,
+Info,
+Cpu,
+Star,
+Repeat,
+Code,
+Coins,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
+
+export const metadata = docsMetadata("/docs/introduction/autolykos")
 
 export default async function AutolykosPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -38,7 +28,7 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <BookOpen className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -216,7 +206,7 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
           <ul className="list-disc pl-6 text-gray-300 mb-4 space-y-2">
             <li>Block reward decreases by 3 ERG per block every quarter until 2026, then stabilizes at 3 ERG/block.</li>
             <li>Mining continues until ~2045 (extended from 2027 by EIP27 soft-fork).</li>
-            <li>See <a href="https://ergo.watch/emission" target="_blank" className="text-cyan-400 underline">emission schedule on ergo.watch</a>.</li>
+            <li>See <a href="https://ergo.watch/emission" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">emission schedule on ergo.watch</a>.</li>
           </ul>
         </div>
         {/* Revenue Streams Section */}
@@ -224,7 +214,7 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Coins className="w-6 h-6 text-orange-400" /> Sustaining Ergo Mining
           </h2>
-          <p className="text-gray-300 mb-4">After 2045, miners are incentivized by additional revenue streams (fees, storage rent, etc.) to secure the network. <Link locale={linkLocale} href="/docs/introduction/storage-rent" className="text-cyan-400 underline">Learn more</Link>.</p>
+          <p className="text-gray-300 mb-4">After 2045, miners are incentivized by additional revenue streams (fees, storage rent, etc.) to secure the network. <Link locale={linkLocale} href="/docs/introduction/storage-rent" className="text-cyan-400 underline">Learn more<span className="sr-only">: Ergo’s Demurrage (aka Storage Rent)</span></Link>.</p>
         </div>
         {/* Unique Aspects Section */}
         <div className="bg-neutral-900/50 rounded-xl p-6 mb-8">
@@ -259,9 +249,9 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
         {/* Main Concepts Grid */}
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Repeat className="w-5 h-5 text-blue-400" /> Autolykos Protocol
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">Linear least squares method, 8,192 blocks history, error rate 1.9% vs Bitcoin's 9.1%.</p>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-400" /> Predictable block times</li>
@@ -270,9 +260,9 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Star className="w-5 h-5 text-green-400" /> EIP37 Refinement
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">EIP37 made difficulty adjustment more responsive by using a shorter, more recent block history.</p>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-400" /> Faster adaptation to hash rate</li>
@@ -281,9 +271,9 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-orange-400" /> Challenges
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">Original algorithm was vulnerable to rapid hash rate changes and difficulty spikes/drops.</p>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-400" /> ETH merge caused spikes</li>
@@ -291,9 +281,9 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Cpu className="w-5 h-5 text-blue-400" /> Buffers & Epochs
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">2-minute block time gives miners time for decisions, reduces orphans, and allows quick parameter updates (epoch ~4.2h).</p>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-400" /> Fewer orphaned blocks</li>
@@ -309,9 +299,9 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
                 <Info className="w-5 h-5" /> The Future of Difficulty Adjustment
-              </h4>
+              </h3>
               <ul className="list-disc pl-6 text-gray-300 mb-4 space-y-2">
                 <li>Need for performance statistics and backtesting of the current DAA</li>
                 <li>Potential for adaptive algorithms in the future</li>
@@ -319,10 +309,10 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
               </ul>
             </div>
             <div className="border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Zap className="w-5 h-5" /> Introduction to 'Weak Blocks'
-              </h4>
-              <p className="text-gray-300 mb-4">"Weak blocks" are block candidates with lower difficulty, propagated with new transactions to optimize bandwidth and speed up confirmations. They also help enable efficient sidechains. <Link locale={linkLocale} href="/docs/introduction/roadmap/sub-blocks" className="text-cyan-400 underline">Read more</Link>.</p>
+              </h3>
+              <p className="text-gray-300 mb-4">"Weak blocks" are block candidates with lower difficulty, propagated with new transactions to optimize bandwidth and speed up confirmations. They also help enable efficient sidechains. <Link locale={linkLocale} href="/docs/introduction/roadmap/sub-blocks" className="text-cyan-400 underline">Read more<span className="sr-only">: Subblocks in Ergo</span></Link>.</p>
             </div>
           </div>
         </div>
@@ -423,18 +413,24 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
         {/* Pseudocode Illustration */}
         <div className="bg-neutral-800/80 rounded-lg p-4 mb-8">
           <div className="font-bold text-blue-400 mb-2">Autolykos Block Mining Pseudocode</div>
-          <Image src="https://storage.googleapis.com/ergo-cms-media/Screenshot_2022_06_01_at_23_41_49_b2cdf73a2a/Screenshot_2022_06_01_at_23_41_49_b2cdf73a2a.png" alt="Autolykos pseudocode" width={1200} height={750} sizes="(max-width: 768px) 100vw, 1200px" className="rounded-lg border border-neutral-700 mb-2 h-auto w-full" />
+          <pre tabIndex={0} className="overflow-x-auto rounded-lg border border-neutral-700 bg-black/60 p-4 text-sm text-orange-300"><code>{` 1  Input: block header hash m, block height h
+ 2  R = [ takeRight(31, H(j || h || M)) for j in [0, N) ]
+ 3  while true do
+ 4      nonce = next guess
+ 5      i = takeRight(8, H(m || nonce)) mod N
+ 6      e = takeRight(31, H(i || h || M))
+ 7      J = genIndexes(e || m || nonce)
+ 8      d = sum of R[j] for j in J
+ 9      if H(d) < b then
+10          return (m, nonce)
+11      end if
+12  end while`}</code></pre>
+          <p className="mt-2 text-sm text-gray-400"><span className="font-mono">b</span> is the current target. The sections below follow the line numbers.</p>
         </div>
         {/* Cyclic Group Prerequisites */}
         <div className="bg-neutral-100/10 rounded-xl p-6 mb-8">
           <div className="font-bold text-green-400 mb-2 text-lg">Pre-Requisites: The Cyclic Group</div>
           <p className="text-gray-300 mb-4">Autolykos uses a large cyclic group <span className="font-mono">G</span> of prime order <span className="font-mono">q</span> with generator <span className="font-mono">g</span> and identity <span className="font-mono">e</span>. Hashing is performed in <span className="font-mono">Z/qZ</span> using <span className="font-mono">Blake2b256</span>.</p>
-        </div>
-        {/* Cyclic Group Illustration */}
-        <div className="bg-neutral-900/80 rounded-xl p-4 mb-8 flex justify-center">
-          <div className="bg-white rounded-lg p-2">
-            <Image src="https://storage.googleapis.com/ergo-cms-media/unnamed_1_44d138eaaf/unnamed_1_44d138eaaf.png" alt="Cyclic group example" width={800} height={500} sizes="(max-width: 768px) 100vw, 800px" className="rounded-md border border-neutral-300 h-auto w-full" />
-          </div>
         </div>
         {/* Input Section */}
         <div className="bg-neutral-800/80 rounded-lg p-4 mb-8">
@@ -469,10 +465,9 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
           <div className="font-mono text-orange-300 mb-2">i = takeRight(8, H(m||nonce)) mod N</div>
           <div className="font-mono text-orange-300 mb-2">e = takeRight(31, H(i||h||M))</div>
           <p className="text-gray-300 mb-2">Use <span className="font-mono">genIndexes(e, m, nonce)</span> to get <span className="font-mono">k</span> indexes in <span className="font-mono">[0, N)</span>.</p>
-          <Image src="https://storage.googleapis.com/ergo-cms-media/unnamed_6_987fcaba80/unnamed_6_987fcaba80.png" alt="genIndexes function diagram" width={1200} height={700} sizes="(max-width: 768px) 100vw, 1200px" className="rounded-lg border border-neutral-700 mb-2 h-auto w-full" />
           <div className="bg-neutral-900/80 rounded-lg p-4 mt-2">
             <div className="font-bold text-cyan-400 mb-1">Python Example (slicing and mod N)</div>
-            <pre className="text-xs text-orange-300 overflow-x-auto"><code>{`for i in range(8):
+            <pre tabIndex={0} className="text-xs text-orange-300 overflow-x-auto"><code>{`for i in range(8):
     idxs[i << 2] = r[i] % np.uint32(ItemCount)
     idxs[(i << 2) + 1] = ((r[i] << np.uint32(8)) | (r[i + 1] >> np.uint32(24))) % np.uint32(ItemCount)
     idxs[(i << 2) + 2] = ((r[i] << np.uint32(16)) | (r[i + 1] >> np.uint32(16))) % np.uint32(ItemCount)
@@ -493,8 +488,8 @@ export default async function AutolykosPage({ params }: { params: Promise<{ loca
         <div className="bg-neutral-900/90 rounded-xl p-6 mb-8">
           <div className="font-bold text-cyan-400 mb-2">Further Resources</div>
           <ul className="list-disc pl-6 text-gray-300 mb-2">
-            <li><a href="https://www.researchgate.net/publication/316904748_Equihash_Asymmetric_Proof-of-Work_Based_on_the_Generalized_Birthday_Problem" className="text-cyan-400 underline" target="_blank">Equihash: Asymmetric Proof-of-Work Based on the Generalized Birthday Problem</a></li>
-            <li><a href="https://youtu.be/pPYcfLQGIHg" className="text-cyan-400 underline" target="_blank">Video explanation of Autolykos</a></li>
+            <li><a href="https://www.researchgate.net/publication/316904748_Equihash_Asymmetric_Proof-of-Work_Based_on_the_Generalized_Birthday_Problem" className="text-cyan-400 underline" target="_blank" rel="noopener noreferrer">Equihash: Asymmetric Proof-of-Work Based on the Generalized Birthday Problem</a></li>
+            <li><a href="https://youtu.be/pPYcfLQGIHg" className="text-cyan-400 underline" target="_blank" rel="noopener noreferrer">Video explanation of Autolykos</a></li>
           </ul>
         </div>
       </TabsContent>

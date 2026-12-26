@@ -1,30 +1,24 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import { 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
+import {
   ArrowLeft,
   BookOpen,
-  Code,
   Database,
   FileText,
   ExternalLink,
   ChevronRight,
   CheckCircle,
-  AlertTriangle,
-  Info,
   Zap,
   Settings,
-  HardDrive,
   Network,
-  Cpu
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/modes/light-full-node/technical-details")
+
 export default function LightFullNodeTechnicalDetailsPage() {
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-  };
 
   return (
     <>
@@ -42,7 +36,7 @@ export default function LightFullNodeTechnicalDetailsPage() {
       <div className="flex flex-wrap gap-6 mb-12">
         <Link 
           href="/docs/developers/infrastructure/node/modes/light-full-node"
-          className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+          className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
         >
           <ChevronRight className="w-5 h-5 mr-2" />
           Back to Light Full-Node
@@ -113,15 +107,7 @@ export default function LightFullNodeTechnicalDetailsPage() {
                 <h3 className="text-lg font-semibold text-white">
                   <code className="text-blue-400">depth</code>
                 </h3>
-                <button
-                  onClick={() => copyToClipboard('depth')}
-                  className="p-2 text-gray-400 hover:text-white transition-colors"
-                  title="Copy code"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </button>
+                <CopyButton text="depth" />
               </div>
               <p className="text-gray-300 text-base leading-relaxed">
                 From which block in the past to check transactions (if 0, then go from genesis).
@@ -133,15 +119,7 @@ export default function LightFullNodeTechnicalDetailsPage() {
                 <h3 className="text-lg font-semibold text-white">
                   <code className="text-blue-400">additional-checks</code>
                 </h3>
-                <button
-                  onClick={() => copyToClipboard('additional-checks')}
-                  className="p-2 text-gray-400 hover:text-white transition-colors"
-                  title="Copy code"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </button>
+                <CopyButton text="additional-checks" />
               </div>
               <p className="text-gray-300 text-base leading-relaxed">
                 Light-full node trusts the previous digest and checks current digest validity by using 
@@ -154,15 +132,7 @@ export default function LightFullNodeTechnicalDetailsPage() {
                 <h3 className="text-lg font-semibold text-white">
                   <code className="text-blue-400">additional-depth</code>
                 </h3>
-                <button
-                  onClick={() => copyToClipboard('additional-depth')}
-                  className="p-2 text-gray-400 hover:text-white transition-colors"
-                  title="Copy code"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </button>
+                <CopyButton text="additional-depth" />
               </div>
               <p className="text-gray-300 text-base leading-relaxed">
                 Depth to start additional checks from.
@@ -221,8 +191,7 @@ export default function LightFullNodeTechnicalDetailsPage() {
               <div className="bg-neutral-900/50 border border-neutral-600 rounded-lg p-6 ml-8">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-semibold text-blue-400">Java Code</span>
-                  <button
-                    onClick={() => copyToClipboard(`if (History.apply(header).isSuccess) {
+                  <CopyButton text={`if (History.apply(header).isSuccess) {
     if (localScore != networkScore) {
         GOTO 1
     } else {
@@ -230,16 +199,9 @@ export default function LightFullNodeTechnicalDetailsPage() {
     }
 } else {
     blacklist peer
-}`)}
-                    className="p-2 text-gray-400 hover:text-white transition-colors"
-                    title="Copy code"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                  </button>
+}`} />
                 </div>
-                <pre className="text-sm text-gray-300 overflow-x-auto leading-relaxed">
+                <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto leading-relaxed">
 {`if (History.apply(header).isSuccess) {
     if (localScore != networkScore) {
         GOTO 1
@@ -274,8 +236,7 @@ export default function LightFullNodeTechnicalDetailsPage() {
               <div className="bg-neutral-900/50 border border-neutral-600 rounded-lg p-6 ml-8">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-semibold text-blue-400">Java Code</span>
-                  <button
-                    onClick={() => copyToClipboard(`if (History.apply(block).isSuccess) {
+                  <CopyButton text={`if (History.apply(block).isSuccess) {
     if (localScore != networkScore) {
         GOTO 1
     } else {
@@ -283,16 +244,9 @@ export default function LightFullNodeTechnicalDetailsPage() {
     }
 } else {
     blacklist peer
-}`)}
-                    className="p-2 text-gray-400 hover:text-white transition-colors"
-                    title="Copy code"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                  </button>
+}`} />
                 </div>
-                <pre className="text-sm text-gray-300 overflow-x-auto leading-relaxed">
+                <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto leading-relaxed">
 {`if (History.apply(block).isSuccess) {
     if (localScore != networkScore) {
         GOTO 1

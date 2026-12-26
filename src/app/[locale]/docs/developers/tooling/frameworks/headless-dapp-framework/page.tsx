@@ -1,10 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/tooling/frameworks/headless-dapp-framework")
 
 export default function HeadlessFrameworkPage() {
   return (
@@ -25,18 +25,18 @@ export default function HeadlessFrameworkPage() {
           Modules
         </Link>
       </div>
-      <p className="text-gray-300 mb-4">The <a href="https://github.com/ergoplatform/ergo-headless-dapp-framework" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Ergo Headless dApp Framework (HDF)</a> is a powerful <b>Rust framework</b> designed for developing portable and reusable off-chain logic for Ergo dApps, often referred to as "Headless dApps". It provides developers with the first portable <a href="/technology/eutxo-model" className="text-cyan-400 hover:underline">UTXO</a>-based headless dApp development framework on any blockchain.</p>
+      <p className="text-gray-300 mb-4">The <a href="https://github.com/ergoplatform/ergo-headless-dapp-framework" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Ergo Headless dApp Framework (HDF)</a> is a powerful <b>Rust framework</b> designed for developing portable and reusable off-chain logic for Ergo dApps, often referred to as "Headless dApps". It provides developers with the first portable <Link href="/technology/eutxo-model" className="text-cyan-400 hover:underline">UTXO</Link>-based headless dApp development framework on any blockchain.</p>
       <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-xl p-6 mb-8 flex items-start gap-3">
         <AlertTriangle className="w-6 h-6 text-yellow-400 mt-1 flex-shrink-0" />
         <div>
-          <h3 className="text-lg font-semibold text-yellow-400 mb-2">Testnet Address Limitation</h3>
+          <h2 className="text-lg font-semibold text-yellow-400 mb-2">Testnet Address Limitation</h2>
           <p className="text-gray-300">
             Please be aware that the current version of the Headless dApp Framework <a href="https://github.com/ergoplatform/ergo-headless-dapp-framework/blob/main/src/encoding.rs#L104" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">does not support testnet addresses</a>. Development and testing should target mainnet address formats.
           </p>
         </div>
       </div>
       <h2 className="text-2xl font-bold text-cyan-400 mb-4 mt-8">What Are Headless dApps?</h2>
-      <p className="text-gray-300 mb-4">Headless dApps represent a novel approach to dApp development, focusing on creating pure, portable, self-contained logic for interacting with on-chain <a href="/docs/developers" className="text-cyan-400 hover:underline">smart contract protocols</a>.</p>
+      <p className="text-gray-300 mb-4">Headless dApps represent a novel approach to dApp development, focusing on creating pure, portable, self-contained logic for interacting with on-chain <Link href="/docs/developers" className="text-cyan-400 hover:underline">smart contract protocols</Link>.</p>
       <ul className="list-disc pl-6 text-gray-300 mb-4 space-y-1">
         <li><b>Separation of Concerns:</b> They separate the core dApp logic (reading blockchain state, constructing transactions) from the user interface (frontend). The HDF <i>is</i> the "backend" logic, but without a built-in frontend (hence "headless").</li>
         <li><b>Portability:</b> Because they are self-contained logic (often compiled to WebAssembly or native libraries), headless dApps built with the HDF can run anywhere  desktop OS, mobile OS, browsers, servers, bots, etc.</li>
@@ -72,7 +72,7 @@ export default function HeadlessFrameworkPage() {
           <ul className="list-disc pl-6 mt-1 space-y-1">
             <li>Install the <a href="https://www.rust-lang.org/tools/install" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Rust toolchain</a>.</li>
             <li>Basic understanding of Rust programming.</li>
-            <li>Familiarity with Ergo's <a href="/technology/eutxo-model" className="text-cyan-400 hover:underline">eUTXO model</a> and <a href="/docs/developers" className="text-cyan-400 hover:underline">ErgoScript</a> concepts.</li>
+            <li>Familiarity with Ergo's <Link href="/technology/eutxo-model" className="text-cyan-400 hover:underline">eUTXO model</Link> and <Link href="/docs/developers" className="text-cyan-400 hover:underline">ErgoScript</Link> concepts.</li>
           </ul>
         </li>
         <li>

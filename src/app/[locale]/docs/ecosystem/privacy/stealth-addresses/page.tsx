@@ -1,19 +1,9 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
-import {
-  EyeOff,
-  KeyRound,
-  ExternalLink,
-  BookOpen,
-  Info,
-  ChevronRight,
-  Link as LinkIcon,
-  UserCheck,
-  Shield,
-  Zap
-} from "lucide-react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { EyeOff, ExternalLink, BookOpen, Info, ChevronRight, UserCheck, Shield, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/privacy/stealth-addresses")
 
 export default function StealthAddressesPage() {
   return (
@@ -144,7 +134,7 @@ export default function StealthAddressesPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-cyan-400 mb-2">Stealth Address Tool</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">Stealth Address Tool</h3>
             <p className="text-gray-300 text-sm">Generate Stealth Payment Addresses for Ergo using the official tool.</p>
           </a>
           <a
@@ -153,7 +143,7 @@ export default function StealthAddressesPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-blue-400 mb-2">EIP-41: Stealth Address Standard</h4>
+            <h3 className="font-bold text-blue-400 mb-2">EIP-41: Stealth Address Standard</h3>
             <p className="text-gray-300 text-sm">Read the full technical standard for Stealth Addresses on Ergo.</p>
           </a>
         </div>

@@ -1,24 +1,15 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Coins, Copy, Check } from "lucide-react";
-import { InlineMath } from "react-katex";
+import { ArrowLeft, Coins } from "lucide-react";
+import { InlineMath } from "@/components/math";
 import "katex/dist/katex.min.css";
 
-export default function ICOPage() {
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/examples/ico")
 
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    });
-  };
+export default function ICOPage() {
 
   return (
     <div className="space-y-8">
@@ -74,7 +65,7 @@ export default function ICOPage() {
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// check if the index of the current input is 0
 val selfIndexIsZero = INPUTS(0).id == SELF.id
@@ -109,8 +100,7 @@ val outputsCorrect = OUTPUTS.size == 1 && selfOutputCorrect
 selfIndexIsZero && outputsCorrect && modifiedTree == expectedTree`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// check if the index of the current input is 0
+              <CopyButton text={`// check if the index of the current input is 0
 val selfIndexIsZero = INPUTS(0).id == SELF.id
 
 // get the AVL tree proof from a register
@@ -140,16 +130,7 @@ val selfOutputCorrect =
 val outputsCorrect = OUTPUTS.size == 1 && selfOutputCorrect
 
 // check if the index is 0, outputs are correct, and the expected tree matches the modified tree
-selfIndexIsZero && outputsCorrect && modifiedTree == expectedTree`, 'fundingScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['fundingScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+selfIndexIsZero && outputsCorrect && modifiedTree == expectedTree`} className="absolute right-2 top-2" />
             </div>
             
             <p>
@@ -178,7 +159,7 @@ selfIndexIsZero && outputsCorrect && modifiedTree == expectedTree`, 'fundingScri
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// Get the open and closed trees
 val openTree = SELF.R5[AvlTree].get
@@ -209,8 +190,7 @@ val treeIsCorrect = correctDigest && correctValue && correctKeyLength && removeO
 val stateIsCorrect = projectPubKey && treeIsCorrect && valuePreserved && stateChanged`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// Get the open and closed trees
+              <CopyButton text={`// Get the open and closed trees
 val openTree = SELF.R5[AvlTree].get
 val closedTree = OUTPUTS(0).R5[AvlTree].get
 
@@ -236,16 +216,7 @@ val projectPubKey = SELF.R5[Coll[Byte]].get == projectPubKeyHash
 val treeIsCorrect = correctDigest && correctValue && correctKeyLength && removeOnlyTree
 
 // Check if the tree is correct, the values have been preserved and the state has changed
-val stateIsCorrect = projectPubKey && treeIsCorrect && valuePreserved && stateChanged`, 'issuanceScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['issuanceScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+val stateIsCorrect = projectPubKey && treeIsCorrect && valuePreserved && stateChanged`} className="absolute right-2 top-2" />
             </div>
           </div>
         </section>
@@ -272,7 +243,7 @@ val stateIsCorrect = projectPubKey && treeIsCorrect && valuePreserved && stateCh
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// Get removeProof and lookupProof
 val removeProof = getVar[Coll[Byte]](2).get
@@ -323,8 +294,7 @@ val outTreeCorrect = OUTPUTS(0).R5[AvlTree].get == modifiedTree
 valuesCorrect && outTreeCorrect && selfOutputCorrect && tokenPreserved`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// Get removeProof and lookupProof
+              <CopyButton text={`// Get removeProof and lookupProof
 val removeProof = getVar[Coll[Byte]](2).get
 val lookupProof = getVar[Coll[Byte]](3).get
 
@@ -370,16 +340,7 @@ val selfOutputCorrect = OUTPUTS(0).propositionBytes == SELF.propositionBytes
 val outTreeCorrect = OUTPUTS(0).R5[AvlTree].get == modifiedTree
 
 // Check if everything is correct
-valuesCorrect && outTreeCorrect && selfOutputCorrect && tokenPreserved`, 'withdrawScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['withdrawScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+valuesCorrect && outTreeCorrect && selfOutputCorrect && tokenPreserved`} className="absolute right-2 top-2" />
             </div>
             
             <p>
@@ -402,7 +363,7 @@ valuesCorrect && outTreeCorrect && selfOutputCorrect && tokenPreserved`, 'withdr
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`{
   // Receipt Tokens held in Contract
@@ -467,8 +428,7 @@ valuesCorrect && outTreeCorrect && selfOutputCorrect && tokenPreserved`, 'withdr
 }`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`{
+              <CopyButton text={`{
   // Receipt Tokens held in Contract
   val receiptTokens = SELF.tokens(0)._2
   // Comet Held in Contract
@@ -528,16 +488,7 @@ valuesCorrect && outTreeCorrect && selfOutputCorrect && tokenPreserved`, 'withdr
 
   // Combine all spending conditions using logical OR
   sigmaProp(beforeDeadline || afterDeadline || drainAddress || addFunds)
-}`, 'cometScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['cometScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+}`} className="absolute right-2 top-2" />
             </div>
           </div>
         </section>

@@ -1,42 +1,26 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ExternalLink,
-  Info,
   Zap,
   CheckCircle,
   TrendingUp,
   Shield,
-  Users,
-  Gavel,
   AlertTriangle,
   Target,
-  Layers,
-  Calculator,
-  ArrowUpDown,
   ChevronRight,
   Brain,
   GitBranch,
-  Globe,
-  Banknote,
-  Cpu,
-  Settings,
-  Gift,
-  FileText,
   Code,
-  Play,
   BookOpen,
   Coins,
   Lock,
-  Award,
-  Clock,
   Flame,
-  History
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/degenerate-finance/hodlcoin")
 
 export default function HodlCoinPage() {
   return (
@@ -232,11 +216,11 @@ export default function HodlCoinPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Traditional Holding</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Traditional Holding</h3>
             <p className="text-gray-300 text-sm">Users hold ERG individually, prone to emotional selling during volatility</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">HodlCoin Approach</h4>
+            <h3 className="font-bold text-orange-400 mb-2">HodlCoin Approach</h3>
             <p className="text-gray-300 text-sm">Collective holding with penalties and rewards for commitment</p>
           </div>
         </div>
@@ -255,11 +239,11 @@ export default function HodlCoinPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">HODLing (Depositing)</h4>
+            <h3 className="font-bold text-orange-400 mb-2">HODLing (Depositing)</h3>
             <p className="text-gray-300 text-sm">Deposit ERG into common reserve, receive HODL tokens</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Un-HODLing (Withdrawing)</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Un-HODLing (Withdrawing)</h3>
             <p className="text-gray-300 text-sm">Burn HODL tokens to withdraw ERG with penalty fees</p>
           </div>
         </div>
@@ -370,18 +354,6 @@ export default function HodlCoinPage() {
               <li className="flex items-center gap-2">
                 <ExternalLink className="w-4 h-4 text-orange-400" />
                 <a href="https://hodlbox.io/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">HodlBox Platform</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/hodlcoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Discord Community</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/hodlcoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">GitHub Repository</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/hodlcoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Documentation</a>
               </li>
             </ul>
           </div>

@@ -1,12 +1,28 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { Calendar, Users, MessageCircle, Rocket, Video, Star, Globe, Target, CheckCircle, ExternalLink, Award, Zap, BookOpen, Shield, ChevronRight, ChevronLeft } from "lucide-react";
+import {
+Calendar,
+Users,
+MessageCircle,
+Rocket,
+Video,
+Star,
+Globe,
+Target,
+CheckCircle,
+Award,
+Zap,
+BookOpen,
+Shield,
+ChevronRight,
+ChevronLeft,
+} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 
-function EventsContent({ onTabChange }: { onTabChange: (tab: string) => void }) {
+export const metadata = docsMetadata("/docs/introduction/events")
+
+function EventsContent() {
   return (
     <>
       {/* Hero Section */}
@@ -28,18 +44,17 @@ function EventsContent({ onTabChange }: { onTabChange: (tab: string) => void }) 
 
       {/* Core Event Types */}
       <div className="grid md:grid-cols-2 gap-6 mb-8">
-        <button
-          type="button"
-          onClick={() => onTabChange("ergohack")}
+        <a
+          href="#ergohack"
           className="group bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 text-left transition-transform hover:scale-[1.03] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-orange-400 cursor-pointer relative"
         >
           {/* ChevronRight icon for clickability */}
           <span className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
             <ChevronRight className="w-6 h-6 text-orange-400" />
           </span>
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Rocket className="w-5 h-5 text-orange-400" /> ERGOHACK
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             Regular online hackathons that bring together developers, designers, students, and enthusiasts to build solutions and dApps for the Ergo ecosystem.
           </p>
@@ -57,20 +72,19 @@ function EventsContent({ onTabChange }: { onTabChange: (tab: string) => void }) 
               Direct ecosystem contribution
             </li>
           </ul>
-        </button>
+        </a>
 
-        <button
-          type="button"
-          onClick={() => onTabChange("ergosummit")}
+        <a
+          href="#ergosummit"
           className="group bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 text-left transition-transform hover:scale-[1.03] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-pointer relative"
         >
           {/* ChevronRight icon for clickability */}
           <span className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
             <ChevronRight className="w-6 h-6 text-cyan-400" />
           </span>
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Users className="w-5 h-5 text-cyan-400" /> ERGOSUMMIT
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             Annual conferences featuring presentations and discussions by developers and blockchain experts on the state of DeFi and Ergo solutions.
           </p>
@@ -88,7 +102,7 @@ function EventsContent({ onTabChange }: { onTabChange: (tab: string) => void }) 
               Latest developments
             </li>
           </ul>
-        </button>
+        </a>
       </div>
 
       {/* Community Engagement */}
@@ -98,9 +112,9 @@ function EventsContent({ onTabChange }: { onTabChange: (tab: string) => void }) 
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
               <MessageCircle className="w-4 h-4" /> AMAs and Dev Updates
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Weekly Ask Me Anything sessions and regular Developer Updates on Reddit provide insights into Ergo's development progress.
             </p>
@@ -111,9 +125,9 @@ function EventsContent({ onTabChange }: { onTabChange: (tab: string) => void }) 
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
               <Users className="w-4 h-4" /> Join the Community
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Stay updated on all Ergo events by joining our Discord community and exploring other community spaces.
             </p>
@@ -148,25 +162,25 @@ function EventsContent({ onTabChange }: { onTabChange: (tab: string) => void }) 
   );
 }
 
-function ErgoHackContent({ onBack }: { onBack: () => void }) {
+function ErgoHackContent() {
   return (
     <>
       {/* Hero Section */}
       <div className="mb-12">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-4 leading-tight pb-1">
+        <h2 className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-4 leading-tight pb-1">
           ERGOHACK: Building the Ergo Ecosystem
-        </h1>
+        </h2>
         <p className="text-xl text-gray-400 mb-6">
           ERGOHACK events are pillars of innovation within the Ergo community. These regular online hackathons bring together developers, designers, students, and enthusiasts from around the globe.
         </p>
       </div>
-      <button
-        onClick={onBack}
+      <a
+        href="#events"
         className="flex items-center gap-2 text-sm text-gray-400 hover:text-orange-400 transition mb-8 ml-1"
       >
         <ChevronLeft className="w-4 h-4" />
         Back to events
-      </button>
+      </a>
       <div className="bg-gradient-to-r from-orange-400/10 to-cyan-400/10 border border-orange-400/20 rounded-xl p-6 mb-8">
         <blockquote className="text-xl italic text-center text-gray-300">
           "Originally conceived as competitions, ERGOHACKs have evolved into powerful incubators for talent and technology."
@@ -224,25 +238,25 @@ function ErgoHackContent({ onBack }: { onBack: () => void }) {
         </h2>
         <div className="grid md:grid-cols-3 gap-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
               <Zap className="w-4 h-4" /> Wallets & Infrastructure
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Minotaur, SAFEW, Satergo enhancements, ErgoNames, Rosen Port, and other essential tools.
             </p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
               <BookOpen className="w-4 h-4" /> DeFi Platforms
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               ErgoLend, SigmaO, Oracle Pools v2, Duckpools, and other innovative DeFi solutions.
             </p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
               <Shield className="w-4 h-4" /> Privacy & Innovation
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Stealth Addresses, CYTI, SNISPs, ChainCash, Lithos, and other cutting-edge concepts.
             </p>
@@ -305,25 +319,25 @@ function ErgoHackContent({ onBack }: { onBack: () => void }) {
   );
 }
 
-function ErgoSummitContent({ onBack }: { onBack: () => void }) {
+function ErgoSummitContent() {
   return (
     <div className="space-y-10">
       {/* Hero Section */}
       <div className="mb-12">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-4 leading-tight pb-1">
+        <h2 className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-4 leading-tight pb-1">
           ERGOSUMMIT: Ergo’s Global Conference
-        </h1>
+        </h2>
         <p className="text-xl text-gray-400 mb-6">
           ERGOSUMMIT is the annual global conference for the Ergo ecosystem, bringing together thought leaders, developers, and community members to discuss the future of blockchain technology.
         </p>
       </div>
-      <button
-        onClick={onBack}
+      <a
+        href="#events"
         className="flex items-center gap-2 text-sm text-gray-400 hover:text-orange-400 transition mb-8 ml-1"
       >
         <ChevronLeft className="w-4 h-4" />
         Back to events
-      </button>
+      </a>
       <div className="bg-gradient-to-r from-orange-400/10 to-cyan-400/10 border border-orange-400/20 rounded-xl p-6 mb-8">
         <blockquote className="text-xl italic text-center text-gray-300">
           "ErgoSummit brings together the brightest minds in blockchain to discuss the future of decentralized finance and Ergo's role in shaping it."
@@ -402,17 +416,11 @@ function ErgoSummitContent({ onBack }: { onBack: () => void }) {
 }
 
 export default function EventsPage() {
-  const [activeTab, setActiveTab] = useState("events");
-
-  let content;
-  if (activeTab === "events") content = <EventsContent onTabChange={setActiveTab} />;
-  else if (activeTab === "ergohack") content = <ErgoHackContent onBack={() => setActiveTab("events")} />;
-  else if (activeTab === "ergosummit") content = <ErgoSummitContent onBack={() => setActiveTab("events")} />;
-
   return (
     <>
-      {/* Верхние Tabs полностью удалены */}
-      {content}
+      <section id="events" className="scroll-mt-28"><EventsContent /></section>
+      <section id="ergohack" className="mt-16 scroll-mt-28"><ErgoHackContent /></section>
+      <section id="ergosummit" className="mt-16 scroll-mt-28"><ErgoSummitContent /></section>
     </>
   );
 }

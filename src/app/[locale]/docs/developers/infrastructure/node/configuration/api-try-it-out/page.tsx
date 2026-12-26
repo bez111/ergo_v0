@@ -1,8 +1,8 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/api-try-it-out")
 
 export default function ApiTryItOutPage() {
   return (

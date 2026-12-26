@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, GitBranch, Network, Layers, Database, GitMerge, FileText } from "lucide-react";
+import { ArrowLeft,GitBranch,Network,Layers,Database,GitMerge,FileText } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols")
 
 export default function MultiStageProtocolsPage() {
   return (
@@ -28,13 +28,13 @@ export default function MultiStageProtocolsPage() {
         <section className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700">
           <div className="text-gray-300 space-y-4">
             <p>
-              Unspent Transaction Outputs (UTXOs) are known for their scalability and reduced error rates. However, Ethereum's account model offers the advantages of persistent storage and a shared global context. <em>Multi-Stage Contracts</em> utilize a technique involving <Link href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols" className="text-cyan-400 hover:underline"><em>transaction trees</em></Link> to mimic persistent storage in UTXO-based systems. This is achieved by interlinking multiple UTXOs, each containing snippets of code, to create extensive multi-stage protocols. This approach introduces <em>on-chain computations</em> and enables the <strong>execution of parallel actions within smart contracts</strong>.
+              Unspent Transaction Outputs (UTXOs) are known for their scalability and reduced error rates. However, Ethereum's account model offers the advantages of persistent storage and a shared global context. <em>Multi-Stage Contracts</em> utilize a technique involving <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-trees" className="text-cyan-400 hover:underline"><em>transaction trees</em></Link> to mimic persistent storage in UTXO-based systems. This is achieved by interlinking multiple UTXOs, each containing snippets of code, to create extensive multi-stage protocols. This approach introduces <em>on-chain computations</em> and enables the <strong>execution of parallel actions within smart contracts</strong>.
             </p>
             <p>
               This method offers functionality akin to Ethereum's accounts but without the associated overhead.
             </p>
             <p>
-              For additional insights, refer to the <em>Multi-Stage Contracts in the UTXO Model</em> <a href="https://storage.googleapis.com/ergo-cms-media/docs/paper_26.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">(Paper)</a> and <a href="https://www.youtube.com/watch?v=g3FlM_WOwBU" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">(Video Presentation)</a>.
+              For additional insights, refer to the <em>Multi-Stage Contracts in the UTXO Model</em> <a href="/api/pdf/documents/Multi-Stage%20Contracts%20in%20the%20UTXO%20Model.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">(Paper)</a> and <a href="https://www.youtube.com/watch?v=g3FlM_WOwBU" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">(Video Presentation)</a>.
             </p>
           </div>
         </section>
@@ -43,7 +43,7 @@ export default function MultiStageProtocolsPage() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Examples</h2>
           <div className="text-gray-300">
             <p>
-              The concept is illustrated through various examples, including contracts for a <Link href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols" className="text-cyan-400 hover:underline">Rock Paper Scissors game with provable fairness</Link>, a <Link href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols" className="text-cyan-400 hover:underline">Reversible Address with anti-theft features</Link>, and a <Link href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols" className="text-cyan-400 hover:underline">comprehensive ICO</Link>.
+              The concept is illustrated through various examples, including contracts for a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol/examples/rock-paper-scissors" className="text-cyan-400 hover:underline">Rock Paper Scissors game with provable fairness</Link>, a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol/examples/reversible-address" className="text-cyan-400 hover:underline">Reversible Address with anti-theft features</Link>, and a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol/examples/ico" className="text-cyan-400 hover:underline">comprehensive ICO</Link>.
             </p>
           </div>
         </section>
@@ -73,7 +73,7 @@ export default function MultiStageProtocolsPage() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-6">Key Concepts</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <Link
-              href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols"
+              href="/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-chains"
               className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
             >
               <div>
@@ -91,7 +91,7 @@ export default function MultiStageProtocolsPage() {
             </Link>
 
             <Link
-              href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols"
+              href="/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-trees"
               className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
             >
               <div>
@@ -109,7 +109,7 @@ export default function MultiStageProtocolsPage() {
             </Link>
 
             <Link
-              href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols"
+              href="/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-graphs"
               className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
             >
               <div>
@@ -127,7 +127,7 @@ export default function MultiStageProtocolsPage() {
             </Link>
 
             <Link
-              href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols"
+              href="/docs/developers/ergoscript-languages/multi-stage-protocol/context-enrichment"
               className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
             >
               <div>
@@ -145,7 +145,7 @@ export default function MultiStageProtocolsPage() {
             </Link>
 
             <Link
-              href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols"
+              href="/docs/developers/ergoscript-languages/multi-stage-protocol/multi-stage-transactions"
               className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
             >
               <div>
@@ -163,7 +163,7 @@ export default function MultiStageProtocolsPage() {
             </Link>
 
             <Link
-              href="/docs/developers/ergoscript-languages/wallet-interaction/multi-stage-protocols"
+              href="/docs/developers/ergoscript-languages/multi-stage-protocol/examples"
               className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
             >
               <div>

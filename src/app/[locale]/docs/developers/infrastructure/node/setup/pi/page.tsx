@@ -1,28 +1,22 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  ArrowLeft, 
-  Cpu, 
-  Terminal, 
-  Info, 
-  AlertTriangle, 
-  CheckCircle, 
-  Settings, 
+import {
+  Terminal,
+  Info,
+  AlertTriangle,
+  CheckCircle,
+  Settings,
   ExternalLink,
   ChevronRight,
-  Database,
   Zap,
   Shield,
-  Users,
-  Globe,
   GitBranch,
   Brain,
-  Download
 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/pi")
 
 export default function PiSetupPage() {
   return (
@@ -170,7 +164,7 @@ export default function PiSetupPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/80 rounded-lg p-4 block hover:bg-neutral-700/80 transition border border-neutral-700"
           >
-            <h4 className="font-bold text-orange-400 mb-2">For Beginners</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Beginners</h3>
             <p className="text-gray-300 text-sm">
               Use the <span className="underline">one-click script</span> for automated setup with progress monitoring and API key configuration.<br/>
               <span className="text-cyan-400 underline">Open guide ↗</span>
@@ -182,7 +176,7 @@ export default function PiSetupPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/80 rounded-lg p-4 block hover:bg-neutral-700/80 transition border border-neutral-700"
           >
-            <h4 className="font-bold text-orange-400 mb-2">For Advanced Users</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Advanced Users</h3>
             <p className="text-gray-300 text-sm">
               Manual setup with custom configuration options, swap optimization, and performance tuning.<br/>
               <span className="text-cyan-400 underline">Open guide ↗</span>
@@ -200,26 +194,26 @@ export default function PiSetupPage() {
           Install the Java JDK and configure your system for optimal performance.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-bold text-orange-400 mb-2">Install Java</h4>
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
+          <h3 className="font-bold text-orange-400 mb-2">Install Java</h3>
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
 {`sudo apt update && sudo apt upgrade -y
 sudo apt install default-jdk -y`}
           </pre>
         </div>
         
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-bold text-orange-400 mb-2">SWAP Configuration</h4>
+          <h3 className="font-bold text-orange-400 mb-2">SWAP Configuration</h3>
           <p className="text-gray-300 mb-2">Increase the swap space your Pi has access to:</p>
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto mb-2">
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto mb-2">
 {`sudo dphys-swapfile swapoff
 sudo nano /etc/dphys-swapfile`}
           </pre>
           <p className="text-gray-300 mb-2">Increase to <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-300">4096</code> (MB)</p>
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto mb-2">
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto mb-2">
 {`CONF_SWAPSIZE=4096`}
           </pre>
           <p className="text-gray-300 mb-2">Then re-enable the swap and reboot:</p>
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
 {`sudo dphys-swapfile setup
 sudo dphys-swapfile swapon
 sudo reboot now`}
@@ -236,7 +230,7 @@ sudo reboot now`}
           This script will download the latest version of the node, prompt you to set an API key, and start the sync while displaying the progress in terminal.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
 {`bash -c "$(curl -s https://node.phenotype.dev)"`}
           </pre>
         </div>
@@ -255,7 +249,7 @@ sudo reboot now`}
         </h2>
         <p className="text-gray-300 mb-4">A basic config on mainnet should look like this:</p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
 {`ergo {
     node {
         mining = false
@@ -278,7 +272,7 @@ scorex {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mb-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Key Configuration Options</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Key Configuration Options</h3>
             <ul className="text-gray-300 text-sm space-y-2">
               <li><code className="bg-neutral-800 px-1 rounded text-cyan-300">skipV1TransactionsValidation</code>: Skip validation of transactions before block 417,792</li>
               <li><code className="bg-neutral-800 px-1 rounded text-cyan-300">blocksToKeep</code>: Number of blocks to keep with transactions and ADproofs</li>
@@ -287,7 +281,7 @@ scorex {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">State Types</h4>
+            <h3 className="font-bold text-orange-400 mb-2">State Types</h3>
             <div className="bg-yellow-900/20 border border-yellow-700 rounded-lg p-3">
               <p className="text-yellow-200 text-sm">
                 <code className="bg-neutral-800 px-1 rounded text-cyan-300">utxo</code>: Keep full utxo set, allows validation of arbitrary block and generate ADProofs (default)<br/>
@@ -297,8 +291,8 @@ scorex {
           </div>
         </div>
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-bold text-green-400 mb-2">Launch Command</h4>
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
+          <h3 className="font-bold text-green-400 mb-2">Launch Command</h3>
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
 {`java -jar -Xmx2g ergo.jar --mainnet -c ergo.conf`}
           </pre>
         </div>
@@ -313,17 +307,17 @@ scorex {
         <div className="grid md:grid-cols-2 gap-6">
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Network Connection</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Network Connection</h3>
               <p className="text-gray-300 text-sm">WiFi has less issues than Ethernet for Raspberry Pi setups.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Cooling</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Cooling</h3>
               <p className="text-gray-300 text-sm">Make sure your Pi is in a well-vented area to prevent thermal throttling.</p>
             </div>
           </div>
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Memory Optimization</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Memory Optimization</h3>
               <p className="text-gray-300 text-sm">
                 <a href="https://ikarus.sg/using-zram-to-get-more-out-of-your-raspberry-pi/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">
                   Using ZRAM <ExternalLink className="w-4 h-4 inline ml-1" />
@@ -331,7 +325,7 @@ scorex {
               </p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Display Settings</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Display Settings</h3>
               <p className="text-gray-300 text-sm">Disable your screen-saver for the sync process to prevent interruptions.</p>
             </div>
           </div>
@@ -346,7 +340,7 @@ scorex {
         <p className="text-gray-300 mb-4">If the node fails to start, check these common issues:</p>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-red-400 mb-2">Memory Issues</h4>
+            <h3 className="font-bold text-red-400 mb-2">Memory Issues</h3>
             <ul className="text-gray-300 text-sm space-y-1">
               <li>• Ensure swap is properly configured</li>
               <li>• Check available memory with <code className="bg-neutral-800 px-1 rounded text-cyan-300">free -h</code></li>
@@ -354,7 +348,7 @@ scorex {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-red-400 mb-2">Configuration Issues</h4>
+            <h3 className="font-bold text-red-400 mb-2">Configuration Issues</h3>
             <ul className="text-gray-300 text-sm space-y-1">
               <li>• Correct Ergo node JAR file</li>
               <li>• Syntax errors in <code className="bg-neutral-800 px-1 rounded text-cyan-300">ergo.conf</code></li>
@@ -368,17 +362,17 @@ scorex {
       <div className="grid md:grid-cols-3 gap-4 mb-8">
         <a href="https://github.com/ccgarant/ergo-full-node-raspi" target="_blank" rel="noopener noreferrer"
           className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-          <h4 className="font-bold text-orange-400 mb-2">Comprehensive Guide</h4>
+          <h3 className="font-bold text-orange-400 mb-2">Comprehensive Guide</h3>
           <p className="text-gray-300 text-sm">Step-by-step tutorial for running an Ergo full node on a headless Raspberry Pi.</p>
         </a>
         <a href="https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node" target="_blank" rel="noopener noreferrer"
           className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-          <h4 className="font-bold text-orange-400 mb-2">Manual Setup</h4>
+          <h3 className="font-bold text-orange-400 mb-2">Manual Setup</h3>
           <p className="text-gray-300 text-sm">Official step-by-step guide for setting up a full node manually.</p>
         </a>
         <a href="https://youtu.be/yDqhlgz0244" target="_blank" rel="noopener noreferrer"
           className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-          <h4 className="font-bold text-orange-400 mb-2">Video Tutorial</h4>
+          <h3 className="font-bold text-orange-400 mb-2">Video Tutorial</h3>
           <p className="text-gray-300 text-sm">Visual guide for setting up an Ergo Node on a Raspberry Pi.</p>
         </a>
       </div>

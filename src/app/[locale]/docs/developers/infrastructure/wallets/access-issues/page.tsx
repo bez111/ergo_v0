@@ -1,11 +1,11 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Info } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/access-issues")
 
 export default function AccessIssuesPage() {
   return (
@@ -27,7 +27,7 @@ export default function AccessIssuesPage() {
       {/* Info Accordion */}
       <Accordion type="single" collapsible className="mb-8">
         <AccordionItem value="seed-info">
-          <AccordionTrigger>
+          <AccordionTrigger headingLevel={2}>
             <span className="flex items-center gap-2 text-cyan-400"><Info className="w-5 h-5" /> Your seed phrase / mnemonic</span>
           </AccordionTrigger>
           <AccordionContent>

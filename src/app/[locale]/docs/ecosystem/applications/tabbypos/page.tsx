@@ -1,30 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import {
-  Store,
-  Shield,
-  Smartphone,
-  Users,
-  Globe,
-  Link as LinkIcon,
-  Award,
-  CheckCircle,
-  Flame,
-  TrendingUp,
-  Lock,
-  DollarSign,
-  BookOpen,
-  Twitter,
-  Send,
-  Globe2,
-  User,
-  PawPrint,
-  ChevronRight
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Store, Shield, Smartphone, Globe, Award, CheckCircle, DollarSign, BookOpen, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/applications/tabbypos")
 
 export default function TabbyPOSPage() {
   return (
@@ -131,11 +111,11 @@ export default function TabbyPOSPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Multi-Chain Device</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Multi-Chain Device</h3>
             <p className="text-gray-300 text-sm">Accepts a wide range of cryptocurrencies across different blockchains, ensuring flexibility for businesses and customers.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Backend System</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Backend System</h3>
             <p className="text-gray-300 text-sm">Real-time access to payment records, transaction tracking, and sales management for merchants.</p>
           </div>
         </div>
@@ -149,17 +129,17 @@ export default function TabbyPOSPage() {
         <div className="grid md:grid-cols-3 gap-4">
           <a href="https://www.tabbylab.io/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Website</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Website</h3>
             <p className="text-gray-300 text-sm">Official TabbyPOS platform and product info.</p>
           </a>
           <a href="https://github.com/LEEKOHCHING/TabbyPOS-Introduction" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">GitHub</h4>
+            <h3 className="font-bold text-orange-400 mb-2">GitHub</h3>
             <p className="text-gray-300 text-sm">Source code and documentation.</p>
           </a>
           <a href="https://www.tabbylab.io/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Whitepaper</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Whitepaper</h3>
             <p className="text-gray-300 text-sm">Technical overview and features.</p>
           </a>
         </div>

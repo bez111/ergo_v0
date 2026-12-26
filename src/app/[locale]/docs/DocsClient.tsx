@@ -1,13 +1,11 @@
-"use client"
-
 /* eslint-disable react/no-unescaped-entities */
-import { 
-  BookOpen, 
-  Code, 
-  Pickaxe, 
-  Users, 
-  HelpCircle, 
-  Wallet, 
+import {
+  BookOpen,
+  Code,
+  Pickaxe,
+  Users,
+  HelpCircle,
+  Wallet,
   ChevronRight,
   Shield,
   Zap,
@@ -34,7 +32,7 @@ import {
   Smartphone,
   Star,
   FileQuestion,
-  GraduationCap
+  GraduationCap,
 } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 

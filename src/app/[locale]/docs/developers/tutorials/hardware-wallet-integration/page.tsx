@@ -1,7 +1,9 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/tutorials/hardware-wallet-integration")
 
 export default async function HardwareWalletIntegrationPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

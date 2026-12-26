@@ -1,8 +1,9 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, AlertTriangle, Code, FileText, Zap } from 'lucide-react';
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, AlertTriangle, Code, Smartphone, ExternalLink, FileText, Zap } from 'lucide-react';
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/tokens/burning")
 
 export default function BurningTokenPage() {
   return (
@@ -10,7 +11,7 @@ export default function BurningTokenPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-red-500/20 rounded-xl flex items-center justify-center">
             <AlertTriangle className="w-8 h-8 text-red-400" />
           </div>
           <div>

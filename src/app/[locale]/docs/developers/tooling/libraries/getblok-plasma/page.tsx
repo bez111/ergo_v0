@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/libraries/getblok-plasma")
 
 export default function GetBlokPlasmaPage() {
   return (
@@ -35,7 +35,7 @@ export default function GetBlokPlasmaPage() {
       <div className="text-gray-300 mb-6 max-w-2xl">
         Creating and managing AVL Trees is greatly simplified when using the library. To create a normal, un-stored / temporary AVL Tree, we use <b>Plasma Maps</b>. Plasma Maps look similar to normal Scala maps on the surface with a few changes that make them compatible with on-chain AVL Trees.
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.PlasmaParameters
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.PlasmaParameters
 import io.getblok.getblok_plasma.collections.PlasmaMap
 import org.ergoplatform.appkit.ErgoId
 import sigmastate.{AvlTreeFlags, Values}
@@ -44,7 +44,7 @@ val plasmaMap = new PlasmaMap[ErgoId, Values.ErgoTree](AvlTreeFlags.AllOperation
       <div className="text-gray-300 mb-6 max-w-2xl">
         All Plasma Maps use 32 byte digests and Blake2b256 hashing. Any class may be inserted into a Plasma Map so long as there is a corresponding implicit <code>ByteConversion</code> for that class.
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.ByteConversion
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.ByteConversion
 import org.ergoplatform.appkit.ErgoId
 import sigmastate.Values
 import sigmastate.serialization.ErgoTreeSerializer
@@ -62,7 +62,7 @@ implicit val convertsErgoTree: ByteConversion[Values.ErgoTree] = new ByteConvers
       <div className="text-gray-300 mb-6 max-w-2xl">
         Custom classes may also be used with their own definitions to allow for flexibility in contracts:
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import com.google.common.primitives.{Ints, Longs}
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import com.google.common.primitives.{Ints, Longs}
 import io.getblok.getblok_plasma.ByteConversion
 import org.bouncycastle.util.encoders.Hex
 import org.ergoplatform.appkit.{ErgoType, ErgoValue}
@@ -87,7 +87,7 @@ implicit val scoreConversion: ByteConversion[StateScore] = new ByteConversion[St
       <div className="text-gray-300 mb-6 max-w-2xl">
         Once a Plasma Map is created, operations may be performed on it. All operations done on a Plasma Map return some <code>OpResult</code> that wraps the Plasma Map's <i>value</i> field. The set of these <code>OpResult</code>s are returned in a <code>ProvenResult</code>, which holds the returned values along with a <code>Proof</code> object that holds the corresponding proof for the batched set of operations. <code>OpResult</code>s are all returned in the order in which they were entered.
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.PlasmaParameters
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.PlasmaParameters
 import io.getblok.getblok_plasma.collections.{OpResult, PlasmaMap, Proof, ProvenResult}
 import io.getblok.getblok_plasma.ByteConversion.convertsLongVal
 import org.ergoplatform.appkit.ErgoId
@@ -104,7 +104,7 @@ val proof: Proof = result.proof`}</code></pre>
       <div className="text-gray-300 mb-6 max-w-2xl">
         All of these classes have functions to convert between common types used in Ergo Appkit. This allows for easy interactions between Plasma Map's and on-chain contracts.
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.collections.{PlasmaMap, Proof}
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.collections.{PlasmaMap, Proof}
 import org.ergoplatform.appkit.{ErgoClient, ErgoContract, ErgoId, Parameters}
 
 implicit val ergoClient: ErgoClient
@@ -126,7 +126,7 @@ ergoClient.execute {
       <div className="text-gray-300 mb-6 max-w-2xl">
         Interacting with a locally stored Plasma Map is done in a similar way, except that you must use the <code>LocalPlasmaMap</code> class instead.
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.PlasmaParameters
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.PlasmaParameters
 import io.getblok.getblok_plasma.collections.LocalPlasmaMap
 import io.getblok.getblok_plasma.ByteConversion.convertsLongKey
 import scorex.crypto.authds.avltree.batch.VersionedLDBAVLStorage
@@ -149,7 +149,7 @@ val localMap = new LocalPlasmaMap[Long, Values.ErgoTree](avlStorage, AvlTreeFlag
       <div className="text-gray-300 mb-6 max-w-2xl">
         When dealing with the <code>ProxyPlasmaMap</code>, changes must first be explicitly enabled by calling <code>initiate()</code>. This function initializes the internal temporary map. Following this, operations may be performed on the map. All operations are applied to the temporary map, but are also kept track of inside an internal Queue. Once <code>commitChanges()</code> is called, the Queued operations are applied to persistent storage, and the temporary map is destroyed.
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.PlasmaParameters
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`import io.getblok.getblok_plasma.PlasmaParameters
 import io.getblok.getblok_plasma.collections.{LocalPlasmaMap, ProxyPlasmaMap}
 import org.ergoplatform.appkit.ErgoId
 import scorex.crypto.authds.avltree.batch.VersionedLDBAVLStorage

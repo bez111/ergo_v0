@@ -1,23 +1,25 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import { ergoProtocolFacts, maximumSupplyErg } from "@/lib/protocol-facts"
-import React from 'react';
-import { 
-  Rocket, 
-  Shield, 
-  Users, 
-  Code, 
-  Zap, 
-  CheckCircle, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { ergoProtocolFacts, maximumSupplyErg } from "@/lib/protocol-facts";
+import {
+  Rocket,
+  Shield,
+  Users,
+  Code,
+  Zap,
+  CheckCircle,
   ExternalLink,
   ChevronRight,
   Brain,
   Lock,
   Cpu,
   Coins,
-  GitBranch
+  GitBranch,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/why-ergo")
 
 export default function WhyErgoPage() {
   return (
@@ -161,11 +163,11 @@ export default function WhyErgoPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Fixed Supply</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Fixed Supply</h3>
             <p className="text-gray-300 text-sm">Ergo has a fixed supply of {maximumSupplyErg} ERG. <a className="text-orange-300 underline" href={ergoProtocolFacts.maximumSupply.source}>ErgoDocs emission figures</a> · <a download="ergo-protocol-facts.json" className="text-orange-300 underline" href="/api/protocol-facts">Download fact sheet (JSON)</a></p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Extended Emission</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Extended Emission</h3>
             <p className="text-gray-300 text-sm">Through EIP-27, Ergo's mining rewards are extended for approximately 17.38 years.</p>
           </div>
         </div>
@@ -184,7 +186,7 @@ export default function WhyErgoPage() {
       {/* Comparison Tables */}
       <div className="mb-8">
         <h2 className="text-2xl font-bold mb-6">How Does Ergo Address Bitcoin's Challenges?</h2>
-        <div className="overflow-x-auto mb-8">
+        <div tabIndex={0} className="overflow-x-auto mb-8">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead>
               <tr className="bg-neutral-800">
@@ -218,7 +220,7 @@ export default function WhyErgoPage() {
         </div>
 
         <h2 className="text-2xl font-bold mb-6">How Does Ergo Address Ethereum's Challenges?</h2>
-        <div className="overflow-x-auto mb-8">
+        <div tabIndex={0} className="overflow-x-auto mb-8">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead>
               <tr className="bg-neutral-800">
@@ -271,7 +273,7 @@ export default function WhyErgoPage() {
               href="/docs/introduction/entities"
               className="inline-flex items-center text-orange-400 hover:text-orange-300"
             >
-              Learn More <ChevronRight className="w-4 h-4 ml-1" />
+              Learn More<span className="sr-only">: Ergo Ecosystem Entities</span> <ChevronRight className="w-4 h-4 ml-1" />
             </Link>
           </div>
           

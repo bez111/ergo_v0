@@ -1,27 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Zap, 
-  Shield, 
-  Users, 
-  Target, 
-  Globe, 
-  Code, 
-  TrendingUp, 
-  ExternalLink, 
-  ArrowRight, 
-  CheckCircle, 
-  Building2, 
-  Wrench,
-  ChevronRight,
-  GitBranch,
-  Coins,
-  Lock
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Shield, Users, Globe, Code, TrendingUp, ExternalLink, Wrench, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/token-jay")
 
 export default function TokenJayPage() {
   return (
@@ -169,36 +152,36 @@ export default function TokenJayPage() {
               <h4 className="font-semibold text-cyan-400 mb-2">Key Features</h4>
               <div className="grid md:grid-cols-2 gap-4 mb-4">
                 <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-                  <h6 className="font-semibold text-base mb-2 flex items-center gap-2 text-blue-300">
+                  <h5 className="font-semibold text-base mb-2 flex items-center gap-2 text-blue-300">
                     <Shield className="w-4 h-4 text-blue-300" /> Trustless Trading
-                  </h6>
+                  </h5>
                   <p className="text-gray-300 text-sm">
                     Smart contracts ensure secure, trustless P2P trading without intermediaries.
                   </p>
                 </div>
                 
                 <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-                  <h6 className="font-semibold text-base mb-2 flex items-center gap-2 text-green-300">
+                  <h5 className="font-semibold text-base mb-2 flex items-center gap-2 text-green-300">
                     <Users className="w-4 h-4 text-green-300" /> Decentralized
-                  </h6>
+                  </h5>
                   <p className="text-gray-300 text-sm">
                     Fully decentralized escrow service operating on the Ergo blockchain.
                   </p>
                 </div>
                 
                 <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-                  <h6 className="font-semibold text-base mb-2 flex items-center gap-2 text-orange-300">
+                  <h5 className="font-semibold text-base mb-2 flex items-center gap-2 text-orange-300">
                     <Code className="w-4 h-4 text-orange-300" /> Open Source
-                  </h6>
+                  </h5>
                   <p className="text-gray-300 text-sm">
                     Fully documented applications accessible to everyone with transparent code.
                   </p>
                 </div>
                 
                 <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-                  <h6 className="font-semibold text-base mb-2 flex items-center gap-2 text-purple-300">
+                  <h5 className="font-semibold text-base mb-2 flex items-center gap-2 text-purple-300">
                     <Wrench className="w-4 h-4 text-purple-300" /> Multiple Tools
-                  </h6>
+                  </h5>
                   <p className="text-gray-300 text-sm">
                     P2P Escrow, SigUSD/SigRSV conversion, and Token Burner utilities.
                   </p>

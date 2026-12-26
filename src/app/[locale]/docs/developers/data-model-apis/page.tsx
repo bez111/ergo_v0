@@ -1,16 +1,29 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
 import { Link } from "@/i18n/navigation";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { CodeBlock } from "@/components/ui";
+import { Disclosure } from "@/components/ui/disclosure";
+import { PageToc } from "@/components/docs/page-toc";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
+import { CodeBlock } from "@/components/ui/code-block";
 import {
-  Database, Box, FileText, Shield, Key, Users, Layers, 
-  BookOpen, ChevronRight, Cpu, Zap, Lock, Eye, Quote,
-  Brain, Target, Code, Network, Settings, Globe, RefreshCw, Coins, Sigma
+Database,
+Box,
+FileText,
+Shield,
+Key,
+Layers,
+BookOpen,Cpu,
+Lock,
+Quote,
+Network,
+Settings,
+RefreshCw,
+Coins,
+Sigma
 } from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis")
 
 // Table of contents for Overview tab
 const toc = [
@@ -29,70 +42,9 @@ const toc = [
 ];
 
 export default function DataModelApisPage() {
-  const [activeSection, setActiveSection] = React.useState<string>('intro');
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState<boolean>(false);
-
-  React.useEffect(() => {
-    // Enable smooth scroll for anchor links
-    if (typeof window !== 'undefined') {
-      document.documentElement.style.scrollBehavior = 'smooth';
-    }
-
-    // Track active section on scroll
-    const handleScroll = () => {
-      const sections = toc.map(item => item.id);
-      let currentActiveSection = sections[0]; // Default to first section
-      
-      // Check if we're at the bottom of the page
-      const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
-      
-      if (isAtBottom) {
-        // If at bottom, activate the last section
-        currentActiveSection = sections[sections.length - 1];
-      } else {
-        // Find the section that is currently visible in the top part of the viewport
-        for (let i = sections.length - 1; i >= 0; i--) {
-          const section = document.getElementById(sections[i]);
-          if (section) {
-            const rect = section.getBoundingClientRect();
-            // Section is active if its top is above the fold (with some offset for header)
-            if (rect.top <= 200) {
-              currentActiveSection = sections[i];
-              break;
-            }
-          }
-        }
-      }
-      
-      setActiveSection(currentActiveSection);
-    };
-
-    // Throttle scroll handler for better performance
-    let ticking = false;
-    const throttledHandleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', throttledHandleScroll, { passive: true });
-    handleScroll(); // Call once to set initial state
-
-    return () => {
-      if (typeof window !== 'undefined') {
-        document.documentElement.style.scrollBehavior = '';
-        window.removeEventListener('scroll', throttledHandleScroll);
-      }
-    };
-  }, []);
-
   return (
     <Tabs defaultValue="overview" className="w-full max-w-full min-w-0">
-      <TabsList className="scroll-shadow-x scrollbar-hide mb-8 flex h-auto w-full max-w-full justify-start gap-1 overflow-x-auto bg-neutral-900/50 border border-neutral-700/50 md:grid md:h-10 md:grid-cols-6 md:overflow-visible md:bg-neutral-900/50">
+      <TabsList className="scroll-shadow-x scrollbar-hide mb-8 flex w-full max-w-full justify-start gap-1 overflow-x-auto bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex shrink-0 items-center gap-2 justify-center">
           <Database className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -116,57 +68,19 @@ export default function DataModelApisPage() {
       <TabsContent value="overview">
         <div className="flex flex-col lg:flex-row gap-8 relative min-h-screen">
           {/* Main content */}
-          <main className="flex-1 min-w-0 lg:order-1">
+          <div className="flex-1 min-w-0 lg:order-1">
             {/* Title */}
             <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-6 leading-tight pb-1">
               The Ergo Data Model: Revolutionizing Blockchain Architecture
             </h1>
-            {/* Mobile TOC */}
-            <div className="lg:hidden mb-6">
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="w-full flex items-center justify-between p-3 bg-neutral-900/80 rounded-xl border border-neutral-800 text-gray-300 hover:text-orange-300 transition"
-              >
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4" />
-                  <span className="font-medium">Table of Contents</span>
-                </div>
-                <ChevronRight className={`w-4 h-4 transition-transform ${isMobileMenuOpen ? 'rotate-90' : ''}`} />
-              </button>
-              {isMobileMenuOpen && (
-                <div className="mt-2 p-3 bg-neutral-900/80 rounded-xl border border-neutral-800 backdrop-blur-sm animate-in slide-in-from-top-2 duration-200">
-                  <div className="flex flex-col gap-1">
-                    {toc.map(({ id, title }) => (
-                      <a
-                        key={id}
-                        href={`#${id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          const element = document.getElementById(id);
-                          if (element) {
-                            const yOffset = -80;
-                            const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                            window.scrollTo({ top: y, behavior: 'smooth' });
-                            setIsMobileMenuOpen(false); // Close menu after navigation
-                          }
-                        }}
-                        className={`
-                          cursor-pointer transition-all duration-200 block py-2 px-3 rounded-md border-l-2 text-sm
-                          ${activeSection === id 
-                            ? 'text-orange-300 bg-orange-400/10 border-orange-400 font-medium' 
-                            : 'text-gray-400 hover:text-orange-300 hover:bg-neutral-800/50 border-transparent'
-                          }
-                        `}
-                      >
-                        {title}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+            <Disclosure
+              className="mb-6 rounded-xl lg:hidden"
+              title={<span className="flex items-center gap-2 font-medium text-gray-300"><BookOpen className="w-4 h-4" aria-hidden="true" /> Table of Contents</span>}
+            >
+              <div className="px-3 pb-3"><PageToc items={toc} /></div>
+            </Disclosure>
             {/* 1. Introduction */}
-            <section id="intro">
+            <section id="intro" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 1. Introduction: The Ergo Data Model Revolution
               </h2>
@@ -189,7 +103,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 2. Theoretical Foundations */}
-            <section id="foundations">
+            <section id="foundations" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 2. Theoretical Foundations & Core Concepts
               </h2>
@@ -205,7 +119,7 @@ export default function DataModelApisPage() {
                   <li><b>Deterministic Execution:</b> Ensuring predictable and verifiable transaction outcomes.</li>
                 </ul>
                 
-                <div className="my-6 overflow-x-auto">
+                <div tabIndex={0} className="my-6 overflow-x-auto">
                   <table className="min-w-full border border-neutral-700 rounded-xl text-sm">
                     <thead className="bg-neutral-800">
                       <tr>
@@ -252,7 +166,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 3. Blockchain Structure */}
-            <section id="blockchain">
+            <section id="blockchain" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 3. Blockchain Structure: Components and Function
               </h2>
@@ -277,7 +191,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 4. Boxes */}
-            <section id="boxes">
+            <section id="boxes" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 4. Boxes: Foundational State Units
               </h2>
@@ -314,7 +228,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 5. Transactions */}
-            <section id="transactions">
+            <section id="transactions" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 5. Transactions: Engines of State Change
               </h2>
@@ -356,7 +270,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 6. Assets and Tokens */}
-            <section id="assets">
+            <section id="assets" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 6. Assets and Tokens: Powering a Diverse Economy
               </h2>
@@ -401,7 +315,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 7. Addressing and Identity */}
-            <section id="addressing">
+            <section id="addressing" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 7. Addressing and Identity
               </h2>
@@ -420,7 +334,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 8. Payment Standards and Protocols */}
-            <section id="payments">
+            <section id="payments" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 8. Payment Standards and Protocols
               </h2>
@@ -439,7 +353,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 9. Cryptographic Foundations */}
-            <section id="crypto">
+            <section id="crypto" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 9. Cryptographic Foundations
               </h2>
@@ -471,7 +385,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 10. Verification, Consensus, and Sustainability */}
-            <section id="consensus">
+            <section id="consensus" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 10. Verification, Consensus, and Sustainability
               </h2>
@@ -501,7 +415,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 11. Data Structures and Performance */}
-            <section id="structures">
+            <section id="structures" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 11. Data Structures and Performance
               </h2>
@@ -544,7 +458,7 @@ export default function DataModelApisPage() {
             <hr className="border-neutral-700 my-8" />
 
             {/* 12. Advanced Concepts */}
-            <section id="advanced">
+            <section id="advanced" className="scroll-mt-28">
               <h2 className="text-2xl font-bold mb-4 mt-8">
                 12. Advanced Concepts: Mastering Ergo's Capabilities
               </h2>
@@ -556,49 +470,12 @@ export default function DataModelApisPage() {
                 </ul>
               </div>
             </section>
-          </main>
-          {/* Table of contents sidebar - направо на десктопе */}
-          <aside className="w-64 flex-shrink-0 hidden lg:block lg:h-fit lg:order-2">
-            <div 
-              className="flex flex-col gap-1 text-sm text-gray-300 bg-neutral-900/95 rounded-xl p-4 border border-neutral-800 backdrop-blur-md shadow-xl"
-              style={{
-                position: 'sticky',
-                top: '80px',
-                zIndex: 50,
-                maxHeight: 'calc(100vh - 100px)',
-                overflowY: 'auto',
-                alignSelf: 'flex-start'
-              }}
-            >
-              <div className="mb-3 font-bold text-orange-300 flex items-center gap-2">
-                <BookOpen className="w-4 h-4" />
-                Table of Contents
-              </div>
-              {toc.map(({ id, title }) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const element = document.getElementById(id);
-                    if (element) {
-                      const yOffset = -80; // Header offset
-                      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                      window.scrollTo({ top: y, behavior: 'smooth' });
-                    }
-                  }}
-                  className={`
-                    cursor-pointer transition-all duration-200 block py-1.5 px-2 rounded-md border-l-2
-                    ${activeSection === id 
-                      ? 'text-orange-300 bg-orange-400/10 border-orange-400 font-medium' 
-                      : 'text-gray-400 hover:text-orange-300 hover:bg-neutral-800/50 border-transparent hover:border-orange-400/30'
-                    }
-                  `}
-                >
-                  {title}
-                </a>
-              ))}
-            </div>
+          </div>
+          <aside className="hidden w-64 flex-shrink-0 lg:order-2 lg:block">
+            <nav aria-label="Table of Contents" className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-xl border border-neutral-800 bg-neutral-900/95 p-4">
+              <p className="mb-3 flex items-center gap-2 font-bold text-orange-300"><BookOpen className="w-4 h-4" aria-hidden="true" /> Table of Contents</p>
+              <PageToc items={toc} />
+            </nav>
           </aside>
         </div>
       </TabsContent>
@@ -617,10 +494,10 @@ export default function DataModelApisPage() {
             <Link href="/docs/developers/data-model-apis/registers" className="group">
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
                     <Database className="w-6 h-6 text-blue-400" />
                   </div>
-                  <h3 className="text-lg font-semibold text-blue-400">Registers</h3>
+                  <h2 className="text-lg font-semibold text-blue-400">Registers</h2>
                 </div>
                 <p className="text-gray-300 text-sm">
                   Boxes contain 10 registers (R0-R9) with specific purposes and rich computational potential.
@@ -634,10 +511,10 @@ export default function DataModelApisPage() {
             <Link href="/docs/developers/box/lifecycle" className="group">
               <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                     <RefreshCw className="w-6 h-6 text-green-400" />
                   </div>
-                  <h3 className="text-lg font-semibold text-green-400">Lifecycle</h3>
+                  <h2 className="text-lg font-semibold text-green-400">Lifecycle</h2>
                 </div>
                 <p className="text-gray-300 text-sm">
                   Understanding how boxes are created, consumed, and managed throughout their lifecycle.
@@ -651,10 +528,10 @@ export default function DataModelApisPage() {
             <Link href="/docs/developers/box/assets" className="group">
               <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                     <Coins className="w-6 h-6 text-purple-400" />
                   </div>
-                  <h3 className="text-lg font-semibold text-purple-400">Assets</h3>
+                  <h2 className="text-lg font-semibold text-purple-400">Assets</h2>
                 </div>
                 <p className="text-gray-300 text-sm">
                   Boxes can hold various assets including ERG, tokens, and custom data structures.
@@ -668,10 +545,10 @@ export default function DataModelApisPage() {
             <Link href="/docs/developers/box/modelling" className="group">
               <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                     <Cpu className="w-6 h-6 text-orange-400" />
                   </div>
-                  <h3 className="text-lg font-semibold text-orange-400">Modeling</h3>
+                  <h2 className="text-lg font-semibold text-orange-400">Modeling</h2>
                 </div>
                 <p className="text-gray-300 text-sm">
                   Advanced patterns and techniques for modeling complex state in Ergo boxes.
@@ -703,7 +580,7 @@ export default function DataModelApisPage() {
               <p className="text-gray-300 mb-4">
                 Consider the 'proof-of-no-premine' box from the Ergo genesis state. This box contains the last block IDs from Bitcoin and Ethereum at the launch time, as well as the latest news headlines:
               </p>
-              <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+              <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
                 <CodeBlock language="json">{`{
   "boxId": "b8ce8cfe331e5eadfb0783bdc375c94413433f65e1e45857d71550d42e4d83bd",
   "value": 1000000000,
@@ -728,7 +605,7 @@ export default function DataModelApisPage() {
               </p>
               
               <h3 className="text-xl font-semibold mb-3 text-orange-400">Example ErgoScript</h3>
-              <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+              <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
                 <CodeBlock language="scala">{`{ // Example ErgoScript using box properties
   val hasExpectedContext =
     INPUTS.size > 1 &&
@@ -792,18 +669,14 @@ export default function DataModelApisPage() {
 
             {/* Hero Buttons */}
             <div className="flex gap-4">
-              <Link href="/docs/developers/data-model-apis/address_types" className="group">
-                <button className="px-6 py-3 bg-green-500/10 border border-green-500/20 rounded-xl hover:bg-green-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+              <Link href="/docs/developers/data-model-apis/address_types" className="not-prose group px-6 py-3 bg-green-500/10 border border-green-500/20 rounded-xl hover:bg-green-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
                   <Key className="w-5 h-5 text-green-400" />
                   <span className="text-green-400 font-semibold">Types</span>
-                </button>
-              </Link>
-              <Link href="/docs/developers/data-model-apis/address_validation" className="group">
-                <button className="px-6 py-3 bg-teal-500/10 border border-teal-500/20 rounded-xl hover:bg-teal-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+                </Link>
+              <Link href="/docs/developers/data-model-apis/address_validation" className="not-prose group px-6 py-3 bg-teal-500/10 border border-teal-500/20 rounded-xl hover:bg-teal-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
                   <Shield className="w-5 h-5 text-teal-400" />
                   <span className="text-teal-400 font-semibold">Validation</span>
-                </button>
-              </Link>
+                </Link>
             </div>
 
             <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">
@@ -844,24 +717,18 @@ export default function DataModelApisPage() {
 
           {/* Hero Buttons */}
           <div className="flex flex-wrap gap-4">
-            <Link href="/docs/developers/data-model-apis/composing" className="group">
-              <button className="px-6 py-3 bg-purple-500/10 border border-purple-500/20 rounded-xl hover:bg-purple-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+            <Link href="/docs/developers/data-model-apis/composing" className="not-prose group px-6 py-3 bg-purple-500/10 border border-purple-500/20 rounded-xl hover:bg-purple-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
                 <Network className="w-5 h-5 text-purple-400" />
                 <span className="text-purple-400 font-semibold">Composing Transactions</span>
-              </button>
-            </Link>
-            <Link href="/docs/developers/data-model-apis/babel-fees" className="group">
-              <button className="px-6 py-3 bg-pink-500/10 border border-pink-500/20 rounded-xl hover:bg-pink-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+              </Link>
+            <Link href="/docs/developers/data-model-apis/babel-fees" className="not-prose group px-6 py-3 bg-pink-500/10 border border-pink-500/20 rounded-xl hover:bg-pink-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
                 <Coins className="w-5 h-5 text-pink-400" />
                 <span className="text-pink-400 font-semibold">Babel Fees</span>
-              </button>
-            </Link>
-            <Link href="/docs/developers/data-model-apis/resources" className="group">
-              <button className="px-6 py-3 bg-cyan-500/10 border border-cyan-500/20 rounded-xl hover:bg-cyan-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+              </Link>
+            <Link href="/docs/developers/data-model-apis/resources" className="not-prose group px-6 py-3 bg-cyan-500/10 border border-cyan-500/20 rounded-xl hover:bg-cyan-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
                 <BookOpen className="w-5 h-5 text-cyan-400" />
                 <span className="text-cyan-400 font-semibold">Resources</span>
-              </button>
-            </Link>
+              </Link>
           </div>
 
           <div className="bg-purple-400/10 border border-purple-400/20 rounded-xl p-6">
@@ -967,7 +834,7 @@ export default function DataModelApisPage() {
             <Link href="/docs/developers/data-model-apis/block-header" className="group">
               <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-6 pb-12 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-yellow-500/20 rounded-lg flex items-center justify-center">
                     <FileText className="w-6 h-6 text-yellow-400" />
                   </div>
                   <h3 className="text-lg font-semibold text-yellow-400">Header</h3>
@@ -984,7 +851,7 @@ export default function DataModelApisPage() {
             <Link href="/docs/developers/data-model-apis/block-transactions" className="group">
               <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-6 pb-12 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                     <Network className="w-6 h-6 text-orange-400" />
                   </div>
                   <h3 className="text-lg font-semibold text-orange-400">Transactions</h3>
@@ -1001,7 +868,7 @@ export default function DataModelApisPage() {
             <Link href="/docs/developers/data-model-apis/block-adproofs" className="group">
               <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-6 pb-12 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-red-500/20 rounded-lg flex items-center justify-center">
                     <Shield className="w-6 h-6 text-red-400" />
                   </div>
                   <h3 className="text-lg font-semibold text-red-400">ADProofs</h3>
@@ -1018,7 +885,7 @@ export default function DataModelApisPage() {
             <Link href="/docs/developers/data-model-apis/extension-section" className="group">
               <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-6 pb-12 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                     <Settings className="w-6 h-6 text-purple-400" />
                   </div>
                   <h3 className="text-lg font-semibold text-purple-400">Extension Section</h3>
@@ -1074,7 +941,7 @@ export default function DataModelApisPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-6 pb-12 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-red-500/20 rounded-lg flex items-center justify-center">
                     <Lock className="w-6 h-6 text-red-400" />
                   </div>
                   <h3 className="text-lg font-semibold text-red-400">DLog Proof</h3>
@@ -1088,7 +955,7 @@ export default function DataModelApisPage() {
               </div>
               <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-6 pb-12 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                     <Key className="w-6 h-6 text-purple-400" />
                   </div>
                   <h3 className="text-lg font-semibold text-purple-400">Schnorr Signature</h3>
@@ -1102,7 +969,7 @@ export default function DataModelApisPage() {
               </div>
               <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-6 pb-12 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                     <Sigma className="w-6 h-6 text-green-400" />
                   </div>
                   <h3 className="text-lg font-semibold text-green-400">Sigma Protocols</h3>
@@ -1136,7 +1003,7 @@ export default function DataModelApisPage() {
               In ErgoScript, discrete logarithm proofs are implemented using the <code>proveDlog()</code> predicate, which returns true if a valid proof of knowledge can be provided.
             </p>
             <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 my-4">
-              <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-200 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-200 overflow-x-auto">
 {`// DLog-based signature verification
 val pubKey = ...  // Public key point
 val signature = ...  // Signature proof

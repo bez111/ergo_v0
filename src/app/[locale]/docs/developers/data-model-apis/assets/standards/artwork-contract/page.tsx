@@ -1,9 +1,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from '@/i18n/navigation';
 import { ArrowLeft, Palette, ExternalLink } from 'lucide-react';
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/standards/artwork-contract")
 
 export default function ArtworkContractPage() {
   return (
@@ -11,7 +13,7 @@ export default function ArtworkContractPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-pink-500/20 rounded-xl flex items-center justify-center">
             <Palette className="w-8 h-8 text-pink-400" />
           </div>
           <div>

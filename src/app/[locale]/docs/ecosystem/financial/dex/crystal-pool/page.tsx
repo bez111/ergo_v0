@@ -1,24 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Zap, 
-  Shield, 
-  Layers, 
-  ArrowRight, 
-  Cpu, 
-  Globe, 
-  CheckCircle, 
-  TrendingUp, 
-  Lock, 
-  Users,
-  ChevronRight,
-  GitBranch,
-  Coins
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Zap, Shield, Layers, ArrowRight, Cpu, Globe, TrendingUp, Lock, Users, ChevronRight, GitBranch } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/crystal-pool")
 
 export default function CrystalPoolPage() {
   return (

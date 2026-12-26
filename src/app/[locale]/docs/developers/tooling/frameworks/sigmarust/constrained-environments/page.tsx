@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/frameworks/sigmarust/constrained-environments")
 
 export default function ConstrainedEnvironmentsPage() {
   return (

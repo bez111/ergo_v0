@@ -1,10 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import { 
-  Users, 
-  Shield, 
-  Code, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Users,
+  Shield,
+  Code,
   ExternalLink,
   ChevronRight,
   Globe,
@@ -14,9 +14,11 @@ import {
   FileText,
   CheckCircle,
   GitBranch,
-  Brain
+  Brain,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/monetary-systems/lets")
 
 export default function LETSPage() {
   return (
@@ -37,14 +39,14 @@ export default function LETSPage() {
           >
             <ChevronRight className="w-5 h-5 mr-2" /> Back to Monetary Systems
           </Link>
-          <a
+          <Link
             href="/docs/ecosystem/financial/monetary-systems/trustless-lets"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-orange-400 hover:text-orange-300 hover:bg-neutral-700"
           >
-            <ExternalLink className="w-5 h-5 mr-2" /> Learn More
-          </a>
+            <ExternalLink className="w-5 h-5 mr-2" /> Learn More<span className="sr-only">: Trustless Local Exchange Trading Systems (LETS)</span>
+          </Link>
         </div>
       </div>
 
@@ -166,15 +168,15 @@ export default function LETSPage() {
         </p>
         <div className="grid md:grid-cols-3 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-blue-400 mb-2">Step 1: Transaction Initiation</h4>
+            <h3 className="font-bold text-blue-400 mb-2">Step 1: Transaction Initiation</h3>
             <p className="text-gray-300 text-sm">Alice wants to buy milk from Bob, both with zero balance initially.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-blue-400 mb-2">Step 2: Credit Exchange</h4>
+            <h3 className="font-bold text-blue-400 mb-2">Step 2: Credit Exchange</h3>
             <p className="text-gray-300 text-sm">They agree on price (2 Euros), Alice's balance becomes -2, Bob's becomes +2.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-blue-400 mb-2">Step 3: Credit Circulation</h4>
+            <h3 className="font-bold text-blue-400 mb-2">Step 3: Credit Circulation</h3>
             <p className="text-gray-300 text-sm">Bob spends his 2 Euros on beer from Charlie, continuing the cycle.</p>
           </div>
         </div>
@@ -191,7 +193,7 @@ export default function LETSPage() {
           Great Depression (1998-2002), LETS provided a lifeline for communities facing severe economic hardship.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-bold text-orange-400 mb-2">Traditional LETS Characteristics:</h4>
+          <h3 className="font-bold text-orange-400 mb-2">Traditional LETS Characteristics:</h3>
           <ul className="space-y-2 text-gray-300 text-sm">
             <li className="flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-orange-400" />
@@ -224,15 +226,15 @@ export default function LETSPage() {
         </p>
         <div className="grid md:grid-cols-3 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Interoperability</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Interoperability</h3>
             <p className="text-gray-300 text-sm">Different LETS can interact seamlessly, allowing liquidity to flow between them as needed.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Resilience</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Resilience</h3>
             <p className="text-gray-300 text-sm">Blockchain ensures that transactions are immutable, secure, and transparent, reducing the risks associated with traditional paper-based systems.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Innovation</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Innovation</h3>
             <p className="text-gray-300 text-sm">The ability to design new financial products that strengthen the system, such as dynamic credit limits and automated collateralization requirements.</p>
           </div>
         </div>
@@ -254,7 +256,7 @@ export default function LETSPage() {
           management committee, allowing the system to operate with complete autonomy.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-bold text-blue-400 mb-2">Key Advantages on Ergo:</h4>
+          <h3 className="font-bold text-blue-400 mb-2">Key Advantages on Ergo:</h3>
           <ul className="space-y-2 text-gray-300 text-sm">
             <li className="flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-green-400" />
@@ -282,32 +284,32 @@ export default function LETSPage() {
           <BookOpen className="w-6 h-6 text-blue-400" /> Explore Further
         </h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <a href="/docs/ecosystem/financial/monetary-systems/basic-implementation" target="_blank" rel="noopener noreferrer"
+          <Link href="/docs/ecosystem/financial/monetary-systems/basic-implementation" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
               <FileText className="w-5 h-5" /> Draft Contracts
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm">For a basic implementation of LETS, check out our basic implementation guide.</p>
-          </a>
-          <a href="/docs/ecosystem/financial/monetary-systems/trustless-lets" target="_blank" rel="noopener noreferrer"
+          </Link>
+          <Link href="/docs/ecosystem/financial/monetary-systems/trustless-lets" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
               <Shield className="w-5 h-5" /> Trustless LETS
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm">Learn more about creating a fully autonomous LETS system with Trustless LETS.</p>
-          </a>
-          <a href="/docs/ecosystem/financial/defi/mutual-credit" target="_blank" rel="noopener noreferrer"
+          </Link>
+          <Link href="/docs/ecosystem/financial/defi/mutual-credit" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
               <BookOpen className="w-5 h-5" /> Community Insights
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm">Read our blog post for a deeper introduction to LETS.</p>
-          </a>
+          </Link>
           <a href="https://www.ergoforum.org/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
               <MessageCircle className="w-5 h-5" /> Latest Developments
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm">Join the ongoing discussion in the LETS Discussion Summary on ErgoForum to stay updated on the latest developments.</p>
           </a>
         </div>
@@ -323,28 +325,28 @@ export default function LETSPage() {
             href="/docs/ecosystem/financial/monetary-systems/sigmausd"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-orange-400 mb-2">SigmaUSD</h4>
+            <h3 className="font-bold text-orange-400 mb-2">SigmaUSD</h3>
             <p className="text-gray-300 text-sm">The first eUTxO-based stablecoin on Ergo.</p>
           </Link>
           <Link
             href="/docs/ecosystem/financial/monetary-systems/chaincash"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-green-400 mb-2">ChainCash</h4>
+            <h3 className="font-bold text-green-400 mb-2">ChainCash</h3>
             <p className="text-gray-300 text-sm">Elastic money creation combining trust and blockchain assets.</p>
           </Link>
           <Link
             href="/docs/ecosystem/financial/monetary-systems/gluon"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-purple-400 mb-2">Gluon</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Gluon</h3>
             <p className="text-gray-300 text-sm">Dual to liquidity pools with nuclear reaction-inspired mechanisms.</p>
           </Link>
           <Link
             href="/docs/ecosystem/financial/monetary-systems/dexygold"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
           >
-            <h4 className="font-bold text-yellow-400 mb-2">DexyGold</h4>
+            <h3 className="font-bold text-yellow-400 mb-2">DexyGold</h3>
             <p className="text-gray-300 text-sm">Seigniorage-based stablecoin pegged to USD/XAU (gold).</p>
           </Link>
         </div>

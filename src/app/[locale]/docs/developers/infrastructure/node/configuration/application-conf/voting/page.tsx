@@ -1,22 +1,21 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Vote, 
-  Settings, 
-  ChevronRight, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Vote,
+  Settings,
+  ChevronRight,
   ExternalLink,
   AlertTriangle,
   Info,
   CheckCircle,
   XCircle,
   Database,
-  FileText,
-  Code
+  Code,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/application-conf/voting")
 
 export default function VotingConfigPage() {
   return (

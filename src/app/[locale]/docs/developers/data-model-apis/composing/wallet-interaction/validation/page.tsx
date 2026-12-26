@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/composing/wallet-interaction/validation")
 
 export default function ValidationPage() {
   return (
@@ -40,7 +40,7 @@ export default function ValidationPage() {
           </ul>
           
           <div className="mt-4 p-4 bg-blue-900/30 border border-blue-600/30 rounded-lg">
-            <h4 className="text-sm font-semibold text-blue-300 mb-2">Notes</h4>
+            <h3 className="text-sm font-semibold text-blue-300 mb-2">Notes</h3>
             <ul className="list-disc list-inside ml-4 space-y-1 text-sm text-gray-400">
               <li>Consideration: Should we allow a 0-value?</li>
               <li>Check box and transaction sizes</li>
@@ -61,7 +61,7 @@ export default function ValidationPage() {
           </ul>
           
           <div className="mt-4 p-4 bg-purple-900/30 border border-purple-600/30 rounded-lg">
-            <h4 className="text-sm font-semibold text-purple-300 mb-2">Note</h4>
+            <h3 className="text-sm font-semibold text-purple-300 mb-2">Note</h3>
             <p className="text-sm text-gray-400">
               For the total input amount of an asset, we do not require strict equality of the input and output amounts: the output amount could be less than the input amount (or zero).
             </p>
@@ -88,7 +88,7 @@ export default function ValidationPage() {
           </ul>
           
           <div className="mt-4 p-4 bg-cyan-900/30 border border-cyan-600/30 rounded-lg">
-            <h4 className="text-sm font-semibold text-cyan-300 mb-2">Additional Notes</h4>
+            <h3 className="text-sm font-semibold text-cyan-300 mb-2">Additional Notes</h3>
             <p className="text-sm text-gray-400">
               For complete validation, also consider emission rules, the extractEmissionBox function behavior, and extension validation rules as defined in the protocol specification.
             </p>

@@ -1,8 +1,9 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, GitBranch, FileText, Users, Shield } from 'lucide-react';
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, GitBranch, FileText, Users, Shield, Info } from 'lucide-react';
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/nfts/minting/v1-v2")
 
 export default function V1V2Page() {
   return (
@@ -10,7 +11,7 @@ export default function V1V2Page() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-xl flex items-center justify-center">
             <GitBranch className="w-8 h-8 text-purple-400" />
           </div>
           <div>
@@ -39,7 +40,7 @@ export default function V1V2Page() {
         {/* Overview Section */}
         <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-8">
           <p className="text-lg text-gray-300 mb-6">
-            <Link href="/docs/developers/data-model-apis/assets/nfts/minting/v1-v2" className="text-cyan-400 hover:underline">EIP-0024</Link> offers two design versions for artwork issuance: V1 and V2. Both designs involve two important boxes in the issuance process: the issuance box and the issuer box. The main difference between V1 and V2 lies in the issuer box.
+            <a href="https://github.com/ergoplatform/eips/blob/master/eip-0024.md" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">EIP-0024</a> offers two design versions for artwork issuance: V1 and V2. Both designs involve two important boxes in the issuance process: the issuance box and the issuer box. The main difference between V1 and V2 lies in the issuer box.
           </p>
         </div>
 

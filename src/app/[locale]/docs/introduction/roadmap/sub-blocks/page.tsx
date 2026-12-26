@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, FileText, Clock, Zap, Users, CheckCircle, AlertTriangle, Info } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/introduction/roadmap/sub-blocks")
 
 export default function SubBlocksPage() {
   return (

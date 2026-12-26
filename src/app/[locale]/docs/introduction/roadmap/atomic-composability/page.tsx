@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/introduction/roadmap/atomic-composability")
 
 export default function AtomicComposabilityPage() {
   return (
@@ -155,7 +155,7 @@ export default function AtomicComposabilityPage() {
             <div className="flex items-start space-x-3">
               <div className="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
               <div>
-                <h4 className="text-lg font-bold text-white mb-2">Increased Complexity</h4>
+                <h3 className="text-lg font-bold text-white mb-2">Increased Complexity</h3>
                 <p className="text-gray-300">
                   Implementing mechanisms for cross-shard communication, locking, and two-phase commit protocols can add significant complexity to the system, potentially introducing new attack vectors or vulnerabilities.
                 </p>
@@ -165,7 +165,7 @@ export default function AtomicComposabilityPage() {
             <div className="flex items-start space-x-3">
               <div className="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
               <div>
-                <h4 className="text-lg font-bold text-white mb-2">Performance Overhead</h4>
+                <h3 className="text-lg font-bold text-white mb-2">Performance Overhead</h3>
                 <p className="text-gray-300">
                   Maintaining atomic composability across shards may introduce performance overhead, such as increased latency or decreased throughput, which could potentially negate some of the scalability benefits of sharding.
                 </p>
@@ -175,7 +175,7 @@ export default function AtomicComposabilityPage() {
             <div className="flex items-start space-x-3">
               <div className="w-2 h-2 bg-yellow-400 rounded-full mt-2 flex-shrink-0"></div>
               <div>
-                <h4 className="text-lg font-bold text-white mb-2">Trust Assumptions</h4>
+                <h3 className="text-lg font-bold text-white mb-2">Trust Assumptions</h3>
                 <p className="text-gray-300">
                   Some solutions, like optimistic execution or off-chain processing, may require additional trust assumptions or introduce new trust models, which could be challenging to implement and maintain in a decentralized environment.
                 </p>
@@ -185,7 +185,7 @@ export default function AtomicComposabilityPage() {
             <div className="flex items-start space-x-3">
               <div className="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
               <div>
-                <h4 className="text-lg font-bold text-white mb-2">Adoption and Standardization</h4>
+                <h3 className="text-lg font-bold text-white mb-2">Adoption and Standardization</h3>
                 <p className="text-gray-300">
                   Achieving widespread adoption and standardization of atomic composability solutions across different blockchain networks and dApps may be difficult, potentially leading to fragmentation or compatibility issues.
                 </p>
@@ -202,35 +202,35 @@ export default function AtomicComposabilityPage() {
 
           <div className="grid gap-4">
             <div className="bg-gradient-to-r from-blue-400/10 to-purple-400/10 p-4 rounded-lg border border-blue-400/20">
-              <h4 className="text-lg font-bold text-white mb-2">Improved Cross-Shard Communication Protocols</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Improved Cross-Shard Communication Protocols</h3>
               <p className="text-gray-300">
                 Research into more efficient and secure protocols for enabling cross-shard transactions and maintaining atomic composability.
               </p>
             </div>
 
             <div className="bg-gradient-to-r from-green-400/10 to-blue-400/10 p-4 rounded-lg border border-green-400/20">
-              <h4 className="text-lg font-bold text-white mb-2">Hybrid Approaches</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Hybrid Approaches</h3>
               <p className="text-gray-300">
                 Exploring hybrid approaches that combine sharding with other scaling solutions, such as Layer 2 solutions or sidechains, to enhance atomic composability while maintaining scalability.
               </p>
             </div>
 
             <div className="bg-gradient-to-r from-purple-400/10 to-pink-400/10 p-4 rounded-lg border border-purple-400/20">
-              <h4 className="text-lg font-bold text-white mb-2">Formal Verification and Testing</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Formal Verification and Testing</h3>
               <p className="text-gray-300">
                 Developing formal verification methods and rigorous testing frameworks to ensure the correctness and reliability of atomic composability solutions, particularly in complex multi-shard environments.
               </p>
             </div>
 
             <div className="bg-gradient-to-r from-orange-400/10 to-red-400/10 p-4 rounded-lg border border-orange-400/20">
-              <h4 className="text-lg font-bold text-white mb-2">Decentralized Governance Models</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Decentralized Governance Models</h3>
               <p className="text-gray-300">
                 Investigating decentralized governance models for coordinating and managing atomic composability solutions across different blockchain networks and dApps.
               </p>
             </div>
 
             <div className="bg-gradient-to-r from-cyan-400/10 to-teal-400/10 p-4 rounded-lg border border-cyan-400/20">
-              <h4 className="text-lg font-bold text-white mb-2">Integration with Advanced Smart Contract Languages</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Integration with Advanced Smart Contract Languages</h3>
               <p className="text-gray-300">
                 Exploring the integration of atomic composability solutions with advanced smart contract languages and execution environments, enabling more sophisticated and composable decentralized applications.
               </p>

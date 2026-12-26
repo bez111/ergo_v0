@@ -1,16 +1,17 @@
-"use client"
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-
+import { docsMetadata } from "@/lib/seo/docs-metadata"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Card, CardContent } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import { Users, Code, BookOpen, Megaphone } from "lucide-react"
 
+export const metadata = docsMetadata("/docs/contribute")
+
 export default function ContributePage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2"><Code className="w-4 h-4" />Overview</TabsTrigger>
         <TabsTrigger value="developers" className="flex items-center gap-2"><Code className="w-4 h-4" />Developers</TabsTrigger>
         <TabsTrigger value="marketing" className="flex items-center gap-2"><Megaphone className="w-4 h-4" />Marketing</TabsTrigger>
@@ -37,16 +38,16 @@ export default function ContributePage() {
                   <b>Getting Started:</b> Check out the <Link href="/docs/developers" className="text-cyan-400 hover:underline">Developer Documentation</Link> and the <Link href="/docs/developers/resources" className="text-cyan-400 hover:underline">Developer Resources</Link>.
                 </li>
                 <li>
-                  <b>Finding Tasks:</b> Look for issues tagged <span className="text-orange-400">good first issue</span> or <span className="text-orange-400">help wanted</span> in core repositories like <a href="https://github.com/ergoplatform/ergo" target="_blank" className="text-cyan-400 hover:underline">ergo</a>, <a href="https://github.com/ScorexFoundation/sigmastate-interpreter" target="_blank" className="text-cyan-400 hover:underline">sigmastate-interpreter</a>, <a href="https://github.com/ergoplatform/sigma-rust" target="_blank" className="text-cyan-400 hover:underline">sigma-rust</a>, <a href="https://github.com/ergoplatform/ergo-appkit" target="_blank" className="text-cyan-400 hover:underline">ergo-appkit</a>.
+                  <b>Finding Tasks:</b> Look for issues tagged <span className="text-orange-400">good first issue</span> or <span className="text-orange-400">help wanted</span> in core repositories like <a href="https://github.com/ergoplatform/ergo" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ergo</a>, <a href="https://github.com/ScorexFoundation/sigmastate-interpreter" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">sigmastate-interpreter</a>, <a href="https://github.com/ergoplatform/sigma-rust" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">sigma-rust</a>, <a href="https://github.com/ergoplatform/ergo-appkit" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ergo-appkit</a>.
                 </li>
                 <li>
-                  <b>Bounties:</b> Explore the <a href="https://bounties.ergo.community/" target="_blank" className="text-cyan-400 hover:underline">official Ergo Bounties Board</a> for funded tasks.
+                  <b>Bounties:</b> Explore the <a href="https://bounties.ergo.community/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">official Ergo Bounties Board</a> for funded tasks.
                 </li>
                 <li>
-                  <b>Grants:</b> Consider applying for <a href="https://ergoplatform.org/en/grants/" target="_blank" className="text-cyan-400 hover:underline">Development Grants</a> for larger projects.
+                  <b>Grants:</b> Consider applying for <a href="https://ergoplatform.org/en/grants/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Development Grants</a> for larger projects.
                 </li>
                 <li>
-                  <b>Community:</b> Join the development discussions on the <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">Ergo Discord Server</a> (check relevant <span className="text-orange-400">#dev</span> channels).
+                  <b>Community:</b> Join the development discussions on the <a href="https://discord.gg/ergo" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Discord Server</a> (check relevant <span className="text-orange-400">#dev</span> channels).
                 </li>
               </ul>
             </div>
@@ -57,10 +58,10 @@ export default function ContributePage() {
                   <b>Improve ErgoDocs:</b> Help enhance this documentation site by fixing errors, improving clarity, adding examples, translating content, or writing new guides.
                 </li>
                 <li>
-                  <b>Guide:</b> <Link href="/docs/contribute" className="text-cyan-400 hover:underline">Contributing to the Docs</Link>
+                  <b>Guide:</b> Contributing to the Docs
                 </li>
                 <li>
-                  <b>Repository:</b> <a href="https://github.com/ergoplatform/ergodocs" target="_blank" className="text-cyan-400 hover:underline">ergodocs on GitHub</a> (Submit issues or Pull Requests here!)
+                  <b>Repository:</b> <a href="https://github.com/ergoplatform/ergodocs" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ergodocs on GitHub</a> (Submit issues or Pull Requests here!)
                 </li>
               </ul>
             </div>
@@ -82,7 +83,7 @@ export default function ContributePage() {
                   <b>Help Others:</b> Assist new users and developers in community channels like Discord and Telegram.
                 </li>
                 <li>
-                  <b>Sigmanauts Program:</b> Join the <a href="https://sigmanauts.org/" target="_blank" className="text-cyan-400 hover:underline">Sigmanauts Program</a> for a more structured way to contribute to community building, education, and testing.
+                  <b>Sigmanauts Program:</b> Join the <a href="https://sigmanauts.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Sigmanauts Program</a> for a more structured way to contribute to community building, education, and testing.
                 </li>
               </ul>
             </div>
@@ -98,7 +99,7 @@ export default function ContributePage() {
               <h3 className="text-lg font-semibold mb-2">Getting Started</h3>
               <ul className="list-disc ml-6 text-gray-300 space-y-2">
                 <li><b>Explore:</b> Browse the different contribution areas linked above.</li>
-                <li><b>Connect:</b> Join the <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">Ergo Discord Server</a> and introduce yourself in relevant channels (e.g., #development, #documentation, #marketing).</li>
+                <li><b>Connect:</b> Join the <a href="https://discord.gg/ergo" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Discord Server</a> and introduce yourself in relevant channels (e.g., #development, #documentation, #marketing).</li>
                 <li><b>Find a Task:</b> Look for open issues, bounties, or areas needing improvement that match your skills and interests. Don't hesitate to ask for guidance!</li>
                 <li><b>Contribute:</b> Follow the specific guidelines for the area you're contributing to (e.g., technical guidelines for code, documentation style guide for docs).</li>
               </ul>
@@ -124,8 +125,8 @@ export default function ContributePage() {
             <div>
               <h2 className="text-2xl font-bold mb-4">How to Contribute as a Developer</h2>
               <ol className="list-decimal ml-6 text-gray-300 space-y-2 mb-4">
-                <li><b>Join the Ergo Community:</b> Connect with other developers and Ergo team members on our <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">Discord Server</a>. Make sure to enable the development channels for relevant discussions.</li>
-                <li><b>Explore Opportunities:</b> Visit our <a href="https://bounties.ergo.community/" target="_blank" className="text-cyan-400 hover:underline">Bounties</a> and <a href="https://ergoplatform.org/en/grants/" target="_blank" className="text-cyan-400 hover:underline">Grants</a> pages to find out about ongoing projects and tasks you can contribute to.</li>
+                <li><b>Join the Ergo Community:</b> Connect with other developers and Ergo team members on our <a href="https://discord.gg/ergo" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Discord Server</a>. Make sure to enable the development channels for relevant discussions.</li>
+                <li><b>Explore Opportunities:</b> Visit our <a href="https://bounties.ergo.community/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Bounties</a> and <a href="https://ergoplatform.org/en/grants/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Grants</a> pages to find out about ongoing projects and tasks you can contribute to.</li>
                 <li><b>Submit Your Work:</b> Once you've completed a task or project, you can submit your work for review.</li>
               </ol>
             </div>
@@ -144,7 +145,7 @@ export default function ContributePage() {
               <p className="mb-2 text-gray-300">Contributing code to Ergo's core repositories (like <span className="text-orange-400">ergo</span>, <span className="text-orange-400">sigmastate-interpreter</span>, <span className="text-orange-400">sigma-rust</span>, <span className="text-orange-400">ergo-appkit</span>) involves adhering to certain technical standards and being aware of common build and dependency considerations. This guide provides pointers for developers looking to contribute technically.</p>
               <h3 className="text-lg font-semibold mt-4 mb-2">General Workflow</h3>
               <ol className="list-decimal ml-6 text-gray-300 space-y-2 mb-4">
-                <li><b>Find an Issue/Task:</b> Look for issues tagged <span className="text-orange-400">good first issue</span> or <span className="text-orange-400">help wanted</span> in the relevant GitHub repository. Check the <a href="https://bounties.ergo.community/" target="_blank" className="text-cyan-400 hover:underline">Bounties Board</a> for funded tasks. Discuss potential contributions in the development channels on Discord.</li>
+                <li><b>Find an Issue/Task:</b> Look for issues tagged <span className="text-orange-400">good first issue</span> or <span className="text-orange-400">help wanted</span> in the relevant GitHub repository. Check the <a href="https://bounties.ergo.community/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Bounties Board</a> for funded tasks. Discuss potential contributions in the development channels on Discord.</li>
                 <li><b>Fork & Branch:</b> Fork the repository and create a new branch for your changes.</li>
                 <li><b>Develop & Test:</b> Write your code, adhering to the project's style guide (e.g., Ergo Scala Style Guide). Add relevant unit and integration tests. Ensure all existing tests pass.</li>
                 <li><b>Submit Pull Request:</b> Push your changes to your fork and open a Pull Request (PR) against the main repository's appropriate branch (usually master or a specific release branch). Clearly describe the changes made and reference the issue number if applicable.</li>
@@ -189,15 +190,15 @@ export default function ContributePage() {
               <h3 className="text-lg font-semibold mt-4 mb-2">Active Bounties</h3>
               <h4 className="font-semibold mb-1">Educational Reward Program</h4>
               <p className="mb-2 text-gray-300">The Educational Reward Program is designed to stimulate the creation of educational content that benefits the Ergo community. We believe in the power of knowledge-sharing and empowerment as key drivers of growth. If you have educational content, even if it's not explicitly mentioned here, it could still be eligible for a reward. We invite you to contribute any educational materials that can enrich learning experiences.</p>
-              <p className="mb-2 text-gray-300">At present, we are actively rewarding contributions to Developer Tutorials and Guides. These rewards are open to contributors of all skill levels. If you have valuable insights or knowledge to share, you can submit your educational contributions directly to our documentation repository. <a href="https://github.com/ergoplatform/ergodocs" target="_blank" className="text-cyan-400 hover:underline">Visit this link to make your valuable contributions.</a></p>
+              <p className="mb-2 text-gray-300">At present, we are actively rewarding contributions to Developer Tutorials and Guides. These rewards are open to contributors of all skill levels. If you have valuable insights or knowledge to share, you can submit your educational contributions directly to our documentation repository. <a href="https://github.com/ergoplatform/ergodocs" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Visit this link to make your valuable contributions.</a></p>
               <h4 className="font-semibold mb-1">Development Reward Program</h4>
-              <p className="mb-2 text-gray-300">The Development Reward Program is our way of acknowledging and appreciating significant contributions to the Ergo repositories. If your contributions have significantly enhanced the development and improvement of the Ergo ecosystem, you could be eligible for a reward. <a href="https://ergoplatform.org/en/grants/" target="_blank" className="text-cyan-400 hover:underline">You can find the details and guidelines for this program here.</a></p>
+              <p className="mb-2 text-gray-300">The Development Reward Program is our way of acknowledging and appreciating significant contributions to the Ergo repositories. If your contributions have significantly enhanced the development and improvement of the Ergo ecosystem, you could be eligible for a reward. <a href="https://ergoplatform.org/en/grants/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">You can find the details and guidelines for this program here.</a></p>
               <p className="text-gray-400">We deeply appreciate the time, dedication, and expertise you invest in enhancing our ecosystem. By participating in our mission to improve educational materials and drive development within the Ergo community, you are playing a crucial role in the collective growth and success of the platform.</p>
             </div>
             <div>
               <h2 className="text-2xl font-bold mb-4">Funding Opportunities</h2>
               <p className="mb-2 text-gray-300">We suggest that your initial step should be to launch a <b>Raffle</b>. A Raffle not only provides a clear funding goal, but it also validates the community's support and can be supplemented by additional grant or foundation funding.</p>
-              <p className="mb-2 text-gray-300">For projects of a larger scale, multiple grant programs are at your disposal. You can seek funding through the <a href="https://goodwhale.io/" target="_blank" className="text-cyan-400 hover:underline">Good Whale Fund</a> or the <a href="https://darkfund0.org/" target="_blank" className="text-cyan-400 hover:underline">DarkFund0</a>. These platforms offer you the opportunity to introduce your project to the community, highlighting its potential impact and significance.</p>
+              <p className="mb-2 text-gray-300">For projects of a larger scale, multiple grant programs are at your disposal. You can seek funding through the <a href="https://goodwhale.io/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Good Whale Fund</a> or the <a href="https://darkfund0.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">DarkFund0</a>. These platforms offer you the opportunity to introduce your project to the community, highlighting its potential impact and significance.</p>
               <p className="mb-2 text-gray-300">If you favor a more direct approach or if your project has unique needs that are not catered to by these platforms, you can send your grant request directly to us. Reach out to our team at <a href="mailto:team@ergoplatform.org" className="text-cyan-400 hover:underline">team@ergoplatform.org</a> with your proposal.</p>
             </div>
             <div>
@@ -221,7 +222,7 @@ export default function ContributePage() {
               <h2 className="text-2xl font-bold mb-4">Join the Conversation</h2>
               <ul className="list-disc ml-6 text-gray-300 space-y-2">
                 <li>
-                  <b>Telegram and Discord:</b> Dive into discussions on our <a href="https://t.me/ergoplatform" target="_blank" className="text-cyan-400 hover:underline">Telegram group</a> or the <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">#marketing channel on Discord</a>. Collaborate, share ideas, and help steer our grassroots initiatives.
+                  <b>Telegram and Discord:</b> Dive into discussions on our <a href="https://t.me/ergoplatform" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Telegram group</a> or the <a href="https://discord.gg/ergo" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">#marketing channel on Discord</a>. Collaborate, share ideas, and help steer our grassroots initiatives.
                 </li>
               </ul>
             </div>
@@ -229,25 +230,24 @@ export default function ContributePage() {
               <h2 className="text-2xl font-bold mb-4">Contribute to Our Wiki</h2>
               <ul className="list-disc ml-6 text-gray-300 space-y-2">
                 <li>
-                  <b>Ergonaut.space:</b> Help expand our comprehensive Wiki at <a href="https://ergonaut.space" target="_blank" className="text-cyan-400 hover:underline">ergonaut.space</a>, available in over forty languages. Your contributions make Ergo more accessible to a global audience.
+                  <b>Ergonaut.space:</b> Help expand our comprehensive Wiki at <a href="https://ergonaut.space" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ergonaut.space</a>, available in over forty languages. Your contributions make Ergo more accessible to a global audience.
                 </li>
               </ul>
             </div>
             <div>
               <h2 className="text-2xl font-bold mb-4">Create and Share Content</h2>
               <ul className="list-disc ml-6 text-gray-300 space-y-2">
-                <li><b>Shared Figma Space:</b> Enhance your visual content or team up on design projects using our <a href="https://www.figma.com/file/ErgoShared" target="_blank" className="text-cyan-400 hover:underline">Shared Figma Graphic Space</a>.</li>
-                <li><b>Graphics and Logos:</b> Access a wide range of graphics via our <a href="https://www.dropbox.com/sh/ergographics" target="_blank" className="text-cyan-400 hover:underline">Dropbox</a>, or get official Ergo logos from <a href="https://github.com/ergoplatform/awesome-ergo#media" target="_blank" className="text-cyan-400 hover:underline">awesome-ergo</a>.</li>
+                <li><b>Graphics and Logos:</b> Take logos and descriptions from the <Link href="/press" className="text-cyan-400 hover:underline">press kit</Link>, ready-made pictures from the <Link href="/infographics" className="text-cyan-400 hover:underline">infographics</Link>, or more media from <a href="https://github.com/ergoplatform/awesome-ergo#media" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">awesome-ergo</a>.</li>
                 <li><b>Infographics and Memes:</b> Create infographics that explain complex concepts or memes to generate buzz and engagement on social media.</li>
                 <li><b>Videos:</b> Produce videos explaining what Ergo is, its unique features, and updates. Share these on YouTube, TikTok, or other video platforms to reach a broader audience.</li>
                 <li><b>Blog Posts and Articles:</b> Share your knowledge and insights by writing blog posts or articles about Ergo. Publish them on your own blog, Medium, or other platforms.</li>
-                <li><b>Paid Contributors Program:</b> We offer a paid contributors program for writers. Technical writers are in high demand, and your contributions can be rewarded. Check out the <a href="/docs/contribute" className="text-cyan-400 hover:underline">Ergo Documentation</a> for more information.</li>
+                <li><b>Paid Contributors Program:</b> We offer a paid contributors program for writers. Technical writers are in high demand, and your contributions can be rewarded. Check out the Ergo Documentation for more information.</li>
               </ul>
             </div>
             <div>
               <h2 className="text-2xl font-bold mb-4">Engage in Community Outreach</h2>
               <ul className="list-disc ml-6 text-gray-300 space-y-2">
-                <li><b>Participate in the ErgOne initiative:</b> ErgOne is a Proof-of-Commitment Protocol (PoCoP), a unique approach to blockchain engagement. By creating and sharing content, engaging with the Community, and contributing creatively, you earn $Erg0ne tokens. Tag your tweets with <span className="text-orange-400">#PoCoP</span> and submit them to the <a href="https://ergone.io" target="_blank" className="text-cyan-400 hover:underline">ErgOne dashboard</a>.</li>
+                <li><b>Participate in the ErgOne initiative:</b> ErgOne is a Proof-of-Commitment Protocol (PoCoP), a unique approach to blockchain engagement. By creating and sharing content, engaging with the Community, and contributing creatively, you earn $Erg0ne tokens. Tag your tweets with <span className="text-orange-400">#PoCoP</span> and submit them to the <a href="https://ergone.io" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ErgOne dashboard</a>.</li>
                 <li><b>Local Meet-Ups and Events:</b> Organize or participate in local meet-ups and events to promote Ergo.</li>
                 <li><b>Webinars and Live Streams:</b> Host webinars or live streams to discuss Ergo's latest developments, answer questions, and engage with the community in real-time.</li>
               </ul>
@@ -258,7 +258,7 @@ export default function ContributePage() {
                 <li><b>Influencer Partnerships:</b> Partner with influencers in the blockchain and cryptocurrency space to spread the word about Ergo.</li>
                 <li><b>Guest Appearances:</b> Participate in podcasts, YouTube shows, or other media where you can talk about Ergo and its potential.</li>
                 <li><b>Social Media:</b> Promote Ergo on platforms like Nostr, Bsky, Instagram, TikTok, Facebook, and subreddits.</li>
-                <li><b>Ergo Forum:</b> Check out strategies and tips on the <a href="https://www.ergoforum.org/" target="_blank" className="text-cyan-400 hover:underline">Ergo Forum</a> to enhance your marketing efforts.</li>
+                <li><b>Ergo Forum:</b> Check out strategies and tips on the <a href="https://www.ergoforum.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Forum</a> to enhance your marketing efforts.</li>
               </ul>
             </div>
             <div>
@@ -325,7 +325,7 @@ export default function ContributePage() {
             <div>
               <h2 className="text-2xl font-bold mb-4">Sigmanauts Mining Pool</h2>
               <p className="text-gray-300">The Sigmanauts Mining Pool is a DAO-driven, community-run mining pool dedicated to supporting the Ergo ecosystem. Joining the pool contributes to the Ergo community (fees go to the Sigmanauts treasury) and offers hourly bonus token payments. The pool boasts a minimal 0.9% fee, a payout threshold of 0.5 ERG, and operates on the PPLNS payment method (Pay Per Last N Shares, with N set to 0.5).</p>
-              <p className="text-gray-300">To get started with mining Ergo, you need an Ergo wallet and mining software compatible with your GPU. Detailed instructions on wallet setup, mining software, and example miner configurations for both Windows and Linux can be found on the <a href="https://sigmamine.com/" target="_blank" className="text-cyan-400 hover:underline">Sigmanauts Mining Pool page</a>.</p>
+              <p className="text-gray-300">To get started with mining Ergo, you need an Ergo wallet and mining software compatible with your GPU. Detailed instructions on wallet setup, mining software, and example miner configurations for both Windows and Linux can be found on the <a href="https://sigmamine.com/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Sigmanauts Mining Pool page</a>.</p>
             </div>
             <div>
               <h2 className="text-2xl font-bold mb-4">Sigmanauts Achievements</h2>
@@ -350,10 +350,10 @@ export default function ContributePage() {
                     <li>Organizing events and campaigns</li>
                   </ul>
                   <div className="mb-2">
-                    <b>Learn more:</b> <a href="https://sigmanauts.org/" target="_blank" className="text-cyan-400 hover:underline">Sigmanauts.org</a>
+                    <b>Learn more:</b> <a href="https://sigmanauts.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Sigmanauts.org</a>
                   </div>
                   <div className="mb-2">
-                    <b>Discord:</b> <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">Join the Ergo Discord</a>
+                    <b>Discord:</b> <a href="https://discord.gg/ergo" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Join the Ergo Discord</a>
                   </div>
                 </CardContent>
               </Card>
@@ -385,20 +385,20 @@ export default function ContributePage() {
               <h3 className="text-lg font-semibold mb-2">Major Changes</h3>
               <ol className="list-decimal ml-6 text-gray-300 space-y-2 mb-4">
                 <li>Clone the repository:
-                  <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">git clone https://github.com/ergoplatform/ergodocs.git</pre>
+                  <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">git clone https://github.com/ergoplatform/ergodocs.git</pre>
                 </li>
                 <li>Install dependencies:
-                  <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">cd mkdocs-project
+                  <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">cd mkdocs-project
 pip install -r requirements.txt</pre>
                 </li>
                 <li>Build the project:
-                  <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">mkdocs build</pre>
+                  <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">mkdocs build</pre>
                 </li>
                 <li>Start the development server:
-                  <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">mkdocs serve</pre>
+                  <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">mkdocs serve</pre>
                 </li>
                 <li>Open the documentation in your browser:
-                  <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">http://127.0.0.1:8000/</pre>
+                  <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">http://127.0.0.1:8000/</pre>
                 </li>
               </ol>
               <p className="text-gray-300">Make your changes locally and submit a pull request when you're done.</p>
@@ -429,25 +429,25 @@ pip install -r requirements.txt</pre>
               <h3 className="text-lg font-semibold mb-2">Navigation</h3>
               <p className="text-gray-300 mb-2">The mkdocs navigation is built using <b>mkdocs.yml</b>. To add, remove or modify pages in the navigation, edit the <b>nav</b> section in the mkdocs.yml file.</p>
               <h3 className="text-lg font-semibold mb-2">Directory Structure</h3>
-              <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">- Parent Directory:
+              <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">- Parent Directory:
     - index.md
     - Sub-Directory:
         - SubDirectoryPage: subdirectorypage.md
     - ParentDirectoryPage: parentdirectorypage.md</pre>
               <h3 className="text-lg font-semibold mb-2">TODOs</h3>
               <p className="text-gray-300 mb-2">To leave comments in the file itself and have them not visible on the live site, you can use the HTML comment codes:</p>
-              <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">&lt;!-- TODO: Add information about XYZ here --&gt;</pre>
+              <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">&lt;!-- TODO: Add information about XYZ here --&gt;</pre>
             </div>
             <div>
               <h2 className="text-2xl font-bold mb-4">Submitting a Pull Request</h2>
               <ol className="list-decimal ml-6 text-gray-300 space-y-2 mb-4">
                 <li>Commit your changes to a new branch:
-                  <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">git checkout -b my-feature-branch
+                  <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">git checkout -b my-feature-branch
 git add .
 git commit -m "Add my awesome feature"</pre>
                 </li>
                 <li>Push your changes to your fork:
-                  <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">git push origin my-feature-branch</pre>
+                  <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">git push origin my-feature-branch</pre>
                 </li>
                 <li>Open a pull request on the original repository:
                   <span className="text-gray-300">Go to the original repository on GitHub and click on the "Pull Requests" tab. Then, click on the "New Pull Request" button and select your fork and branch to create the pull request.</span>
@@ -462,7 +462,7 @@ git commit -m "Add my awesome feature"</pre>
             <div>
               <h2 className="text-2xl font-bold mb-4">MkDocs formatting</h2>
               <p className="text-gray-300 mb-2">rST suggests the following "types": <b>attention</b>, <b>caution</b>, <b>danger</b>, <b>error</b>, <b>hint</b>, <b>important</b>, <b>note</b>, <b>tip</b>, and <b>warning</b>; however, you're free to use whatever you want.</p>
-              <pre className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">{`/// admonition | Some title
+              <pre tabIndex={0} className="bg-gray-800 rounded p-2 text-sm text-gray-100 overflow-x-auto">{`/// admonition | Some title
 type: warning
 
 Some content

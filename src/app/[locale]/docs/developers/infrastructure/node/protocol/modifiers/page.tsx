@@ -1,19 +1,17 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
-import { 
-  ChevronLeft, Layers, FileText, Cpu, Shield, RefreshCw, ArrowRight, Package, Download, CheckCircle 
-} from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ChevronLeft, Layers, FileText, Cpu, Shield, RefreshCw, ArrowRight, Package, Download, CheckCircle } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/protocol/modifiers")
 
 export default function ModifiersPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Layers className="w-4 h-4" /> P2P Protocol
         </TabsTrigger>
@@ -57,7 +55,7 @@ export default function ModifiersPage() {
               Ergo Block Structure
             </h2>
             <p className="text-gray-300 mb-6 leading-relaxed">
-              The <a href="/docs/developers/infrastructure/node/protocol/block-p2p" className="text-cyan-400 hover:underline">Ergo block</a>, a critical structure in the Ergo blockchain, differs from many other blockchain systems by comprising four distinct sections (modifiers):
+              The <Link href="/docs/developers/infrastructure/node/protocol/block-p2p" className="text-cyan-400 hover:underline">Ergo block</Link>, a critical structure in the Ergo blockchain, differs from many other blockchain systems by comprising four distinct sections (modifiers):
             </p>
             
             <div className="grid md:grid-cols-2 gap-6 mb-6">
@@ -87,7 +85,7 @@ export default function ModifiersPage() {
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
                 <h3 className="text-lg font-bold text-purple-300 mb-3">Extension</h3>
                 <p className="text-gray-300 text-sm">
-                  Holds supplementary information. This includes <a href="/docs/introduction/nipopows" className="text-purple-400 hover:underline">interlinks</a> (for NiPoPoWs) and, for blocks at the end of a voting epoch, the blockchain parameters resulting from miner voting.
+                  Holds supplementary information. This includes <Link href="/docs/introduction/nipopows" className="text-purple-400 hover:underline">interlinks</Link> (for NiPoPoWs) and, for blocks at the end of a voting epoch, the blockchain parameters resulting from miner voting.
                 </p>
               </div>
             </div>
@@ -102,7 +100,7 @@ export default function ModifiersPage() {
               The table below details the fields contained within the Header modifier:
             </p>
             
-            <div className="overflow-x-auto mb-6">
+            <div tabIndex={0} className="overflow-x-auto mb-6">
               <table className="w-full max-w-5xl border border-neutral-700 rounded-lg overflow-hidden">
                 <thead className="bg-neutral-800">
                   <tr>
@@ -229,7 +227,7 @@ export default function ModifiersPage() {
                 <div>
                   <h4 className="font-semibold text-purple-200 mb-2">Interlinks (0x01 prefix)</h4>
                   <p className="text-gray-300 text-sm">
-                    Keys starting with <code className="bg-neutral-800 px-2 py-1 rounded">0x01</code> are used for storing the <a href="/docs/introduction/nipopows" className="text-purple-400 hover:underline">NiPoPoW interlinks vector</a>. The second byte indicates the level <code className="bg-neutral-800 px-2 py-1 rounded">k</code> of the link. The value contains the actual block ID (32 bytes) representing the link at that level.
+                    Keys starting with <code className="bg-neutral-800 px-2 py-1 rounded">0x01</code> are used for storing the <Link href="/docs/introduction/nipopows" className="text-purple-400 hover:underline">NiPoPoW interlinks vector</Link>. The second byte indicates the level <code className="bg-neutral-800 px-2 py-1 rounded">k</code> of the link. The value contains the actual block ID (32 bytes) representing the link at that level.
                   </p>
                 </div>
               </div>
@@ -388,7 +386,7 @@ export default function ModifiersPage() {
             <div className="grid gap-3 mb-8">
               <div className="bg-neutral-900/50 border border-neutral-700/50 rounded-xl p-5 hover:bg-neutral-800/50 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center shadow-lg">
+                  <div className="w-8 h-8 shrink-0 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center shadow-lg">
                     <span className="text-white font-bold text-sm">1</span>
                   </div>
                   <div className="flex-1">
@@ -402,7 +400,7 @@ export default function ModifiersPage() {
               
               <div className="bg-neutral-900/50 border border-neutral-700/50 rounded-xl p-5 hover:bg-neutral-800/50 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg">
+                  <div className="w-8 h-8 shrink-0 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg">
                     <span className="text-white font-bold text-sm">2</span>
                   </div>
                   <div className="flex-1">
@@ -416,7 +414,7 @@ export default function ModifiersPage() {
               
               <div className="bg-neutral-900/50 border border-neutral-700/50 rounded-xl p-5 hover:bg-neutral-800/50 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-lg flex items-center justify-center shadow-lg">
+                  <div className="w-8 h-8 shrink-0 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-lg flex items-center justify-center shadow-lg">
                     <span className="text-white font-bold text-sm">3</span>
                   </div>
                   <div className="flex-1">
@@ -739,7 +737,7 @@ or "BlocksToKeep + N" blocks back for optimization.
               Transaction Validation
             </h2>
             
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full max-w-5xl border border-neutral-700 rounded-lg overflow-hidden">
                 <thead className="bg-neutral-800">
                   <tr>
@@ -909,7 +907,7 @@ or "BlocksToKeep + N" blocks back for optimization.
               Header Validation
             </h2>
             
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full max-w-5xl border border-neutral-700 rounded-lg overflow-hidden">
                 <thead className="bg-neutral-800">
                   <tr>
@@ -1030,7 +1028,7 @@ or "BlocksToKeep + N" blocks back for optimization.
               Block Sections Validation
             </h2>
             
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full max-w-5xl border border-neutral-700 rounded-lg overflow-hidden">
                 <thead className="bg-neutral-800">
                   <tr>
@@ -1095,7 +1093,7 @@ or "BlocksToKeep + N" blocks back for optimization.
               Extension Validation
             </h2>
             
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full max-w-5xl border border-neutral-700 rounded-lg overflow-hidden">
                 <thead className="bg-neutral-800">
                   <tr>
@@ -1209,7 +1207,7 @@ or "BlocksToKeep + N" blocks back for optimization.
               Block Application to State Validation
             </h2>
             
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full max-w-5xl border border-neutral-700 rounded-lg overflow-hidden">
                 <thead className="bg-neutral-800">
                   <tr>
@@ -1336,22 +1334,22 @@ or "BlocksToKeep + N" blocks back for optimization.
             
             <div className="space-y-4 mb-6">
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">1. Sending ErgoSyncInfo</h4>
+                <h3 className="font-semibold text-green-300 mb-2">1. Sending ErgoSyncInfo</h3>
                 <p className="text-gray-300 text-sm">Periodically (every <code className="bg-neutral-700 px-1 rounded">syncInterval</code>), a node calculates and sends an <code className="bg-neutral-700 px-1 rounded">ErgoSyncInfo</code> message to a selection of its peers (<code className="bg-neutral-700 px-1 rounded">peersToSyncWith()</code>). This message contains the IDs of the last <code className="bg-neutral-700 px-1 rounded">ErgoSyncInfo.MaxBlockIds</code> headers in its current best chain, allowing peers to compare chains.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">2. Triggering ErgoSyncInfo</h4>
+                <h3 className="font-semibold text-green-300 mb-2">2. Triggering ErgoSyncInfo</h3>
                 <p className="text-gray-300 text-sm">To speed up synchronization, a node might also send an <code className="bg-neutral-700 px-1 rounded">ErgoSyncInfo</code> message more frequently if its headers chain is lagging behind the network's perceived best chain, but the number of headers it still needs to request is relatively small (e.g., less than <code className="bg-neutral-700 px-1 rounded">desiredInvObjects / 2</code>).</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">3. Receiving ErgoSyncInfo</h4>
+                <h3 className="font-semibold text-green-300 mb-2">3. Receiving ErgoSyncInfo</h3>
                 <p className="text-gray-300 text-sm">Upon receiving an <code className="bg-neutral-700 px-1 rounded">ErgoSyncInfo</code> message from a peer, a node compares the received header IDs with its own chain to determine the relative status (<code className="bg-neutral-700 px-1 rounded">OtherNodeSyncingStatus</code>: Younger, Older, Equal, Nonsense, or Unknown). Based on this comparison, it identifies any headers the sender might be missing from its own chain.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">4. Responding with Inv</h4>
+                <h3 className="font-semibold text-green-300 mb-2">4. Responding with Inv</h3>
                 <p className="text-gray-300 text-sm">The node then constructs and sends an Inv message back to the original sender, containing the IDs of up to <code className="bg-neutral-700 px-1 rounded">maxInvObjects</code> headers that the sender appears to be missing. This helps the sender catch up.</p>
               </div>
             </div>
@@ -1369,27 +1367,27 @@ or "BlocksToKeep + N" blocks back for optimization.
             
             <div className="space-y-4 mb-6">
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-blue-300 mb-2">1. Identifying Needed Modifiers</h4>
+                <h3 className="font-semibold text-blue-300 mb-2">1. Identifying Needed Modifiers</h3>
                 <p className="text-gray-300 text-sm">Periodically (every <code className="bg-neutral-700 px-1 rounded">syncInterval</code>), a node determines the next set of block sections (<code className="bg-neutral-700 px-1 rounded">BlockTransactions</code>, <code className="bg-neutral-700 px-1 rounded">Extension</code>, <code className="bg-neutral-700 px-1 rounded">ADProofs</code>) it needs to download (<code className="bg-neutral-700 px-1 rounded">nextModifiersToDownload()</code>). This typically corresponds to the headers it has received but for which it lacks the full block data, starting from its current best <em>fully validated</em> block height.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-blue-300 mb-2">2. Requesting Modifiers</h4>
+                <h3 className="font-semibold text-blue-300 mb-2">2. Requesting Modifiers</h3>
                 <p className="text-gray-300 text-sm">The node requests these needed modifiers from random peers (as it doesn't know which specific peer has them). The state of these modifiers transitions to <strong>Requested</strong>.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-blue-300 mb-2">3. Triggering Downloads</h4>
+                <h3 className="font-semibold text-blue-300 mb-2">3. Triggering Downloads</h3>
                 <p className="text-gray-300 text-sm">To speed up synchronization, the node might also request <code className="bg-neutral-700 px-1 rounded">nextModifiersToDownload()</code> more frequently if its header chain is synchronized but it's lagging behind in downloading block sections, provided the number of pending sections is small (e.g., less than <code className="bg-neutral-700 px-1 rounded">desiredInvObjects / 2</code>).</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-blue-300 mb-2">4. Applying Block Header (Triggering Download)</h4>
+                <h3 className="font-semibold text-blue-300 mb-2">4. Applying Block Header (Triggering Download)</h3>
                 <p className="text-gray-300 text-sm">When a node successfully applies a new block header while its header chain is considered synchronized, the History component might return <code className="bg-neutral-700 px-1 rounded">ProgressInfo</code> indicating which block sections (<code className="bg-neutral-700 px-1 rounded">ToDownload</code>) are now needed to fully validate and apply this new block and potentially older blocks.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-blue-300 mb-2">5. Processing ToDownload Request</h4>
+                <h3 className="font-semibold text-blue-300 mb-2">5. Processing ToDownload Request</h3>
                 <p className="text-gray-300 text-sm">When the NodeViewSynchronizer (NVS) receives this <code className="bg-neutral-700 px-1 rounded">ToDownload</code> information (either from periodic checks or header application), it requests the necessary modifiers from random peers, transitioning their state to <strong>Requested</strong>.</p>
               </div>
             </div>
@@ -1407,12 +1405,12 @@ or "BlocksToKeep + N" blocks back for optimization.
             
             <div className="space-y-4 mb-6">
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-purple-300 mb-2">1. Tracking Requests</h4>
+                <h3 className="font-semibold text-purple-300 mb-2">1. Tracking Requests</h3>
                 <p className="text-gray-300 text-sm">When a node requests a modifier from a specific peer, it records this request (modifier ID and peer) in its <code className="bg-neutral-700 px-1 rounded">DeliveryTracker</code>. It also schedules a <code className="bg-neutral-700 px-1 rounded">CheckDelivery</code> message to itself after a <code className="bg-neutral-700 px-1 rounded">deliveryTimeout</code>.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-purple-300 mb-2">2. Receiving Modifiers</h4>
+                <h3 className="font-semibold text-purple-300 mb-2">2. Receiving Modifiers</h3>
                 <p className="text-gray-300 text-sm">When a node receives a modifier:</p>
                 <ul className="list-disc list-inside text-gray-300 text-sm space-y-1 ml-4">
                   <li>It checks if the modifier was requested from the sending peer using the <code className="bg-neutral-700 px-1 rounded">DeliveryTracker</code>.</li>
@@ -1421,7 +1419,7 @@ or "BlocksToKeep + N" blocks back for optimization.
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-purple-300 mb-2">3. Handling Invalid Modifiers</h4>
+                <h3 className="font-semibold text-purple-300 mb-2">3. Handling Invalid Modifiers</h3>
                 <ul className="list-disc list-inside text-gray-300 text-sm space-y-1">
                   <li>If the received data fails parsing or initial validation (e.g., incorrect format, size limits exceeded), the NVS penalizes the sending peer and transitions the modifier's state to <strong>Invalid</strong>.</li>
                   <li>If the peer provided syntactically correct but semantically incorrect modifier bytes (which might fail later validation stages), the NVS penalizes the peer, and the modifier might revert to <strong>Unknown</strong> or be marked <strong>Invalid</strong> depending on the failure type.</li>
@@ -1429,12 +1427,12 @@ or "BlocksToKeep + N" blocks back for optimization.
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-purple-300 mb-2">4. Processing Valid Modifiers</h4>
+                <h3 className="font-semibold text-purple-300 mb-2">4. Processing Valid Modifiers</h3>
                 <p className="text-gray-300 text-sm">If the modifier passes initial parsing and validation, the NVS sends it to the NodeViewHolder (NVH) for further processing and transitions the modifier's state to <strong>Received</strong>.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-purple-300 mb-2">5. Checking Delivery Timeout</h4>
+                <h3 className="font-semibold text-purple-300 mb-2">5. Checking Delivery Timeout</h3>
                 <p className="text-gray-300 text-sm">When the scheduled <code className="bg-neutral-700 px-1 rounded">CheckDelivery</code> message is processed:</p>
                 <ul className="list-disc list-inside text-gray-300 text-sm space-y-1 ml-4">
                   <li>If the modifier is already in the <strong>Received</strong> or <strong>Held</strong> state, no action is needed.</li>
@@ -1457,27 +1455,27 @@ or "BlocksToKeep + N" blocks back for optimization.
             
             <div className="space-y-4">
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">1. Receiving Modifiers</h4>
+                <h3 className="font-semibold text-green-300 mb-2">1. Receiving Modifiers</h3>
                 <p className="text-gray-300 text-sm">When the NodeViewHolder (NVH) receives new modifiers (in the <strong>Received</strong> state) from the NVS, it stores them temporarily in its <code className="bg-neutral-700 px-1 rounded">modifiersCache</code>.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">2. Applying Modifiers</h4>
+                <h3 className="font-semibold text-green-300 mb-2">2. Applying Modifiers</h3>
                 <p className="text-gray-300 text-sm">The NVH attempts to apply modifiers from the cache to the History and State components in the correct order (respecting dependencies).</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">3. Handling Successful Application</h4>
+                <h3 className="font-semibold text-green-300 mb-2">3. Handling Successful Application</h3>
                 <p className="text-gray-300 text-sm">For every modifier successfully applied (passing all validation rules and updating History/State), the NVH publishes a <code className="bg-neutral-700 px-1 rounded">SyntacticallySuccessfulModifier</code> event. Upon receiving this event, the NVS transitions the modifier's state to <strong>Held</strong>.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">4. Handling Cache Size Limit</h4>
+                <h3 className="font-semibold text-green-300 mb-2">4. Handling Cache Size Limit</h3>
                 <p className="text-gray-300 text-sm">If the <code className="bg-neutral-700 px-1 rounded">modifiersCache</code> exceeds its size limit after attempting applications, the NVH removes older or less relevant modifiers from the cache.</p>
               </div>
               
               <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-                <h4 className="font-semibold text-green-300 mb-2">5. Handling Processing Results</h4>
+                <h3 className="font-semibold text-green-300 mb-2">5. Handling Processing Results</h3>
                 <p className="text-gray-300 text-sm">After attempting to apply modifiers, the NVH publishes a <code className="bg-neutral-700 px-1 rounded">ModifiersProcessingResult</code> message listing which modifiers were successfully applied and which were removed from the cache (potentially because they were invalid or their dependencies weren't met yet). When the NVS receives this message, it transitions any modifiers that were removed from the cache <em>without</em> being successfully applied back to the <strong>Unknown</strong> state, allowing them to be potentially requested and processed again later. Modifiers that failed validation might be transitioned to <strong>Invalid</strong>.</p>
               </div>
             </div>

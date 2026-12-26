@@ -1,15 +1,16 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ExternalLink, Code, Settings, Database, Zap, BookOpen, Info, Cpu } from "lucide-react";
-import { CodeBlock, Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui";
+import { ExternalLink,Code,Settings,Database,Zap,BookOpen,Info,Cpu } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages")
 
 export default function ErgoScriptLanguagesPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Info className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -76,19 +77,19 @@ export default function ErgoScriptLanguagesPage() {
               <summary className="cursor-pointer font-medium">Contract Model Comparison: Ergo (eUTXO) vs. Ethereum (Account)</summary>
               <div className="mt-3 space-y-4">
                 <div>
-                  <h4 className="font-semibold text-gray-200 mb-2">Paradigm</h4>
+                  <h2 className="font-semibold text-gray-200 mb-2">Paradigm</h2>
                   <p>The account model (used by Ethereum) is imperative: sending coins involves changing balances in a global storage state. Ergo's <Link href="/docs/introduction/eutxo" className="text-cyan-400 hover:underline">eUTXO-based</Link> programming model is declarative: ErgoScript contracts specify <i>conditions</i> under which funds (<Link href="/docs/introduction/eutxo" className="text-cyan-400 hover:underline">UTXOs</Link>) can be spent, rather than dictating state changes.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-200 mb-2">Scalability</h4>
+                  <h2 className="font-semibold text-gray-200 mb-2">Scalability</h2>
                   <p>In the account model, both storage changes and validity checks happen <b>on-chain</b> during contract execution. In Ergo, <Link href="/docs/developers/data-model-apis" className="text-cyan-400 hover:underline">transactions</Link> are typically created <b>off-chain</b>, and only the validation checks occur on-chain. This significantly reduces the computational load on validating <Link href="/docs/developers/infrastructure/node" className="text-cyan-400 hover:underline">nodes</Link>. The immutable nature of the transaction graph also allows for various optimizations to improve throughput. Furthermore, Ergo's design facilitates <Link href="/docs/introduction/light-clients" className="text-cyan-400 hover:underline font-semibold">light verifying nodes</Link> (via <Link href="/docs/introduction/nipopows" className="text-cyan-400 hover:underline">NIPoPoWs</Link>), enhancing network <Link href="/technology" className="text-cyan-400 hover:underline">scalability</Link> and accessibility.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-200 mb-2">Shared State</h4>
+                  <h2 className="font-semibold text-gray-200 mb-2">Shared State</h2>
                   <p>The account-based model relies on a shared mutable state, which can lead to complex interactions and subtle bugs in concurrent systems. Ergo's model, based on Bitcoin's UTXO concept, uses an immutable <Link href="/docs/developers/data-model-apis" className="text-cyan-400 hover:underline">graph of transactions</Link>, which is inherently more suitable for distributed environments and simplifies the development of <Link href="/docs/introduction/light-clients" className="text-cyan-400 hover:underline">light clients</Link>.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-200 mb-2">Expressive Power</h4>
+                  <h2 className="font-semibold text-gray-200 mb-2">Expressive Power</h2>
                   <p>While Ethereum's Turing-complete language offers theoretical flexibility, it has practical limitations like blockchain bloat, complex bugs, unpredictable gas costs, and limits on contract complexity. Ergo achieves similar expressive power through its <Link href="/docs/introduction/eutxo" className="text-cyan-400 hover:underline">eUTXO model</Link> and <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol" className="text-cyan-400 hover:underline">multi-stage contracts</Link>, but intentionally keeps the core ErgoScript language itself non-Turing-complete to enhance security and predictability.</p>
                 </div>
               </div>
@@ -97,7 +98,7 @@ export default function ErgoScriptLanguagesPage() {
 
           <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 mb-6">
             <div className="text-green-400 font-semibold mb-2">💡 Simple Example</div>
-            <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto"><code>{`// This script locks funds in a box.
+            <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto"><code>{`// This script locks funds in a box.
 // It allows Alice to spend the funds before block 100,000,
 // OR Bob to spend them at or after block 100,000.
 {
@@ -253,7 +254,7 @@ export default function ErgoScriptLanguagesPage() {
             <li><Link href="/docs/introduction/nipopows" className="text-cyan-400 hover:underline">Light Verifying Nodes</Link></li>
             <li><Link href="/docs/introduction/eutxo" className="text-cyan-400 hover:underline">eUTXO Model Explanation</Link></li>
             <li><a href="https://ergoplatform.org/en/whitepaper/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Whitepaper</a></li>
-            <li><Link href="/docs/developers/ergoscript-languages" className="text-cyan-400 hover:underline">ErgoScript Language Specification</Link> (Detailed reference)</li>
+            <li><a href="https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/docs/LangSpec.md" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ErgoScript Language Specification</a> (Detailed reference)</li>
             <li><a href="https://ergoplatform.org/docs/AdvancedErgoScriptTutorial.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Advanced ErgoScript Tutorial</a></li>
           </ul>
 
@@ -270,7 +271,7 @@ export default function ErgoScriptLanguagesPage() {
 
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Performance Considerations</h2>
           <ul className="list-disc pl-6 text-gray-300 mb-8 space-y-1">
-            <li>Off-chain <Link href="/docs/developers/data-model-apis/composing" className="text-cyan-400 hover:underline">transaction creation</Link> minimizes <Link href="/docs/developers/ergoscript-languages" className="text-cyan-400 hover:underline">on-chain computation</Link>.</li>
+            <li>Off-chain <Link href="/docs/developers/data-model-apis/composing" className="text-cyan-400 hover:underline">transaction creation</Link> minimizes on-chain computation.</li>
             <li><Link href="/docs/developers/ergoscript-languages/wallet-interaction/validation" className="text-cyan-400 hover:underline">On-chain validation</Link> focuses only on script conditions.</li>
             <li>Immutable <Link href="/docs/developers/data-model-apis/composing" className="text-cyan-400 hover:underline">transaction graph</Link> allows for optimizations.</li>
             <li>Native support for <Link href="/docs/introduction/light-clients" className="text-cyan-400 hover:underline">light verifying nodes</Link> enhances accessibility.</li>
@@ -601,7 +602,7 @@ export default function ErgoScriptLanguagesPage() {
           <h4 className="text-lg font-bold text-orange-400 mb-4">Explanations</h4>
           <ul className="list-disc pl-6 text-gray-300 mb-6 space-y-2">
             <li><a href="https://www.ergoforum.org/t/ergoscript-design-patterns/222" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ErgoScript Design patterns</a></li>
-            <li><a href="https://storage.googleapis.com/ergo-cms-media/docs/sigmastate_protocols.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">SigmaState Protocols</a></li>
+            <li><a href="https://ergoplatform.org/docs/sigmastate_protocols.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">SigmaState Protocols</a></li>
           </ul>
 
           <h4 className="text-lg font-bold text-orange-400 mb-4">References</h4>
@@ -641,7 +642,7 @@ export default function ErgoScriptLanguagesPage() {
             <h1 className="text-3xl font-bold text-cyan-400 mb-6">ErgoTree: Reference Manual</h1>
             
             <p className="mb-4">
-              ErgoTree forms the backbone of Ergo's <Link href="/docs/developers/data-model-apis" className="text-cyan-400 hover:underline">smart contracts</Link>. It is the typed abstract syntax of the ErgoTree language used for defining logical propositions that protect <Link href="/docs/developers/ergoscript-languages/accessing-boxes" className="text-cyan-400 hover:underline">boxes</Link> (coin abstractions) in Ergo. While ErgoTree is fundamental, most users interact with it indirectly, primarily developing contracts using a higher-level language called <Link href="/docs/developers/ergoscript-languages" className="text-cyan-400 hover:underline">ErgoScript</Link>, which later compiles into ErgoTree.
+              ErgoTree forms the backbone of Ergo's <Link href="/docs/developers/data-model-apis" className="text-cyan-400 hover:underline">smart contracts</Link>. It is the typed abstract syntax of the ErgoTree language used for defining logical propositions that protect <Link href="/docs/developers/ergoscript-languages/accessing-boxes" className="text-cyan-400 hover:underline">boxes</Link> (coin abstractions) in Ergo. While ErgoTree is fundamental, most users interact with it indirectly, primarily developing contracts using a higher-level language called ErgoScript, which later compiles into ErgoTree.
             </p>
 
             <h2 className="text-2xl font-bold text-cyan-400 mb-4">Understanding ErgoTree</h2>
@@ -655,7 +656,7 @@ export default function ErgoScriptLanguagesPage() {
             </p>
 
             <p className="mb-6">
-              Complementing ErgoTree is a frontend language named <Link href="/docs/developers/ergoscript-languages" className="text-cyan-400 hover:underline">ErgoScript</Link>. Drawing inspiration from Scala/Kotlin, ErgoScript shares common subsets with Java and C#, making it user-friendly for programmers acquainted with these languages. ErgoScript is designed to attract a broad spectrum of programmers with its intuitive approach.
+              Complementing ErgoTree is a frontend language named ErgoScript. Drawing inspiration from Scala/Kotlin, ErgoScript shares common subsets with Java and C#, making it user-friendly for programmers acquainted with these languages. ErgoScript is designed to attract a broad spectrum of programmers with its intuitive approach.
             </p>
 
             <h2 className="text-2xl font-bold text-cyan-400 mb-4">Structure, Authentication, and Application</h2>
@@ -1001,7 +1002,7 @@ export default function ErgoScriptLanguagesPage() {
                     Imagine a transaction that references a box with the ID <code className="bg-neutral-700 px-2 py-0.5 rounded text-cyan-300">d2b9b6536287b242f436436ce5a1e4a117d7b4843a13ce3abe3168bff99924a1</code> as both an input and a data input. This illustrates the versatility of data inputs, enabling a transaction to read and potentially update a box's state in one operation, assuming the box pre-existed the transaction.
                   </p>
                   <p className="mb-4">In ErgoScript, you can refer to other boxes in the transaction using constructs like:</p>
-                  <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto">
+                  <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto">
 <code className="language-scala">INPUTS(0).value &gt; 10000 &amp;&amp; OUTPUTS(1).value &gt; 20000</code>
                   </pre>
                   <p className="mt-4">

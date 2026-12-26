@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/introduction/roadmap/transaction-speed")
 
 export default function TransactionSpeedPage() {
   return (
@@ -134,28 +134,28 @@ export default function TransactionSpeedPage() {
 
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <div className="bg-blue-400/10 p-6 rounded-xl border border-blue-400/20">
-              <h4 className="text-lg font-bold text-white mb-3">Multiple Outputs</h4>
+              <h3 className="text-lg font-bold text-white mb-3">Multiple Outputs</h3>
               <p className="text-gray-300">
                 Single transactions can contain multiple outputs, each carrying different tokens, maximizing efficiency per transaction.
               </p>
             </div>
 
             <div className="bg-purple-400/10 p-6 rounded-xl border border-purple-400/20">
-              <h4 className="text-lg font-bold text-white mb-3">Complex DeFi Support</h4>
+              <h3 className="text-lg font-bold text-white mb-3">Complex DeFi Support</h3>
               <p className="text-gray-300">
                 Enables sophisticated DeFi operations within individual transactions, reducing network congestion.
               </p>
             </div>
 
             <div className="bg-cyan-400/10 p-6 rounded-xl border border-cyan-400/20">
-              <h4 className="text-lg font-bold text-white mb-3">Parallel Processing</h4>
+              <h3 className="text-lg font-bold text-white mb-3">Parallel Processing</h3>
               <p className="text-gray-300">
                 Facilitates simultaneous execution of complex transactions within blocks for improved throughput.
               </p>
             </div>
 
             <div className="bg-teal-400/10 p-6 rounded-xl border border-teal-400/20">
-              <h4 className="text-lg font-bold text-white mb-3">Multi-Token Efficiency</h4>
+              <h3 className="text-lg font-bold text-white mb-3">Multi-Token Efficiency</h3>
               <p className="text-gray-300">
                 Processes multiple token types per transaction output, optimizing blockchain resource utilization.
               </p>

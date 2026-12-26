@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/cold-wallet", { description: "EIP-0019: how a hot wallet and an offline cold wallet exchange unsigned and signed transactions through QR codes." })
 
 export default function ColdWalletPage() {
   return (

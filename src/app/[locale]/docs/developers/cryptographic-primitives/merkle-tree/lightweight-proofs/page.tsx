@@ -1,9 +1,10 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, Shield } from 'lucide-react';
+import { CodeBlock } from "@/components/ui/code-block"
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Shield, Code, Database, Eye, Zap } from 'lucide-react';
-import { CodeBlock } from "@/components/ui";
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs")
 
 export default function LightweightProofsPage() {
   return (
@@ -12,7 +13,7 @@ export default function LightweightProofsPage() {
         {/* HERO Section */}
         <section className="mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-xl flex items-center justify-center">
               <Shield className="w-8 h-8 text-purple-400" />
             </div>
             <div>

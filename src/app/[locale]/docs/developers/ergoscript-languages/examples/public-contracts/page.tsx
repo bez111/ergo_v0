@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, ExternalLink, FileText, Cpu, Layers, Database } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, Cpu, Database } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/examples/public-contracts")
 
 export default function PublicContractsPage() {
   return (

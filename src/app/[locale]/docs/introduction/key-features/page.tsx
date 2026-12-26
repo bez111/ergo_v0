@@ -1,73 +1,14 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Shield, Code, Database, Coins, CheckCircle, Rocket, FileQuestion, Eye, Network, Smartphone } from 'lucide-react';
+import { Link } from "@/i18n/navigation";
+import { createTechArticleSchema, createBreadcrumbSchema } from "@/lib/seo";
+import { renderSchemaScripts } from "@/components/seo/SEOSchemas";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import type { Metadata } from 'next'
-import React from 'react';
-import { 
-  Zap, 
-  Shield, 
-  Users, 
-  Code, 
-  Globe, 
-  Database, 
-  Lock, 
-  Cpu, 
-  Coins, 
-  GitBranch,
-  CheckCircle, 
-  ExternalLink,
-  ChevronRight,
-  Brain,
-  Rocket,
-  Settings,
-  FileQuestion,
-  BookOpen,
-  Eye,
-  Key,
-  Network,
-  Smartphone
-} from 'lucide-react';
-import Link from 'next/link';
-import { createTechArticleSchema, createBreadcrumbSchema } from "@/lib/seo"
-import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
-
-export const metadata: Metadata = {
-  title: 'Ergo Key Features - eUTXO, Storage Rent, ErgoScript & More',
-  description: 'Discover Ergo\'s key features: Extended UTXO model, Storage Rent for sustainability, ErgoScript smart contracts, Sigma Protocols, NIPoPoWs, and Autolykos PoW algorithm.',
-  keywords: ['ergo features', 'eutxo model', 'storage rent', 'ergoscript', 'sigma protocols', 'nipopows', 'autolykos', 'blockchain features', 'smart contracts', 'proof of work'],
-  openGraph: {
-    title: 'Ergo Key Features - Revolutionary Blockchain Technology',
-    description: 'Explore Ergo\'s revolutionary features: eUTXO model, Storage Rent, ErgoScript, and advanced cryptographic protocols.',
-    url: 'https://www.ergoblockchain.org/docs/introduction/key-features',
-    siteName: 'Ergo Platform',
-    images: [{
-      url: 'https://www.ergoblockchain.org/og/ergo-features.jpg',
-      width: 1200,
-      height: 630,
-      alt: 'Ergo Key Features'
-    }],
-    type: 'article',
-    locale: 'en_US'
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Ergo Key Features - Next-Gen Blockchain',
-    description: 'Revolutionary blockchain features: eUTXO, Storage Rent, ErgoScript, Sigma Protocols, and more.',
-    images: ['https://www.ergoblockchain.org/og/ergo-features.jpg'],
-    creator: '@ergoplatform',
-    site: '@ergoplatform'
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1
-    }
-  }
-}
+export const metadata = docsMetadata("/docs/introduction/key-features", {
+  title: "Ergo Key Features - eUTXO, Storage Rent, ErgoScript & More",
+  description: "Discover Ergo's key features: Extended UTXO model, Storage Rent for sustainability, ErgoScript smart contracts, Sigma Protocols, NIPoPoWs, and Autolykos PoW algorithm.",
+})
 
 export default function KeyFeaturesPage() {
   // Centralized SEO schemas
@@ -130,10 +71,10 @@ export default function KeyFeaturesPage() {
         <Link href="/docs/introduction/eutxo" className="group">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                 <Database className="w-6 h-6 text-orange-400" />
               </div>
-              <h3 className="text-lg font-semibold text-orange-400">eUTXO Model</h3>
+              <h2 className="text-lg font-semibold text-orange-400">eUTXO Model</h2>
             </div>
             <p className="text-gray-300 text-sm mb-4">
               Ergo's Extended UTXO model provides superior security, scalability, and composability compared to account-based models. Each UTXO can carry arbitrary data and complex spending conditions.
@@ -161,10 +102,10 @@ export default function KeyFeaturesPage() {
         <Link href="/docs/introduction/storage-rent" className="group">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center">
                 <Coins className="w-6 h-6 text-cyan-400" />
               </div>
-              <h3 className="text-lg font-semibold text-cyan-400">Storage Rent</h3>
+              <h2 className="text-lg font-semibold text-cyan-400">Storage Rent</h2>
             </div>
             <p className="text-gray-300 text-sm mb-4">
               A revolutionary economic model that ensures blockchain sustainability by charging rent for data storage, preventing state bloat while creating additional miner incentives.
@@ -192,10 +133,10 @@ export default function KeyFeaturesPage() {
         <Link href="/learn/ergoscript" className="group">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                 <Code className="w-6 h-6 text-purple-400" />
               </div>
-              <h3 className="text-lg font-semibold text-purple-400">ErgoScript</h3>
+              <h2 className="text-lg font-semibold text-purple-400">ErgoScript</h2>
             </div>
             <p className="text-gray-300 text-sm mb-4">
               A flexible and secure smart contract language based on Sigma protocols, enabling complex contracts with built-in privacy features and formal verification capabilities.
@@ -223,10 +164,10 @@ export default function KeyFeaturesPage() {
         <Link href="/docs/introduction/nipopows" className="group">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
                 <Smartphone className="w-6 h-6 text-blue-400" />
               </div>
-              <h3 className="text-lg font-semibold text-blue-400">NIPoPoWs</h3>
+              <h2 className="text-lg font-semibold text-blue-400">NIPoPoWs</h2>
             </div>
             <p className="text-gray-300 text-sm mb-4">
               Non-Interactive Proofs of Proof-of-Work enable ultra-light clients, trustless cross-chain communication, and logarithmic space sidechains for enhanced scalability.
@@ -257,7 +198,7 @@ export default function KeyFeaturesPage() {
         <div className="bg-neutral-900/30 border border-neutral-700/50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
             <Shield className="w-8 h-8 text-green-400" />
-            <h3 className="text-lg font-semibold text-white">Autolykos PoW</h3>
+            <h2 className="text-lg font-semibold text-white">Autolykos PoW</h2>
           </div>
           <p className="text-gray-400 text-sm">
             ASIC-resistant proof-of-work algorithm ensuring fair mining and network decentralization.
@@ -267,7 +208,7 @@ export default function KeyFeaturesPage() {
         <div className="bg-neutral-900/30 border border-neutral-700/50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
             <Eye className="w-8 h-8 text-indigo-400" />
-            <h3 className="text-lg font-semibold text-white">Sigma Protocols</h3>
+            <h2 className="text-lg font-semibold text-white">Sigma Protocols</h2>
           </div>
           <p className="text-gray-400 text-sm">
             Advanced cryptographic protocols enabling zero-knowledge proofs and enhanced privacy.
@@ -277,10 +218,10 @@ export default function KeyFeaturesPage() {
         <div className="bg-neutral-900/30 border border-neutral-700/50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
             <Network className="w-8 h-8 text-yellow-400" />
-            <h3 className="text-lg font-semibold text-white">Interoperability</h3>
+            <h2 className="text-lg font-semibold text-white">Interoperability</h2>
           </div>
           <p className="text-gray-400 text-sm">
-            Seamless integration with other blockchains through trustless bridges and cross-chain protocols.
+            Rosen Bridge connects Ergo with Cardano, Bitcoin, Ethereum and other blockchains.
           </p>
         </div>
       </div>

@@ -1,6 +1,8 @@
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Layers, Wrench, CreditCard, BookOpen, Code2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/tooling")
 
 const pathwaysSections = [
   {

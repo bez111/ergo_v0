@@ -1,37 +1,24 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
-  Coins,
   Shield,
-  Code,
   ExternalLink,
   ChevronRight,
-  Lock,
   Cpu,
-  Database,
   CheckCircle,
-  Zap,
-  Users,
-  Globe,
-  GitBranch,
   Brain,
-  GitCommit,
   Network,
-  FileText,
   Play,
-  BookOpen,
-  Atom,
   TrendingUp,
   AlertTriangle,
   Target,
   Banknote,
-  BarChart3,
-  Settings
+  Settings,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/sigmao")
 
 export default function SigmaOPage() {
   return (
@@ -52,7 +39,7 @@ export default function SigmaOPage() {
             <ChevronRight className="w-5 h-5 mr-2" /> Back to DeFi
           </Link>
           <a
-            href="https://sigmao.app"
+            href="https://sigmao.cc"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"
@@ -215,15 +202,15 @@ export default function SigmaOPage() {
         </p>
         <div className="grid md:grid-cols-3 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Testnet</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Testnet</h3>
             <p className="text-gray-300 text-sm">Testnet dApp and contracts available for early users</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Mainnet Launch</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Mainnet Launch</h3>
             <p className="text-gray-300 text-sm">Planned after successful testnet and audits</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Community Feedback</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Community Feedback</h3>
             <p className="text-gray-300 text-sm">Join the discussion and help shape SigmaO</p>
           </div>
         </div>

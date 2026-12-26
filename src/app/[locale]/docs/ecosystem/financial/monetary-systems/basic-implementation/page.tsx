@@ -1,21 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { BookOpen,ChevronRight,Code,FileText,GitBranch,Shield,Users } from 'lucide-react';
+import { CodeBlock } from "@/components/ui/code-block";
+import { Link } from "@/i18n/navigation";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React, { useState } from 'react';
-import {
-  Code,
-  ChevronRight,
-  ExternalLink,
-  BookOpen,
-  Users,
-  GitBranch,
-  Shield,
-  FileText,
-  Copy as CopyIcon,
-  Check as CheckIcon
-} from 'lucide-react';
-import Link from 'next/link';
-import { CodeBlock } from "@/components/ui";
+export const metadata = docsMetadata("/docs/ecosystem/financial/monetary-systems/basic-implementation")
 
 const ADMIN_CODE = `val selfOut = OUTPUTS(0)
 
@@ -98,7 +87,7 @@ val areScriptsPreserved = isScript0Preserved && isScript1Preserved
 // Protection specific to member boxes
 val selfPubKey = SELF.R5[SigmaProp].get
 
-selfPubKey && isLetsTokenProper && doMembersExist && areBalanceDifferencesCorrect && areScriptsPreserved`;
+selfPubKey && isLetsTokenProper && doMembersExist && areBalancesCorrect && areScriptsPreserved`;
 
 export default function BasicImplementationLETSPage() {
   return (
@@ -159,8 +148,66 @@ export default function BasicImplementationLETSPage() {
         <p className="text-gray-300 mb-4">
           A committee generally manages the administrative contract box, and the composition of this committee may change over time. The committee's logic resides in the R5 register, allowing for flexible signature requirements as the committee evolves.
         </p>
-        <div className="bg-neutral-800/50 rounded-lg p-4 mb-4 overflow-x-auto relative">
-          <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2"><Code className="w-5 h-5" /> Administrative Contract (ErgoScript)</h4>
+        <h3 className="text-lg font-semibold text-orange-300 mb-2 flex items-center gap-2"><Code className="w-5 h-5" /> Administrative Contract (ErgoScript)</h3>
+        <CodeBlock language="scala">{ADMIN_CODE}</CodeBlock>
+      </div>
+
+      {/* Trade Contract Section */}
+      <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8">
+        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <GitBranch className="w-6 h-6 text-cyan-400" /> Trade Contract
+        </h2>
+        <p className="text-gray-300 mb-4">
+          The trade contract script is straightforward. It ensures that a transaction spending an exchange contract box has at least two inputs, both protected by the exchange contract script and containing LETS member tokens. The administrative contract box is provided as a read-only data input to authenticate member tokens.
+        </p>
+        <h3 className="mb-2 flex items-center gap-2 text-lg font-semibold text-cyan-300"><Code className="w-5 h-5" /> Trade Contract (ErgoScript)</h3>
+        <CodeBlock language="scala">{TRADE_CODE}</CodeBlock>
+      </div>
+
+      {/* Notes Section */}
+      <div className="bg-orange-400/10 border border-orange-400/20 rounded-xl p-6 mb-8">
+        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <BookOpen className="w-6 h-6 text-orange-400" /> Notes & Extensibility
+        </h2>
+        <p className="text-gray-300">
+          Both the administrative and trade contracts can be modified in various ways to create new systems with different characteristics. This blueprint is intended as a starting point for experimentation and further development.
+        </p>
+      </div>
+
+      {/* Related Pages */}
+      <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
+        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <Users className="w-6 h-6 text-cyan-400" /> Related Pages
+        </h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link
+            href="/docs/ecosystem/financial/monetary-systems/lets"
+            className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
+          >
+            <h3 className="font-bold text-orange-400 mb-2">LETS Overview</h3>
+            <p className="text-gray-300 text-sm">What is a Local Exchange Trading System?</p>
+          </Link>
+          <Link
+            href="/docs/ecosystem/financial/monetary-systems/sigmausd"
+            className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
+          >
+            <h3 className="font-bold text-orange-400 mb-2">SigmaUSD</h3>
+            <p className="text-gray-300 text-sm">The first eUTxO-based stablecoin on Ergo.</p>
+          </Link>
+          <Link
+            href="/docs/ecosystem/financial/monetary-systems/chaincash"
+            className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
+          >
+            <h3 className="font-bold text-green-400 mb-2">ChainCash</h3>
+            <p className="text-gray-300 text-sm">Elastic money creation combining trust and blockchain assets.</p>
+          </Link>
+          <Link
+            href="/docs/ecosystem/financial/monetary-systems/gluon"
+            className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
+          >
+            <h3 className="font-bold text-purple-400 mb-2">Gluon</h3>
+            <p className="text-gray-300 text-sm">Dual to liquidity pools with nuclear reaction-inspired mechanisms.</p>
+          </Link>
         </div>
       </div>
     </>

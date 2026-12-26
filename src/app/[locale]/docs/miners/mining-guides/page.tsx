@@ -1,5 +1,5 @@
-import React from 'react';
-import { 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
   Download,
   Monitor,
   Zap,
@@ -13,9 +13,11 @@ import {
   Shield,
   BookOpen,
   Target,
-  Cpu
+  Cpu,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/mining-guides")
 
 export default function MiningGuidesPage() {
   return (
@@ -53,7 +55,7 @@ export default function MiningGuidesPage() {
           Ergo uses the Autolykos2 algorithm, which is ASIC-resistant and designed for GPU mining. This ensures a more decentralized mining ecosystem while maintaining network security and efficiency.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-semibold text-orange-400 mb-2">Key Benefits:</h4>
+          <h3 className="font-semibold text-orange-400 mb-2">Key Benefits:</h3>
           <ul className="space-y-1 text-gray-300 text-sm">
             <li>• <strong>ASIC-Resistant:</strong> Fair mining opportunities for GPU miners</li>
             <li>• <strong>Energy Efficient:</strong> Optimized algorithm for reduced power consumption</li>
@@ -139,9 +141,9 @@ export default function MiningGuidesPage() {
         
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-semibold text-yellow-400 mb-2 flex items-center gap-2">
+            <h3 className="font-semibold text-yellow-400 mb-2 flex items-center gap-2">
               <Zap className="w-4 h-4" /> GPU Optimization
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-2">Maximize performance through overclocking and power management</p>
             <Link
               href="/docs/miners/mining-guides/overclocking"
@@ -151,9 +153,9 @@ export default function MiningGuidesPage() {
             </Link>
                 </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-semibold text-purple-400 mb-2 flex items-center gap-2">
+            <h3 className="font-semibold text-purple-400 mb-2 flex items-center gap-2">
               <Users className="w-4 h-4" /> Pool Mining
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-2">Join mining pools for steady rewards and reduced variance</p>
             <Link
               href="/docs/miners/mining-guides/pools"
@@ -178,11 +180,11 @@ export default function MiningGuidesPage() {
           </p>
           <div className="space-y-2 mb-4">
             <div className="bg-neutral-800/50 rounded-lg p-3">
-              <h5 className="font-semibold text-red-400 text-sm">Requirements:</h5>
+              <h4 className="font-semibold text-red-400 text-sm">Requirements:</h4>
               <p className="text-gray-300 text-xs">High hashrate, technical knowledge, node maintenance</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-3">
-              <h5 className="font-semibold text-green-400 text-sm">Benefits:</h5>
+              <h4 className="font-semibold text-green-400 text-sm">Benefits:</h4>
               <p className="text-gray-300 text-xs">Full block rewards, complete control, no pool fees</p>
             </div>
           </div>
@@ -204,11 +206,11 @@ export default function MiningGuidesPage() {
           </p>
           <div className="space-y-2 mb-4">
             <div className="bg-neutral-800/50 rounded-lg p-3">
-              <h5 className="font-semibold text-cyan-400 text-sm">Infrastructure:</h5>
+              <h4 className="font-semibold text-cyan-400 text-sm">Infrastructure:</h4>
               <p className="text-gray-300 text-xs">Dedicated servers, database management, monitoring</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-3">
-              <h5 className="font-semibold text-green-400 text-sm">Revenue:</h5>
+              <h4 className="font-semibold text-green-400 text-sm">Revenue:</h4>
               <p className="text-gray-300 text-xs">Pool fees, community building, network support</p>
             </div>
           </div>
@@ -225,7 +227,7 @@ export default function MiningGuidesPage() {
       {/* Quick Start Guide */}
       <div className="bg-gradient-to-r from-orange-500/10 to-cyan-500/10 border border-orange-500/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 shrink-0 bg-orange-500 rounded-full flex items-center justify-center">
             <Shield className="w-6 h-6 text-white" />
           </div>
           <h3 className="text-xl font-bold text-white">Quick Start</h3>
@@ -235,21 +237,21 @@ export default function MiningGuidesPage() {
         </p>
         <div className="space-y-3">
           <div className="flex items-center gap-3 bg-neutral-800/30 rounded-lg p-3">
-            <div className="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+            <div className="w-6 h-6 shrink-0 bg-orange-500 text-black rounded-full flex items-center justify-center text-sm font-bold">1</div>
             <div>
               <span className="text-orange-400 font-semibold">Choose Software:</span>
               <span className="text-gray-300 ml-2">Start with T-Rex or TeamRedMiner</span>
             </div>
           </div>
           <div className="flex items-center gap-3 bg-neutral-800/30 rounded-lg p-3">
-            <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+            <div className="w-6 h-6 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
             <div>
               <span className="text-blue-400 font-semibold">Join a Pool:</span>
               <span className="text-gray-300 ml-2">Begin with established pools for steady rewards</span>
             </div>
           </div>
           <div className="flex items-center gap-3 bg-neutral-800/30 rounded-lg p-3">
-            <div className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+            <div className="w-6 h-6 shrink-0 bg-green-500 text-black rounded-full flex items-center justify-center text-sm font-bold">3</div>
             <div>
               <span className="text-green-400 font-semibold">Optimize Setup:</span>
               <span className="text-gray-300 ml-2">Fine-tune for maximum efficiency</span>

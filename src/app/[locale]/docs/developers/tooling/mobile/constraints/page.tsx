@@ -1,8 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/mobile/constraints")
 
 export default async function ConstraintsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

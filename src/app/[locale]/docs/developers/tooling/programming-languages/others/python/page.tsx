@@ -1,7 +1,9 @@
-"use client";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import React from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/programming-languages/others/python")
 
 const frameworks = [
   {
@@ -12,11 +14,7 @@ const frameworks = [
   },
   {
     title: "AppKit Python",
-    content: (
-      <>
-        Use <Link href="/docs/developers/tooling/frameworks/appkit" className="text-cyan-400 hover:underline">AppKit</Link> from Python for direct JVM-based blockchain access.
-      </>
-    ),
+    content: "Use AppKit from Python for direct JVM-based blockchain access.",
     url: "https://github.com/ergoplatform/ergo-appkit/wiki/Using-Appkit-from-Python",
     external: true,
   },

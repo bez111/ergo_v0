@@ -1,8 +1,9 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
-import { Globe, Mail, Zap, Info, BookOpen, ExternalLink, Shield, ArrowRight, ChevronRight } from "lucide-react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Mail, Zap, Info, BookOpen, Shield, ArrowRight, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/applications/email-client")
 
 export default function EmailClientPage() {
   return (

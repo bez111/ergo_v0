@@ -1,8 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft, Shield, Database, Link as LinkIcon, GitBranch } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/popow")
 
 export default function PoPowPage() {
   return (
@@ -97,21 +99,21 @@ export default function PoPowPage() {
 
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">1. Interlink Vectors</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">1. Interlink Vectors</h3>
               <p className="text-gray-300">
                 are generated and updated as new blocks are mined. These vectors provide references to important block headers at different difficulty levels, allowing clients to quickly identify and verify the most relevant parts of the blockchain.
               </p>
             </div>
 
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">2. NiPoPoW Proofs</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">2. NiPoPoW Proofs</h3>
               <p className="text-gray-300">
                 are constructed using the interlink vectors and the chain of block headers. These proofs include a carefully selected subset of block headers that represent the chain's cumulative work, along with the interlink references needed to verify the chain's integrity.
               </p>
             </div>
 
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">3. Merkle Trees</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">3. Merkle Trees</h3>
               <p className="text-gray-300">
                 are used to create cryptographic proofs that verify the inclusion of specific data elements, such as block headers or interlink references, in the PoPow proof. These Merkle proofs are included in the NiPoPoW proof, providing clients with a compact and secure way to verify the blockchain.
               </p>
@@ -131,35 +133,35 @@ export default function PoPowPage() {
 
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-orange-400 mb-2">1. Collect Block Headers</h4>
+              <h3 className="font-semibold text-orange-400 mb-2">1. Collect Block Headers</h3>
               <p className="text-gray-300">
                 A set of block headers is selected from the blockchain, representing different points in the chain with varying difficulty levels. These headers are chosen based on the work they represent and their relevance to the chain's integrity.
               </p>
             </div>
 
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-orange-400 mb-2">2. Build the Interlink Vector</h4>
+              <h3 className="font-semibold text-orange-400 mb-2">2. Build the Interlink Vector</h3>
               <p className="text-gray-300">
                 The interlink vector is constructed by referencing the selected block headers. Each element in the vector points to a block header with a specific difficulty level, ensuring that the proof covers the entire chain.
               </p>
             </div>
 
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-orange-400 mb-2">3. Generate Merkle Proofs</h4>
+              <h3 className="font-semibold text-orange-400 mb-2">3. Generate Merkle Proofs</h3>
               <p className="text-gray-300">
                 Merkle proofs are generated for the selected block headers and interlink references. These proofs ensure that the data elements included in the proof are valid and can be verified by the client.
               </p>
             </div>
 
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-orange-400 mb-2">4. Assemble the NiPoPoW Proof</h4>
+              <h3 className="font-semibold text-orange-400 mb-2">4. Assemble the NiPoPoW Proof</h3>
               <p className="text-gray-300">
                 The block headers, interlink vector, and Merkle proofs are assembled into a NiPoPoW proof. This proof is then sent to the client, who can use it to verify the blockchain's integrity.
               </p>
             </div>
 
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-orange-400 mb-2">5. Verification by the Client</h4>
+              <h3 className="font-semibold text-orange-400 mb-2">5. Verification by the Client</h3>
               <p className="text-gray-300">
                 The client verifies the NiPoPoW proof by checking the Merkle proofs and ensuring that the interlink vector correctly references the block headers. If the proof is valid, the client can trust that the blockchain follows the longest chain rule.
               </p>

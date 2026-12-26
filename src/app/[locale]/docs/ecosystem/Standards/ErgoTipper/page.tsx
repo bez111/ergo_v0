@@ -1,6 +1,8 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+
+export const metadata = docsMetadata("/docs/ecosystem/Standards/ErgoTipper")
 
 export default function ErgoTipperPage() {
   return (
@@ -92,7 +94,6 @@ export default function ErgoTipperPage() {
 
       <h3 className="text-lg font-bold text-cyan-200 mt-4 mb-2">Discord</h3>
       <p className="text-gray-300 mb-4">Simply DM the bot <b>Ergo Tipper Bot[BETA]#0902</b> on Discord and a menu will appear when you type <code>/</code></p>
-      {/* <img src="/screenshot_2022-01-19_at_10.11.07.png" alt="Discord menu screenshot" className="rounded-lg border border-cyan-700 mb-4" /> */}
 
       <h3 className="text-lg font-bold text-cyan-200 mt-4 mb-2">Twitter</h3>
       <p className="text-gray-300 mb-4">Please note the bot on Twitter has a ~10min delay in responding.<br/>

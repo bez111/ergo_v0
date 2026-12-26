@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities, react/no-children-prop */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/composing/wallet-interaction/fees")
 
 export default function FeesPage() {
   return (
@@ -46,7 +46,7 @@ export default function FeesPage() {
           </p>
           
           <div className="mt-4 p-4 bg-yellow-900/30 border border-yellow-600/30 rounded-lg">
-            <h4 className="text-sm font-semibold text-yellow-300 mb-2">Dust</h4>
+            <h3 className="text-sm font-semibold text-yellow-300 mb-2">Dust</h3>
             <p className="text-sm text-gray-400">
               To clarify, the Dust-prevention Fee is not an actual fee that users must pay to others (e.g., miners). Instead, it serves as a security measure for the box. If users avoid creating new boxes, the Dust-prevention Fee can be reused by transferring the same amount into a newly created single box. If the new box remains under your control, you can be assured that there will be no loss of funds.
             </p>
@@ -69,7 +69,7 @@ mempoolSorting = "random"`}
           </p>
           
           <div className="mt-4 p-4 bg-orange-900/30 border border-orange-600/30 rounded-lg">
-            <h4 className="text-sm font-semibold text-orange-300 mb-2">Special Considerations</h4>
+            <h3 className="text-sm font-semibold text-orange-300 mb-2">Special Considerations</h3>
             <p className="text-sm text-gray-400">
               Although the minimal fee is a standard, miners can select transactions based on their economic incentives. This means transactions offering higher fees per byte or per execution unit are typically prioritized. However, miners may also choose to include their transactions above others when <Link href="/technology/storage-rent" className="text-orange-400 hover:underline">collecting storage rent</Link>.
             </p>
@@ -115,7 +115,7 @@ def feeProposition(delta: Int = 720): ErgoTree = {
   </CodeBlock>
           
           <div className="mt-4 p-4 bg-purple-900/30 border border-purple-600/30 rounded-lg">
-            <h4 className="text-sm font-semibold text-purple-300 mb-2">Why is it like this?</h4>
+            <h3 className="text-sm font-semibold text-purple-300 mb-2">Why is it like this?</h3>
             <p className="text-sm text-gray-400">
               <em>Ergo's design philosophy emphasizes explicitness in its transactional model. This includes aspects such as emission, which is handled via a contract, and transaction fees. This approach simplifies the transactional model where possible.</em>
             </p>

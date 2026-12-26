@@ -1,9 +1,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/other-signatures/distributed")
 
 export default function DistributedSignaturesPage() {
   return (
@@ -387,7 +389,7 @@ export default function DistributedSignaturesPage() {
         </p>
 
         <div className="bg-neutral-800/30 border border-neutral-700/50 rounded-xl p-6 mb-8">
-          <h3 className="text-2xl font-bold mb-4 text-white">Key Improvements</h3>
+          <h2 className="text-2xl font-bold mb-4 text-white">Key Improvements</h2>
           <ul className="list-disc list-inside space-y-2 text-gray-300">
             <li><strong>Position-Aware Hints:</strong> All hints are now tied to specific positions within the sigma tree</li>
             <li><strong>Input-Specific Binding:</strong> Hints are tied to specific transaction inputs</li>
@@ -397,7 +399,7 @@ export default function DistributedSignaturesPage() {
         </div>
 
         <div className="bg-neutral-800/30 border border-neutral-700/50 rounded-xl p-6">
-          <h3 className="text-2xl font-bold mb-4 text-white">Resources</h3>
+          <h2 className="text-2xl font-bold mb-4 text-white">Resources</h2>
           <ul className="list-disc list-inside space-y-2 text-gray-300">
             <li><a href="https://github.com/ergoplatform/eips/pull/8" className="text-orange-400 hover:text-orange-300 underline">EIP-11 on distributed signatures</a></li>
           </ul>

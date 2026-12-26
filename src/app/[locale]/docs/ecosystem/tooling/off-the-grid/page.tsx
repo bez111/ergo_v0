@@ -1,66 +1,25 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ExternalLink,
-  Info,
-  Zap,
   CheckCircle,
   TrendingUp,
   Shield,
-  Users,
-  Gavel,
-  AlertTriangle,
   Target,
-  Layers,
-  Calculator,
-  ArrowUpDown,
   ChevronRight,
   Brain,
   GitBranch,
-  Globe,
-  Banknote,
-  Cpu,
-  Settings,
-  Gift,
-  FileText,
   Code,
-  Play,
   BookOpen,
-  Coins,
-  Lock,
-  Award,
-  Clock,
-  Flame,
-  History,
   DollarSign,
-  BarChart3,
-  PieChart,
-  TrendingDown,
-  Activity,
-  Hammer,
-  Timer,
-  ShoppingCart,
-  Users2,
-  RefreshCw,
-  Shuffle,
-  RotateCcw,
-  FlipHorizontal,
-  Ticket,
-  Star,
-  Crown,
-  Trophy,
   Grid3X3,
   Bot,
   Network,
-  ArrowLeftRight,
-  Smartphone,
-  Wifi,
-  WifiOff
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/off-the-grid")
 
 export default function OffTheGridPage() {
   return (
@@ -212,11 +171,11 @@ export default function OffTheGridPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-blue-400 mb-2">Traditional Grid Trading</h4>
+            <h3 className="font-bold text-blue-400 mb-2">Traditional Grid Trading</h3>
             <p className="text-gray-300 text-sm">Centralized exchanges with limited transparency and control</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-blue-400 mb-2">Decentralized Grid Trading</h4>
+            <h3 className="font-bold text-blue-400 mb-2">Decentralized Grid Trading</h3>
             <p className="text-gray-300 text-sm">Transparent, automated grid trading on blockchain with full control</p>
           </div>
         </div>

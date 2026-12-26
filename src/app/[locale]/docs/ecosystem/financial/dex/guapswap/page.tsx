@@ -1,28 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Zap, 
-  Shield, 
-  Users, 
-  Target, 
-  Globe, 
-  Code, 
-  TrendingUp, 
-  ExternalLink, 
-  Mail, 
-  Building2, 
-  ArrowRight, 
-  CheckCircle, 
-  XCircle,
-  ChevronRight,
-  GitBranch,
-  Coins,
-  Cpu
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Zap, Shield, Users, Code, CheckCircle, XCircle, ChevronRight, GitBranch, Cpu } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/guapswap")
 
 export default function GuapSwapPage() {
   return (

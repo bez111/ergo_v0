@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check, GitBranch } from "lucide-react";
+import { ArrowLeft,GitBranch } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "text" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/wallet-interaction/merkle-tree")
 
 export default function MerkleTreePage() {
   return (
@@ -91,7 +59,7 @@ export default function MerkleTreePage() {
           </li>
         </ul>
 
-        <CodeBlock>{`hash(0 || pos || data)`}</CodeBlock>
+        <CodeBlock className="mb-6 border border-neutral-700" language="text">{`hash(0 || pos || data)`}</CodeBlock>
 
         <div className="text-gray-300 mb-6 max-w-2xl">
           where <code className="bg-neutral-800 px-1 rounded">pos</code> is the position of the transaction in the block, and <code className="bg-neutral-800 px-1 rounded">data</code> is the 64-byte data block. A prefix of <code className="bg-neutral-800 px-1 rounded">0</code> is used for domain separation.
@@ -102,7 +70,7 @@ export default function MerkleTreePage() {
           <li><strong>Node Construction:</strong> Internal nodes in the Merkle Tree are constructed by hashing the concatenation of their child nodes:</li>
         </ul>
 
-        <CodeBlock>{`hash(1 || left_child || right_child)`}</CodeBlock>
+        <CodeBlock className="mb-6 border border-neutral-700" language="text">{`hash(1 || left_child || right_child)`}</CodeBlock>
 
         <div className="text-gray-300 mb-6 max-w-2xl">
           where <code className="bg-neutral-800 px-1 rounded">1</code> is a prefix added for domain separation. If both children are empty, the node is considered empty (<code className="bg-neutral-800 px-1 rounded">null</code>).

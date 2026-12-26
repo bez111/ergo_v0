@@ -1,10 +1,10 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft, ListChecks, Code, Shield, Eye, Zap, Database, GitBranch } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { CodeBlock } from "@/components/ui";
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs")
 
 export default function MerkleBatchProofsPage() {
   return (
@@ -13,7 +13,7 @@ export default function MerkleBatchProofsPage() {
         {/* HERO Section */}
         <section className="mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-xl flex items-center justify-center">
               <ListChecks className="w-8 h-8 text-blue-400" />
             </div>
             <div>
@@ -152,7 +152,7 @@ export default function MerkleBatchProofsPage() {
             Merkle Batch Proofs are a powerful tool for efficiently verifying the inclusion of multiple data elements within a Merkle tree. In the Ergo ecosystem, they are utilized in various contexts, such as Proof-of-Proof-of-Work (PoPow) protocols, efficient state verification, and more.
           </p>
           <p className="text-gray-300 mb-6">
-            For detailed guides on how to use Merkle Batch Proofs in Ergo, including code examples and step-by-step instructions, please refer to the dedicated page: <a href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs/implementation" className="text-blue-400 hover:text-blue-300 underline">How to Use Merkle Batch Proofs in Ergo</a>.
+            For detailed guides on how to use Merkle Batch Proofs in Ergo, including code examples and step-by-step instructions, please refer to the dedicated page: <Link href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs/implementation" className="text-blue-400 hover:text-blue-300 underline">How to Use Merkle Batch Proofs in Ergo</Link>.
           </p>
         </section>
 
@@ -163,7 +163,7 @@ export default function MerkleBatchProofsPage() {
             Testing Merkle Batch Proofs
           </h2>
           <p className="text-gray-300 mb-6">
-            Testing Merkle Batch Proofs is crucial to ensure the correctness and reliability of their implementation. The following section provides an overview of testing Merkle Batch Proofs, with examples in both Rust and Scala. For detailed test cases and code samples, refer to the dedicated page: <a href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs/testing" className="text-blue-400 hover:text-blue-300 underline">Merkle Batch Proof Testing</a>.
+            Testing Merkle Batch Proofs is crucial to ensure the correctness and reliability of their implementation. The following section provides an overview of testing Merkle Batch Proofs, with examples in both Rust and Scala. For detailed test cases and code samples, refer to the dedicated page: <Link href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs/testing" className="text-blue-400 hover:text-blue-300 underline">Merkle Batch Proof Testing</Link>.
           </p>
         </section>
 
@@ -201,10 +201,10 @@ export default function MerkleBatchProofsPage() {
             <div className="bg-neutral-900/50 rounded-lg p-4">
               <h3 className="text-lg font-bold mb-3 text-cyan-400">Related Documentation</h3>
               <ul className="text-gray-300 space-y-2">
-                <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle Trees Overview</a></li>
-                <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Core Merkle Tree</a></li>
-                <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree/extension-block" className="text-blue-400 hover:text-blue-300 underline">Extension Block Merkle</a></li>
-                <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs" className="text-blue-400 hover:text-blue-300 underline">Lightweight Client Proofs</a></li>
+                <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle Trees Overview</Link></li>
+                <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Core Merkle Tree</Link></li>
+                <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree/extension-block" className="text-blue-400 hover:text-blue-300 underline">Extension Block Merkle</Link></li>
+                <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs" className="text-blue-400 hover:text-blue-300 underline">Lightweight Client Proofs</Link></li>
               </ul>
             </div>
           </div>

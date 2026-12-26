@@ -1,19 +1,23 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  ChevronRight, Wallet, Database, FileText, Shield, 
-  Settings, Code, Lock, Server, ExternalLink, GitBranch
-} from "lucide-react";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+  ChevronRight,
+  Wallet,
+  Database,
+  FileText,
+  Shield,
+  Settings,
+  Code,
+  Lock,
+  Server,
+  ExternalLink,
+  GitBranch,
+} from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration")
 
 export default function NodeConfigurationPage() {
   return (
@@ -62,7 +66,7 @@ export default function NodeConfigurationPage() {
                   <div className="absolute top-0 right-0 w-16 h-16 bg-green-500/5 rounded-full -translate-y-8 translate-x-8 group-hover:scale-150 transition-transform duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="bg-green-500/20 text-green-400 w-8 h-8 rounded-lg flex items-center justify-center group-hover:bg-green-500/30 transition-colors">
+                      <div className="bg-green-500/20 text-green-400 w-8 h-8 shrink-0 rounded-lg flex items-center justify-center group-hover:bg-green-500/30 transition-colors">
                         <Database className="w-4 h-4" />
                       </div>
                       <h3 className="text-lg font-bold text-white group-hover:text-green-400 transition-colors">
@@ -85,7 +89,7 @@ export default function NodeConfigurationPage() {
                   <div className="absolute top-0 right-0 w-16 h-16 bg-cyan-500/5 rounded-full -translate-y-8 translate-x-8 group-hover:scale-150 transition-transform duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="bg-cyan-500/20 text-cyan-400 w-8 h-8 rounded-lg flex items-center justify-center group-hover:bg-cyan-500/30 transition-colors">
+                      <div className="bg-cyan-500/20 text-cyan-400 w-8 h-8 shrink-0 rounded-lg flex items-center justify-center group-hover:bg-cyan-500/30 transition-colors">
                         <Lock className="w-4 h-4" />
                       </div>
                       <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
@@ -108,7 +112,7 @@ export default function NodeConfigurationPage() {
                   <div className="absolute top-0 right-0 w-16 h-16 bg-orange-500/5 rounded-full -translate-y-8 translate-x-8 group-hover:scale-150 transition-transform duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="bg-orange-500/20 text-orange-400 w-8 h-8 rounded-lg flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                      <div className="bg-orange-500/20 text-orange-400 w-8 h-8 shrink-0 rounded-lg flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                         <Settings className="w-4 h-4" />
                       </div>
                       <h3 className="text-lg font-bold text-white group-hover:text-orange-400 transition-colors">
@@ -413,7 +417,7 @@ export default function NodeConfigurationPage() {
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                   <Database className="w-5 h-5 text-purple-400" /> Top Endpoints
                 </h3>
-                <div className="overflow-x-auto">
+                <div tabIndex={0} className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-neutral-700">
@@ -464,7 +468,7 @@ export default function NodeConfigurationPage() {
                   href="https://github.com/ergoplatform/ergo/blob/master/src/main/resources/api/openapi.yaml"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-6 py-3 bg-green-500 rounded-xl font-semibold text-white hover:bg-green-600 transition-transform hover:scale-105"
+                  className="inline-flex items-center px-6 py-3 bg-green-500 rounded-xl font-semibold text-black hover:bg-green-600 transition-transform hover:scale-105"
                 >
                   <FileText className="w-5 h-5 mr-2" /> Download Spec
                 </a>
@@ -584,7 +588,7 @@ export default function NodeConfigurationPage() {
                   <div className="absolute top-0 right-0 w-20 h-20 bg-purple-500/5 rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-500"></div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="bg-purple-500/20 text-purple-400 w-10 h-10 rounded-xl flex items-center justify-center group-hover:bg-purple-500/30 transition-colors">
+                      <div className="bg-purple-500/20 text-purple-400 w-10 h-10 shrink-0 rounded-xl flex items-center justify-center group-hover:bg-purple-500/30 transition-colors">
                         <Shield className="w-5 h-5" />
                       </div>
                       <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
@@ -632,7 +636,7 @@ export default function NodeConfigurationPage() {
               href="https://docs.ergoplatform.com/api/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600"
+              className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700"
             >
               <Code className="w-5 h-5 mr-2" /> API Reference
             </a>
@@ -640,7 +644,7 @@ export default function NodeConfigurationPage() {
               href="https://www.torproject.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 bg-purple-500 rounded-xl font-semibold text-white hover:bg-purple-600"
+              className="inline-flex items-center px-6 py-3 bg-purple-600 rounded-xl font-semibold text-white hover:bg-purple-700"
             >
               <Shield className="w-5 h-5 mr-2" /> Tor Project
             </a>
@@ -657,19 +661,19 @@ export default function NodeConfigurationPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-orange-300 mb-2">1. Basic Setup</h4>
+              <h3 className="font-bold text-orange-300 mb-2">1. Basic Setup</h3>
               <p className="text-gray-300 text-sm">Download and install Ergo node, then configure basic settings for your network type.</p>
             </div>
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-300 mb-2">2. Wallet Configuration</h4>
+              <h3 className="font-bold text-cyan-300 mb-2">2. Wallet Configuration</h3>
               <p className="text-gray-300 text-sm">Set up your node wallet for transaction signing and external integrations.</p>
             </div>
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-blue-300 mb-2">3. API Setup</h4>
+              <h3 className="font-bold text-blue-300 mb-2">3. API Setup</h3>
               <p className="text-gray-300 text-sm">Configure REST API endpoints and enable Swagger documentation.</p>
             </div>
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-purple-300 mb-2">4. Privacy (Optional)</h4>
+              <h3 className="font-bold text-purple-300 mb-2">4. Privacy (Optional)</h3>
               <p className="text-gray-300 text-sm">Integrate Tor for enhanced privacy and anonymous network connections.</p>
             </div>
           </div>

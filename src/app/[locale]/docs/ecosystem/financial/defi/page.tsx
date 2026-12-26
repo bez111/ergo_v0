@@ -1,11 +1,12 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React, { type JSX } from "react";
-import { CheckCircle, Zap, TrendingUp, Info, Coins, Layers, Gift, ExternalLink } from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { type JSX } from "react";
+import { CheckCircle,Zap,TrendingUp,Info,Coins,Layers,Gift,ExternalLink } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { Accordion,AccordionItem,AccordionTrigger,AccordionContent } from "@/components/ui/accordion";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi")
 
 const defiList: Array<{
   name: string;
@@ -201,7 +202,7 @@ export default function DeFiPage() {
       </div>
       {/* Sectors Accordion */}
       <Accordion type="single" collapsible className="mb-12">
-        {categories.map((cat, idx) => (
+        {categories.map((cat) => (
           <AccordionItem key={cat.key} value={cat.key}>
             <AccordionTrigger>
               <span className="flex items-center gap-2">{cat.icon} {cat.label}</span>
@@ -319,18 +320,18 @@ export default function DeFiPage() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                         >
-                          More
+                          More<span className="sr-only">: {item.name}</span>
                         </a>
                       ) : (
                         <Link
                           href={moreLink}
                           className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                         >
-                          More
+                          More<span className="sr-only">: {item.name}</span>
                         </Link>
                       )
                     ) : (
-                      <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                      <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                         More
                       </span>
                     )}
@@ -345,7 +346,7 @@ export default function DeFiPage() {
                         Visit <ExternalLink className="w-4 h-4 ml-1" />
                       </a>
                     ) : (
-                      <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                      <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                         Visit <ExternalLink className="w-4 h-4 ml-1" />
                       </span>
                     )}
@@ -370,9 +371,9 @@ export default function DeFiPage() {
                     href="/docs/ecosystem/financial/defi/ico"
                     className="inline-flex items-center text-pink-400 font-semibold text-base hover:text-pink-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: Initial Coin Offerings (ICO)</span>
                   </Link>
-                  <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                  <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </span>
                 </div>
@@ -422,7 +423,7 @@ export default function DeFiPage() {
                     href="/docs/ecosystem/financial/defi/revenue-sharing"
                     className="inline-flex items-center text-yellow-400 font-semibold text-base hover:text-yellow-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: Ergo Profit-Sharing DApp</span>
                   </Link>
                   {/* Visit button */}
                   <a
@@ -451,9 +452,9 @@ export default function DeFiPage() {
                     href="/docs/ecosystem/financial/defi/buyback-guarantees"
                     className="inline-flex items-center text-yellow-400 font-semibold text-base hover:text-yellow-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: Buy Back Guarantees</span>
                   </Link>
-                  <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                  <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </span>
                 </div>
@@ -474,9 +475,9 @@ export default function DeFiPage() {
                     href="/docs/ecosystem/financial/defi/insurance"
                     className="inline-flex items-center text-yellow-400 font-semibold text-base hover:text-yellow-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: Insurance</span>
                   </Link>
-                  <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                  <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </span>
                 </div>
@@ -523,9 +524,9 @@ export default function DeFiPage() {
                     href="/docs/ecosystem/financial/defi/index-coins"
                     className="inline-flex items-center text-pink-400 font-semibold text-base hover:text-pink-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: Index Coins</span>
                   </Link>
-                  <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                  <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </span>
                 </div>
@@ -546,9 +547,9 @@ export default function DeFiPage() {
                     href="/docs/ecosystem/financial/defi/pow-tokens"
                     className="inline-flex items-center text-pink-400 font-semibold text-base hover:text-pink-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: Proof-of-Work Backed Tokens</span>
                   </Link>
-                  <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                  <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </span>
                 </div>
@@ -569,9 +570,9 @@ export default function DeFiPage() {
                     href="/docs/ecosystem/financial/defi/bonding-curve"
                     className="inline-flex items-center text-pink-400 font-semibold text-base hover:text-pink-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: Bonding Curves</span>
                   </Link>
-                  <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                  <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </span>
                 </div>

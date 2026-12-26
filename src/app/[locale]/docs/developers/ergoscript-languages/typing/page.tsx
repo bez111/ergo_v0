@@ -1,10 +1,10 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, FileType } from "lucide-react";
+import { ArrowLeft,FileType } from "lucide-react";
 import 'katex/dist/katex.min.css';
-import { InlineMath, BlockMath } from 'react-katex';
+import { InlineMath,BlockMath } from "@/components/math";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/typing", { description: "ErgoTree is a strictly typed language: every term must have a type to be well formed and evaluated." })
 
 export default function TypingPage() {
   return (
@@ -70,47 +70,47 @@ export default function TypingPage() {
           
           <div className="max-w-4xl mx-auto space-y-4">
             {/* Const Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{}{\Gamma \vdash C(\_, T)~:~T}~\text{(Const)}" />
             </div>
 
             {/* Var Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{}{\Gamma,x~:~T \vdash x~:~T}~\text{(Var)}" />
             </div>
 
             {/* Prim Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{\overline{\Gamma \vdash e_i:~T_i}~~ptype(\delta, \overline{T_i}) :~(T_1,\dots,T_n) \to T}{\Gamma \vdash \delta\langle\overline{e_i}\rangle:~T}~\text{(Prim)}" />
             </div>
 
             {/* Tuple Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{\Gamma \vdash e_1 :~T_1~~\dots~~\Gamma \vdash e_n :~T_n}{\Gamma \vdash (e_1,\dots,e_n)~:~(T_1,\dots,T_n)}~\text{(Tuple)}" />
             </div>
 
             {/* MethodCall Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{\Gamma \vdash e~:~I,~e_i:~T_i~~mtype(m, I, \overline{T_i})~:~(I, T_1,\dots,T_n) \to T}{\Gamma \vdash e.m\langle\overline{e_i}\rangle:~T }~\text{(MethodCall)}" />
             </div>
 
             {/* FuncExpr Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{\Gamma,\overline{x_i:~T_i} \vdash e~:~T}{\Gamma \vdash \lambda(\overline{x_i:T_i}).e~:~(T_0,\dots,T_n) \to T}~\text{(FuncExpr)}" />
             </div>
 
             {/* Apply Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{\Gamma \vdash e_f:~(T_1,\dots,T_n) \to T~~~\overline{\Gamma \vdash e_i:~T_i} }{ \Gamma \vdash e_f\langle\overline{e_i}\rangle~:~T }~\text{(Apply)}" />
             </div>
 
             {/* If Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{\Gamma \vdash e_{cond}:~\mathrm{Boolean}~~\Gamma \vdash e_1:~T~~\Gamma \vdash e_2 :~T }{\Gamma \vdash \text{if}~(e_{cond})~e_1~\text{else}~e_2~:~T }~\mathrm{(If)}" />
             </div>
 
             {/* BlockExpr Rule */}
-            <div className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900/50 rounded-lg p-3 overflow-x-auto">
               <BlockMath math="\frac{\Gamma \vdash e_1 :~T_1~\wedge~\forall k\in\{2,\dots,n\}~\Gamma,x_1:~T_1,\dots,x_{k-1}:~T_{k-1} \vdash e_k:~T_k~\wedge~\Gamma,x_1:~T_1,\dots,x_n:~T_n \vdash e:~T}{ \Gamma \vdash \{ \overline{\text{val}~x_i = e_i;}~e\}~:~T}~\text{(BlockExpr)}" />
             </div>
           </div>

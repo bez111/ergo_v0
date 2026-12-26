@@ -1,20 +1,10 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  Code, 
-  Server, 
-  ExternalLink, 
-  ChevronRight,
-  Globe,
-  Database,
-  Package,
-  Zap,
-  Info
-} from "lucide-react";
+import { Code, Server, ExternalLink, ChevronRight, Zap, Info } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/api")
 
 export default function APIPage() {
   return (
@@ -74,7 +64,7 @@ export default function APIPage() {
                   transaction submission, wallet management, and more. It offers a wide range of endpoints to interact with the Ergo network programmatically.
                 </p>
               </div>
-              <a
+              <a aria-label="Node API"
                 href="https://git.io/fjqwb"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -95,7 +85,7 @@ export default function APIPage() {
                   transactions, addresses, and other relevant data. It provides a user-friendly interface to access blockchain data and monitor network activity.
                 </p>
               </div>
-              <a
+              <a aria-label="Explorer API v1"
                 href="https://api.ergoplatform.com/api/v1/docs/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -115,7 +105,7 @@ export default function APIPage() {
                   The Ergo.Watch API provides access to various data and metrics related to the Ergo blockchain.
                 </p>
               </div>
-              <a
+              <a aria-label="Ergo.Watch API"
                 href="https://api.ergo.watch/docs"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -135,7 +125,7 @@ export default function APIPage() {
                   The TokenJay API enables developers to interact with Ergo tokens and assets.
                 </p>
               </div>
-              <a
+              <a aria-label="TokenJay API"
                 href="https://api.tokenjay.app"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -156,7 +146,7 @@ export default function APIPage() {
                   price tracking, liquidity mining (LM), history, and more.
                 </p>
               </div>
-              <a
+              <a aria-label="Spectrum API"
                 href="https://api.spectrum.fi/v1/docs/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -177,7 +167,7 @@ export default function APIPage() {
                   collection information, retrieving sales data, obtaining metrics, and utilizing the headless dApp functionality.
                 </p>
               </div>
-              <a
+              <a aria-label="SkyHarbor API"
                 href="https://docs.skyharbor.io"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -197,7 +187,7 @@ export default function APIPage() {
                   Ergopad provides an API for staking on the Ergopad platform.
                 </p>
               </div>
-              <a
+              <a aria-label="Ergopad API"
                 href="https://api.ergopad.io/staking/ergopad/status/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -223,7 +213,7 @@ export default function APIPage() {
           </p>
           <Link
             href="/docs/developers/infrastructure/api/how-to"
-            className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-white hover:bg-orange-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105"
           >
             <Code className="w-5 h-5 mr-2" /> API How-To Guide
           </Link>

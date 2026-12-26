@@ -1,14 +1,14 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import { 
-  Coins, 
-  TrendingUp, 
-  Server, 
-  Layers, 
-  Settings, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Coins,
+  TrendingUp,
+  Server,
+  Layers,
+  Settings,
   ExternalLink,
-  CheckCircle, 
+  CheckCircle,
   DollarSign,
   ArrowUpRight,
   Zap,
@@ -16,9 +16,11 @@ import {
   GitBranch,
   Clock,
   Users,
-  ChevronRight
+  ChevronRight,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/Revenue")
 
 export default function RevenuePage() {
   return (
@@ -138,7 +140,7 @@ export default function RevenuePage() {
         
         <div className="grid md:grid-cols-2 gap-4 mb-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-semibold text-cyan-400 mb-2">State Channels</h4>
+            <h3 className="font-semibold text-cyan-400 mb-2">State Channels</h3>
             <p className="text-gray-300 text-sm mb-2">High-throughput off-chain transaction processing</p>
             <ul className="space-y-1 text-gray-400 text-xs">
               <li>• Fast off-chain execution with on-chain settlement</li>
@@ -147,7 +149,7 @@ export default function RevenuePage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-semibold text-cyan-400 mb-2">Sidechains</h4>
+            <h3 className="font-semibold text-cyan-400 mb-2">Sidechains</h3>
             <p className="text-gray-300 text-sm mb-2">Specialized blockchain networks for specific use cases</p>
             <ul className="space-y-1 text-gray-400 text-xs">
               <li>• Application-specific optimizations</li>
@@ -158,7 +160,7 @@ export default function RevenuePage() {
         </div>
 
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-semibold text-cyan-400 mb-2">Sigma Chains Integration</h4>
+          <h3 className="font-semibold text-cyan-400 mb-2">Sigma Chains Integration</h3>
           <p className="text-gray-300 text-sm">
             Leverage Sigma Chain expertise to provide robust L2 infrastructure, supporting various sidechain constructions and earning diverse revenue streams.
           </p>
@@ -195,22 +197,22 @@ export default function RevenuePage() {
         <div className="space-y-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
-              <h4 className="font-semibold text-orange-400">Merged-Mined Sidechains</h4>
+              <div className="w-8 h-8 shrink-0 bg-orange-500 text-black rounded-full flex items-center justify-center font-bold text-sm">1</div>
+              <h3 className="font-semibold text-orange-400">Merged-Mined Sidechains</h3>
             </div>
             <p className="text-gray-300 text-sm">Secure multiple chains simultaneously using existing mining infrastructure</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
-              <h4 className="font-semibold text-blue-400">Double Merged-Mined Sidechains</h4>
+              <div className="w-8 h-8 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
+              <h3 className="font-semibold text-blue-400">Double Merged-Mined Sidechains</h3>
             </div>
             <p className="text-gray-300 text-sm">Enhanced security model with dual mining commitments</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
-              <h4 className="font-semibold text-green-400">Dedicated Algorithm Sidechains</h4>
+              <div className="w-8 h-8 shrink-0 bg-green-500 text-black rounded-full flex items-center justify-center font-bold text-sm">3</div>
+              <h3 className="font-semibold text-green-400">Dedicated Algorithm Sidechains</h3>
             </div>
             <p className="text-gray-300 text-sm">Specialized mining algorithms for specific use cases and applications</p>
           </div>
@@ -227,7 +229,7 @@ export default function RevenuePage() {
         </p>
         
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-semibold text-yellow-400 mb-2">Adaptive Governance</h4>
+          <h3 className="font-semibold text-yellow-400 mb-2">Adaptive Governance</h3>
           <p className="text-gray-300 text-sm mb-3">
             Community-driven decisions on emission policy based on network conditions and revenue stream adoption.
           </p>
@@ -244,17 +246,17 @@ export default function RevenuePage() {
         <div className="grid md:grid-cols-3 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-3 text-center">
             <Zap className="w-6 h-6 text-yellow-400 mx-auto mb-2" />
-            <h5 className="font-semibold text-yellow-400 text-sm">Soft Forks</h5>
+            <h4 className="font-semibold text-yellow-400 text-sm">Soft Forks</h4>
             <p className="text-gray-300 text-xs">Non-disruptive policy updates</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-3 text-center">
             <Users className="w-6 h-6 text-blue-400 mx-auto mb-2" />
-            <h5 className="font-semibold text-blue-400 text-sm">Community Voting</h5>
+            <h4 className="font-semibold text-blue-400 text-sm">Community Voting</h4>
             <p className="text-gray-300 text-xs">Democratic decision making</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-3 text-center">
             <TrendingUp className="w-6 h-6 text-green-400 mx-auto mb-2" />
-            <h5 className="font-semibold text-green-400 text-sm">Smooth Transition</h5>
+            <h4 className="font-semibold text-green-400 text-sm">Smooth Transition</h4>
             <p className="text-gray-300 text-xs">Gradual revenue adoption</p>
           </div>
         </div>
@@ -273,21 +275,21 @@ export default function RevenuePage() {
           <div className="flex items-start gap-4 bg-neutral-800/30 rounded-lg p-4">
             <Server className="w-6 h-6 text-blue-400 mt-1" />
             <div>
-              <h4 className="font-semibold text-blue-400 mb-1">Infrastructure Services</h4>
+              <h3 className="font-semibold text-blue-400 mb-1">Infrastructure Services</h3>
               <p className="text-gray-300 text-sm">Oracle operations, data feeds, and decentralized services</p>
             </div>
           </div>
           <div className="flex items-start gap-4 bg-neutral-800/30 rounded-lg p-4">
             <Coins className="w-6 h-6 text-green-400 mt-1" />
             <div>
-              <h4 className="font-semibold text-green-400 mb-1">DeFi Protocol Rewards</h4>
+              <h3 className="font-semibold text-green-400 mb-1">DeFi Protocol Rewards</h3>
               <p className="text-gray-300 text-sm">Liquidity provision, yield farming, and protocol governance</p>
             </div>
           </div>
           <div className="flex items-start gap-4 bg-neutral-800/30 rounded-lg p-4">
             <GitBranch className="w-6 h-6 text-purple-400 mt-1" />
             <div>
-              <h4 className="font-semibold text-purple-400 mb-1">Cross-Chain Bridges</h4>
+              <h3 className="font-semibold text-purple-400 mb-1">Cross-Chain Bridges</h3>
               <p className="text-gray-300 text-sm">Validator roles in interoperability protocols</p>
             </div>
           </div>
@@ -297,7 +299,7 @@ export default function RevenuePage() {
       {/* Call to Action */}
       <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 border border-green-500/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 shrink-0 bg-green-500 rounded-full flex items-center justify-center">
             <CheckCircle className="w-6 h-6 text-white" />
           </div>
           <h3 className="text-xl font-bold text-white">Stay Informed</h3>

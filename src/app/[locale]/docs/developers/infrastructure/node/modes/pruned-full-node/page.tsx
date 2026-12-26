@@ -1,32 +1,30 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import { 
-  Server, 
-  Database, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
+import {
+  Server,
+  Database,
   Shield,
   CheckCircle,
   History,
-  Link as LinkIcon,
   HardDrive,
   Zap,
-  ArrowLeft,
   ExternalLink,
   BookOpen,
   Settings,
   ChevronRight,
-  Globe,
   Activity,
-  Cpu,
   Clock,
   Code,
   Download,
   FileText,
   AlertTriangle,
-  Info
+  Info,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/modes/pruned-full-node")
 
 /*
 ---
@@ -76,7 +74,7 @@ export default function PrunedFullNodePage() {
         <div className="flex flex-wrap gap-4">
           <Link 
             href="/docs/developers/infrastructure/node/modes"
-            className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
           >
             <ChevronRight className="w-5 h-5 mr-2" />
             Back to Node Modes
@@ -138,8 +136,7 @@ export default function PrunedFullNodePage() {
           </p>
           
           <div className="relative">
-            <button
-              onClick={() => navigator.clipboard.writeText(`ergo {
+            <CopyButton text={`ergo {
     node {
         mining = false
 
@@ -159,15 +156,8 @@ scorex {
     restApi {
         apiKeyHash = "324dcf027dd4a30a932c441f365a25e86b173defa4b8e58948253471b81b72cf"
     }
-}`)}
-              className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-              title="Copy code"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            </button>
-            <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+            <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
               <code>{`ergo {
     node {
         mining = false
@@ -479,16 +469,16 @@ scorex {
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
               <ul className="space-y-2 text-gray-300">
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/pruned-full-node/technical-details" 
+                  <Link href="/docs/developers/infrastructure/node/modes/pruned-full-node/technical-details" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Technical Implementation Details
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/technology/nipopows" 
+                  <Link href="/technology/nipopows" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     NiPoPoWS Documentation
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="https://github.com/ergoplatform/ergo/releases/tag/v5.0.13" 

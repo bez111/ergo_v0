@@ -1,10 +1,9 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import { 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
+import {
   Code,
-  ArrowLeft,
   ExternalLink,
   BookOpen,
   Settings,
@@ -16,17 +15,17 @@ import {
   Cpu,
   Workflow,
   Info,
-  AlertTriangle,
   CheckCircle,
-  Clock,
   HardDrive,
   Zap,
   Shield,
   GitBranch,
   Layers,
-  Server
+  Server,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/modes/pruned-full-node/technical-details")
 
 export default function PrunedFullNodeTechnicalDetailsPage() {
   return (
@@ -45,7 +44,7 @@ export default function PrunedFullNodeTechnicalDetailsPage() {
         <div className="flex flex-wrap gap-4">
           <Link 
             href="/docs/developers/infrastructure/node/modes/pruned-full-node"
-            className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
           >
             <ChevronRight className="w-5 h-5 mr-2" />
             Back to Pruned Full-Node
@@ -190,12 +189,12 @@ export default function PrunedFullNodeTechnicalDetailsPage() {
                 Bootstrapping with a UTXO set snapshot is enabled by setting 
                 <code className="text-blue-400"> ergo.node.utxoBootstrap = true</code> in the configuration.
               </p>
-              <a 
+              <Link 
                 href="/docs/developers/infrastructure/node/configuration"
                 className="text-blue-400 hover:text-blue-300 text-sm underline"
               >
                 View Configuration Details →
-              </a>
+              </Link>
             </div>
 
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
@@ -251,21 +250,13 @@ export default function PrunedFullNodeTechnicalDetailsPage() {
                 <h3 className="text-lg font-semibold text-white">4. On Header Reception</h3>
               </div>
               <div className="relative">
-                <button
-                  onClick={() => navigator.clipboard.writeText(`if(History.apply(header).isSuccess) {
+                <CopyButton text={`if(History.apply(header).isSuccess) {
     if(!(localScore == networkScore)) GOTO 1
     else GOTO 5
 } else {
     blacklist peer
-}`)}
-                  className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-                  title="Copy code"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </button>
-                <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+                <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
                   <code>{`if(History.apply(header).isSuccess) {
     if(!(localScore == networkScore)) GOTO 1
     else GOTO 5
@@ -290,18 +281,10 @@ export default function PrunedFullNodeTechnicalDetailsPage() {
                 <h3 className="text-lg font-semibold text-white">6. On UTXOSnapshotManifest Reception</h3>
               </div>
               <div className="relative">
-                <button
-                  onClick={() => navigator.clipboard.writeText(`UTXOSnapshotManifest.chunks.foreach { chunk =>
+                <CopyButton text={`UTXOSnapshotManifest.chunks.foreach { chunk =>
     request chunk from sender() //Or from random full node
-}`)}
-                  className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-                  title="Copy code"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </button>
-                <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+                <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
                   <code>{`UTXOSnapshotManifest.chunks.foreach { chunk =>
     request chunk from sender() //Or from random full node
 }`}</code>
@@ -315,22 +298,14 @@ export default function PrunedFullNodeTechnicalDetailsPage() {
                 <h3 className="text-lg font-semibold text-white">7. On UTXOSnapshotChunk Reception</h3>
               </div>
               <div className="relative">
-                <button
-                  onClick={() => navigator.clipboard.writeText(`State.applyChunk(UTXOSnapshotChunk) match {
+                <CopyButton text={`State.applyChunk(UTXOSnapshotChunk) match {
      case Success(Some(newMinimalState)) => GOTO 8
      case Success(None) => stay at 7
      //Request missed chunks periodically
      case Failure(e) => ???
      //Invalid hash or state
-}`)}
-                  className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-                  title="Copy code"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </button>
-                <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+                <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
                   <code>{`State.applyChunk(UTXOSnapshotChunk) match {
      case Success(Some(newMinimalState)) => GOTO 8
      case Success(None) => stay at 7
@@ -349,18 +324,10 @@ export default function PrunedFullNodeTechnicalDetailsPage() {
               </div>
               <p className="text-gray-300 text-sm mb-3">Request <code className="text-blue-400">BlockTransactions</code> starting from available State.</p>
               <div className="relative">
-                <button
-                  onClick={() => navigator.clipboard.writeText(`History.headersStartingFromId(State.headerId).foreach { header =>
+                <CopyButton text={`History.headersStartingFromId(State.headerId).foreach { header =>
     send message(GetBlockTransactionsForHeader(header)) to Random full node
-}`)}
-                  className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-                  title="Copy code"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </button>
-                <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+                <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
                   <code>{`History.headersStartingFromId(State.headerId).foreach { header =>
     send message(GetBlockTransactionsForHeader(header)) to Random full node
 }`}</code>
@@ -417,16 +384,16 @@ export default function PrunedFullNodeTechnicalDetailsPage() {
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
               <ul className="space-y-2 text-gray-300">
                 <li>
-                  <a href="/docs/developers/infrastructure/node/configuration" 
+                  <Link href="/docs/developers/infrastructure/node/configuration" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Node Configuration Guide
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/technology/nipopows" 
+                  <Link href="/technology/nipopows" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     NiPoPoWS Documentation
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="https://github.com/ergoplatform/ergo" 

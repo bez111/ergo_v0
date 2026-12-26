@@ -1,48 +1,29 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
-  Coins,
   Shield,
   Code,
   ExternalLink,
   ChevronRight,
   Lock,
   Cpu,
-  Database,
   CheckCircle,
-  Zap,
-  Users,
-  Globe,
-  GitBranch,
   Brain,
   Target,
-  TrendingUp,
-  AlertCircle,
   BookOpen,
   Clock,
-  Rocket,
-  Wallet,
-  DollarSign,
   Info,
-  ListChecks,
-  Handshake,
-  CreditCard,
-  Building2,
-  BarChart3,
-  Zap as ZapIcon,
-  CheckSquare,
-  AlertTriangle
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/multi-stage-protocols")
 
 export default function MultiStageProtocolsPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-4 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Info className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -202,10 +183,10 @@ export default function MultiStageProtocolsPage() {
           
           <div className="space-y-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Simple vs Multi-Stage Transactions</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Simple vs Multi-Stage Transactions</h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <h5 className="font-semibold text-green-400 mb-2">Simple Transaction</h5>
+                  <h4 className="font-semibold text-green-400 mb-2">Simple Transaction</h4>
                   <p className="text-gray-300 text-sm mb-2">Direct exchange between two parties</p>
                   <ul className="text-gray-400 text-xs space-y-1">
                     <li>• Single transfer</li>
@@ -214,7 +195,7 @@ export default function MultiStageProtocolsPage() {
                   </ul>
                 </div>
                 <div>
-                  <h5 className="font-semibold text-orange-400 mb-2">Multi-Stage Transaction</h5>
+                  <h4 className="font-semibold text-orange-400 mb-2">Multi-Stage Transaction</h4>
                   <p className="text-gray-300 text-sm mb-2">Complex process with multiple steps</p>
                   <ul className="text-gray-400 text-xs space-y-1">
                     <li>• Multiple linked transactions</li>
@@ -226,11 +207,11 @@ export default function MultiStageProtocolsPage() {
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Pin-Lock Contract Example</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Pin-Lock Contract Example</h3>
               <p className="text-gray-300 text-sm mb-3">
                 A classic illustration of a multi-stage transaction is the pin-lock contract, where multiple layers of validation or condition checks must be met before the final transaction can occur.
               </p>
-              <div className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
+              <div tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
 {`// Pin-lock contract stages
 1. Initial deposit with conditions
 2. Validation of pin/conditions
@@ -240,7 +221,7 @@ export default function MultiStageProtocolsPage() {
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Key Characteristics</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Key Characteristics</h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <ul className="text-gray-300 text-sm space-y-2">
                   <li className="flex items-center gap-2">
@@ -288,30 +269,30 @@ export default function MultiStageProtocolsPage() {
 
           <div className="space-y-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Stages of a Lending Process in Blockchain</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Stages of a Lending Process in Blockchain</h3>
               <div className="space-y-4">
                 <div className="border-l-4 border-green-400 pl-4">
-                  <h5 className="font-semibold text-green-400 mb-1">1. Loan Request Stage</h5>
+                  <h4 className="font-semibold text-green-400 mb-1">1. Loan Request Stage</h4>
                   <p className="text-gray-300 text-sm mb-1">Real World: A borrower requests a loan from a lender with agreed terms</p>
                   <p className="text-gray-300 text-sm">Blockchain: The borrower creates a smart contract requesting funds with conditions</p>
                 </div>
                 <div className="border-l-4 border-blue-400 pl-4">
-                  <h5 className="font-semibold text-blue-400 mb-1">2. Loan Approval and Funding Stage</h5>
+                  <h4 className="font-semibold text-blue-400 mb-1">2. Loan Approval and Funding Stage</h4>
                   <p className="text-gray-300 text-sm mb-1">Real World: The lender approves the request and disburses the loan</p>
                   <p className="text-gray-300 text-sm">Blockchain: The lender funds the borrower's smart contract</p>
                 </div>
                 <div className="border-l-4 border-yellow-400 pl-4">
-                  <h5 className="font-semibold text-yellow-400 mb-1">3. Loan Utilization Stage</h5>
+                  <h4 className="font-semibold text-yellow-400 mb-1">3. Loan Utilization Stage</h4>
                   <p className="text-gray-300 text-sm mb-1">Real World: The borrower uses the loan for business purposes</p>
                   <p className="text-gray-300 text-sm">Blockchain: The borrower accesses the funded box</p>
                 </div>
                 <div className="border-l-4 border-orange-400 pl-4">
-                  <h5 className="font-semibold text-orange-400 mb-1">4. Repayment Stage</h5>
+                  <h4 className="font-semibold text-orange-400 mb-1">4. Repayment Stage</h4>
                   <p className="text-gray-300 text-sm mb-1">Real World: The borrower repays the loan with interest in installments</p>
                   <p className="text-gray-300 text-sm">Blockchain: Multiple transactions for each repayment</p>
                 </div>
                 <div className="border-l-4 border-red-400 pl-4">
-                  <h5 className="font-semibold text-red-400 mb-1">5. Completion Stage</h5>
+                  <h4 className="font-semibold text-red-400 mb-1">5. Completion Stage</h4>
                   <p className="text-gray-300 text-sm mb-1">Real World: The loan agreement concludes when debt is paid</p>
                   <p className="text-gray-300 text-sm">Blockchain: Smart contract closes after final repayment</p>
                 </div>
@@ -319,11 +300,11 @@ export default function MultiStageProtocolsPage() {
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Why is This a Multi-Stage Transaction?</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Why is This a Multi-Stage Transaction?</h3>
               <p className="text-gray-300 text-sm mb-3">
                 Each step in the lending process on the blockchain is linked to the success of the previous one. The loan cannot be funded until the borrower's smart contract is created, and repayments cannot occur until the funds are utilized.
               </p>
-              <div className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
+              <div tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
 {`// Multi-stage lending process
 1. Create loan request contract
 2. Fund the contract (depends on step 1)
@@ -338,8 +319,8 @@ export default function MultiStageProtocolsPage() {
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Translation Summary</h4>
-              <div className="overflow-x-auto">
+              <h3 className="font-bold text-orange-400 mb-3">Translation Summary</h3>
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-neutral-700">
@@ -388,30 +369,30 @@ export default function MultiStageProtocolsPage() {
 
           <div className="space-y-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">eUTXO Model Advantages</h4>
+              <h3 className="font-bold text-orange-400 mb-3">eUTXO Model Advantages</h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <h5 className="font-semibold text-green-400 mb-2">State Management</h5>
+                  <h4 className="font-semibold text-green-400 mb-2">State Management</h4>
                   <p className="text-gray-300 text-sm">Each UTXO can carry state information, making it perfect for tracking multi-stage progress</p>
                 </div>
                 <div>
-                  <h5 className="font-semibold text-blue-400 mb-2">Parallel Processing</h5>
+                  <h4 className="font-semibold text-blue-400 mb-2">Parallel Processing</h4>
                   <p className="text-gray-300 text-sm">Multiple stages can be processed in parallel when dependencies allow</p>
                 </div>
                 <div>
-                  <h5 className="font-semibold text-purple-400 mb-2">Atomic Transactions</h5>
+                  <h4 className="font-semibold text-purple-400 mb-2">Atomic Transactions</h4>
                   <p className="text-gray-300 text-sm">Each stage is atomic - either fully executed or not at all</p>
                 </div>
                 <div>
-                  <h5 className="font-semibold text-yellow-400 mb-2">Composability</h5>
+                  <h4 className="font-semibold text-yellow-400 mb-2">Composability</h4>
                   <p className="text-gray-300 text-sm">Stages can be composed and reused across different protocols</p>
                 </div>
               </div>
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">ErgoScript Implementation</h4>
-              <div className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300 mb-3">
+              <h3 className="font-bold text-orange-400 mb-3">ErgoScript Implementation</h3>
+              <div tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300 mb-3">
 {`// Example: Multi-stage contract structure
 val stage1Box = SELF
 val stage2Box = OUTPUTS(0)
@@ -436,10 +417,10 @@ val stage3Valid = stage3Box.value >= finalAmount &&
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Common Multi-Stage Patterns</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Common Multi-Stage Patterns</h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="bg-neutral-900/50 rounded p-3">
-                  <h5 className="font-semibold text-green-400 mb-2">Escrow Pattern</h5>
+                  <h4 className="font-semibold text-green-400 mb-2">Escrow Pattern</h4>
                   <ul className="text-gray-300 text-xs space-y-1">
                     <li>• Deposit funds</li>
                     <li>• Wait for conditions</li>
@@ -447,7 +428,7 @@ val stage3Valid = stage3Box.value >= finalAmount &&
                   </ul>
                 </div>
                 <div className="bg-neutral-900/50 rounded p-3">
-                  <h5 className="font-semibold text-blue-400 mb-2">Vesting Pattern</h5>
+                  <h4 className="font-semibold text-blue-400 mb-2">Vesting Pattern</h4>
                   <ul className="text-gray-300 text-xs space-y-1">
                     <li>• Lock tokens</li>
                     <li>• Time-based releases</li>
@@ -455,7 +436,7 @@ val stage3Valid = stage3Box.value >= finalAmount &&
                   </ul>
                 </div>
                 <div className="bg-neutral-900/50 rounded p-3">
-                  <h5 className="font-semibold text-purple-400 mb-2">Auction Pattern</h5>
+                  <h4 className="font-semibold text-purple-400 mb-2">Auction Pattern</h4>
                   <ul className="text-gray-300 text-xs space-y-1">
                     <li>• Place bids</li>
                     <li>• Time extension</li>
@@ -463,7 +444,7 @@ val stage3Valid = stage3Box.value >= finalAmount &&
                   </ul>
                 </div>
                 <div className="bg-neutral-900/50 rounded p-3">
-                  <h5 className="font-semibold text-yellow-400 mb-2">Governance Pattern</h5>
+                  <h4 className="font-semibold text-yellow-400 mb-2">Governance Pattern</h4>
                   <ul className="text-gray-300 text-xs space-y-1">
                     <li>• Propose changes</li>
                     <li>• Vote period</li>
@@ -474,16 +455,16 @@ val stage3Valid = stage3Box.value >= finalAmount &&
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Development Resources</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Development Resources</h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <a href="https://docs.ergoplatform.com/dev/stack/ergoscript/" target="_blank" rel="noopener noreferrer"
                   className="bg-neutral-900/50 rounded-lg p-3 hover:bg-neutral-800/50 transition">
-                  <h5 className="font-semibold text-orange-400 mb-2">ErgoScript Documentation</h5>
+                  <h4 className="font-semibold text-orange-400 mb-2">ErgoScript Documentation</h4>
                   <p className="text-gray-300 text-xs">Official documentation for writing smart contracts on Ergo</p>
                 </a>
                 <a href="https://github.com/ergoplatform/ergo-appkit" target="_blank" rel="noopener noreferrer"
                   className="bg-neutral-900/50 rounded-lg p-3 hover:bg-neutral-800/50 transition">
-                  <h5 className="font-semibold text-orange-400 mb-2">AppKit Examples</h5>
+                  <h4 className="font-semibold text-orange-400 mb-2">AppKit Examples</h4>
                   <p className="text-gray-300 text-xs">Java SDK with examples for building multi-stage protocols</p>
                 </a>
               </div>

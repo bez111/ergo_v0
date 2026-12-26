@@ -33,7 +33,7 @@ export function PDFViewer({
   return (
     <Card className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm">
       <CardHeader>
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <CardTitle className="text-white flex items-center gap-2">
               <FileText className="w-5 h-5 text-orange-400" />
@@ -121,9 +121,9 @@ export function PDFList({ documents }: { documents: Document[] }) {
       {documents.map((doc) => (
         <Card key={doc.filename} className="bg-black/80 border border-white/10 rounded-2xl hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
           <CardContent className="p-6">
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
+                <div className="flex flex-wrap items-center gap-3 mb-2">
                   <FileText className="w-5 h-5 text-orange-400" />
                   <h3 className="text-white font-semibold">{doc.title}</h3>
                   <span className="px-2 py-1 rounded-full text-xs capitalize bg-orange-500/10 text-orange-400 border border-orange-500/20">
@@ -131,7 +131,7 @@ export function PDFList({ documents }: { documents: Document[] }) {
                   </span>
                 </div>
                 <p className="text-neutral-400 text-sm mb-3">{doc.description}</p>
-                <div className="flex gap-4 text-xs text-neutral-500">
+                <div className="flex gap-4 text-xs text-neutral-400">
                   {doc.size && <span>Size: {doc.size}</span>}
                   {doc.pages && <span>Pages: {doc.pages}</span>}
                 </div>

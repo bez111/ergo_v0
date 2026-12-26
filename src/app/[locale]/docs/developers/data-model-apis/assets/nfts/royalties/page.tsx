@@ -1,8 +1,9 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, DollarSign, AlertTriangle, FileText, Users } from 'lucide-react';
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, DollarSign, AlertTriangle, FileText, Users, ExternalLink } from 'lucide-react';
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/nfts/royalties")
 
 export default function RoyaltiesPage() {
   return (
@@ -10,7 +11,7 @@ export default function RoyaltiesPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-xl flex items-center justify-center">
             <DollarSign className="w-8 h-8 text-green-400" />
           </div>
           <div>
@@ -48,7 +49,7 @@ export default function RoyaltiesPage() {
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-6 h-6 text-yellow-400 mt-1 flex-shrink-0" />
             <div>
-              <h3 className="text-lg font-semibold text-yellow-400 mb-2">Not enforced by the protocol</h3>
+              <h2 className="text-lg font-semibold text-yellow-400 mb-2">Not enforced by the protocol</h2>
               <p className="text-gray-300">
                 However, it's important to note that NFTs can be transferred directly from one party to another, similar to transferring across addresses. In these cases, or in private sales, the decision to honor the royalties lies with the involved parties.
               </p>

@@ -1,8 +1,12 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ExternalLink } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/introduction/utxo-vs-account", {
+  description: "What Ergo's Extended UTXO model gains over the account model: privacy, parallel processing, predictable transaction costs and multi-stage smart contracts.",
+})
 
 export default function EutxoPage() {
   return (
@@ -44,7 +48,7 @@ export default function EutxoPage() {
           Furthermore, Ergo's Multi-Stage UTXO model, as detailed in this peer-reviewed paper, enables the implementation of Turing-complete smart contracts. (Note: ErgoScript itself is not Turing-complete by design for security, but the model allows for Turing-complete computations via multi-stage protocols).
         </p>
         <p className="text-gray-300">
-          You can see a comparison between Ergo's eUTXO model and the Account-Based model <Link href="/docs/introduction/utxo-vs-account" className="text-orange-400 hover:text-orange-300 underline">here</Link>.
+          The full reference for Ergo's side of this comparison is the <Link href="/docs/introduction/eutxo" className="text-orange-400 hover:text-orange-300">eUTXO model</Link> page.
         </p>
       </div>
 

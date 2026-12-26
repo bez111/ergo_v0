@@ -1,38 +1,38 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
 import {
-  Coins,
-  Database,
-  FileText,
-  BookOpen,
-  CheckCircle,
-  AlertTriangle,
-  ExternalLink,
-  Layers,
-  Zap,
-  Shield,
-  Info,
-  Clock,
-  KeyRound,
-  Globe,
-  Wallet,
-  ArrowRight,
-  DollarSign,
-  Package,
-  Repeat,
-  Code,
-  Network,
-  Star,
+Coins,
+Database,
+FileText,
+BookOpen,
+CheckCircle,
+AlertTriangle,
+ExternalLink,
+Layers,
+Zap,
+Shield,
+Info,
+Clock,
+KeyRound,
+Globe,
+Wallet,
+DollarSign,
+Package,
+Repeat,
+Code,
+Network,
+Star,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 
+export const metadata = docsMetadata("/docs/introduction/storage-rent")
+
 export default function StorageRentPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <BookOpen className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -81,33 +81,33 @@ export default function StorageRentPage() {
         {/* Key Features Grid */}
         <div id="key-features" className="grid md:grid-cols-2 gap-6 mb-12">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Clock className="w-5 h-5 text-orange-400" /> Demurrage Activation
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Starting from block <span className="font-semibold text-orange-300">1,051,200</span> (July 20th, 2023), miners can charge storage rent or fully spend the box if its value doesn't cover the rent.
             </p>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Coins className="w-5 h-5 text-cyan-400" /> Miner Incentives
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Storage fees serve as an additional source of rewards for miners, supplementing block and transaction rewards.
             </p>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Database className="w-5 h-5 text-green-400" /> Reducing Blockchain Bloat
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               By reducing the storage load, storage fees eliminate potential extra costs that could arise from excessive state growth.
             </p>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Zap className="w-5 h-5 text-blue-400" /> Stimulating Circulation
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Storage fees stimulate coin circulation and deter deflation, thereby preventing illiquidity and congestion in the currency system.
             </p>
@@ -245,15 +245,15 @@ export default function StorageRentPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Average Size of a Standard Box</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Average Size of a Standard Box</h3>
               <p className="text-gray-300 text-lg font-semibold">105 bytes</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2">Storage Rent Fee</h4>
+              <h3 className="font-bold text-cyan-400 mb-2">Storage Rent Fee</h3>
               <p className="text-gray-300 text-lg font-semibold">0.13125 ergs</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">Projected Storage Rent</h4>
+              <h3 className="font-bold text-green-400 mb-2">Projected Storage Rent</h3>
               <p className="text-gray-300 text-lg font-semibold">~0.13 ergs every four years</p>
             </div>
           </div>
@@ -269,7 +269,7 @@ export default function StorageRentPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-6 mb-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Adjustment Parameters</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Adjustment Parameters</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-green-400" />
@@ -282,7 +282,7 @@ export default function StorageRentPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2">Example</h4>
+              <h3 className="font-bold text-cyan-400 mb-2">Example</h3>
               <p className="text-gray-300 text-sm">
                 Should a majority of miners opt to increase the default value during an epoch consisting of 1,024 blocks, the value for the ensuing epoch would be modified to <span className="font-semibold text-cyan-300">370 nanoergs per block</span>.
               </p>
@@ -292,7 +292,7 @@ export default function StorageRentPage() {
             For further details on how these fee adjustments are made, check out the <Link href="/docs/miners/governance" className="text-cyan-300 hover:underline">Governance section</Link>.
           </p>
           <div className="bg-orange-400/10 border border-orange-400/20 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Block Reward Calculation</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Block Reward Calculation</h3>
             <p className="text-gray-300 mb-2">
               This enables miners to consistently earn rewards from a fixed-size UTXO set over a four-year span. After that, the reward for each block becomes:
             </p>
@@ -323,7 +323,7 @@ export default function StorageRentPage() {
             Every four years, miners can capitalize on the opportunity to collect a storage rent fee by respending and recreating a box. In doing so, all register states remain intact, barring R0 (which holds the monetary value) and R3 (containing the creation height, transaction ID, and output index where the box originated).
           </p>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-cyan-400 mb-2">Network Voting Parameters</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">Network Voting Parameters</h3>
             <div className="grid md:grid-cols-2 gap-4">
               <div>
                 <p className="text-gray-300 text-sm">
@@ -345,37 +345,37 @@ export default function StorageRentPage() {
         <div className="bg-gradient-to-r from-orange-400/10 to-cyan-400/10 border border-orange-400/20 rounded-xl p-6">
           <h3 className="text-xl font-bold mb-4 text-center">Further Reading on Storage Rent Potential</h3>
           <p className="text-gray-300 mb-4 text-center">
-            If you're keen on diving deeper into Ergo's potential storage rent gains, here are some community-contributed resources:
+            Articles about storage rent on the Ergo Platform blog:
           </p>
           <div className="grid md:grid-cols-3 gap-4">
             <a
-              href="/docs/introduction/storage-rent"
+              href="https://ergoplatform.org/blog/2022-02-18-ergo-explainer-storage-rent/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 bg-neutral-800 rounded-lg p-4 hover:bg-orange-500/10 transition-all hover:scale-105"
             >
               <FileText className="w-5 h-5 text-orange-400" />
-              <span className="font-semibold text-orange-300 hover:underline text-base">Exploring Ergo's Storage Rent Potential: Part 1</span>
+              <span className="font-semibold text-orange-300 hover:underline text-base">Ergo Explainer: Storage Rent</span>
               <ExternalLink className="w-4 h-4 ml-auto text-gray-400" />
             </a>
             <a
-              href="/docs/introduction/storage-rent"
+              href="https://ergoplatform.org/en/blog/2022-01-27-storage-rent-and-the-future-of-mining/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 bg-neutral-800 rounded-lg p-4 hover:bg-orange-500/10 transition-all hover:scale-105"
             >
               <BookOpen className="w-5 h-5 text-cyan-400" />
-              <span className="font-semibold text-orange-300 hover:underline text-base">Unlocking the Secrets of Ergo's Storage Rent: Part 2</span>
+              <span className="font-semibold text-orange-300 hover:underline text-base">Storage Rent and the Future of Mining</span>
               <ExternalLink className="w-4 h-4 ml-auto text-gray-400" />
             </a>
             <a
-              href="/docs/introduction/storage-rent"
+              href="https://ergoplatform.org/blog/2020_04_21_ergo_positioning/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 bg-neutral-800 rounded-lg p-4 hover:bg-orange-500/10 transition-all hover:scale-105"
             >
               <Globe className="w-5 h-5 text-green-400" />
-              <span className="font-semibold text-orange-300 hover:underline text-base">A Continual Look at Ergo's Storage Rent Potential: Part 3</span>
+              <span className="font-semibold text-orange-300 hover:underline text-base">Building Ergo: Storage rent</span>
               <ExternalLink className="w-4 h-4 ml-auto text-gray-400" />
             </a>
           </div>
@@ -404,17 +404,17 @@ export default function StorageRentPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Coins className="w-4 h-4" /> Miner Incentives
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">
                 Miners receive additional rewards through valuable assets, making the Ergo blockchain more attractive for mining operations.
               </p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                 <Shield className="w-4 h-4" /> Network Security
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">
                 Increased participation enhances the network's security and overall health through better decentralization.
               </p>
@@ -431,9 +431,9 @@ export default function StorageRentPage() {
             However, there are drawbacks to this mechanism. Users who are not aware of the storage rent system or fail to maintain enough ERG in their UTXO may lose valuable assets unintentionally.
           </p>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-red-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-red-400 mb-2 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4" /> User Risks
-            </h4>
+            </h3>
             <ul className="space-y-2 text-gray-300 text-sm">
               <li className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-red-400 rounded-full"></div>
@@ -460,9 +460,9 @@ export default function StorageRentPage() {
             <a href="https://github.com/ergoplatform/eips/pull/68" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline font-semibold">EIP-33: Token burning during rent collection #68</a> is under discussion, which could potentially address some of these concerns in the future.
           </p>
           <div className="bg-yellow-400/10 border border-yellow-400/20 rounded-lg p-4">
-            <h4 className="font-bold text-yellow-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-yellow-400 mb-2 flex items-center gap-2">
               <Info className="w-4 h-4" /> Current Status
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm">
               However, it appears there is currently <span className="font-semibold text-yellow-400">no consensus</span> on this proposal.
             </p>
@@ -512,25 +512,25 @@ export default function StorageRentPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
                 <Clock className="w-4 h-4" /> Storage Fee Duration
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">
                 The box must have been retained for at least the designated storage fee period. This is validated by calculating the difference between the height of the upcoming block, as indicated in the preheader, and the creation height of the box.
               </p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                 <KeyRound className="w-4 h-4" /> Spending Proof
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">
                 For an expired box, the spending proof must be left empty, eliminating the need for cryptographic authorization for the box's spending.
               </p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Database className="w-4 h-4" /> Storage Rent Awareness
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">
                 If the expired box is affected by storage rent, it must be processed through the appropriate storage rent mechanism.
               </p>
@@ -565,7 +565,7 @@ export default function StorageRentPage() {
             The term "spending proof" typically refers to a cryptographic authorization required for spending a box. However, in the context of an expired box, this requirement is waived. The spending proof for the expired box must be empty, meaning that no cryptographic validation is needed to authorize its spending.
           </p>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-cyan-400 mb-2">Key Difference</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">Key Difference</h3>
             <p className="text-gray-300 text-sm">
               This allows any participant to spend the expired box without needing to prove ownership, as long as the storage fee duration condition is fulfilled.
             </p>
@@ -590,9 +590,9 @@ export default function StorageRentPage() {
           
           <div className="space-y-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
                 <Globe className="w-4 h-4" /> Custom Block Candidate Endpoint
-              </h4>
+              </h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-green-400" />
@@ -610,9 +610,9 @@ export default function StorageRentPage() {
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                 <Network className="w-4 h-4" /> Integration with Mining Pools
-              </h4>
+              </h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-green-400" />
@@ -626,9 +626,9 @@ export default function StorageRentPage() {
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Code className="w-4 h-4" /> Implementation in ErgoClient
-              </h4>
+              </h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-green-400" />
@@ -646,9 +646,9 @@ export default function StorageRentPage() {
             </div>
 
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
                 <Wallet className="w-4 h-4" /> Spending an Expired Box Affected by Storage Rent
-              </h4>
+              </h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-green-400" />
@@ -690,7 +690,7 @@ export default function StorageRentPage() {
 
         {/* 3D Fee Model Image Section */}
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8 flex flex-col items-center">
-          <Image src="/docs/introduction/storage-rent/fee-3d.png" alt="3D Fee Model: Space, Time, Computation" width={800} height={600} sizes="(max-width: 768px) 100vw, 800px" className="max-w-lg w-full rounded-xl border border-neutral-700 shadow-lg mb-2 h-auto" />
+          <Image src="/docs-images/storage-rent-fee-3d.png" alt="3D Fee Model: Space, Time, Computation" width={800} height={600} sizes="(max-width: 768px) 100vw, 800px" className="max-w-lg w-full rounded-xl border border-neutral-700 shadow-lg mb-2 h-auto" />
           <span className="text-sm text-gray-400 italic">A 3-dimensional scale for cryptocurrency fees: space (storage), computation, and network load.</span>
         </div>
 

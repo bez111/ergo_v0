@@ -1,9 +1,10 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, Zap, FileText } from 'lucide-react';
+import { CodeBlock } from "@/components/ui/code-block"
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Zap, Code, FileText, ExternalLink } from 'lucide-react';
-import { CodeBlock } from "@/components/ui";
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/tokens/perpetual")
 
 export default function PerpetualTokensPage() {
   return (
@@ -11,7 +12,7 @@ export default function PerpetualTokensPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-xl flex items-center justify-center">
             <Zap className="w-8 h-8 text-green-400" />
           </div>
           <div>

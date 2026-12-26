@@ -1,26 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import {
-  Shield,
-  KeyRound,
-  Users,
-  Link as LinkIcon,
-  Globe,
-  Twitter,
-  Send,
-  FileText,
-  Layers,
-  Ticket,
-  Database,
-  Building2,
-  ChevronRight,
-  BookOpen,
-  CheckCircle
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { KeyRound, Users, Globe, Layers, Ticket, ChevronRight, BookOpen, CheckCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/nfts/pandaV")
 
 export default function PandaVPage() {
   return (
@@ -126,17 +110,17 @@ export default function PandaVPage() {
         <div className="grid md:grid-cols-3 gap-4">
           <a href="https://www.pandav.io/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Website</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Website</h3>
             <p className="text-gray-300 text-sm">Official PandaV platform and project info.</p>
           </a>
           <a href="https://www.pandav.io/download/PDVWhitepaper.pdf" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Whitepaper</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Whitepaper</h3>
             <p className="text-gray-300 text-sm">Technical overview and features.</p>
           </a>
           <a href="https://x.com/PandaV_io" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Twitter</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Twitter</h3>
             <p className="text-gray-300 text-sm">Project updates and news.</p>
           </a>
         </div>

@@ -1,12 +1,12 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import 'katex/dist/katex.min.css';
-import { InlineMath, BlockMath } from 'react-katex';
+import { InlineMath, BlockMath } from "@/components/math";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/predefined-types")
 
 export default function PredefinedTypesPage() {
   return (
@@ -68,7 +68,7 @@ export default function PredefinedTypesPage() {
           <h2 className="text-2xl font-bold mb-4">Byte</h2>
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Byte.toByte (106.1)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Byte.toByte (106.1)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Byte</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toByte: Byte</code></li>
@@ -76,7 +76,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Byte.toShort (106.2)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Byte.toShort (106.2)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Short</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toShort: Short</code></li>
@@ -84,7 +84,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Byte.toInt (106.3)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Byte.toInt (106.3)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Int</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toInt: Int</code></li>
@@ -92,7 +92,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Byte.toLong (106.4)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Byte.toLong (106.4)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Long</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toLong: Long</code></li>
@@ -100,7 +100,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Byte.toBigInt (106.5)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Byte.toBigInt (106.5)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>BigInt</strong>.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toBigInt: BigInt</code></li>
@@ -115,7 +115,7 @@ export default function PredefinedTypesPage() {
           <h2 className="text-2xl font-bold mb-4">Short</h2>
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Short.toByte (106.1)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Short.toByte (106.1)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Byte</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toByte: Byte</code></li>
@@ -123,7 +123,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Short.toShort (106.2)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Short.toShort (106.2)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Short</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toShort: Short</code></li>
@@ -131,7 +131,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Short.toInt (106.3)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Short.toInt (106.3)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Int</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toInt: Int</code></li>
@@ -139,7 +139,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Short.toLong (106.4)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Short.toLong (106.4)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Long</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toLong: Long</code></li>
@@ -147,7 +147,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Short.toBigInt (106.5)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Short.toBigInt (106.5)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>BigInt</strong>.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toBigInt: BigInt</code></li>
@@ -162,7 +162,7 @@ export default function PredefinedTypesPage() {
           <h2 className="text-2xl font-bold mb-4">Int</h2>
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Int.toByte (106.1)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Int.toByte (106.1)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Byte</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toByte: Byte</code></li>
@@ -170,7 +170,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Int.toShort (106.2)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Int.toShort (106.2)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Short</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toShort: Short</code></li>
@@ -178,7 +178,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Int.toInt (106.3)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Int.toInt (106.3)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Int</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toInt: Int</code></li>
@@ -186,7 +186,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Int.toLong (106.4)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Int.toLong (106.4)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Long</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toLong: Long</code></li>
@@ -194,7 +194,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Int.toBigInt (106.5)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Int.toBigInt (106.5)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>BigInt</strong>.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toBigInt: BigInt</code></li>
@@ -209,7 +209,7 @@ export default function PredefinedTypesPage() {
           <h2 className="text-2xl font-bold mb-4">Long</h2>
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Long.toByte (106.1)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Long.toByte (106.1)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Byte</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toByte: Byte</code></li>
@@ -217,7 +217,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Long.toShort (106.2)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Long.toShort (106.2)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Short</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toShort: Short</code></li>
@@ -225,7 +225,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Long.toInt (106.3)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Long.toInt (106.3)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Int</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toInt: Int</code></li>
@@ -233,7 +233,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Long.toLong (106.4)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Long.toLong (106.4)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>Long</strong>, throwing an exception on overflow.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toLong: Long</code></li>
@@ -241,7 +241,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Long.toBigInt (106.5)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Long.toBigInt (106.5)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>BigInt</strong>.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toBigInt: BigInt</code></li>
@@ -256,7 +256,7 @@ export default function PredefinedTypesPage() {
           <h2 className="text-2xl font-bold mb-4">BigInt</h2>
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">BigInt.toBigInt (106.5)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">BigInt.toBigInt (106.5)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Converts this numeric value to <strong>BigInt</strong>.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def toBigInt: BigInt</code></li>
@@ -271,7 +271,7 @@ export default function PredefinedTypesPage() {
           <h2 className="text-2xl font-bold mb-4">GroupElement</h2>
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">GroupElement.getEncoded (7.2)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">GroupElement.getEncoded (7.2)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns an encoding of the point value.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def getEncoded: Coll[Byte]</code></li>
@@ -279,7 +279,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">GroupElement.exp (7.3)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">GroupElement.exp (7.3)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Exponentiates this GroupElement to the given number. Returns this group element raised to the power of k.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def exp(k: BigInt): GroupElement</code></li>
@@ -288,7 +288,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">GroupElement.multiply (7.4)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">GroupElement.multiply (7.4)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Performs the group operation (multiplication) with another element.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def multiply(other: GroupElement): GroupElement</code></li>
@@ -297,7 +297,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">GroupElement.negate (7.5)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">GroupElement.negate (7.5)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the inverse element in the group.</li>
                 <li><strong>Signature:</strong> <code className="bg-neutral-800 px-2 py-1 rounded">def negate: GroupElement</code></li>
@@ -319,7 +319,7 @@ export default function PredefinedTypesPage() {
           
           <p className="text-gray-300 mb-4">The abstract syntax of sigma propositions is shown below.</p>
 
-          <div className="overflow-x-auto mb-6">
+          <div tabIndex={0} className="overflow-x-auto mb-6">
             <table className="min-w-full border border-neutral-700">
               <thead>
                 <tr className="bg-neutral-800">
@@ -392,7 +392,7 @@ export default function PredefinedTypesPage() {
 
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">SigmaProp.propBytes (8.1)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">SigmaProp.propBytes (8.1)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the serialized bytes of this sigma proposition represented as ErgoTree.</li>
                 <li><strong>Parameters:</strong></li>
@@ -401,7 +401,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">SigmaProp.isProven (8.2)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">SigmaProp.isProven (8.2)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Verifies that the sigma proposition is proven. (FRONTEND ONLY)</li>
                 <li><strong>Parameters:</strong></li>
@@ -426,7 +426,7 @@ export default function PredefinedTypesPage() {
           <h2 className="text-2xl font-bold mb-4">Box</h2>
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Box.value (99.1)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Box.value (99.1)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Monetary value in nanoErgs.</li>
                 <li><strong>Parameters:</strong></li>
@@ -435,7 +435,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Box.propositionBytes (99.2)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Box.propositionBytes (99.2)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Serialized bytes of the guarding script. This script must evaluate to true to spend the box.</li>
                 <li><strong>Parameters:</strong></li>
@@ -444,7 +444,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Box.bytes (99.3)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Box.bytes (99.3)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the serialized bytes of this box's content, including proposition bytes.</li>
                 <li><strong>Parameters:</strong></li>
@@ -453,7 +453,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Box.bytesWithoutRef (99.4)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Box.bytesWithoutRef (99.4)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the serialized bytes of this box's content, excluding the transactionId and output index.</li>
                 <li><strong>Parameters:</strong></li>
@@ -462,7 +462,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Box.id (99.5)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Box.id (99.5)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the Blake2b256 hash of this box's content (<code>blake2b256(bytes)</code>).</li>
                 <li><strong>Parameters:</strong></li>
@@ -471,7 +471,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Box.creationInfo (99.6)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Box.creationInfo (99.6)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the height and transaction/output index where the box was created. <code>creationInfo._1</code> is the block height, and <code>creationInfo._2</code> is the transaction identifier concatenated with the box index.</li>
                 <li><strong>Parameters:</strong></li>
@@ -480,7 +480,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Box.getReg (99.7)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Box.getReg (99.7)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Extracts register <code>regId</code> by ID and expected type <code>T</code>. Returns <code>Some(value)</code> if the register exists and has the specified type, <code>None</code> otherwise.</li>
                 <li><strong>Parameters:</strong> <InlineMath math="\mathrm{regId : Int}" /> {`// zero-based identifier of the register.`}</li>
@@ -489,7 +489,7 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">Box.tokens (99.8)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Box.tokens (99.8)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the collection of secondary tokens held in the box.</li>
                 <li><strong>Parameters:</strong></li>
@@ -500,7 +500,7 @@ export default function PredefinedTypesPage() {
             {/* R0-R9 Registers */}
             {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
               <div key={num} className="bg-neutral-900/50 rounded-lg p-4">
-                <h4 className="font-semibold text-cyan-400 mb-2">Box.R{num} (99.{9 + num})</h4>
+                <h3 className="font-semibold text-cyan-400 mb-2">Box.R{num} (99.{9 + num})</h3>
                 <ul className="text-sm text-gray-300 space-y-1">
                   <li><strong>Description:</strong> 
                     {num === 0 && "Register R0: Monetary value in nanoErgs. Use `ExtractAmount` (value property)."}
@@ -523,7 +523,7 @@ export default function PredefinedTypesPage() {
           <h2 className="text-2xl font-bold mb-4">AvlTree</h2>
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.digest (100.1)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.digest (100.1)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the digest of the state represented by this tree (root hash bytes ++ tree height).</li>
                 <li><strong>Parameters:</strong></li>
@@ -532,21 +532,21 @@ export default function PredefinedTypesPage() {
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.enabledOperations (100.2)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.enabledOperations (100.2)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong> Returns the flags of enabled operations packed into a single byte.</li>
                 <li><strong>Parameters:</strong></li>
                 <li><strong>Result:</strong> <InlineMath math="\mathrm{Byte}" /></li>
                 <li><strong>Serialized as:</strong> PropertyCall</li>
               </ul>
-              <pre className="bg-neutral-800 p-2 rounded mt-2 text-xs overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-800 p-2 rounded mt-2 text-xs overflow-x-auto">
 {`isInsertAllowed == (enabledOperations & 0x01) != 0
 isUpdateAllowed == (enabledOperations & 0x02) != 0
 isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </pre>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.keyLength (100.3)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.keyLength (100.3)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -555,7 +555,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.valueLengthOpt (100.4)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.valueLengthOpt (100.4)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -564,7 +564,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.isInsertAllowed (100.5)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.isInsertAllowed (100.5)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -573,7 +573,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.isUpdateAllowed (100.6)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.isUpdateAllowed (100.6)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -582,7 +582,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.isRemovedAllowed (100.7)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.isRemovedAllowed (100.7)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -591,7 +591,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.updateOperations (100.8)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.updateOperations (100.8)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -600,7 +600,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.contains (100.9)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.contains (100.9)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -609,7 +609,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.get (100.10)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.get (100.10)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -618,7 +618,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.getMeny (100.11)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.getMeny (100.11)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -627,7 +627,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.insert (100.12)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.insert (100.12)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -636,7 +636,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.update (100.13)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.update (100.13)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -645,7 +645,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.remove (100.14)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.remove (100.14)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>
@@ -654,7 +654,7 @@ isRemoveAllowed == (enabledOperations & 0x04) != 0`}
               </ul>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">AvlTree.updateDigest (100.15)</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">AvlTree.updateDigest (100.15)</h3>
               <ul className="text-sm text-gray-300 space-y-1">
                 <li><strong>Description:</strong></li>
                 <li><strong>Parameters:</strong></li>

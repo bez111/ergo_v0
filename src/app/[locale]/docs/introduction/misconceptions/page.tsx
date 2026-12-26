@@ -1,9 +1,9 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Users, Cpu, Coins, Globe, Key } from "lucide-react";
 
-import React from "react";
-import { AlertTriangle, CheckCircle, Lock, Users, Cpu, Coins, Database, Globe, BookOpen, Shield, Key, Star, ExternalLink } from "lucide-react";
+export const metadata = docsMetadata("/docs/introduction/misconceptions")
 
 export default function MisconceptionsPage() {
   return (
@@ -26,21 +26,21 @@ export default function MisconceptionsPage() {
         <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
           <Coins className="w-5 h-5 text-orange-400" /> Emission
         </h2>
-        <ul className="list-disc pl-6 text-gray-800 dark:text-gray-200 space-y-2">
+        <ul className="list-disc pl-6 text-gray-200 space-y-2">
           <li><b>Myth:</b> Ergo developers can manipulate the emission.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: The emission process is controlled by a transparent smart contract, visible in the source code. Any changes require miner consensus and are public on-chain. See EIP-27 and the foundational paper 'Soft Power: Upgrading Chain Macroeconomic Policy Through Soft Forks'.</span>
+            <span className="text-gray-400">Fact: The emission process is controlled by a transparent smart contract, visible in the source code. Any changes require miner consensus and are public on-chain. See EIP-27 and the foundational paper 'Soft Power: Upgrading Chain Macroeconomic Policy Through Soft Forks'.</span>
           </li>
           <li><b>Myth:</b> All Erg was pre-mined.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Coins were produced at genesis and systematically awarded to miners. The emission contract is public and does not allow arbitrary extraction by developers.</span>
+            <span className="text-gray-400">Fact: Coins were produced at genesis and systematically awarded to miners. The emission contract is public and does not allow arbitrary extraction by developers.</span>
           </li>
           <li><b>Myth:</b> There are out-of-thin-air emissions in the "coinbase" transaction.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Ergo prohibits out-of-thin-air emission in the coinbase transaction. Every coin is traceable and originates from a legitimate source.</span>
+            <span className="text-gray-400">Fact: Ergo prohibits out-of-thin-air emission in the coinbase transaction. Every coin is traceable and originates from a legitimate source.</span>
           </li>
           <li><b>Myth:</b> EFYT was an ICO.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: EFYT was an airdrop to foster community, not a traditional ICO. It constitutes less than 1% of supply.</span>
+            <span className="text-gray-400">Fact: EFYT was an airdrop to foster community, not a traditional ICO. It constitutes less than 1% of supply.</span>
           </li>
           <li><b>Myth:</b> Ergo won't be able to support miners after emissions ends.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: After emissions, miners are incentivized by transaction fees, MEV, storage rent, and potentially custom emission contracts (FIMO). Off-chain bots and new DeFi tools also provide rewards.</span>
+            <span className="text-gray-400">Fact: After emissions, miners are incentivized by transaction fees, MEV, storage rent, and potentially custom emission contracts (FIMO). Off-chain bots and new DeFi tools also provide rewards.</span>
           </li>
         </ul>
       </div>
@@ -74,27 +74,27 @@ export default function MisconceptionsPage() {
         <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
           <Users className="w-5 h-5 text-blue-400" /> Organisational
         </h2>
-        <ul className="list-disc pl-6 text-gray-800 dark:text-gray-200 space-y-2">
+        <ul className="list-disc pl-6 text-gray-200 space-y-2">
           <li><b>Myth:</b> Ergo's marketing sucks.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Ergo prioritizes organic, community-driven growth and education over conventional marketing. The Sigmanauts programme empowers the community to lead initiatives.</span>
+            <span className="text-gray-400">Fact: Ergo prioritizes organic, community-driven growth and education over conventional marketing. The Sigmanauts programme empowers the community to lead initiatives.</span>
           </li>
           <li><b>Myth:</b> Ergo won't succeed without VC investment.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Ergo thrives without VC funding, avoiding centralization and conflicts of interest. Progress is driven by the community and robust technology.</span>
+            <span className="text-gray-400">Fact: Ergo thrives without VC funding, avoiding centralization and conflicts of interest. Progress is driven by the community and robust technology.</span>
           </li>
           <li><b>Myth:</b> The Foundation is centralized.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: The Foundation's role is transitional. As the network matures, the community takes over. See the Transparency Report for more info.</span>
+            <span className="text-gray-400">Fact: The Foundation's role is transitional. As the network matures, the community takes over. See the Transparency Report for more info.</span>
           </li>
           <li><b>Myth:</b> Ergo could not operate without its foundation.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Ergo is open-source and permissionless. The ecosystem is becoming more decentralized and would persist without the Foundation.</span>
+            <span className="text-gray-400">Fact: Ergo is open-source and permissionless. The ecosystem is becoming more decentralized and would persist without the Foundation.</span>
           </li>
           <li><b>Myth:</b> Ergo is a 'Russian coin'.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Ergo is a global project with contributors worldwide. Its decentralized nature prevents influence from any single country.</span>
+            <span className="text-gray-400">Fact: Ergo is a global project with contributors worldwide. Its decentralized nature prevents influence from any single country.</span>
           </li>
           <li><b>Myth:</b> Ergo is an unregistered security.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Based on the Howey Test, Ergo is not considered a security. The initial allocation was for ecosystem development, not investment.</span>
+            <span className="text-gray-400">Fact: Based on the Howey Test, Ergo is not considered a security. The initial allocation was for ecosystem development, not investment.</span>
           </li>
           <li><b>Myth:</b> The Foundation's actions are causing price depreciation.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Foundation expenses are a tiny fraction of trading volume. Most payments are in ERG and recipients manage them independently.</span>
+            <span className="text-gray-400">Fact: Foundation expenses are a tiny fraction of trading volume. Most payments are in ERG and recipients manage them independently.</span>
           </li>
         </ul>
       </div>
@@ -104,15 +104,15 @@ export default function MisconceptionsPage() {
         <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
           <Globe className="w-5 h-5 text-green-400" /> Ecosystem
         </h2>
-        <ul className="list-disc pl-6 text-gray-800 dark:text-gray-200 space-y-2">
+        <ul className="list-disc pl-6 text-gray-200 space-y-2">
           <li><b>Myth:</b> Ergo's TVL ratio is too low.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: TVL is growing as infrastructure matures. The Rosen Bridge and new dApps are increasing liquidity and utility.</span>
+            <span className="text-gray-400">Fact: TVL is growing as infrastructure matures. The Rosen Bridge and new dApps are increasing liquidity and utility.</span>
           </li>
           <li><b>Myth:</b> The ecosystem isn't growing.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: The number of dApps and developers is increasing. Track growth on DefiLlama and Artemus.</span>
+            <span className="text-gray-400">Fact: The number of dApps and developers is increasing. Track growth on DefiLlama and Artemus.</span>
           </li>
           <li><b>Myth:</b> This new stablecoin will kill SigmaUSD.<br/>
-            <span className="text-gray-600 dark:text-gray-400">Fact: Multiple stablecoins can coexist. Competition drives innovation and benefits users.</span>
+            <span className="text-gray-400">Fact: Multiple stablecoins can coexist. Competition drives innovation and benefits users.</span>
           </li>
         </ul>
       </div>

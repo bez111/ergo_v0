@@ -1,9 +1,10 @@
-
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft, Database, Code, GitBranch, Shield, Eye, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/merkle-tree/extension-block")
 
 export default function ExtensionBlockMerklePage() {
   return (
@@ -12,7 +13,7 @@ export default function ExtensionBlockMerklePage() {
         {/* HERO Section */}
         <section className="mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-xl flex items-center justify-center">
               <Database className="w-8 h-8 text-purple-400" />
             </div>
             <div>
@@ -222,9 +223,9 @@ assert(proof.valid(Digest32 @@ root))`}
             <div className="bg-neutral-900/50 rounded-lg p-4">
               <h3 className="text-lg font-bold mb-3 text-cyan-400">Related Documentation</h3>
               <ul className="text-gray-300 space-y-2">
-                <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle Trees Overview</a></li>
-                <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Core Merkle Tree</a></li>
-                <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Validation</a></li>
+                <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle Trees Overview</Link></li>
+                <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Core Merkle Tree</Link></li>
+                <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Validation</Link></li>
               </ul>
             </div>
           </div>

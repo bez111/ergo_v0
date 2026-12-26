@@ -1,5 +1,4 @@
-"use client";
-
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ChevronRight,
   ExternalLink,
@@ -17,6 +16,8 @@ import {
   Zap,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/explorer/local-setup")
 
 export default function LocalSetupPage() {
   return (
@@ -239,7 +240,7 @@ export default function LocalSetupPage() {
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h3 className="text-lg font-semibold text-white mb-4">1. Create Working Directory</h3>
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-              <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+              <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                 <code>
                   {`mkdir explorer && cd "$_"`}
                 </code>
@@ -253,7 +254,7 @@ export default function LocalSetupPage() {
             <div className="space-y-4">
               <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
                 <h4 className="text-md font-semibold text-blue-400 mb-2">Database Environment (.db_env)</h4>
-                <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+                <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                   <code>
                     {`echo "DB_URL=jdbc:postgresql://postgres:5432/explorer
 DB_USER=postgres
@@ -263,7 +264,7 @@ DB_PASS=1234" > .db_env`}
               </div>
               <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
                 <h4 className="text-md font-semibold text-purple-400 mb-2">Redis Environment (.redis_env)</h4>
-                <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+                <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                   <code>
                     {`echo "REDIS_URL=redis://localhost:6379" > .redis_env`}
                   </code>
@@ -276,7 +277,7 @@ DB_PASS=1234" > .db_env`}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h3 className="text-lg font-semibold text-white mb-4">3. Setup Explorer Frontend</h3>
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-              <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+              <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                 <code>
                   {`git clone https://github.com/ergoplatform/explorer-frontend
 sudo mkdir -p front/build
@@ -293,7 +294,7 @@ sudo vi docker-compose.yaml`}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h3 className="text-lg font-semibold text-white mb-4">4. Setup Explorer Backend</h3>
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-              <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+              <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                 <code>
                   {`git clone https://github.com/ergoplatform/explorer-backend
 cd explorer-backend/modules
@@ -316,7 +317,7 @@ docker network create explorer-network`}
               <p className="text-gray-300 text-sm mb-3">
                 Configure other services (nginx, postgres, redis, adminer) according to their documentation
               </p>
-              <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+              <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                 <code>
                   {`# Run from /explorer/
 docker-compose up -d
@@ -336,7 +337,7 @@ docker ps -a`}
                 <p className="text-gray-300 text-sm mb-2">
                   Paste the following into app.config.js. apiUrl points to your backend API, environments.url points to your frontend:
                 </p>
-                <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+                <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                   <code>
                     {`var __APP_CONFIG__ = {
   apiUrl: 'https://api.ergoplatform.org',
@@ -359,7 +360,7 @@ if (typeof global !== 'undefined') {
               <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
                 <h4 className="text-md font-semibold text-purple-400 mb-2">docker-compose.yaml</h4>
                 <p className="text-gray-300 text-sm mb-2">Complete Docker Compose configuration:</p>
-                <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+                <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                   <code>
                     {`version: '3.4'
 
@@ -470,7 +471,7 @@ networks:
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h3 className="text-lg font-semibold text-white mb-4">Prerequisites</h3>
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-              <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+              <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                 <code>
                   {`sudo apt update
 sudo apt full-upgrade
@@ -493,7 +494,7 @@ createuser ergo -P --interactive`}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h3 className="text-lg font-semibold text-white mb-4">Load Database Schema</h3>
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-              <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+              <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                 <code>
                   {`psql
 create database explorer;
@@ -508,7 +509,7 @@ create database explorer;
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h3 className="text-lg font-semibold text-white mb-4">Build Services</h3>
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-              <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+              <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
                 <code>
                   {`docker build explorer-backend/modules/chain-grabber/
 docker build explorer-backend/modules/explorer-api/

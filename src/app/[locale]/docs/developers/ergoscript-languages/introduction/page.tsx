@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Info, ExternalLink } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/introduction")
 
 export default function ErgoTreeIntroductionPage() {
   return (
@@ -52,7 +52,7 @@ export default function ErgoTreeIntroductionPage() {
 
         <div className="space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-cyan-400 mb-3">1. Deterministic Execution</h3>
+            <h2 className="text-xl font-bold text-cyan-400 mb-3">1. Deterministic Execution</h2>
             <p className="mb-3">
               First, <strong>the language and the contract execution environment must be deterministic</strong>. Once created and stored in the blockchain, a smart contract should always behave predictably and deterministically; it should depend only on a well-defined data context.
             </p>
@@ -62,7 +62,7 @@ export default function ErgoTreeIntroductionPage() {
           </div>
 
           <div>
-            <h3 className="text-xl font-bold text-cyan-400 mb-3">2. Spam Resistance</h3>
+            <h2 className="text-xl font-bold text-cyan-400 mb-3">2. Spam Resistance</h2>
             <p className="mb-3">
               Second, <strong>the language should facilitate spam-resistance</strong>, i.e., defending against attacks where malicious contracts could overload network nodes and bring down the blockchain (<a href="https://bitslog.wordpress.com/2017/01/08/a-bitcoin-transaction-that-takes-5-hours-to-verify/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ler17 <ExternalLink className="w-4 h-4 inline ml-1" /></a>).
             </p>
@@ -72,7 +72,7 @@ export default function ErgoTreeIntroductionPage() {
           </div>
 
           <div>
-            <h3 className="text-xl font-bold text-cyan-400 mb-3">3. Simple Yet Expressive</h3>
+            <h2 className="text-xl font-bold text-cyan-400 mb-3">3. Simple Yet Expressive</h2>
             <p className="mb-3">
               Third, <strong>the contract's language should be simple yet expressive enough</strong> to implement a wide range of practical applications efficiently.
             </p>
@@ -82,7 +82,7 @@ export default function ErgoTreeIntroductionPage() {
           </div>
 
           <div>
-            <h3 className="text-xl font-bold text-cyan-400 mb-3">4. Domain-Specific Design</h3>
+            <h2 className="text-xl font-bold text-cyan-400 mb-3">4. Domain-Specific Design</h2>
             <p className="mb-3">
               Fourth, <strong>simplicity and expressivity are often characteristics of domain-specific languages</strong> (<a href="https://books.google.de/books?hl=en&lr=&id=ri1muolw_YwC&oi=fnd&pg=PT29&dq=Martin+Fowler.+Domain-Specific+Languages.+01+2010.&ots=7Y9bdX4mdj&sig=UGF-xHd6q5xpdnxjEuVshpuPiNo&redir_esc=y#v=onepage&q=Martin%20Fowler.%20Domain-Specific%20Languages.%2001%202010.&f=false" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Fow10 <ExternalLink className="w-4 h-4 inline ml-1" /></a>, <a href="https://dl.acm.org/doi/10.1145/242224.242477" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Hud96 <ExternalLink className="w-4 h-4 inline ml-1" /></a>).
             </p>

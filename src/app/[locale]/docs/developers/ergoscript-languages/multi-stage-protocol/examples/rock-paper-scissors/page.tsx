@@ -1,24 +1,15 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Gamepad2, Copy, Check } from "lucide-react";
-import { BlockMath, InlineMath } from "react-katex";
+import { ArrowLeft, Gamepad2 } from "lucide-react";
+import { InlineMath } from "@/components/math";
 import "katex/dist/katex.min.css";
 
-export default function RockPaperScissorsPage() {
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/examples/rock-paper-scissors")
 
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    });
-  };
+export default function RockPaperScissorsPage() {
 
   return (
     <div className="space-y-8">
@@ -96,7 +87,7 @@ export default function RockPaperScissorsPage() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Stage 1: Start Game Script</h2>
           <div className="text-gray-300 space-y-4">
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`OUTPUTS.forall(
     {(out:Box) =>
@@ -110,8 +101,7 @@ export default function RockPaperScissorsPage() {
 OUTPUTS(0).R4[Byte].get == OUTPUTS(1).R4[Byte].get // same b`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`OUTPUTS.forall(
+              <CopyButton text={`OUTPUTS.forall(
     {(out:Box) =>
         val b = out.R4[Byte].get
         val bobDeadline = out.R6[Int].get
@@ -120,16 +110,7 @@ OUTPUTS(0).R4[Byte].get == OUTPUTS(1).R4[Byte].get // same b`}
         out.propositionBytes == outScript
     }
 ) && OUTPUTS.size == 2 && OUTPUTS(0).R7[SigmaProp].get == alice &&
-OUTPUTS(0).R4[Byte].get == OUTPUTS(1).R4[Byte].get // same b`, 'startGameScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['startGameScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+OUTPUTS(0).R4[Byte].get == OUTPUTS(1).R4[Byte].get // same b`} className="absolute right-2 top-2" />
             </div>
             <p>
               The above code requires that the spending transaction create exactly two outputs, one paying to each player in the event of a draw or both paying to the winner otherwise. In particular, the code requires that (1) register R7 of the first output must contain Alice's public key (for use in the draw scenario), (2) register R4 of each output must contain Bob's choice, and (3) each output must contain at least x tokens protected by outScript, which is given below:
@@ -141,7 +122,7 @@ OUTPUTS(0).R4[Byte].get == OUTPUTS(1).R4[Byte].get // same b`, 'startGameScript'
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Stage 2: End Game Script</h2>
           <div className="text-gray-300 space-y-4">
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`val s = getVar[Coll[Byte]](0).get // Alice's secret byte string s
 val a = getVar[Byte](1).get // Alice's secret choice a
@@ -157,8 +138,7 @@ val receiver = if (a == b) drawPubKey else (if (aliceWins) alice else bob)
 (bob && HEIGHT > bobDeadline) || (receiver && validAliceChoice)`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`val s = getVar[Coll[Byte]](0).get // Alice's secret byte string s
+              <CopyButton text={`val s = getVar[Coll[Byte]](0).get // Alice's secret byte string s
 val a = getVar[Byte](1).get // Alice's secret choice a
 val b = SELF.R4[Byte].get // Bob's public choice b
 val bob = SELF.R5[SigmaProp].get // Bob's public key
@@ -169,16 +149,7 @@ val validCommitment = blake2b256(s ++ Coll(a)) == c
 val validAliceChoice = valid_a && validAliceChoice
 val aliceWins = (a - b) == 1 || (a - b) == -2
 val receiver = if (a == b) drawPubKey else (if (aliceWins) alice else bob)
-(bob && HEIGHT > bobDeadline) || (receiver && validAliceChoice)`, 'endGameScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['endGameScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+(bob && HEIGHT > bobDeadline) || (receiver && validAliceChoice)`} className="absolute right-2 top-2" />
             </div>
             <p>
                              The above code protects the two end-game boxes that Bob generates. The condition <code className="bg-neutral-700 px-2 py-0.5 rounded">(bob &amp;&amp; HEIGHT &gt; bobDeadline)</code> guarantees that Bob automatically wins if Alice does not open her commitment before a certain deadline. Note that Bob has to ensure that R7 of the second output contains his public key. Additionally, he must ensure that R5 of both outputs contains his public key (see below). We do not encode these conditions because if Bob does not follow the protocol, he will automatically lose.

@@ -1,22 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import {
-  BookOpen,
-  ExternalLink,
-  Terminal,
-  ChevronRight,
-  Youtube,
-  List,
-  Shield,
-  Zap,
-  Cpu,
-  Info,
-  CheckCircle,
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { BookOpen, ExternalLink, ChevronRight, Youtube, List, Info, CheckCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/tutorial")
 
 export default function OffTheGridTutorialPage() {
   return (
@@ -48,7 +36,7 @@ export default function OffTheGridTutorialPage() {
             href="https://www.youtube.com/watch?v=LsRb8_G9rzE"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-red-500 rounded-xl font-semibold text-white text-lg hover:bg-red-600"
+            className="inline-flex items-center px-6 py-3 bg-red-600 rounded-xl font-semibold text-white text-lg hover:bg-red-700"
           >
             <Youtube className="w-5 h-5 mr-2" /> Video Walkthrough
           </a>

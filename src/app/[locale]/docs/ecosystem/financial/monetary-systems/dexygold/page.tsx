@@ -1,35 +1,25 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { 
-  Coins, 
-  Shield, 
-  Code, 
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Shield,
   ExternalLink,
   ChevronRight,
-  Lock,
   Cpu,
-  Database,
   CheckCircle,
-  Zap,
-  Users,
-  Globe,
-  GitBranch,
   Brain,
-  GitCommit,
   Network,
-  FileText,
   Play,
   BookOpen,
-  Atom,
   TrendingUp,
   AlertTriangle,
   Target,
   Banknote,
   BarChart3,
-  Settings
+  Settings,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/monetary-systems/dexygold")
 
 export default function DexyGoldPage() {
   return (
@@ -50,12 +40,12 @@ export default function DexyGoldPage() {
             <ChevronRight className="w-5 h-5 mr-2" /> Back to Monetary Systems
           </Link>
           <a
-            href="/docs/ecosystem/financial/monetary-systems/dexygold"
+            href="https://docs.ergoplatform.com/eco/dexy/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-orange-400 px-4 py-2 font-semibold text-black transition-colors hover:bg-orange-300"
           >
-            <ExternalLink className="w-5 h-5 mr-2" /> View Beta
+            <ExternalLink className="h-4 w-4" /> Official documentation
           </a>
         </div>
       </div>
@@ -165,6 +155,14 @@ export default function DexyGoldPage() {
         </div>
       </div>
 
+      <div className="mb-8 rounded-xl border border-red-400/40 bg-red-500/10 p-6" role="note">
+        <h2 className="mb-2 mt-0 text-xl font-bold text-red-200">Check the contracts before you use DexyGold or USE</h2>
+        <p className="mb-0 text-gray-200">
+          The official documentation reports an incident in the Dexy liquidity pools in September 2026: the USE and DexyGold
+          contract templates lacked some checks of the pool input. In December 2026 the corrected contracts were still a proposal.
+          Read the <a href="https://docs.ergoplatform.com/eco/dexy/" target="_blank" rel="noopener noreferrer">current status</a> first.
+        </p>
+      </div>
       {/* Design Overview Section */}
       <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8">
         <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
@@ -216,15 +214,15 @@ export default function DexyGoldPage() {
         </p>
         <div className="grid md:grid-cols-3 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">LP UI</h4>
+            <h3 className="font-bold text-orange-400 mb-2">LP UI</h3>
             <p className="text-gray-300 text-sm">Liquidity pool interface for trading</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Bank UI</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Bank UI</h3>
             <p className="text-gray-300 text-sm">Central bank interface for minting</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Testnet</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Testnet</h3>
             <p className="text-gray-300 text-sm">Testnet Nautilus wallet required</p>
           </div>
         </div>
@@ -375,19 +373,19 @@ export default function DexyGoldPage() {
             <ul className="space-y-2 text-gray-300">
               <li className="flex items-center gap-2">
                 <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/monetary-systems/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">DexySpec</a>
+                <a href="https://github.com/ergoplatform/ergo-jde/blob/main/kiosk/src/test/scala/kiosk/dexy/DexySpec.scala" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">DexySpec</a>
               </li>
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/monetary-systems/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Dexy Stablecoin Design</a>
+                <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                <a href="https://github.com/ergoplatform/ergo-jde/blob/main/kiosk/src/test/scala/kiosk/dexy/Dexy.md" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Dexy Stablecoin Design</a>
               </li>
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/monetary-systems/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Dexy: USD Simplest Stablecoin</a>
+                <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                <a href="https://www.ergoforum.org/t/dexy-usd-simplest-stablecoin-design/1430" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Dexy: USD Simplest Stablecoin</a>
               </li>
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/monetary-systems/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Dexy Enhancements and Attack Mitigation</a>
+                <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                <a href="https://docs.ergoplatform.com/assets/pdf/dexy.pdf" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Draft Whitepaper</a>
               </li>
             </ul>
           </div>
@@ -396,20 +394,12 @@ export default function DexyGoldPage() {
             <h3 className="text-xl font-bold mb-3">Community</h3>
             <ul className="space-y-2 text-gray-300">
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/monetary-systems/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Join the DexyGold community on Telegram</a>
+                <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                <a href="https://t.me/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">DexyGold on Telegram</a>
               </li>
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/monetary-systems/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Join the DexyGold community on Discord</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/monetary-systems/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">GitHub Repository</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/monetary-systems/dexygold" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Draft Whitepaper</a>
+                <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                <a href="https://github.com/kushti/dexy-stable" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">GitHub Repository</a>
               </li>
             </ul>
           </div>

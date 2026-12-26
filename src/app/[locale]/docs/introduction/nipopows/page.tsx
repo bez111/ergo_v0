@@ -1,16 +1,14 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { 
-  BookOpen, 
-  Zap, 
-  Layers, 
-  ArrowRightLeft, 
-  Link2, 
-  ExternalLink,
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { UrlTabs } from "@/components/ui/url-tabs";
+import {
+  BookOpen,
+  Zap,
+  Layers,
+  ArrowRightLeft,
+  Link2,
   CheckCircle,
   Brain,
   Cpu,
@@ -19,20 +17,17 @@ import {
   Code,
   Star,
   Target,
-  Lock,
   Network,
   Smartphone,
-  ArrowRight,
-  FileText,
-  Video,
-  ChevronRight
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
+export const metadata = docsMetadata("/docs/introduction/nipopows")
+
 export default function NipopowsPage() {
   return (
-    <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-4 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+    <UrlTabs defaultValue="overview" className="w-full">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <BookOpen className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -71,9 +66,9 @@ export default function NipopowsPage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Brain className="w-5 h-5 text-orange-400" /> How NIPoPoWs Work
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               NIPoPoWs consist of a <strong>prover</strong> (full node on the source blockchain) and a <strong>verifier</strong> (who does not have access to the full blockchain but knows its genesis block).
             </p>
@@ -94,9 +89,9 @@ export default function NipopowsPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Code className="w-5 h-5 text-cyan-400" /> Ergo's Block Structure
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Ergo's block structure incorporates an <strong>extension</strong> section that houses NIPoPoW links, updated every 1,024 block epochs.
             </p>
@@ -124,9 +119,9 @@ export default function NipopowsPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
                 <Zap className="w-4 h-4" /> Light Clients
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 NIPoPoWs facilitate the creation of efficient light clients, enhancing accessibility and scalability of blockchain networks.
               </p>
@@ -137,9 +132,9 @@ export default function NipopowsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                 <Layers className="w-4 h-4" /> Light Miners
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 NIPoPoWs enable logarithmic space mining, allowing "light miners" to start with block headers without downloading the entire blockchain.
               </p>
@@ -150,9 +145,9 @@ export default function NipopowsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <ArrowRightLeft className="w-4 h-4" /> Sidechains
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 NIPoPoWs enable the construction of trustless proof-of-work sidechains, allowing communication between blockchains without trusted intermediaries.
               </p>
@@ -225,7 +220,7 @@ export default function NipopowsPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">Source Blockchain</h4>
+                <h3 className="font-bold text-green-400 mb-2">Source Blockchain</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -242,7 +237,7 @@ export default function NipopowsPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">Target Blockchain</h4>
+                <h3 className="font-bold text-blue-400 mb-2">Target Blockchain</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -330,9 +325,9 @@ export default function NipopowsPage() {
         {/* Core Benefits */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Cpu className="w-5 h-5 text-green-400" /> Resource Efficiency
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Light clients can operate without maintaining the entire blockchain, significantly reducing storage and bandwidth requirements.
             </p>
@@ -353,9 +348,9 @@ export default function NipopowsPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Shield className="w-5 h-5 text-blue-400" /> Security & Verification
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Light clients can verify the occurrence of events using succinct proofs, maintaining security without full node requirements.
             </p>
@@ -387,7 +382,7 @@ export default function NipopowsPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">Prover (Full Node)</h4>
+                <h3 className="font-bold text-orange-400 mb-2">Prover (Full Node)</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -404,7 +399,7 @@ export default function NipopowsPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Verifier (Light Client)</h4>
+                <h3 className="font-bold text-cyan-400 mb-2">Verifier (Light Client)</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -552,9 +547,9 @@ export default function NipopowsPage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Layers className="w-5 h-5 text-orange-400" /> Logarithmic Space Mining
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Light miners can start with block headers, similar to light clients, without downloading the entire blockchain.
             </p>
@@ -575,9 +570,9 @@ export default function NipopowsPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Target className="w-5 h-5 text-cyan-400" /> Selective Block Retention
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               By retaining only a select few important blocks, light miners can validate the entire blockchain.
             </p>
@@ -609,7 +604,7 @@ export default function NipopowsPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">Velvet Fork Integration</h4>
+                <h3 className="font-bold text-green-400 mb-2">Velvet Fork Integration</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -626,7 +621,7 @@ export default function NipopowsPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">Network Stability</h4>
+                <h3 className="font-bold text-blue-400 mb-2">Network Stability</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -771,9 +766,9 @@ export default function NipopowsPage() {
         {/* Core Features */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Shield className="w-5 h-5 text-green-400" /> Trustless Communication
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Sidechains enable communication between blockchains without trusted intermediaries, ensuring decentralization.
             </p>
@@ -794,9 +789,9 @@ export default function NipopowsPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <ArrowRightLeft className="w-5 h-5 text-orange-400" /> Two-Way Peg
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Assets can be transferred from one blockchain to another and back, implementing a secure two-way peg system.
             </p>
@@ -828,7 +823,7 @@ export default function NipopowsPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">SPV Proofs</h4>
+                <h3 className="font-bold text-green-400 mb-2">SPV Proofs</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -845,7 +840,7 @@ export default function NipopowsPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">Security Features</h4>
+                <h3 className="font-bold text-blue-400 mb-2">Security Features</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -948,7 +943,7 @@ export default function NipopowsPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">Source Blockchain Requirements</h4>
+                <h3 className="font-bold text-green-400 mb-2">Source Blockchain Requirements</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -965,7 +960,7 @@ export default function NipopowsPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">Target Blockchain Requirements</h4>
+                <h3 className="font-bold text-blue-400 mb-2">Target Blockchain Requirements</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -1016,6 +1011,6 @@ export default function NipopowsPage() {
           </div>
         </div>
       </TabsContent>
-    </Tabs>
+    </UrlTabs>
   );
 } 

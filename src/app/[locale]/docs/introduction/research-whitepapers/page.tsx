@@ -1,8 +1,10 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import React from "react";
-import { BookOpen, FileText, Video, Star, ExternalLink, Quote, Users } from "lucide-react";
+import { BookOpen, FileText, Video, Star, ExternalLink, Users } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/introduction/research-whitepapers")
 
 const overviews = [
   { title: "Whitepaper I: Ergo: The Resilient Platform For Contractual Money", url: "/api/pdf/documents/Ergo- A Resilient Platform For Contractual Money.pdf" },

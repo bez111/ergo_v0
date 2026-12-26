@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/sigma-propositions")
 
 export default function SigmaPropositionsPage() {
   return (
@@ -81,7 +49,7 @@ export default function SigmaPropositionsPage() {
           You can create <code className="bg-neutral-800 px-1 rounded">SigmaProp</code> values from standard boolean expressions using the <code className="bg-neutral-800 px-1 rounded">sigmaProp</code> function. This allows you to define arbitrary spending conditions based on context variables, register values, etc.
         </div>
 
-        <CodeBlock>{`{
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`{
   val mathIsHard: Boolean = (1 + 1) != 2
   sigmaProp(mathIsHard) // SigmaProp created from a boolean using the sigmaProp function
                         // What would this contract evaluate to?
@@ -92,7 +60,7 @@ export default function SigmaPropositionsPage() {
           Public Keys (represented as <code className="bg-neutral-800 px-1 rounded">GroupElement</code> in ErgoScript, essentially the part of your address that makes it unique) can be directly converted into <code className="bg-neutral-800 px-1 rounded">SigmaProp</code> values using functions like <code className="bg-neutral-800 px-1 rounded">proveDlog</code>. When such a <code className="bg-neutral-800 px-1 rounded">SigmaProp</code> is used, the contract checks if the transaction was signed by the corresponding private key. You can think of this as literally signing the transaction with your digital signature to prove authorization.
         </div>
 
-        <CodeBlock>{`{
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`{
   // You can use the PK function to
   // hardcode an address's public key into your contract
   val myPK: SigmaProp = PK("9etXmP7D3ZkWssDopWcWkCPpjn22RVuEyXoFSbVPWAvvzDbcDXE")
@@ -105,7 +73,7 @@ export default function SigmaPropositionsPage() {
           Much like booleans, you can use logical operations (<code className="bg-neutral-800 px-1 rounded">&amp;&amp;</code> for AND, <code className="bg-neutral-800 px-1 rounded">||</code> for OR) on <code className="bg-neutral-800 px-1 rounded">SigmaProp</code> values to build more complex spending logic for your contract.
         </div>
 
-        <CodeBlock>{`{
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`{
   val enoughERG = INPUTS(0).value > 1000000
   val myPK = PK("9etXmP7D3ZkWssDopWcWkCPpjn22RVuEyXoFSbVPWAvvzDbcDXE")
 
@@ -122,7 +90,7 @@ export default function SigmaPropositionsPage() {
 
         <h2 className="text-2xl font-bold text-cyan-400 mb-4">Pin-lock Contract</h2>
 
-        <CodeBlock>{`{
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`{
   sigmaProp( INPUTS(0).R4[Coll[Byte]].get == blake2b256(OUTPUTS(0).R4[Coll[Byte]].get) )
 }`}</CodeBlock>
 
@@ -140,7 +108,7 @@ export default function SigmaPropositionsPage() {
 
         <h2 className="text-2xl font-bold text-cyan-400 mb-4">Pin-lock Contract (with SELF)</h2>
 
-        <CodeBlock>{`{
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`{
   sigmaProp( SELF.R4[Coll[Byte]].get == blake2b256(OUTPUTS(0).R4[Coll[Byte]].get) )
 }`}</CodeBlock>
 

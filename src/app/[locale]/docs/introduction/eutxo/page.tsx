@@ -1,38 +1,33 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { 
-  Database, 
-  Zap, 
-  GitBranch, 
-  Globe, 
+import {
+  Database,
+  Zap,
+  GitBranch,
+  Globe,
   BookOpen,
-  FileText, 
-  Video, 
-  Shield, 
-  Coins, 
-  Lock, 
-  Cpu, 
+  FileText,
+  Video,
+  Shield,
+  Coins,
+  Lock,
+  Cpu,
   Code,
   CheckCircle,
   ExternalLink,
-  ChevronRight,
   Brain,
-  Rocket,
-  Eye,
-  Key,
-  Network,
-  Smartphone,
   ArrowRight,
   Star,
   Target,
   Layers,
-  FileQuestion
+  FileQuestion,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/introduction/eutxo")
 
 const resourceLinks = {
   articles: [
@@ -75,7 +70,7 @@ function ResourceCards({ items, icon }: { items: { title: string; url: string }[
 export default function EutxoPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <BookOpen className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -116,7 +111,7 @@ export default function EutxoPage() {
               href="/docs/introduction/faq"
               className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"
             >
-              <FileText className="w-5 h-5 mr-2" /> Learn More
+              <FileText className="w-5 h-5 mr-2" /> Learn More<span className="sr-only">: Ergo FAQ</span>
             </Link>
           </div>
         </div>
@@ -131,9 +126,9 @@ export default function EutxoPage() {
         {/* Core Benefits Grid */}
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Lock className="w-5 h-5 text-green-400" /> Enhanced Privacy
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               UTXOs being one-time objects allow for formalized privacy measures, enhancing user confidentiality through advanced cryptographic protocols.
             </p>
@@ -154,9 +149,9 @@ export default function EutxoPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Cpu className="w-5 h-5 text-blue-400" /> Superior Scalability
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               UTXO's inherent design supports parallel transaction processing, making it simpler to scale the network and handle high transaction volumes.
             </p>
@@ -177,9 +172,9 @@ export default function EutxoPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Globe className="w-5 h-5 text-purple-400" /> Interoperability
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               UTXOs are well-suited for off-chain and sidechain protocols, enabling seamless integration with various solutions beyond the main chain.
             </p>
@@ -200,9 +195,9 @@ export default function EutxoPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Coins className="w-5 h-5 text-yellow-400" /> Predictable Costs
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               In Ergo, transaction costs are predictable and significantly lower than account-based models, eliminating the need for gas-like mechanisms.
             </p>
@@ -256,21 +251,21 @@ export default function EutxoPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
                 <Target className="w-4 h-4" /> Data Inputs
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">Read-only access to UTXO data without consuming them, enabling oracle integration and complex smart contract logic.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                 <Layers className="w-4 h-4" /> Multi-Stage Protocols
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">Complex smart contracts that span multiple transactions with sophisticated state management capabilities.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Zap className="w-4 h-4" /> Atomic Swaps
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">Trustless cross-chain token exchanges without intermediaries or centralized exchanges.</p>
             </div>
           </div>
@@ -362,9 +357,9 @@ export default function EutxoPage() {
         {/* Core Concepts Section */}
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
               <Database className="w-6 h-6 text-orange-400" /> Account Model
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               In the Account model, balances are represented as simple numerical values that increase or decrease with transactions, similar to traditional banking.
             </p>
@@ -389,9 +384,9 @@ export default function EutxoPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
               <Shield className="w-6 h-6 text-green-400" /> UTXO Model
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               The UTXO model considers balances as collections of unspent outputs, each with its own identity and spending conditions.
             </p>
@@ -426,22 +421,22 @@ export default function EutxoPage() {
               Let's illustrate how UTXO transactions work with a practical example:
             </p>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Transaction Flow:</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Transaction Flow:</h3>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2">
-                  <span className="w-4 h-4 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold">1</span>
+                  <span className="w-4 h-4 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold">1</span>
                   Alice has 100 ERG in UTXOs
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-4 h-4 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold">2</span>
+                  <span className="w-4 h-4 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold">2</span>
                   Sends 75 ERG to Bob, keeps 25 ERG
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-4 h-4 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold">3</span>
+                  <span className="w-4 h-4 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold">3</span>
                   Charlie has 250 ERG, sends 150 ERG to Bob
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-4 h-4 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold">4</span>
+                  <span className="w-4 h-4 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold">4</span>
                   Bob combines UTXOs and sends 205 ERG to Dave
                 </li>
               </ul>
@@ -630,21 +625,21 @@ export default function EutxoPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
                 <Target className="w-4 h-4" /> Data Inputs
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">Read-only access to UTXO data without consuming them, enabling oracle integration.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                 <Layers className="w-4 h-4" /> Multi-Stage Protocols
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">Complex smart contracts spanning multiple transactions with sophisticated state management.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Zap className="w-4 h-4" /> Atomic Swaps
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm">Trustless cross-chain token exchanges without intermediaries or centralized exchanges.</p>
             </div>
           </div>
@@ -703,9 +698,9 @@ export default function EutxoPage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Shield className="w-5 h-5 text-green-400" /> Trustless Exchange
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Atomic swaps enable direct, trustless exchange of assets between different blockchain networks without requiring third-party intermediaries.
             </p>
@@ -726,9 +721,9 @@ export default function EutxoPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Zap className="w-5 h-5 text-blue-400" /> Binary Execution
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Traditional atomic swaps operate on a 'fill-or-kill' principle - transactions are either completed in full or not executed at all.
             </p>
@@ -759,34 +754,34 @@ export default function EutxoPage() {
               Here's a simplified step-by-step overview of how atomic swaps work:
             </p>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Step-by-Step Process:</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Step-by-Step Process:</h3>
               <ul className="space-y-3 text-sm">
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">1</span>
+                  <span className="w-6 h-6 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">1</span>
                   <div>
                     <span className="font-semibold">Agreement:</span> Alice and Bob agree to trade 1 BTC for 50,000 ERG. Neither party trusts the other completely.
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">2</span>
+                  <span className="w-6 h-6 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">2</span>
                   <div>
                     <span className="font-semibold">Secret Creation:</span> Alice creates a secret random number and generates its hash. She creates a Bitcoin transaction locking 1 BTC with a script requiring the secret.
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">3</span>
+                  <span className="w-6 h-6 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">3</span>
                   <div>
                     <span className="font-semibold">Counter Transaction:</span> Bob creates a similar transaction on Ergo, locking 50,000 ERG with the same hash, but cannot execute without the secret.
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">4</span>
+                  <span className="w-6 h-6 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">4</span>
                   <div>
                     <span className="font-semibold">Execution:</span> After confirming Bob's transaction, Alice reveals the secret, allowing both parties to claim their assets.
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">5</span>
+                  <span className="w-6 h-6 shrink-0 bg-orange-400 rounded-full flex items-center justify-center text-xs text-black font-bold mt-0.5">5</span>
                   <div>
                     <span className="font-semibold">Time Limits:</span> Both parties can set time limits to prevent indefinite locking if the secret isn't revealed.
                   </div>
@@ -807,7 +802,7 @@ export default function EutxoPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6 mt-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">Traditional Atomic Swaps</h4>
+                <h3 className="font-bold text-green-400 mb-2">Traditional Atomic Swaps</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <div className="w-4 h-4 text-red-400">✗</div>
@@ -824,7 +819,7 @@ export default function EutxoPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">Ergo's Enhanced Swaps</h4>
+                <h3 className="font-bold text-green-400 mb-2">Ergo's Enhanced Swaps</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -929,7 +924,7 @@ export default function EutxoPage() {
               Atomic swaps use cryptographic techniques including hash time-locked contracts (HTLCs) and the secp256k1 elliptic curve for secure cross-chain transactions.
             </p>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Key Components:</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Key Components:</h3>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-orange-400 rounded-full"></span>
@@ -1087,7 +1082,7 @@ export default function EutxoPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-bold text-orange-400 mb-3">Ergo's Native Tokens</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Ergo's Native Tokens</h3>
               <p className="text-gray-300 mb-3 text-sm">
                 Ergo's token issuance is standardized through EIP4. Tokens are stored in the R2 register of a box.
               </p>
@@ -1107,7 +1102,7 @@ export default function EutxoPage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-cyan-400 mb-3">Cardano's Native Tokens</h4>
+              <h3 className="font-bold text-cyan-400 mb-3">Cardano's Native Tokens</h3>
               <p className="text-gray-300 mb-3 text-sm">
                 Native tokens on Cardano allow for transacting multiple assets without smart contracts.
               </p>
@@ -1135,7 +1130,7 @@ export default function EutxoPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-bold text-orange-400 mb-3">ErgoScript Approach</h4>
+              <h3 className="font-bold text-orange-400 mb-3">ErgoScript Approach</h3>
               <p className="text-gray-300 mb-3 text-sm">
                 ErgoScript is a call-by-value, higher-order functional language without recursion. It defines guarding propositions for coins as logical formulas.
               </p>
@@ -1155,7 +1150,7 @@ export default function EutxoPage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-cyan-400 mb-3">Plutus Approach</h4>
+              <h3 className="font-bold text-cyan-400 mb-3">Plutus Approach</h3>
               <p className="text-gray-300 mb-3 text-sm">
                 Plutus is a Turing-complete, higher-order functional programming language subset of Haskell, designed specifically for smart contracts.
               </p>
@@ -1188,7 +1183,7 @@ export default function EutxoPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">Ergo's Sigma Protocols</h4>
+                <h3 className="font-bold text-green-400 mb-2">Ergo's Sigma Protocols</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -1205,7 +1200,7 @@ export default function EutxoPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Cardano's Privacy</h4>
+                <h3 className="font-bold text-cyan-400 mb-2">Cardano's Privacy</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <div className="w-4 h-4 text-yellow-400">⚠</div>
@@ -1236,7 +1231,7 @@ export default function EutxoPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-bold text-orange-400 mb-3">Ergo's Data Inputs</h4>
+                <h3 className="font-bold text-orange-400 mb-3">Ergo's Data Inputs</h3>
                 <p className="text-gray-300 mb-3 text-sm">
                   Ergo's eUTXO model supports data inputs, which allow transactions to read data from other boxes (UTXOs) without consuming them.
                 </p>
@@ -1256,7 +1251,7 @@ export default function EutxoPage() {
                 </ul>
               </div>
               <div>
-                <h4 className="font-bold text-cyan-400 mb-3">Cardano's Reference Inputs</h4>
+                <h3 className="font-bold text-cyan-400 mb-3">Cardano's Reference Inputs</h3>
                 <p className="text-gray-300 mb-3 text-sm">
                   Cardano introduced reference inputs in the Vasil Hardfork, enabling functionality similar to Ergo's data inputs.
                 </p>
@@ -1290,7 +1285,7 @@ export default function EutxoPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">Rosen Bridge</h4>
+                <h3 className="font-bold text-green-400 mb-2">Rosen Bridge</h3>
                 <p className="text-gray-300 text-sm mb-3">
                   Currently live bridge enabling transfer of wrapped ADA tokens between Cardano and Ergo, promoting interoperability and collaboration.
                 </p>
@@ -1301,7 +1296,7 @@ export default function EutxoPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">ErgoMixer</h4>
+                <h3 className="font-bold text-green-400 mb-2">ErgoMixer</h3>
                 <p className="text-gray-300 text-sm mb-3">
                   The only token mixer in the space, enabling users to mix wrapped ADA and other native tokens like wrapped HOSKY.
                 </p>
@@ -1322,25 +1317,25 @@ export default function EutxoPage() {
           </h2>
           <div className="space-y-4">
             <div className="border-b border-neutral-700 pb-4">
-              <h4 className="font-bold text-orange-400 mb-2">What are the similarities and differences between Ergo and Cardano's native assets?</h4>
+              <h3 className="font-bold text-orange-400 mb-2">What are the similarities and differences between Ergo and Cardano's native assets?</h3>
               <p className="text-gray-300 text-sm">
                 Ergo and Cardano both support native assets within their respective blockchain ecosystems. They both utilize the eUTXO model, but they employ different scripting languages (Ergo uses ErgoScript, while Cardano uses Plutus) and have distinct approaches to data storage, global state management, and minting policies.
               </p>
             </div>
             <div className="border-b border-neutral-700 pb-4">
-              <h4 className="font-bold text-orange-400 mb-2">Can Ergo's multiasset ledger interact with Cardano's ledger?</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Can Ergo's multiasset ledger interact with Cardano's ledger?</h3>
               <p className="text-gray-300 text-sm">
                 While Ergo and Cardano share similarities due to their use of the eUTXO model, their ledgers are not directly interoperable. This is primarily due to differences in their scripting languages, minting policies, and data handling mechanisms.
               </p>
             </div>
             <div className="border-b border-neutral-700 pb-4">
-              <h4 className="font-bold text-orange-400 mb-2">Does Ergo have a feature similar to Cardano's CIP25?</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Does Ergo have a feature similar to Cardano's CIP25?</h3>
               <p className="text-gray-300 text-sm">
                 Ergo has a robust set of features and improvements, but as of now, there is no direct equivalent to Cardano's CIP25 in the Ergo ecosystem.
               </p>
             </div>
             <div>
-              <h4 className="font-bold text-orange-400 mb-2">Does Ergo offer a feature like Cardano's dbsync?</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Does Ergo offer a feature like Cardano's dbsync?</h3>
               <p className="text-gray-300 text-sm">
                 Yes, Ergo provides a similar feature through its Explorer tool, which allows users to synchronize and interact with the Ergo blockchain.
               </p>
@@ -1360,7 +1355,7 @@ export default function EutxoPage() {
               <span className="text-gray-300">UTXO vs Account</span>
             </Link>
             <Link
-              href="/docs/introduction/eutxo"
+              href="/docs/ecosystem/financial/dex/single-tx-swap"
               className="flex items-center justify-center px-4 py-3 bg-neutral-800 rounded-lg hover:bg-neutral-700 transition-colors"
             >
               <Zap className="w-5 h-5 mr-2 text-cyan-400" />
@@ -1401,9 +1396,9 @@ export default function EutxoPage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Database className="w-5 h-5 text-orange-400" /> UTXO State
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               The UTXO state is a database of all unspent transaction outputs, or boxes. Each box is an immutable unit, which can be created or removed, but never altered.
             </p>
@@ -1424,9 +1419,9 @@ export default function EutxoPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Code className="w-5 h-5 text-cyan-400" /> Transaction Validation
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               In the eUTXO model, Ergo allows smart contracts to utilize UTXOs as data inputs without modifying them, enabling parallel computation and facilitating non-custodial atomic swaps.
             </p>
@@ -1458,7 +1453,7 @@ export default function EutxoPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">Input Boxes</h4>
+                <h3 className="font-bold text-orange-400 mb-2">Input Boxes</h3>
                 <p className="text-gray-300 text-sm mb-3">
                   The source of funds for the transaction and will be destroyed by the transaction.
                 </p>
@@ -1469,7 +1464,7 @@ export default function EutxoPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Output Boxes</h4>
+                <h3 className="font-bold text-cyan-400 mb-2">Output Boxes</h3>
                 <p className="text-gray-300 text-sm mb-3">
                   The destination of funds and will be created by the transaction.
                 </p>
@@ -1493,7 +1488,7 @@ export default function EutxoPage() {
               Each box is not just a simple coin; it houses data, code, and registers, with all of its contents exclusively stored in the registers. Four pre-defined registers contain the box's monetary value, its protection script, and the ID of the transaction that created the box.
             </p>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-3">Box Structure:</h4>
+              <h3 className="font-bold text-orange-400 mb-3">Box Structure:</h3>
               <div className="grid md:grid-cols-2 gap-4 text-sm">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
@@ -1534,7 +1529,7 @@ export default function EutxoPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-red-400 mb-2">When UTXO is Spent</h4>
+                <h3 className="font-bold text-red-400 mb-2">When UTXO is Spent</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <div className="w-4 h-4 text-red-400">→</div>
@@ -1551,7 +1546,7 @@ export default function EutxoPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">When New Outputs Created</h4>
+                <h3 className="font-bold text-green-400 mb-2">When New Outputs Created</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
@@ -1654,7 +1649,7 @@ export default function EutxoPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">Developer Challenges</h4>
+                <h3 className="font-bold text-orange-400 mb-2">Developer Challenges</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <div className="w-4 h-4 text-yellow-400">⚠</div>
@@ -1671,7 +1666,7 @@ export default function EutxoPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Technical Requirements</h4>
+                <h3 className="font-bold text-cyan-400 mb-2">Technical Requirements</h3>
                 <ul className="space-y-2 text-gray-300 text-sm">
                   <li className="flex items-center gap-2">
                     <div className="w-4 h-4 text-blue-400">→</div>

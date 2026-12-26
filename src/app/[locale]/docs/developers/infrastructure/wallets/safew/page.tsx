@@ -1,19 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import {
-  Lock,
-  ExternalLink,
-  Info,
-  AlertTriangle,
-  ChevronRight,
-  BookOpen,
-  Users,
-  Globe
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Lock, ExternalLink, Info, AlertTriangle, ChevronRight, BookOpen, Globe } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/safew")
 
 export default function SafeWPage() {
   return (

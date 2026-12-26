@@ -1,14 +1,13 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import { Metadata } from 'next'
-import Link from 'next/link'
+import { docsMetadata } from "@/lib/seo/docs-metadata"
+import { Link } from "@/i18n/navigation"
 import { Database, Package, GitBranch, Key, Coins, Clock, Shield, Code, ChevronRight, ExternalLink, Info } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Box Model | Ergo Developers',
-  description: 'Understanding Ergo\'s box-based UTXO model - the foundation of all smart contracts and transactions',
-  keywords: 'Ergo box, UTXO, eUTXO, box model, smart contracts, registers, tokens'
-}
+export const metadata = docsMetadata("/docs/developers/box", {
+  title: "Box Model",
+  description: "Understanding Ergo's box-based UTXO model - the foundation of all smart contracts and transactions",
+})
 
 export default function BoxModelPage() {
   return (
@@ -106,23 +105,23 @@ export default function BoxModelPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="bg-black/50 rounded-lg p-4">
-              <h4 className="text-orange-400 font-mono mb-2">R0 - Value</h4>
+              <h3 className="text-orange-400 font-mono mb-2">R0 - Value</h3>
               <p className="text-gray-400 text-sm">Amount of nanoERG in the box</p>
             </div>
             <div className="bg-black/50 rounded-lg p-4">
-              <h4 className="text-orange-400 font-mono mb-2">R1 - Script</h4>
+              <h3 className="text-orange-400 font-mono mb-2">R1 - Script</h3>
               <p className="text-gray-400 text-sm">ErgoTree script (guard condition)</p>
             </div>
             <div className="bg-black/50 rounded-lg p-4">
-              <h4 className="text-orange-400 font-mono mb-2">R2 - Tokens</h4>
+              <h3 className="text-orange-400 font-mono mb-2">R2 - Tokens</h3>
               <p className="text-gray-400 text-sm">Array of token IDs and amounts</p>
             </div>
             <div className="bg-black/50 rounded-lg p-4">
-              <h4 className="text-orange-400 font-mono mb-2">R3 - Creation Info</h4>
+              <h3 className="text-orange-400 font-mono mb-2">R3 - Creation Info</h3>
               <p className="text-gray-400 text-sm">Creation height and transaction ID/index</p>
             </div>
             <div className="bg-black/50 rounded-lg p-4 md:col-span-2">
-              <h4 className="text-cyan-400 font-mono mb-2">R4-R9 - User Defined</h4>
+              <h3 className="text-cyan-400 font-mono mb-2">R4-R9 - User Defined</h3>
               <p className="text-gray-400 text-sm">
                 Available for storing arbitrary data like addresses, numbers, byte arrays, or complex data structures
               </p>
@@ -178,7 +177,7 @@ export default function BoxModelPage() {
         {/* Code Example */}
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-8 mb-8">
           <h2 className="text-2xl font-bold text-white mb-6">Example: Creating a Box</h2>
-          <pre className="bg-black rounded-lg p-6 overflow-x-auto">
+          <pre tabIndex={0} className="bg-black rounded-lg p-6 overflow-x-auto">
             <code className="text-gray-300 text-sm">{`// Using Fleet SDK (JavaScript)
 const box = new OutputBuilder(
   1000000000n, // 1 ERG in nanoERG

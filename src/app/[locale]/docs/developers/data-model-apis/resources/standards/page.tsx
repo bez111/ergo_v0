@@ -1,10 +1,10 @@
-"use client";
+ 
 
-/* eslint-disable @next/next/no-html-link-for-pages */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Shield, Smartphone, CreditCard, Zap, FileText, Settings, Globe, Code } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/resources/standards")
 
 export default function StandardsPage() {
   return (
@@ -17,7 +17,7 @@ export default function StandardsPage() {
       {/* Introduction */}
       <div className="bg-indigo-400/10 border border-indigo-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-indigo-500/20 rounded-lg flex items-center justify-center">
             <FileText className="w-6 h-6 text-indigo-400" />
           </div>
           <h2 className="text-2xl font-bold text-indigo-400">Ergo Improvement Proposals (EIPs)</h2>
@@ -28,12 +28,10 @@ export default function StandardsPage() {
       </div>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/resources" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/resources" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Resources</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -41,7 +39,7 @@ export default function StandardsPage() {
         <Link href="/docs/developers/data-model-apis/resources/standards/eip17" className="group">
           <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
                 <Shield className="w-6 h-6 text-blue-400" />
               </div>
               <h3 className="text-xl font-semibold text-blue-400">Proxy Contracts</h3>
@@ -73,7 +71,7 @@ export default function StandardsPage() {
         <Link href="/docs/developers/data-model-apis/resources/standards/eip20" className="group">
           <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                 <Smartphone className="w-6 h-6 text-green-400" />
               </div>
               <h3 className="text-xl font-semibold text-green-400">ErgoPay Protocol</h3>
@@ -105,7 +103,7 @@ export default function StandardsPage() {
         <Link href="/docs/developers/data-model-apis/resources/standards/eip25" className="group">
           <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                 <CreditCard className="w-6 h-6 text-purple-400" />
               </div>
               <h3 className="text-xl font-semibold text-purple-400">Payment Request URI</h3>
@@ -137,7 +135,7 @@ export default function StandardsPage() {
         <Link href="/docs/developers/data-model-apis/resources/standards/jitc" className="group">
           <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 cursor-pointer relative h-full">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                 <Zap className="w-6 h-6 text-orange-400" />
               </div>
               <h3 className="text-xl font-semibold text-orange-400">Just-In-Time Costing</h3>
@@ -173,18 +171,18 @@ export default function StandardsPage() {
           <div>
             <h3 className="text-lg font-semibold mb-3 text-gray-300">Asset Standards</h3>
             <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
-              <li><a href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-4: Asset Standard</a> - Token creation and management</li>
-              <li><a href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-21: Token Verification</a> - Token authenticity verification</li>
-              <li><a href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-22: Auction Contract</a> - Standard auction implementation</li>
-              <li><a href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-24: Artwork Contract</a> - Digital artwork management</li>
+              <li><Link href="/docs/developers/data-model-apis/assets/standards/asset-standard" className="text-orange-400 hover:underline">EIP-4: Asset Standard</Link> - Token creation and management</li>
+              <li><Link href="/docs/developers/data-model-apis/assets/standards/genuine-token-verification" className="text-orange-400 hover:underline">EIP-21: Token Verification</Link> - Token authenticity verification</li>
+              <li><Link href="/docs/developers/data-model-apis/assets/standards/auction-contract" className="text-orange-400 hover:underline">EIP-22: Auction Contract</Link> - Standard auction implementation</li>
+              <li><Link href="/docs/developers/data-model-apis/assets/standards/artwork-contract" className="text-orange-400 hover:underline">EIP-24: Artwork Contract</Link> - Digital artwork management</li>
             </ul>
           </div>
           <div>
             <h3 className="text-lg font-semibold mb-3 text-gray-300">Protocol Standards</h3>
             <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
-              <li><a href="/docs/developers/data-model-apis/babel-fees" className="text-orange-400 hover:underline">EIP-31: Babel Fees</a> - Token-based fee payment</li>
-              <li><a href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-5: Contract Templates</a> - Reusable contract patterns</li>
-              <li><a href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-6: Multi-Stage Contracts</a> - Complex transaction flows</li>
+              <li><Link href="/docs/developers/data-model-apis/babel-fees" className="text-orange-400 hover:underline">EIP-31: Babel Fees</Link> - Token-based fee payment</li>
+              <li><a href="https://github.com/ergoplatform/eips/blob/master/eip-0005.md" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">EIP-5: Contract Templates</a> - Reusable contract patterns</li>
+              <li><a href="https://github.com/ergoplatform/eips/blob/master/eip-0006.md" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">EIP-6: Multi-Stage Contracts</a> - Complex transaction flows</li>
             </ul>
           </div>
         </div>

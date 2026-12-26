@@ -1,16 +1,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import {
-  LayoutDashboard,
-  Cpu,
-  Zap,
-  Globe,
-  UploadCloud,
-  BookOpen
-} from "lucide-react";
+import { LayoutDashboard, Cpu, Zap, Globe, UploadCloud, BookOpen } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/mosaik/tutorial")
 
 export default function MosaikTutorialPage() {
   return (
@@ -32,10 +27,10 @@ export default function MosaikTutorialPage() {
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
         >
           <div>
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <LayoutDashboard className="w-6 h-6 text-cyan-400" />
               A simple UI
-            </h3>
+            </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Build basic user interfaces for your dApp using Mosaik's JSON-based markup.
             </p>
@@ -49,10 +44,10 @@ export default function MosaikTutorialPage() {
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
         >
           <div>
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Cpu className="w-6 h-6 text-orange-400" />
               Processing data
-            </h3>
+            </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Handle user input and off-chain logic for interactive dApps.
             </p>
@@ -66,10 +61,10 @@ export default function MosaikTutorialPage() {
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
         >
           <div>
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Zap className="w-6 h-6 text-yellow-400" />
               ErgoPay
-            </h3>
+            </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Integrate secure wallet connections and transaction signing with ErgoPay.
             </p>
@@ -83,10 +78,10 @@ export default function MosaikTutorialPage() {
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
         >
           <div>
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Globe className="w-6 h-6 text-blue-400" />
               Web UI
-            </h3>
+            </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Use Mosaik in web environments and browser-based dApps.
             </p>
@@ -100,10 +95,10 @@ export default function MosaikTutorialPage() {
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
         >
           <div>
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <UploadCloud className="w-6 h-6 text-green-400" />
               Deployment
-            </h3>
+            </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Deploy your Mosaik dApp to desktop, mobile, or web executors.
             </p>
@@ -117,10 +112,10 @@ export default function MosaikTutorialPage() {
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer group relative"
         >
           <div>
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-purple-400" />
               Example apps
-            </h3>
+            </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Explore real-world Mosaik dApp examples and open-source projects.
             </p>

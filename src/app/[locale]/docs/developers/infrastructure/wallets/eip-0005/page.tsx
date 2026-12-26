@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/eip-0005")
 
 export default function Eip0005Page() {
   return (
@@ -47,7 +47,7 @@ export default function Eip0005Page() {
       <p className="text-gray-300 mb-4">
         This section provides the binary serialization format for contract templates, optimized for compact storage and wire transfer. Below is a table illustrating the fields and their formats:
       </p>
-      <div className="overflow-x-auto mb-6">
+      <div tabIndex={0} className="overflow-x-auto mb-6">
         <table className="min-w-[600px] w-full text-sm text-left border border-neutral-700 rounded-xl">
           <thead>
             <tr className="bg-neutral-900 text-cyan-300">
@@ -70,7 +70,7 @@ export default function Eip0005Page() {
       <p className="text-gray-400 text-sm mb-4">See the original EIP-0005 document for complete field descriptions and further details.</p>
 
       <h2 className="text-2xl font-bold mb-4 mt-8">Parameter Serialization Format</h2>
-      <div className="overflow-x-auto mb-6">
+      <div tabIndex={0} className="overflow-x-auto mb-6">
         <table className="min-w-[600px] w-full text-sm text-left border border-neutral-700 rounded-xl">
           <thead>
             <tr className="bg-neutral-900 text-cyan-300">

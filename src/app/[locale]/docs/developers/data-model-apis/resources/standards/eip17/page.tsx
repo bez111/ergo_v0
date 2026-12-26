@@ -1,11 +1,11 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Shield, Code, AlertTriangle, Users, Zap, FileText } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/resources/standards/eip17")
 
 export default function EIP17Page() {
   const contractCode = `{
@@ -45,17 +45,15 @@ export default function EIP17Page() {
       </h1>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/resources/standards" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/resources/standards" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Standards</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* EIP Metadata */}
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
             <FileText className="w-6 h-6 text-blue-400" />
           </div>
           <h2 className="text-2xl font-bold text-blue-400">EIP-0017: Proxy Contracts</h2>
@@ -77,7 +75,7 @@ export default function EIP17Page() {
       {/* Motivation */}
       <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
             <Zap className="w-6 h-6 text-green-400" />
           </div>
           <h2 className="text-2xl font-bold text-green-400">Motivation</h2>
@@ -102,7 +100,7 @@ export default function EIP17Page() {
       {/* Background */}
       <div className="bg-purple-400/10 border border-purple-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
             <Users className="w-6 h-6 text-purple-400" />
           </div>
           <h2 className="text-2xl font-bold text-purple-400">Background</h2>
@@ -118,7 +116,7 @@ export default function EIP17Page() {
       {/* The Structure */}
       <div className="bg-orange-400/10 border border-orange-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
             <Code className="w-6 h-6 text-orange-400" />
           </div>
           <h2 className="text-2xl font-bold text-orange-400">The Structure</h2>
@@ -154,7 +152,7 @@ export default function EIP17Page() {
       {/* Contract Example */}
       <div className="bg-indigo-400/10 border border-indigo-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-indigo-500/20 rounded-lg flex items-center justify-center">
             <Shield className="w-6 h-6 text-indigo-400" />
           </div>
           <h2 className="text-2xl font-bold text-indigo-400">Contract Structure Example</h2>
@@ -162,7 +160,7 @@ export default function EIP17Page() {
         <p className="text-gray-300 mb-4">
           The below contract structure is proposed as an example for SigmaUSD minting operation:
         </p>
-        <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
           <CodeBlock language="typescript">
     {contractCode}
   </CodeBlock>

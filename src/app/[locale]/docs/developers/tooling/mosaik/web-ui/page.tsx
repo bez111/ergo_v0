@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block";
+
+export const metadata = docsMetadata("/docs/developers/tooling/mosaik/web-ui")
 
 export default function MosaikWebUIPage() {
   return (
@@ -30,14 +30,11 @@ export default function MosaikWebUIPage() {
       <p className="text-gray-300 mb-4">Let’s go back to our tutorial app and start up the Spring Boot process. We know that our Mosaik app is living on <a href="http://localhost:8080/" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">http://localhost:8080/</a> now, and opening it in the desktop debugger works as great as expected. However, when we open up the app in a web browser…we only get to see the json output that is our serialized app. Let’s do this better!</p>
       <p className="text-gray-300 mb-4">There is no way in getting web browsers understanding what a Mosaik app is, so we use a simple trick to achieve what we want: We move the Mosaik app away from the URL, and instead serve HTML content we want the user to see there. But we leave a hint for Mosaik executors where to find the actual Mosaik app.</p>
       <CodeBlock language="typescript">{`@GetMapping("/firstapp")
-
 fun getMainPage(): MosaikApp {...}`}</CodeBlock>
       <CodeBlock language="typescript">{`@PostMapping("/firstapp/enteredName")
-
 fun userEnteredName(@RequestBody values: Map<String, Any?>) = …`}</CodeBlock>
       <p className="text-gray-300 mb-4">Now we need to define new content for the main page.</p>
       <CodeBlock language="typescript">{`<html>
-
 <head>
    <link rel="mosaik" href="firstapp">
 </head>
@@ -47,7 +44,6 @@ Please navigate to this page with a Mosaik executor application.
 </html>`}</CodeBlock>
       <p className="text-gray-300 mb-4">We tell Spring to serve this file for the main page with the following addition to MosaikAppController.kt.</p>
       <CodeBlock language="typescript">{`@GetMapping("/")
-
 fun browserHintPage(): ModelAndView {
    return ModelAndView("nobrowser.html")
 }`}</CodeBlock>
@@ -68,12 +64,10 @@ fun browserHintPage(): ModelAndView {
         <li>Open the mosaikconfig.json and change the “startupurl” entry to “firstapp”</li>
         <li><b>Make sure all your @RestController annotations are accompanied by a @CrossOrigin annotation</b></li>
       </ul>
-      <p className="text-gray-300 mb-4">Restart the Spring process and visit localhost:8080 in your browser will show you the following page:</p>
-      {/* <img src="../../../assets/img/mosaik/tutorial5-1.png" alt="Mosaik web UI" className="rounded-xl border border-neutral-700 mb-6" /> */}
+      <p className="text-gray-300 mb-4">Restart the Spring process and visit localhost:8080 in your browser to see the app.</p>
       <p className="text-gray-300 mb-4">Enter your name and click “Click me” changes the title label as expected.</p>
       <p className="text-gray-300 mb-4">But how can we visit our second app for sending ERG? Sure, we could add a button to our main screen with a navigateToApp action. But Mosaik Web executor has a built-in way to directly link to certain Mosaik apps by adding “routes” entries in the mosaikconfig.json.</p>
       <CodeBlock language="json">{`{
-
   "starturl": "firstapp",
   "routes": {
    "send": "http://127.0.0.1:8080/sendfunds"
@@ -92,7 +86,6 @@ fun browserHintPage(): ModelAndView {
       <p className="text-gray-300 mb-4">For simplicity, the actual code is not shown here as it is some boilerplate. If you read through it, it is pretty easy to understand that it handles the following: Endpoint A is called continuously by the web executor’s connect wallet screen to check if the user already connected. Endpoint B is an ErgoPay endpoint connected from the wallet app when the user connects. It saves the user’s wallet address in a temporary map for endpoint A to pick up.</p>
       <p className="text-gray-300 mb-4">The two endpoints are implemented in UserSessionController and the temporary wallet address map is implemented in UserSessionService. Feel free to copy them as is in your own project. You can find them here: <a href="https://github.com/MrStahlfelge/mosaik-tutorial-series/tree/fba56d65e8c8a01821ecb1c56037bc5dfa8a652a/src/main/kotlin/com/example/ergomosaik/mosaikapp" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a></p>
       <CodeBlock language="json">{`{
-
  "starturl": "firstapp",
  "chooseWalletErgoPay": {
    "getAddressForSessionUrl": "http://127.0.0.1:8080/getUserAddress/#RID#",

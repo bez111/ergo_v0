@@ -1,14 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  ChevronRight, Shield, Key, Lock, Unlock, 
-  Settings, ExternalLink, FileText, AlertCircle,
-  CheckCircle, ArrowRight, Wallet
-} from "lucide-react";
+import { ChevronRight, Shield, Key, Lock, Unlock, Settings, ExternalLink, AlertCircle, CheckCircle, Wallet } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/wallet/setup")
 
 export default function WalletSetupPage() {
   return (
@@ -73,15 +69,15 @@ export default function WalletSetupPage() {
             </p>
             <div className="grid md:grid-cols-1 gap-4">
               <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">seedStrengthBits</h4>
+                <h3 className="font-bold text-green-400 mb-2">seedStrengthBits</h3>
                 <p className="text-gray-300 text-sm">Specifies the bit-length (entropy) for newly generated seeds. A higher value results in a longer, more secure mnemonic phrase. Options: <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">128, 160, 192, 224, 256</code>. Default is usually 128.</p>
               </div>
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">secretStorage.secretDir</h4>
+                <h3 className="font-bold text-blue-400 mb-2">secretStorage.secretDir</h3>
                 <p className="text-gray-300 text-sm">Defines the directory where the encrypted wallet file (<code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">wallet.dat</code>) will be stored.</p>
               </div>
               <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-purple-400 mb-2">mnemonicPhraseLanguage</h4>
+                <h3 className="font-bold text-purple-400 mb-2">mnemonicPhraseLanguage</h3>
                 <p className="text-gray-300 text-sm">Sets the language for generating or restoring mnemonic phrases. Options: <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">"chinese_simplified", "chinese_traditional", "english", "french", "italian", "japanese", "korean", "spanish"</code>. Default is "english".</p>
               </div>
             </div>
@@ -100,7 +96,7 @@ export default function WalletSetupPage() {
             
             <div className="grid md:grid-cols-2 gap-4 mb-6">
               <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">1. Initialize a New Wallet</h4>
+                <h3 className="font-bold text-green-400 mb-2">1. Initialize a New Wallet</h3>
                 <p className="text-gray-300 text-sm mb-3">The node generates a new seed phrase for you.</p>
                 <div className="space-y-2 text-xs">
                   <div><strong>Endpoint:</strong> <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-400">POST /wallet/init</code></div>
@@ -108,7 +104,7 @@ export default function WalletSetupPage() {
                 </div>
               </div>
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">2. Restore from Existing Mnemonic</h4>
+                <h3 className="font-bold text-blue-400 mb-2">2. Restore from Existing Mnemonic</h3>
                 <p className="text-gray-300 text-sm mb-3">Use a previously generated mnemonic phrase.</p>
                 <div className="space-y-2 text-xs">
                   <div><strong>Endpoint:</strong> <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-400">POST /wallet/restore</code></div>
@@ -203,11 +199,11 @@ export default function WalletSetupPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-purple-400 mb-2">Specific Derivation Path</h4>
+                <h3 className="font-bold text-purple-400 mb-2">Specific Derivation Path</h3>
                 <p className="text-gray-300 text-sm">Use <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">POST /wallet/deriveKey</code> with a specific derivation path to generate keys following standards like EIP-3.</p>
               </div>
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">Next Available Key</h4>
+                <h3 className="font-bold text-blue-400 mb-2">Next Available Key</h3>
                 <p className="text-gray-300 text-sm">Use <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">GET /wallet/deriveNextKey</code> to derive the next available key in the sequence according to the wallet's internal counter.</p>
               </div>
             </div>
@@ -233,7 +229,7 @@ export default function WalletSetupPage() {
             Follow these security practices to protect your wallet and private keys:
           </p>
           <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-            <h4 className="font-bold text-red-400 mb-2">⚠️ Critical Security Notes:</h4>
+            <h3 className="font-bold text-red-400 mb-2">⚠️ Critical Security Notes:</h3>
             <ul className="space-y-2 text-gray-300 text-sm">
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 bg-red-400 rounded-full"></span>
@@ -275,7 +271,7 @@ export default function WalletSetupPage() {
             >
               <Wallet className="w-5 h-5 mr-3 text-orange-400" />
               <div>
-                <h4 className="font-semibold text-orange-400">Initialize Wallet</h4>
+                <h3 className="font-semibold text-orange-400">Initialize Wallet</h3>
                 <p className="text-gray-300 text-sm">Learn how to initialize and restore wallets</p>
               </div>
             </Link>
@@ -285,7 +281,7 @@ export default function WalletSetupPage() {
             >
               <Key className="w-5 h-5 mr-3 text-blue-400" />
               <div>
-                <h4 className="font-semibold text-blue-400">Hierarchical Keys</h4>
+                <h3 className="font-semibold text-blue-400">Hierarchical Keys</h3>
                 <p className="text-gray-300 text-sm">Understand BIP-44 and EIP-3 standards</p>
               </div>
             </Link>

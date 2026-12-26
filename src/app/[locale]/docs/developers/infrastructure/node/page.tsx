@@ -1,8 +1,9 @@
-
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { Server, Settings, TestTube, Network, Cog, Layers, ChevronLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node")
 
 export default async function NodePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -80,10 +81,10 @@ export default async function NodePage({ params }: { params: Promise<{ locale: s
               className="group bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[200px] cursor-pointer relative"
             >
               <div>
-                <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
                   <IconComponent className={`w-6 h-6 ${section.color}`} />
                   {section.title}
-                </h3>
+                </h2>
                 <p className="text-gray-300 leading-relaxed mb-4">
                   {section.description}
                 </p>
@@ -135,7 +136,7 @@ export default async function NodePage({ params }: { params: Promise<{ locale: s
             <p className="text-gray-300 mb-3">
               An Ergo node requires a <strong>JDK/JRE version &gt;= 9</strong> installed on your system. We recommend using Oracle Java SE or SDKMAN for Unix-based systems:
             </p>
-            <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
+            <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-300 overflow-x-auto">
 {`curl -s "https://get.sdkman.io" | bash
 sdk install java 11.0.13.8.1-amzn`}
             </pre>
@@ -162,7 +163,7 @@ sdk install java 11.0.13.8.1-amzn`}
       <section className="mb-10">
         <h2 className="text-2xl font-bold mb-4">Modes of Operation</h2>
         <div className="grid md:grid-cols-3 gap-6">
-          <Link locale={linkLocale} href="/docs/developers/infrastructure/node" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-cyan-400/40 transition-all duration-300 cursor-pointer">
+          <Link locale={linkLocale} href="/docs/developers/infrastructure/node/modes/archival-node" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-cyan-400/40 transition-all duration-300 cursor-pointer">
             <h3 className="text-xl font-bold mb-3 text-cyan-400">Full Archival Node</h3>
             <p className="text-gray-300 mb-4">
               This mode stores the entire blockchain history. To install from scratch, refer to the manual install page for detailed instructions.
@@ -171,7 +172,7 @@ sdk install java 11.0.13.8.1-amzn`}
               Learn more
             </div>
           </Link>
-          <Link locale={linkLocale} href="/docs/developers/infrastructure/node" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-orange-400/40 transition-all duration-300 cursor-pointer">
+          <Link locale={linkLocale} href="/docs/developers/infrastructure/node/modes/pruned-full-node" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-orange-400/40 transition-all duration-300 cursor-pointer">
             <h3 className="text-xl font-bold mb-3 text-orange-400">Pruned Full Node</h3>
             <p className="text-gray-300 mb-4">
               Bootstrap a pruned full node using a verified UTXO set snapshot and NiPoPoWs. Achieve full node security on standard hardware within minutes.
@@ -180,7 +181,7 @@ sdk install java 11.0.13.8.1-amzn`}
               Learn more
             </div>
           </Link>
-          <Link locale={linkLocale} href="/docs/developers/infrastructure/node" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-green-400/40 transition-all duration-300 cursor-pointer">
+          <Link locale={linkLocale} href="/docs/developers/infrastructure/node/modes/light-full-node" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-green-400/40 transition-all duration-300 cursor-pointer">
             <h3 className="text-xl font-bold mb-3 text-green-400">Light Full Node</h3>
             <p className="text-gray-300 mb-4">
               This mode only holds the root digest of the state dictionary and checks full blocks or a suffix of the blockchain.
@@ -196,7 +197,7 @@ sdk install java 11.0.13.8.1-amzn`}
       <section className="mb-10">
         <h2 className="text-2xl font-bold mb-4">Per Device</h2>
         <div className="grid md:grid-cols-2 gap-6">
-          <Link locale={linkLocale} href="/docs/developers/infrastructure/node" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-orange-400/40 transition-all duration-300 cursor-pointer">
+          <Link locale={linkLocale} href="/docs/developers/infrastructure/node/setup/android" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-orange-400/40 transition-all duration-300 cursor-pointer">
             <h3 className="text-xl font-bold mb-3 text-orange-400">Android</h3>
             <p className="text-gray-300 mb-4">
               Sync the entire Ergo blockchain on your mobile device!
@@ -205,7 +206,7 @@ sdk install java 11.0.13.8.1-amzn`}
               Learn more
             </div>
           </Link>
-          <Link locale={linkLocale} href="/docs/developers/infrastructure/node" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-cyan-400/40 transition-all duration-300 cursor-pointer">
+          <Link locale={linkLocale} href="/docs/developers/infrastructure/node/setup/pi" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-cyan-400/40 transition-all duration-300 cursor-pointer">
             <h3 className="text-xl font-bold mb-3 text-cyan-400">Raspberry Pi</h3>
             <p className="text-gray-300 mb-4">
               Run a node on a Raspberry Pi!
@@ -233,7 +234,7 @@ sdk install java 11.0.13.8.1-amzn`}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 group relative hover:border-orange-400/40 transition-all duration-300">
             <h3 className="text-xl font-bold mb-3 text-orange-400">Toolkits</h3>
             <ul className="text-gray-300 space-y-2">
-              <li>• <a href="/docs/developers/infrastructure/explorer" className="text-cyan-400 hover:underline">Explorer & Node Bundles</a></li>
+              <li>• <Link href="/docs/developers/infrastructure/explorer" className="text-cyan-400 hover:underline">Explorer & Node Bundles</Link></li>
               <li>• <a href="https://ergosphere.cloud/" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Ergosphere</a> (Umbrel-like solution)</li>
               <li>• <a href="https://github.com/ross-weir/ergode" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Ergode</a> (TypeScript implementation)</li>
             </ul>
@@ -250,10 +251,10 @@ sdk install java 11.0.13.8.1-amzn`}
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
           <ul className="text-gray-300 space-y-2">
             <li>• <a href="http://ergonodes.net" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">ergonodes.net</a> - Overview of live nodes</li>
-            <li>• <Link locale={linkLocale} href="/docs/developers/infrastructure/node" className="text-cyan-400 hover:underline">Node Frequently Asked Questions</Link></li>
+            <li>• <Link locale={linkLocale} href="/docs/developers/infrastructure/node/setup/faq" className="text-cyan-400 hover:underline">Node Frequently Asked Questions</Link></li>
             <li>• <Link locale={linkLocale} href="/docs/developers/infrastructure/node/modes" className="text-cyan-400 hover:underline">Modes of Operation</Link></li>
-            <li>• <Link locale={linkLocale} href="/docs/developers/infrastructure/node" className="text-cyan-400 hover:underline">Node APIs</Link></li>
-            <li>• <Link locale={linkLocale} href="/docs/developers/infrastructure/node" className="text-cyan-400 hover:underline">Node Configuration</Link></li>
+            <li>• <Link locale={linkLocale} href="/docs/developers/infrastructure/node/configuration/swagger-ui" className="text-cyan-400 hover:underline">Node APIs</Link></li>
+            <li>• <Link locale={linkLocale} href="/docs/developers/infrastructure/node/configuration" className="text-cyan-400 hover:underline">Node Configuration</Link></li>
             <li>• <Link locale={linkLocale} href="/docs/developers/infrastructure/node/protocol" className="text-cyan-400 hover:underline">Node Protocol Details</Link></li>
           </ul>
         </div>

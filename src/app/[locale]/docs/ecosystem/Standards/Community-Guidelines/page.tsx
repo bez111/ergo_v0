@@ -1,7 +1,9 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/Standards/Community-Guidelines")
 
 export default async function CommunityGuidelinesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

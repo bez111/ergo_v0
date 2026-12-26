@@ -1,6 +1,8 @@
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Coins, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/index-coins")
 
 export default function IndexCoinsPage() {
   return (

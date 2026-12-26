@@ -1,31 +1,23 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   Building2,
   ExternalLink,
   GitBranch,
   Layers,
-  Zap,
   Shield,
-  Repeat,
-  Lock,
-  Database,
-  Terminal,
   Code2,
   ChevronRight,
-  Star,
-  Cpu,
   List,
-  BookOpen,
   Users,
   Wallet,
   Clock,
-  Key
+  Key,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/moria-finance")
 
 export default function MoriaFinancePage() {
   return (
@@ -57,7 +49,7 @@ export default function MoriaFinancePage() {
             href="https://github.com/Moria-Finance/moria-backend"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-red-500 rounded-xl font-semibold text-white hover:bg-red-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-red-600 rounded-xl font-semibold text-white hover:bg-red-700 transition-transform hover:scale-105"
           >
             <GitBranch className="w-5 h-5 mr-2" /> Backend Repository
           </a>
@@ -144,19 +136,19 @@ export default function MoriaFinancePage() {
         </p>
         <div className="grid md:grid-cols-3 gap-4 mt-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Timelock</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Timelock</h3>
             <p className="text-gray-300 text-sm">
               Funds can be locked for a predetermined period, preventing unauthorized access and providing an additional layer of security.
             </p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Reversible Address</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Reversible Address</h3>
             <p className="text-gray-300 text-sm">
               User's public key combined with trusted third party and Moria Finance platform keys for enhanced security.
             </p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Multisig Management</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Multisig Management</h3>
             <p className="text-gray-300 text-sm">
               Easy-to-use multisig interface for corporate funds using Supabase Realtime for proper oversight and governance.
             </p>
@@ -174,13 +166,13 @@ export default function MoriaFinancePage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Decentralized Layer</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Decentralized Layer</h3>
             <p className="text-gray-300 text-sm">
               The Ergo blockchain provides a decentralized layer with n-of-1000 security, ensuring that no single entity can compromise the network.
             </p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Federated Layer</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Federated Layer</h3>
             <p className="text-gray-300 text-sm">
               The Rosen Bridge adds a federated layer with n-of-100 security, further enhancing the overall security of the system.
             </p>
@@ -210,7 +202,7 @@ export default function MoriaFinancePage() {
         </h2>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Blockchain & Smart Contracts</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Blockchain & Smart Contracts</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>Ergo blockchain for decentralized security</li>
               <li>Advanced smart contracts for fund management</li>
@@ -218,7 +210,7 @@ export default function MoriaFinancePage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Backend & Infrastructure</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Backend & Infrastructure</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>TypeScript backend implementation</li>
               <li>Supabase Realtime for multisig coordination</li>

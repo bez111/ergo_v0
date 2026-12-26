@@ -1,7 +1,9 @@
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/other-signatures/threshold")
 
 export default function ThresholdSignaturesPage() {
   return (
@@ -57,7 +59,6 @@ export default function ThresholdSignaturesPage() {
           <li><strong>Corporate Governance:</strong>
             <ul className="list-disc list-inside ml-6 mt-2 space-y-1">
               <li>Multi-signature wallets requiring collective approval</li>
-              <li><Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-orange-400 hover:text-orange-300">Microcredit Scenario</Link></li>
             </ul>
           </li>
           <li><strong>Cross-Chain Interoperability:</strong>

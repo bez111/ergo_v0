@@ -2,7 +2,6 @@ export function generateDocsSchema() {
   const baseUrl = 'https://www.ergoblockchain.org'
   
   return [
-    // CollectionPage Schema
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
@@ -83,89 +82,5 @@ export function generateDocsSchema() {
         ]
       }
     },
-    // WebPage Schema
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${baseUrl}/docs#webpage`,
-      url: `${baseUrl}/docs`,
-      name: 'Ergo Documentation | Complete Guide',
-      description: 'Your comprehensive guide to understanding, using, and building on Ergo Platform.',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Ergo Platform',
-        url: baseUrl,
-        logo: {
-          '@type': 'ImageObject',
-          url: `${baseUrl}/logo.png`
-        }
-      },
-      inLanguage: 'en',
-      datePublished: '2024-01-01',
-    },
-    // FAQPage Schema for common questions
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is Ergo?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ergo is a next-generation smart contract platform that ensures economic freedom for ordinary people through secure, accessible, and decentralized financial tools.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How do I start developing on Ergo?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Start with our Getting Started guide to set up your development environment, then explore ErgoScript tutorials and API documentation to build your first smart contract.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How can I mine Ergo?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ergo uses the Autolykos proof-of-work algorithm. Check our mining guide for hardware requirements, software setup, and pool selection.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'What makes Ergo unique?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ergo features the eUTXO model, storage rent for sustainability, NIPoPoWs for light clients, and Sigma protocols for advanced smart contracts.'
-          }
-        }
-      ]
-    },
-    // Organization Schema
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': `${baseUrl}#organization`,
-      name: 'Ergo Platform',
-      url: baseUrl,
-      logo: `${baseUrl}/logo.png`,
-      description: 'Ergo Platform - Smart Money for the Future',
-      sameAs: [
-        'https://twitter.com/ergoplatformorg',
-        'https://github.com/ergoplatform',
-        'https://t.me/ergoplatform',
-        'https://discord.gg/ergo-platform',
-        'https://reddit.com/r/ergonauts'
-      ],
-      knowsAbout: [
-        'Blockchain Technology',
-        'Smart Contracts',
-        'Cryptocurrency',
-        'DeFi',
-        'Proof of Work',
-        'ErgoScript'
-      ]
-    }
   ]
 } 

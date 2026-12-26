@@ -1,12 +1,30 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
-import { 
-  Users, MessageCircle, Heart, Globe, BookOpen, Code, 
-  ExternalLink, Github, MessageSquare, HelpCircle, 
-  Zap, Star, Coffee, Headphones, Video, FileText,
-  Calendar, Award, Target, Lightbulb
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Users,
+  MessageCircle,
+  Heart,
+  Globe,
+  BookOpen,
+  Code,
+  ExternalLink,
+  Github,
+  MessageSquare,
+  HelpCircle,
+  Zap,
+  Star,
+  Coffee,
+  Headphones,
+  Video,
+  FileText,
+  Calendar,
+  Award,
+  Target,
+  Lightbulb,
 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/community-support")
 
 export default function CommunitySupport() {
   return (
@@ -31,7 +49,7 @@ export default function CommunitySupport() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-gradient-to-br from-indigo-500/10 to-blue-500/5 border border-indigo-500/20 rounded-xl p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 shrink-0 bg-indigo-500/20 rounded-lg flex items-center justify-center">
                 <MessageSquare className="w-6 h-6 text-indigo-400" />
               </div>
               <div>
@@ -69,7 +87,7 @@ export default function CommunitySupport() {
 
           <div className="bg-gradient-to-br from-orange-500/10 to-red-500/5 border border-orange-500/20 rounded-xl p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                 <MessageCircle className="w-6 h-6 text-orange-400" />
               </div>
               <div>

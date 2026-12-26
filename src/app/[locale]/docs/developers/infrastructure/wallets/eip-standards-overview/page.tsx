@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/eip-standards-overview")
 
 export default function EipStandardsOverviewPage() {
   return (
@@ -139,13 +139,17 @@ export default function EipStandardsOverviewPage() {
 
       <h2 className="text-2xl font-bold mb-4 mt-8">Other Relevant EIPs</h2>
       <ul className="list-disc pl-6 text-gray-300 mb-4">
-        <li><a href="https://github.com/ergoplatform/eips/blob/master/eip-0001.md" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">EIP-0001: Ergo Address Allocation and Encoding</a></li>
+        <li><a href="https://github.com/ergoplatform/eips/blob/master/eip-0001.md" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">EIP-0001: UTXO-Set Scanning Wallet API</a></li>
         <li><a href="https://github.com/ergoplatform/eips/blob/master/eip-0003.md" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">EIP-0003: Deterministic Wallet Standard (BIP32/BIP44)</a></li>
-        <li>Others: EIP-0004 (Assets), EIP-0020 (ErgoPay), EIP-0027 (Asset Linking) may also be relevant depending on dApp functionality.</li>
+        <li>EIP-0004 (assets), EIP-0020 (<Link href="/docs/developers/tooling/payments/ergopay" className="text-blue-400 hover:underline">ErgoPay</Link>) and EIP-0028 (<Link href="/docs/developers/tooling/payments/ergoauth" className="text-blue-400 hover:underline">ErgoAuth</Link>) may also be relevant depending on dApp functionality.</li>
       </ul>
 
       <h2 className="text-2xl font-bold mb-4 mt-8">Example Implementations</h2>
-      <p className="text-gray-300 mb-4">(Placeholder: Link to well-known open-source dApps or libraries demonstrating good EIP-0012 integration, e.g., Spectrum UI, Nautilus examples, Fleet examples, if available).</p>
+      <ul className="list-disc pl-6 text-gray-300 mb-4">
+        <li><a href="https://github.com/nautls/nautilus-wallet" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Nautilus Wallet</a>: the connector on the side of the wallet</li>
+        <li><a href="https://fleet-sdk.github.io/docs/" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Fleet SDK</a>: builds the unsigned transactions that <code>sign_tx</code> expects</li>
+        <li><a href="https://github.com/capt-nemo429/eip12-types" className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">eip12-types</a>: TypeScript types of the connector</li>
+      </ul>
 
       <hr className="my-8 border-neutral-700" />
       <p className="text-gray-400 mb-4">

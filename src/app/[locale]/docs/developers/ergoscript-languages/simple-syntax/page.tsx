@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/simple-syntax")
 
 export default function SimpleSyntaxPage() {
   return (
@@ -98,7 +66,7 @@ export default function SimpleSyntaxPage() {
           Here's a simple ErgoScript example to help you get started:
         </div>
 
-        <CodeBlock>{`val bool: Boolean = true`}</CodeBlock>
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`val bool: Boolean = true`}</CodeBlock>
 
         <div className="text-gray-300 mb-6 max-w-2xl">
           In this example:
@@ -115,7 +83,7 @@ export default function SimpleSyntaxPage() {
           Let's explore a more complex example that demonstrates control structures, data types, and basic operations:
         </div>
 
-        <CodeBlock>{`if(bool == true){
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`if(bool == true){
     val x = 0
     val y = 1
     val z = ((x * y) + 5) - (3 / 2)
@@ -150,7 +118,7 @@ export default function SimpleSyntaxPage() {
 
         <h3 className="text-xl font-bold text-cyan-400 mb-3">Example Code</h3>
         
-        <CodeBlock>{`def computeAsDef(myInt: Int): Int = {
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`def computeAsDef(myInt: Int): Int = {
   myInt + 1
 }
 
@@ -172,7 +140,7 @@ val computeAsVal: Int => Int = {
           ErgoScript supports higher-order functions and advanced functional programming constructs, allowing for powerful data manipulation:
         </div>
 
-        <CodeBlock>{`val myMap: Coll[(Int, Long)] = {      
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`val myMap: Coll[(Int, Long)] = {      
   val intCollection = Coll(0, 1, 2)
   intCollection.map{
     (myInt: Int) =>                   

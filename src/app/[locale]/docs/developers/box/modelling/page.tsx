@@ -1,6 +1,8 @@
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Cpu } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/box/modelling")
 
 export default function BoxModellingPage() {
   return (
@@ -9,7 +11,7 @@ export default function BoxModellingPage() {
         {/* HERO Section */}
         <section className="mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
               <Cpu className="w-8 h-8 text-orange-400" />
             </div>
             <div>

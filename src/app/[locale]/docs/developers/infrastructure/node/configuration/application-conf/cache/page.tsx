@@ -1,11 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
-import { 
-  Database, 
-  ChevronRight, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Database,
+  ChevronRight,
   ExternalLink,
   CheckCircle,
   FileText,
@@ -13,9 +11,11 @@ import {
   Network,
   History,
   Filter,
-  HardDrive
+  HardDrive,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/application-conf/cache")
 
 export default function CacheConfigPage() {
   return (
@@ -175,19 +175,19 @@ export default function CacheConfigPage() {
 
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Bloom Filter Capacity</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Bloom Filter Capacity</h3>
             <p className="text-gray-300 text-sm">Maximum number of invalid modifiers in mempool bloom filter.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Expiration Rate</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Expiration Rate</h3>
             <p className="text-gray-300 text-sm">Rate of element expiration when capacity is full.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Cache Size</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Cache Size</h3>
             <p className="text-gray-300 text-sm">Maximum number of invalid modifiers in mempool cache.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Cache Expiration</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Cache Expiration</h3>
             <p className="text-gray-300 text-sm">How long invalid modifiers are kept in mempool cache.</p>
           </div>
         </div>

@@ -1,25 +1,14 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
-  Wallet,
-  Shield,
   Users,
-  Key,
-  Lock,
-  Smartphone,
   Monitor,
-  Globe,
   CheckCircle,
-  AlertTriangle,
   Info,
   ExternalLink,
-  Download,
   Code,
   Server,
-  Database,
   FileText,
   BookOpen,
   Zap,
@@ -27,13 +16,12 @@ import {
   Network,
   Smartphone as Mobile,
   Monitor as Desktop,
-  Globe as Browser,
-  Shield as Security,
   Users as MultiUser,
-  Key as MultiKey,
-  Server as SigningServer
+  Server as SigningServer,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/minotaur")
 
 export default function MinotaurPage() {
   return (
@@ -72,7 +60,7 @@ export default function MinotaurPage() {
           <div className="flex items-start gap-3">
             <Info className="w-6 h-6 text-blue-400 mt-1 flex-shrink-0" />
             <div>
-              <h3 className="text-lg font-semibold text-blue-400 mb-2">Comprehensive Video Guide</h3>
+              <h2 className="text-lg font-semibold text-blue-400 mb-2">Comprehensive Video Guide</h2>
               <p className="text-gray-300 mb-4">
                 For a visual and detailed guide on how to use Minotaur, watch the comprehensive video tutorial.
               </p>
@@ -326,7 +314,7 @@ export default function MinotaurPage() {
           </ol>
           <div className="bg-gray-800 rounded-lg p-4 mb-4">
             <h4 className="text-sm font-semibold text-blue-300 mb-2">Multi-Sig Contract Example:</h4>
-            <pre className="text-xs text-gray-300 overflow-x-auto">
+            <pre tabIndex={0} className="text-xs text-gray-300 overflow-x-auto">
 {`atLeast(
   N,
   Coll(
@@ -480,7 +468,7 @@ npm run electron:make`}</pre>
             href="https://explorer.ergoplatform.com/payment-request?address=9hN2UY1ZvvWMeWRBso28vSyjrAAfGJHh2DkZpE47J7Wqr51YLAR&amount=0&description="
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg text-white hover:bg-orange-700 transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg text-black hover:bg-orange-700 transition-colors"
           >
             <ExternalLink className="w-4 h-4 mr-2" />
             Send Support
@@ -502,7 +490,7 @@ npm run electron:make`}</pre>
             href="https://testnet.ergofaucet.org/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 bg-green-600 rounded-lg text-white hover:bg-green-700 transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-green-700 rounded-lg text-white hover:bg-green-800 transition-colors"
           >
             <ExternalLink className="w-4 h-4 mr-2" />
             Ergo Testnet Faucet

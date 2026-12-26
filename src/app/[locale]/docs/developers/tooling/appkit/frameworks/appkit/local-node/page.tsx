@@ -1,11 +1,11 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ArrowLeft } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/tooling/appkit/frameworks/appkit/local-node")
 
 export default function LocalNodePage() {
   return (

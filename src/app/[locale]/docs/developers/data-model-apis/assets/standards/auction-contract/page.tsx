@@ -1,9 +1,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Gavel, ExternalLink } from 'lucide-react';
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/standards/auction-contract")
 
 export default function AuctionContractPage() {
   return (
@@ -11,7 +13,7 @@ export default function AuctionContractPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
             <Gavel className="w-8 h-8 text-orange-400" />
           </div>
           <div>
@@ -35,7 +37,7 @@ export default function AuctionContractPage() {
             href="https://github.com/ergoplatform/eips/blob/master/eip-0022.md"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-black rounded-xl transition-colors duration-200"
           >
             <ExternalLink className="w-4 h-4" />
             View EIP-0022

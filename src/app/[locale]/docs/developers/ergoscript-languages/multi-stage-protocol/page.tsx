@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, GitBranch, Network, Layers, Database, GitMerge, FileText } from "lucide-react";
+import { ArrowLeft,GitBranch,Network,Layers,Database,GitMerge,FileText } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol")
 
 export default function MultiStageProtocolsPage() {
   return (
@@ -34,7 +34,7 @@ export default function MultiStageProtocolsPage() {
               This method offers functionality akin to Ethereum's accounts but without the associated overhead.
             </p>
             <p>
-              For additional insights, refer to the <em>Multi-Stage Contracts in the UTXO Model</em> <a href="https://storage.googleapis.com/ergo-cms-media/docs/paper_26.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">(Paper)</a> and <a href="https://www.youtube.com/watch?v=g3FlM_WOwBU" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">(Video Presentation)</a>.
+              For additional insights, refer to the <em>Multi-Stage Contracts in the UTXO Model</em> <a href="/api/pdf/documents/Multi-Stage%20Contracts%20in%20the%20UTXO%20Model.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">(Paper)</a> and <a href="https://www.youtube.com/watch?v=g3FlM_WOwBU" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">(Video Presentation)</a>.
             </p>
           </div>
         </section>
@@ -43,7 +43,7 @@ export default function MultiStageProtocolsPage() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Examples</h2>
           <div className="text-gray-300">
             <p>
-              The concept is illustrated through various examples, including contracts for a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol" className="text-cyan-400 hover:underline">Rock Paper Scissors game with provable fairness</Link>, a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol" className="text-cyan-400 hover:underline">Reversible Address with anti-theft features</Link>, and a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol" className="text-cyan-400 hover:underline">comprehensive ICO</Link>.
+              The concept is illustrated through various examples, including contracts for a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol/examples/rock-paper-scissors" className="text-cyan-400 hover:underline">Rock Paper Scissors game with provable fairness</Link>, a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol/examples/reversible-address" className="text-cyan-400 hover:underline">Reversible Address with anti-theft features</Link>, and a <Link href="/docs/developers/ergoscript-languages/multi-stage-protocol/examples/ico" className="text-cyan-400 hover:underline">comprehensive ICO</Link>.
             </p>
           </div>
         </section>

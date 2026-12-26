@@ -1,18 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import Head from "next/head";
-import {
-  Layers,
-  GitBranch,
-  Cpu,
-  Eye,
-  Link2,
-  ChevronRight
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Layers, GitBranch, Eye, Link2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/infrastructure")
 
 export default function InfrastructurePage() {
   const infraSections = [
@@ -52,17 +44,13 @@ export default function InfrastructurePage() {
 
   return (
     <>
-      <Head>
-        <title>Ergo Infrastructure</title>
-        <meta name="description" content="Explore the core infrastructure of the Ergo blockchain: sidechains, Sigma Chains, PoUW, oracles, and bridges." />
-      </Head>
 
       {/* Hero Section */}
       <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-4 leading-tight pb-1">
         Ergo Infrastructure
       </h1>
       <p className="text-lg text-gray-300 mb-8">
-        The backbone of the Ergo ecosystem: trustless cross-chain protocols, programmable PoW, decentralized oracles, and secure bridges. Dive into the technologies powering Ergo's scalability, interoperability, and security.
+        The backbone of the Ergo ecosystem: the Rosen bridge, sidechains, decentralized oracles, and Sigma Chains. Dive into the technologies powering Ergo's scalability, interoperability, and security.
       </p>
 
       {/* Infrastructure Sections Grid */}
@@ -76,10 +64,10 @@ export default function InfrastructurePage() {
               className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[220px] cursor-pointer group relative"
             >
               <div>
-                <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
                   <IconComponent className={`w-6 h-6 ${section.color}`} />
                   {section.title}
-                </h3>
+                </h2>
                 <p className="text-gray-300 leading-relaxed mb-4">
                   {section.description}
                 </p>

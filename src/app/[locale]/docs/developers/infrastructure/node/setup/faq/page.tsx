@@ -1,39 +1,13 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import {
-  ChevronRight,
-  HelpCircle,
-  Server,
-  Shield,
-  Cpu,
-  Database,
-  Terminal,
-  Settings,
-  ExternalLink,
-  Copy,
-  Check,
-  AlertTriangle,
-  Info,
-  BookOpen,
-  GitBranch,
-  Code
-} from "lucide-react";
+import { ChevronRight, Server, Cpu, ExternalLink, AlertTriangle, Info } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/faq")
 
 export default function FAQPage() {
-  const [copied, setCopied] = useState<string | null>(null);
-  const copyToClipboard = async (text: string, id: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(id);
-      setTimeout(() => setCopied(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
 
   return (
     <>
@@ -105,15 +79,10 @@ export default function FAQPage() {
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">SDKMAN Installation</span>
-                <button
-                  onClick={() => copyToClipboard(`curl -s "https://get.sdkman.io" | bash
-sdk install java 11.0.13.8.1-amzn`, 'sdkman')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'sdkman' ? <><Check className="w-3 h-3" />Copied!</> : <><Copy className="w-3 h-3" />Copy</>}
-                </button>
+                <CopyButton text={`curl -s "https://get.sdkman.io" | bash
+sdk install java 11.0.13.8.1-amzn`} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">{`curl -s "https://get.sdkman.io" | bash
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">{`curl -s "https://get.sdkman.io" | bash
 sdk install java 11.0.13.8.1-amzn`}</pre>
             </div>
           </div>
@@ -155,29 +124,19 @@ sdk install java 11.0.13.8.1-amzn`}</pre>
                 <div className="bg-neutral-800 rounded-lg p-4 mb-3">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-sm text-gray-400">Safe Shutdown</span>
-                    <button
-                      onClick={() => copyToClipboard(`curl -X POST "http://127.0.0.1:9053/node/shutdown" -H "api_key: hello"`, 'shutdown')}
-                      className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                    >
-                      {copied === 'shutdown' ? <><Check className="w-3 h-3" />Copied!</> : <><Copy className="w-3 h-3" />Copy</>}
-                    </button>
+                    <CopyButton text={`curl -X POST "http://127.0.0.1:9053/node/shutdown" -H "api_key: hello"`} variant="inline" />
                   </div>
-                  <pre className="text-sm text-gray-300 overflow-x-auto">{`curl -X POST "http://127.0.0.1:9053/node/shutdown" -H "api_key: hello"`}</pre>
+                  <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">{`curl -X POST "http://127.0.0.1:9053/node/shutdown" -H "api_key: hello"`}</pre>
                 </div>
                 
                 <p className="text-gray-300 text-sm mb-3">If a safe shutdown is not possible, you can terminate the ports:</p>
                 <div className="bg-neutral-800 rounded-lg p-4 mb-3">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-sm text-gray-400">Force Kill Ports</span>
-                    <button
-                      onClick={() => copyToClipboard(`kill -9 $(lsof -t -i:9053)
-kill -9 $(lsof -t -i:9030)`, 'kill-ports')}
-                      className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                    >
-                      {copied === 'kill-ports' ? <><Check className="w-3 h-3" />Copied!</> : <><Copy className="w-3 h-3" />Copy</>}
-                    </button>
+                    <CopyButton text={`kill -9 $(lsof -t -i:9053)
+kill -9 $(lsof -t -i:9030)`} variant="inline" />
                   </div>
-                  <pre className="text-sm text-gray-300 overflow-x-auto">{`kill -9 $(lsof -t -i:9053)
+                  <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">{`kill -9 $(lsof -t -i:9053)
 kill -9 $(lsof -t -i:9030)`}</pre>
                 </div>
                 
@@ -213,22 +172,16 @@ kill -9 $(lsof -t -i:9030)`}</pre>
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Service File</span>
-                <button
-                  onClick={() => copyToClipboard(`vi /etc/systemd/system/node.service`, 'service-file')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'service-file' ? <><Check className="w-3 h-3" />Copied!</> : <><Copy className="w-3 h-3" />Copy</>}
-                </button>
+                <CopyButton text={`vi /etc/systemd/system/node.service`} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">{`vi /etc/systemd/system/node.service`}</pre>
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">{`vi /etc/systemd/system/node.service`}</pre>
             </div>
             
             <p className="text-gray-300 text-sm mb-3">And enter the following content:</p>
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Service Configuration</span>
-                <button
-                  onClick={() => copyToClipboard(`[Unit]
+                <CopyButton text={`[Unit]
 Description=ErgoNode Service
 [Service]
 User=user
@@ -240,13 +193,9 @@ Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target`, 'service-config')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'service-config' ? <><Check className="w-3 h-3" />Copied!</> : <><Copy className="w-3 h-3" />Copy</>}
-                </button>
+WantedBy=multi-user.target`} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">{`[Unit]
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">{`[Unit]
 Description=ErgoNode Service
 [Service]
 User=user
@@ -265,16 +214,11 @@ WantedBy=multi-user.target`}</pre>
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Run Script</span>
-                <button
-                  onClick={() => copyToClipboard(`echo "#!/bin/sh
+                <CopyButton text={`echo "#!/bin/sh
 sudo /usr/bin/java -jar -Xmx4G ergo.jar --mainnet -c ergo.conf" > run_node.sh
-chmod +x run_node.sh`, 'run-script')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'run-script' ? <><Check className="w-3 h-3" />Copied!</> : <><Copy className="w-3 h-3" />Copy</>}
-                </button>
+chmod +x run_node.sh`} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">{`echo "#!/bin/sh
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">{`echo "#!/bin/sh
 sudo /usr/bin/java -jar -Xmx4G ergo.jar --mainnet -c ergo.conf" > run_node.sh
 chmod +x run_node.sh`}</pre>
             </div>
@@ -283,17 +227,12 @@ chmod +x run_node.sh`}</pre>
             <div className="bg-neutral-800 rounded-lg p-4">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Enable Service</span>
-                <button
-                  onClick={() => copyToClipboard(`sudo systemctl daemon-reload
+                <CopyButton text={`sudo systemctl daemon-reload
 sudo systemctl enable node.service
 sudo systemctl start node
-sudo systemctl status node`, 'enable-service')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'enable-service' ? <><Check className="w-3 h-3" />Copied!</> : <><Copy className="w-3 h-3" />Copy</>}
-                </button>
+sudo systemctl status node`} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">{`sudo systemctl daemon-reload
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">{`sudo systemctl daemon-reload
 sudo systemctl enable node.service
 sudo systemctl start node
 sudo systemctl status node`}</pre>

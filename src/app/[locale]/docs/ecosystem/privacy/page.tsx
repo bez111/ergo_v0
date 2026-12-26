@@ -1,8 +1,9 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
-import { EyeOff, Shuffle, KeyRound, UserCheck, ChevronRight } from "lucide-react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { EyeOff, KeyRound, UserCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/privacy")
 
 export default function PrivacyPage() {
   const privacySections = [
@@ -53,10 +54,10 @@ export default function PrivacyPage() {
               className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[220px] cursor-pointer group relative"
             >
               <div>
-                <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
                   <IconComponent className={`w-6 h-6 ${section.color}`} />
                   {section.title}
-                </h3>
+                </h2>
                 <p className="text-gray-300 leading-relaxed mb-4">
                   {section.description}
                 </p>

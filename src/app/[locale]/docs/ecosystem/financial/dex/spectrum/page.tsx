@@ -1,23 +1,10 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Zap, 
-  BookOpen, 
-  FileText, 
-  Code2, 
-  ExternalLink, 
-  Star, 
-  ChevronRight,
-  GitBranch,
-  Globe,
-  Users,
-  Shield,
-  Coins
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Zap, BookOpen, ExternalLink, Star, ChevronRight, GitBranch, Shield } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/spectrum")
 
 export default function SpectrumFinancePage() {
   return (

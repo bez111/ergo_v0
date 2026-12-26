@@ -1,9 +1,9 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Globe, Lock, Users, Coins, Key, Shield, FileText, Star, CheckCircle } from "lucide-react";
 
-import React from "react";
-import { Globe, Lock, Users, Coins, Key, Shield, ArrowRight, FileText, Star, CheckCircle } from "lucide-react";
+export const metadata = docsMetadata("/docs/introduction/cbdc")
 
 export default function CBDCPage() {
   return (
@@ -23,10 +23,10 @@ export default function CBDCPage() {
         <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
           <Users className="w-5 h-5 text-orange-400" /> The Democratization of Programmable Money
         </h2>
-        <p className="text-gray-800 dark:text-gray-200 mb-4">
+        <p className="text-gray-200 mb-4">
           DeFi has opened the gates to programmable money, allowing for sophisticated transactions without the traditional financial sector's limitations. CBDCs could offer programmable assets, but most are confined to permissioned ledgers and centralized control.
         </p>
-        <p className="text-gray-800 dark:text-gray-200 mb-4">
+        <p className="text-gray-200 mb-4">
           Ergo provides open systems that unleash the transformative potential of digital cash. Imagine sending or receiving money privately and securely worldwide, with programmable features and low fees. Ergo is designed for efficiency, making it ideal for micro-transactions and complex financial products.
         </p>
       </div>
@@ -46,7 +46,7 @@ export default function CBDCPage() {
         <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
           <Globe className="w-5 h-5 text-green-400" /> Seamless Financial Interactions with Ergo
         </h2>
-        <p className="text-gray-800 dark:text-gray-200 mb-4">
+        <p className="text-gray-200 mb-4">
           Ergo is designed for the future, developing infrastructure for tokenization, stablecoins, and digital identity. As traditional and blockchain economies converge, Ergo bridges these worlds, offering the ease and flexibility a truly global CBDC should have.
         </p>
       </div>
@@ -66,7 +66,7 @@ export default function CBDCPage() {
         <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
           <Coins className="w-5 h-5 text-blue-400" /> Stablecoins: Bridging the Old and the New
         </h2>
-        <p className="text-gray-800 dark:text-gray-200 mb-4">
+        <p className="text-gray-200 mb-4">
           Stablecoins offer underappreciated utility in DeFi. Ergo envisions a two-tier system: a native stablecoin for mainstream users and ERG for advanced users and mining. This simplifies transactions and fee payments while supporting technical applications.
         </p>
       </div>
@@ -86,7 +86,7 @@ export default function CBDCPage() {
         <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
           <FileText className="w-5 h-5 text-orange-400" /> Beyond Simple Transactions: A World of Programmable Contracts
         </h2>
-        <p className="text-gray-800 dark:text-gray-200 mb-4">
+        <p className="text-gray-200 mb-4">
           Ergo allows for complex contractual agreements, enabled by its advanced blockchain technology. Buy gold-backed tokens, purchase blockchain-based insurance, and more—all without centralized entities or sacrificing privacy.
         </p>
       </div>
@@ -107,7 +107,7 @@ export default function CBDCPage() {
           <CheckCircle className="w-5 h-5 text-green-500" />
           <span className="font-bold text-green-500">Conclusion</span>
         </div>
-        <p className="text-gray-800 dark:text-gray-200">
+        <p className="text-gray-200">
           Ergo is not just another blockchain platform—it's the future of money. It brings the promise of CBDCs to everyone, packaged in a form that prioritizes both control and innovation. Ergo is transparent yet private, decentralized yet flexible, and most importantly, accessible to everyone. Welcome to the future of finance. Welcome to Ergo.
         </p>
       </div>

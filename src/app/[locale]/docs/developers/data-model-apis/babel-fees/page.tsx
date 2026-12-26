@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/babel-fees")
 
 export default function BabelFeesPage() {
   return (
@@ -32,24 +32,18 @@ export default function BabelFeesPage() {
 
         {/* Hero Buttons */}
         <div className="flex flex-wrap gap-4">
-          <Link href="/docs/developers/data-model-apis/babel-fees/babel-fleet" className="group">
-            <button className="px-6 py-3 bg-green-500/10 border border-green-500/20 rounded-xl hover:bg-green-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+          <Link href="/docs/developers/data-model-apis/babel-fees/babel-fleet" className="not-prose group px-6 py-3 bg-green-500/10 border border-green-500/20 rounded-xl hover:bg-green-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
               <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
               <span className="text-green-400 font-semibold">Babel Fees Plugin</span>
-            </button>
-          </Link>
-          <Link href="/docs/developers/data-model-apis/babel-fees/how-to" className="group">
-            <button className="px-6 py-3 bg-teal-500/10 border border-teal-500/20 rounded-xl hover:bg-teal-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+            </Link>
+          <Link href="/docs/developers/data-model-apis/babel-fees/how-to" className="not-prose group px-6 py-3 bg-teal-500/10 border border-teal-500/20 rounded-xl hover:bg-teal-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
               <svg className="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
               <span className="text-teal-400 font-semibold">How To</span>
-            </button>
-          </Link>
-          <Link href="/docs/developers/data-model-apis/babel-fees/implementation" className="group">
-            <button className="px-6 py-3 bg-blue-500/10 border border-blue-500/20 rounded-xl hover:bg-blue-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+            </Link>
+          <Link href="/docs/developers/data-model-apis/babel-fees/implementation" className="not-prose group px-6 py-3 bg-blue-500/10 border border-blue-500/20 rounded-xl hover:bg-blue-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
               <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
               <span className="text-blue-400 font-semibold">Implementation</span>
-            </button>
-          </Link>
+            </Link>
         </div>
 
         <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">

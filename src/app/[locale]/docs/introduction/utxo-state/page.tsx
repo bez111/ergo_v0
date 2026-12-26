@@ -1,8 +1,9 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { Database, Layers, ShieldCheck, AlertTriangle } from 'lucide-react';
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import { Database, Layers, ShieldCheck, AlertTriangle, ExternalLink } from 'lucide-react';
+export const metadata = docsMetadata("/docs/introduction/utxo-state")
 
 export default function UtxoStatePage() {
   return (
@@ -72,7 +73,7 @@ export default function UtxoStatePage() {
         <p className="text-gray-300 mb-2">
           Each box has a unique ID, derived from its contents and the creating transaction. All data and code are stored in registers.
         </p>
-        <div className="overflow-x-auto mb-2">
+        <div tabIndex={0} className="overflow-x-auto mb-2">
           <table className="min-w-fit text-sm text-gray-200 border border-neutral-700 rounded-lg mb-2">
             <thead className="bg-neutral-800">
               <tr><th className="px-4 py-2">Register</th><th className="px-4 py-2">Purpose</th></tr>

@@ -1,13 +1,11 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { BookOpen, Users, Coins, ExternalLink, Info, Copy, Check, ChevronRight } from "lucide-react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { CodeBlock } from "@/components/ui";
+import { BookOpen,Users,ExternalLink,Info,ChevronRight } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/micro-credit")
 
 export default function MicroCreditPage() {
   return (
@@ -76,7 +74,6 @@ export default function MicroCreditPage() {
           <BookOpen className="w-6 h-6 text-yellow-400" /> Main Voting Contract (ErgoScript)
         </h2>
         <CodeBlock language="scala">{`val votingSuccess  = atLeast(3, Array(pubkeyA, pubkeyB, pubkeyC, pubkeyD))
-
 val properSpending = OUTPUTS(0).value >= 5000L &&
                      blake2b256(OUTPUTS(0).propositionBytes) == spendingContract1Hash &&
                      OUTPUTS(1).value >= 2000L &&
@@ -98,7 +95,6 @@ val withdrawCondition = HEIGHT >= 1000L &&
         </h2>
         <CodeBlock language="scala">{`val spendingSuccess = (pubkeyTool1 || pubkeyTool2 || pubkeyTool3 || pubkeyTool4) && businessKey
 
-
 val withdrawCondition = HEIGHT > 5000L &&
                         OUTPUTS(0).value >= 1250L && OUTPUTS(0).propositionBytes == pubkeyA.propBytes &&
                         OUTPUTS(1).value >= 1250L && OUTPUTS(1).propositionBytes == pubkeyB.propBytes &&
@@ -114,7 +110,6 @@ spendingSuccess || withdrawCondition
           <BookOpen className="w-6 h-6 text-yellow-400" /> Construction Spending Contract (ErgoScript)
         </h2>
         <CodeBlock language="scala">{`val spendingSuccess = (pubkeyConstr1 || pubkeyConstr2 || pubkeyConstr3) && businessKey
-
 
 val withdrawCondition = HEIGHT > 5000L &&
                         OUTPUTS(0).value >= 500L && OUTPUTS(0).propositionBytes == pubkeyA.propBytes &&

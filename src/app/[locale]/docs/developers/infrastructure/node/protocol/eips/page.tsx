@@ -1,13 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  ChevronRight, ExternalLink, CheckCircle, Circle, 
-  GitBranch, FileText, Github, Star, AlertCircle
-} from "lucide-react";
+import { ChevronRight, ExternalLink, CheckCircle, Circle, GitBranch, FileText, Github, Star, AlertCircle } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/protocol/eips")
 
 export default function EIPsPage() {
   return (

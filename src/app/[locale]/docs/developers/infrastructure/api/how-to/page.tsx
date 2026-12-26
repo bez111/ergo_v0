@@ -1,11 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  Code, 
+import {
+  Code,
   ChevronRight,
   BookOpen,
   Key,
@@ -15,8 +13,10 @@ import {
   Users,
   AlertCircle,
   RefreshCw,
-  ExternalLink
+  ExternalLink,
 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/api/how-to")
 
 export default function APIHowToPage() {
   return (
@@ -68,7 +68,7 @@ export default function APIHowToPage() {
           {/* Step 1 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 1
               </div>
               <div className="flex-1">
@@ -92,7 +92,7 @@ export default function APIHowToPage() {
           {/* Step 2 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 2
               </div>
               <div className="flex-1">
@@ -118,7 +118,7 @@ export default function APIHowToPage() {
           {/* Step 3 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 3
               </div>
               <div className="flex-1">
@@ -143,7 +143,7 @@ export default function APIHowToPage() {
           {/* Step 4 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 4
               </div>
               <div className="flex-1">
@@ -171,7 +171,7 @@ export default function APIHowToPage() {
           {/* Step 5 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 5
               </div>
               <div className="flex-1">
@@ -199,7 +199,7 @@ export default function APIHowToPage() {
           {/* Step 6 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 6
               </div>
               <div className="flex-1">
@@ -229,7 +229,7 @@ export default function APIHowToPage() {
           {/* Step 7 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 7
               </div>
               <div className="flex-1">
@@ -258,7 +258,7 @@ export default function APIHowToPage() {
           {/* Step 8 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 8
               </div>
               <div className="flex-1">
@@ -288,7 +288,7 @@ export default function APIHowToPage() {
           {/* Step 9 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 9
               </div>
               <div className="flex-1">
@@ -317,7 +317,7 @@ export default function APIHowToPage() {
           {/* Step 10 */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-start">
-              <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 mt-1">
+              <div className="bg-blue-600 text-white rounded-full w-8 h-8 shrink-0 flex items-center justify-center font-bold mr-4 mt-1">
                 10
               </div>
               <div className="flex-1">
@@ -357,15 +357,15 @@ export default function APIHowToPage() {
             Here's a simple example of how to make your first API call using cURL:
           </p>
           <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
-            <h4 className="text-md font-semibold text-purple-400 mb-2">Get latest block information:</h4>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+            <h3 className="text-md font-semibold text-purple-400 mb-2">Get latest block information:</h3>
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
 {`curl -X GET "https://api.ergoplatform.com/api/v1/blocks?limit=1" \\
   -H "Content-Type: application/json"`}
             </pre>
           </div>
           <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4 mt-4">
-            <h4 className="text-md font-semibold text-purple-400 mb-2">Get transaction by ID:</h4>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
+            <h3 className="text-md font-semibold text-purple-400 mb-2">Get transaction by ID:</h3>
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto">
 {`curl -X GET "https://api.ergoplatform.com/api/v1/transactions/{transaction_id}" \\
   -H "Content-Type: application/json"`}
             </pre>

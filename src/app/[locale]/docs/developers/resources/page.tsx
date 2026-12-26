@@ -1,13 +1,14 @@
-'use client'
-
 /* eslint-disable react/no-unescaped-entities */
 
-import Link from 'next/link'
+import { docsMetadata } from "@/lib/seo/docs-metadata"
+import { Link } from "@/i18n/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, BookOpen, Code, GitBranch, Rocket, Users, Wrench } from 'lucide-react'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { RelatedContent } from '@/components/seo/related-content'
+
+export const metadata = docsMetadata("/docs/developers/resources")
 
 const resources = [
   {

@@ -1,8 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, FileText, ExternalLink } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/standards/asset-standard")
 
 export default function AssetStandardPage() {
   return (
@@ -10,7 +12,7 @@ export default function AssetStandardPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-xl flex items-center justify-center">
             <FileText className="w-8 h-8 text-blue-400" />
           </div>
           <div>
@@ -83,7 +85,7 @@ export default function AssetStandardPage() {
             <div className="flex items-start gap-3">
               <FileText className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
               <div>
-                <h4 className="font-semibold text-blue-400 mb-2">Info</h4>
+                <h3 className="font-semibold text-blue-400 mb-2">Info</h3>
                 <p className="text-gray-300 mb-3">
                   <a 
                     href="https://github.com/ergoplatform/ergo/issues/2013"
@@ -119,7 +121,7 @@ export default function AssetStandardPage() {
             Though this is not required by the protocol, we propose the following structure for the box that issues a token:
           </p>
 
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full border-collapse border border-neutral-700">
               <thead>
                 <tr className="bg-neutral-800">

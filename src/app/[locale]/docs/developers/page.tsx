@@ -1,25 +1,22 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react"
+import { docsMetadata } from "@/lib/seo/docs-metadata"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { 
-  Rocket, 
-  BookOpen, 
-  Code, 
-  Wrench, 
-  Users, 
-  Play, 
-  Server, 
-  Wallet, 
-  Terminal, 
-  Database, 
-  Globe, 
-  ExternalLink, 
-  Zap, 
-  Shield, 
-  Box, 
+import {
+  Rocket,
+  BookOpen,
+  Code,
+  Wrench,
+  Users,
+  Play,
+  Server,
+  Terminal,
+  Database,
+  Globe,
+  ExternalLink,
+  Zap,
+  Shield,
+  Box,
   ArrowRight,
   Github,
   Link2,
@@ -27,17 +24,18 @@ import {
   Brain,
   Target,
   Layers,
-  Key,
   Network,
-  MessageCircle
+  MessageCircle,
 } from "lucide-react"
 import { Link } from "@/i18n/navigation"
+
+export const metadata = docsMetadata("/docs/developers")
 
 export default function DevelopersGuide() {
   return (
     <div className="min-h-screen">
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+        <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
           <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
             <Rocket className="w-4 h-4" /> Overview
           </TabsTrigger>
@@ -111,7 +109,7 @@ export default function DevelopersGuide() {
                 Extended UTXO model enabling complex smart contracts with better scalability and privacy.
               </p>
               <Link href="/docs/introduction/eutxo" className="text-blue-400 hover:text-blue-300 text-sm flex items-center gap-1">
-                Learn more <ArrowRight className="w-4 h-4" />
+                Learn more<span className="sr-only">: Extended UTXO (eUTXO) Model</span> <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -201,7 +199,7 @@ export default function DevelopersGuide() {
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
               <ul className="list-disc pl-6 text-gray-300 space-y-2">
-                <li><Link href="/docs/developers" className="text-cyan-400 hover:underline">Developer Docs Home</Link></li>
+                <li>Developer Docs Home</li>
                 <li><Link href="/docs/developers/ergoscript-languages" className="text-cyan-400 hover:underline">ErgoScript Reference</Link></li>
                 <li><Link href="/docs/developers/data-model-apis" className="text-cyan-400 hover:underline">API & SDK Overview</Link></li>
                 <li><Link href="/docs/developers/tutorials" className="text-cyan-400 hover:underline">Sample Projects & Starter Kits</Link></li>
@@ -225,7 +223,7 @@ export default function DevelopersGuide() {
                 <h3 className="text-lg font-semibold text-orange-300 mb-3">Core Infrastructure</h3>
                 <ul className="list-disc pl-6 text-gray-300 space-y-2">
                   <li><strong>Node:</strong> <Link href="/docs/developers/infrastructure" className="text-cyan-400 hover:underline">How to run an Ergo node</Link></li>
-                  <li><strong>Wallet:</strong> <a href="https://nautiluswallet.io/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Nautilus Wallet (dev use) <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
+                  <li><strong>Wallet:</strong> <a href="https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Nautilus Wallet (dev use) <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
                   <li><strong>Testnet Faucet:</strong> <a href="https://testnet.ergofaucet.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Get test ERG here <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
                 </ul>
               </div>
@@ -642,7 +640,7 @@ export default function DevelopersGuide() {
                 <ul className="space-y-2 text-gray-300">
                   <li><Link href="/docs/developers/infrastructure/node" className="text-cyan-400 hover:underline">Node Configuration</Link></li>
                   <li><a href="https://testnet.ergofaucet.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Testnet Faucet <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
-                  <li><a href="https://nautiluswallet.io/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Nautilus Wallet <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Nautilus Wallet <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
                 </ul>
               </div>
               <div>
@@ -690,7 +688,7 @@ export default function DevelopersGuide() {
           </div>
 
           {/* External Resources */}
-          <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
+          <div id="learning" className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
               <Link2 className="w-6 h-6 text-cyan-400" /> External Resources
             </h2>

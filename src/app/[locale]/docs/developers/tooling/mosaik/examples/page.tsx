@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable @next/next/no-html-link-for-pages */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/mosaik/examples")
 
 export default function MosaikExamplesPage() {
   return (
@@ -23,7 +23,7 @@ export default function MosaikExamplesPage() {
       <h3 className="text-xl font-bold text-orange-400 mb-2 mt-8">Spring and Kotlin DSL</h3>
       <ul className="list-disc pl-6 text-gray-300 mb-4 space-y-2">
         <li>
-          <a href="https://github.com/MrStahlfelge/mosaik-tutorial-series" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Mosaik tutorial example app</a> - Example app for the <a href="/docs/developers/tooling/mosaik/tutorial" className="text-cyan-400 hover:underline">tutorial series</a>
+          <a href="https://github.com/MrStahlfelge/mosaik-tutorial-series" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Mosaik tutorial example app</a> - Example app for the <Link href="/docs/developers/tooling/mosaik/tutorial" className="text-cyan-400 hover:underline">tutorial series</Link>
         </li>
         <li>
           <a href="https://github.com/MrStahlfelge/mosaik-ageusddemo" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Age USD demo</a> - Example UI showing AgeUSD state and to mint and redeem SigRSV/SigUSD

@@ -1,7 +1,8 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { BookOpen, ExternalLink } from 'lucide-react';
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { Link2, Zap, BookOpen, ExternalLink, Layers } from 'lucide-react';
+export const metadata = docsMetadata("/docs/introduction/nipopow-sidechains")
 
 export default function NipopowSidechainsPage() {
   return (

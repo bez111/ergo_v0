@@ -1,16 +1,10 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import {
-  Users,
-  ChevronRight,
-  ExternalLink,
-  BookOpen,
-  CheckCircle
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Users, ChevronRight, ExternalLink, BookOpen } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/reputation-system")
 
 export default function ReputationSystemPage() {
   return (
@@ -116,7 +110,7 @@ export default function ReputationSystemPage() {
         </ul>
         <p className="text-gray-300 mb-2">Each Reputation Proof is stored as an Ergo Box, and its associated token represents the amount of assignable reputation.</p>
         <h3 className="text-xl font-semibold mb-2 text-white">Example ErgoScript Smart Contract</h3>
-        <pre className="bg-neutral-800 rounded p-3 text-xs overflow-x-auto text-blue-200 mb-4">
+        <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-xs overflow-x-auto text-blue-200 mb-4">
 {`// Reputation Token Smart Contract
 {
   val isOwner = proveDlog(SELF.R7[GroupElement].get)

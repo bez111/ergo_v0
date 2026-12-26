@@ -1,8 +1,9 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
-import Link from "next/link";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { Shield, FileText, Lock, Cpu, CheckCircle, AlertTriangle, ExternalLink, Info } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/introduction/audit")
 
 export default function AuditPage() {
   return (
@@ -122,7 +123,7 @@ export default function AuditPage() {
             Full audit report — published 2020-01-12 on ergoplatform.org
           </a>
         </div>
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-neutral-400">
           The original 2019 review is published in full as a blog post on the
           ergoplatform.org domain (the historical Ergo Foundation site). It
           covers Sigma-protocol proofs, wallet secret storage, and PoW
@@ -140,7 +141,7 @@ export default function AuditPage() {
           and experimental agent SDK in the Ergo ecosystem. This matrix
           summarises what is and isn&apos;t under audit today.
         </p>
-        <div className="overflow-x-auto scroll-shadow-x">
+        <div tabIndex={0} className="overflow-x-auto scroll-shadow-x">
           <table className="w-full min-w-[560px] text-sm border border-neutral-700 rounded-lg">
             <thead className="bg-neutral-800/60 text-neutral-300">
               <tr>
@@ -188,7 +189,7 @@ export default function AuditPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-neutral-500 mt-4">
+        <p className="text-xs text-neutral-400 mt-4">
           For coordinated security disclosures, follow the{" "}
           <Link href="/legal/security" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
             responsible disclosure policy

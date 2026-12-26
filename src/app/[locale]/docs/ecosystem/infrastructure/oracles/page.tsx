@@ -1,25 +1,27 @@
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { 
-  Database, 
-  ExternalLink, 
-  ChevronRight, 
-  Shield, 
-  Code, 
-  CheckCircle, 
-  Zap, 
-  Info, 
-  GitBranch, 
-  BookOpen, 
+import {
+  Database,
+  ExternalLink,
+  ChevronRight,
+  Shield,
+  Code,
+  CheckCircle,
+  Zap,
+  Info,
+  GitBranch,
+  BookOpen,
   Settings,
   Globe,
   Lock,
   Cpu,
-  Brain
+  Brain,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/infrastructure/oracles")
 
 export default async function OraclesPage({ searchParams }: {
   searchParams: Promise<{ tab?: string | string[] }>
@@ -29,7 +31,7 @@ export default async function OraclesPage({ searchParams }: {
 
   return (
     <Tabs key={initialTab} defaultValue={initialTab} className="w-full">
-      <TabsList className="grid w-full grid-cols-4 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Info className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -141,11 +143,11 @@ export default async function OraclesPage({ searchParams }: {
           </p>
           <div className="grid md:grid-cols-2 gap-4 mt-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Data Providers</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Data Providers</h3>
               <p className="text-gray-300 text-sm">Post external data on-chain with precise encoding within transactions.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Consensus Mechanism</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Consensus Mechanism</h3>
               <p className="text-gray-300 text-sm">Multiple oracles reach consensus on data points through averaging and validation.</p>
             </div>
           </div>
@@ -158,7 +160,7 @@ export default async function OraclesPage({ searchParams }: {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><GitBranch className="w-4 h-4" /> GitHub Repositories</h4>
+              <h3 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><GitBranch className="w-4 h-4" /> GitHub Repositories</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li><a href="https://github.com/anon-real/ergo-oracles" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Ergo Oracles CLI Tool</a></li>
                 <li><a href="https://github.com/anon-real/eth-usd-connector" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">ETH/USD Connector</a></li>
@@ -166,7 +168,7 @@ export default async function OraclesPage({ searchParams }: {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><BookOpen className="w-4 h-4" /> Articles & Documentation</h4>
+              <h3 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><BookOpen className="w-4 h-4" /> Articles & Documentation</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li><a href="https://medium.com/ergonauts/ergo-oracle-pools-overview-7e3b5b6c2e6b" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Oracle Pools Overview</a></li>
                 <li><a href="https://blog.chain.link/chainlink-oracles-vs-ergo-oracle-pools/" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Chainlink vs Ergo Oracle Pools</a></li>
@@ -321,8 +323,8 @@ export default async function OraclesPage({ searchParams }: {
             Bootstrap your own Oracle Pool V2 using the easy-ergo-oracle guide and integrate oracle data into your DeFi applications.
           </p>
           <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-            <h4 className="font-bold text-orange-400 mb-2">Example: ERG/XAU Pool Setup</h4>
-            <pre className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
+            <h3 className="font-bold text-orange-400 mb-2">Example: ERG/XAU Pool Setup</h3>
+            <pre tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
 {`# Bootstrap ERG/XAU pool on testnet
 git clone https://github.com/anon-real/easy-ergo-oracle
 cd easy-ergo-oracle
@@ -333,12 +335,12 @@ docker-compose up -d
           <div className="grid md:grid-cols-2 gap-4">
             <a href="https://github.com/anon-real/easy-ergo-oracle" target="_blank" rel="noopener noreferrer"
               className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-              <h4 className="font-bold text-orange-400 mb-2">Easy Oracle Setup</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Easy Oracle Setup</h3>
               <p className="text-gray-300 text-sm">Docker-based oracle pool bootstrap with comprehensive documentation.</p>
             </a>
             <a href="https://github.com/ergoplatform/eips/blob/master/eip-0023.md" target="_blank" rel="noopener noreferrer"
               className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-              <h4 className="font-bold text-orange-400 mb-2">EIP-23 Specification</h4>
+              <h3 className="font-bold text-orange-400 mb-2">EIP-23 Specification</h3>
               <p className="text-gray-300 text-sm">Complete Oracle Pool 2.0 specification with detailed comparisons.</p>
             </a>
           </div>
@@ -362,7 +364,7 @@ docker-compose up -d
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105"
             >
-              <ExternalLink className="w-5 h-5 mr-2" /> Learn More
+              <ExternalLink className="w-5 h-5 mr-2" /> Read EIP-16
             </a>
           </div>
         </div>
@@ -436,11 +438,11 @@ docker-compose up -d
           </p>
           <div className="grid md:grid-cols-2 gap-4 mt-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Oracle Integration</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Oracle Integration</h3>
               <p className="text-gray-300 text-sm">External data feeds integrated without revealing outcomes to the blockchain.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Privacy Layer</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Privacy Layer</h3>
               <p className="text-gray-300 text-sm">Conditional payments execute based on hidden data and outcomes.</p>
             </div>
           </div>
@@ -453,7 +455,7 @@ docker-compose up -d
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><GitBranch className="w-4 h-4" /> Technical Resources</h4>
+              <h3 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><GitBranch className="w-4 h-4" /> Technical Resources</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li><a href="https://github.com/ergoplatform/eips/blob/master/eip-0016.md" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">EIP-16 Specification</a></li>
                 <li><a href="https://github.com/anon-real/oracles-v2" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Oracles V2 Implementation</a></li>
@@ -461,7 +463,7 @@ docker-compose up -d
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><BookOpen className="w-4 h-4" /> Articles & Research</h4>
+              <h3 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><BookOpen className="w-4 h-4" /> Articles & Research</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li><a href="https://medium.com/ergonauts/ergo-oracle-pools-overview-7e3b5b6c2e6b" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Oracle Pools Overview</a></li>
                 <li><a href="https://blog.chain.link/chainlink-oracles-vs-ergo-oracle-pools/" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Chainlink vs Ergo Oracle Pools</a></li>
@@ -799,7 +801,7 @@ docker-compose up -d
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Database className="w-6 h-6 text-blue-400" /> Comparison Table
           </h2>
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-full bg-neutral-800/50 border border-neutral-700 rounded-lg text-sm text-gray-300">
               <thead>
                 <tr className="bg-neutral-700/50 text-gray-200">
@@ -876,7 +878,7 @@ docker-compose up -d
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><GitBranch className="w-4 h-4" /> Technical Resources</h4>
+              <h3 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><GitBranch className="w-4 h-4" /> Technical Resources</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li><a href="https://github.com/anon-real/ergo-oracles" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Ergo Oracles CLI Tool</a></li>
                 <li><a href="https://github.com/anon-real/eth-usd-connector" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">ETH/USD Connector</a></li>
@@ -885,7 +887,7 @@ docker-compose up -d
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><BookOpen className="w-4 h-4" /> Articles & Research</h4>
+              <h3 className="font-semibold text-orange-400 mb-2 flex items-center gap-2"><BookOpen className="w-4 h-4" /> Articles & Research</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li><a href="https://medium.com/ergonauts/ergo-oracle-pools-overview-7e3b5b6c2e6b" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Oracle Pools Overview</a></li>
                 <li><a href="https://blog.chain.link/chainlink-oracles-vs-ergo-oracle-pools/" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Chainlink vs Ergo Oracle Pools</a></li>

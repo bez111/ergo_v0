@@ -1,20 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import {
-  Globe,
-  Layers,
-  Star,
-  ChevronRight,
-  BookOpen,
-  Briefcase,
-  Sun,
-  Cpu,
-  ExternalLink
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Globe, Layers, Star, ChevronRight, BookOpen, Briefcase, Sun, Cpu } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/applications/zenGateGlobal")
 
 export default function ZenGateGlobalPage() {
   return (
@@ -114,12 +104,12 @@ export default function ZenGateGlobalPage() {
         <div className="grid md:grid-cols-2 gap-4">
           <a href="https://zengate.global/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Website</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Website</h3>
             <p className="text-gray-300 text-sm">Official zenGate Global platform and product info.</p>
           </a>
           <a href="https://palmyra.io/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Palmyra ComDEX</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Palmyra ComDEX</h3>
             <p className="text-gray-300 text-sm">Decentralized exchange for commodities and trade finance.</p>
           </a>
         </div>

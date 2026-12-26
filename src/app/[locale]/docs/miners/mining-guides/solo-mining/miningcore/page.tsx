@@ -1,64 +1,27 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  ArrowLeft, 
-  Database, 
-  Download, 
-  Settings, 
-  Server, 
-  Terminal, 
-  Network, 
-  CheckCircle, 
-  AlertTriangle, 
-  Info, 
-  ExternalLink,
-  Copy,
-  Check,
-  ChevronRight,
-  GitBranch,
-  Shield,
-  Zap
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+ArrowLeft,
+Database,
+Download,
+Settings,
+Server,
+Terminal,
+Network,
+CheckCircle,
+AlertTriangle,
+Info,
+ExternalLink,
+ChevronRight,
+GitBranch,
+Shield,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
-// Стандартный компонент копирования кода
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
+export const metadata = docsMetadata("/docs/miners/mining-guides/solo-mining/miningcore")
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "bash" }: { children: string; language?: string }) => {
-  return (
-    <div className="relative group">
-      <CopyButton text={children} />
-      <pre className="bg-black/50 border border-gray-700 rounded-lg p-4 overflow-x-auto">
-        <code className="text-green-400 text-sm">{children}</code>
-      </pre>
-    </div>
-  );
-};
 
 export default function MiningCorePage() {
   return (
@@ -87,7 +50,7 @@ export default function MiningCorePage() {
             href="https://github.com/oliverw/miningcore"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-purple-500 rounded-xl font-semibold text-white hover:bg-purple-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-purple-600 rounded-xl font-semibold text-white hover:bg-purple-700 transition-transform hover:scale-105"
           >
             <GitBranch className="w-5 h-5 mr-2" /> View on GitHub
           </a>
@@ -264,7 +227,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
             
             <div className="mt-4 space-y-4">
               <div className="p-4 bg-yellow-400/10 border border-yellow-400/20 rounded-lg">
-                <h4 className="font-semibold text-yellow-300 mb-2">Required Fields in Config</h4>
+                <h3 className="font-semibold text-yellow-300 mb-2">Required Fields in Config</h3>
                 <p className="text-gray-400 mb-2">Replace placeholders:</p>
                 <ul className="space-y-1 text-gray-400 text-sm">
                   <li>• <code className="bg-neutral-800 px-2 py-1 rounded text-yellow-400">YOURPOSTGRESQL_PASSWORD_GOES_HERE</code></li>

@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/payments/assembler")
 
 export default function AssemblerPage() {
   return (
@@ -44,7 +44,7 @@ export default function AssemblerPage() {
       <div className="text-gray-300 mb-6 max-w-2xl">
         The off-chain service will allow dApps to register some requests by providing an address (which the user will deposit her assets) and some other specifications. This topic is just for getting feedback, and I still haven't designed the APIs to provide concrete examples, however:
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`{
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`{
   "address":"address which user deposits to", // p2s address explained in Trusting Issues section
   "returnTo":"address to return assets to in case of failure",
   "startWhen":{ // start assembling when all needed assets are deposited maybe with multiple transactions
@@ -139,7 +139,7 @@ export default function AssemblerPage() {
       <div className="text-gray-300 mb-6 max-w-2xl">
         As an example, the <a href="https://github.com/scalahub/Kiosk/blob/master/src/test/scala/kiosk/offchain/timestamp.json" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">following Json</a> can be used for creating a timestamp using the service described <a href="https://www.ergoforum.org/t/a-trustless-timestamping-service-for-boxes/432/9" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">here</a>:
       </div>
-      <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`{
+      <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto mb-6"><code>{`{
   "constants": [
     {
       "name": "myBoxId",

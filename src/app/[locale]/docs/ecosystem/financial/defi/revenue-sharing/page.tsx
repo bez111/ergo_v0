@@ -1,19 +1,8 @@
-import React from "react";
-import {
-  Gift,
-  Settings,
-  Coins,
-  Shield,
-  Zap,
-  Users,
-  ExternalLink,
-  ChevronRight,
-  Database,
-  Code,
-  Play,
-  Info
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Gift, Settings, Coins, Shield, Zap, Users, ExternalLink, ChevronRight, Database, Code, Play, Info } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/revenue-sharing")
 
 export default function RevenueSharingPage() {
   return (
@@ -156,11 +145,11 @@ export default function RevenueSharingPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-yellow-400 mb-2">For dApps/DAOs</h4>
+            <h3 className="font-bold text-yellow-400 mb-2">For dApps/DAOs</h3>
             <p className="text-gray-300 text-sm">Integrate profit-sharing for liquidity providers, stakers, or governance participants. Automate revenue distribution for your community.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-yellow-400 mb-2">For Stakeholders</h4>
+            <h3 className="font-bold text-yellow-400 mb-2">For Stakeholders</h3>
             <p className="text-gray-300 text-sm">Lock tokens, receive rewards, and unlock tokens when desired. All distributions are transparent and on-chain.</p>
           </div>
         </div>
@@ -175,8 +164,8 @@ export default function RevenueSharingPage() {
           Integrate the protocol into your dApp using open-source contracts and templates. Example: set up a new distribution contract or automate reward distribution for your community.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-bold text-yellow-400 mb-2">Example: Distribution Contract (pseudo-code)</h4>
-          <pre className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
+          <h3 className="font-bold text-yellow-400 mb-2">Example: Distribution Contract (pseudo-code)</h3>
+          <pre tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
 {`// Example: Creating a distribution contract (pseudo-code)
 const tx = appkit.newTx()
   .from(stakeholder)
@@ -189,17 +178,17 @@ const tx = appkit.newTx()
         <div className="grid md:grid-cols-3 gap-4">
           <a href="https://github.com/profit-sharing" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-yellow-400 mb-2">GitHub Repo</h4>
+            <h3 className="font-bold text-yellow-400 mb-2">GitHub Repo</h3>
             <p className="text-gray-300 text-sm">Open-source code and contract templates for Profit-Sharing.</p>
           </a>
           <a href="https://github.com/mhssamadani/ErgoProfitSharingDapp/blob/master/src/main/scala/staking/Scripts.scala" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-yellow-400 mb-2">Scripts.scala</h4>
+            <h3 className="font-bold text-yellow-400 mb-2">Scripts.scala</h3>
             <p className="text-gray-300 text-sm">Core contract logic and scripts for the protocol.</p>
           </a>
           <a href="https://github.com/profit-sharing" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-yellow-400 mb-2">Documentation</h4>
+            <h3 className="font-bold text-yellow-400 mb-2">Documentation</h3>
             <p className="text-gray-300 text-sm">Read the docs and integration guides for Profit-Sharing.</p>
           </a>
         </div>

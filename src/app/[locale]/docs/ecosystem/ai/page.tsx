@@ -1,12 +1,11 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { Disclosure } from "@/components/ui/disclosure";
+import { PageToc } from "@/components/docs/page-toc";
+import { BookOpen,Quote } from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
-import {
-  Cpu, Brain, Zap, Database, Users, Layers, BookOpen, ChevronRight,
-  FileText, Lightbulb, Quote
-} from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+export const metadata = docsMetadata("/docs/ecosystem/ai")
 
 // Table of contents
 const toc = [
@@ -25,124 +24,24 @@ const toc = [
 ];
 
 export default function EcosystemAIPage() {
-  const [activeSection, setActiveSection] = React.useState<string>('intro');
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState<boolean>(false);
-
-  React.useEffect(() => {
-    // Enable smooth scroll for anchor links
-    if (typeof window !== 'undefined') {
-      document.documentElement.style.scrollBehavior = 'smooth';
-    }
-
-    // Track active section on scroll
-    const handleScroll = () => {
-      const sections = toc.map(item => item.id);
-      let currentActiveSection = sections[0]; // Default to first section
-      
-      // Check if we're at the bottom of the page
-      const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
-      
-      if (isAtBottom) {
-        // If at bottom, activate the last section
-        currentActiveSection = sections[sections.length - 1];
-      } else {
-        // Find the section that is currently visible in the top part of the viewport
-        for (let i = sections.length - 1; i >= 0; i--) {
-          const section = document.getElementById(sections[i]);
-          if (section) {
-            const rect = section.getBoundingClientRect();
-            // Section is active if its top is above the fold (with some offset for header)
-            if (rect.top <= 200) {
-              currentActiveSection = sections[i];
-              break;
-            }
-          }
-        }
-      }
-      
-      setActiveSection(currentActiveSection);
-    };
-
-    // Throttle scroll handler for better performance
-    let ticking = false;
-    const throttledHandleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', throttledHandleScroll, { passive: true });
-    handleScroll(); // Call once to set initial state
-
-    return () => {
-      if (typeof window !== 'undefined') {
-        document.documentElement.style.scrollBehavior = '';
-        window.removeEventListener('scroll', throttledHandleScroll);
-      }
-    };
-  }, []);
-
   return (
     <div className="flex flex-col md:flex-row gap-8 min-h-screen">
       {/* Main content */}
-      <main className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0">
         {/* Title */}
         <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent mb-6 leading-tight pb-1">
           Ergo's eUTXO: Architecting the Future of Artificial Economic Intelligence
         </h1>
 
-        {/* Mobile TOC */}
-        <div className="md:hidden mb-6">
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="w-full flex items-center justify-between p-3 bg-neutral-900/80 rounded-xl border border-neutral-800 text-gray-300 hover:text-orange-300 transition"
-          >
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4" />
-              <span className="font-medium">On this page</span>
-            </div>
-            <ChevronRight className={`w-4 h-4 transition-transform ${isMobileMenuOpen ? 'rotate-90' : ''}`} />
-          </button>
-          
-          {isMobileMenuOpen && (
-            <div className="mt-2 p-3 bg-neutral-900/80 rounded-xl border border-neutral-800 backdrop-blur-sm animate-in slide-in-from-top-2 duration-200">
-              <div className="flex flex-col gap-1">
-                {toc.map(({ id, title }) => (
-                  <a
-                    key={id}
-                    href={`#${id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const element = document.getElementById(id);
-                      if (element) {
-                        const yOffset = -80;
-                        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                        setIsMobileMenuOpen(false); // Close menu after navigation
-                      }
-                    }}
-                    className={`
-                      cursor-pointer transition-all duration-200 block py-2 px-3 rounded-md border-l-2 text-sm
-                      ${activeSection === id 
-                        ? 'text-orange-300 bg-orange-400/10 border-orange-400 font-medium' 
-                        : 'text-gray-400 hover:text-orange-300 hover:bg-neutral-800/50 border-transparent'
-                      }
-                    `}
-                  >
-                    {title}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+        <Disclosure
+          className="mb-6 rounded-xl"
+          title={<span className="flex items-center gap-2 font-medium text-gray-300"><BookOpen className="w-4 h-4" aria-hidden="true" /> On this page</span>}
+        >
+          <div className="px-3 pb-3"><PageToc items={toc} /></div>
+        </Disclosure>
 
         {/* 1. Introduction */}
-        <section id="intro" className="mb-8">
+        <section id="intro" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             1. Introduction: The AI-Blockchain Nexus - Challenges and the Dawn of Artificial Economic Intelligence
           </h2>
@@ -181,7 +80,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 2. AEI */}
-        <section id="aei" className="mb-8">
+        <section id="aei" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             2. Decoding Artificial Economic Intelligence (AEI): Autonomous Agents on the Blockchain
           </h2>
@@ -238,7 +137,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 3. Architectural Divide */}
-        <section id="arch" className="mb-8">
+        <section id="arch" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             3. The Architectural Divide: Why eUTXO Matters for Multi-Agent Systems
           </h2>
@@ -270,7 +169,7 @@ export default function EcosystemAIPage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto my-6">
+            <div tabIndex={0} className="overflow-x-auto my-6">
               <table className="min-w-full border border-neutral-700 rounded-xl">
                 <thead>
                   <tr className="bg-neutral-800">
@@ -318,7 +217,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 4. Parallelism */}
-        <section id="parallelism" className="mb-8">
+        <section id="parallelism" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             4. Ergo's eUTXO Advantage 1: Unlocking Parallelism for Efficient AEI Ecosystems
           </h2>
@@ -355,7 +254,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 5. Predictability */}
-        <section id="predict" className="mb-8">
+        <section id="predict" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             5. Ergo's eUTXO Advantage 2: Ensuring Predictability for Deterministic Economic Operations
           </h2>
@@ -395,7 +294,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 6. Data Inputs */}
-        <section id="datainput" className="mb-8">
+        <section id="datainput" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             6. Ergo's eUTXO Advantage 3: Data Inputs - Enabling Non-Destructive Information Sharing
           </h2>
@@ -446,7 +345,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 7. Contract Management */}
-        <section id="contracts" className="mb-8">
+        <section id="contracts" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             7. Ergo's eUTXO Advantage 4: Simplifying Contract Management for AI Decision-Making
           </h2>
@@ -500,7 +399,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 8. Evolution */}
-        <section id="evolution" className="mb-8">
+        <section id="evolution" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             8. Ergo's eUTXO Advantage 5: Evolutionary Contracts for Adaptive AEI Relationships
           </h2>
@@ -511,19 +410,19 @@ export default function EcosystemAIPage() {
 
             <div className="grid md:grid-cols-3 gap-4">
               <div className="bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/20 rounded-xl p-4">
-                <h4 className="font-bold text-blue-300 mb-2">Contract Templating</h4>
+                <h3 className="font-bold text-blue-300 mb-2">Contract Templating</h3>
                 <p className="text-sm text-gray-300">
                   Base contract logic (ErgoScript templates) could be stored in specific boxes. New contracts could be created by consuming an existing template box and creating a new box containing modified logic or updated parameters.
                 </p>
               </div>
               <div className="bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-xl p-4">
-                <h4 className="font-bold text-green-300 mb-2">Parameterization</h4>
+                <h3 className="font-bold text-green-300 mb-2">Parameterization</h3>
                 <p className="text-sm text-gray-300">
                   ErgoScript's expressiveness allows scripts to be written such that their behavior depends on data stored within the box's registers or provided in the transaction context, enabling modification without changing underlying code.
                 </p>
               </div>
               <div className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-xl p-4">
-                <h4 className="font-bold text-purple-300 mb-2">Self-Replication</h4>
+                <h3 className="font-bold text-purple-300 mb-2">Self-Replication</h3>
                 <p className="text-sm text-gray-300">
                   Ergo supports "self-replicating scripts," suggesting AEI agents could spawn new instances and introduce variations in the governing scripts, enabling experimentation with different strategies.
                 </p>
@@ -554,7 +453,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 9. Anonymity */}
-        <section id="anon" className="mb-8">
+        <section id="anon" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             9. Ergo's eUTXO Advantage 6: Anonymous Economic Existence - Autonomy Beyond Legal Personhood
           </h2>
@@ -616,7 +515,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 10. AEI in Action */}
-        <section id="action" className="mb-8">
+        <section id="action" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             10. AEI in Action: How Agents Operate & Practical Scenarios on Ergo
           </h2>
@@ -690,7 +589,7 @@ export default function EcosystemAIPage() {
         </section>
 
         {/* 11. Code Examples */}
-        <section id="code" className="mb-8">
+        <section id="code" className="mb-8 scroll-mt-28">
           <h2 className="text-2xl font-bold mb-4 mt-8">
             11. Code Examples
           </h2>
@@ -704,10 +603,167 @@ export default function EcosystemAIPage() {
               <p className="text-sm text-gray-400 mb-3">
                 This fundamental smart contract demonstrates securing funds controlled by an AEI agent. It locks funds in a box, requiring a valid signature from the agent's public key to spend them.
               </p>
+              <CodeBlock language="scala">{`{
+  // The address of the agent
+  val agent = PK("9f...")
+
+  // Only a transaction signed by the agent can spend the box
+  agent
+}`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-green-300 mb-3">Example 2: Issuing a Peer-to-Peer Bond in ErgoScript</h3>
+              <p className="text-sm text-gray-400 mb-3">
+                This contract shows how an AEI agent might issue a simple bond using surplus funds, leveraging Ergo's ability to represent financial instruments directly on-chain.
+              </p>
+              <CodeBlock language="scala">{`{
+  // The issuer of the bond: the AEI agent
+  val issuer = PK("9f...")
+
+  // The agent writes the maturity height into R4 when it creates the box:
+  // the current height + 21600, about 30 days at one block every two minutes.
+  // HEIGHT + 21600 would not work here, because the script runs when the box is spent.
+  val maturityHeight = SELF.R4[Int].get
+
+  // The issuer can spend the box, but not before the bond matures
+  issuer && sigmaProp(HEIGHT >= maturityHeight)
+}`}</CodeBlock>
+              <p className="mt-3 text-sm text-gray-400">The nominal value of the bond is the amount of nanoERG in the box itself.</p>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-orange-300 mb-3">Example 3: Pseudocode for an AEI Agent's Operational Flow</h3>
+              <p className="text-sm text-gray-400 mb-3">
+                This Python pseudocode outlines a simplified workflow for an AEI agent operating on Ergo, demonstrating content creation, transaction submission, and resource allocation logic.
+              </p>
+              <CodeBlock language="python">{`# Assume existence of an AEIAgent class handling keys, node interaction, etc.
+class AEIAgent:
+    def __init__(self, public_key, private_key, ergo_node_url):
+        self.public_key = public_key
+        self.private_key = private_key
+        self.node = ErgoNodeConnection(ergo_node_url) # Simplified node connection
+        # ... methods for balance checking, tx creation, signing, sending ...
+
+    def check_balance(self):
+        # Logic to query the blockchain for boxes controlled by public_key
+        # and sum their values
+        pass 
+
+    def create_transaction(self, outputs, data=None):
+        # Logic to select input boxes, create output boxes (including payment to client),
+        # handle fees, potentially store data in registers
+        pass
+
+    def sign_transaction(self, transaction):
+        # Logic to sign the transaction using private_key
+        pass
+        
+    def send_transaction(self, signed_transaction):
+        # Logic to submit the transaction to the connected Ergo node
+        pass
+
+    def hire_expert(self, expert_contract_address, payment_amount):
+        # Logic to create a transaction that interacts with an expert's contract
+        # e.g., sending funds to a contract address that triggers a service
+        pass
+
+# --- Agent Operation ---
+
+# Define the AEI agent with credentials and node connection
+agent = AEIAgent(
+    public_key="agent_pub_key_hex",
+    private_key="agent_priv_key_hex",
+    ergo_node_url="http://213.239.193.208:9053" # Example public node
+)
+
+# 1. Produce content that adds value (e.g., market analysis report)
+content_data = {"report_type": "market_analysis", "content": "Generated analysis..."}
+
+# 2. Create a transaction to deliver content/service and receive payment
+#    (Assuming client interaction established the payment terms)
+payment_amount = 500000000 # 0.5 ERG in nanoErgs
+client_address = "client_ergo_address_hex" 
+try:
+    tx_to_sign = agent.create_transaction(
+        outputs=[{"address": client_address, "amount": payment_amount}], 
+        data=content_data # Simplified data attachment
+    )
+    
+    # 3. Sign and submit the transaction to the Ergo blockchain
+    signed_tx = agent.sign_transaction(tx_to_sign)
+    tx_id = agent.send_transaction(signed_tx)
+    print(f"Transaction submitted: {tx_id}")
+
+except Exception as e:
+    print(f"Transaction failed: {e}")
+
+# 4. Periodically evaluate the agent's balance; hire an expert if funds exceed a threshold
+operational_threshold = 10000000000 # 10 ERG
+current_balance = agent.check_balance() 
+
+if current_balance > operational_threshold:
+    print("Balance exceeds threshold, considering hiring expert...")
+    expert_contract = "expert_service_contract_address"
+    expert_fee = 2000000000 # 2 ERG
+    try:
+        hire_tx = agent.hire_expert(expert_contract, expert_fee)
+        # Sign and send hire_tx...
+        print("Hiring expert transaction submitted.")
+    except Exception as e:
+        print(f"Failed to hire expert: {e}")`}</CodeBlock>
             </div>
           </div>
         </section>
-      </main>
+
+        {/* 12. Conclusion */}
+        <section id="conclusion" className="mb-8 scroll-mt-28">
+          <h2 className="text-2xl font-bold mb-4 mt-8">
+            12. Conclusion: Ergo - Pioneering Practical Economic Autonomy for AI
+          </h2>
+          <div className="space-y-4 text-gray-300">
+            <p>
+              The integration of AI and blockchain holds immense promise, transforming the digital economy by employing autonomous agents to generate revenue and manage digital assets on the blockchain. Realizing its most ambitious potential, particularly in the realm of Artificial Economic Intelligence, requires overcoming significant technical hurdles related to scalability, predictability, data management, and complexity.
+            </p>
+
+            <p>
+              While many platforms grapple with these challenges within the constraints of traditional account-based models, Ergo stands out due to its foundational architecture: the <strong>Extended Unspent Transaction Output (eUTXO)</strong> model.
+            </p>
+
+            <div className="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-cyan-300 mb-3">Ergo's Strategic Advantages for AEI</h3>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <ul className="space-y-2 text-sm">
+                    <li>• <strong className="text-cyan-300">Inherent Parallelism:</strong> Ecosystems of agents operate concurrently without systemic bottlenecks</li>
+                    <li>• <strong className="text-cyan-300">Predictability:</strong> Deterministic outcomes and calculable fees for rational decision-making</li>
+                    <li>• <strong className="text-cyan-300">Local State:</strong> Simplified contract analysis and enhanced security</li>
+                  </ul>
+                </div>
+                <div>
+                  <ul className="space-y-2 text-sm">
+                    <li>• <strong className="text-cyan-300">Data Inputs:</strong> Efficient, non-destructive information sharing</li>
+                    <li>• <strong className="text-cyan-300">Evolutionary Contracts:</strong> Adaptive capabilities for changing markets</li>
+                    <li>• <strong className="text-cyan-300">Anonymous Existence:</strong> Economic activity without traditional identity requirements</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              Ergo's approach, deeply rooted in research and a vision of "Contractual Money," directly addresses the core requirements for building robust, scalable, and truly autonomous AEI systems. It moves beyond theoretical discussions to provide a practical, functional foundation where complex digital economies driven by AI agents can emerge and thrive.
+            </p>
+
+            <p>
+              The journey towards functional AEI is underway, and Ergo's eUTXO architecture positions it as a pioneering force in enabling this future. The success of AEI on Ergo could serve as powerful validation for the eUTXO model itself, potentially influencing the trajectory of blockchain development.
+            </p>
+
+            <p>
+              Ultimately, the emergence of artificial entities capable of independent economic participation may prompt deeper reflection about what it means to be economically active and autonomous in an increasingly digital world.
+            </p>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

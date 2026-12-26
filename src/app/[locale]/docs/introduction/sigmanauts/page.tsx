@@ -1,7 +1,8 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Users, Rocket, Layers, Globe, UserPlus, BookOpen, Paintbrush, Users2, TrendingUp, Zap, Award } from "lucide-react";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
-import { Users, Star, Rocket, Layers, CheckCircle, Calendar, Globe, UserPlus, BookOpen, Paintbrush, Users2, TrendingUp, Zap, Award, ArrowRight } from "lucide-react";
+export const metadata = docsMetadata("/docs/introduction/sigmanauts")
 
 export default function SigmanautsPage() {
   return (

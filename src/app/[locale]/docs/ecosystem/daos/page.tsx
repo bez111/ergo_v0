@@ -1,10 +1,9 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Users, BookOpen, ExternalLink, CheckCircle, Info, Shield, TrendingUp, Youtube, MessageCircle } from "lucide-react";
 
-import React from "react";
-import { Users, BookOpen, Link as LinkIcon, ExternalLink, CheckCircle, Info, Shield, TrendingUp, Youtube, MessageCircle } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+export const metadata = docsMetadata("/docs/ecosystem/daos")
 
 export default function PaideiaDaoPage() {
   return (

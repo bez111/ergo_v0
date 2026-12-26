@@ -1,11 +1,11 @@
 // Move the entire content of Miner-Tooling.tsx into this file, preserving all imports and export default.
 // This enables Next.js to resolve /docs/miners/Miner-Tooling as a route.
 
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Pickaxe, Zap, Layers, Users, Database, TrendingUp, Shield, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/Miner-Tooling")
 
 export default function MinerToolingPage() {
   return (

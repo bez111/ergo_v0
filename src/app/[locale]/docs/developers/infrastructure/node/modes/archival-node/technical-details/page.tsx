@@ -1,7 +1,7 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import {
   ArrowLeft,
   Code,
@@ -13,10 +13,11 @@ import {
   Shield,
   Activity,
   Cpu,
-  Clock,
-  Server
+  Server,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/modes/archival-node/technical-details")
 
 export default function TechnicalDetailsPage() {
   return (
@@ -34,7 +35,7 @@ export default function TechnicalDetailsPage() {
         <div className="flex flex-wrap gap-4">
           <Link
             href="/docs/developers/infrastructure/node/modes/archival-node"
-            className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
           >
             <ArrowLeft className="w-5 h-5 mr-2" />
             Back to Archival Node
@@ -101,21 +102,13 @@ export default function TechnicalDetailsPage() {
             Upon receiving a header, the following operations are performed:
           </p>
           <div className="relative">
-            <button
-              onClick={() => navigator.clipboard.writeText(`if(history.apply(header).isSuccess) {
+            <CopyButton text={`if(history.apply(header).isSuccess) {
     if(!isInitialBootstrapping) Broadcast INV for this Header
     Request transaction ids from this block
 } else {
     blacklist peer
-}`)}
-              className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-              title="Copy code"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            </button>
-            <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+            <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
               <code>{`if(history.apply(header).isSuccess) {
     if(!isInitialBootstrapping) Broadcast INV for this Header
     Request transaction ids from this block
@@ -139,18 +132,10 @@ export default function TechnicalDetailsPage() {
             When transaction IDs from the Header are received, the following operations are performed:
           </p>
           <div className="relative">
-            <button
-              onClick={() => navigator.clipboard.writeText(`transactionIdsForHeader.filter(txId => !MemPool.contains(txId)).foreach { txId =>
+            <CopyButton text={`transactionIdsForHeader.filter(txId => !MemPool.contains(txId)).foreach { txId =>
     request transaction with txId
-}`)}
-              className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-              title="Copy code"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            </button>
-            <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-yellow-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+            <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-yellow-400 font-mono text-sm overflow-x-auto">
               <code>{`transactionIdsForHeader.filter(txId => !MemPool.contains(txId)).foreach { txId =>
     request transaction with txId
 }`}</code>
@@ -171,21 +156,13 @@ export default function TechnicalDetailsPage() {
             Upon receiving a transaction, the following operations are performed:
           </p>
           <div className="relative">
-            <button
-              onClick={() => navigator.clipboard.writeText(`if(Mempool.apply(transaction).isSuccess) {
+            <CopyButton text={`if(Mempool.apply(transaction).isSuccess) {
     if(!isInitialBootstrapping) Broadcast INV for this transaction
     Mempool.getHeadersWithAllTransactions { BlockTransactions =>
         GOTO 7
     }
-}`)}
-              className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-              title="Copy code"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            </button>
-            <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-purple-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+            <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-purple-400 font-mono text-sm overflow-x-auto">
               <code>{`if(Mempool.apply(transaction).isSuccess) {
     if(!isInitialBootstrapping) Broadcast INV for this transaction
     Mempool.getHeadersWithAllTransactions { BlockTransactions =>
@@ -209,8 +186,7 @@ export default function TechnicalDetailsPage() {
             Now we have <strong>BlockTransactions</strong>: all transactions corresponding to some Header
           </p>
           <div className="relative">
-            <button
-              onClick={() => navigator.clipboard.writeText(`if(History.apply(BlockTransactions) == Success(ProgressInfo)) {
+            <CopyButton text={`if(History.apply(BlockTransactions) == Success(ProgressInfo)) {
 
     if(!isInitialBootstrapping) Broadcast INV for BlockTransactions
 
@@ -233,15 +209,8 @@ export default function TechnicalDetailsPage() {
     }
 } else {
     blacklist peer who sent Header
-}`)}
-              className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-              title="Copy code"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            </button>
-            <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-cyan-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+            <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-cyan-400 font-mono text-sm overflow-x-auto">
               <code>{`if(History.apply(BlockTransactions) == Success(ProgressInfo)) {
 
     if(!isInitialBootstrapping) Broadcast INV for BlockTransactions
@@ -287,10 +256,10 @@ export default function TechnicalDetailsPage() {
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
               <ul className="space-y-2 text-gray-300">
                 <li>
-                  <a href="/docs/developers/infrastructure/node/protocol"
+                  <Link href="/docs/developers/infrastructure/node/protocol"
                      className="text-blue-400 hover:text-blue-300 underline">
                     Bootstrapping section of modifiers processing
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="https://github.com/ergoplatform/ergo/wiki/Node-Configuration"
