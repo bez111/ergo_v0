@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: t('seo.ogTitle'),
       description: t('seo.ogDescription'),
       url: getCanonicalUrl('/wallet', locale),
-      siteName: 'Ergo Platform',
+      siteName: "Ergo Blockchain",
       images: [{ url: 'https://www.ergoblockchain.org/og/wallets.jpg', width: 1200, height: 630, alt: 'Ergo Wallets Overview' }],
       type: 'website',
       locale: 'en_US'

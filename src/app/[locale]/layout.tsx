@@ -40,13 +40,13 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     ...siteMetadata,
     title: {
       default: t('defaultTitle'),
-      template: "%s | Ergo Platform"
+      template: "%s | Ergo Blockchain"
     },
     description: t('defaultDescription'),
     keywords: t('keywords').split(', '),
-    authors: [{ name: "Ergo Platform" }],
-    creator: "Ergo Platform",
-    publisher: "Ergo Platform",
+    authors: [{ name: "Ergo Blockchain" }],
+    creator: "Ergo Blockchain",
+    publisher: "Ergo Blockchain",
     formatDetection: {
       email: false,
       address: false,
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       type: 'website',
       locale: getOgLocale(locale),
       url: `${siteConfig.siteUrl}`,
-      siteName: 'Ergo Platform',
+      siteName: "Ergo Blockchain",
       title: t('defaultTitle'),
       description: t('defaultDescription'),
       images: [

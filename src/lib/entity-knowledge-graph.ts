@@ -18,7 +18,7 @@ const entities = {
     "@id": "https://www.ergoblockchain.org/#ergo",
     "name": "Ergo Platform",
     "alternateName": ["Ergo", "ERG", "Ergo Blockchain", "ErgoBlockchain"],
-    "description": "A PoW/eUTXO blockchain and public proof surface for autonomous work, ERG, ErgoScript smart contracts, DeFi, privacy, GPU mining, and audit-gated settlement",
+    "description": "A proof-of-work blockchain with smart contracts in ErgoScript and the currency ERG, running since 2019",
     "sameAs": [
       "https://www.wikidata.org/wiki/Q106629398", // Wikidata ID
       "https://en.wikipedia.org/wiki/Ergo_(blockchain)",

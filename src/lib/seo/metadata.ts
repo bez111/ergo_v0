@@ -101,7 +101,7 @@ function createMetadata(config: PageSEOConfig): Metadata {
     type = "website",
     publishedTime,
     modifiedTime,
-    authors = ["Ergo Platform"],
+    authors = ["Ergo Blockchain"],
     section,
   } = config
 
@@ -115,8 +115,8 @@ function createMetadata(config: PageSEOConfig): Metadata {
     description,
     keywords: keywords.length > 0 ? keywords : undefined,
     authors: authors.map(name => ({ name })),
-    creator: "Ergo Platform",
-    publisher: "Ergo Platform",
+    creator: "Ergo Blockchain",
+    publisher: "Ergo Blockchain",
     
     alternates: {
       canonical: url,
@@ -126,7 +126,7 @@ function createMetadata(config: PageSEOConfig): Metadata {
       title,
       description,
       url,
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       locale,
       type: type as "website" | "article",
       images: [{

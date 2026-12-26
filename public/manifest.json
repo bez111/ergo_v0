@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Ergo Blockchain community portal",
+  "name": "Ergo Blockchain",
   "short_name": "Ergo",
-  "description": "Guides, documentation, tools and live proofs for the Ergo proof-of-work blockchain.",
+  "description": "Pay AI agents only for accepted work on the Ergo blockchain. Guides, documentation and tools.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
@@ -17,9 +17,9 @@
     { "src": "/icon-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Get ERG", "url": "/use/get-erg" },
-    { "name": "Wallets", "url": "/wallet" },
+    { "name": "Quickstart", "url": "/build/quickstart" },
+    { "name": "Contract playground", "url": "/build/playground" },
     { "name": "Documentation", "url": "/docs" },
-    { "name": "Mining", "url": "/miners" }
+    { "name": "Wallets", "url": "/wallet" }
   ]
 }

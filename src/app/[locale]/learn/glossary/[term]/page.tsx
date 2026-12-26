@@ -56,7 +56,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       url,
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title,
       description,
       images: [{ url: `${origin}/og/glossary.jpg`, width: 1200, height: 630, alt: `${term.term} - Ergo Glossary` }],

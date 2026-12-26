@@ -64,7 +64,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       url,
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title: comparison.seoTitle,
       description: comparison.seoDescription,
       images: [{ url: image, alt: `Ergo vs ${comparison.name} Comparison` }],

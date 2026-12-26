@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: t('ogTitle'),
       description: t('ogDescription'),
       url: getCanonicalUrl('/ecosystem/map', locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       images: [{
         url: "https://www.ergoblockchain.org/og/ecosystem-map.jpg",
         width: 1200,

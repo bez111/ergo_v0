@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     openGraph: {
       type: "article",
       url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title: SEO.title,
       description: SEO.description,
       images: [{ url: `${origin}${SEO.image}`, width: 1200, height: 630, alt: SEO.title }],

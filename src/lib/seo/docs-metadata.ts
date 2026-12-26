@@ -21,7 +21,7 @@ export function docsMetadata(
     ...(own.keywords && { keywords: own.keywords }),
     alternates: { canonical },
     robots: { index: !shouldNoIndex(path), follow: true },
-    openGraph: { type: "article", title, description, url: canonical, siteName: "Ergo Platform", locale: "en_US", images: [IMAGE] },
+    openGraph: { type: "article", title, description, url: canonical, siteName: "Ergo Blockchain", locale: "en_US", images: [IMAGE] },
     twitter: { card: "summary_large_image", title, description, images: [IMAGE] },
   }
 }

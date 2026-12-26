@@ -10,7 +10,7 @@ export async function GET() {
       {
         title: "Home",
         url: "/",
-        description: "Ergo Platform - PoW/eUTXO blockchain for DeFi, privacy, sound money and autonomous work clearing",
+        description: "Pay AI agents only for accepted work on the Ergo blockchain. Guides, documentation and tools.",
         keywords: ["ergo", "blockchain", "smart contracts", "defi", "cryptocurrency", "autonomous work clearing", "proof of work", "eutxo"],
         content: "Ergo is a proof-of-work eUTXO blockchain for DeFi, privacy, sound money, smart contracts and verifiable autonomous work settlement",
         category: "main"

@@ -8,15 +8,15 @@ import { preload } from "react-dom";
 import { createOrganizationSchema, createWebSiteSchema } from "@/lib/seo";
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas";
 
-const rootTitle = "Ergo — Public Proof Surface for Autonomous Work";
+const rootTitle = "Ergo blockchain: payments for AI agents and open money";
 const rootDescription =
-  "Ergo is a PoW/eUTXO clearing layer and public proof surface for autonomous work: programmable acceptance, receipt bundles, wallet policy, and audit-gated settlement.";
+  "Pay AI agents only for accepted work, and learn how the Ergo blockchain works: contracts, wallets, mining and guides.";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
     default: rootTitle,
-    template: "%s | Ergo Platform"
+    template: "%s | Ergo Blockchain"
   },
   description: rootDescription,
   keywords: [
@@ -27,14 +27,10 @@ export const siteMetadata: Metadata = {
     "ERG wallet",
     "buy ERG",
     "PoW blockchain",
-    "autonomous work settlement",
-    "public proof surface",
-    "verifiable receipts",
+    "pay AI agents",
+    "escrow for AI agents",
+    "pay on acceptance",
     "agent economy",
-    "autonomous work clearing",
-    "agent settlement receipts",
-    "programmable credit",
-    "task-conditioned settlement",
     "AI agent payments",
     "agentic blockchain",
     "blockchain for AI agents",
@@ -102,7 +98,7 @@ export const siteMetadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteConfig.siteUrl,
-    siteName: 'Ergo Platform',
+    siteName: "Ergo Blockchain",
     title: rootTitle,
     description: rootDescription,
     images: [
@@ -167,7 +163,7 @@ export function SiteDocument({
     >
       <head>
         {/* OpenSearch — lets browsers add Ergo site search to their search bar */}
-        <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="Ergo Platform" />
+        <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="Ergo Blockchain" />
         {renderSchemaScripts([siteSchemaGraph])}
       </head>
       <body className="min-h-screen bg-background font-sans antialiased" suppressHydrationWarning>

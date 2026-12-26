@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     openGraph: {
       type: "article",
       url: getCanonicalUrl("/legal/terms", locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title: "Terms of Use",
       images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
     },

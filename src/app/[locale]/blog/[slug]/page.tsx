@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: BlogCmsPageProps): Promise<Me
     alternates: { canonical },
     openGraph: {
       type: "article",
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       url: canonical,
       title,
       description,

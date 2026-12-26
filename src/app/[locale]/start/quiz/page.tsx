@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: t('seo.ogTitle'),
       description: t('seo.ogDescription'),
       url: getCanonicalUrl('/start/quiz', locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       images: [{ url: "https://www.ergoblockchain.org/og/quiz.jpg", width: 1200, height: 630, alt: "Ergo Quiz" }],
       type: "website",
     },

@@ -48,7 +48,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title: tr(TITLE),
       description: tr(DESCRIPTION),
       images: [{ url: `${siteConfig.siteUrl}/og/agent-economy.jpg`, width: 1200, height: 630, alt: tr(TITLE) }],

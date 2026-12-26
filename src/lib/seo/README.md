@@ -54,7 +54,7 @@ export default function Page() {
 - **Breadcrumbs** come from `<Breadcrumbs>`, which also writes `BreadcrumbList` in the language of the page. Use `createBreadcrumbSchema` only where the component is not rendered.
 - **One article object per page.** Sections under `/technology` get it from their `layout.tsx`.
 - **Dates are the dates of the text.** Never `new Date()`.
-- **The site title is added by the root layout.** Write `title: "Storage Rent"`, not `"Storage Rent | Ergo Platform"`.
+- **The site title is added by the root layout.** Write `title: "Storage Rent"`, not `"Storage Rent | Ergo Blockchain"`.
 - A page that exists only in English must not get hreflang links to translations: see `isEnglishOnly` in `metadata.ts`.
 
 ## Check

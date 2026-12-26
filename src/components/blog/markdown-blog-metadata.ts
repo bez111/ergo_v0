@@ -40,7 +40,7 @@ export async function buildBlogMetadata(opts: {
     openGraph: {
       type: "article",
       url: alternates.canonical,
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title,
       description,
       images: [{ url: `${ORIGIN}${image}`, width: 1200, height: 630, alt: title }],

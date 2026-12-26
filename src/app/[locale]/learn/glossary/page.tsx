@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "website",
       url: getCanonicalUrl('/learn/glossary', locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title: t('title'),
       description: t('description'),
       images: [{ url: `${siteConfig.siteUrl}/og/glossary.jpg`, width: 1200, height: 630, alt: "Ergo Blockchain Glossary" }],

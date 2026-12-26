@@ -14,7 +14,7 @@ export const ergoProtocolFacts = {
     checkedOn: "2026-11-30",
   },
   publisher: {
-    name: "Ergo Blockchain community portal",
+    name: "ergoblockchain.org",
     source: "https://www.ergoblockchain.org/legal/terms",
   },
   sage: {
