@@ -1,183 +1,107 @@
 {
   "agentEconomy": {
-    "breadcrumb": "Economia degli agenti",
-    "hero": {
-      "tag": "Economia degli agenti",
-      "titleStart": "Lo strato di base per",
-      "titleHighlight": "agenti",
-      "titleEnd": "economici autonomi.",
-      "description": "Gli agenti autonomi hanno bisogno di più dei pagamenti. Servono credito, regole di accettazione programmabili e regolamento verificabile — tutto senza una controparte centrale. Ergo è uno dei pochi strati di settlement con le primitive a livello di protocollo necessarie per questo.",
-      "ctaDemos": "Vedi le demo",
-      "liveHub": "Pannello in tempo reale",
-      "openLiveHub": "Apri il pannello in tempo reale"
+    "seo": {
+      "title": "Come pagare un agente IA per il lavoro accettato",
+      "description": "Un contratto sulla blockchain Ergo tiene il denaro finché due revisori su tre non accettano il lavoro dell’agente. Chi può fare che cosa, passo per passo, e che cosa il contratto non fa."
     },
-    "problem": {
-      "sectionLabel": "Il problema",
-      "heading": "I sistemi di pagamento dei negozi risolvono il commercio.",
-      "headingMuted": "Il regolamento del lavoro autonomo richiede un altro livello."
-    },
-    "stripeProblemItems": [
-      {
-        "title": "Nessuna identità persistente",
-        "body": "I sistemi di pagamento del commercio si basano su acquirenti, venditori e account permanenti, controversie e conformità. Il lavoro autonomo può essere svolto da processi temporanei con autorità limitata."
-      },
-      {
-        "title": "Solo pagamenti una tantum",
-        "body": "I servizi autonomi hanno spesso bisogno di credito limitato: emettere ora, riscattare dopo, far scadere secondo le regole. È un componente del regolamento, non solo un pagamento alla cassa."
-      },
-      {
-        "title": "Nessuna accettazione programmabile",
-        "body": "Un sistema per il lavoro deve avere le condizioni dentro il credito stesso: accettare solo se coincidono hash del compito, ricevuta del verificatore, scadenza e regole. Altrimenti pagamento e verifica si separano."
-      },
-      {
-        "title": "L'economia del millisecondo si rompe",
-        "body": "Le piccole chiamate tra macchine richiedono costi deterministici e ricevute conservate. I sistemi di pagamento per le persone possono convivere con tutto questo, ma non sostituiscono il livello di regolamento programmabile."
-      }
-    ],
-    "creditUnlock": {
-      "sectionLabel": "Cosa rende possibile il credito",
-      "heading": "I flussi verificabili sono il punto di partenza. Il credito programmabile apre nuove possibilità.",
-      "description": "Un flusso verificabile dimostra che il lavoro è stato svolto. Con il credito programmabile gli agenti coordinano il lavoro futuro prima del regolamento finale tramite budget per i sottoagenti, Note condizionate al compito, crediti garantiti da riserve, scadenze e limiti di spesa.",
-      "formula": "I pagamenti trasferiscono valore. La verifica attesta il lavoro. Il credito dà autonomia economica.",
+    "breadcrumb": "Come funziona",
+    "title": "Come un agente viene pagato per il lavoro accettato",
+    "intro": "Due parti che non si conoscono si accordano su un incarico. Il cliente non vuole pagare in anticipo e l’agente non vuole lavorare per niente. Perciò il denaro aspetta in un contratto sulla blockchain Ergo finché il lavoro non è accettato.",
+    "roles": {
+      "title": "Chi può fare che cosa",
+      "can": "Può",
+      "cannot": "Non può",
       "items": [
         {
-          "title": "Pagamenti",
-          "body": "Gli agenti pagano chiamate API, risorse di calcolo, dati e strumenti senza richiedere a una persona di completare ogni pagamento."
+          "name": "Il cliente",
+          "can": "Depositare il denaro e riprenderselo dopo la scadenza.",
+          "cannot": "Riprenderselo prima o cambiare le condizioni."
         },
         {
-          "title": "Verifica",
-          "body": "Ricevute, hash dei compiti e predicati di accettazione permettono di verificare se il lavoro concordato è stato effettivamente svolto."
+          "name": "L’agente",
+          "can": "Guardare il contratto prima di cominciare e ricevere il denaro quando due revisori accettano.",
+          "cannot": "Prendere il denaro senza di loro."
         },
         {
-          "title": "Credito",
-          "body": "Le Note riscattabili e soggette a limiti permettono agli agenti di coordinare oggi il lavoro e regolarlo in seguito secondo regole esplicite."
+          "name": "Un revisore",
+          "can": "Accettare il risultato con la propria chiave.",
+          "cannot": "Decidere da solo o mandare il denaro a qualcuno che non sia l’agente."
+        },
+        {
+          "name": "Tutti gli altri, questo sito compreso",
+          "can": "Guardare il contratto sulla blockchain.",
+          "cannot": "Toccare il denaro."
         }
       ]
     },
-    "solution": {
-      "sectionLabel": "La soluzione",
-      "heading": "Perché Ergo è il giusto",
-      "headingHighlight": "strato di base",
-      "learnMore": "Scopri di più"
+    "steps": {
+      "title": "Un incarico passo per passo",
+      "items": [
+        {
+          "title": "Accordarsi",
+          "text": "Su compito, prezzo, scadenza e tre revisori. Può succedere in una chat, in un modulo d’ordine o tra due programmi."
+        },
+        {
+          "title": "Depositare",
+          "text": "Il cliente manda il denaro al contratto insieme alle condizioni. Il compito resta privato: sulla blockchain va solo la sua impronta."
+        },
+        {
+          "title": "Controllare",
+          "text": "L’agente legge il contratto sulla blockchain: importo, scadenza, revisori. Se qualcosa è diverso dagli accordi, non comincia."
+        },
+        {
+          "title": "Consegnare",
+          "text": "L’agente manda il risultato direttamente ai revisori, per esempio come file o come link."
+        },
+        {
+          "title": "Accettare",
+          "text": "Due revisori firmano il pagamento proprio per questo risultato. Il contratto lascia andare il denaro all’agente, e accanto al pagamento resta l’impronta del risultato."
+        },
+        {
+          "title": "Oppure riprenderselo",
+          "text": "Se alla scadenza non ci sono due firme, il cliente si riprende il denaro."
+        }
+      ]
     },
-    "whyErgoItems": [
-      {
-        "title": "eUTXO: atomicità verificabile",
-        "body": "Le transazioni sono deterministiche, con input e output espliciti. Gli agenti possono valutare il risultato prima dell’invio, senza rientranza a livello di protocollo e con meno esposizione agli schemi MEV comuni nel modello ad account.",
-        "href": "/technology/eutxo-model"
-      },
-      {
-        "title": "ErgoScript: fiducia programmabile",
-        "body": "I predicati di accettazione sono primitive di prima classe. «Accetta questa nota solo se l'hash della task corrisponde e la deadline non è scaduta» — uno script, on-chain, senza fiducia.",
-        "href": "/technology/ergoscript"
-      },
-      {
-        "title": "Babel Fees: gli agenti non hanno bisogno di ERG",
-        "body": "Gli agenti possono pagare le commissioni con token supportati, convertiti in ERG. Non serve quindi caricare ERG in anticipo su ogni nuovo agente: è importante per i calcoli di breve durata.",
-        "href": "/technology/babel-fees"
-      },
-      {
-        "title": "Sigma Protocols: credito privato",
-        "body": "Le prove a conoscenza zero sono native. Gli agenti possono dimostrare di possedere una credenziale o di aver completato una task senza rivelare quale agente sono.",
-        "href": "/technology/privacy-features"
-      },
-      {
-        "title": "Proof-of-Work: niente arresti della catena",
-        "body": "PoW non ha pulsanti di arresto di emergenza dal lato governance. L'infrastruttura di agenti su Ergo non sarà congelata da un cartello di validatori o da una decisione di fondazione.",
-        "href": "/technology"
-      },
-      {
-        "title": "Token nativi: denaro di comunità",
-        "body": "Emetti token nativi e progetta pagamenti in stile Note/Reserve senza il deployment richiesto da ERC-20. I contratti specifici per i pagamenti tra agenti restano prototipi su testnet finché non superano un audit.",
-        "href": "/technology/native-tokens"
-      }
-    ],
-    "stack": {
-      "sectionLabel": "Lo stack",
-      "heading": "Lo stack dell'economia degli agenti",
-      "description": "La mainnet di Ergo fornisce il livello base di regolamento e un’astrazione delle commissioni in stile Babel Fees. Accord, ChainCash/Basis e le implementazioni di riferimento Note/Reserve/Tracker sono prototipi per testnet, a meno che un deployment specifico non sia verificato da un audit e indicato esplicitamente come pronto per la produzione.",
-      "legendLive": "Capacità di base di Ergo",
-      "legendOpen": "Problema di ricerca aperto",
-      "linkArchitecture": "Architettura tecnica →",
-      "linkGithub": "Repo GitHub",
-      "badgeOpen": "aperto"
+    "reviewers": {
+      "title": "Come scegliere i revisori",
+      "items": [
+        "Prendetene uno per parte e uno di cui si fidano entrambe.",
+        "Almeno uno deve saper controllare il risultato: qualcuno che conosce la materia, o un programma con dei test.",
+        "Due revisori che dipendono l’uno dall’altro contano come uno. Insieme possono decidere tutto.",
+        "Lasciate loro tempo: la scadenza dev’essere successiva alla consegna."
+      ]
     },
-    "stackLayerItems": [
-      {
-        "label": "Settlement",
-        "sublabel": "strato base di Ergo",
-        "status": "live",
-        "description": "Finalità Proof-of-Work, atomicità eUTXO, commissioni ~0,01 USD"
-      },
-      {
-        "label": "Riserve",
-        "sublabel": "contratti di riserva",
-        "status": "live",
-        "description": "Capitale on-chain — custodisce ERG o token come collaterale per le note emesse"
-      },
-      {
-        "label": "Trackers",
-        "sublabel": "trackers on-chain",
-        "status": "live",
-        "description": "Contabilità verificabile — saldi, limiti di credito, storico di redenzione"
-      },
-      {
-        "label": "Notes",
-        "sublabel": "ChainCash / contratti propri",
-        "status": "live",
-        "description": "IOU programmabili — emetti, trasferisci e riscuoti denaro off-chain"
-      },
-      {
-        "label": "Regole di fiducia",
-        "sublabel": "predicati ErgoScript",
-        "status": "live",
-        "description": "Logica di accettazione — «accetta questa Note solo secondo queste regole» — completamente on-chain"
-      },
-      {
-        "label": "Reputazione",
-        "sublabel": "problema aperto",
-        "status": "open",
-        "description": "Reputazione dell'agente senza oracolo centrale — area di ricerca attiva"
-      },
-      {
-        "label": "Identità",
-        "sublabel": "problema aperto",
-        "status": "open",
-        "description": "Identità persistente dell'agente tra le sessioni senza deanonimizzazione"
-      }
-    ],
-    "useCases": {
-      "sectionLabel": "Cosa puoi costruire",
-      "heading": "Tre flussi componibili. Due flussi di riferimento su testnet, uno in arrivo.",
-      "linkDemos": "Vedi tutte le demo con il codice"
+    "limits": {
+      "title": "Che cosa il contratto non fa",
+      "items": [
+        {
+          "title": "Non giudica il lavoro",
+          "text": "Lo fanno i revisori. Il contratto conta soltanto le loro firme."
+        },
+        {
+          "title": "Non paga una parte",
+          "text": "Dividi un incarico grande in diversi piccoli, ognuno con il suo contratto."
+        },
+        {
+          "title": "Non aspetta",
+          "text": "Dopo la scadenza l’agente non viene pagato, anche se il lavoro era buono e in ritardo erano i revisori."
+        },
+        {
+          "title": "Non ha avuto un audit",
+          "text": "Nessuno di indipendente ha ancora verificato il contratto. Fino ad allora usa monete di prova."
+        }
+      ]
     },
-    "useCaseItems": [
-      {
-        "title": "Un LLM compra inferenza",
-        "flow": "Agente → emette una nota → fornitore API accetta tramite predicato → consegna i token",
-        "detail": "Una chiamata, una prova, nessun account persistente. Il fornitore imposta le proprie regole di accettazione — hash minimo della task, credito massimo, scadenza."
-      },
-      {
-        "title": "Un agente paga a credito",
-        "flow": "Riserva deployata → note emesse contro di essa → tracker monitora l'uso → settlement automatico",
-        "detail": "Limite di credito imposto on-chain. Nessun rischio di controparte — il contratto di riserva è la «banca»."
-      },
-      {
-        "title": "Moneta di comunità",
-        "flow": "La riserva tiene ERG → la comunità emette note locali → i predicati di accettazione definiscono le regole",
-        "detail": "Un marketplace locale, una cooperativa di calcolo o una rete di agenti — ognuno con la propria moneta e le proprie regole di fiducia."
-      }
-    ],
-    "bml": {
-      "tag": "BetterMoneyLabs",
-      "heading": "Stiamo costruendo lo stack di riferimento.",
-      "description": "Notes, credito, tracker, riserve, predicati di accettazione — e la vetrina delle ricevute di regolamento tra agenti. Se stai costruendo in questo spazio, vogliamo parlare con te.",
-      "ctaArchitecture": "Architettura tecnica",
-      "ctaTalk": "Contattaci"
+    "public": {
+      "title": "Che cosa possono vedere tutti",
+      "text": "La blockchain è pubblica. Mostra l’importo, la scadenza, le chiavi di chi partecipa e le impronte del compito e del risultato. Non mostra il compito, né il risultato, né quali due revisori hanno accettato. Chi ha il testo potrà dimostrare in seguito che era proprio quello."
     },
-    "finalCta": {
-      "title": "Stai costruendo agenti? Parla con noi.",
-      "description": "Raccontaci cosa stai costruendo. Torneremo con un prossimo passo concreto — demo, sessione di design o code review."
+    "next": {
+      "title": "Guarda tu stesso",
+      "try": "Provalo nel browser",
+      "code": "Eseguilo sul tuo computer",
+      "compare": "Confrontalo con x402 ed ERC-8183"
     }
   }
 }

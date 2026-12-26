@@ -189,44 +189,44 @@
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "ビルド",
-    "breadcrumbQuickstart": "クイックスタート",
-    "badge": "10分以内",
-    "heroTitle1": "初めてのエージェント決済",
-    "heroTitle2": "Ergo testnetで。",
-    "heroDescription": "理論なし。セットアップ儀式なし。1つのnpmパッケージ、30行、1つのコマンド — Ergo testnetエクスプローラーで実際のトランザクションを確認できます。",
-    "prerequisitesTitle": "前提条件",
-    "prereq1": "Node.js 18+がインストール済み",
-    "prereq2": "testnetアドレス（Nautilusウォレット → 設定 → testnetモードで作成）",
-    "prereq3": "testnet.ergofaucet.orgからtestnet ERGを取得",
-    "prereq4": "集中できる5分間",
-    "copied": "コピー済み",
+    "seo": {
+      "title": "クイックスタート：AIエージェントへの有料の仕事",
+      "description": "例をダウンロードしてウォレットなしで動かし、コントラクトを見て、無料のテスト用コインでErgoのテストネットワーク上でも試します。"
+    },
+    "breadcrumb": "クイックスタート",
+    "title": "仕事の全工程を自分のコンピューターで動かす",
+    "intro": "認められて支払われる仕事と、期限に間に合わない仕事を1つずつ見られます。Node.js 20以降が必要です。ウォレットもコインも要りません。",
     "copy": "コピー",
-    "step1Title": "Fleet SDKをインストール",
-    "step1Time": "30秒",
-    "step1Note": "Fleet SDKはErgoの公式TypeScript/JS SDKです。Node.jsとブラウザで動作します。",
-    "step2Title": "agent-pay.jsを作成",
-    "step2Time": "2分",
-    "step2Note": "このスクリプトはtestnet UTxOを取得し、トランザクションを構築し、未署名TXオブジェクトを出力します。",
-    "step3Title": "スクリプトを実行",
-    "step3Time": "10秒",
-    "step3Note": "未署名トランザクションJSONが表示されます。Nautilus（ブラウザ）またはサーバーサイドキーで署名し、/api/v1/transactionsにPOSTしてください。",
-    "step4Title": "Note（エージェント決済）を追加",
-    "step4Time": "5分",
-    "step4Note": "基本TXを拡張してNote（タスクハッシュレジスタ付きの無記名証書）を作成します。受信者はReserveに対して償還します。",
-    "explorerTitle": "エクスプローラーでTXを確認",
-    "explorerDescription": "送信後、トランザクションはErgo testnetエクスプローラーに表示されます。TX IDをここに貼り付け：",
-    "whatsNextTitle": "次のステップ",
-    "nextCard1Title": "エージェント決済アーキテクチャ",
-    "nextCard1Desc": "Reserve、Note、Tracker、Acceptance Predicate — 完全な技術リファレンス",
-    "nextCard2Title": "7ステップPlaybook",
-    "nextCard2Desc": "環境構築からテストネットのデモ、監査を前提としたリリース計画まで",
-    "nextCard3Title": "テストネットのデモ",
-    "nextCard3Desc": "Ergo testnetで動作するエージェント決済フローを確認、オープンソース",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "オープンソース例：基本決済、Note IOU、Acceptance Predicate",
-    "readMore": "続きを読む",
-    "ctaTitle": "さらに深く学びたいですか？",
-    "ctaDescription": "クイックスタートで動き始めましょう。完全なアーキテクチャリファレンスと7ステップPlaybookが待っています。"
+    "copied": "コピーしました",
+    "run": {
+      "title": "1. ダウンロードして動かす",
+      "text": "例は、このサイトのコードにある小さなフォルダーです。",
+      "output": "次のように表示されます。"
+    },
+    "contract": {
+      "title": "2. コントラクトを見る",
+      "text": "お金の行き先を決めるのは、この{lines}行です。フォルダーのほかの部分は、取引を組み立て、署名を集めるだけです。",
+      "tests": "すべてのルールにテストがあります。コントラクトをどこか変えて、もう一度実行してみてください。"
+    },
+    "testnet": {
+      "title": "3. テストネットワークで試す",
+      "text": "同じ仕事をErgoの公開テストネットワークで行います。例は自分で鍵を作り、無料のテスト用コインの入手先を教え、取引ごとにリンクを表示します。新しいブロックは数分おきに届くので、全部で20分ほどかかります。ほとんどは待ち時間です。",
+      "late": "こちらは、誰にも認められない仕事です。"
+    },
+    "use": {
+      "title": "4. 自分のプロジェクトで使う",
+      "lock": "依頼者がお金を預けます。",
+      "check": "エージェントは始める前にコントラクトを確かめます。",
+      "accept": "審査員2人が成果を認めます。それぞれが自分のコンピューターで署名します。2人がやり取りするデータに鍵は含まれません。"
+    },
+    "warning": {
+      "title": "本物のお金を使う前に",
+      "text": "コントラクトにはテストがありますが、独立した監査を受けていません。本物のお金を入れる前に、監査を受けてください。"
+    },
+    "next": {
+      "playground": "実験場でコントラクトを変えてみる",
+      "patterns": "ほかのコントラクトの例",
+      "status": "今できること"
+    }
   }
 }

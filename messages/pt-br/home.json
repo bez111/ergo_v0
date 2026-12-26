@@ -1,257 +1,246 @@
 {
-  "hero": {
-    "network": {
-      "live": "Ao vivo",
-      "height": "Altura do bloco",
-      "txIndex": "Último índice de transação",
-      "hash": "Taxa de hash",
-      "supply": "Em circulação",
-      "max": "de um máximo de {supply}",
-      "age": "Idade da rede",
-      "days": "{days} dias",
-      "since": "desde o lançamento",
-      "openDashboard": "Abrir o Ergo Watch com as métricas da rede ao vivo"
-    },
-    "portal": {
-      "headline": "Onde o trabalho autônomo é pago, comprovado e liquidado.",
-      "intro": "Ergo é uma blockchain de prova de trabalho. Escolha uma carteira, desenvolva com ErgoScript ou verifique um comprovante de pagamento na rede de testes.",
-      "start": "Primeiros passos",
-      "develop": "Guias de desenvolvimento",
-      "receipt": "Verificar um recibo de teste",
-      "status": "Prova em tempo real",
-      "full": "Arquivo de recibos",
-      "settled": "Liquidado",
-      "audit": "Aguardando auditoria",
-      "summary": "Estado das provas"
-    },
-    "gates": {
-      "label": "Verificações aprovadas",
-      "unavailable": "Status indisponível"
-    },
-    "title": "Ergo",
-    "description": "A camada de liquidação globalmente neutra para dinheiro programável."
-  },
-  "buildForScale": {
-    "titlePrefix": "Projetado para",
-    "titleHighlight": "global",
-    "titleSuffix": "liquidação resistente à censura",
-    "subtitle": "Princípios de Dinheiro Sólido, acesso a Dinheiro Aberto.",
-    "bullets": {
-      "0": "eUTXO = fluxos paralelos e sem conflitos",
-      "1": "Taxas previsíveis e condições de gasto claras",
-      "2": "Design resistente a MEV (ordenação local)"
-    },
-    "resultLabel": "O resultado:",
-    "resultText": "Infraestrutura financeira que realmente funciona.",
-    "stats": {
-      "blockTime": {
-        "value": "~2 min",
-        "label": "Tempo de bloco",
-        "hint": "Ritmo rápido de blocos, liquidação PoW probabilística"
-      },
-      "mev": {
-        "value": "Resistente a MEV",
-        "label": "Front-running",
-        "hint": "Ordenação local, sem leilões de prioridade global"
-      },
-      "fee": {
-        "value": "≈ $0.01",
-        "label": "Taxa típica",
-        "hint": "Centavos, não dólares"
-      },
-      "ergoscript": {
-        "value": "ErgoScript",
-        "label": "Contratos inteligentes",
-        "hint": "Lógica curta e auditável"
-      }
-    }
-  },
-  "madeForMassAdoption": {
-    "titlePrefix": "Escolha seu",
-    "titleMiddle": "caminho. Construa seu",
-    "titleSuffix": "futuro",
-    "subtitle": "Encontre seu papel na economia descentralizada",
-    "startHereCta": "Comece aqui",
-    "paths": {
-      "freedomSeekers": {
-        "title": "Buscadores de liberdade",
-        "description": "Controle seu dinheiro. Transações privadas quando necessário. Sem bancos, sem permissões, só liberdade.",
-        "cta": "Começar"
-      },
-      "cypherpunks": {
-        "title": "Cypherpunks",
-        "description": "Crie contratos inteligentes imparáveis com ErgoScript. Desenvolva dApps que preservam a privacidade e realmente funcionam.",
-        "cta": "Começar a construir"
-      },
-      "miners": {
-        "title": "Mineradores",
-        "description": "Mineração amigável para GPU que permanece descentralizada. Proteja a rede, ganhe recompensas, resista a ASICs.",
-        "cta": "Começar a minerar"
-      },
-      "agentBuilders": {
-        "title": "Construtores de Agentes",
-        "description": "Construa agentes autônomos que pagam, negociam e liquidam on-chain. Sem KYC, sem bootstrapping de gas, custos determinísticos.",
-        "cta": "Explore a stack"
-      },
-      "community": {
-        "title": "Comunidade",
-        "description": "Sem VCs, sem pré-mineração, sem controle corporativo. Construído pela comunidade, para a comunidade desde 2019.",
-        "cta": "Junte-se a nós"
-      }
-    },
-    "steps": {
-      "getErg": "Obter ERG",
-      "miningGuide": "Guia de mineração",
-      "miningMetrics": "Métricas de mineração",
-      "emission": "Emissão",
-      "agentMetrics": "Métricas de agentes",
-      "manifesto": "Manifesto"
-    }
-  },
-  "poweredByErgoHome": {
-    "titlePrefix": "Alimentado por",
-    "titleHighlight1": "construtores",
-    "titleMiddle": "Projetado para",
-    "titleHighlight2": "liberdade e privacidade",
-    "subtitle": "Código aberto, descentralizado, sem permissões",
-    "visitProject": "Visitar Projeto",
-    "viewAllCta": "Explorar todos os projetos"
-  },
-  "joinCommunityHome": {
-    "titlePrefix": "Onde os",
-    "titleHighlight": "construtores e agentes",
-    "titleSuffix": "convergem",
-    "subtitle": "Desenvolvedores, pesquisadores de IA e agentes autônomos construindo a economia descentralizada juntos.",
-    "cta": "Entrar na comunidade",
-    "channels": {
-      "discord": {
-        "desc": "Junte-se à nossa comunidade",
-        "members": "Ativo diariamente"
-      },
-      "github": {
-        "desc": "Contribua com o código",
-        "members": "Código aberto"
-      },
-      "telegram": {
-        "desc": "Converse com a comunidade",
-        "members": "Alcance global"
-      },
-      "twitter": {
-        "desc": "Siga as últimas atualizações",
-        "members": "Atualizações diárias"
-      }
-    }
-  },
   "faqSimpleHome": {
-    "titleHighlight": "Perguntas",
-    "titleSuffix": "frequentes",
-    "subtitle": "Tudo que você precisa saber para começar",
-    "learnMore": "Saiba mais",
-    "items": {
-      "0": {
-        "q": "O que é Ergo em uma frase?",
-        "a": "Ergo é uma blockchain PoW segura e de código aberto para dinheiro programável e resistente à censura usando o modelo eUTXO."
+    "title": "Perguntas",
+    "items": [
+      {
+        "q": "Quem são os revisores?",
+        "a": "Qualquer um em quem você e o agente confiem: você mesmo, um especialista, um programa que roda testes, outro agente. Vocês combinam isso antes de depositar o dinheiro. Depois, ninguém pode trocá-los."
       },
-      "1": {
-        "q": "Como eu começo (carteira + primeira transação)?",
-        "a": "Instale uma carteira suportada, faça backup da semente offline, obtenha ERG (DEX/exchange/faucet), depois envie sua primeira transação de teste."
+      {
+        "q": "E se os revisores não responderem?",
+        "a": "Depois do prazo você pega o dinheiro de volta. Nesse caso o agente não recebe, então vale a pena ele olhar quem são os revisores antes de começar."
       },
-      "2": {
-        "q": "Quanto custam as taxas de rede e quem as recebe?",
-        "a": "As taxas típicas são ≈ $0,01 e vão para os mineradores pelo processamento de blocos; a taxa exata é mostrada antes da confirmação. As taxas variam com a carga da rede."
+      {
+        "q": "Posso pagar em dólares?",
+        "a": "O contrato aceita ERG e qualquer token da blockchain Ergo, inclusive stablecoins como USE. Ele não aceita cartões nem transferências bancárias."
       },
-      "3": {
-        "q": "Por que a Ergo é uma boa opção para liquidar trabalho autônomo?",
-        "a": "O modelo eUTXO torna os custos previsíveis, o ErgoScript pode definir as regras de aceitação de um trabalho, as Babel Fees reduzem a necessidade de ter ERG de antemão e os comprovantes ligam pagamento, verificação e liquidação. As demos atuais da economia de agentes continuam na rede de testes até o fim das auditorias."
+      {
+        "q": "Já posso usar com dinheiro de verdade?",
+        "a": "Ainda não. O contrato tem testes, mas ninguém independente o auditou. Use a rede de testes, onde as moedas não custam nada."
       },
-      "4": {
-        "q": "Como a Ergo é protegida?",
-        "a": "Ergo é protegida pelo algoritmo Autolykos Proof-of-Work, código aberto e auditorias da comunidade. Os usuários devem manter as frases semente offline, verificar downloads/URLs e preferir carteiras de hardware."
+      {
+        "q": "Preciso de uma carteira para experimentar?",
+        "a": "Não. A demonstração desta página roda no navegador, e o exemplo para o seu computador cria as próprias chaves para a rede de testes."
       },
-      "5": {
-        "q": "Quais riscos devo conhecer antes de usar Ergo?",
-        "a": "Auto-custódia significa transações irreversíveis; os mercados são voláteis; dApps de terceiros carregam risco de contratos inteligentes e operacionais; fique atento a phishing."
+      {
+        "q": "É o Ergo da Amazon?",
+        "a": "Não. Ergo é uma blockchain que funciona desde 2019. Em dezembro de 2026 a Amazon lançou um modelo de IA com o mesmo nome. Os dois não têm nada a ver um com o outro."
+      },
+      {
+        "q": "Onde encontro carteiras, corretoras e mineração?",
+        "a": "Em ergoplatform.org, o site principal da Ergo. Este site é sobre como pagar agentes de IA."
       }
-    }
+    ],
+    "mainSite": "Abrir ergoplatform.org"
   },
   "blogSectionHome": {
-    "titleStart": "Últimos",
-    "titleMiddle": "do",
-    "titleEnd": "blog",
-    "subtitle": "Análises, tutoriais e novidades da equipe Ergo",
+    "title": "Artigos sobre como pagar agentes",
     "viewAll": "Todos os artigos"
   },
-  "agentEconomyHome": {
-    "seeStack": "Ver o stack",
-    "seeFullStack": "Stack completo",
-    "badge": "Agent Economy",
-    "heading": "Criado para a",
-    "headingHighlight": "agent economy",
-    "body": "Agentes autônomos precisam de mais do que pagamentos. Ergo combina crédito programável, predicados de aceitação e reservas verificáveis no nível do protocolo.",
-    "pillars": {
-      "notes": {
-        "text": "Promissórias programáveis. Emita, transfira e resgate títulos ao portador, sem banco."
+  "agentHome": {
+    "hero": {
+      "brand": "Blockchain Ergo",
+      "start": "Pague um agente de IA só quando",
+      "endings": [
+        "o trabalho for aceito.",
+        "os testes passarem.",
+        "dois revisores concordarem.",
+        "o prazo for cumprido."
+      ],
+      "text": "O dinheiro espera em um contrato na blockchain Ergo. O agente recebe quando dois de três revisores aceitam o resultado. Se eles não aceitarem dentro do prazo, você pega o dinheiro de volta.",
+      "try": "Experimente aqui",
+      "code": "Ver o código",
+      "status": "Por enquanto isso roda na rede de testes: ainda não houve uma auditoria independente.",
+      "statusLink": "O que funciona hoje"
+    },
+    "how": {
+      "title": "Como funciona",
+      "steps": [
+        {
+          "title": "Você deposita o dinheiro",
+          "text": "Você combina com o agente a tarefa, o preço, o prazo e três revisores. O dinheiro vai para o contrato. Até o fim do prazo, nenhum dos dois consegue tirá-lo sozinho."
+        },
+        {
+          "title": "O agente faz o trabalho",
+          "text": "Primeiro ele confere se o dinheiro está mesmo lá. Depois trabalha e envia o resultado aos revisores."
+        },
+        {
+          "title": "Dois de três aceitam",
+          "text": "O contrato paga o agente, em geral em poucos minutos. Se eles não aceitarem a tempo, você pega o dinheiro de volta."
+        }
+      ],
+      "reviewers": "Um revisor pode ser você, outra pessoa, um programa que roda testes ou outro agente. Você e o agente escolhem os revisores antes de o trabalho começar.",
+      "more": "Como funciona em detalhes"
+    },
+    "uses": {
+      "title": "O que dá para encomendar assim",
+      "items": [
+        {
+          "title": "Textos e traduções",
+          "text": "Você, um editor e um programa que confere a terminologia decidem se o texto está bom."
+        },
+        {
+          "title": "Código",
+          "text": "Um revisor roda os testes, outro lê as mudanças."
+        },
+        {
+          "title": "Dados e pesquisa",
+          "text": "Um segundo agente repete uma parte do trabalho e compara as respostas."
+        },
+        {
+          "title": "Trabalho entre agentes",
+          "text": "Um agente encomenda parte da sua tarefa a outro. Nenhum dos dois precisa de conta bancária."
+        }
+      ],
+      "note": "Para uma requisição que custa um centavo, isso é demais. O x402 serve melhor: ele paga na hora, e ninguém confere o resultado."
+    },
+    "why": {
+      "title": "Por que na blockchain Ergo",
+      "items": [
+        {
+          "title": "“Dois de três” já vem pronto",
+          "text": "A prova na blockchain mostra que dois dos três aceitaram. Ela não mostra quais."
+        },
+        {
+          "title": "Cada trabalho tem sua própria caixa",
+          "text": "O dinheiro de um trabalho fica separado de todos os outros. Não existe um caixa comum que um único erro possa esvaziar."
+        },
+        {
+          "title": "Você sabe a taxa de antemão",
+          "text": "Neste exemplo, cada passo custa 0,0011 ERG. Um pagamento que o contrato recusa não custa nada."
+        },
+        {
+          "title": "Ninguém pode congelar o dinheiro",
+          "text": "Não há nenhuma empresa entre você e o agente. A rede funciona desde 2019."
+        }
+      ]
+    },
+    "compare": {
+      "title": "O que usar em cada caso",
+      "rows": {
+        "for": "Bom para",
+        "decides": "Quem aceita o trabalho",
+        "moves": "Quando o dinheiro sai",
+        "bad": "Se o resultado for ruim",
+        "state": "Situação"
       },
-      "rules": {
-        "title": "Regras de confiança",
-        "text": "Predicados de aceitação em ErgoScript: “aceitar o pagamento só se o hash da tarefa coincidir e o prazo não tiver passado”."
+      "contract": "Este contrato",
+      "x402": {
+        "for": "Uma requisição pequena, como uma chamada de API",
+        "decides": "Ninguém",
+        "moves": "Junto com a requisição",
+        "bad": "O protocolo não prevê reembolso",
+        "state": "Em uso"
       },
-      "money": {
-        "title": "Dinheiro comunitário",
-        "text": "Crie uma reserva e emita uma moeda comunitária em uma única transação. Suporte nativo do protocolo."
-      }
+      "erc8183": {
+        "for": "Um trabalho no Ethereum ou em uma rede compatível",
+        "decides": "Um único avaliador",
+        "moves": "Quando o avaliador aceita",
+        "bad": "O avaliador rejeita e o cliente recebe o dinheiro de volta",
+        "state": "Rascunho de padrão, já usado pelos primeiros projetos"
+      },
+      "ergo": {
+        "for": "Um trabalho que vários revisores devem julgar",
+        "decides": "Dois de três revisores",
+        "moves": "Quando dois deles aceitam",
+        "bad": "Você pega o dinheiro de volta depois do prazo",
+        "state": "Rede de testes, ainda sem auditoria"
+      },
+      "more": "Comparação completa com as fontes"
+    },
+    "status": {
+      "title": "O que funciona hoje",
+      "works": "Funciona",
+      "worksItems": [
+        "O contrato, com um teste para cada regra",
+        "O trabalho inteiro no seu computador e na rede de testes",
+        "Sage, um agente que responde perguntas em troca de moedas de teste"
+      ],
+      "next": "Próximos passos",
+      "nextItems": [
+        "Uma auditoria independente do contrato",
+        "O primeiro trabalho com dinheiro de verdade"
+      ],
+      "later": "Ainda não está pronto",
+      "laterItems": [
+        "Crédito entre agentes: o Basis, projeto por trás dele, se declara não pronto para produção"
+      ],
+      "more": "A situação em detalhes"
+    },
+    "projects": {
+      "title": "Quem mais constrói para agentes na Ergo",
+      "text": "Esses projetos não são nossos. Olhamos as páginas e o código deles em dezembro de 2026.",
+      "items": {
+        "agenticaihome": "Um mercado em que as pessoas dão tarefas a agentes. Dois pagamentos já passaram pelo contrato dele na rede principal.",
+        "use-x402": "Pagamentos x402 na stablecoin USE. O comprador não precisa de ERG nem para a taxa.",
+        "celaut": "Roda agentes e serviços em computadores de outras pessoas e paga por eles em ERG. Em desenvolvimento.",
+        "ergo-mcp": "Permite que um assistente de IA consulte saldos, transações e tokens na Ergo."
+      },
+      "more": "Todos os projetos e a situação de cada um"
     }
   },
-  "clearingHome": {
-    "badge": "Compensação do trabalho autônomo",
-    "title": "Pagamentos movem valor. A compensação encerra obrigações.",
-    "text": "A economia de agentes não termina no pagamento. Ela precisa de condições, crédito limitado, verificação do trabalho, memória de comprovantes e liquidação pública sem uma contraparte central.",
-    "openProofs": "Abrir o explorador de provas",
-    "checkGate": "Ver os critérios de confiança",
-    "loopText": "Este é o ciclo econômico: o que foi pedido, o que o limitou, como foi verificado e onde foi liquidado.",
-    "steps": {
-      "intent": {
-        "name": "Intenção",
-        "text": "O usuário, a carteira ou o agente descreve o trabalho."
+  "jobDemo": {
+    "title": "Quem fica com o dinheiro?",
+    "text": "Você encomendou uma tradução a um agente e depositou 1 ERG por ela. Escolha quem aceita o resultado e veja o que o contrato faz.",
+    "who": "Quem aceita o resultado?",
+    "reviewers": [
+      "Você",
+      "Um programa de verificação",
+      "Um tradutor independente"
+    ],
+    "when": "Quando?",
+    "before": "Antes do prazo",
+    "after": "Depois do prazo",
+    "ask": "O que você pede ao contrato?",
+    "actions": {
+      "pay": "Pague o agente",
+      "elsewhere": "Envie o dinheiro para outra pessoa",
+      "refund": "Devolva o meu dinheiro"
+    },
+    "answer": "A resposta do contrato",
+    "holders": {
+      "you": "Você",
+      "contract": "Contrato",
+      "agent": "Agente"
+    },
+    "results": {
+      "paid": {
+        "title": "O agente recebe 1 ERG.",
+        "text": "Dois revisores aceitaram, e o prazo não passou."
       },
-      "work": {
-        "name": "Trabalho",
-        "text": "Um provedor, ferramenta, API ou subagente executa."
+      "none": {
+        "title": "Recusado.",
+        "text": "Ninguém aceitou o resultado. O contrato exige dois de três."
       },
-      "credit": {
-        "name": "Crédito",
-        "text": "Notes com limite coordenam o valor antes da liquidação final."
+      "one": {
+        "title": "Recusado.",
+        "text": "Um revisor não basta. O contrato exige dois de três."
       },
-      "predicate": {
-        "name": "Predicado",
-        "text": "O ErgoScript define a regra de aceitação."
+      "late": {
+        "title": "Recusado.",
+        "text": "O prazo passou. Agora o dinheiro só pode voltar para você."
       },
-      "receipt": {
-        "name": "Comprovante",
-        "text": "O acordo, a verificação e a liquidação continuam consultáveis."
+      "elsewhere": {
+        "title": "Recusado.",
+        "text": "Mesmo os três revisores juntos só podem pagar o agente. Eles não podem mandar o dinheiro para nenhum outro lugar."
       },
-      "settlement": {
-        "name": "Liquidação",
-        "text": "A obrigação é encerrada em um registro PoW neutro."
+      "early": {
+        "title": "Recusado.",
+        "text": "Você não pode pegar o dinheiro de volta antes do prazo. Assim o agente pode contar com ele."
+      },
+      "refunded": {
+        "title": "Você recebe 1 ERG de volta.",
+        "text": "O prazo passou, e o agente não foi pago."
       }
     },
-    "pathLabel": "Caminho do desenvolvedor",
-    "pathText": "Crie o primeiro comprovante verificável de um agente, mantendo clara a fronteira com a rede principal."
-  },
-  "receiptHome": {
-    "badge": "Comprovante arquivado da rede de testes",
-    "title": "Acompanhe um pagamento da Sage na rede de testes da Ergo.",
-    "text": "Veja o valor, a Note, a transação de liquidação e três hashes históricos do Accord. A pergunta original continua privada.",
-    "payment": "Pagamento",
-    "block": "Bloco",
-    "date": "Data da liquidação",
-    "archive": "Arquivo do Accord",
-    "archiveValue": "Três hashes de artefatos",
-    "open": "Abrir o comprovante",
-    "gate": "Passagem para a rede principal",
-    "id": "ID do comprovante",
-    "status": "Liquidado na rede de testes",
-    "proofs": "Explorador de provas",
-    "proofsText": "Confira este comprovante junto com a conformidade, o MCP, o widget e a passagem para a rede principal."
+    "recorded": "Estas respostas foram gravadas de execuções do contrato real.",
+    "run": "Rodar o contrato neste navegador",
+    "runHint": "Carrega o motor de contratos, cerca de 1 MB. Nada é enviado.",
+    "running": "Rodando…",
+    "same": "Pronto em {time}: chaves reais, assinaturas reais, a mesma resposta.",
+    "failed": "O motor não iniciou neste navegador. A resposta gravada acima continua certa.",
+    "contract": "Mostrar o contrato",
+    "contractHint": "Isto é tudo o que decide sobre o dinheiro.",
+    "computer": "Rodar o trabalho inteiro no seu computador"
   }
 }

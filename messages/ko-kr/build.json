@@ -189,44 +189,44 @@
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "빌드",
-    "breadcrumbQuickstart": "퀵스타트",
-    "badge": "10분 이내",
-    "heroTitle1": "첫 에이전트 결제",
-    "heroTitle2": "Ergo testnet에서.",
-    "heroDescription": "이론 없음. 셋업 의식 없음. npm 패키지 하나, 30줄, 명령어 하나 — Ergo testnet 탐색기에서 실제 트랜잭션을 확인하세요.",
-    "prerequisitesTitle": "사전 요구사항",
-    "prereq1": "Node.js 18+ 설치됨",
-    "prereq2": "testnet 주소 (Nautilus 지갑 → 설정 → testnet 모드에서 생성)",
-    "prereq3": "testnet.ergofaucet.org에서 testnet ERG 받기",
-    "prereq4": "집중할 수 있는 5분",
-    "copied": "복사됨",
+    "seo": {
+      "title": "빠른 시작: AI 에이전트에게 맡기는 유료 작업",
+      "description": "예제를 내려받아 지갑 없이 실행하고, 컨트랙트를 살펴보고, 무료 테스트 코인으로 Ergo 테스트 네트워크에서 다시 해 보세요."
+    },
+    "breadcrumb": "빠른 시작",
+    "title": "일 전체를 내 컴퓨터에서 실행하기",
+    "intro": "승인되어 지급되는 일 하나와 기한을 놓치는 일 하나를 보게 됩니다. Node.js 20 이상이 필요합니다. 지갑도 코인도 필요 없습니다.",
     "copy": "복사",
-    "step1Title": "Fleet SDK 설치",
-    "step1Time": "30초",
-    "step1Note": "Fleet SDK는 Ergo의 공식 TypeScript/JS SDK입니다. Node.js와 브라우저에서 작동합니다.",
-    "step2Title": "agent-pay.js 생성",
-    "step2Time": "2분",
-    "step2Note": "이 스크립트는 testnet UTxO를 가져오고, 트랜잭션을 구축하며, 미서명 TX 객체를 출력합니다.",
-    "step3Title": "스크립트 실행",
-    "step3Time": "10초",
-    "step3Note": "미서명 트랜잭션 JSON이 표시됩니다. Nautilus(브라우저) 또는 서버사이드 키로 서명한 후 /api/v1/transactions에 POST하세요.",
-    "step4Title": "Note(에이전트 결제) 추가",
-    "step4Time": "5분",
-    "step4Note": "기본 TX를 확장하여 Note — 태스크 해시 레지스터가 있는 무기명 증서 — 를 생성합니다. 수신자는 Reserve에 대해 상환합니다.",
-    "explorerTitle": "탐색기에서 TX 확인",
-    "explorerDescription": "제출 후 트랜잭션이 Ergo testnet 탐색기에 표시됩니다. TX ID를 여기에 붙여넣으세요:",
-    "whatsNextTitle": "다음 단계",
-    "nextCard1Title": "에이전트 결제 아키텍처",
-    "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — 완전한 기술 레퍼런스",
-    "nextCard2Title": "7단계 Playbook",
-    "nextCard2Desc": "환경 설정부터 테스트넷 데모, 감사를 전제로 한 릴리스 계획까지",
-    "nextCard3Title": "테스트넷 데모",
-    "nextCard3Desc": "Ergo testnet에서 작동하는 에이전트 결제 플로우, 오픈 소스",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "오픈 소스 예제: 기본 결제, Note IOU, Acceptance Predicate",
-    "readMore": "더 읽기",
-    "ctaTitle": "더 깊이 들어갈 준비가 되셨나요?",
-    "ctaDescription": "퀵스타트로 시작하세요. 완전한 아키텍처 레퍼런스와 7단계 Playbook이 기다리고 있습니다."
+    "copied": "복사됨",
+    "run": {
+      "title": "1. 내려받아 실행하기",
+      "text": "예제는 이 사이트 코드에 있는 작은 폴더입니다.",
+      "output": "이렇게 보입니다."
+    },
+    "contract": {
+      "title": "2. 컨트랙트 살펴보기",
+      "text": "돈에 관해 결정하는 것은 이 {lines}줄입니다. 폴더의 나머지는 거래를 만들고 서명을 모을 뿐입니다.",
+      "tests": "모든 규칙에 테스트가 있습니다. 컨트랙트를 조금 바꾸고 다시 돌려 보세요."
+    },
+    "testnet": {
+      "title": "3. 테스트 네트워크에서 해 보기",
+      "text": "같은 일을 Ergo의 공개 테스트 네트워크에서 합니다. 예제가 스스로 키를 만들고, 무료 테스트 코인을 어디서 받는지 알려 주고, 거래마다 링크를 보여 줍니다. 새 블록은 몇 분마다 나오므로 20분쯤 걸리고, 대부분은 기다리는 시간입니다.",
+      "late": "그리고 이것은 아무도 승인하지 않는 일입니다."
+    },
+    "use": {
+      "title": "4. 내 프로젝트에서 쓰기",
+      "lock": "의뢰인이 돈을 맡깁니다.",
+      "check": "에이전트는 시작하기 전에 컨트랙트를 확인합니다.",
+      "accept": "검토자 두 명이 결과를 승인합니다. 각자 자기 컴퓨터에서 서명합니다. 서로 주고받는 내용에는 키가 들어 있지 않습니다."
+    },
+    "warning": {
+      "title": "실제 돈을 쓰기 전에",
+      "text": "컨트랙트에 테스트는 있지만 독립적인 감사는 받지 않았습니다. 실제 돈을 넣기 전에 감사를 받으세요."
+    },
+    "next": {
+      "playground": "실험실에서 컨트랙트 바꿔 보기",
+      "patterns": "다른 컨트랙트 예제",
+      "status": "지금 되는 것"
+    }
   }
 }

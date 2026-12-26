@@ -189,44 +189,44 @@
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "Construir",
-    "breadcrumbQuickstart": "Inicio Rápido",
-    "badge": "Menos de 10 minutos",
-    "heroTitle1": "Primer pago de agente",
-    "heroTitle2": "en Ergo testnet.",
-    "heroDescription": "Sin teoría. Sin ceremonia de configuración. Un paquete npm, 30 líneas, un comando — y ves una transacción real en el explorador de Ergo testnet.",
-    "prerequisitesTitle": "Prerrequisitos",
-    "prereq1": "Node.js 18+ instalado",
-    "prereq2": "Una dirección testnet (crear en Nautilus wallet → Configuración → Modo testnet)",
-    "prereq3": "testnet ERG del faucet en testnet.ergofaucet.org",
-    "prereq4": "5 minutos de concentración ininterrumpida",
-    "copied": "Copiado",
+    "seo": {
+      "title": "Inicio rápido: un encargo pagado para un agente de IA",
+      "description": "Descarga el ejemplo, ejecútalo sin cartera, mira el contrato y repite el encargo en la red de pruebas de Ergo con monedas de prueba gratuitas."
+    },
+    "breadcrumb": "Inicio rápido",
+    "title": "Ejecuta un encargo completo en tu ordenador",
+    "intro": "Verás un encargo que se acepta y se paga, y otro que no llega al plazo. Necesitas Node.js 20 o posterior. No necesitas cartera ni monedas.",
     "copy": "Copiar",
-    "step1Title": "Instalar Fleet SDK",
-    "step1Time": "30 segundos",
-    "step1Note": "Fleet SDK es el SDK oficial de TypeScript/JS para Ergo. Funciona en Node.js y navegadores.",
-    "step2Title": "Crear agent-pay.js",
-    "step2Time": "2 minutos",
-    "step2Note": "Este script obtiene tus UTxO de testnet, construye una transacción y genera el objeto TX sin firmar.",
-    "step3Title": "Ejecutar el script",
-    "step3Time": "10 segundos",
-    "step3Note": "Verás el JSON de la transacción sin firmar. Fírmalo con Nautilus (navegador) o una clave del servidor, luego POST a /api/v1/transactions.",
-    "step4Title": "Agregar un Note (pago de agente)",
-    "step4Time": "5 minutos",
-    "step4Note": "Esto extiende la TX básica para crear un Note — un instrumento al portador con un registro de hash de tarea. El receptor lo redime contra un Reserve.",
-    "explorerTitle": "Ver tu TX en el explorador",
-    "explorerDescription": "Después de enviar, tu transacción aparece en el explorador de Ergo testnet. Pega tu TX ID en:",
-    "whatsNextTitle": "Qué sigue",
-    "nextCard1Title": "Arquitectura de Pagos de Agentes",
-    "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — la referencia técnica completa",
-    "nextCard2Title": "Playbook de 7 Pasos",
-    "nextCard2Desc": "De la configuración del entorno a las demos en testnet y la planificación de un lanzamiento con auditoría",
-    "nextCard3Title": "Demos en testnet",
-    "nextCard3Desc": "Ve flujos de pago de agentes funcionando en Ergo testnet, código abierto",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "Ejemplos de código abierto: pago básico, Note IOU, Acceptance Predicate",
-    "readMore": "Leer más",
-    "ctaTitle": "¿Listo para profundizar?",
-    "ctaDescription": "El inicio rápido te pone en marcha. La referencia de arquitectura completa y el playbook de 7 pasos te esperan."
+    "copied": "Copiado",
+    "run": {
+      "title": "1. Descárgalo y ejecútalo",
+      "text": "El ejemplo es una carpeta pequeña del código de este sitio.",
+      "output": "Esto es lo que verás:"
+    },
+    "contract": {
+      "title": "2. Mira el contrato",
+      "text": "Estas {lines} líneas deciden sobre el dinero. El resto de la carpeta solo construye transacciones y reúne firmas.",
+      "tests": "Cada regla tiene una prueba. Cambia algo en el contrato y vuelve a ejecutarlas:"
+    },
+    "testnet": {
+      "title": "3. Hazlo en la red de pruebas",
+      "text": "El mismo encargo en la red de pruebas pública de Ergo. El ejemplo crea sus propias claves, te dice dónde conseguir monedas de prueba gratis y te da el enlace de cada transacción. Cada pocos minutos llega un bloque nuevo, así que tarda unos 20 minutos, casi todo de espera.",
+      "late": "Y este es un encargo que nadie acepta:"
+    },
+    "use": {
+      "title": "4. Úsalo en tu proyecto",
+      "lock": "El cliente deposita el dinero:",
+      "check": "El agente comprueba el contrato antes de empezar:",
+      "accept": "Dos revisores aceptan el resultado. Cada uno firma en su propio ordenador. Lo que se envían entre ellos no contiene claves:"
+    },
+    "warning": {
+      "title": "Antes de usar dinero real",
+      "text": "El contrato tiene pruebas, pero nadie independiente lo ha auditado. Encarga una auditoría antes de poner dinero real en él."
+    },
+    "next": {
+      "playground": "Cambiar el contrato en el laboratorio",
+      "patterns": "Más ejemplos de contratos",
+      "status": "Qué funciona hoy"
+    }
   }
 }

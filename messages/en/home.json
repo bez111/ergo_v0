@@ -1,257 +1,246 @@
 {
-  "hero": {
-    "network": {
-      "live": "Live",
-      "height": "Block height",
-      "txIndex": "Latest transaction index",
-      "hash": "Hash rate",
-      "supply": "Circulating supply",
-      "max": "of {supply} maximum",
-      "age": "Network age",
-      "days": "{days} days",
-      "since": "since launch",
-      "openDashboard": "Open the Ergo Watch dashboard with live network metrics"
-    },
-    "portal": {
-      "headline": "Where autonomous work gets paid, proven, and settled.",
-      "intro": "Explore Ergo, a proof-of-work blockchain. Start with a wallet, build with ErgoScript, or inspect a payment receipt on the test network.",
-      "start": "Get started",
-      "develop": "Developer guides",
-      "receipt": "Inspect a testnet receipt",
-      "status": "Live proof",
-      "full": "Receipt archive",
-      "settled": "Settled",
-      "audit": "Audit pending",
-      "summary": "Proof status"
-    },
-    "gates": {
-      "label": "Live gates",
-      "unavailable": "Status unavailable"
-    },
-    "title": "Ergo",
-    "description": "Where autonomous work gets paid, proven, and settled."
-  },
-  "buildForScale": {
-    "titlePrefix": "Engineered for",
-    "titleHighlight": "global",
-    "titleSuffix": "censorship-resistant settlement",
-    "subtitle": "Sound Money principles, Open Money access.",
-    "bullets": {
-      "0": "eUTXO = parallel, conflict-free flows",
-      "1": "Predictable fees & clear spend conditions",
-      "2": "MEV-resistant design (local ordering)"
-    },
-    "resultLabel": "The result:",
-    "resultText": "Financial infrastructure that actually works.",
-    "stats": {
-      "blockTime": {
-        "value": "~2 min",
-        "label": "Block time",
-        "hint": "Fast block cadence, probabilistic PoW settlement"
-      },
-      "mev": {
-        "value": "MEV-resistant",
-        "label": "Front-running",
-        "hint": "Local ordering, no global priority auctions"
-      },
-      "fee": {
-        "value": "≈ $0.01",
-        "label": "Typical fee",
-        "hint": "Pennies, not dollars"
-      },
-      "ergoscript": {
-        "value": "ErgoScript",
-        "label": "Smart contracts",
-        "hint": "Short, auditable logic"
-      }
-    }
-  },
-  "madeForMassAdoption": {
-    "titlePrefix": "Choose your",
-    "titleMiddle": "path. Build your",
-    "titleSuffix": "future",
-    "subtitle": "Find your role in the decentralized economy",
-    "startHereCta": "Start here",
-    "paths": {
-      "freedomSeekers": {
-        "title": "Freedom seekers",
-        "description": "Control your money. Private transactions when needed. No banks, no permissions, just freedom.",
-        "cta": "Get started"
-      },
-      "cypherpunks": {
-        "title": "Cypherpunks",
-        "description": "Build unstoppable smart contracts with ErgoScript. Create privacy-preserving dApps that actually work.",
-        "cta": "Start building"
-      },
-      "miners": {
-        "title": "Miners",
-        "description": "GPU-friendly mining that stays decentralized. Secure the network, earn rewards, resist ASICs.",
-        "cta": "Start mining"
-      },
-      "agentBuilders": {
-        "title": "Agent Builders",
-        "description": "Build autonomous agents that pay, trade, and settle on-chain. No KYC, no gas bootstrapping, deterministic costs.",
-        "cta": "Explore the stack"
-      },
-      "community": {
-        "title": "Community",
-        "description": "No VCs, no pre-mine, no corporate control. Built by the community, for the community since 2019.",
-        "cta": "Join us"
-      }
-    },
-    "steps": {
-      "getErg": "Get ERG",
-      "miningGuide": "Mining guide",
-      "miningMetrics": "Mining metrics",
-      "emission": "Emission",
-      "agentMetrics": "Agent metrics",
-      "manifesto": "Manifesto"
-    }
-  },
-  "poweredByErgoHome": {
-    "titlePrefix": "Powered by",
-    "titleHighlight1": "builders",
-    "titleMiddle": "Designed for",
-    "titleHighlight2": "freedom & privacy",
-    "subtitle": "Open-source, decentralized, permissionless",
-    "visitProject": "Visit Project",
-    "viewAllCta": "Explore all projects"
-  },
-  "joinCommunityHome": {
-    "titlePrefix": "Where",
-    "titleHighlight": "builders & agents",
-    "titleSuffix": "converge",
-    "subtitle": "Developers, AI researchers, and autonomous agents building the decentralized economy together.",
-    "cta": "Join community",
-    "channels": {
-      "discord": {
-        "desc": "Join our community",
-        "members": "Active daily"
-      },
-      "github": {
-        "desc": "Contribute to the code",
-        "members": "Open source"
-      },
-      "telegram": {
-        "desc": "Chat with the community",
-        "members": "Global reach"
-      },
-      "twitter": {
-        "desc": "Follow latest updates",
-        "members": "Daily updates"
-      }
-    }
-  },
   "faqSimpleHome": {
-    "titleHighlight": "Common",
-    "titleSuffix": "questions",
-    "subtitle": "Everything you need to know to get started",
-    "learnMore": "Learn more",
-    "items": {
-      "0": {
-        "q": "What is Ergo in one sentence?",
-        "a": "Ergo is a secure, open-source PoW blockchain for programmable, censorship-resistant money using the eUTXO model."
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Who are the reviewers?",
+        "a": "Anybody you and the agent both trust: you yourself, an expert, a program that runs tests, another agent. You agree on them before the money is locked. After that nobody can replace them."
       },
-      "1": {
-        "q": "How do I get started (wallet + first transaction)?",
-        "a": "Install a supported wallet, back up your seed offline, get ERG (DEX/exchange/faucet), then send your first test transaction."
+      {
+        "q": "What if the reviewers do not answer?",
+        "a": "After the deadline you take the money back. The agent is not paid then, so it should look at who the reviewers are before it starts."
       },
-      "2": {
-        "q": "How much are network fees and who gets them?",
-        "a": "Typical fees are ≈ $0.01 and go to miners for processing blocks; the exact fee is shown before you confirm. Fees vary with network load."
+      {
+        "q": "Can I pay in dollars?",
+        "a": "The contract takes ERG and any token on the Ergo blockchain, including stablecoins such as USE. It does not take cards or bank transfers."
       },
-      "3": {
-        "q": "Why is Ergo a strong fit for autonomous work settlement?",
-        "a": "Ergo's eUTXO model gives deterministic costs, ErgoScript can encode task acceptance rules, Babel Fees reduce native-token bootstrapping, and receipt workflows can connect payment, verification and settlement. Current agent-economy demos stay testnet-first until audit gates open."
+      {
+        "q": "Can I use it for real money?",
+        "a": "Not yet. The contract has tests, but nobody independent has audited it. Use the test network, where the coins cost nothing."
       },
-      "4": {
-        "q": "How is Ergo secured?",
-        "a": "Ergo is secured by the Autolykos Proof-of-Work algorithm, open code, and community audits. Users should keep seed phrases offline, verify downloads/URLs, and prefer hardware wallets."
+      {
+        "q": "Do I need a wallet to try it?",
+        "a": "No. The demo on this page runs in the browser. The example for your computer creates its own keys for the test network."
       },
-      "5": {
-        "q": "What risks should I know before using Ergo?",
-        "a": "Self-custody means irreversible transactions; markets are volatile; third-party dApps carry smart-contract and operational risk; watch for phishing."
+      {
+        "q": "Is this the Ergo from Amazon?",
+        "a": "No. Ergo is a blockchain that has been running since 2019. In December 2026 Amazon released an AI model with the same name. They have nothing to do with each other."
+      },
+      {
+        "q": "Where do I find wallets, exchanges and mining?",
+        "a": "On ergoplatform.org, the main site of Ergo. This site is about paying AI agents."
       }
-    }
+    ],
+    "mainSite": "Open ergoplatform.org"
   },
   "blogSectionHome": {
-    "titleStart": "Latest",
-    "titleMiddle": "from the",
-    "titleEnd": "blog",
-    "subtitle": "Insights, tutorials, and updates from the Ergo team",
-    "viewAll": "View all articles"
+    "title": "Articles about paying agents",
+    "viewAll": "All articles"
   },
-  "agentEconomyHome": {
-    "seeStack": "See the stack",
-    "seeFullStack": "See the full stack",
-    "badge": "Agent Economy",
-    "heading": "Built for the",
-    "headingHighlight": "agent economy",
-    "body": "Autonomous agents need more than payments. Ergo combines programmable credit, acceptance predicates, and verifiable reserves at the protocol level.",
-    "pillars": {
-      "notes": {
-        "text": "Programmable IOUs. Issue, transfer, and redeem bearer instruments — without a bank."
+  "agentHome": {
+    "hero": {
+      "brand": "Ergo blockchain",
+      "start": "Pay an AI agent only when",
+      "endings": [
+        "the work is accepted.",
+        "the tests pass.",
+        "two reviewers say yes.",
+        "the deadline is kept."
+      ],
+      "text": "The money waits in a contract on the Ergo blockchain. The agent gets it when two of three reviewers accept the result. If they do not accept it by the deadline, you take it back.",
+      "try": "Try it here",
+      "code": "Get the code",
+      "status": "For now this runs on the test network: there has been no independent audit yet.",
+      "statusLink": "What works today"
+    },
+    "how": {
+      "title": "How it works",
+      "steps": [
+        {
+          "title": "You lock the money",
+          "text": "You and the agent agree on the task, the price, the deadline and three reviewers. The money goes into the contract. Until the deadline neither of you can take it alone."
+        },
+        {
+          "title": "The agent does the work",
+          "text": "Before it starts, it checks that the money is really there. Then it works and sends the result to the reviewers."
+        },
+        {
+          "title": "Two of three accept",
+          "text": "The contract pays the agent, usually within a few minutes. If they do not accept in time, you take the money back."
+        }
+      ],
+      "reviewers": "A reviewer can be you, another person, a program that runs tests, or another agent. You and the agent choose them before the work starts.",
+      "more": "How it works in detail"
+    },
+    "uses": {
+      "title": "What you can order this way",
+      "items": [
+        {
+          "title": "Texts and translations",
+          "text": "You, an editor and a program that checks the terminology decide whether the text is good."
+        },
+        {
+          "title": "Code",
+          "text": "One reviewer runs the tests, another one reads the changes."
+        },
+        {
+          "title": "Data and research",
+          "text": "A second agent repeats a part of the work and compares the answers."
+        },
+        {
+          "title": "Work between agents",
+          "text": "An agent orders a part of its job from another agent. Neither needs a bank account."
+        }
+      ],
+      "note": "For a request that costs one cent this is too much. x402 suits that better: it pays at once, and nobody checks the result."
+    },
+    "why": {
+      "title": "Why on the Ergo blockchain",
+      "items": [
+        {
+          "title": "Two of three is built in",
+          "text": "The proof on the blockchain shows that two of the three have accepted. It does not show which two."
+        },
+        {
+          "title": "Every job has its own box",
+          "text": "The money of one job lies apart from all others. There is no common pot that one mistake could empty."
+        },
+        {
+          "title": "You know the fee in advance",
+          "text": "Each step costs 0.0011 ERG in this example. A payment that the contract refuses costs nothing."
+        },
+        {
+          "title": "Nobody can freeze the money",
+          "text": "There is no company between you and the agent. The network has been running since 2019."
+        }
+      ]
+    },
+    "compare": {
+      "title": "When to use what",
+      "rows": {
+        "for": "Good for",
+        "decides": "Who accepts the work",
+        "moves": "When the money moves",
+        "bad": "If the result is bad",
+        "state": "State"
       },
-      "rules": {
-        "title": "Trust rules",
-        "text": "ErgoScript acceptance predicates: “accept payment only if the task hash matches and the deadline hasn’t passed.”"
+      "contract": "This contract",
+      "x402": {
+        "for": "One small request, such as an API call",
+        "decides": "Nobody",
+        "moves": "Together with the request",
+        "bad": "The protocol has no refund",
+        "state": "In use"
       },
-      "money": {
-        "title": "Community money",
-        "text": "Deploy a reserve and issue a community currency in one transaction. Native protocol support."
-      }
+      "erc8183": {
+        "for": "A job on Ethereum or a compatible network",
+        "decides": "One evaluator",
+        "moves": "When the evaluator accepts",
+        "bad": "The evaluator rejects it, and the client gets the money back",
+        "state": "Draft standard, first projects use it"
+      },
+      "ergo": {
+        "for": "A job that several reviewers should judge",
+        "decides": "Two of three reviewers",
+        "moves": "When two of them accept",
+        "bad": "You take the money back after the deadline",
+        "state": "Test network, no audit yet"
+      },
+      "more": "Full comparison with sources"
+    },
+    "status": {
+      "title": "What works today",
+      "works": "Works",
+      "worksItems": [
+        "The contract, with a test for every rule",
+        "The whole job on your computer and on the test network",
+        "Sage, an agent that answers questions for test coins"
+      ],
+      "next": "Next",
+      "nextItems": [
+        "An independent audit of the contract",
+        "The first job with real money"
+      ],
+      "later": "Not ready",
+      "laterItems": [
+        "Credit between agents: Basis, the project behind it, calls itself not ready for production"
+      ],
+      "more": "The state of things in detail"
+    },
+    "projects": {
+      "title": "Others who build for agents on Ergo",
+      "text": "We do not run these projects. We looked at their pages and code in December 2026.",
+      "items": {
+        "agenticaihome": "A marketplace where people give tasks to agents. Two payments have gone through its contract on the main network.",
+        "use-x402": "x402 payments in the USE stablecoin. The buyer needs no ERG, not even for the fee.",
+        "celaut": "Runs agents and services on other people’s computers and pays for them in ERG. In development.",
+        "ergo-mcp": "Lets an AI assistant look up balances, transactions and tokens on Ergo."
+      },
+      "more": "All projects and their state"
     }
   },
-  "clearingHome": {
-    "badge": "Autonomous work clearing",
-    "title": "Payments move value. Clearing resolves obligations.",
-    "text": "Agent economies do not end at payment. They need terms, bounded credit, work verification, receipt memory, and public settlement without a central counterparty.",
-    "openProofs": "Open proof explorer",
-    "checkGate": "Check the trust gate",
-    "loopText": "This is the economic loop: what was requested, what constrained it, how it was verified, and where it settled.",
-    "steps": {
-      "intent": {
-        "name": "Intent",
-        "text": "The user, wallet, or agent states the job."
+  "jobDemo": {
+    "title": "Who gets the money?",
+    "text": "You have ordered a translation from an agent and locked 1 ERG for it. Choose who accepts the result, and see what the contract does.",
+    "who": "Who accepts the result?",
+    "reviewers": [
+      "You",
+      "A checking program",
+      "An independent translator"
+    ],
+    "when": "When?",
+    "before": "Before the deadline",
+    "after": "After the deadline",
+    "ask": "What do you ask the contract to do?",
+    "actions": {
+      "pay": "Pay the agent",
+      "elsewhere": "Send the money to somebody else",
+      "refund": "Give me the money back"
+    },
+    "answer": "The contract’s answer",
+    "holders": {
+      "you": "You",
+      "contract": "Contract",
+      "agent": "Agent"
+    },
+    "results": {
+      "paid": {
+        "title": "The agent gets 1 ERG.",
+        "text": "Two reviewers have accepted, and the deadline has not passed."
       },
-      "work": {
-        "name": "Work",
-        "text": "A provider, tool, API, or sub-agent performs it."
+      "none": {
+        "title": "Refused.",
+        "text": "Nobody has accepted the result. The contract needs two of three."
       },
-      "credit": {
-        "name": "Credit",
-        "text": "Bounded Notes coordinate value before final settlement."
+      "one": {
+        "title": "Refused.",
+        "text": "One reviewer is not enough. The contract needs two of three."
       },
-      "predicate": {
-        "name": "Predicate",
-        "text": "ErgoScript defines the acceptance rule."
+      "late": {
+        "title": "Refused.",
+        "text": "The deadline has passed. From now on the money can only go back to you."
       },
-      "receipt": {
-        "name": "Receipt",
-        "text": "Agreement, verification, and settlement stay inspectable."
+      "elsewhere": {
+        "title": "Refused.",
+        "text": "Even all three reviewers together can only pay the agent. They cannot send the money anywhere else."
       },
-      "settlement": {
-        "name": "Settlement",
-        "text": "The obligation closes on a neutral PoW ledger."
+      "early": {
+        "title": "Refused.",
+        "text": "You cannot take the money back before the deadline, so the agent can count on it."
+      },
+      "refunded": {
+        "title": "You get 1 ERG back.",
+        "text": "The deadline has passed, and the agent has not been paid."
       }
     },
-    "pathLabel": "Developer path",
-    "pathText": "Build the first verifiable agent receipt while keeping the mainnet boundary explicit."
-  },
-  "receiptHome": {
-    "badge": "Archived testnet receipt",
-    "title": "Trace a Sage payment on Ergo testnet.",
-    "text": "Inspect the amount, Note, settlement transaction and three historical Accord hashes. The original question stays private.",
-    "payment": "Payment",
-    "block": "Block",
-    "date": "Settlement date",
-    "archive": "Accord archive",
-    "archiveValue": "Three artifact hashes",
-    "open": "Open receipt",
-    "gate": "Mainnet gate",
-    "id": "Receipt ID",
-    "status": "Settled on testnet",
-    "proofs": "Proof explorer",
-    "proofsText": "Verify this receipt beside conformance, MCP, widget, and the mainnet gate."
+    "recorded": "These answers were recorded from runs of the real contract.",
+    "run": "Run the contract in this browser",
+    "runHint": "Loads the contract engine, about 1 MB. Nothing is sent anywhere.",
+    "running": "Running…",
+    "same": "Done in {time}: real keys, real signatures, the same answer.",
+    "failed": "The engine did not start in this browser. The recorded answer above is still right.",
+    "contract": "Show the contract",
+    "contractHint": "This is all that decides about the money.",
+    "computer": "Run the whole job on your computer"
   }
 }

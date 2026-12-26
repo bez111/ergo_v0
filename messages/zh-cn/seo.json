@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — 面向自主工作的 Public Proof Surface",
-    "defaultDescription": "Ergo 是面向 DeFi、隐私和健全货币的 PoW/eUTXO 区块链，也是公开的清算层：自主工作在这里获得报酬、得到证明并完成结算。",
+    "defaultTitle": "Ergo 区块链：给 AI 智能体付款与开放的货币",
+    "defaultDescription": "只为通过验收的成果付款给 AI 智能体，并了解 Ergo 区块链：合约、钱包、挖矿和指南。",
     "keywords": "自主工作清算, public proof surface, 可验证 receipt, wallet policy, agent economy, agentic blockchain, blockchain for AI agents, ergo blockchain, 加密货币, DeFi, 智能合约, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
-        "title": "Ergo — 自主工作在这里被支付、证明并清算",
-        "description": "面向 DeFi、隐私和健全货币的 PoW/eUTXO 区块链，如今也是自主工作获得报酬、得到证明并完成结算的公开场所。",
-        "keywords": "agentic blockchain, 智能代理区块链, blockchain for AI agents, AI代理区块链, autonomous AI payments blockchain, 自主AI支付, AI agent payments, AI代理支付, ergo blockchain, Ergo区块链, decentralized finance, 去中心化金融, MEV resistant blockchain, 抗MEV区块链, eUTXO model, eUTXO模型, censorship resistant money, 抗审查货币, ASIC resistant mining, 抗ASIC挖矿, fair launch cryptocurrency, 公平发行加密货币, programmable money, 可编程货币, financial sovereignty, 金融主权, cypherpunk blockchain, 密码朋克区块链, DeFi, privacy, 隐私, sound money, 健全货币, ergo agent economy, Ergo代理经济",
+        "title": "给 AI 智能体付款，等成果通过验收 | Ergo 区块链",
+        "description": "钱放在 Ergo 区块链上的合约里。三位审核人中有两位认可成果，智能体就会收到付款。如果过了期限，你把钱取回。",
+        "keywords": "给 AI 智能体付款, AI 智能体支付, 智能体托管付款, 验收后付款, 多人审核合约, x402, ERC-8183, Ergo 区块链, ErgoScript",
         "og": {
-          "title": "Ergo — 面向自主工作的 Public Proof Surface",
-          "description": "面向 DeFi、隐私和健全货币的 PoW/eUTXO 区块链，提供自主工作的公开收据、钱包策略，以及以审计为前提的结算。",
+          "title": "给 AI 智能体付款，等成果通过验收",
+          "description": "Ergo 区块链上的合约保管这笔钱，直到三位审核人中有两位认可成果。",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — 面向自主工作的 Public Proof Surface"
+          "imageAlt": "给 AI 智能体付款，等成果通过验收。Ergo 区块链。"
         },
         "twitter": {
-          "title": "Ergo — 面向自主工作的 Public Proof Surface",
-          "description": "面向 DeFi、隐私、健全货币和自主工作清算的 PoW/eUTXO：收据、钱包策略，以及审计后才开放的主网。"
+          "title": "给 AI 智能体付款，等成果通过验收",
+          "description": "Ergo 区块链上的合约保管这笔钱，直到三位审核人中有两位认可成果。"
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "博客",
     "openSource": "ERGO 是一个开源项目。",
     "contributeOnGithub": "在 GITHUB 上参与贡献",
-    "tagline": "没有主人的货币。为自主智能体打造的可编程结算：抗审查、具确定性、以 eUTXO 为基础。",
+    "tagline": "本站讲的是如何在 Ergo 区块链上给 AI 智能体付款。钱包、交易所和新闻请看 Ergo 的主站 <main>ergoplatform.org</main>。",
     "socials": "社交网络上的 Ergo",
     "label": "网站页脚",
     "build": "开发",
@@ -56,6 +56,9 @@
     "terms": "条款",
     "risk": "风险",
     "security": "安全",
-    "officialDomains": "官方域名"
+    "officialDomains": "官方域名",
+    "agentsTitle": "给智能体付款",
+    "aboutErgo": "关于 Ergo",
+    "thisSite": "本站"
   }
 }

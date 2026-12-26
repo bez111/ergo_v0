@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — 面向自主工作的 Public Proof Surface",
-    "defaultDescription": "Ergo 是面向 DeFi、隱私和健全貨幣的 PoW/eUTXO 區塊鏈，也是公開的清算層：自主工作在這裡獲得報酬、得到證明並完成結算。",
+    "defaultTitle": "Ergo 區塊鏈：付款給 AI 代理與開放的貨幣",
+    "defaultDescription": "只為通過驗收的成果付款給 AI 代理，並了解 Ergo 區塊鏈：合約、錢包、挖礦和指南。",
     "keywords": "自主工作清算, public proof surface, 可驗證 receipt, wallet policy, agent economy, agentic blockchain, blockchain for AI agents, ergo blockchain, 加密貨幣, DeFi, 智能合約, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
-        "title": "Ergo — 自主工作在這裡被支付、證明並清算",
-        "description": "面向 DeFi、隱私和健全貨幣的 PoW/eUTXO 區塊鏈，如今也是自主工作獲得報酬、得到證明並完成結算的公開場所。",
-        "keywords": "agentic blockchain, 智能代理區塊鏈, blockchain for AI agents, AI代理區塊鏈, autonomous AI payments blockchain, 自主AI支付, AI agent payments, AI代理支付, ergo blockchain, Ergo區塊鏈, decentralized finance, 去中心化金融, MEV resistant blockchain, 抗MEV區塊鏈, eUTXO model, eUTXO模型, censorship resistant money, 抗審查貨幣, ASIC resistant mining, 抗ASIC挖礦, fair launch cryptocurrency, 公平發行加密貨幣, programmable money, 可程式化貨幣, financial sovereignty, 金融主權, cypherpunk blockchain, 密碼龐克區塊鏈, DeFi, privacy, 隱私, sound money, 健全貨幣, ergo agent economy, Ergo代理經濟",
+        "title": "付款給 AI 代理，等成果通過驗收 | Ergo 區塊鏈",
+        "description": "錢放在 Ergo 區塊鏈上的合約裡。三位審核人中有兩位認可成果，代理就會收到付款。如果過了期限，你把錢取回。",
+        "keywords": "付款給 AI 代理, AI 代理支付, 代理託管付款, 驗收後付款, 多人審核合約, x402, ERC-8183, Ergo 區塊鏈, ErgoScript",
         "og": {
-          "title": "Ergo — 面向自主工作的 Public Proof Surface",
-          "description": "面向 DeFi、隱私和健全貨幣的 PoW/eUTXO 區塊鏈，提供自主工作的公開收據、錢包策略，以及以稽核為前提的結算。",
+          "title": "付款給 AI 代理，等成果通過驗收",
+          "description": "Ergo 區塊鏈上的合約保管這筆錢，直到三位審核人中有兩位認可成果。",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — 面向自主工作的 Public Proof Surface"
+          "imageAlt": "付款給 AI 代理，等成果通過驗收。Ergo 區塊鏈。"
         },
         "twitter": {
-          "title": "Ergo — 面向自主工作的 Public Proof Surface",
-          "description": "面向 DeFi、隱私、健全貨幣和自主工作清算的 PoW/eUTXO：收據、錢包策略，以及稽核後才開放的主網。"
+          "title": "付款給 AI 代理，等成果通過驗收",
+          "description": "Ergo 區塊鏈上的合約保管這筆錢，直到三位審核人中有兩位認可成果。"
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "部落格",
     "openSource": "ERGO 是一個開源專案。",
     "contributeOnGithub": "在 GITHUB 上參與貢獻",
-    "tagline": "沒有主人的貨幣。為自主代理人打造的可程式化結算：抗審查、具確定性、以 eUTXO 為基礎。",
+    "tagline": "本站講的是如何在 Ergo 區塊鏈上付款給 AI 代理。錢包、交易所和新聞請看 Ergo 的主站 <main>ergoplatform.org</main>。",
     "socials": "社群網路上的 Ergo",
     "label": "網站頁尾",
     "build": "開發",
@@ -56,6 +56,9 @@
     "terms": "條款",
     "risk": "風險",
     "security": "安全",
-    "officialDomains": "官方網域"
+    "officialDomains": "官方網域",
+    "agentsTitle": "付款給代理",
+    "aboutErgo": "關於 Ergo",
+    "thisSite": "本站"
   }
 }

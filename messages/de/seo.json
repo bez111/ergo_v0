@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — Public Proof Surface für autonome Arbeit",
-    "defaultDescription": "Ergo ist eine PoW/eUTXO-Blockchain für DeFi, Privatsphäre und solides Geld sowie eine öffentliche Clearing-Schicht, auf der autonome Arbeit bezahlt, belegt und abgerechnet wird.",
+    "defaultTitle": "Ergo-Blockchain: Zahlungen für KI-Agenten und offenes Geld",
+    "defaultDescription": "Bezahlen Sie KI-Agenten nur für abgenommene Arbeit und lernen Sie die Ergo-Blockchain kennen: Verträge, Wallets, Mining und Anleitungen.",
     "keywords": "autonome Arbeit Abwicklung, public proof surface, verifizierbare receipts, wallet policy, agent economy, agentic blockchain, Blockchain für KI-Agenten, ergo blockchain, Kryptowährung, DeFi, Smart Contracts, Ergo, eUTXO, Proof of Work",
     "home": {
       "meta": {
-        "title": "Ergo — Wo autonome Arbeit bezahlt, bewiesen und abgewickelt wird",
-        "description": "PoW/eUTXO-Blockchain für DeFi, Privatsphäre und solides Geld – und jetzt ein öffentlicher Ort, an dem autonome Arbeit bezahlt, belegt und abgerechnet wird.",
-        "keywords": "agentic blockchain, Blockchain für KI-Agenten, autonome KI-Zahlungen Blockchain, KI-Agentenzahlungen, ergo blockchain, dezentralisierte Finanzen, MEV-resistente Blockchain, eUTXO-Modell, zensurresistentes Geld, ASIC-resistentes Mining, Fair-Launch-Kryptowährung, programmierbares Geld, finanzielle Souveränität, Cypherpunk-Blockchain, DeFi, Datenschutz, solides Geld, ergo agent economy",
+        "title": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist | Ergo-Blockchain",
+        "description": "Das Geld liegt in einem Vertrag auf der Ergo-Blockchain. Der Agent wird bezahlt, wenn zwei von drei Prüfern das Ergebnis annehmen. Verstreicht die Frist, holen Sie es zurück.",
+        "keywords": "KI-Agenten bezahlen, Zahlungen für KI-Agenten, Treuhand für KI-Agenten, Zahlung nach Abnahme, Vertrag mit Prüfern, x402, ERC-8183, Ergo-Blockchain, ErgoScript",
         "og": {
-          "title": "Ergo — Public Proof Surface für autonome Arbeit",
-          "description": "PoW/eUTXO-Blockchain für DeFi, Privatsphäre und solides Geld, mit öffentlichen Belegen für autonome Arbeit, Wallet-Richtlinien und Abwicklung erst nach Audit.",
+          "title": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist",
+          "description": "Ein Vertrag auf der Ergo-Blockchain hält das Geld, bis zwei von drei Prüfern das Ergebnis annehmen.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Public Proof Surface für autonome Arbeit"
+          "imageAlt": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist. Ergo-Blockchain."
         },
         "twitter": {
-          "title": "Ergo — Public Proof Surface für autonome Arbeit",
-          "description": "PoW/eUTXO für DeFi, Privatsphäre, solides Geld und die Abrechnung autonomer Arbeit: Belege, Wallet-Richtlinien und Mainnet-Freigabe erst nach Audit."
+          "title": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist",
+          "description": "Ein Vertrag auf der Ergo-Blockchain hält das Geld, bis zwei von drei Prüfern das Ergebnis annehmen."
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "Blog",
     "openSource": "ERGO IST EIN OPEN-SOURCE-PROJEKT.",
     "contributeOnGithub": "AUF GITHUB MITWIRKEN",
-    "tagline": "Geld ohne Herren. Programmierbare Abrechnung für autonome Agenten: zensurresistent, deterministisch, auf eUTXO-Basis.",
+    "tagline": "Auf dieser Website geht es darum, KI-Agenten auf der Ergo-Blockchain zu bezahlen. Die Hauptseite von Ergo mit Wallets, Börsen und Neuigkeiten ist <main>ergoplatform.org</main>.",
     "socials": "Ergo in sozialen Netzwerken",
     "label": "Fußbereich der Website",
     "build": "Entwickeln",
@@ -56,6 +56,9 @@
     "terms": "Nutzungsbedingungen",
     "risk": "Risiken",
     "security": "Sicherheit",
-    "officialDomains": "Offizielle Domains"
+    "officialDomains": "Offizielle Domains",
+    "agentsTitle": "Agenten bezahlen",
+    "aboutErgo": "Über Ergo",
+    "thisSite": "Diese Website"
   }
 }

@@ -58,11 +58,10 @@ interface FooterColumn {
 }
 
 export function Footer() {
-  const portalName = useTranslations("interfaceLabels")
   const navigation = useTranslations("navigation")
+  const menu = useTranslations("navigation.menu")
   const t = useTranslations("footer")
   const common = useTranslations("common")
-  const hodlers = useTranslations("holdersPage.breadcrumbs")
   const miners = useTranslations("minersPage.breadcrumbs")
 
   const legal = [
@@ -75,52 +74,52 @@ export function Footer() {
 
   const columns: FooterColumn[] = [
     {
-      title: t("platform"),
+      title: t("agentsTitle"),
       links: [
-        { label: t("technology"), href: "/technology" },
-        { label: t("useCases"), href: "/use" },
-        { label: t("ecosystem"), href: "/ecosystem" },
-        { label: "Ergo Watch", href: "/ergo-watch" },
-        { label: t("compare"), href: "/compare" },
-        { label: t("wallets"), href: "/wallet" },
-        { label: t("infographics"), href: "/infographics" },
-      ],
-    },
-    {
-      title: t("learnTitle"),
-      links: [
-        { label: t("startHere"), href: "/start" },
-        { label: t("documentation"), href: "/docs" },
-        { label: t("glossary"), href: "/learn/glossary" },
-        { label: t("faq"), href: "/faq" },
-        { label: t("playbooks"), href: "/playbooks" },
-        { label: t("patterns"), href: "/patterns" },
-      ],
-    },
-    {
-      title: t("community"),
-      links: [
-        { label: navigation("join the community"), href: "/start/community" },
-        { label: t("blog"), href: "/blog" },
-        { label: hodlers("hodlers"), href: "/hodlers" },
-        { label: miners("miners"), href: "/miners" },
-        { label: common("developers"), href: "/developers" },
+        { label: menu("how"), href: "/agent-economy" },
+        { label: menu("quickstart"), href: "/build/quickstart" },
+        { label: menu("compare"), href: "/agent-economy/vs" },
+        { label: menu("projects"), href: "/agent-economy/projects" },
+        { label: menu("status"), href: "/agent-economy/status" },
+        { label: t("demos"), href: "/demos" },
+        { label: t("agents"), href: "/agents" },
       ],
     },
     {
       title: t("build"),
       links: [
-        { label: t("agents"), href: "/agents" },
-        { label: navigation("menu.agents"), href: "/agent-economy" },
-        { label: t("firstReceipt"), href: "/agent-economy/first-receipt" },
-        { label: t("publishService"), href: "/agents/publish" },
-        { label: t("reputation"), href: "/agents/reputation" },
-        { label: t("acceptJob"), href: "/jobs/accept" },
-        { label: t("quoteJob"), href: "/jobs/quote" },
+        { label: menu("playground"), href: "/build/playground" },
+        { label: menu("patterns"), href: "/patterns" },
+        { label: menu("tools"), href: "/build/services" },
         { label: "ErgoConnect", href: "/build/ergo-connect" },
-        { label: t("demos"), href: "/demos" },
+        { label: common("developers"), href: "/developers" },
+        { label: menu("docs"), href: "/docs" },
         { label: t("grants"), href: "/ecosystem/grants" },
-        { label: "GitHub", href: "https://github.com/ergoplatform", external: true },
+      ],
+    },
+    {
+      title: t("aboutErgo"),
+      links: [
+        { label: "ergoplatform.org", href: "https://ergoplatform.org/", external: true },
+        { label: menu("ergoDocs"), href: "https://docs.ergoplatform.com/", external: true },
+        { label: t("startHere"), href: "/start" },
+        { label: t("wallets"), href: "/wallet" },
+        { label: t("ecosystem"), href: "/ecosystem" },
+        { label: t("technology"), href: "/technology" },
+        { label: miners("miners"), href: "/miners" },
+        { label: t("glossary"), href: "/learn/glossary" },
+      ],
+    },
+    {
+      title: t("thisSite"),
+      links: [
+        { label: t("blog"), href: "/blog" },
+        { label: navigation("community"), href: "/start/community" },
+        { label: t("faq"), href: "/faq" },
+        { label: t("compare"), href: "/compare" },
+        { label: t("infographics"), href: "/infographics" },
+        { label: t("playbooks"), href: "/playbooks" },
+        { label: "Ergo Watch", href: "/ergo-watch" },
       ],
     },
   ]
@@ -172,7 +171,9 @@ export function Footer() {
               <span className="font-mono font-bold text-lg text-primary tracking-wider">ERGO</span>
             </Link>
             <p className="text-sm text-gray-300 leading-relaxed">
-              {t("tagline")}
+              {t.rich("tagline", {
+                main: (site) => <a href="https://ergoplatform.org/" className="text-orange-300 underline underline-offset-2 hover:text-orange-100">{site}</a>,
+              })}
             </p>
           </div>
 
@@ -225,7 +226,7 @@ export function Footer() {
       <div className="border-t border-primary/15 relative z-20">
         <div className="container px-4 sm:px-6 py-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-gray-400 font-mono text-center md:text-left">
-            © {new Date().getFullYear()} {portalName("publisher")}.{" "}
+            © {new Date().getFullYear()} ergoblockchain.org{" "}
             <span className="text-gray-400">·</span>{" "}
             {t("openSource")}{" "}
             <span className="text-gray-400">·</span>{" "}

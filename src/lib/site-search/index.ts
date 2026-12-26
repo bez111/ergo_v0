@@ -164,15 +164,17 @@ function comparisonPages(t: SearchTexts): SearchItem[] {
 
 /** Address, messages with the name and the description, section, and English words that mean this page. */
 const TRANSLATED_PAGES: [href: string, title: string, description: string, section: string, words: string][] = [
+  ["/agent-economy", "agentEconomy.seo.title", "agentEconomy.seo.description", "navigation.agents", "how it works agents pay escrow acceptance reviewers contract"],
+  ["/build/quickstart", "quickstartPage.seo.title", "quickstartPage.seo.description", "navigation.agents", "quickstart example code escrow test network Fleet SDK"],
   ["/start", "footer.startHere", "start.seo.description", "footer.learnTitle", "start beginner getting started"],
   ["/start/introduction", "start.introduction.seo.title", "start.introduction.seo.description", "footer.learnTitle", "introduction basics"],
   ["/start/comparison", "start.comparison.seo.title", "start.comparison.seo.description", "footer.learnTitle", "comparison blockchains"],
   ["/start/quiz", "start.quiz.seo.title", "start.quiz.seo.description", "footer.learnTitle", "quiz test"],
   ["/start/community", "navigation.community", "start.community.seo.description", "footer.community", "community Discord Telegram forum contributors"],
-  ["/miners", "navigation.menu.mining", "minersPage.seo.description", "footer.community", "miners mining GPU Autolykos pools calculator"],
+  ["/miners", "navigation.mining", "minersPage.seo.description", "footer.community", "miners mining GPU Autolykos pools calculator"],
   ["/hodlers", "holdersPage.seo.title", "holdersPage.seo.description", "footer.community", "hodlers holders HODL self-custody sound money"],
   ["/developers", "common.developers", "developersPage.seo.description", "footer.build", "developers development SDK smart contracts"],
-  ["/learn", "navigation.menu.learn", "learn.hub.seo.description", "footer.learnTitle", "learning hub tutorial education guides"],
+  ["/learn", "navigation.learn", "learn.hub.seo.description", "footer.learnTitle", "learning hub tutorial education guides"],
   ["/learn/ergoscript", "learnErgoscript.title", "learnErgoscript.description", "footer.learnTitle", "learn ErgoScript"],
   ["/learn/glossary", "navigation.glossary", "learn.glossaryPage.seo.description", "footer.learnTitle", "glossary terms dictionary"],
   ["/learn/research", "learnResearch.title", "learnResearch.description", "footer.learnTitle", "research papers whitepaper"],
@@ -201,7 +203,6 @@ const TRANSLATED_PAGES: [href: string, title: string, description: string, secti
   ["/use/gaming", "use.gaming.seo.title", "use.gaming.seo.description", "footer.useCases", "gaming games metaverse"],
   ["/use/identity", "use.identity.seo.title", "use.identity.seo.description", "footer.useCases", "identity reputation"],
   ["/build", "developerTools.build.buildOnErgo", "developerTools.build.metaDescription", "footer.build", "build developer"],
-  ["/build/quickstart", "developerTools.quickstart.agentPaymentQuickstartFirstErgoTXInUnder", "developerTools.quickstart.npmInstallFleetSdkCoreCopy30Lines", "footer.build", "quickstart first transaction Fleet SDK"],
   ["/build/playground", "developerTools.playground.ergoScriptPlayground", "developerTools.playground.compileErgoScriptInTheBrowserInspectErgoTreeOutput", "footer.build", "ErgoScript playground editor compiler"],
   ["/build/services", "developerTools.services.developerServicesErgo", "developerTools.services.aLiveDeveloperWorkbenchForErgoTestnetFaucet", "footer.build", "services API faucet testnet"],
   ["/build/ergo-connect", "developerTools.ergoConnect.ergoConnectWalletBoundaryErgo", "developerTools.ergoConnect.aTrustConnectStyleCAIPNativeWalletBoundarySpec", "footer.build", "ErgoConnect ErgoPay ErgoAuth"],
@@ -209,8 +210,8 @@ const TRANSLATED_PAGES: [href: string, title: string, description: string, secti
   ["/build/agent-payments/quickstart", "developerTools.paymentQuickstart.buildYourFirstVerifiableAgentReceiptPaidAgent", "developerTools.paymentQuickstart.aDeveloperQuickstartForEmbeddingSageAutonomousWork", "footer.build", "agent payments quickstart Sage widget"],
   ["/build/agent-payments/policy-playground", "developerTools.policy.walletAgentPolicyPlaygroundErgoAgentPayments", "developerTools.policy.anInteractivePolicyCheckPlaygroundForErgoWallet", "footer.build", "policy playground"],
   ["/build/agent-payments/wallet-agent-runner", "developerTools.walletRunner.walletAgentReferenceRunnerErgoAgentPayments", "developerTools.walletRunner.aTestnetFirstReferenceRunnerForLocalWallet", "footer.build", "runner"],
-  ["/agent-economy/proofs", "developerTools.proofs.agentEconomyProofExplorerErgo", "developerTools.proofs.aPublicProofExplorerForErgoSTestnet", "navigation.menu.agents", "proof explorer receipts evidence"],
-  ["/agents/registry", "developerTools.registry.agentServiceRegistryErgo", "developerTools.registry.bootstrapRegistryForErgoAutonomousWorkServicesCapabilities", "navigation.menu.agents", "agent service registry providers"],
+  ["/agent-economy/proofs", "developerTools.proofs.agentEconomyProofExplorerErgo", "developerTools.proofs.aPublicProofExplorerForErgoSTestnet", "navigation.agents", "proof explorer receipts evidence"],
+  ["/agents/registry", "developerTools.registry.agentServiceRegistryErgo", "developerTools.registry.bootstrapRegistryForErgoAutonomousWorkServicesCapabilities", "navigation.agents", "agent service registry providers"],
 ]
 
 function translatedPages(t: SearchTexts): SearchItem[] {
@@ -226,18 +227,18 @@ function translatedPages(t: SearchTexts): SearchItem[] {
 
 /** Pages that exist in English only. Their names come from the menus where the site translates them. */
 function englishPages(t: SearchTexts): SearchItem[] {
-  const agents = t("navigation.menu.agents")
+  const agents = t("navigation.agents")
   const pages: Omit<SearchItem, "type">[] = [
-    { title: agents, href: "/agent-economy", section: agents, excerpt: "Accord, receipts, programmable credit, demos and agent-economy metrics", tags: ["Agent Economy", "Agent Builders", "Accord", "x402", "MCP"] },
-    { title: "Start Building the Agent Economy", href: "/agent-economy/start", section: agents, excerpt: "The fastest starting point: live proof, Proof Explorer, launch kit and the mainnet gate." },
+    { title: "Ways to pay an AI agent, compared", href: "/agent-economy/vs", section: agents, excerpt: "x402, MPP, AP2, ERC-8183 and a contract on Ergo: who accepts the work and what happens when it is bad.", tags: ["Compare", "x402", "ERC-8183", "MPP", "AP2", "Stripe", "escrow"] },
+    { title: "Projects for AI agents on Ergo", href: "/agent-economy/projects", section: agents, excerpt: "Marketplaces, payments, runtimes and libraries: what each project does and how far it is.", tags: ["AgenticAiHome", "Celaut", "Accord", "MCP", "ecosystem"] },
+    { title: "What works today", href: "/agent-economy/status", section: agents, excerpt: "What you can use now, what has to happen before real money, and what is not ready.", tags: ["status", "audit", "main network"] },
     { title: t("navigation.clearing"), href: "/agent-economy/clearing", section: agents, excerpt: "How credit, work and receipts fit together in clearing.", tags: ["Clearing", "Settlement"] },
     { title: t("navigation.interop"), href: "/agent-economy/interop", section: agents, excerpt: "How agent payment protocols connect to Ergo.", tags: ["Interop", "Interoperability", "x402", "AP2", "Stripe"] },
     { title: t("footer.firstReceipt"), href: "/agent-economy/first-receipt", section: agents, excerpt: "One path for developers and agents around a settled testnet receipt.", tags: ["First receipt"] },
     { title: "Agent Economy Live Hub", href: "/agent-economy/live", section: agents, excerpt: "Sage, Accord, MCP and receipts: what works right now." },
     { title: "Agent Economy Launch Kit", href: "/agent-economy/launch-kit", section: agents, excerpt: "Schemas, endpoints and examples for the testnet agent economy." },
     { title: "Agent Economy Roadmap", href: "/agent-economy/roadmap", section: agents, excerpt: "What is live, what is next and what waits for an audit." },
-    { title: "Agent Economy Trust Gate", href: "/agent-economy/trust", section: agents, excerpt: "The public evidence and the conditions for mainnet." },
-    { title: "Agent Settlement Rails Compared", href: "/agent-economy/vs", section: agents, excerpt: "Ergo, Ethereum and Solana as settlement rails for autonomous work." },
+    { title: "Conditions for the main network", href: "/agent-economy/trust", section: agents, excerpt: "The public evidence and what is still missing for real money." },
     { title: "Sage Widget", href: "/agent-economy/sage-widget", section: agents, excerpt: "Embed paid Sage answers on another site.", tags: ["Embed", "Chat"] },
     { title: "Wallet-Agent Safety Spec", href: "/agent-economy/wallet-agent", section: agents, excerpt: "Limits and approvals for agents that work with a wallet." },
     { title: t("footer.agents"), href: "/agents", section: agents, excerpt: "Discover Ergo endpoints and manifests for autonomous agents.", tags: ["Agents", "Agent discovery", "llms.txt"] },

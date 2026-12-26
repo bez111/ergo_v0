@@ -24,9 +24,9 @@ test('reviewed bundle merges by locale and file and a repeat import changes noth
   fs.cpSync(path.join(__dirname, '../../messages'), catalog, { recursive: true });
   const bundle = path.join(scratch, 'bundle');
   const files = {
-    'pt_BR/en.json': { hero: { portal: { headline: 'legacy', intro: 'legacy intro' } }, questionsData: { dummy: 'ambiguous' } },
-    'pt_BR/home.json': { hero: { portal: { headline: 'reviewed headline' } } },
-    'en/home.json': { hero: { portal: { headline: 'do not change source' } } },
+    'pt_BR/en.json': { agentHome: { hero: { text: 'legacy', try: 'legacy button' } }, questionsData: { dummy: 'ambiguous' } },
+    'pt_BR/home.json': { agentHome: { hero: { text: 'reviewed text' } } },
+    'en/home.json': { agentHome: { hero: { text: 'do not change source' } } },
   };
   for (const [name, value] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(bundle, name)), { recursive: true });
@@ -37,8 +37,8 @@ test('reviewed bundle merges by locale and file and a repeat import changes noth
   const english = fs.readFileSync(path.join(catalog, 'en/home.json'), 'utf8');
   assert.deepEqual(importBundle(zip, catalog), [path.join('pt-br', 'home.json')]);
   const updated = JSON.parse(fs.readFileSync(path.join(catalog, 'pt-br/home.json')));
-  assert.equal(updated.hero.portal.headline, 'reviewed headline');
-  assert.equal(updated.hero.portal.intro, 'legacy intro');
+  assert.equal(updated.agentHome.hero.text, 'reviewed text');
+  assert.equal(updated.agentHome.hero.try, 'legacy button');
   assert.equal(fs.readFileSync(path.join(catalog, 'en/home.json'), 'utf8'), english);
   assert.deepEqual(importBundle(zip, catalog), []);
 });

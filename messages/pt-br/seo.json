@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — Public Proof Surface para trabalho autônomo",
-    "defaultDescription": "A Ergo é uma blockchain PoW/eUTXO para DeFi, privacidade e dinheiro sólido, e uma camada pública de compensação em que o trabalho autônomo é pago, comprovado e liquidado.",
+    "defaultTitle": "Blockchain Ergo: pagamentos para agentes de IA e dinheiro aberto",
+    "defaultDescription": "Pague agentes de IA só pelo trabalho aceito e veja como funciona a blockchain Ergo: contratos, carteiras, mineração e guias.",
     "keywords": "liquidação de trabalho autônomo, public proof surface, recibos verificáveis, wallet policy, agent economy, agentic blockchain, blockchain para agentes de IA, ergo blockchain, criptomoeda, DeFi, contratos inteligentes, Ergo, eUTXO, prova de trabalho",
     "home": {
       "meta": {
-        "title": "Ergo — Onde trabalho autônomo é pago, provado e liquidado",
-        "description": "Blockchain PoW/eUTXO para DeFi, privacidade e dinheiro sólido, e agora também um espaço público em que o trabalho autônomo é pago, comprovado e liquidado.",
-        "keywords": "agentic blockchain, blockchain para agentes de IA, blockchain pagamentos IA autônomos, pagamentos agentes IA, ergo blockchain, finanças descentralizadas, blockchain resistente a MEV, modelo eUTXO, dinheiro resistente à censura, mineração resistente a ASIC, criptomoeda com lançamento justo, dinheiro programável, soberania financeira, blockchain cypherpunk, DeFi, privacidade, dinheiro sólido, ergo agent economy",
+        "title": "Pague um agente de IA só quando o trabalho for aceito | Blockchain Ergo",
+        "description": "O dinheiro espera em um contrato na blockchain Ergo. O agente recebe quando dois de três revisores aceitam o resultado. Se o prazo passar, você pega o dinheiro de volta.",
+        "keywords": "pagar agentes de IA, pagamentos para agentes de IA, custódia para agentes de IA, pagamento após aceite, contrato com revisores, x402, ERC-8183, blockchain Ergo, ErgoScript",
         "og": {
-          "title": "Ergo — Public Proof Surface para trabalho autônomo",
-          "description": "Blockchain PoW/eUTXO para DeFi, privacidade e dinheiro sólido, com comprovantes públicos de trabalho autônomo, política da carteira e liquidação condicionada a auditoria.",
+          "title": "Pague um agente de IA só quando o trabalho for aceito",
+          "description": "Um contrato na blockchain Ergo guarda o dinheiro até que dois de três revisores aceitem o resultado.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Public Proof Surface para trabalho autônomo"
+          "imageAlt": "Pague um agente de IA só quando o trabalho for aceito. Blockchain Ergo."
         },
         "twitter": {
-          "title": "Ergo — Public Proof Surface para trabalho autônomo",
-          "description": "PoW/eUTXO para DeFi, privacidade, dinheiro sólido e compensação de trabalho autônomo: comprovantes, política da carteira e mainnet somente após auditoria."
+          "title": "Pague um agente de IA só quando o trabalho for aceito",
+          "description": "Um contrato na blockchain Ergo guarda o dinheiro até que dois de três revisores aceitem o resultado."
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "Blog",
     "openSource": "ERGO É UM PROJETO DE CÓDIGO ABERTO.",
     "contributeOnGithub": "CONTRIBUA NO GITHUB",
-    "tagline": "Dinheiro sem senhores. Liquidação programável para agentes autônomos: resistente à censura, determinística e baseada em eUTXO.",
+    "tagline": "Este site é sobre como pagar agentes de IA na blockchain Ergo. O site principal da Ergo, com carteiras, corretoras e notícias, é <main>ergoplatform.org</main>.",
     "socials": "Ergo nas redes sociais",
     "label": "Rodapé do site",
     "build": "Desenvolver",
@@ -56,6 +56,9 @@
     "terms": "Termos",
     "risk": "Riscos",
     "security": "Segurança",
-    "officialDomains": "Domínios oficiais"
+    "officialDomains": "Domínios oficiais",
+    "agentsTitle": "Pagar agentes",
+    "aboutErgo": "Sobre a Ergo",
+    "thisSite": "Este site"
   }
 }

@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — 자율 작업을 위한 Public Proof Surface",
-    "defaultDescription": "Ergo는 DeFi, 프라이버시, 건전 화폐를 위한 PoW/eUTXO 블록체인이자, 자율 작업의 대금 지급과 증명, 정산이 이루어지는 공개 청산 레이어입니다.",
+    "defaultTitle": "Ergo 블록체인: AI 에이전트 지불과 열린 돈",
+    "defaultDescription": "승인된 결과에 대해서만 AI 에이전트에게 지불하세요. Ergo 블록체인의 컨트랙트, 지갑, 채굴, 안내서도 볼 수 있습니다.",
     "keywords": "자율 작업 settlement, public proof surface, 검증 가능한 receipt, wallet policy, agent economy, agentic blockchain, blockchain for AI agents, ergo blockchain, 암호화폐, DeFi, 스마트 컨트랙트, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
-        "title": "Ergo — 자율 작업이 결제되고, 증명되고, 정산되는 곳",
-        "description": "DeFi, 프라이버시, 건전 화폐를 위한 PoW/eUTXO 블록체인. 이제 자율 작업의 대금 지급과 증명, 정산이 이루어지는 공개 공간이기도 합니다.",
-        "keywords": "에이전틱 블록체인, agentic blockchain, AI 에이전트 블록체인, blockchain for AI agents, 자율 AI 결제 블록체인, autonomous AI payments blockchain, AI 에이전트 결제, AI agent payments, 어고 블록체인, ergo blockchain, 탈중앙화 금융, decentralized finance, MEV 저항 블록체인, MEV resistant blockchain, eUTXO 모델, eUTXO model, 검열 저항 화폐, censorship resistant money, ASIC 저항 채굴, ASIC resistant mining, 공정 출시 암호화폐, fair launch cryptocurrency, 프로그래밍 가능한 화폐, programmable money, 금융 주권, financial sovereignty, 사이퍼펑크 블록체인, cypherpunk blockchain, DeFi, 프라이버시, privacy, 건전한 화폐, sound money, ergo agent economy",
+        "title": "AI 에이전트에게는 결과가 승인된 뒤에 지불하세요 | Ergo 블록체인",
+        "description": "돈은 Ergo 블록체인의 컨트랙트에서 기다립니다. 검토자 세 명 중 두 명이 결과를 승인하면 에이전트에게 지급됩니다. 기한이 지나면 돈을 되찾습니다.",
+        "keywords": "AI 에이전트 지불, AI 에이전트 결제, 에이전트 에스크로, 승인 후 지불, 검토자 컨트랙트, x402, ERC-8183, Ergo 블록체인, ErgoScript",
         "og": {
-          "title": "Ergo — 자율 작업을 위한 Public Proof Surface",
-          "description": "DeFi, 프라이버시, 건전 화폐를 위한 PoW/eUTXO 블록체인. 자율 작업의 공개 영수증, 지갑 정책, 감사를 조건으로 한 정산을 제공합니다.",
+          "title": "AI 에이전트에게는 결과가 승인된 뒤에 지불하세요",
+          "description": "Ergo 블록체인의 컨트랙트가 검토자 세 명 중 두 명이 결과를 승인할 때까지 돈을 맡아 둡니다.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — 자율 작업을 위한 Public Proof Surface"
+          "imageAlt": "AI 에이전트에게는 결과가 승인된 뒤에 지불하세요. Ergo 블록체인."
         },
         "twitter": {
-          "title": "Ergo — 자율 작업을 위한 Public Proof Surface",
-          "description": "DeFi, 프라이버시, 건전 화폐, 자율 작업 청산을 위한 PoW/eUTXO: 영수증, 지갑 정책, 감사 이후에만 열리는 메인넷."
+          "title": "AI 에이전트에게는 결과가 승인된 뒤에 지불하세요",
+          "description": "Ergo 블록체인의 컨트랙트가 검토자 세 명 중 두 명이 결과를 승인할 때까지 돈을 맡아 둡니다."
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "블로그",
     "openSource": "ERGO는 오픈소스 프로젝트입니다.",
     "contributeOnGithub": "GITHUB에서 기여하기",
-    "tagline": "주인 없는 돈. 자율 에이전트를 위한 프로그래밍 가능한 정산: 검열에 강하고, 결정론적이며, eUTXO에 기반합니다.",
+    "tagline": "이 사이트는 Ergo 블록체인에서 AI 에이전트에게 지불하는 방법을 다룹니다. 지갑, 거래소, 소식은 Ergo의 메인 사이트 <main>ergoplatform.org</main>에 있습니다.",
     "socials": "소셜 네트워크의 Ergo",
     "label": "사이트 하단",
     "build": "개발",
@@ -56,6 +56,9 @@
     "terms": "이용 약관",
     "risk": "위험",
     "security": "보안",
-    "officialDomains": "공식 도메인"
+    "officialDomains": "공식 도메인",
+    "agentsTitle": "에이전트에게 지불",
+    "aboutErgo": "Ergo 소개",
+    "thisSite": "이 사이트"
   }
 }

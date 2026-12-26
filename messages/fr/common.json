@@ -59,25 +59,25 @@
   },
   "navigation": {
     "menu": {
-      "start": "Premiers pas",
-      "explore": "Découvrir Ergo",
-      "developers": "Développeurs",
+      "how": "Comment ça marche",
+      "build": "Développer",
+      "quickstart": "Démarrage rapide",
+      "playground": "Atelier de contrats",
+      "patterns": "Exemples de contrats",
+      "tools": "Bibliothèques et services",
       "docs": "Documentation",
-      "ecosystem": "Applications et écosystème",
-      "technology": "Fonctionnement d’Ergo",
-      "learn": "Ressources pédagogiques",
-      "mining": "Minage",
+      "compare": "Comparaison",
+      "projects": "Projets",
+      "status": "État",
+      "more": "Plus",
       "blog": "Blog",
-      "use": "Utiliser ERG",
-      "developerHub": "Guides de développement",
-      "playground": "Bac à sable ErgoScript",
-      "tools": "API et outils",
-      "agents": "Économie des agents",
-      "proofs": "Preuves du réseau de test",
+      "guides": "Découvrir Ergo",
+      "mainSite": "Site principal d’Ergo",
+      "ergoDocs": "Documentation d’Ergo",
       "navLabel": "Navigation principale",
       "toggle": "Ouvrir le menu",
       "close": "Fermer le menu",
-      "home": "Accueil d’Ergo"
+      "home": "Accueil Ergo"
     },
     "ecosystem": "Écosystème",
     "technology": "Technologie",
@@ -97,7 +97,11 @@
     "ecosystem map": "Carte de l'écosystème",
     "ecosystem grants & funding": "Subventions et financement de l'écosystème",
     "clearing": "Clearing",
-    "interop": "Interop"
+    "interop": "Interop",
+    "agents": "Économie des agents",
+    "mining": "Minage",
+    "learn": "Ressources pédagogiques",
+    "getCode": "Voir le code"
   },
   "language": {
     "switchLanguage": "Changer de langue"

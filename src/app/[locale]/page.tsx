@@ -1,27 +1,23 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { AgentEconomySection } from "@/components/home/agent-economy-section";
-import { AutonomousClearingSection } from "@/components/home/autonomous-clearing-section";
+import { AgentHero } from "@/components/home/agent-hero";
+import { AgentProjects, HowItWorks, PaymentComparison, StatusToday, UseCases, WhyErgoBlockchain } from "@/components/home/agent-sections";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
 import { BlogSectionHome } from "@/components/home/blog-section-home";
-import { BuildForScale } from "@/components/home/build-for-scale";
 import { FAQSimple } from "@/components/home/faq-simple";
 import { FinalCTASimple } from "@/components/home/final-cta-simple";
-import { HeroFinal } from "@/components/home/hero-final";
-import { JoinCommunity } from "@/components/home/join-community";
-import { LatestReceiptSection } from "@/components/home/latest-receipt-section";
-import { LiveNetworkStats } from "@/components/home/live-network-stats";
-import { MadeForMassAdoption } from "@/components/home/made-for-mass-adoption";
-import { PoweredByErgo } from "@/components/home/powered-by-ergo";
-import { WhyErgo } from "@/components/home/why-ergo-new";
 import { ClientMessages } from "@/components/i18n/client-messages";
-import { ERGProductSchema } from "@/components/seo/erg-product-schema";
+import { JobDemo } from "@/components/job-demo/job-demo";
 import { siteConfig } from '@/config/site-config';
 import { getAlternates, getOgLocale } from "@/lib/seo/metadata";
 import { getAllBlogPostsWithUploaded } from './blog/_lib/uploaded-posts';
 
 // New articles from the blog CMS appear within five minutes.
 export const revalidate = 300;
+
+/** Articles that explain why and how agents are paid. New articles about agents take their places. */
+const EVERGREEN = ["agents-cant-use-stripe", "ergoscript-acceptance-predicates", "build-agent-pays-for-api"];
+const NEW_SINCE = "2026-12-01";
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -65,31 +61,29 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
-  const homeBlogPosts = await getAllBlogPostsWithUploaded();
+  const articles = await getAllBlogPostsWithUploaded();
+  const posts = [
+    ...articles.filter((post) => post.date >= NEW_SINCE && post.tags?.some((tag) => /agent/i.test(tag))),
+    ...EVERGREEN.flatMap((slug) => articles.find((post) => post.slug === slug) ?? []),
+  ].slice(0, 3);
 
   return (
-    <>
-      <ERGProductSchema />
-
-      <ClientMessages locale={locale} pick={["hero"]}>
-        <div className="min-h-screen bg-black text-white relative overflow-hidden">
-          <BackgroundWrapper>
-            <HeroFinal />
-            <LatestReceiptSection />
-            <AutonomousClearingSection />
-            <AgentEconomySection />
-            <WhyErgo />
-            <LiveNetworkStats />
-            <BuildForScale />
-            <MadeForMassAdoption />
-            <PoweredByErgo />
-            <BlogSectionHome posts={homeBlogPosts} />
-            <JoinCommunity />
-            <FAQSimple />
-            <FinalCTASimple />
-          </BackgroundWrapper>
-        </div>
-      </ClientMessages>
-    </>
+    <div className="bg-black text-white">
+      <BackgroundWrapper>
+        <AgentHero />
+        <ClientMessages locale={locale} pick={["jobDemo"]}>
+          <JobDemo />
+        </ClientMessages>
+        <HowItWorks />
+        <UseCases />
+        <WhyErgoBlockchain />
+        <PaymentComparison />
+        <StatusToday />
+        <AgentProjects />
+        <BlogSectionHome posts={posts} />
+        <FAQSimple />
+        <FinalCTASimple />
+      </BackgroundWrapper>
+    </div>
   );
 }

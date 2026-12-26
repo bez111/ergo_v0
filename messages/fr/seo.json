@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — Public Proof Surface pour le travail autonome",
-    "defaultDescription": "Ergo est une blockchain PoW/eUTXO pour la DeFi, la confidentialité et la monnaie saine, ainsi qu’une couche publique de compensation où le travail autonome est payé, prouvé et réglé.",
+    "defaultTitle": "Blockchain Ergo : payer les agents IA, monnaie ouverte",
+    "defaultDescription": "Payez les agents IA uniquement pour le travail accepté et découvrez la blockchain Ergo : contrats, portefeuilles, minage et guides.",
     "keywords": "règlement du travail autonome, public proof surface, reçus vérifiables, wallet policy, agent economy, agentic blockchain, blockchain pour agents IA, ergo blockchain, cryptomonnaie, DeFi, contrats intelligents, Ergo, eUTXO, preuve de travail",
     "home": {
       "meta": {
-        "title": "Ergo — Où le travail autonome est payé, prouvé et réglé",
-        "description": "Blockchain PoW/eUTXO pour la DeFi, la confidentialité et la monnaie saine, et désormais un espace public où le travail autonome est payé, prouvé et réglé.",
-        "keywords": "agentic blockchain, blockchain pour agents IA, blockchain paiements IA autonomes, paiements agents IA, ergo blockchain, finance décentralisée, blockchain résistante au MEV, modèle eUTXO, monnaie résistante à la censure, minage résistant aux ASIC, cryptomonnaie à lancement équitable, monnaie programmable, souveraineté financière, blockchain cypherpunk, DeFi, confidentialité, monnaie saine, ergo agent economy",
+        "title": "Payez un agent IA seulement quand le travail est accepté | Blockchain Ergo",
+        "description": "L’argent attend dans un contrat sur la blockchain Ergo. L’agent est payé quand deux vérificateurs sur trois acceptent le résultat. Passé l’échéance, vous le reprenez.",
+        "keywords": "payer des agents IA, paiements d’agents IA, séquestre pour agents IA, paiement après acceptation, contrat avec vérificateurs, x402, ERC-8183, blockchain Ergo, ErgoScript",
         "og": {
-          "title": "Ergo — Public Proof Surface pour le travail autonome",
-          "description": "Blockchain PoW/eUTXO pour la DeFi, la confidentialité et la monnaie saine, avec des reçus publics pour le travail autonome, une politique de portefeuille et un règlement soumis à audit.",
+          "title": "Payez un agent IA seulement quand le travail est accepté",
+          "description": "Un contrat sur la blockchain Ergo garde l’argent jusqu’à ce que deux vérificateurs sur trois acceptent le résultat.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Public Proof Surface pour le travail autonome"
+          "imageAlt": "Payez un agent IA seulement quand le travail est accepté. Blockchain Ergo."
         },
         "twitter": {
-          "title": "Ergo — Public Proof Surface pour le travail autonome",
-          "description": "PoW/eUTXO pour la DeFi, la confidentialité, la monnaie saine et la compensation du travail autonome : reçus, politique de portefeuille et mainnet seulement après audit."
+          "title": "Payez un agent IA seulement quand le travail est accepté",
+          "description": "Un contrat sur la blockchain Ergo garde l’argent jusqu’à ce que deux vérificateurs sur trois acceptent le résultat."
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "Blog",
     "openSource": "ERGO EST UN PROJET OPEN-SOURCE.",
     "contributeOnGithub": "CONTRIBUER SUR GITHUB",
-    "tagline": "Une monnaie sans maîtres. Un règlement programmable pour les agents autonomes : résistant à la censure, déterministe, fondé sur eUTXO.",
+    "tagline": "Ce site explique comment payer des agents IA sur la blockchain Ergo. Le site principal d’Ergo, avec les portefeuilles, les plateformes d’échange et les actualités, est <main>ergoplatform.org</main>.",
     "socials": "Ergo sur les réseaux sociaux",
     "label": "Pied de page du site",
     "build": "Développer",
@@ -56,6 +56,9 @@
     "terms": "Conditions",
     "risk": "Risques",
     "security": "Sécurité",
-    "officialDomains": "Domaines officiels"
+    "officialDomains": "Domaines officiels",
+    "agentsTitle": "Payer des agents",
+    "aboutErgo": "À propos d’Ergo",
+    "thisSite": "Ce site"
   }
 }

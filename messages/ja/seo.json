@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — 自律的な仕事のための Public Proof Surface",
-    "defaultDescription": "Ergo は、DeFi・プライバシー・健全な通貨のための PoW/eUTXO ブロックチェーンであり、自律的な仕事の支払い・証明・決済を行う公開クリアリング層です。",
+    "defaultTitle": "Ergoブロックチェーン：AIエージェントへの支払いと開かれたお金",
+    "defaultDescription": "AIエージェントには、承認された成果にだけ支払う。Ergoブロックチェーンの仕組み、コントラクト、ウォレット、マイニングの案内もあります。",
     "keywords": "自律的な仕事の清算, public proof surface, 検証可能なreceipt, wallet policy, agent economy, agentic blockchain, blockchain for AI agents, ergo blockchain, 暗号通貨, DeFi, スマートコントラクト, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
-        "title": "Ergo — 自律的な仕事が支払われ、証明され、清算される場所",
-        "description": "DeFi・プライバシー・健全な通貨のための PoW/eUTXO ブロックチェーン。自律的な仕事の支払い・証明・決済を公開の場で行えます。",
-        "keywords": "agentic blockchain, エージェンティックブロックチェーン, blockchain for AI agents, AIエージェントブロックチェーン, autonomous AI payments blockchain, 自律型AI決済, AI agent payments, AIエージェント決済, ergo blockchain, Ergoブロックチェーン, decentralized finance, 分散型金融, MEV resistant blockchain, MEV耐性ブロックチェーン, eUTXO model, eUTXOモデル, censorship resistant money, 検閲耐性通貨, ASIC resistant mining, ASIC耐性マイニング, fair launch cryptocurrency, フェアローンチ暗号通貨, programmable money, プログラマブルマネー, financial sovereignty, 金融主権, cypherpunk blockchain, サイファーパンクブロックチェーン, DeFi, privacy, プライバシー, sound money, 健全な通貨, ergo agent economy, Ergoエージェントエコノミー",
+        "title": "AIエージェントへの支払いは、成果が承認されてから | Ergoブロックチェーン",
+        "description": "お金はErgoブロックチェーン上のコントラクトで待っています。審査員3人のうち2人が成果を認めると、エージェントに支払われます。期限が過ぎれば、あなたに戻ります。",
+        "keywords": "AIエージェントへの支払い, AIエージェント決済, エージェント向けエスクロー, 承認後の支払い, 審査員つきコントラクト, x402, ERC-8183, Ergoブロックチェーン, ErgoScript",
         "og": {
-          "title": "Ergo — 自律的な仕事のための Public Proof Surface",
-          "description": "DeFi・プライバシー・健全な通貨のための PoW/eUTXO ブロックチェーン。自律的な仕事の公開領収証、ウォレットポリシー、監査を条件とする決済。",
+          "title": "AIエージェントへの支払いは、成果が承認されてから",
+          "description": "Ergoブロックチェーン上のコントラクトが、審査員3人のうち2人が成果を認めるまでお金を預かります。",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — 自律的な仕事のための Public Proof Surface"
+          "imageAlt": "AIエージェントへの支払いは、成果が承認されてから。Ergoブロックチェーン。"
         },
         "twitter": {
-          "title": "Ergo — 自律的な仕事のための Public Proof Surface",
-          "description": "DeFi、プライバシー、健全な通貨、自律的な仕事の清算のための PoW/eUTXO：領収証、ウォレットポリシー、メインネットは監査後のみ。"
+          "title": "AIエージェントへの支払いは、成果が承認されてから",
+          "description": "Ergoブロックチェーン上のコントラクトが、審査員3人のうち2人が成果を認めるまでお金を預かります。"
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "ブログ",
     "openSource": "ERGOはオープンソースプロジェクトです。",
     "contributeOnGithub": "GITHUBでコントリビュート",
-    "tagline": "支配者のいないお金。自律エージェントのためのプログラム可能な決済。検閲に強く、決定論的で、eUTXOに基づいています。",
+    "tagline": "このサイトは、Ergoブロックチェーンを使ったAIエージェントへの支払いを扱っています。ウォレット、取引所、ニュースは、Ergoのメインサイト<main>ergoplatform.org</main>にあります。",
     "socials": "SNSのErgo",
     "label": "サイトのフッター",
     "build": "開発",
@@ -56,6 +56,9 @@
     "terms": "利用条件",
     "risk": "リスク",
     "security": "セキュリティ",
-    "officialDomains": "公式ドメイン"
+    "officialDomains": "公式ドメイン",
+    "agentsTitle": "エージェントへの支払い",
+    "aboutErgo": "Ergoについて",
+    "thisSite": "このサイト"
   }
 }

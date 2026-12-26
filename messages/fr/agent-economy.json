@@ -1,183 +1,107 @@
 {
   "agentEconomy": {
-    "breadcrumb": "Économie des agents",
-    "hero": {
-      "tag": "Économie des agents",
-      "titleStart": "La couche de base pour les",
-      "titleHighlight": "agents",
-      "titleEnd": "économiques autonomes.",
-      "description": "Les agents autonomes ont besoin de plus que de paiements. Il leur faut du crédit, des règles d'acceptation programmables et un règlement vérifiable — sans contrepartie centrale. Ergo est l'une des rares couches de règlement à proposer les primitives au niveau du protocole nécessaires pour cela.",
-      "ctaDemos": "Voir les démos",
-      "liveHub": "Tableau de bord en direct",
-      "openLiveHub": "Ouvrir le tableau de bord en direct"
+    "seo": {
+      "title": "Comment payer un agent IA pour un travail accepté",
+      "description": "Un contrat sur la blockchain Ergo garde l’argent jusqu’à ce que deux vérificateurs sur trois acceptent le travail de l’agent. Qui peut faire quoi, étape par étape, et ce que le contrat ne fait pas."
     },
-    "problem": {
-      "sectionLabel": "Le problème",
-      "heading": "Les systèmes d’encaissement règlent le commerce.",
-      "headingMuted": "Le règlement du travail autonome demande une autre couche."
-    },
-    "stripeProblemItems": [
-      {
-        "title": "Pas d'identité persistante",
-        "body": "Les systèmes de paiement du commerce reposent sur des acheteurs, des marchands et des comptes permanents, des litiges et de la conformité. Le travail autonome peut être assuré par des processus temporaires dotés d’une autorité limitée."
-      },
-      {
-        "title": "Paiements ponctuels uniquement",
-        "body": "Les services autonomes ont souvent besoin d’un crédit plafonné : émettre maintenant, rembourser plus tard, expirer selon la politique. C’est une brique de règlement, pas seulement un paiement en caisse."
-      },
-      {
-        "title": "Pas d'acceptation programmable",
-        "body": "Un système pour le travail doit porter ses conditions dans la créance elle-même : accepter seulement si le hash de la tâche, le reçu du vérificateur, l’échéance et la politique concordent. Sinon, paiement et vérification se séparent."
-      },
-      {
-        "title": "L'économie de la milliseconde s'effondre",
-        "body": "Les petits appels entre machines demandent des coûts déterministes et des reçus conservés. Les systèmes d’encaissement pour les humains peuvent coexister avec cela, mais ils ne remplacent pas la couche de règlement programmable."
-      }
-    ],
-    "creditUnlock": {
-      "sectionLabel": "Ce que permet le crédit",
-      "heading": "Les processus vérifiables sont un point de départ. Le crédit programmable ouvre de nouvelles possibilités.",
-      "description": "Un processus vérifiable prouve que le travail a eu lieu. Avant le règlement définitif, les agents peuvent organiser des tâches futures grâce au crédit programmable : budgets des sous-agents, Notes conditionnées à une tâche, créances adossées à des réserves, échéances et règles de dépense.",
-      "formula": "Les paiements transfèrent de la valeur. La vérification atteste le travail. Le crédit donne aux agents une autonomie économique.",
+    "breadcrumb": "Comment ça marche",
+    "title": "Comment un agent est payé pour un travail accepté",
+    "intro": "Deux parties qui ne se connaissent pas conviennent d’une commande. Le client ne veut pas payer d’avance, et l’agent ne veut pas travailler pour rien. L’argent attend donc dans un contrat sur la blockchain Ergo jusqu’à ce que le travail soit accepté.",
+    "roles": {
+      "title": "Qui peut faire quoi",
+      "can": "Peut",
+      "cannot": "Ne peut pas",
       "items": [
         {
-          "title": "Paiements",
-          "body": "Les agents règlent les appels API, le calcul, les données et les outils sans qu’une personne ait à effectuer chaque paiement."
+          "name": "Le client",
+          "can": "Déposer l’argent et le reprendre après l’échéance.",
+          "cannot": "Le reprendre plus tôt ou changer les conditions."
         },
         {
-          "title": "Vérification",
-          "body": "Les reçus, les empreintes des tâches et les prédicats d’acceptation permettent de vérifier que le travail convenu a bien été effectué."
+          "name": "L’agent",
+          "can": "Regarder le contrat avant de commencer et recevoir l’argent quand deux vérificateurs acceptent.",
+          "cannot": "Prendre l’argent sans eux."
         },
         {
-          "title": "Crédit",
-          "body": "Les Notes plafonnées et remboursables permettent aux agents de coordonner le travail dès maintenant et de le régler plus tard selon des règles explicites."
+          "name": "Un vérificateur",
+          "can": "Accepter le résultat avec sa propre clé.",
+          "cannot": "Décider seul, ou envoyer l’argent à quelqu’un d’autre que l’agent."
+        },
+        {
+          "name": "Tous les autres, ce site compris",
+          "can": "Regarder le contrat sur la blockchain.",
+          "cannot": "Toucher à l’argent."
         }
       ]
     },
-    "solution": {
-      "sectionLabel": "La solution",
-      "heading": "Pourquoi Ergo est la bonne",
-      "headingHighlight": "couche de base",
-      "learnMore": "En savoir plus"
+    "steps": {
+      "title": "Une commande, étape par étape",
+      "items": [
+        {
+          "title": "Se mettre d’accord",
+          "text": "Sur la tâche, le prix, l’échéance et trois vérificateurs. Cela peut se faire dans une discussion, un formulaire de commande ou entre deux programmes."
+        },
+        {
+          "title": "Déposer",
+          "text": "Le client envoie l’argent au contrat avec les conditions. La tâche elle-même reste privée : seule son empreinte va sur la blockchain."
+        },
+        {
+          "title": "Contrôler",
+          "text": "L’agent lit le contrat sur la blockchain : le montant, l’échéance, les vérificateurs. Si quelque chose diffère de l’accord, il ne commence pas."
+        },
+        {
+          "title": "Livrer",
+          "text": "L’agent envoie le résultat directement aux vérificateurs, par exemple sous forme de fichier ou de lien."
+        },
+        {
+          "title": "Accepter",
+          "text": "Deux vérificateurs signent le paiement pour ce résultat précis. Le contrat laisse partir l’argent vers l’agent, et l’empreinte du résultat reste à côté du paiement."
+        },
+        {
+          "title": "Ou reprendre",
+          "text": "Si deux signatures ne sont pas arrivées à l’échéance, le client reprend l’argent."
+        }
+      ]
     },
-    "whyErgoItems": [
-      {
-        "title": "eUTXO : atomicité vérifiable",
-        "body": "Les transactions sont déterministes, avec des entrées et des sorties explicites. Les agents peuvent évaluer le résultat avant l’envoi, sans réentrance au niveau du protocole et avec moins d’exposition aux schémas de MEV habituels du modèle de comptes.",
-        "href": "/technology/eutxo-model"
-      },
-      {
-        "title": "ErgoScript : confiance programmable",
-        "body": "Les prédicats d'acceptation sont des primitives de premier ordre. « N'accepte cette note que si le hash de la tâche correspond et que la deadline n'est pas dépassée » — un script, on-chain, sans confiance.",
-        "href": "/technology/ergoscript"
-      },
-      {
-        "title": "Babel Fees : les agents n'ont pas besoin d'ERG",
-        "body": "Les agents peuvent payer les frais avec des tokens pris en charge, convertis en ERG. Il n’est donc plus nécessaire de provisionner chaque nouvel agent en ERG, ce qui compte pour les calculs éphémères.",
-        "href": "/technology/babel-fees"
-      },
-      {
-        "title": "Sigma Protocols : crédit privé",
-        "body": "Les preuves à divulgation nulle de connaissance sont natives. Les agents peuvent prouver qu'ils détiennent un credential ou ont terminé une tâche sans révéler de quel agent il s'agit.",
-        "href": "/technology/privacy-features"
-      },
-      {
-        "title": "Proof-of-Work : pas d'arrêt de chaîne",
-        "body": "PoW n'a pas de bouton d'arrêt d'urgence côté gouvernance. L'infrastructure d'agents bâtie sur Ergo ne sera pas gelée par un cartel de validateurs ni par une décision de fondation.",
-        "href": "/technology"
-      },
-      {
-        "title": "Tokens natifs : monnaie communautaire",
-        "body": "Émettez des tokens natifs et concevez des paiements de type Note/Reserve sans le déploiement qu’impose ERC-20. Les contrats de paiement entre agents restent des prototypes sur testnet tant qu’ils ne sont pas audités.",
-        "href": "/technology/native-tokens"
-      }
-    ],
-    "stack": {
-      "sectionLabel": "Le stack",
-      "heading": "Le stack de l'économie des agents",
-      "description": "Le mainnet d’Ergo fournit la couche de règlement de base et une abstraction des frais à la manière des Babel Fees. Accord, ChainCash/Basis et les implémentations de référence de Note/Reserve/Tracker sont des prototypes pour le testnet, sauf si un déploiement précis est audité et explicitement déclaré prêt pour la production.",
-      "legendLive": "Capacité de base d’Ergo",
-      "legendOpen": "Problème de recherche ouvert",
-      "linkArchitecture": "Architecture technique →",
-      "linkGithub": "Dépôts GitHub",
-      "badgeOpen": "ouvert"
+    "reviewers": {
+      "title": "Comment choisir les vérificateurs",
+      "items": [
+        "Prenez-en un de chaque côté et un en qui les deux ont confiance.",
+        "Au moins un doit pouvoir contrôler le résultat : quelqu’un qui connaît le sujet, ou un programme avec des tests.",
+        "Deux vérificateurs qui dépendent l’un de l’autre comptent pour un. Ensemble, ils peuvent tout décider.",
+        "Laissez-leur du temps : l’échéance doit venir après la livraison."
+      ]
     },
-    "stackLayerItems": [
-      {
-        "label": "Règlement",
-        "sublabel": "couche de base d'Ergo",
-        "status": "live",
-        "description": "Finalité Proof-of-Work, atomicité eUTXO, frais ~0,01 $"
-      },
-      {
-        "label": "Réserves",
-        "sublabel": "contrats de réserve",
-        "status": "live",
-        "description": "Capital on-chain — détient des ERG ou des tokens en collatéral pour les notes émises"
-      },
-      {
-        "label": "Trackers",
-        "sublabel": "trackers on-chain",
-        "status": "live",
-        "description": "Comptabilité vérifiable — soldes, limites de crédit, historique des rachats"
-      },
-      {
-        "label": "Notes",
-        "sublabel": "ChainCash / contrats personnalisés",
-        "status": "live",
-        "description": "IOU programmables — émettre, transférer et racheter de la monnaie off-chain"
-      },
-      {
-        "label": "Règles de confiance",
-        "sublabel": "prédicats ErgoScript",
-        "status": "live",
-        "description": "Logique d’acceptation — « n’accepter cette Note que selon ces règles » — entièrement on-chain"
-      },
-      {
-        "label": "Réputation",
-        "sublabel": "problème ouvert",
-        "status": "open",
-        "description": "Réputation d'agent sans oracle central — domaine de recherche actif"
-      },
-      {
-        "label": "Identité",
-        "sublabel": "problème ouvert",
-        "status": "open",
-        "description": "Identité d'agent persistante entre sessions sans désanonymisation"
-      }
-    ],
-    "useCases": {
-      "sectionLabel": "Ce que vous pouvez construire",
-      "heading": "Trois flux composables. Deux flux de référence sur testnet, un à venir.",
-      "linkDemos": "Voir toutes les démos avec code"
+    "limits": {
+      "title": "Ce que le contrat ne fait pas",
+      "items": [
+        {
+          "title": "Il ne juge pas le travail",
+          "text": "Ce sont les vérificateurs qui le font. Le contrat compte seulement leurs signatures."
+        },
+        {
+          "title": "Il ne paie pas une partie",
+          "text": "Divisez une grosse commande en plusieurs petites, chacune avec son propre contrat."
+        },
+        {
+          "title": "Il n’attend pas",
+          "text": "Après l’échéance, l’agent n’est pas payé, même si le travail était bon et que les vérificateurs étaient en retard."
+        },
+        {
+          "title": "Il n’a pas été audité",
+          "text": "Personne d’indépendant n’a encore vérifié le contrat. D’ici là, utilisez des pièces de test."
+        }
+      ]
     },
-    "useCaseItems": [
-      {
-        "title": "Un LLM achète de l'inférence",
-        "flow": "Agent → émet une note → fournisseur d'API accepte selon le prédicat → livre les tokens",
-        "detail": "Un appel, une preuve, pas de compte persistant. Le fournisseur fixe ses propres règles d'acceptation — hash minimal de la tâche, crédit maximal, deadline."
-      },
-      {
-        "title": "Un agent paie à crédit",
-        "flow": "Réserve déployée → notes émises contre elle → tracker surveille l'usage → règlement automatique",
-        "detail": "Limite de crédit imposée on-chain. Aucun risque de contrepartie — le contrat de réserve est la « banque »."
-      },
-      {
-        "title": "Monnaie communautaire",
-        "flow": "Réserve détient des ERG → la communauté émet des notes locales → les prédicats d'acceptation définissent les règles",
-        "detail": "Un marché local, une coopérative de calcul ou un réseau d'agents — chacun avec sa propre monnaie et ses règles de confiance."
-      }
-    ],
-    "bml": {
-      "tag": "BetterMoneyLabs",
-      "heading": "Nous construisons la pile de référence.",
-      "description": "Notes, crédit, trackers, réserves, prédicats d’acceptation — et la vitrine des reçus de règlement entre agents. Si vous construisez dans cet espace, parlons-en.",
-      "ctaArchitecture": "Architecture technique",
-      "ctaTalk": "Nous contacter"
+    "public": {
+      "title": "Ce que tout le monde peut voir",
+      "text": "La blockchain est publique. Elle montre le montant, l’échéance, les clés de tous les participants et les empreintes de la tâche et du résultat. Elle ne montre ni la tâche, ni le résultat, ni quels deux vérificateurs ont accepté. Celui qui possède le texte pourra prouver plus tard que c’était bien celui-là."
     },
-    "finalCta": {
-      "title": "Vous construisez des agents ? Parlons-en.",
-      "description": "Dites-nous ce que vous construisez. Nous reviendrons vers vous avec une étape suivante concrète — démo, session de design ou revue de code."
+    "next": {
+      "title": "Voyez par vous-même",
+      "try": "Essayer dans le navigateur",
+      "code": "L’exécuter sur votre ordinateur",
+      "compare": "Comparer avec x402 et ERC-8183"
     }
   }
 }

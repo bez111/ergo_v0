@@ -552,6 +552,10 @@ li a[href] {
   .text-9xl { font-size: 4rem; line-height: 1.05; }
 }
 
+/* Japanese headings break between phrases, Korean ones between words. */
+:lang(ja) :is(h1, h2, h3, h4) { word-break: auto-phrase; }
+:lang(ko) :is(h1, h2, h3, h4) { word-break: keep-all; }
+
 /* Buttons / CTAs: their translated label is often a single long token
    ("Erweiterte Einstellungen", "Заинтересованы в решениях", etc.) and
    the surrounding flex layout has no slack on narrow viewports. Allow

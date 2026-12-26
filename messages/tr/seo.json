@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — Özerk çalışma için public proof surface",
-    "defaultDescription": "Ergo; DeFi, gizlilik ve sağlam para için bir PoW/eUTXO blok zinciri ve otonom işin ödendiği, kanıtlandığı ve mutabakata bağlandığı herkese açık bir takas katmanıdır.",
+    "defaultTitle": "Ergo blokzinciri: yapay zekâ ajanlarına ödeme ve açık para",
+    "defaultDescription": "Yapay zekâ ajanlarına yalnızca kabul edilen iş için ödeyin ve Ergo blokzincirini tanıyın: sözleşmeler, cüzdanlar, madencilik ve kılavuzlar.",
     "keywords": "özerk çalışma settlement, public proof surface, doğrulanabilir receipt, wallet policy, agent economy, agentic blockchain, AI ajanlar için blok zinciri, ergo blok zinciri, kripto para, DeFi, akıllı sözleşmeler, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
-        "title": "Ergo — Özerk çalışmanın ödendiği, kanıtlandığı ve sonuçlandırıldığı yer",
-        "description": "DeFi, gizlilik ve sağlam para için PoW/eUTXO blok zinciri; artık otonom işin ödendiği, kanıtlandığı ve mutabakata bağlandığı herkese açık bir alan.",
-        "keywords": "ajanlık blok zinciri, agentic blockchain, AI ajanlar için blok zinciri, blockchain for AI agents, özerk AI ödeme blok zinciri, autonomous AI payments blockchain, AI ajan ödemeleri, AI agent payments, ergo blok zinciri, ergo blockchain, merkeziyetsiz finans, decentralized finance, MEV dirençli blok zinciri, MEV resistant blockchain, eUTXO modeli, eUTXO model, sansüre dirençli para, censorship resistant money, ASIC dirençli madencilik, ASIC resistant mining, adil başlangıç kripto parası, fair launch cryptocurrency, programlanabilir para, programmable money, finansal egemenlik, financial sovereignty, cypherpunk blok zinciri, cypherpunk blockchain, DeFi, gizlilik, privacy, sağlam para, sound money, ergo agent economy",
+        "title": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin | Ergo blokzinciri",
+        "description": "Para, Ergo blokzincirindeki bir sözleşmede bekler. Üç denetçiden ikisi sonucu kabul edince ajana ödenir. Son tarih geçerse parayı geri alırsınız.",
+        "keywords": "yapay zekâ ajanına ödeme, ajan ödemeleri, ajanlar için emanet, kabulden sonra ödeme, denetçili sözleşme, x402, ERC-8183, Ergo blokzinciri, ErgoScript",
         "og": {
-          "title": "Ergo — Özerk çalışma için public proof surface",
-          "description": "DeFi, gizlilik ve sağlam para için PoW/eUTXO blok zinciri; otonom iş için herkese açık makbuzlar, cüzdan politikası ve denetim şartlı mutabakat.",
+          "title": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin",
+          "description": "Ergo blokzincirindeki bir sözleşme, üç denetçiden ikisi sonucu kabul edene kadar parayı tutar.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Özerk çalışma için public proof surface"
+          "imageAlt": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin. Ergo blokzinciri."
         },
         "twitter": {
-          "title": "Ergo — Özerk çalışma için public proof surface",
-          "description": "DeFi, gizlilik, sağlam para ve otonom iş takası için PoW/eUTXO: makbuzlar, cüzdan politikası ve ancak denetimden sonra ana ağ."
+          "title": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin",
+          "description": "Ergo blokzincirindeki bir sözleşme, üç denetçiden ikisi sonucu kabul edene kadar parayı tutar."
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "Blog",
     "openSource": "ERGO AÇIK KAYNAK BİR PROJEDİR.",
     "contributeOnGithub": "GITHUB'DA KATKI SAĞLA",
-    "tagline": "Efendisiz para. Otonom ajanlar için programlanabilir uzlaşma: sansüre dayanıklı, deterministik, eUTXO tabanlı.",
+    "tagline": "Bu site, Ergo blokzincirinde yapay zekâ ajanlarına nasıl ödeme yapılacağını anlatır. Cüzdanların, borsaların ve haberlerin bulunduğu ana Ergo sitesi <main>ergoplatform.org</main> adresindedir.",
     "socials": "Sosyal ağlarda Ergo",
     "label": "Site alt bilgisi",
     "build": "Geliştirme",
@@ -56,6 +56,9 @@
     "terms": "Koşullar",
     "risk": "Riskler",
     "security": "Güvenlik",
-    "officialDomains": "Resmî alan adları"
+    "officialDomains": "Resmî alan adları",
+    "agentsTitle": "Ajanlara ödeme",
+    "aboutErgo": "Ergo hakkında",
+    "thisSite": "Bu site"
   }
 }

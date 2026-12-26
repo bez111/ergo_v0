@@ -1,22 +1,22 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — Public Proof Surface para trabajo autónomo",
-    "defaultDescription": "Ergo es una blockchain PoW/eUTXO para DeFi, privacidad y dinero sólido, y una capa pública de compensación donde el trabajo autónomo se paga, se demuestra y se liquida.",
+    "defaultTitle": "Blockchain Ergo: pagos a agentes de IA y dinero abierto",
+    "defaultDescription": "Paga a agentes de IA solo por el trabajo aceptado y descubre cómo funciona la blockchain Ergo: contratos, carteras, minería y guías.",
     "keywords": "liquidación de trabajo autónomo, public proof surface, recibos verificables, wallet policy, agent economy, blockchain agéntica, agentic blockchain, blockchain para agentes de IA, ergo blockchain, criptomoneda, DeFi, contratos inteligentes, Ergo, eUTXO, prueba de trabajo",
     "home": {
       "meta": {
-        "title": "Ergo — Donde el trabajo autónomo se paga, se prueba y se liquida",
-        "description": "Blockchain PoW/eUTXO para DeFi, privacidad y dinero sólido, y ahora también un espacio público donde el trabajo autónomo se paga, se demuestra y se liquida.",
-        "keywords": "blockchain agéntica, agentic blockchain, blockchain para agentes de IA, blockchain for AI agents, blockchain de pagos autónomos de IA, autonomous AI payments blockchain, pagos de agentes de IA, AI agent payments, ergo blockchain, finanzas descentralizadas, decentralized finance, blockchain resistente a MEV, MEV resistant blockchain, modelo eUTXO, eUTXO model, dinero resistente a la censura, censorship resistant money, minería resistente a ASIC, ASIC resistant mining, criptomoneda de lanzamiento justo, fair launch cryptocurrency, dinero programable, programmable money, soberanía financiera, financial sovereignty, blockchain cypherpunk, cypherpunk blockchain, DeFi, privacidad, privacy, dinero sólido, sound money, ergo agent economy",
+        "title": "Paga a un agente de IA solo cuando el trabajo esté aceptado | Blockchain Ergo",
+        "description": "El dinero espera en un contrato en la blockchain Ergo. El agente cobra cuando dos de tres revisores aceptan el resultado. Si vence el plazo, lo recuperas.",
+        "keywords": "pagar a agentes de IA, pagos a agentes de IA, depósito en garantía para agentes, pago tras la aceptación, contrato con revisores, x402, ERC-8183, blockchain Ergo, ErgoScript",
         "og": {
-          "title": "Ergo — Public Proof Surface para trabajo autónomo",
-          "description": "Blockchain PoW/eUTXO para DeFi, privacidad y dinero sólido, con recibos públicos del trabajo autónomo, política del monedero y liquidación sujeta a auditoría.",
+          "title": "Paga a un agente de IA solo cuando el trabajo esté aceptado",
+          "description": "Un contrato en la blockchain Ergo guarda el dinero hasta que dos de tres revisores aceptan el resultado.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Public Proof Surface para trabajo autónomo"
+          "imageAlt": "Paga a un agente de IA solo cuando el trabajo esté aceptado. Blockchain Ergo."
         },
         "twitter": {
-          "title": "Ergo — Public Proof Surface para trabajo autónomo",
-          "description": "PoW/eUTXO para DeFi, privacidad, dinero sólido y compensación del trabajo autónomo: recibos, política del monedero y uso en mainnet solo tras auditoría."
+          "title": "Paga a un agente de IA solo cuando el trabajo esté aceptado",
+          "description": "Un contrato en la blockchain Ergo guarda el dinero hasta que dos de tres revisores aceptan el resultado."
         }
       }
     }
@@ -41,7 +41,7 @@
     "blog": "Blog",
     "openSource": "ERGO ES UN PROYECTO DE CÓDIGO ABIERTO.",
     "contributeOnGithub": "CONTRIBUYE EN GITHUB",
-    "tagline": "Dinero sin amos. Liquidación programable para agentes autónomos: resistente a la censura, determinista y basada en eUTXO.",
+    "tagline": "Este sitio trata de cómo pagar a agentes de IA en la blockchain Ergo. El sitio principal de Ergo, con carteras, exchanges y noticias, es <main>ergoplatform.org</main>.",
     "socials": "Ergo en las redes sociales",
     "label": "Pie de página del sitio",
     "build": "Desarrollar",
@@ -56,6 +56,9 @@
     "terms": "Condiciones",
     "risk": "Riesgos",
     "security": "Seguridad",
-    "officialDomains": "Dominios oficiales"
+    "officialDomains": "Dominios oficiales",
+    "agentsTitle": "Pagar a agentes",
+    "aboutErgo": "Sobre Ergo",
+    "thisSite": "Este sitio"
   }
 }

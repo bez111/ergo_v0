@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { MainNav } from "@/components/main-nav"
 import { MobileNav } from "@/components/mobile-nav"
-import { Search,Wallet } from "lucide-react"
+import { Code2, Search } from "lucide-react"
 import { useState,useEffect } from "react"
 import { useTranslations } from "next-intl"
 import dynamic from "next/dynamic"
@@ -109,9 +109,10 @@ export function Header() {
               <Search className="h-5 w-5" />
             </Button>
 
-            <Link href="/wallet" className="hidden min-h-11 items-center gap-2 rounded-md border border-orange-500/65 px-3 text-sm font-semibold text-orange-300 hover:bg-orange-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 md:inline-flex">
-              <Wallet className="h-4 w-4" aria-hidden="true" />
-              <span>{t("getWallet")}</span>
+            {/* Between lg and xl the menu needs this place; the same link is in it. */}
+            <Link href="/build/quickstart" className="hidden min-h-11 items-center gap-2 rounded-md border border-orange-500/65 px-3 text-sm font-semibold text-orange-300 hover:bg-orange-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 md:inline-flex lg:hidden xl:inline-flex">
+              <Code2 className="h-4 w-4" aria-hidden="true" />
+              <span>{t("getCode")}</span>
             </Link>
 
             <LanguageSwitcher />

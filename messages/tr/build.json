@@ -189,44 +189,44 @@
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "İnşa",
-    "breadcrumbQuickstart": "Hızlı Başlangıç",
-    "badge": "10 dakikadan az",
-    "heroTitle1": "İlk ajan ödemesi",
-    "heroTitle2": "Ergo testnet üzerinde.",
-    "heroDescription": "Teori yok. Kurulum seremonisi yok. Bir npm paketi, 30 satır, bir komut — ve Ergo testnet gezgininde gerçek bir işlem görürsünüz.",
-    "prerequisitesTitle": "Ön Koşullar",
-    "prereq1": "Node.js 18+ yüklü",
-    "prereq2": "Bir testnet adresi (Nautilus cüzdan → Ayarlar → testnet modunda oluşturun)",
-    "prereq3": "testnet.ergofaucet.org adresinden testnet ERG",
-    "prereq4": "5 dakika kesintisiz odaklanma",
-    "copied": "Kopyalandı",
+    "seo": {
+      "title": "Hızlı başlangıç: yapay zekâ ajanı için ücretli bir iş",
+      "description": "Örneği indirin, cüzdansız çalıştırın, sözleşmeye bakın ve işi ücretsiz test parasıyla Ergo test ağında tekrarlayın."
+    },
+    "breadcrumb": "Hızlı başlangıç",
+    "title": "İşin tamamını bilgisayarınızda çalıştırın",
+    "intro": "Kabul edilip ödenen bir iş ve son tarihi kaçıran bir iş göreceksiniz. Node.js 20 ya da daha yenisi gerekir. Cüzdan ya da para gerekmez.",
     "copy": "Kopyala",
-    "step1Title": "Fleet SDK yı Yükle",
-    "step1Time": "30 saniye",
-    "step1Note": "Fleet SDK, Ergo nun resmi TypeScript/JS SDK sıdır. Node.js ve tarayıcılarda çalışır.",
-    "step2Title": "agent-pay.js oluştur",
-    "step2Time": "2 dakika",
-    "step2Note": "Bu script testnet UTxO larınızı getirir, bir işlem oluşturur ve imzasız TX nesnesini çıktılar.",
-    "step3Title": "Scripti çalıştır",
-    "step3Time": "10 saniye",
-    "step3Note": "İmzasız işlem JSON unu göreceksiniz. Nautilus (tarayıcı) veya sunucu tarafı bir anahtarla imzalayın, ardından /api/v1/transactions a POST edin.",
-    "step4Title": "Note (ajan ödemesi) ekle",
-    "step4Time": "5 dakika",
-    "step4Note": "Bu, temel TX i genişleterek bir Note — görev hash kaydına sahip hamiline ait araç — oluşturur. Alıcı bunu Reserve e karşı itfa eder.",
-    "explorerTitle": "Gezginde TX inizi görün",
-    "explorerDescription": "Gönderdikten sonra işleminiz Ergo testnet gezgininde görünür. TX ID nizi buraya yapıştırın:",
-    "whatsNextTitle": "Sırada ne var",
-    "nextCard1Title": "Ajan Ödemeleri Mimarisi",
-    "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — tam teknik referans",
-    "nextCard2Title": "7 Adımlık Playbook",
-    "nextCard2Desc": "Ortam kurulumundan test ağı demolarına ve denetimli sürüm planlamasına",
-    "nextCard3Title": "Test ağı demoları",
-    "nextCard3Desc": "Ergo testnet üzerinde çalışan ajan ödeme akışlarını görün, açık kaynak",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "Açık kaynak örnekler: temel ödeme, Note IOU, Acceptance Predicate",
-    "readMore": "Devamını oku",
-    "ctaTitle": "Daha derine inmeye hazır mısınız?",
-    "ctaDescription": "Hızlı başlangıç sizi harekete geçirir. Tam mimari referans ve 7 adımlık playbook sizi bekliyor."
+    "copied": "Kopyalandı",
+    "run": {
+      "title": "1. İndirin ve çalıştırın",
+      "text": "Örnek, bu sitenin kodundaki küçük bir klasördür.",
+      "output": "Şunu göreceksiniz:"
+    },
+    "contract": {
+      "title": "2. Sözleşmeye bakın",
+      "text": "Parayla ilgili kararı bu {lines} satır verir. Klasördeki diğer her şey yalnızca işlem oluşturur ve imza toplar.",
+      "tests": "Her kuralın bir testi var. Sözleşmede bir şey değiştirin ve testleri yeniden çalıştırın:"
+    },
+    "testnet": {
+      "title": "3. Test ağında yapın",
+      "text": "Aynı iş, Ergo’nun herkese açık test ağında. Örnek kendi anahtarlarını oluşturur, ücretsiz test parasını nereden alacağınızı söyler ve her işlemin bağlantısını verir. Birkaç dakikada bir yeni blok gelir, bu yüzden yaklaşık 20 dakika sürer; çoğu beklemedir.",
+      "late": "Bu da kimsenin kabul etmediği bir iş:"
+    },
+    "use": {
+      "title": "4. Kendi projenizde kullanın",
+      "lock": "Müşteri parayı yatırır:",
+      "check": "Ajan başlamadan önce sözleşmeyi kontrol eder:",
+      "accept": "İki denetçi sonucu kabul eder. Her biri kendi bilgisayarında imzalar. Birbirlerine gönderdikleri şeylerde anahtar yoktur:"
+    },
+    "warning": {
+      "title": "Gerçek para kullanmadan önce",
+      "text": "Sözleşmenin testleri var, ama bağımsız biri tarafından denetlenmedi. İçine gerçek para koymadan önce denetletin."
+    },
+    "next": {
+      "playground": "Sözleşmeyi deneme alanında değiştirin",
+      "patterns": "Daha fazla sözleşme örneği",
+      "status": "Bugün neler çalışıyor"
+    }
   }
 }

@@ -1,183 +1,107 @@
 {
   "agentEconomy": {
-    "breadcrumb": "Agentenökonomie",
-    "hero": {
-      "tag": "Agentenökonomie",
-      "titleStart": "Die Basisschicht für",
-      "titleHighlight": "autonome",
-      "titleEnd": "ökonomische Agenten.",
-      "description": "Autonome Agenten brauchen mehr als Zahlungen. Sie brauchen Kredit, programmierbare Annahmeregeln und überprüfbare Abwicklung — alles ohne zentrale Gegenpartei. Ergo ist eine der wenigen Settlement-Schichten mit den dafür nötigen Protokoll-Primitiven.",
-      "ctaDemos": "Demos ansehen",
-      "liveHub": "Live-Übersicht",
-      "openLiveHub": "Live-Übersicht öffnen"
+    "seo": {
+      "title": "Einen KI-Agenten für abgenommene Arbeit bezahlen",
+      "description": "Ein Vertrag auf der Ergo-Blockchain hält das Geld, bis zwei von drei Prüfern die Arbeit des Agenten annehmen. Wer was kann, Schritt für Schritt, und was der Vertrag nicht tut."
     },
-    "problem": {
-      "sectionLabel": "Das Problem",
-      "heading": "Händler-Zahlungssysteme lösen den Handel.",
-      "headingMuted": "Die Abrechnung autonomer Arbeit braucht eine andere Schicht."
-    },
-    "stripeProblemItems": [
-      {
-        "title": "Keine dauerhafte Identität",
-        "body": "Zahlungssysteme für den Handel bauen auf dauerhafte Käufer, Händler, Konten, Streitfälle und Compliance. Autonome Arbeit kann aus temporären Prozessen mit begrenzten Befugnissen bestehen."
-      },
-      {
-        "title": "Nur Einmalzahlungen",
-        "body": "Autonome Dienste brauchen oft begrenzten Kredit: jetzt ausgeben, später einlösen, nach Richtlinie verfallen lassen. Das ist ein Baustein der Abrechnung, nicht nur ein Bezahlvorgang."
-      },
-      {
-        "title": "Keine programmierbare Annahme",
-        "body": "Eine Schiene für Arbeit braucht die Bedingungen in der Forderung selbst: nur annehmen, wenn Task-Hash, Prüfbeleg, Frist und Richtlinie übereinstimmen. Sonst fallen Zahlung und Prüfung auseinander."
-      },
-      {
-        "title": "Millisekunden-Ökonomie bricht zusammen",
-        "body": "Kleine Maschinenaufrufe brauchen deterministische Kosten und aufbewahrte Belege. Bezahlsysteme für Menschen können daneben bestehen, ersetzen aber nicht die programmierbare Abrechnungsschicht."
-      }
-    ],
-    "creditUnlock": {
-      "sectionLabel": "Was Kredit ermöglicht",
-      "heading": "Überprüfbare Abläufe sind die Grundlage. Programmierbarer Kredit eröffnet neue Möglichkeiten.",
-      "description": "Ein überprüfbarer Ablauf belegt die geleistete Arbeit. Mit programmierbarem Kredit können Agenten künftige Arbeit schon vor der endgültigen Abrechnung koordinieren: mit Budgets für Unteragenten, aufgabenabhängigen Notes, reservegedeckten Ansprüchen, Ablaufregeln und Ausgabenlimits.",
-      "formula": "Zahlungen übertragen Wert. Verifikation belegt die Arbeit. Kredit gibt Agenten wirtschaftlichen Handlungsspielraum.",
+    "breadcrumb": "So funktioniert es",
+    "title": "Wie ein Agent für abgenommene Arbeit bezahlt wird",
+    "intro": "Zwei Seiten, die sich nicht kennen, vereinbaren einen Auftrag. Der Kunde will nicht im Voraus zahlen, der Agent nicht umsonst arbeiten. Deshalb wartet das Geld in einem Vertrag auf der Ergo-Blockchain, bis die Arbeit abgenommen ist.",
+    "roles": {
+      "title": "Wer kann was",
+      "can": "Kann",
+      "cannot": "Kann nicht",
       "items": [
         {
-          "title": "Zahlungen",
-          "body": "Agenten bezahlen API-Aufrufe, Rechenleistung, Daten und Werkzeuge, ohne dass ein Mensch jeden Zahlungsvorgang einzeln ausführen muss."
+          "name": "Der Kunde",
+          "can": "Das Geld hinterlegen und nach der Frist zurückholen.",
+          "cannot": "Es früher zurückholen oder die Bedingungen ändern."
         },
         {
-          "title": "Überprüfung",
-          "body": "Belege, Aufgaben-Hashes und Annahmebedingungen machen überprüfbar, ob die vereinbarte Arbeit tatsächlich geleistet wurde."
+          "name": "Der Agent",
+          "can": "Vor der Arbeit in den Vertrag schauen und das Geld bekommen, wenn zwei Prüfer annehmen.",
+          "cannot": "Das Geld ohne sie nehmen."
         },
         {
-          "title": "Kredit",
-          "body": "Mit begrenzten, einlösbaren Notes können Agenten Arbeit jetzt koordinieren und später nach klaren Regeln abrechnen."
+          "name": "Ein Prüfer",
+          "can": "Das Ergebnis mit dem eigenen Schlüssel annehmen.",
+          "cannot": "Allein entscheiden oder das Geld jemand anderem als dem Agenten schicken."
+        },
+        {
+          "name": "Alle anderen, auch diese Website",
+          "can": "Den Vertrag auf der Blockchain ansehen.",
+          "cannot": "Das Geld anrühren."
         }
       ]
     },
-    "solution": {
-      "sectionLabel": "Die Lösung",
-      "heading": "Warum Ergo die richtige",
-      "headingHighlight": "Basisschicht ist",
-      "learnMore": "Mehr erfahren"
+    "steps": {
+      "title": "Ein Auftrag Schritt für Schritt",
+      "items": [
+        {
+          "title": "Vereinbaren",
+          "text": "Aufgabe, Preis, Frist und drei Prüfer. Das geht im Chat, über ein Bestellformular oder zwischen zwei Programmen."
+        },
+        {
+          "title": "Hinterlegen",
+          "text": "Der Kunde schickt das Geld samt Bedingungen an den Vertrag. Die Aufgabe selbst bleibt privat: Auf die Blockchain kommt nur ihr Fingerabdruck."
+        },
+        {
+          "title": "Prüfen",
+          "text": "Der Agent liest den Vertrag auf der Blockchain: Betrag, Frist, Prüfer. Weicht etwas von der Vereinbarung ab, fängt er nicht an."
+        },
+        {
+          "title": "Liefern",
+          "text": "Der Agent schickt das Ergebnis direkt an die Prüfer, zum Beispiel als Datei oder Link."
+        },
+        {
+          "title": "Annehmen",
+          "text": "Zwei Prüfer unterschreiben die Zahlung für genau dieses Ergebnis. Der Vertrag gibt das Geld für den Agenten frei, und neben der Zahlung bleibt der Fingerabdruck des Ergebnisses."
+        },
+        {
+          "title": "Oder zurückholen",
+          "text": "Liegen bis zur Frist keine zwei Unterschriften vor, holt der Kunde das Geld zurück."
+        }
+      ]
     },
-    "whyErgoItems": [
-      {
-        "title": "eUTXO: überprüfbare Atomarität",
-        "body": "Transaktionen sind durch explizite Eingänge und Ausgänge deterministisch. Agenten können das Ergebnis vor dem Absenden einschätzen – ohne Reentrancy auf Protokollebene und mit weniger Angriffsfläche für gängige MEV-Muster des Kontomodells.",
-        "href": "/technology/eutxo-model"
-      },
-      {
-        "title": "ErgoScript: programmierbares Vertrauen",
-        "body": "Annahme-Prädikate sind erstklassige Primitiven. «Akzeptiere diese Note nur, wenn der Aufgaben-Hash übereinstimmt und die Frist nicht abgelaufen ist» — ein Skript, on-chain, vertrauenslos.",
-        "href": "/technology/ergoscript"
-      },
-      {
-        "title": "Babel Fees: Agenten brauchen kein ERG",
-        "body": "Agenten können Gebühren mit unterstützten Token zahlen, die in ERG umgetauscht werden. So muss nicht jede neue Agenteninstanz vorab mit ERG ausgestattet werden – wichtig für kurzlebige Rechenaufgaben.",
-        "href": "/technology/babel-fees"
-      },
-      {
-        "title": "Sigma-Protokolle: privater Kredit",
-        "body": "Zero-Knowledge-Beweise sind nativ. Agenten können beweisen, dass sie ein Credential besitzen oder eine Aufgabe erledigt haben, ohne preiszugeben, welcher Agent sie sind.",
-        "href": "/technology/privacy-features"
-      },
-      {
-        "title": "Proof-of-Work: keine Chain-Stopps",
-        "body": "PoW kennt keinen Governance-Notausschalter. Agenten-Infrastruktur auf Ergo wird nicht durch ein Validator-Kartell oder eine Stiftungsentscheidung eingefroren.",
-        "href": "/technology"
-      },
-      {
-        "title": "Native Tokens: Community-Geld",
-        "body": "Gib native Token aus und entwirf Zahlungsmuster mit Note und Reserve, ohne den Deployment-Aufwand von ERC-20. Konkrete Verträge für Agentenzahlungen bleiben Prototypen im Testnet, solange sie nicht auditiert sind.",
-        "href": "/technology/native-tokens"
-      }
-    ],
-    "stack": {
-      "sectionLabel": "Der Stack",
-      "heading": "Der Stack der Agentenökonomie",
-      "description": "Das Ergo-Mainnet liefert die Basisschicht für die Abwicklung und eine Gebührenabstraktion nach Art der Babel Fees. Accord, ChainCash/Basis und die Referenzimplementierungen für Note/Reserve/Tracker sind Prototypen für das Testnet, solange eine konkrete Umsetzung nicht auditiert und ausdrücklich als produktionsreif gekennzeichnet ist.",
-      "legendLive": "Grundfunktion von Ergo",
-      "legendOpen": "Offene Forschungsfrage",
-      "linkArchitecture": "Technische Architektur →",
-      "linkGithub": "GitHub-Repos",
-      "badgeOpen": "offen"
+    "reviewers": {
+      "title": "So wählen Sie die Prüfer",
+      "items": [
+        "Nehmen Sie von jeder Seite eine Person und eine, der beide vertrauen.",
+        "Mindestens eine muss das Ergebnis prüfen können: jemand, der sich auskennt, oder ein Programm mit Tests.",
+        "Zwei Prüfer, die voneinander abhängen, zählen wie einer. Zusammen können sie alles entscheiden.",
+        "Lassen Sie ihnen Zeit: Die Frist sollte nach der Lieferung liegen."
+      ]
     },
-    "stackLayerItems": [
-      {
-        "label": "Settlement",
-        "sublabel": "Ergo-Basisschicht",
-        "status": "live",
-        "description": "Proof-of-Work-Finalität, eUTXO-Atomarität, Gebühren ~0,01 USD"
-      },
-      {
-        "label": "Reserven",
-        "sublabel": "Reserve-Verträge",
-        "status": "live",
-        "description": "On-chain-Kapitaldeckung — hält ERG oder Tokens als Sicherheit für ausgegebene Notes"
-      },
-      {
-        "label": "Trackers",
-        "sublabel": "On-chain-Trackers",
-        "status": "live",
-        "description": "Überprüfbare Buchführung — Stände, Kreditlimits, Einlöse-Historie"
-      },
-      {
-        "label": "Notes",
-        "sublabel": "ChainCash / eigene Verträge",
-        "status": "live",
-        "description": "Programmierbare IOUs — Off-chain-Geld ausgeben, übertragen und einlösen"
-      },
-      {
-        "label": "Vertrauensregeln",
-        "sublabel": "ErgoScript-Prädikate",
-        "status": "live",
-        "description": "Annahmelogik – „diese Note nur unter diesen Regeln annehmen“ – vollständig on-chain"
-      },
-      {
-        "label": "Reputation",
-        "sublabel": "offene Frage",
-        "status": "open",
-        "description": "Agentenreputation ohne zentralen Oracle — aktives Forschungsfeld"
-      },
-      {
-        "label": "Identität",
-        "sublabel": "offene Frage",
-        "status": "open",
-        "description": "Persistente Agentenidentität über Sessions hinweg ohne Deanonymisierung"
-      }
-    ],
-    "useCases": {
-      "sectionLabel": "Was du bauen kannst",
-      "heading": "Drei kombinierbare Abläufe. Zwei Referenzabläufe im Testnet, einer in Vorbereitung.",
-      "linkDemos": "Alle Demos mit Code"
+    "limits": {
+      "title": "Was der Vertrag nicht tut",
+      "items": [
+        {
+          "title": "Er beurteilt die Arbeit nicht",
+          "text": "Das tun die Prüfer. Der Vertrag zählt nur ihre Unterschriften."
+        },
+        {
+          "title": "Er zahlt keine Teilbeträge",
+          "text": "Teilen Sie einen großen Auftrag in mehrere kleine, jeden mit eigenem Vertrag."
+        },
+        {
+          "title": "Er wartet nicht",
+          "text": "Nach der Frist wird der Agent nicht bezahlt, auch wenn die Arbeit gut war und nur die Prüfer zu spät kamen."
+        },
+        {
+          "title": "Er ist nicht unabhängig geprüft",
+          "text": "Noch hat niemand Unabhängiges den Vertrag geprüft. Nehmen Sie bis dahin Testmünzen."
+        }
+      ]
     },
-    "useCaseItems": [
-      {
-        "title": "LLM kauft Inferenz",
-        "flow": "Agent → gibt Note aus → API-Anbieter akzeptiert nach Prädikat → liefert Tokens",
-        "detail": "Ein Aufruf, ein Beweis, kein dauerhafter Account. Der Anbieter setzt eigene Annahmeregeln — minimaler Aufgaben-Hash, maximaler Kredit, Frist."
-      },
-      {
-        "title": "Agent zahlt auf Kredit",
-        "flow": "Reserve deployt → Notes dagegen ausgegeben → Tracker überwacht Nutzung → Auto-Settlement",
-        "detail": "Kreditlimit on-chain durchgesetzt. Kein Gegenparteirisiko — der Reserve-Vertrag ist die «Bank»."
-      },
-      {
-        "title": "Community-Währung",
-        "flow": "Reserve hält ERG → Community gibt lokale Notes aus → Annahme-Prädikate definieren Regeln",
-        "detail": "Ein lokaler Marktplatz, eine Compute-Genossenschaft oder ein Agentennetz — jeweils mit eigenem Geld und eigenen Vertrauensregeln."
-      }
-    ],
-    "bml": {
-      "tag": "BetterMoneyLabs",
-      "heading": "Wir bauen den Referenz-Stack.",
-      "description": "Notes, Kredit, Tracker, Reserven, Annahme-Prädikate – und das Schaufenster für Abrechnungsbelege zwischen Agenten. Wenn du in diesem Bereich baust, wollen wir mit dir reden.",
-      "ctaArchitecture": "Technische Architektur",
-      "ctaTalk": "Mit uns sprechen"
+    "public": {
+      "title": "Was alle sehen können",
+      "text": "Die Blockchain ist öffentlich. Sie zeigt den Betrag, die Frist, die Schlüssel aller Beteiligten und die Fingerabdrücke von Aufgabe und Ergebnis. Sie zeigt weder die Aufgabe noch das Ergebnis noch, welche zwei Prüfer angenommen haben. Wer den Text hat, kann später nachweisen, dass es genau dieser war."
     },
-    "finalCta": {
-      "title": "Du baust Agenten? Sprich mit uns.",
-      "description": "Erzähl uns, was du baust. Wir melden uns mit einem konkreten nächsten Schritt — Demo, Design-Session oder Code-Review."
+    "next": {
+      "title": "Sehen Sie selbst",
+      "try": "Im Browser ausprobieren",
+      "code": "Auf dem eigenen Rechner ausführen",
+      "compare": "Mit x402 und ERC-8183 vergleichen"
     }
   }
 }

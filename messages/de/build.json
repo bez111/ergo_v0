@@ -189,44 +189,44 @@
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "Bauen",
-    "breadcrumbQuickstart": "Schnellstart",
-    "badge": "Unter 10 Minuten",
-    "heroTitle1": "Erste Agent-Zahlung",
-    "heroTitle2": "auf Ergo testnet.",
-    "heroDescription": "Keine Theorie. Keine Setup-Zeremonie. Ein npm-Paket, 30 Zeilen, ein Befehl — und Sie sehen eine echte Transaktion im Ergo testnet Explorer.",
-    "prerequisitesTitle": "Voraussetzungen",
-    "prereq1": "Node.js 18+ installiert",
-    "prereq2": "Eine testnet-Adresse (erstellen in Nautilus Wallet → Einstellungen → testnet-Modus)",
-    "prereq3": "testnet ERG vom Faucet bei testnet.ergofaucet.org",
-    "prereq4": "5 Minuten ununterbrochene Konzentration",
-    "copied": "Kopiert",
+    "seo": {
+      "title": "Schnellstart: ein bezahlter Auftrag für einen KI-Agenten",
+      "description": "Laden Sie das Beispiel herunter, führen Sie es ohne Wallet aus, sehen Sie sich den Vertrag an und wiederholen Sie den Auftrag im Ergo-Testnetz mit kostenlosen Testmünzen."
+    },
+    "breadcrumb": "Schnellstart",
+    "title": "Führen Sie einen ganzen Auftrag auf Ihrem Rechner aus",
+    "intro": "Sie sehen einen Auftrag, der angenommen und bezahlt wird, und einen, der seine Frist verpasst. Sie brauchen Node.js 20 oder neuer, aber weder eine Wallet noch Münzen.",
     "copy": "Kopieren",
-    "step1Title": "Fleet SDK installieren",
-    "step1Time": "30 Sekunden",
-    "step1Note": "Fleet SDK ist das offizielle TypeScript/JS SDK für Ergo. Funktioniert in Node.js und Browsern.",
-    "step2Title": "agent-pay.js erstellen",
-    "step2Time": "2 Minuten",
-    "step2Note": "Dieses Script holt Ihre testnet UTxOs, erstellt eine Transaktion und gibt das unsignierte TX-Objekt aus.",
-    "step3Title": "Script ausführen",
-    "step3Time": "10 Sekunden",
-    "step3Note": "Sie sehen das unsignierte Transaktions-JSON. Signieren Sie es mit Nautilus (Browser) oder einem serverseitigen Schlüssel, dann POST an /api/v1/transactions.",
-    "step4Title": "Note (Agent-Zahlung) hinzufügen",
-    "step4Time": "5 Minuten",
-    "step4Note": "Dies erweitert die Basis-TX um eine Note — ein Inhaberinstrument mit Task-Hash-Register. Der Empfänger löst es gegen eine Reserve ein.",
-    "explorerTitle": "TX im Explorer ansehen",
-    "explorerDescription": "Nach dem Absenden erscheint Ihre Transaktion im Ergo testnet Explorer. Fügen Sie Ihre TX-ID ein unter:",
-    "whatsNextTitle": "Wie geht es weiter",
-    "nextCard1Title": "Agent-Zahlungsarchitektur",
-    "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — die vollständige technische Referenz",
-    "nextCard2Title": "7-Schritte-Playbook",
-    "nextCard2Desc": "Von der Einrichtung der Umgebung über Testnet-Demos bis zur Release-Planung mit Audit",
-    "nextCard3Title": "Testnet-Demos",
-    "nextCard3Desc": "Funktionierende Agent-Zahlungsabläufe auf Ergo testnet sehen, Open Source",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "Open-Source-Beispiele: Basiszahlung, Note IOU, Acceptance Predicate",
-    "readMore": "Weiterlesen",
-    "ctaTitle": "Bereit, tiefer einzutauchen?",
-    "ctaDescription": "Der Schnellstart bringt Sie in Bewegung. Die vollständige Architektur-Referenz und das 7-Schritte-Playbook warten auf Sie."
+    "copied": "Kopiert",
+    "run": {
+      "title": "1. Herunterladen und starten",
+      "text": "Das Beispiel ist ein kleiner Ordner im Code dieser Website.",
+      "output": "Das werden Sie sehen:"
+    },
+    "contract": {
+      "title": "2. Den Vertrag ansehen",
+      "text": "Diese {lines} Zeilen entscheiden über das Geld. Alles andere im Ordner baut nur Transaktionen und sammelt Unterschriften.",
+      "tests": "Für jede Regel gibt es einen Test. Ändern Sie etwas am Vertrag und starten Sie die Tests noch einmal:"
+    },
+    "testnet": {
+      "title": "3. Im Testnetz wiederholen",
+      "text": "Derselbe Auftrag im öffentlichen Testnetz von Ergo. Das Beispiel legt sich eigene Schlüssel an, sagt Ihnen, wo es kostenlose Testmünzen gibt, und nennt den Link zu jeder Transaktion. Alle paar Minuten kommt ein neuer Block, deshalb dauert es rund 20 Minuten, das meiste davon ist Warten.",
+      "late": "Und das ist ein Auftrag, den niemand annimmt:"
+    },
+    "use": {
+      "title": "4. Im eigenen Projekt verwenden",
+      "lock": "Der Kunde hinterlegt das Geld:",
+      "check": "Der Agent prüft den Vertrag, bevor er anfängt:",
+      "accept": "Zwei Prüfer nehmen das Ergebnis an. Jeder unterschreibt auf dem eigenen Rechner. Was sie einander schicken, enthält keine Schlüssel:"
+    },
+    "warning": {
+      "title": "Bevor Sie echtes Geld einsetzen",
+      "text": "Der Vertrag hat Tests, aber niemand Unabhängiges hat ihn geprüft. Lassen Sie das machen, bevor Sie echtes Geld hineinlegen."
+    },
+    "next": {
+      "playground": "Den Vertrag im Playground ändern",
+      "patterns": "Weitere Vertragsbeispiele",
+      "status": "Was heute funktioniert"
+    }
   }
 }
