@@ -40,11 +40,11 @@ const inEveryLanguage = (rules: Redirect[]): Redirect[] => rules.flatMap((rule) 
 const agentsHost = 'agents.ergoblockchain.org';
 const agentsHostRoutes = [
   ['/', '/agent-economy/live'],
-  ['/start', '/agent-economy/start'],
+  ['/start', '/build/quickstart'],
   ['/live', '/agent-economy/live'],
   ['/launch-kit', '/agent-economy/launch-kit'],
   ['/proofs', '/agent-economy/proofs'],
-  ['/roadmap', '/agent-economy/roadmap'],
+  ['/roadmap', '/agent-economy/status'],
   ['/registry', '/agents/registry'],
   ['/reputation', '/agents/reputation'],
   ['/publish', '/agents/publish'],
@@ -315,6 +315,14 @@ const nextConfig: NextConfig = {
       // Documentation addresses once ended in .md
       { source: '/docs/:path*\\.md', destination: '/docs/:path*', permanent: true },
       { source: `/:locale(en|${prefixed})/docs/:path*\\.md`, destination: '/docs/:path*', permanent: true },
+
+      // Pages about agents that newer pages have replaced
+      ...inEveryLanguage([
+        { source: '/agent-economy/start', destination: '/build/quickstart', permanent: true },
+        { source: '/agent-economy/clearing', destination: '/agent-economy', permanent: true },
+        { source: '/agent-economy/interop', destination: '/agent-economy/vs', permanent: true },
+        { source: '/agent-economy/roadmap', destination: '/agent-economy/status', permanent: true },
+      ]),
 
       // Addresses of earlier versions of the site, found among the 404s in Search Console
       ...inEveryLanguage([

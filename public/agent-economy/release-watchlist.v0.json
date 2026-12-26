@@ -48,7 +48,7 @@
     },
     {
       "id": "agent-start",
-      "url": "https://www.ergoblockchain.org/agent-economy/start",
+      "url": "https://www.ergoblockchain.org/build/quickstart",
       "kind": "page",
       "expect_status": [200]
     },
@@ -66,7 +66,7 @@
     },
     {
       "id": "agent-roadmap",
-      "url": "https://www.ergoblockchain.org/agent-economy/roadmap",
+      "url": "https://www.ergoblockchain.org/agent-economy/status",
       "kind": "page",
       "expect_status": [200]
     },

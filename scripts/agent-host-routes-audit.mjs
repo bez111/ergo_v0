@@ -11,11 +11,11 @@ const FORBIDDEN_HOSTS = [
 
 const expectedRewrites = [
   ["/", "/agent-economy/live"],
-  ["/start", "/agent-economy/start"],
+  ["/start", "/build/quickstart"],
   ["/live", "/agent-economy/live"],
   ["/launch-kit", "/agent-economy/launch-kit"],
   ["/proofs", "/agent-economy/proofs"],
-  ["/roadmap", "/agent-economy/roadmap"],
+  ["/roadmap", "/agent-economy/status"],
   ["/registry", "/agents/registry"],
   ["/reputation", "/agents/reputation"],
   ["/publish", "/agents/publish"],

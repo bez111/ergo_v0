@@ -82,11 +82,11 @@ function getAgentHubPath(pathname: string): string | null {
   const routeParts = maybeLocale && localePrefixes.has(maybeLocale) ? parts.slice(1) : parts;
   const route = `/${routeParts.join('/')}`;
   const aliases = new Map<string, string>([
-    ['/start', '/agent-economy/start'],
+    ['/start', '/build/quickstart'],
     ['/live', '/agent-economy/live'],
     ['/launch-kit', '/agent-economy/launch-kit'],
     ['/proofs', '/agent-economy/proofs'],
-    ['/roadmap', '/agent-economy/roadmap'],
+    ['/roadmap', '/agent-economy/status'],
     ['/registry', '/agents/registry'],
     ['/reputation', '/agents/reputation'],
     ['/publish', '/agents/publish'],

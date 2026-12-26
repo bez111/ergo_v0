@@ -37,8 +37,8 @@ export const agentEconomyRoadmap = {
         "The homepage and SEO now frame Ergo as the place where autonomous work gets paid, proven, and settled, while preserving core crypto language around PoW/eUTXO, DeFi, privacy, sound money, mining, wallets, and ErgoScript.",
       proof_links: [
         "https://www.ergoblockchain.org/",
-        "https://www.ergoblockchain.org/agent-economy/clearing",
-        "https://www.ergoblockchain.org/agent-economy/interop",
+        "https://www.ergoblockchain.org/agent-economy",
+        "https://www.ergoblockchain.org/agent-economy/vs",
       ],
     },
     {
@@ -112,8 +112,8 @@ export const agentEconomyRoadmap = {
       summary:
         "Keep building canonical SEO and AI-search pages that compare payment handshakes, agent authorization, merchant checkout, marketplaces, and Ergo's clearing/proof layer.",
       proof_links: [
-        "https://www.ergoblockchain.org/agent-economy/interop",
-        "https://www.ergoblockchain.org/agent-economy/clearing",
+        "https://www.ergoblockchain.org/agent-economy/vs",
+        "https://www.ergoblockchain.org/agent-economy",
         "https://www.ergoblockchain.org/blog/state-of-agent-payments-2026",
       ],
     },
@@ -138,7 +138,7 @@ export const agentEconomyRoadmap = {
       proof_links: [
         "https://www.ergoblockchain.org/agents",
         "https://www.ergoblockchain.org/agent-economy/first-receipt",
-        "https://www.ergoblockchain.org/agent-economy/roadmap",
+        "https://www.ergoblockchain.org/agent-economy/status",
       ],
     },
     {
@@ -298,12 +298,12 @@ export const agentEconomyRoadmap = {
     },
   ],
   primary_paths: {
-    human_start: "https://www.ergoblockchain.org/agent-economy/start",
+    human_start: "https://www.ergoblockchain.org/build/quickstart",
     agents: "https://www.ergoblockchain.org/agents",
     live_hub: "https://www.ergoblockchain.org/agent-economy/live",
     proof_explorer: "https://www.ergoblockchain.org/agent-economy/proofs",
-    autonomous_work_clearing: "https://www.ergoblockchain.org/agent-economy/clearing",
-    payment_interop: "https://www.ergoblockchain.org/agent-economy/interop",
+    autonomous_work_clearing: "https://www.ergoblockchain.org/agent-economy",
+    payment_interop: "https://www.ergoblockchain.org/agent-economy/vs",
     first_receipt_flow: "https://www.ergoblockchain.org/agent-economy/first-receipt",
     first_receipt_api: "https://www.ergoblockchain.org/api/agent-economy/first-receipt",
     developer_launch_kit: "https://www.ergoblockchain.org/agent-economy/launch-kit",
