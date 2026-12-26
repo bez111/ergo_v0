@@ -1,11 +1,6 @@
 import type { Metadata } from "next"
 import { StorageRentArticleClient } from "./StorageRentClient"
-import {
-  createBlogMetadata,
-  createTechArticleSchema,
-  createBreadcrumbSchema,
-  createFAQSchema,
-} from "@/lib/seo"
+import { createBlogMetadata, createTechArticleSchema } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -22,42 +17,6 @@ const SEO = {
     "lost coins recovery", "dust cleanup"
   ],
 }
-
-// FAQ Content
-const FAQ_ITEMS = [
-  {
-    question: "How much does storage rent cost?",
-    answer: "For a basic UTXO without tokens or complex scripts, storage rent is approximately 0.13 ERG every four years. The fee is calculated per-byte, so larger UTXOs cost more."
-  },
-  {
-    question: "How do I avoid paying storage rent?",
-    answer: "Simply move your coins once every four years. Any transaction that spends a UTXO resets the storage rent timer. You can also accept the small fee if you prefer not to touch cold storage."
-  },
-  {
-    question: "What happens if my UTXO can't pay the storage rent?",
-    answer: "If a UTXO contains less value than the required storage rent fee, it will be completely consumed and removed from the blockchain state. This helps clean up dust and forgotten coins."
-  },
-  {
-    question: "Is storage rent a tax or penalty?",
-    answer: "No, it's not a tax or penalty. Storage rent redistributes coins from inactive accounts back into circulation and rewards miners for maintaining blockchain state. It's similar to how cloud storage services charge for ongoing storage costs."
-  },
-  {
-    question: "How does storage rent help decentralization?",
-    answer: "By preventing unlimited state growth, storage rent ensures that regular users can continue running full nodes without needing data center resources. This maintains network decentralization and security."
-  },
-  {
-    question: "What is blockchain state bloat?",
-    answer: "State bloat occurs when blockchain state (active data nodes must maintain) grows faster than network nodes can handle. Without management, only large data centers could run full nodes, threatening decentralization."
-  },
-  {
-    question: "How does storage rent compare to other blockchains?",
-    answer: "Most blockchains have no mechanism to control state growth. Bitcoin has millions of unspendable dust UTXOs. Ergo's storage rent proactively addresses this sustainability challenge."
-  },
-  {
-    question: "Can storage rent be disabled or changed?",
-    answer: "Storage rent is a core protocol feature designed for long-term sustainability. Any changes would require network consensus through Ergo's governance mechanisms."
-  }
-]
 
 // Metadata
 export function generateMetadata(): Metadata {
@@ -95,11 +54,6 @@ export default function StorageRentPage() {
       genre: "Educational",
       dependencies: "Ergo blockchain, UTXO model understanding",
     },
-    createBreadcrumbSchema([
-      { name: "Blog", href: "/blog" },
-      { name: "Storage Rent", href: `/blog/${SEO.slug}` },
-    ]),
-    createFAQSchema(FAQ_ITEMS),
   ]
 
   return (

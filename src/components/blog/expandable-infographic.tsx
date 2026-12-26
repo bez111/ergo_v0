@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, useCallback, useEffect } from "react"
+import { useState,useCallback,useEffect } from "react"
 import Image from "next/image"
-import { motion, AnimatePresence } from "framer-motion"
-import { X, ZoomIn, Share2, Send, Download, Copy } from "lucide-react"
+import { ZoomIn,Share2,Send,Download,Copy } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Dialog,DialogContent,DialogTitle } from "@/components/ui/dialog"
 
 interface ExpandableInfographicProps {
   src: string
@@ -20,7 +20,6 @@ export function ExpandableInfographic({ src, alt, title, className = "" }: Expan
   const [isMounted, setIsMounted] = useState(false)
 
   const openModal = useCallback(() => setIsOpen(true), [])
-  const closeModal = useCallback(() => setIsOpen(false), [])
 
   useEffect(() => {
     setIsMounted(true)
@@ -68,21 +67,6 @@ export function ExpandableInfographic({ src, alt, title, className = "" }: Expan
   }
 
   const shareTitle = title || alt
-
-  // Close on Escape key
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeModal()
-    }
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscape)
-      document.body.style.overflow = "hidden"
-    }
-    return () => {
-      document.removeEventListener("keydown", handleEscape)
-      document.body.style.overflow = ""
-    }
-  }, [isOpen, closeModal])
 
   return (
     <>
@@ -187,55 +171,18 @@ export function ExpandableInfographic({ src, alt, title, className = "" }: Expan
         </div>
       )}
 
-      {/* Fullscreen Modal */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-8"
-            onClick={closeModal}
-          >
-            {/* Backdrop */}
-            <div className="absolute inset-0 bg-black/95" />
-
-            {/* Close button */}
-            <button
-              onClick={closeModal}
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-              aria-label="Close infographic"
-            >
-              <X className="w-6 h-6 text-white" />
-            </button>
-
-            {/* Image container */}
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="relative w-full h-full max-w-7xl max-h-[90vh] flex items-center justify-center"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Image
-                src={src}
-                alt={alt}
-                fill
-                className="object-contain"
-                sizes="100vw"
-                priority
-              />
-            </motion.div>
-
-            {/* Caption */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-center text-white/70 text-sm max-w-2xl px-4">
-              {alt}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Full-screen view */}
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogContent
+          aria-describedby={undefined}
+          className="flex h-[100dvh] max-w-none flex-col border-0 bg-black/95 p-4 text-white sm:rounded-none sm:p-8"
+        >
+          <div className="relative min-h-0 flex-1">
+            <Image src={src} alt={alt} fill className="object-contain" sizes="100vw" />
+          </div>
+          <DialogTitle className="mx-auto max-w-2xl text-center text-sm font-normal text-white/70">{alt}</DialogTitle>
+        </DialogContent>
+      </Dialog>
     </>
   )
 }

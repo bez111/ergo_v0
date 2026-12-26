@@ -1,34 +1,19 @@
-"use client"
-
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-
-import { useState } from "react"
-import { motion } from "framer-motion"
+/* eslint-disable react/no-unescaped-entities */
 
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { ShareCTA } from "@/components/blog/share-cta"
 import { ShareInline } from "@/components/blog/share-inline"
 import { ExpandableInfographic } from "@/components/blog/expandable-infographic"
 import { StickyTOC } from "@/components/blog/sticky-toc"
-import {
-  Code,
-  Database,
-  Eye,
-  CheckCircle,
-  ChevronDown,
-  Lock,
-  Layers,
-  Network
-} from "lucide-react"
+import { Code, Database, Eye, CheckCircle, Lock, Layers, Network } from "lucide-react"
 import { Link } from "@/i18n/navigation"
+import { FaqList } from "@/components/faq-list"
 
 export default function ErgoScriptArticleClient() {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
 
   const tldrItems = [
     {
@@ -119,12 +104,7 @@ export default function ErgoScriptArticleClient() {
           />
 
           {/* Hero */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-10"
-          >
+          <header className="mb-10">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight">
               ErgoScript in 30 Minutes: A Practical Introduction to Ergo’s Smart Contract Language
             </h1>
@@ -142,24 +122,14 @@ export default function ErgoScriptArticleClient() {
                 utm="?utm_source=share_hero"
               />
             </div>
-          </motion.header>
+          </header>
 
           {/* TL;DR */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">TL;DR</h2>
             <div className="grid gap-3">
-              {tldrItems.map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.35, delay: i * 0.05 }}
-                >
+              {tldrItems.map((item) => (
+                <div key={item.title}>
                   <Card className="bg-black border border-white/10 rounded-xl">
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
@@ -171,18 +141,13 @@ export default function ErgoScriptArticleClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Contents - Hidden on 2xl where sticky TOC shows */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mb-12 2xl:hidden"
-          >
+          <section className="mb-12 2xl:hidden">
             <Card className="bg-black/80 border border-orange-500/20 rounded-2xl">
               <CardHeader className="pb-4">
                 <CardTitle className="text-lg text-white flex items-center gap-2">
@@ -204,15 +169,10 @@ export default function ErgoScriptArticleClient() {
                 </nav>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* Article */}
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="prose prose-lg prose-invert max-w-none"
-          >
+          <article className="prose prose-lg prose-invert max-w-none">
             {/* Introduction */}
             <section
               id="introduction"
@@ -399,46 +359,15 @@ export default function ErgoScriptArticleClient() {
               </div>
             </section>
 
-          </motion.article>
+          </article>
 
           {/* FAQ */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.1 }}
-            className="mb-16"
-            id="faq"
-          >
+          <section id="faq" className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">Frequently Asked Questions</h2>
             <div className="space-y-4">
-              {faqItems.map((faq, index) => (
-                <Card key={index} className="bg-black border border-white/10 rounded-2xl">
-                  <Collapsible
-                    open={openFAQ === index}
-                    onOpenChange={(open) => setOpenFAQ(open ? index : null)}
-                  >
-                    <CollapsibleTrigger asChild>
-                      <button className="w-full text-left">
-                        <CardContent className="p-6 flex items-center justify-between hover:bg-black/70 transition-colors">
-                          <h3 className="text-lg font-semibold text.white pr-4">{faq.question}</h3>
-                          <ChevronDown
-                            className={`w-5 h-5 text-neutral-400 transition-transform shrink-0 ${
-                              openFAQ === index ? "rotate-180" : ""
-                            }`}
-                          />
-                        </CardContent>
-                      </button>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <CardContent className="px-6 pb-6 pt-0">
-                        <p className="text-gray-300 leading-relaxed">{faq.answer}</p>
-                      </CardContent>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </Card>
-              ))}
+              <FaqList items={faqItems} />
             </div>
-          </motion.section>
+          </section>
 
           {/* Share CTA */}
           <ShareCTA
@@ -449,17 +378,12 @@ export default function ErgoScriptArticleClient() {
           />
 
           {/* Continue learning */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">
               Continue Learning
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <a href="/blog/eutxo-vs-accounts" className="group">
+              <Link href="/blog/eutxo-vs-accounts" className="group">
                 <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300 h-full">
                   <CardContent className="p-6">
                     <div className="flex.items-start gap-4">
@@ -484,9 +408,9 @@ export default function ErgoScriptArticleClient() {
                     </div>
                   </CardContent>
                 </Card>
-              </a>
+              </Link>
 
-              <a href="/blog/babel-fees" className="group">
+              <Link href="/blog/babel-fees" className="group">
                 <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all.duration-300 h-full">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
@@ -510,9 +434,9 @@ export default function ErgoScriptArticleClient() {
                     </div>
                   </CardContent>
                 </Card>
-              </a>
+              </Link>
             </div>
-          </motion.section>
+          </section>
 
           {/* Email capture */}
           <FinalCTASimple

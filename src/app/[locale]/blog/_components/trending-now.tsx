@@ -1,88 +1,30 @@
-"use client"
-
-import { Link } from "@/i18n/navigation"
 import Image from "next/image"
-import type { BlogPost } from "../_lib/blog-data"
+import { Link } from "@/i18n/navigation"
+import { formatPostDate, type BlogPost } from "../_lib/blog-data"
 
-interface TrendingNowProps {
-  posts: BlogPost[]
-  categories: { id: string; name: string; color?: string }[]
-}
-
-export default function TrendingNow(props: TrendingNowProps) {
-  const { posts } = props;
-
-  // Format date
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', { 
-      month: 'short', 
-      day: 'numeric',
-      year: 'numeric',
-      timeZone: 'UTC',
-    })
-  }
-
+export default function TrendingNow({ posts }: { posts: BlogPost[] }) {
   return (
-    <aside
-      className="flex flex-col w-full h-full overflow-hidden"
-      aria-labelledby="trending"
-      aria-label="Essential reads"
-    >
-      <h2 id="trending" className="text-2xl font-bold mb-6 text-white">
-        Essential Reads
-      </h2>
-      <ul className="space-y-4 flex-1 flex flex-col" role="list">
-        {posts.map((p) => (
-          <li
-            key={p.id}
-            className="flex-1"
-          >
+    <section className="flex h-full w-full flex-col" aria-labelledby="essential-reads">
+      <h2 id="essential-reads" className="mb-6 text-2xl font-bold text-white">Essential Reads</h2>
+      <ul className="flex flex-1 flex-col gap-4">
+        {posts.map((post) => (
+          <li key={post.id} className="flex-1">
             <Link
-              href={`/blog/${p.slug}`}
-              className="flex items-start gap-3 rounded-2xl bg-black/80 border border-white/10 p-4 hover:bg-black/90 transition-colors duration-200 h-full"
+              href={`/blog/${post.slug}`}
+              className="flex h-full items-start gap-3 rounded-2xl border border-white/10 bg-black/80 p-4 transition-colors duration-200 hover:border-orange-500/30 hover:bg-black/90"
             >
-              {/* Preview Image */}
-              <div className="relative h-10 w-10 rounded-xl bg-neutral-900 overflow-hidden shrink-0 border border-white/10">
-                <Image 
-                  src="/logo-ergo.svg"
-                  alt="" 
-                  fill
-                  className="object-cover rounded-xl" 
-                  loading="lazy"
-                  sizes="40px"
-                />
-              </div>
-              
-              <div className="min-w-0 flex-1 overflow-hidden">
-                {/* Category Badge (optional) */}
-                {p.category && (
-                  <span className="mb-1 inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                    {p.category.toUpperCase()}
-                  </span>
-                )}
-                
-                {/* Title - 2 lines max */}
-                <div className="text-base font-semibold text-neutral-100 line-clamp-2 leading-tight break-words">
-                  {p.title}
-                </div>
-                
-                {/* Metrics: date */}
-                <div className="mt-2 text-sm text-neutral-400 flex gap-3">
-                  <span>{formatDate(p.date)}</span>
-                </div>
-              </div>
+              <Image src="/logo-ergo.svg" alt="" width={40} height={40} className="shrink-0 rounded-xl border border-white/10 bg-neutral-900" />
+              <span className="min-w-0">
+                <span className="mb-1 inline-block rounded-full border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold uppercase text-amber-400">
+                  {post.category}
+                </span>
+                <span className="line-clamp-2 break-words text-base font-semibold leading-tight text-neutral-100">{post.title}</span>
+                <time dateTime={post.date} className="mt-2 block text-sm text-neutral-400">{formatPostDate(post.date)}</time>
+              </span>
             </Link>
-
-            {/* Hidden metadata for SEO */}
-            <article className="sr-only" itemScope itemType="https://schema.org/BlogPosting">
-              <span itemProp="headline">{p.title}</span>
-              <time itemProp="datePublished" dateTime={p.date}>{p.date}</time>
-              <meta itemProp="author" content={p.author.name} />
-              <meta itemProp="timeRequired" content={`PT${p.readTime}M`} />
-            </article>
           </li>
         ))}
       </ul>
-    </aside>
+    </section>
   )
 }

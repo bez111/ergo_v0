@@ -5,7 +5,7 @@ import remarkGfm from "remark-gfm"
 import remarkHtml from "remark-html"
 import { AlertTriangle, ChevronDown, ListOrdered, Sparkles } from "lucide-react"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
-import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema } from "@/lib/seo"
+import { createFAQSchema, createTechArticleSchema } from "@/lib/seo"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BlogHeroImage } from "@/components/blog/blog-hero-image"
@@ -84,12 +84,17 @@ function addHeadingAnchors(html: string, tocItems: TocItem[]): string {
   })
 }
 
+/** Long code lines scroll inside their block. The keyboard needs a way in. */
+function focusableCode(html: string): string {
+  return html.replace(/<pre>/g, '<pre tabindex="0">')
+}
+
 /** Tables in longform articles are useful, but on phones their intrinsic
  * column widths can widen the whole document. Keep the table intact and put
  * horizontal scrolling on a dedicated wrapper instead. */
 function wrapTables(html: string): string {
   return html.replace(/<table>([\s\S]*?)<\/table>/g, (_match, inner) => {
-    return `<div class="md-table-scroll scroll-shadow-x"><table>${inner}</table></div>`
+    return `<div class="md-table-scroll scroll-shadow-x" tabindex="0"><table>${inner}</table></div>`
   })
 }
 
@@ -159,7 +164,7 @@ async function markdownToHtml(md: string, options: { trusted?: boolean } = {}) {
     .use(remarkHtml, { sanitize: (options.trusted ?? true) ? false : true })
     .process(md)
   const tocItems: TocItem[] = []
-  const html = wrapH2Sections(wrapTables(addHeadingAnchors(String(file), tocItems)))
+  const html = wrapH2Sections(wrapTables(focusableCode(addHeadingAnchors(String(file), tocItems))))
   return { html, tocItems }
 }
 
@@ -169,7 +174,7 @@ export interface LoadedMarkdownArticle {
 }
 
 export interface MarkdownBlogPostProps {
-  /** File-name slug under src/content/blog (without `.md`). */
+  /** File-name slug under src/content/blog (without `.md`)). */
   slug: string
   /** Locale segment for canonical / breadcrumb URLs. */
   locale: string
@@ -205,19 +210,12 @@ export async function MarkdownBlogPost({
   const cover = heroImage ?? `/og/blog/${slug}.jpg`
 
   const schemas = [
-    createBreadcrumbSchema(
-      [
-        { name: "Blog", href: "/blog" },
-        { name: title, href: `/blog/${slug}` },
-      ],
-      false
-    ),
     createTechArticleSchema(articlePath, {
       headline: title,
       description,
       image: cover,
-      datePublished: datePublished ?? "2026-05-08",
-      dateModified: dateModified ?? "2026-05-08",
+      datePublished,
+      dateModified,
       keywords: frontMatter.target_keywords ?? frontMatter.tags,
     }),
     ...(faq.length > 0
@@ -252,14 +250,14 @@ export async function MarkdownBlogPost({
                 {frontMatter.excerpt}
               </p>
             )}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-500 font-mono mb-6">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-400 font-mono mb-6">
               {frontMatter.author && <span>{frontMatter.author}</span>}
               {datePublished && <span>· Published {datePublished}</span>}
               {dateModified && dateModified !== datePublished && (
                 <span>· Updated {dateModified}</span>
               )}
               {frontMatter.tags && frontMatter.tags.length > 0 && (
-                <span className="text-neutral-600">· {frontMatter.tags.slice(0, 4).join(" · ")}</span>
+                <span className="text-neutral-400">· {frontMatter.tags.slice(0, 4).join(" · ")}</span>
               )}
             </div>
             <ShareInline title={title} url={canonical} />
@@ -344,7 +342,7 @@ export async function MarkdownBlogPost({
               treatment. Styles live in globals.css. */}
           <article
             className="markdown-article max-w-none mb-16"
-            // eslint-disable-next-line react/no-danger
+             
             dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
 
@@ -359,7 +357,7 @@ export async function MarkdownBlogPost({
               className="mb-16 scroll-mt-28"
             >
               <h2 id="article-faq-heading" className="text-2xl sm:text-3xl font-bold text-white mb-8">
-                ❓ {resolved.locale === "en" ? "Frequently Asked Questions" : faqHeading}
+                {resolved.locale === "en" ? "Frequently Asked Questions" : faqHeading}
               </h2>
               <div className="space-y-4">
                 {faq.map((item) => (

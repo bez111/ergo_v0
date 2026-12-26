@@ -175,7 +175,7 @@ export function BlogAdminClient() {
           </div>
         </header>
 
-        <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+        <section className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
           <form
             ref={formRef}
             onSubmit={publish}
@@ -220,7 +220,7 @@ export function BlogAdminClient() {
                     name="slug"
                     type="text"
                     placeholder="optional"
-                    className="h-11 w-full rounded-md border border-white/10 bg-neutral-950 px-3 text-sm text-white outline-none transition placeholder:text-neutral-700 focus:border-orange-400"
+                    className="h-11 w-full rounded-md border border-white/10 bg-neutral-950 px-3 text-sm text-white outline-none transition placeholder:text-neutral-400 focus:border-orange-400"
                   />
                 </label>
               </div>
@@ -252,7 +252,7 @@ export function BlogAdminClient() {
                   onChange={(event) => handleHeroPreview(event.currentTarget.files?.[0] ?? null)}
                   className="block w-full text-sm text-neutral-300 file:mr-4 file:rounded-md file:border-0 file:bg-white/10 file:px-3 file:py-2 file:font-mono file:text-xs file:uppercase file:tracking-[0.12em] file:text-white hover:file:bg-white/15"
                 />
-                <span className="mt-3 block text-xs leading-relaxed text-neutral-500">
+                <span className="mt-3 block text-xs leading-relaxed text-neutral-400">
                   Upload can be PNG, JPG, WebP, or AVIF. The API crops it to
                   1200×630 and stores optimized JPEG + WebP in Vercel Blob.
                 </span>
@@ -288,7 +288,7 @@ export function BlogAdminClient() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-sm text-neutral-600">
+                      <div className="flex h-full items-center justify-center text-sm text-neutral-400">
                         Hero preview appears here
                       </div>
                     )}
@@ -305,14 +305,14 @@ export function BlogAdminClient() {
                     <p className="line-clamp-3 text-sm leading-relaxed text-neutral-300">
                       {preview.excerpt}
                     </p>
-                    <div className="grid gap-2 text-xs text-neutral-500 sm:grid-cols-2">
+                    <div className="grid gap-2 text-xs text-neutral-400 sm:grid-cols-2">
                       <PreviewFact icon={Hash} label="Slug" value={preview.slug} />
                       <PreviewFact icon={Calendar} label="Date" value={preview.date} />
                       <PreviewFact icon={Type} label="Category" value={preview.category} />
                       <PreviewFact icon={FileText} label="Length" value={`${preview.readTime}m · ${preview.wordCount}w`} />
                     </div>
                     <div className="rounded-md border border-white/10 bg-black/55 p-3">
-                      <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-600">
+                      <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
                         Body sample
                       </div>
                       <p className="line-clamp-4 text-xs leading-relaxed text-neutral-400">
@@ -322,7 +322,7 @@ export function BlogAdminClient() {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm leading-relaxed text-neutral-500">
+                <p className="text-sm leading-relaxed text-neutral-400">
                   Select a markdown file to preview title, slug, excerpt,
                   article length, and the blog-card hero treatment before
                   writing anything to Blob.
@@ -357,7 +357,7 @@ export function BlogAdminClient() {
 
             <div className="overflow-hidden rounded-md border border-white/10">
               <table className="w-full text-left text-sm">
-                <thead className="bg-white/[0.04] text-xs uppercase tracking-[0.14em] text-neutral-500">
+                <thead className="bg-white/[0.04] text-xs uppercase tracking-[0.14em] text-neutral-400">
                   <tr>
                     <th className="px-3 py-3 font-medium">Article</th>
                     <th className="px-3 py-3 font-medium">Status</th>
@@ -367,7 +367,7 @@ export function BlogAdminClient() {
                 <tbody className="divide-y divide-white/10">
                   {sortedEntries.length === 0 ? (
                     <tr>
-                      <td className="px-3 py-6 text-neutral-500" colSpan={3}>
+                      <td className="px-3 py-6 text-neutral-400" colSpan={3}>
                         No Blob articles loaded.
                       </td>
                     </tr>
@@ -381,8 +381,8 @@ export function BlogAdminClient() {
                           >
                             {entry.title}
                           </a>
-                          <div className="mt-1 line-clamp-2 text-xs text-neutral-500">{entry.excerpt}</div>
-                          <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-600">
+                          <div className="mt-1 line-clamp-2 text-xs text-neutral-400">{entry.excerpt}</div>
+                          <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400">
                             {entry.category} · {entry.readTime}m · {entry.wordCount}w
                           </div>
                         </td>
@@ -397,7 +397,7 @@ export function BlogAdminClient() {
                             {entry.status}
                           </span>
                         </td>
-                        <td className="px-3 py-3 font-mono text-xs text-neutral-500">
+                        <td className="px-3 py-3 font-mono text-xs text-neutral-400">
                           {entry.updatedAt}
                         </td>
                       </tr>
@@ -441,7 +441,7 @@ function PreviewFact({
     <div className="flex min-w-0 items-start gap-2 rounded-md border border-white/10 bg-white/[0.03] p-2">
       <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neutral-600" />
       <div className="min-w-0">
-        <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-600">
+        <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-400">
           {label}
         </div>
         <div className="mt-0.5 truncate text-neutral-300" title={value}>

@@ -6,7 +6,7 @@ const supersededUploadedSlugs = new Set([
   "agent-economy-live-proof-site-update",
 ])
 
-export async function getPublishedUploadedBlogPosts(): Promise<BlogPost[]> {
+async function getPublishedUploadedBlogPosts(): Promise<BlogPost[]> {
   const index = await getBlogCmsIndex()
   const staticSlugs = new Set(blogPosts.map((post) => post.slug))
 
@@ -28,7 +28,6 @@ export async function getPublishedUploadedBlogPosts(): Promise<BlogPost[]> {
       featured: false,
       trending: false,
       difficulty: "Intermediate",
-      shares: 0,
     }))
 }
 

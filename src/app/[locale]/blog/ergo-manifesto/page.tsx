@@ -1,10 +1,9 @@
 import type { Metadata } from "next"
 import { ErgoManifestoClient } from "./ErgoManifestoClient"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createFAQSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { FaqSection } from "@/components/faq-section"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
-
-export const revalidate = 86400
 
 const origin = siteConfig.siteUrl
 const PATH = "/blog/ergo-manifesto"
@@ -83,17 +82,13 @@ export default function ErgoManifestoPage() {
 
   const schemas = [
     articleSchema,
-    createBreadcrumbSchema([
-      { name: "Blog", href: "/blog" },
-      { name: "The Ergo Manifesto", href: "/blog/ergo-manifesto" },
-    ], false),
-    createFAQSchema(FAQ_ITEMS),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
       <ErgoManifestoClient />
+      <FaqSection items={FAQ_ITEMS} />
     </>
   )
 }

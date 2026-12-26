@@ -1,6 +1,8 @@
 import { siteConfig } from '@/config/site-config'
 import { getAllBlogPostsWithUploaded } from '../_lib/uploaded-posts'
 
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
 /**
  * JSON Feed 1.1 specification: https://jsonfeed.org/version/1.1
  * This provides a modern, JSON-based alternative to RSS for feed readers
@@ -37,7 +39,7 @@ export async function GET() {
           title: post.title,
           summary: post.excerpt,
           content_text: post.excerpt,
-          content_html: `<p>${post.excerpt}</p><p>By ${post.author.name}${post.author.role ? ` - ${post.author.role}` : ''}</p><p><a href="${postUrl}">Read full article</a></p>`,
+          content_html: `<p>${escapeHtml(post.excerpt)}</p><p>By ${escapeHtml([post.author.name, post.author.role].filter(Boolean).join(' - '))}</p><p><a href="${postUrl}">Read full article</a></p>`,
           image: post.image ? absolutize(baseUrl, post.image) : undefined,
           date_published: new Date(post.date).toISOString(),
           date_modified: post.lastUpdated 

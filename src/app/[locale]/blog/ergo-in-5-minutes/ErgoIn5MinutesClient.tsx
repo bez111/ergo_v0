@@ -1,15 +1,10 @@
-"use client"
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-
-import { useState } from "react"
-import { motion } from "framer-motion"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { ResponsiveTable } from "@/components/ui/responsive-table"
 import { BlockchainComparisonDiagram, SigmaProtocolsDiagram } from "@/components/diagrams/blockchain-comparison"
 import { StorageRentTimeline } from "@/components/diagrams/storage-rent-timeline"
@@ -18,21 +13,11 @@ import { ShareCTA } from "@/components/blog/share-cta"
 import { ShareInline } from "@/components/blog/share-inline"
 import { ExpandableInfographic } from "@/components/blog/expandable-infographic"
 import { StickyTOC } from "@/components/blog/sticky-toc"
-import { 
-  ChevronDown,
-  Shield,
-  Zap,
-  Coins,
-  Network,
-  Code,
-  Eye,
-  CheckCircle,
-  ArrowRight
-} from "lucide-react"
+import { Shield, Zap, Coins, Network, Code, Eye, CheckCircle, ArrowRight } from "lucide-react"
 import { Link } from "@/i18n/navigation"
+import { FaqList } from "@/components/faq-list"
 
 export function ErgoIn5MinutesClient() {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
 
   const tldrItems = [
     {
@@ -178,12 +163,7 @@ export function ErgoIn5MinutesClient() {
             className="mb-8"
           />
           {/* Hero Section - Compact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-10"
-          >
+          <div className="mb-10">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight">
               Ergo in 5 Minutes: Why It Matters & How It Works
             </h1>
@@ -200,27 +180,17 @@ export function ErgoIn5MinutesClient() {
                 utm="?utm_source=share_hero"
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* TL;DR Section - Compact */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">
               TL;DR
             </h2>
             
             <div className="grid gap-2">
-              {tldrItems.map((item, index) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                >
+              {tldrItems.map((item) => (
+                <div key={item.title}>
                   <Card className="bg-black border border-white/10 rounded-xl">
                     <CardContent className="p-3">
                       <div className="flex items-start gap-3">
@@ -238,18 +208,13 @@ export function ErgoIn5MinutesClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Article Contents - Hidden on 2xl where sticky TOC shows */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-12 2xl:hidden"
-          >
+          <section className="mb-12 2xl:hidden">
             <Card className="bg-black/80 border border-orange-500/20 rounded-2xl">
               <CardHeader className="pb-4">
                 <CardTitle className="text-lg text-white flex items-center gap-2">
@@ -271,15 +236,10 @@ export function ErgoIn5MinutesClient() {
                 </nav>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* Main Content */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <div className="prose prose-lg prose-invert max-w-none">
               
               {/* Introduction */}
@@ -356,17 +316,12 @@ export function ErgoIn5MinutesClient() {
 
                 {/* Projects Grid - Mobile Optimized */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-                  {projects.map((project, index) => (
-                    <motion.div
-                      key={project.name}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
-                    >
+                  {projects.map((project) => (
+                    <div key={project.name}>
                       <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300 h-full">
                         <CardContent className="p-4 sm:p-5">
                           <div className="flex items-center justify-between mb-3">
-                            <h4 className="font-semibold text-white text-sm sm:text-base">{project.name}</h4>
+                            <h3 className="font-semibold text-white text-sm sm:text-base">{project.name}</h3>
                             <Badge variant="outline" className="text-xs bg-black border-orange-500/30 text-orange-400 shrink-0 ml-2">
                               {project.type}
                             </Badge>
@@ -374,7 +329,7 @@ export function ErgoIn5MinutesClient() {
                           <p className="text-gray-400 text-sm leading-relaxed">{project.description}</p>
                         </CardContent>
                       </Card>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
 
@@ -484,30 +439,7 @@ export function ErgoIn5MinutesClient() {
                 </h2>
                 
                 <div className="space-y-4">
-                  {faqItems.map((faq, index) => (
-                    <Card key={index} className="bg-black border-white/10 backdrop-blur-sm rounded-3xl">
-                      <Collapsible open={openFAQ === index} onOpenChange={(open) => setOpenFAQ(open ? index : null)}>
-                        <CollapsibleTrigger asChild>
-                          <button className="w-full min-h-[44px]">
-                            <CardContent className="p-4 sm:p-6 flex items-center justify-between hover:bg-black/70 transition-colors">
-                              <h3 className="text-base sm:text-lg font-semibold text-left text-white pr-4">{faq.question}</h3>
-                              <ChevronDown 
-                                aria-hidden="true" 
-                                className={`w-5 h-5 text-neutral-400 transition-transform shrink-0 ${
-                                  openFAQ === index ? "rotate-180" : ""
-                                }`} 
-                              />
-                            </CardContent>
-                          </button>
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          <CardContent className="px-4 sm:px-6 pb-4 sm:pb-6 pt-0">
-                            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{faq.answer}</p>
-                          </CardContent>
-                        </CollapsibleContent>
-                      </Collapsible>
-                    </Card>
-                  ))}
+                  <FaqList items={faqItems} />
                 </div>
               </div>
 
@@ -520,15 +452,10 @@ export function ErgoIn5MinutesClient() {
               />
 
               {/* 2. Continue Learning */}
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.4 }}
-                className="mb-16"
-              >
+              <section className="mb-16">
                 <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">Continue Learning</h2>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <a href="/blog/eutxo-vs-accounts" className="group">
+                  <Link href="/blog/eutxo-vs-accounts" className="group">
                     <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300 h-full">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
@@ -545,9 +472,9 @@ export function ErgoIn5MinutesClient() {
                         </div>
                       </CardContent>
                     </Card>
-                  </a>
+                  </Link>
 
-                  <a href="/blog/ergo-manifesto" className="group">
+                  <Link href="/blog/ergo-manifesto" className="group">
                     <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300 h-full">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
@@ -564,12 +491,12 @@ export function ErgoIn5MinutesClient() {
                         </div>
                       </CardContent>
                     </Card>
-                  </a>
+                  </Link>
                 </div>
-              </motion.section>
+              </section>
 
             </div>
-          </motion.section>
+          </section>
 
           {/* 3. Subscribe */}
           <FinalCTASimple 

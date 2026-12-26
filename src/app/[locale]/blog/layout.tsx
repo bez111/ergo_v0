@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { createBlogSchema, getAlternates, getCanonicalUrl } from '@/lib/seo'
 import { renderSchemaScripts } from '@/components/seo/SEOSchemas'
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo/share-image"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Ergo Platform',
       images: [
         {
-          url: '/og/blog.svg',
+          url: DEFAULT_SHARE_IMAGE,
           width: 1200,
           height: 630,
           alt: 'Ergo Blog - Latest Updates, Research & Guides'
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/og/blog.svg']
+      images: [DEFAULT_SHARE_IMAGE]
     },
     alternates: {
       ...getAlternates('/blog', locale),

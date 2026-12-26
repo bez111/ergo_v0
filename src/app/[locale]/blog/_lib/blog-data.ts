@@ -29,7 +29,6 @@ export interface BlogPost {
    *  drop out of the hero just because a newer update was published. */
   pinned?: boolean
   difficulty?: 'Beginner' | 'Intermediate' | 'Advanced'
-  shares?: number // Social proof
 }
 
 // Author definitions
@@ -99,8 +98,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Ergo', 'Agent Economy', 'MCP', 'AI Agent Payments', 'Wallet Agents', 'Sage', 'Accord Protocol', 'Receipts', 'ErgoScript'],
     featured: true,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'shipping-paid-ai-on-chain',
@@ -118,8 +116,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Agent Economy', 'Accord Protocol', 'Sage', 'build log', 'Ergo testnet', 'AI agent payments', 'Claude'],
     featured: true,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'ergo-in-5-minutes',
@@ -136,8 +133,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Introduction', 'eUTXO', 'Sigma Protocols', 'Fair Launch'],
     featured: false,
     trending: true,
-    difficulty: 'Beginner',
-    shares: 300
+    difficulty: 'Beginner'
   },
   {
     id: 'ergo-manifesto',
@@ -162,8 +158,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Manifesto', 'Philosophy', 'Decentralization', 'Financial Freedom', 'Privacy'],
     featured: false,
     trending: true,
-    difficulty: 'Beginner',
-    shares: 450
+    difficulty: 'Beginner'
   },
   {
     id: 'eutxo-vs-accounts',
@@ -180,8 +175,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['eUTXO', 'Smart Contracts', 'Ethereum Comparison', 'Technical'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'autolykos-proof-of-work',
@@ -199,8 +193,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Autolykos', 'Proof-of-Work', 'GPU mining Ergo', 'ASIC resistance', 'Sustainable PoW'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'storage-rent',
@@ -217,8 +210,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Storage Rent', 'State Bloat', 'Demurrage', 'Scalability', 'Decentralization'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'ergoscript-introduction',
@@ -236,8 +228,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['ErgoScript', 'Smart Contracts', 'eUTXO', 'Ergo Developers', 'Functional Programming'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'sigma-protocols-explained',
@@ -254,8 +245,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Sigma Protocols', 'Zero Knowledge', 'Beginner Guide', 'Cryptography', 'Privacy Tutorial'],
     featured: false,
     trending: true,
-    difficulty: 'Beginner',
-    shares: 0
+    difficulty: 'Beginner'
   },
   {
     id: 'sigma-protocols-privacy',
@@ -272,8 +262,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Sigma Protocols', 'Privacy', 'Zero Knowledge', 'Compliance', 'DeFi Privacy'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'nipopows-explained',
@@ -290,8 +279,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['NiPoPoW', 'Non-interactive Proofs of Proof-of-Work', 'Light Clients', 'Cross-Chain Bridges', 'Blockchain Scalability', 'Trustless Bridges', 'Superblocks', 'Succinct Proofs'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'oracle-pools-explained',
@@ -308,8 +296,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Oracle Pools', 'Decentralized Oracles', 'Trust-Minimized Oracles', 'On-Chain Aggregation', 'Permissionless Oracles', 'eUTXO Oracles', 'DeFi Oracles', 'Oracle Security'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'babel-fees',
@@ -327,8 +314,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Babel Fees', 'Gas Abstraction', 'eUTXO', 'DeFi UX', 'On-chain Markets'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'agent-economy-manifesto',
@@ -347,8 +333,7 @@ export const blogPosts: BlogPost[] = [
     featured: true,
     pinned: true,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'ergoscript-acceptance-predicates',
@@ -365,8 +350,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['ErgoScript', 'AI agent payments', 'acceptance predicates', 'eUTXO', 'work verification'],
     featured: false,
     trending: true,
-    difficulty: 'Advanced',
-    shares: 0
+    difficulty: 'Advanced'
   },
   {
     id: 'notes-vs-tokens',
@@ -383,8 +367,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Ergo Notes', 'native tokens', 'AI agent payments', 'bearer instruments', 'programmable credit'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'ergo-agent-economy-q2-2026',
@@ -401,8 +384,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Accord Protocol', 'Ergo', 'AI agent payments', 'MCP', 'x402', 'developer update'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'state-of-agent-payments-2026',
@@ -419,8 +401,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['AI agent payments', 'x402', 'Stripe', 'Ergo', 'Accord Protocol', 'machine payments'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   },
   {
     id: 'build-agent-pays-for-api',
@@ -437,8 +418,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['Ergo', 'AI agent payments', 'API monetization', 'x402', 'developer tutorial', 'testnet'],
     featured: false,
     trending: true,
-    difficulty: 'Advanced',
-    shares: 0
+    difficulty: 'Advanced'
   },
   {
     id: 'agents-cant-use-stripe',
@@ -456,104 +436,12 @@ export const blogPosts: BlogPost[] = [
     tags: ['Stripe', 'agentic commerce', 'AI agent payments', 'x402', 'Ergo', 'Accord Protocol'],
     featured: false,
     trending: true,
-    difficulty: 'Intermediate',
-    shares: 0
+    difficulty: 'Intermediate'
   }
 ]
 
 // Category definitions with metadata for SEO
-export interface Category {
-  id: string
-  name: string
-  slug: string
-  description: string
-  icon: string
-  color: string
+
+export function formatPostDate(date: string): string {
+  return new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })
 }
-
-export const categoryDefinitions: Category[] = [
-  {
-    id: 'vision',
-    name: 'Vision',
-    slug: 'vision',
-    description: 'Foundational vision and manifesto of Ergo Platform',
-    icon: 'Eye',
-    color: 'orange'
-  },
-  {
-    id: 'philosophy',
-    name: 'Philosophy',
-    slug: 'philosophy',
-    description: 'Principles and foundational ideas behind Ergo Platform',
-    icon: 'BookOpen',
-    color: 'purple'
-  },
-  {
-    id: 'defi',
-    name: 'DeFi',
-    slug: 'defi',
-    description: 'Decentralized finance innovations, protocols, and applications on Ergo',
-    icon: 'Coins',
-    color: 'orange'
-  },
-  {
-    id: 'technology',
-    name: 'Technology',
-    slug: 'technology',
-    description: 'Deep dives into Ergo\'s technical architecture and blockchain innovations',
-    icon: 'Cog',
-    color: 'blue'
-  },
-  {
-    id: 'development',
-    name: 'Development',
-    slug: 'development',
-    description: 'Developer tutorials, guides, and best practices for building on Ergo',
-    icon: 'Code2',
-    color: 'green'
-  },
-  {
-    id: 'mining',
-    name: 'Mining',
-    slug: 'mining',
-    description: 'Mining guides, hardware reviews, and optimization strategies',
-    icon: 'Pickaxe',
-    color: 'purple'
-  },
-  {
-    id: 'privacy',
-    name: 'Privacy',
-    slug: 'privacy',
-    description: 'Privacy features, zero-knowledge proofs, and confidential transactions',
-    icon: 'Shield',
-    color: 'indigo'
-  },
-  {
-    id: 'ecosystem',
-    name: 'Ecosystem',
-    slug: 'ecosystem',
-    description: 'Updates, news, and highlights from the Ergo ecosystem',
-    icon: 'Network',
-    color: 'cyan'
-  }
-]
-
-// Extract unique categories from blog posts (legacy compatibility)
-export const categories = Array.from(new Set(blogPosts.map(post => post.category))).sort()
-
-export function getBlogPost(slug: string): BlogPost | undefined {
-  return blogPosts.find(post => post.slug === slug)
-}
-
-export function getRelatedPosts(currentSlug: string, limit: number = 3): BlogPost[] {
-  const currentPost = getBlogPost(currentSlug)
-  if (!currentPost) return []
-  
-  return blogPosts
-    .filter(post => post.slug !== currentSlug)
-    .filter(post => 
-      post.category === currentPost.category ||
-      post.tags?.some(tag => currentPost.tags?.includes(tag))
-    )
-    .slice(0, limit)
-} 
