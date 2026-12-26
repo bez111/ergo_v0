@@ -286,28 +286,13 @@
   text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
 }
 
-/* Glitch Hex Animations */
+/* The logo shakes for a moment. It stays at full strength, so it can be read all the time. */
 @keyframes glitch {
-  0%, 100% { 
-    transform: translate(0,0); 
-    opacity: 0.4; 
-  }
-  20% { 
-    transform: translate(-2px,2px); 
-    opacity: 0.7; 
-  }
-  40% { 
-    transform: translate(2px,-2px); 
-    opacity: 0.4; 
-  }
-  60% { 
-    transform: translate(-1px,1px); 
-    opacity: 0.6; 
-  }
-  80% { 
-    transform: translate(2px,2px); 
-    opacity: 0.4; 
-  }
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(2px, 2px); }
 }
 
 /* An icon keeps its size next to a long text */
