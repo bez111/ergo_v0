@@ -1,12 +1,8 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import {
-  createTechArticleSchema,
-  createSoftwareAppSchema,
-  getAlternates,
-  getCanonicalUrl
-} from "@/lib/seo"
+import { createTechArticleSchema, createSoftwareAppSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { TechnologyFrame } from "@/components/technology/TechnologyFrame"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -46,7 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function OraclePoolsLayout({ children }: { children: React.ReactNode }) {
+export default async function OraclePoolsLayout({ children, params }: Props) {
+  const { locale } = await params
   const schemas = [
     createTechArticleSchema(`/technology/${SEO.slug}`, {
       headline: "Oracle Pools: Decentralized Data Feeds on Ergo",
@@ -72,7 +69,7 @@ export default function OraclePoolsLayout({ children }: { children: React.ReactN
   return (
     <>
       {renderSchemaScripts(schemas)}
-      {children}
+      <TechnologyFrame locale={locale} slug={SEO.slug}>{children}</TechnologyFrame>
     </>
   )
 }

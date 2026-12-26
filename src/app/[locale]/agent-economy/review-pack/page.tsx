@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import {
   ArrowRight,
   BadgeCheck,
@@ -25,7 +26,7 @@ export async function generateMetadata({
   const { locale } = await params
 
   return {
-    title: "Agent Economy Review Pack | Ergo",
+    title: "Agent Economy Review Pack",
     description:
       "A reviewer handoff pack for Ergo's Agent Economy testnet proof: public evidence, scope, checklist, excluded claims, and mainnet gate rules.",
     alternates: getAlternates("/agent-economy/review-pack", locale),
@@ -52,8 +53,8 @@ export async function generateMetadata({
       description:
         "A public handoff pack for external review, audit scope, evidence, and mainnet gate controls.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
   }
 }
@@ -64,7 +65,7 @@ const repositoryEntries = Object.entries(agentEconomyReviewPack.repositories)
 export default function AgentEconomyReviewPackPage() {
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
@@ -73,7 +74,7 @@ export default function AgentEconomyReviewPackPage() {
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "Review Pack", href: "/agent-economy/review-pack" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-end">
@@ -114,7 +115,7 @@ export default function AgentEconomyReviewPackPage() {
               <div className="rounded-lg border border-white/10 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Review posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -190,7 +191,7 @@ export default function AgentEconomyReviewPackPage() {
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             <div>
               <SectionHeader
                 eyebrow="Repositories"
@@ -260,7 +261,7 @@ export default function AgentEconomyReviewPackPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -268,7 +269,7 @@ export default function AgentEconomyReviewPackPage() {
 function ReviewStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-sm font-semibold text-orange-50">{value}</div>
     </div>
   )
@@ -375,7 +376,7 @@ function ArtifactRow({
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       ) : (
-        <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-600">Pending</span>
+        <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-400">Pending</span>
       )}
     </div>
   )

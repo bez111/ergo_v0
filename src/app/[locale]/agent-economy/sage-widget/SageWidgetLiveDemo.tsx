@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 
 import { useMemo, useRef, useState } from "react"
@@ -206,7 +206,7 @@ export function SageWidgetLiveDemo() {
       <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_420px]">
         <div className="space-y-4">
           <label className="block">
-            <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+            <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
               {t("question")}
             </span>
             <textarea
@@ -246,7 +246,7 @@ export function SageWidgetLiveDemo() {
             <div className="rounded-md border border-white/10 bg-white/[0.03] p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
                     {t("quote")}
                   </div>
                   <div className="mt-1 text-sm font-semibold text-white">
@@ -273,7 +273,7 @@ export function SageWidgetLiveDemo() {
 
           {quote?.quote && (
             <label className="block">
-              <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+              <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
                 {t("note")}
               </span>
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -281,7 +281,7 @@ export function SageWidgetLiveDemo() {
                   value={noteBoxId}
                   onChange={(event) => setNoteBoxId(event.target.value)}
                   placeholder={t("notePlaceholder")}
-                  className="h-11 min-w-0 flex-1 rounded-md border border-white/10 bg-neutral-950 px-3 font-mono text-xs text-white outline-none transition placeholder:text-neutral-700 focus:border-orange-400"
+                  className="h-11 min-w-0 flex-1 rounded-md border border-white/10 bg-neutral-950 px-3 font-mono text-xs text-white outline-none transition placeholder:text-neutral-400 focus:border-orange-400"
                 />
                 <button
                   type="button"
@@ -327,7 +327,7 @@ export function SageWidgetLiveDemo() {
 
           {(answer || busy === "chat") && (
             <div className="rounded-md border border-white/10 bg-neutral-950 p-4">
-              <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
+              <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
                 {t("answer")}
               </div>
               <p className="whitespace-pre-wrap text-sm leading-relaxed text-neutral-300">
@@ -351,7 +351,7 @@ export function SageWidgetLiveDemo() {
 function QuoteField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="font-mono uppercase tracking-[0.14em] text-neutral-600">{label}</dt>
+      <dt className="font-mono uppercase tracking-[0.14em] text-neutral-400">{label}</dt>
       <dd className="mt-1 truncate font-mono text-neutral-300" title={value}>
         {value}
       </dd>
@@ -378,7 +378,7 @@ function StatusLine({
         )}
         <div className="text-sm font-semibold text-white">{label}</div>
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-neutral-500">{detail}</p>
+      <p className="mt-2 text-xs leading-relaxed text-neutral-400">{detail}</p>
     </div>
   )
 }

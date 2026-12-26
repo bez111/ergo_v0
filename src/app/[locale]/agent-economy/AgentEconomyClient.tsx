@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import {
@@ -125,16 +122,6 @@ const COCKPIT_ITEMS = [
   },
 ]
 
-// ── Fade-in animation ────────────────────────────────────────────────────────
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: i * 0.07 },
-  }),
-}
-
 export function AgentEconomyClient() {
   const t = useTranslations("agentEconomy")
   const common = useTranslations("common")
@@ -152,7 +139,7 @@ export function AgentEconomyClient() {
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="relative pt-32 pb-24 overflow-hidden">
@@ -161,7 +148,7 @@ export function AgentEconomyClient() {
 
             <Breadcrumbs
               items={[{ name: t("breadcrumb"), href: "/agent-economy" }]}
-              className="mb-10 opacity-70"
+              className="mb-10"
             />
 
             <div className="max-w-4xl">
@@ -199,7 +186,7 @@ export function AgentEconomyClient() {
               </p>
 
               <div className="flex flex-wrap gap-4">
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <Link
                     href="/agent-economy/start"
                     className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500 hover:border-orange-600 transition-all text-sm"
@@ -207,8 +194,8 @@ export function AgentEconomyClient() {
                     <span>{common("startBuilding")}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                </div>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <Link
                     href="/demos"
                     className="inline-flex items-center gap-2 bg-transparent hover:bg-orange-500/10 text-orange-400 font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500/50 hover:border-orange-500 transition-all text-sm"
@@ -216,8 +203,8 @@ export function AgentEconomyClient() {
                     <span>{t("hero.ctaDemos")}</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                </div>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <Link
                     href="/agent-economy/live"
                     className="inline-flex items-center gap-2 bg-transparent hover:bg-orange-500/10 text-orange-400 font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500/50 hover:border-orange-500 transition-all text-sm"
@@ -225,7 +212,7 @@ export function AgentEconomyClient() {
                     <span>{t("hero.liveHub")}</span>
                     <BarChart3 className="w-4 h-4" />
                   </Link>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
@@ -286,24 +273,17 @@ export function AgentEconomyClient() {
               {stripeProblemItems.map((item, i) => {
                 const Icon = STRIPE_PROBLEM_ICONS[i]
                 return (
-                  <motion.div
-                    key={item.title}
-                    custom={i}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                  >
+                  <div key={item.title} data-reveal>
                     <Card className="h-full bg-black/80 border border-white/8 rounded-3xl hover:border-orange-500/30 transition-all duration-300">
                       <CardContent className="p-6">
-                        <div className="w-9 h-9 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-4">
+                        <div className="w-9 h-9 shrink-0 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-4">
                           <Icon className="w-4 h-4 text-red-400" />
                         </div>
                         <h3 className="font-bold text-white mb-2 text-base">{item.title}</h3>
                         <p className="text-neutral-400 text-sm leading-relaxed">{item.body}</p>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 )
               })}
             </div>
@@ -313,7 +293,7 @@ export function AgentEconomyClient() {
         {/* ── Programmable Credit Unlock ─────────────────────────────────── */}
         <section className="py-24 bg-neutral-950/40 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-14 items-start">
+            <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-8 lg:gap-14 items-start">
               <div>
                 <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">
                   {t("creditUnlock.sectionLabel")}
@@ -340,24 +320,17 @@ export function AgentEconomyClient() {
                 {creditUnlockItems.map((item, i) => {
                   const Icon = CREDIT_UNLOCK_ICONS[i]
                   return (
-                    <motion.div
-                      key={item.title}
-                      custom={i}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true }}
-                      variants={fadeUp}
-                    >
+                    <div key={item.title} data-reveal>
                       <Card className="h-full bg-black/80 border border-white/8 rounded-3xl hover:border-orange-500/35 transition-all duration-300">
                         <CardContent className="p-6">
-                          <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-4">
+                          <div className="w-10 h-10 shrink-0 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-4">
                             <Icon className="w-5 h-5 text-orange-400" />
                           </div>
                           <h3 className="font-bold text-white mb-2 text-base">{item.title}</h3>
                           <p className="text-neutral-400 text-sm leading-relaxed">{item.body}</p>
                         </CardContent>
                       </Card>
-                    </motion.div>
+                    </div>
                   )
                 })}
               </div>
@@ -389,21 +362,14 @@ export function AgentEconomyClient() {
               {whyErgoItems.map((item, i) => {
                 const Icon = WHY_ERGO_ICONS[i]
                 return (
-                  <motion.div
-                    key={item.title}
-                    custom={i}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                  >
+                  <div key={item.title} data-reveal>
                     <Link
                       href={item.href}
                       className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-3xl"
                     >
                       <Card className="h-full bg-black/80 border border-white/8 rounded-3xl hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
                         <CardContent className="p-6">
-                          <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-4 group-hover:bg-orange-500/20 group-hover:border-orange-500/40 transition-all">
+                          <div className="w-10 h-10 shrink-0 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-4 group-hover:bg-orange-500/20 group-hover:border-orange-500/40 transition-all">
                             <Icon className="w-5 h-5 text-orange-400" />
                           </div>
                           <h3 className="font-bold text-white mb-2 text-base group-hover:text-orange-100 transition-colors">
@@ -412,14 +378,14 @@ export function AgentEconomyClient() {
                           <p className="text-neutral-400 text-sm leading-relaxed group-hover:text-neutral-300 transition-colors">
                             {item.body}
                           </p>
-                          <div className="mt-4 flex items-center gap-1 text-orange-500/60 group-hover:text-orange-400 transition-colors text-xs font-mono">
+                          <div className="mt-4 flex items-center gap-1 text-orange-400/80 group-hover:text-orange-400 transition-colors text-xs font-mono">
                             <span>{t("solution.learnMore")}</span>
                             <ChevronRight className="w-3 h-3" />
                           </div>
                         </CardContent>
                       </Card>
                     </Link>
-                  </motion.div>
+                  </div>
                 )
               })}
             </div>
@@ -429,7 +395,7 @@ export function AgentEconomyClient() {
         {/* ── Architecture Stack ───────────────────────────────────────────── */}
         <section id="architecture" className="py-24 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-16 items-start">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-8 lg:gap-16 items-start">
 
               {/* Left: copy */}
               <div>
@@ -483,22 +449,14 @@ export function AgentEconomyClient() {
 
               {/* Right: stack diagram */}
               <div className="space-y-2">
-                {stackLayerItems.map((layer, i) => (
-                  <motion.div
-                    key={layer.label}
-                    custom={i}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                    className={`
+                {stackLayerItems.map((layer) => (
+                  <div key={layer.label} data-reveal className={`
                       group relative rounded-2xl border px-5 py-4 transition-all duration-200
                       ${layer.status === "live"
                         ? "bg-orange-500/5 border-orange-500/20 hover:bg-orange-500/10 hover:border-orange-500/40"
-                        : "bg-neutral-900/40 border-white/8 opacity-60"
+                        : "bg-neutral-900/40 border-white/8"
                       }
-                    `}
-                  >
+                    `}>
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-center gap-3">
                         <span
@@ -526,7 +484,7 @@ export function AgentEconomyClient() {
                         </span>
                       )}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -556,14 +514,7 @@ export function AgentEconomyClient() {
               {useCaseItems.map((uc, i) => {
                 const Icon = USE_CASE_ICONS[i]
                 return (
-                  <motion.div
-                    key={uc.title}
-                    custom={i}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                  >
+                  <div key={uc.title} data-reveal>
                     <Card className="h-full bg-black/80 border border-white/8 rounded-3xl hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-300">
                       <CardContent className="p-7">
                         <div className="flex items-center gap-4 mb-5">
@@ -578,7 +529,7 @@ export function AgentEconomyClient() {
                         <p className="text-neutral-400 text-sm leading-relaxed">{uc.detail}</p>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 )
               })}
             </div>
@@ -601,15 +552,10 @@ export function AgentEconomyClient() {
         {/* ── BetterMoneyLabs CTA ──────────────────────────────────────────── */}
         <section className="py-24 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
+            <div data-reveal>
               <Card className="bg-gradient-to-br from-orange-500/10 via-black/80 to-black/80 border border-orange-500/25 rounded-3xl overflow-hidden">
                 <CardContent className="p-10 md:p-14">
-                  <div className="grid md:grid-cols-[1fr_auto] gap-10 items-center">
+                  <div className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-10 items-center">
                     <div>
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 mb-6">
                         <span className="text-orange-400 font-mono text-xs uppercase tracking-widest">
@@ -631,7 +577,7 @@ export function AgentEconomyClient() {
                       </p>
                     </div>
                     <div className="flex flex-col gap-3 md:items-end">
-                      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                      <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                         <Link
                           href="/build/agent-payments"
                           className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500 hover:border-orange-600 transition-all text-sm whitespace-nowrap"
@@ -639,8 +585,8 @@ export function AgentEconomyClient() {
                           <span>{t("bml.ctaArchitecture")}</span>
                           <ArrowRight className="w-4 h-4" />
                         </Link>
-                      </motion.div>
-                      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                      </div>
+                      <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                         <Link
                           href="#builder-form"
                           className="inline-flex items-center gap-2 bg-transparent hover:bg-orange-500/10 text-orange-400 font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500/40 hover:border-orange-500 transition-all text-sm whitespace-nowrap"
@@ -648,12 +594,12 @@ export function AgentEconomyClient() {
                           <span>{t("bml.ctaTalk")}</span>
                           <ChevronRight className="w-4 h-4" />
                         </Link>
-                      </motion.div>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -730,18 +676,11 @@ export function AgentEconomyClient() {
                   description: "Three working testnet demos: agent buys API call, agent pays on credit, community reserve. Open-source Fleet SDK examples.",
                   url: "/demos",
                 },
-              ].map((project, i) => {
+              ].map((project) => {
                 const Icon = project.icon
                 return (
-                  <motion.div
-                    key={project.name}
-                    custom={i}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                  >
-                    <a
+                  <div key={project.name} data-reveal>
+                    <Link
                       href={project.url}
                       target={project.url.startsWith("/") ? undefined : "_blank"}
                       rel={project.url.startsWith("/") ? undefined : "noopener noreferrer"}
@@ -750,7 +689,7 @@ export function AgentEconomyClient() {
                       <Card className="h-full bg-black/80 border border-white/8 rounded-3xl hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-300">
                         <CardContent className="p-7">
                           <div className="flex items-start justify-between mb-4">
-                            <div className="w-11 h-11 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-all">
+                            <div className="w-11 h-11 shrink-0 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-all">
                               <Icon className="w-5 h-5 text-orange-400" />
                             </div>
                             <span className={`text-xs font-mono px-2.5 py-1 rounded-full border ${
@@ -773,14 +712,14 @@ export function AgentEconomyClient() {
                           <p className="text-neutral-400 text-sm leading-relaxed">
                             {project.description}
                           </p>
-                          <div className="mt-4 flex items-center gap-1 text-orange-500/60 group-hover:text-orange-400 transition-colors text-xs font-mono">
+                          <div className="mt-4 flex items-center gap-1 text-orange-400/80 group-hover:text-orange-400 transition-colors text-xs font-mono">
                             <span>{project.url.startsWith("/") ? "View demos" : "View project"}</span>
                             <ExternalLink className="w-3 h-3" />
                           </div>
                         </CardContent>
                       </Card>
-                    </a>
-                  </motion.div>
+                    </Link>
+                  </div>
                 )
               })}
             </div>
@@ -804,7 +743,7 @@ export function AgentEconomyClient() {
           />
         </div>
 
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -814,7 +753,7 @@ function LiveCockpit() {
   return (
     <section id="live-cockpit" className="py-24 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-[0.75fr_1.25fr] gap-10 lg:gap-14 items-start">
+        <div className="grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] gap-10 lg:gap-14 items-start">
           <div className="lg:sticky lg:top-28">
             <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">
               Live cockpit
@@ -858,24 +797,13 @@ function LiveCockpit() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
-            {COCKPIT_ITEMS.map((item, i) => {
+            {COCKPIT_ITEMS.map((item) => {
               const Icon = item.icon
               const external = item.href.startsWith("http")
               return (
-                <motion.a
-                  key={item.name}
-                  href={item.href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  custom={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                  className="group min-h-[248px] rounded-2xl border border-white/10 bg-black/70 p-5 hover:border-orange-500/40 hover:bg-orange-500/[0.035] transition-all"
-                >
+                <Link key={item.name} href={item.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} data-reveal className="group min-h-[248px] rounded-2xl border border-white/10 bg-black/70 p-5 hover:border-orange-500/40 hover:bg-orange-500/[0.035] transition-all">
                   <div className="flex items-start justify-between gap-4 mb-5">
-                    <div className="w-11 h-11 rounded-xl border border-orange-500/25 bg-orange-500/10 flex items-center justify-center">
+                    <div className="w-11 h-11 shrink-0 rounded-xl border border-orange-500/25 bg-orange-500/10 flex items-center justify-center">
                       <Icon className="w-5 h-5 text-orange-300" />
                     </div>
                     <span
@@ -904,7 +832,7 @@ function LiveCockpit() {
                     {item.action}
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
-                </motion.a>
+                </Link>
               )
             })}
           </div>

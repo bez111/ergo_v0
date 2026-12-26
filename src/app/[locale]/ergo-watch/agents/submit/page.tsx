@@ -18,7 +18,7 @@ import { Link } from "@/i18n/navigation"
 export const dynamic = "force-static"
 
 export const metadata: Metadata = {
-  title: "Submit your agent service | Ergo",
+  title: "Submit your agent service",
   description:
     "Compatibility bridge for older Ergo Watch agent submit links. New provider manifests should use the Agent Service publish validator and operator-review draft flow.",
   alternates: { canonical: `${siteConfig.siteUrl}/ergo-watch/agents/submit` },
@@ -110,7 +110,7 @@ export default function SubmitAgentPage() {
             </div>
           </div>
 
-          <footer className="mt-16 pt-8 border-t border-white/5 text-xs text-gray-500 font-mono space-y-2">
+          <footer className="mt-16 pt-8 border-t border-white/5 text-xs text-gray-400 font-mono space-y-2">
             <p>
               The old provider PR path validates against{" "}
               <a

@@ -1,25 +1,14 @@
 "use client"
 
 import { Link } from "@/i18n/navigation"
-import { motion } from "framer-motion"
-import {
-  ArrowRight,
-  BookOpen,
-  Cpu,
-  Layers,
-  ChevronDown,
-  Image as ImageIcon,
-  Bot,
-} from "lucide-react"
+import { ArrowRight, BookOpen, Cpu, Layers, Image as ImageIcon, Bot } from "lucide-react"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { useTranslations } from "next-intl"
-import { JsonLd } from "@/components/seo/json-ld"
+import { FaqList } from "@/components/faq-list"
 
 const trackIds = ["foundations", "developer", "topics", "privacy", "research"] as const
 type TrackId = typeof trackIds[number]
@@ -70,20 +59,9 @@ export default function LearnClient() {
   // Build FAQs from translations
   const faqIndices = [0, 1, 2, 3] as const
   const faqs = faqIndices.map((i) => ({
-    q: t(`faq.items.${i}.question`),
-    a: t(`faq.items.${i}.answer`),
+    question: t(`faq.items.${i}.question`),
+    answer: t(`faq.items.${i}.answer`),
   }))
-
-  const faqJsonLd = useMemo(() => ({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a }
-    }))
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [])
 
   const activeTrackData = learningTracks.find((track) => track.id === activeTrack)!
 
@@ -120,7 +98,7 @@ export default function LearnClient() {
       <div className="min-h-screen relative pb-24">
         <Breadcrumbs items={[{ name: tLearn("title"), href: "/learn" }]} variant="hidden" />
 
-        <motion.section initial={false} className="pt-28 pb-10 px-4">
+        <section className="pt-28 pb-10 px-4">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-6 md:gap-12 items-center">
               <div>
@@ -136,13 +114,9 @@ export default function LearnClient() {
                   <Link href="/start">{t("startButton")}</Link>
                 </Button>
               </div>
-              <motion.div
-                className="relative z-10"
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              >
+              <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                 <div className="bg-black/80 border border-white/10 rounded-2xl md:rounded-3xl p-4 md:p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                  <h3 className="text-2xl font-bold mb-6 text-center text-white">{t("quickReference.title")}</h3>
+                  <h2 className="text-2xl font-bold mb-6 text-center text-white">{t("quickReference.title")}</h2>
                   <div className="grid grid-cols-1 gap-4">
                     {quickRefItems.map((item) => (
                       <Link
@@ -155,7 +129,7 @@ export default function LearnClient() {
                             {item.icon}
                           </div>
                           <div>
-                            <h4 className="font-semibold text-white text-lg">{item.name}</h4>
+                            <h3 className="font-semibold text-white text-lg">{item.name}</h3>
                             <p className="text-sm text-neutral-300 mt-1">{item.subtitle}</p>
                           </div>
                         </div>
@@ -163,10 +137,10 @@ export default function LearnClient() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         <section className="px-4 py-12">
           <div className="max-w-6xl mx-auto bg-black/70 border border-white/10 rounded-3xl p-6 md:p-10 backdrop-blur">
@@ -174,6 +148,8 @@ export default function LearnClient() {
               {learningTracks.map((track) => (
                 <button
                   key={track.id}
+                  type="button"
+                  aria-pressed={activeTrack === track.id}
                   onClick={() => setActiveTrack(track.id as TrackId)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm border transition-all ${
                     activeTrack === track.id ? "bg-white text-black border-white" : "border-white/10 hover:border-white/30 text-white"
@@ -181,7 +157,7 @@ export default function LearnClient() {
                 >
                   <span className={`inline-flex h-2 w-2 rounded-full bg-gradient-to-r ${track.gradient}`} />
                   {track.label}
-                  <span className="text-xs text-gray-400">{track.badge}</span>
+                  <span className="text-xs opacity-80">{track.badge}</span>
                 </button>
               ))}
             </div>
@@ -189,12 +165,12 @@ export default function LearnClient() {
             <div className="grid lg:grid-cols-2 gap-8">
               <div>
                 <p className="text-sm uppercase tracking-[0.3em] text-gray-400 mb-3">{t("tracks.curatedPathway")}</p>
-                <h3 className="text-3xl font-bold text-white mb-4">{activeTrackData.label}</h3>
+                <h2 className="text-3xl font-bold text-white mb-4">{activeTrackData.label}</h2>
                 <p className="text-gray-300 mb-6">{activeTrackData.description}</p>
                 <ul className="space-y-3 mb-6">
                   {activeTrackData.bullets.map((bullet) => (
                     <li key={bullet} className="flex items-start gap-3 text-gray-200">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-orange-400 mt-1">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-orange-400 mt-1">
                         <ArrowRight className="w-3 h-3" />
               </span>
                       {bullet}
@@ -212,7 +188,7 @@ export default function LearnClient() {
                   <Cpu className="w-5 h-5 text-orange-400" />
                   <p className="text-sm uppercase tracking-wide text-gray-400">{t("tracks.stackTitle")}</p>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div className="p-4 rounded-xl bg-black/50 border border-white/10">
                     <p className="text-sm text-gray-400 mb-1">{t("tracks.stackLabels.core")}</p>
                     <p className="font-semibold text-white">{activeTrackData.stack.core}</p>
@@ -237,28 +213,10 @@ export default function LearnClient() {
 
         <section className="px-4 py-16">
           <div className="max-w-5xl mx-auto">
-            <JsonLd data={faqJsonLd} />
+            
             <h2 className="text-3xl font-bold text-white text-center mb-8">{t("faq.title")}</h2>
             <div className="space-y-4">
-              {faqs.map((faq) => (
-                <Card key={faq.q} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl">
-                  <Collapsible>
-                    <CollapsibleTrigger asChild>
-                      <button className="w-full">
-                        <CardContent className="p-6 flex items-center justify-between hover:bg-black/70 transition-colors">
-                          <h3 className="text-lg font-semibold text-left text-white">{faq.q}</h3>
-                          <ChevronDown className="w-5 h-5 text-neutral-400 transition-transform group-data-[state=open]:rotate-180" />
-                        </CardContent>
-                </button>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <CardContent className="px-6 pb-6 pt-0">
-                        <p className="text-neutral-300 leading-relaxed">{faq.a}</p>
-                      </CardContent>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </Card>
-              ))}
+              <FaqList items={faqs} />
           </div>
         </div>
       </section>
@@ -276,7 +234,7 @@ export default function LearnClient() {
               className="bg-black/80 border border-white/10 rounded-2xl md:rounded-3xl p-4 md:p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
                   <Layers className="w-6 h-6 text-orange-400" />
                 </div>
                 <div>
@@ -293,7 +251,7 @@ export default function LearnClient() {
               className="bg-black/80 border border-white/10 rounded-2xl md:rounded-3xl p-4 md:p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
                   <ArrowRight className="w-6 h-6 text-orange-400" />
                 </div>
                 <div>
@@ -317,15 +275,15 @@ export default function LearnClient() {
               <Bot className="w-5 h-5 text-orange-400" />
             </div>
             <div>
-              <p className="font-semibold text-white text-sm mb-0.5">Ready to build verifiable agent receipts?</p>
-              <p className="text-neutral-400 text-sm">Learn ErgoScript acceptance predicates, Notes, reserves, and receipt flows — a testnet-first stack with working demos.</p>
+              <p className="font-semibold text-white text-sm mb-0.5">{t("agentBanner.title")}</p>
+              <p className="text-neutral-400 text-sm">{t("agentBanner.text")}</p>
             </div>
           </div>
           <Link
             href="/build/agent-payments"
             className="flex-shrink-0 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-semibold px-5 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap"
           >
-            Receipt Stack <ArrowRight className="w-4 h-4" />
+            {t("agentBanner.cta")} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

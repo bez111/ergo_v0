@@ -15,6 +15,7 @@ export async function GET() {
     { url: '/technology/oracle-pools', priority: 0.8, changefreq: 'monthly' as const },
     { url: '/technology/velvet-forks', priority: 0.8, changefreq: 'monthly' as const },
     { url: '/technology/adaptive-emission', priority: 0.8, changefreq: 'monthly' as const },
+    { url: '/technology/babel-fees', priority: 0.8, changefreq: 'monthly' as const },
   ]
 
   const sitemap = generateCanonicalSitemap(filterIndexablePages(technologyPages))

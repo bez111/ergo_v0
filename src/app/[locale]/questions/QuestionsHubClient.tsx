@@ -1,43 +1,38 @@
 "use client";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+ 
 
-import { useState, useMemo } from "react";
+import { useTranslations } from "next-intl";
+import { useState,useMemo } from "react";
 import { Link } from "@/i18n/navigation";
-import { motion } from "framer-motion";
 import {
-  Search,
-  HelpCircle,
-  ArrowRight,
-  Code,
-  Shield,
-  Pickaxe,
-  Wallet,
-  Lightbulb,
-  Users,
-  ChevronDown,
-  Sparkles,
-  BookOpen,
-  Zap,
-  Bot
+Search,
+HelpCircle,
+ArrowRight,
+Code,
+Shield,
+Pickaxe,
+Wallet,
+Lightbulb,
+Users,
+ChevronDown,
+Sparkles,
+BookOpen,
+Zap,
+Bot,
 } from "lucide-react";
-import { QuestionEntry } from "@/data/questions";
+import type { QuestionEntry } from "@/data/questions";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card,CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-interface CategoryGroup {
-  category: { id: string; label: string };
-  questions: QuestionEntry[];
-}
+export type QuestionCardData = Pick<QuestionEntry, "slug" | "query" | "shortAnswer" | "category" | "intent">
 
 interface Props {
-  questions: QuestionEntry[];
-  questionsByCategory: CategoryGroup[];
-  featuredQuestions: QuestionEntry[];
+  questions: QuestionCardData[];
+  featuredQuestions: QuestionCardData[];
   categories: { id: string; label: string }[];
-  personas: { id: string; label: string }[];
 }
 
 const categoryIcons: Record<string, React.ElementType> = {
@@ -67,14 +62,12 @@ const intentLabels: Record<string, string> = {
 
 export function QuestionsHubClient({ 
   questions, 
-  questionsByCategory, 
   featuredQuestions,
-  categories,
-  personas 
+  categories
 }: Props) {
+  const t = useTranslations("questionsHub")
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [selectedPersona, setSelectedPersona] = useState("all");
   const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
 
   // Filter questions based on search and filters
@@ -84,10 +77,9 @@ export function QuestionsHubClient({
         q.query.toLowerCase().includes(searchQuery.toLowerCase()) ||
         q.shortAnswer.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = selectedCategory === "all" || q.category === selectedCategory;
-      const matchesPersona = selectedPersona === "all" || q.persona === selectedPersona;
-      return matchesSearch && matchesCategory && matchesPersona;
+      return matchesSearch && matchesCategory;
     });
-  }, [questions, searchQuery, selectedCategory, selectedPersona]);
+  }, [questions, searchQuery, selectedCategory]);
 
   // Group filtered questions by category
   const filteredByCategory = useMemo(() => {
@@ -114,19 +106,13 @@ export function QuestionsHubClient({
         <div className="max-w-5xl mx-auto">
           
           {/* Hero Section */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
+          <header className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Your Questions, <span className="text-orange-400">Answered</span>
+              {t("hero.title")} <span className="text-orange-400">{t("hero.titleHighlight")}</span>
             </h1>
             
             <p className="text-xl text-neutral-300 max-w-2xl mx-auto mb-8">
-              Find expert answers to common questions about Ergo blockchain. 
-              Each answer links to deep-dive resources for further learning.
+              {t("hero.subtitle")}
             </p>
 
             {/* Search */}
@@ -134,7 +120,7 @@ export function QuestionsHubClient({
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" aria-hidden="true" />
               <input
                 type="search"
-                placeholder="Search questions..."
+                placeholder={t("hero.searchPlaceholder")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-12 pr-4 py-4 bg-black/60 border border-white/10 rounded-2xl text-white placeholder:text-neutral-400 focus:outline-none focus:border-orange-500/50 transition-colors"
@@ -142,19 +128,12 @@ export function QuestionsHubClient({
                 role="searchbox"
               />
             </div>
-          </motion.header>
+          </header>
 
           {/* Filters */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-wrap gap-4 justify-center mb-12"
-            role="group"
-            aria-label="Filter questions by category"
-          >
+          <div role="group" aria-label="Filter questions by category" className="flex flex-wrap gap-4 justify-center mb-12">
             {/* Category Filter */}
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Category filter">
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("aria.categoryFilter")}>
               {categories.map(cat => (
                 <Button
                   key={cat.id}
@@ -162,7 +141,7 @@ export function QuestionsHubClient({
                   size="sm"
                   onClick={() => setSelectedCategory(cat.id)}
                   className={selectedCategory === cat.id 
-                    ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-500" 
+                    ? "bg-orange-500 hover:bg-orange-600 text-black border-orange-500" 
                     : "border-white/20 text-neutral-300 hover:text-white hover:border-orange-500/50"
                   }
                   role="radio"
@@ -173,33 +152,24 @@ export function QuestionsHubClient({
                 </Button>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Featured Questions */}
-          {searchQuery === "" && selectedCategory === "all" && selectedPersona === "all" && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-16"
-            >
+          {searchQuery === "" && selectedCategory === "all" && (
+            <section className="mb-16">
               <div className="flex items-center gap-2 mb-6">
                 <Sparkles className="w-5 h-5 text-orange-400" />
-                <h2 className="text-2xl font-bold text-white">Most Popular Questions</h2>
+                <h2 className="text-2xl font-bold text-white">{t("featured.title")}</h2>
               </div>
               
-              <div className="grid md:grid-cols-2 gap-4" role="list" aria-label="Most popular questions">
-                {featuredQuestions.slice(0, 6).map((question, index) => (
+              <div className="grid md:grid-cols-2 gap-4">
+                {featuredQuestions.slice(0, 6).map((question) => (
                   <Link 
                     key={question.slug} 
                     href={`/questions/${question.slug}`}
                     className="group block"
                   >
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: 0.1 * index }}
-                    >
+                    <div>
                       <Card className="bg-black border border-white/10 rounded-2xl hover:border-orange-400/40 transition-all duration-300 h-full">
                         <CardContent className="p-5">
                           <div className="flex items-start justify-between gap-4">
@@ -218,30 +188,26 @@ export function QuestionsHubClient({
                           </div>
                         </CardContent>
                       </Card>
-                    </motion.div>
+                    </div>
                   </Link>
                 ))}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* Questions by Category */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            {searchQuery !== "" || selectedCategory !== "all" || selectedPersona !== "all" ? (
+          <section>
+            {searchQuery !== "" || selectedCategory !== "all" ? (
               // Filtered results
               <div>
                 <div className="flex items-center gap-2 mb-6">
                   <BookOpen className="w-5 h-5 text-orange-400" />
                   <h2 className="text-2xl font-bold text-white">
-                    {filteredQuestions.length} Question{filteredQuestions.length !== 1 ? 's' : ''} Found
+                    {t("results.count", { count: filteredQuestions.length })}
                   </h2>
                 </div>
                 
-                <div className="space-y-3" role="list" aria-label="Filtered questions" aria-live="polite">
+                <div className="space-y-3">
                   {filteredQuestions.map((question) => (
                     <QuestionCard key={question.slug} question={question} />
                   ))}
@@ -250,17 +216,16 @@ export function QuestionsHubClient({
                 {filteredQuestions.length === 0 && (
                   <div className="text-center py-12">
                     <HelpCircle className="w-12 h-12 text-neutral-600 mx-auto mb-4" />
-                    <p className="text-neutral-400">No questions match your search.</p>
+                    <p className="text-neutral-400">{t("noResults.message")}</p>
                     <Button 
                       variant="outline" 
                       className="mt-4 border-white/20"
                       onClick={() => {
                         setSearchQuery("");
                         setSelectedCategory("all");
-                        setSelectedPersona("all");
                       }}
                     >
-                      Clear filters
+                      {t("noResults.clearFilters")}
                     </Button>
                   </div>
                 )}
@@ -282,7 +247,7 @@ export function QuestionsHubClient({
                           </div>
                           <div>
                             <h3 className="font-semibold text-white">{group.category.label}</h3>
-                            <p className="text-sm text-neutral-400">{group.questions.length} questions</p>
+                            <p className="text-sm text-neutral-400">{t("category.questions", { count: group.questions.length })}</p>
                           </div>
                         </div>
                         {group.questions.length > 3 && (
@@ -292,7 +257,7 @@ export function QuestionsHubClient({
                             onClick={() => toggleCategory(group.category.id)}
                             className="text-neutral-400 hover:text-white"
                           >
-                            {isExpanded ? 'Show less' : `Show all ${group.questions.length}`}
+                            {isExpanded ? t("category.showLess") : `Show all ${group.questions.length}`}
                             <ChevronDown className={`w-4 h-4 ml-1 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                           </Button>
                         )}
@@ -308,15 +273,10 @@ export function QuestionsHubClient({
                 })}
               </div>
             )}
-          </motion.section>
+          </section>
 
           {/* Agent Economy Banner */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-16 mb-8"
-          >
+          <section data-reveal className="mt-16 mb-8">
             <div className="bg-gradient-to-r from-orange-500/10 to-orange-600/5 border border-orange-500/30 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-4 justify-between">
               <div className="flex items-center gap-3">
                 <Bot className="w-6 h-6 text-orange-400 flex-shrink-0" />
@@ -338,41 +298,35 @@ export function QuestionsHubClient({
                 Testnet Demos <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </motion.section>
+          </section>
 
           {/* CTA */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-16 text-center"
-          >
+          <section className="mt-16 text-center">
             <Card className="bg-black border border-orange-500/30 rounded-2xl">
               <CardContent className="p-8">
                 <Zap className="w-10 h-10 text-orange-400 mx-auto mb-4" />
                 <h3 className="text-2xl font-bold text-white mb-2">
-                  Can't find your question?
+                  {t("cta.title")}
                 </h3>
                 <p className="text-neutral-300 mb-6 max-w-md mx-auto">
-                  Join our community on Discord or Telegram and ask directly. 
-                  Our community is always happy to help.
+                  {t("cta.description")}
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center">
-                  <Button asChild className="bg-orange-500 hover:bg-orange-600 text-white">
+                  <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black">
                     <Link href="/start/community">
-                      Join Community
+                      {t("cta.joinCommunity")}
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
                   <Button asChild variant="outline" className="border-white/20 text-white hover:bg-white/10">
                     <Link href="/learn/glossary">
-                      Browse Glossary
+                      {t("cta.browseGlossary")}
                     </Link>
                   </Button>
                 </div>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
         </div>
       </div>
@@ -381,7 +335,7 @@ export function QuestionsHubClient({
 }
 
 // Question Card Component
-function QuestionCard({ question, compact = false }: { question: QuestionEntry; compact?: boolean }) {
+function QuestionCard({ question, compact = false }: { question: QuestionCardData; compact?: boolean }) {
   return (
     <Link 
       href={`/questions/${question.slug}`}

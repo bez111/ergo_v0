@@ -1,45 +1,21 @@
+import { ClientMessages } from "@/components/i18n/client-messages"
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { postsBySlug } from '@/lib/related-content'
 import { TopicPageClient } from './TopicPageClient'
-import { getTopicBySlug, getAllTopicSlugs, getRelatedTopics, type TopicHub, type TopicResource } from '@/data/topics'
+import { getTopicBySlug,getAllTopicSlugs,getRelatedTopics,type TopicHub,type TopicResource } from '@/data/topics'
 import { type TopicsTranslations } from '@/data/topics-i18n'
-// infographics import reserved for future enhanceVisuals function
-// import { infographics } from '@/data/infographics'
 import { siteConfig } from '@/config/site-config'
-import { createBreadcrumbSchema, createTechArticleSchema, getAlternates } from "@/lib/seo"
+import { createTechArticleSchema,describe,getAlternates,getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
-import { getScopedMessages } from '@/lib/messages'
-import type { Locale } from '@/i18n/request'
+import { getMessages, getTranslations } from 'next-intl/server'
+import { locales } from '@/i18n/locales'
 import { selectPrebuildParams } from '@/lib/build-surface'
-
-// Enhanced visual with image data
-export interface EnhancedVisual extends TopicResource {
-  previewImageUrl?: string
-  imageAlt?: string
-}
+import { buildSiteSearchIndex } from '@/lib/site-search'
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>
 }
-
-// Helper to enhance visuals with image data from infographics (reserved for future use)
-/*
-function enhanceVisuals(visuals: TopicResource[]): EnhancedVisual[] {
-  return visuals.map(visual => {
-    const urlSlug = visual.url.split('/').pop()
-    const matchingInfographic = infographics.find(inf => inf.slug === urlSlug)
-    
-    if (matchingInfographic) {
-      return {
-        ...visual,
-        previewImageUrl: matchingInfographic.previewImageUrl,
-        imageAlt: matchingInfographic.imageAlt
-      }
-    }
-    return visual
-  })
-}
-*/
 
 // Helper to apply translations to a topic
 function applyTranslation(topic: TopicHub, translations?: TopicsTranslations): TopicHub {
@@ -55,6 +31,33 @@ function applyTranslation(topic: TopicHub, translations?: TopicsTranslations): T
     introduction: tr.introduction ?? topic.introduction,
     whatMakesUnique: tr.whatMakesUnique ?? topic.whatMakesUnique,
     keyDifferentiators: tr.keyDifferentiators ?? topic.keyDifferentiators,
+    keyTerms: topic.keyTerms.map((term, index) => ({ ...term, ...tr.keyTerms?.[index] })),
+  }
+}
+
+/** Links to pages that exist in the reader's language get the name that the site search uses there. */
+async function translateResources(topic: TopicHub, locale: string): Promise<TopicHub> {
+  const t = await getTranslations({ locale })
+  const pages = new Map(
+    buildSiteSearchIndex(t, locale)
+      .filter(({ type }) => type === 'page' || type === 'infographic' || type === 'topic' || type === 'project')
+      .map((page) => [page.href, page]),
+  )
+  const translate = (resource: TopicResource): TopicResource => {
+    const page = pages.get(resource.url)
+    return {
+      ...resource,
+      badge: undefined, // English words only
+      ...(page && { title: page.title, description: page.excerpt ?? resource.description }),
+    }
+  }
+
+  return {
+    ...topic,
+    startHere: topic.startHere.map(translate),
+    buildWithIt: topic.buildWithIt.map(translate),
+    philosophy: topic.philosophy.map(translate),
+    visuals: topic.visuals.map(translate),
   }
 }
 
@@ -70,39 +73,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Topic Not Found', description: 'The requested topic could not be found.' }
   }
 
-  // Get translations for non-English locales
-  let topic = baseTopic
-  if (locale !== 'en') {
-    try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs']) as { topicsData?: TopicsTranslations }
-      topic = applyTranslation(baseTopic, messages?.topicsData)
-    } catch {
-      // Fallback to English if translations fail
-    }
-  }
-
-  const path = `/topics/${slug}`
+  const { topicsData } = await getMessages({ locale }) as { topicsData: TopicsTranslations }
+  const isTranslated = Boolean(topicsData[slug])
+  const topic = applyTranslation(baseTopic, locale === 'en' ? undefined : topicsData)
+  const alternates = getAlternates(`/topics/${slug}`, locale, isTranslated ? locales : ['en'])
+  // Only the English texts have a title and a description written for search engines.
+  const english = locale === 'en' || !isTranslated
+  const title = english ? topic.seoTitle : `${topic.title} — ${topic.subtitle}`
+  const description = english ? topic.seoDescription : describe(topic.introduction)
 
   return {
-    title: topic.seoTitle,
-    description: topic.seoDescription,
+    title,
+    description,
     keywords: topic.keywords.join(', '),
     openGraph: {
-      title: topic.seoTitle,
-      description: topic.seoDescription,
-      url: `${siteConfig.siteUrl}${locale === 'en' ? '' : `/${locale}`}${path}`,
+      title,
+      description,
+      url: alternates.canonical,
       siteName: 'Ergo Blockchain',
       type: 'article',
-      locale: locale === 'en' ? 'en_US' : locale === 'ru' ? 'ru_RU' : 'zh_CN',
+      locale: getOgLocale(locale),
       images: [{ url: `${siteConfig.siteUrl}/og/hubs/topics.jpg`, width: 1200, height: 630, alt: topic.title }]
     },
     twitter: {
       card: 'summary_large_image',
-      title: topic.seoTitle,
-      description: topic.seoDescription,
+      title,
+      description,
       images: [`${siteConfig.siteUrl}/og/hubs/topics.jpg`]
     },
-    alternates: getAlternates(path, locale),
+    alternates,
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } }
   }
 }
@@ -115,18 +114,12 @@ export default async function TopicPage({ params }: Props) {
     notFound()
   }
 
-  // Get translations for non-English locales
-  let topic = baseTopic
-  let translations: TopicsTranslations | undefined
-  if (locale !== 'en') {
-    try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs']) as { topicsData?: TopicsTranslations }
-      translations = messages?.topicsData
-      topic = applyTranslation(baseTopic, translations)
-    } catch {
-      // Fallback to English if translations fail
-    }
-  }
+  const translations = locale === 'en'
+    ? undefined
+    : (await getMessages({ locale }) as { topicsData: TopicsTranslations }).topicsData
+  const topic = translations?.[slug]
+    ? await translateResources(applyTranslation(baseTopic, translations), locale)
+    : baseTopic
 
   // Apply translations to related topics too
   const baseRelatedTopics = baseTopic.relatedTopics ? getRelatedTopics(baseTopic.relatedTopics) : []
@@ -143,7 +136,7 @@ export default async function TopicPage({ params }: Props) {
       "@type": "DefinedTerm",
       "name": term.term,
       "description": term.shortDefinition,
-      "url": `${baseUrl}/learn/glossary/${term.slug}`
+      ...(term.slug && { "url": `${baseUrl}/learn/glossary/${term.slug}` })
     }))
   }
 
@@ -193,14 +186,14 @@ export default async function TopicPage({ params }: Props) {
       "@type": "DefinedTerm",
       "name": term.term,
       "description": term.shortDefinition,
-      "url": `${baseUrl}/learn/glossary/${term.slug}`
+      ...(term.slug && { "url": `${baseUrl}/learn/glossary/${term.slug}` })
     })),
     // Entities mentioned on this page
     "mentions": [
       ...topic.keyTerms.map(term => ({
         "@type": "DefinedTerm",
         "name": term.term,
-        "url": `${baseUrl}/learn/glossary/${term.slug}`
+        ...(term.slug && { "url": `${baseUrl}/learn/glossary/${term.slug}` })
       })),
       ...relatedTopicsList.map(rt => ({
         "@type": "Thing",
@@ -249,10 +242,6 @@ export default async function TopicPage({ params }: Props) {
       keywords: topic.keywords,
       about: topic.keyTerms.slice(0, 5).map(t => ({ name: t.term })),
     }),
-    createBreadcrumbSchema([
-      { name: "Topics", href: "/topics" },
-      { name: topic.title, href: `/topics/${slug}` },
-    ]),
     definedTermSetSchema,
     itemListSchema,
   ]
@@ -260,7 +249,16 @@ export default async function TopicPage({ params }: Props) {
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <TopicPageClient topic={topic} relatedTopics={relatedTopicsList} />
+      <ClientMessages locale={locale} pick={["topicPage"]}>
+        <TopicPageClient
+          topic={topic}
+          relatedTopics={relatedTopicsList}
+          posts={postsBySlug(allResources
+            .filter((resource) => resource.type === "blog" && resource.url.startsWith("/blog/"))
+            .map((resource) => resource.url.slice("/blog/".length))
+            .slice(0, 3))}
+        />
+      </ClientMessages>
     </>
   )
 }

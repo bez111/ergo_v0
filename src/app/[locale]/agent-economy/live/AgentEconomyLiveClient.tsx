@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { motion } from "framer-motion"
 import {
   AlertTriangle,
   ArrowRight,
@@ -145,15 +144,6 @@ const STATE_DOT: Record<GateState, string> = {
   degraded: "bg-neutral-400",
 }
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, delay: i * 0.05 },
-  }),
-}
-
 export function AgentEconomyLiveClient({
   initialStatus = null,
 }: {
@@ -241,7 +231,7 @@ export function AgentEconomyLiveClient({
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden pt-28 pb-16">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -250,10 +240,10 @@ export function AgentEconomyLiveClient({
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "Live Hub", href: "/agent-economy/live" },
               ]}
-              className="mb-10 opacity-70"
+              className="mb-10"
             />
 
-            <div className="grid lg:grid-cols-[1fr_360px] gap-8 lg:gap-14 items-end">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-8 lg:gap-14 items-end">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5 mb-7">
                   <Radio className="w-3.5 h-3.5 text-orange-300" />
@@ -306,7 +296,7 @@ export function AgentEconomyLiveClient({
               <div className="rounded-2xl border border-white/10 bg-black/75 p-5">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Production posture
                     </div>
                     <div className="mt-1 text-xl font-semibold text-white">
@@ -322,7 +312,7 @@ export function AgentEconomyLiveClient({
                   <MiniStat label="Signer" value={status?.summary.sage_signer_status ?? "refreshing"} />
                 </div>
                 <div className="mt-5 border-t border-white/10 pt-4">
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                     Trust dashboard
                   </div>
                   <div className="mt-3 space-y-2">
@@ -341,7 +331,7 @@ export function AgentEconomyLiveClient({
             <div className="rounded-2xl border border-white/10 bg-black/65 p-5 sm:p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                     Complete lifecycle
                   </div>
                   <h2 className="mt-2 text-2xl font-bold text-white">
@@ -372,26 +362,16 @@ export function AgentEconomyLiveClient({
               </div>
             ) : null}
 
-            <div className="grid lg:grid-cols-[1.4fr_0.6fr] gap-6 items-start">
+            <div className="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] gap-6 items-start">
               <div className="grid md:grid-cols-2 gap-4">
-                {(loading && gates.length === 0 ? skeletonGates() : gates).map((gate, i) => {
+                {(loading && gates.length === 0 ? skeletonGates() : gates).map((gate) => {
                   const Icon = GATE_ICONS[gate.id] ?? CircuitBoard
                   const external = gate.href.startsWith("http")
                   return (
-                    <motion.a
-                      key={gate.id}
-                      href={gate.href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      custom={i}
-                      initial="hidden"
-                      animate="visible"
-                      variants={fadeUp}
-                      className="group min-h-[206px] rounded-2xl border border-white/10 bg-black/70 p-5 transition-all hover:border-orange-500/40 hover:bg-orange-500/[0.035]"
-                    >
+                    <a key={gate.id} href={gate.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className="group min-h-[206px] rounded-2xl border border-white/10 bg-black/70 p-5 transition-all hover:border-orange-500/40 hover:bg-orange-500/[0.035]">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/25 bg-orange-500/10">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-orange-500/25 bg-orange-500/10">
                             <Icon className="h-5 w-5 text-orange-300" />
                           </div>
                           <span className={`h-2.5 w-2.5 rounded-full ${STATE_DOT[gate.state]}`} />
@@ -410,7 +390,7 @@ export function AgentEconomyLiveClient({
                         Inspect
                         {external ? <ExternalLink className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5" />}
                       </div>
-                    </motion.a>
+                    </a>
                   )
                 })}
               </div>
@@ -443,7 +423,7 @@ export function AgentEconomyLiveClient({
                 </div>
 
                 <div className="rounded-2xl border border-white/10 bg-black/75 p-5">
-                  <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+                  <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-400">
                     Next actions
                   </h2>
                   <div className="mt-4 space-y-3">
@@ -454,7 +434,7 @@ export function AgentEconomyLiveClient({
                         </div>
                         <div>
                           <div className="text-sm font-medium text-white">{action.label}</div>
-                          <div className="mt-1 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                          <div className="mt-1 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                             {action.blocked_by_external ? "external gate" : "ready when prior gate clears"} · {action.owner}
                           </div>
                         </div>
@@ -511,7 +491,7 @@ export function AgentEconomyLiveClient({
                       <div key={blocker.id} className="border-t border-white/10 pt-3">
                         <div className="flex items-center justify-between gap-3">
                           <div className="text-sm font-medium text-white">{blocker.label}</div>
-                          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                             {blocker.state}
                           </div>
                         </div>
@@ -563,7 +543,7 @@ export function AgentEconomyLiveClient({
         </section>
 
         <SageActivityFeed />
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -571,7 +551,7 @@ export function AgentEconomyLiveClient({
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.025] px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-lg font-semibold text-orange-100">{value}</div>
     </div>
   )
@@ -634,7 +614,7 @@ function ProofTile({
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
       <Icon className="h-5 w-5 text-orange-300" />
-      <div className="mt-4 font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="mt-4 font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 text-xl font-semibold text-white">{value}</div>
     </div>
   )
@@ -651,7 +631,7 @@ function LifecycleStageCard({
   const content = (
     <>
       <div className="flex items-start justify-between gap-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] font-mono text-xs text-orange-200">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] font-mono text-xs text-orange-200">
           {index + 1}
         </div>
         <span className={`rounded-full border px-2 py-1 font-mono text-[10px] uppercase tracking-widest ${STATE_STYLE[stage.state]}`}>

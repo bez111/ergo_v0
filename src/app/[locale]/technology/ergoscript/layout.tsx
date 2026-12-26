@@ -1,13 +1,8 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import {
-  createTechArticleSchema,
-  createFAQSchema,
-  createSoftwareAppSchema,
-  getAlternates,
-  getCanonicalUrl
-} from "@/lib/seo"
+import { createTechArticleSchema,createSoftwareAppSchema,getAlternates,getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { TechnologyFrame } from "@/components/technology/TechnologyFrame"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -48,23 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-// FAQ Content
-const FAQ_ITEMS = [
-  {
-    question: "What is ErgoScript?",
-    answer: "ErgoScript is Ergo's smart contract language based on Sigma protocols. It enables powerful, flexible, and secure smart contracts while maintaining the benefits of the UTXO model."
-  },
-  {
-    question: "Is ErgoScript similar to other smart contract languages?",
-    answer: "ErgoScript is unique, combining functional programming with cryptographic protocols. It's more secure than Solidity, preventing reentrancy attacks by design."
-  },
-  {
-    question: "How do I learn ErgoScript?",
-    answer: "Start with the official tutorials, use the ErgoScript playground for practice, and reference the documentation. Basic Scala knowledge helps but isn't required."
-  }
-]
-
-export default function ErgoScriptLayout({ children }: { children: React.ReactNode }) {
+export default async function ErgoScriptLayout({ children, params }: Props) {
+  const { locale } = await params
   const schemas = [
     createTechArticleSchema(`/technology/${SEO.slug}`, {
       headline: "ErgoScript: Smart Contract Programming Language",
@@ -80,7 +60,6 @@ export default function ErgoScriptLayout({ children }: { children: React.ReactNo
         { name: "Cryptographic protocols" },
       ],
     }),
-    createFAQSchema(FAQ_ITEMS),
     createSoftwareAppSchema({
       name: "ErgoScript",
       description: "Secure smart contract language for Ergo blockchain with Sigma protocols",
@@ -91,7 +70,7 @@ export default function ErgoScriptLayout({ children }: { children: React.ReactNo
   return (
     <>
       {renderSchemaScripts(schemas)}
-      {children}
+      <TechnologyFrame locale={locale} slug={SEO.slug}>{children}</TechnologyFrame>
     </>
   )
 }

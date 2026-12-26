@@ -36,7 +36,7 @@ export const dynamic = "force-dynamic"
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: "Agent registry — Accord Protocol providers | Ergo",
+  title: "Agent registry — Accord Protocol providers",
   description:
     "Public directory of Accord Protocol agents — paid AI services, paid APIs, and tool providers settled on Ergo or compatible rails. Sourced live from the public registry.",
   alternates: { canonical: `${siteConfig.siteUrl}/ergo-watch/agents` },
@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     description:
       "Public directory of paid AI services and agent-economy providers, settled on Ergo and compatible rails.",
     type: "website",
+    images: [{ url: "/og/agent-economy.jpg", width: 1200, height: 630 }],
   },
 }
 
@@ -90,7 +91,7 @@ export default async function AgentRegistryPage() {
           {sage && <SageFeature provider={sage} />}
 
           <section className="mt-12">
-            <h2 className="text-xs uppercase tracking-widest text-gray-500 font-mono mb-4">
+            <h2 className="text-xs uppercase tracking-widest text-gray-400 font-mono mb-4">
               All providers · {sorted.length}
             </h2>
 
@@ -236,12 +237,12 @@ function ProviderCard({ provider, highlight }: { provider: ProviderProfile; high
           >
             {provider.display_name}
           </Link>
-          <div className="text-[10px] uppercase tracking-widest text-gray-500 font-mono mt-0.5 truncate">
+          <div className="text-[10px] uppercase tracking-widest text-gray-400 font-mono mt-0.5 truncate">
             {provider.provider_id.replace("provider://", "")}
           </div>
         </div>
         {isExample && (
-          <span className="text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded border border-gray-700 text-gray-500 font-mono shrink-0">
+          <span className="text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded border border-gray-700 text-gray-400 font-mono shrink-0">
             example
           </span>
         )}
@@ -276,7 +277,7 @@ function ProviderCard({ provider, highlight }: { provider: ProviderProfile; high
             {provider.conformance?.level ?? "L?"}
           </span>
         ) : (
-          <span className="text-[9px] uppercase tracking-widest font-mono px-1.5 py-0.5 rounded border border-gray-700 text-gray-600">
+          <span className="text-[9px] uppercase tracking-widest font-mono px-1.5 py-0.5 rounded border border-gray-700 text-gray-400">
             conformance pending
           </span>
         )}
@@ -294,7 +295,7 @@ function ProviderCard({ provider, highlight }: { provider: ProviderProfile; high
             href={provider.homepage}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-gray-500 hover:text-orange-300 font-mono uppercase tracking-widest text-[10px]"
+            className="inline-flex items-center gap-1 text-gray-400 hover:text-orange-300 font-mono uppercase tracking-widest text-[10px]"
           >
             site <ExternalLink className="w-3 h-3" />
           </a>
@@ -304,7 +305,7 @@ function ProviderCard({ provider, highlight }: { provider: ProviderProfile; high
             href={provider.__sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-gray-500 hover:text-orange-300 font-mono uppercase tracking-widest text-[10px]"
+            className="inline-flex items-center gap-1 text-gray-400 hover:text-orange-300 font-mono uppercase tracking-widest text-[10px]"
           >
             <GitBranch className="w-3 h-3" /> manifest
           </a>

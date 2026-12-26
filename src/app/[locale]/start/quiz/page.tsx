@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
+import { ClientMessages } from "@/components/i18n/client-messages"
 import QuizClient from "./QuizClient"
-import { createBreadcrumbSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { getAlternates,getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 interface Props {
@@ -56,16 +57,14 @@ export default async function QuizPage({ params }: Props) {
   
   const schemas = [
     quizSchema,
-    createBreadcrumbSchema([
-      { name: t('schema.breadcrumbs.start'), href: "/start" },
-      { name: t('schema.breadcrumbs.quiz'), href: "/start/quiz" },
-    ]),
   ]
   
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <QuizClient />
+      <ClientMessages locale={locale} pick={["start.quiz"]}>
+        <QuizClient />
+      </ClientMessages>
     </>
   )
 }

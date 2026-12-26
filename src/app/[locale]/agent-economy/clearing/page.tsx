@@ -1,17 +1,11 @@
 import type { Metadata } from "next"
-import {
-  ArrowRight,
-  BadgeCheck,
-  FileJson2,
-  LockKeyhole,
-  ReceiptText,
-  ShieldCheck,
-} from "lucide-react"
+import { ArrowRight, BadgeCheck, FileJson2, LockKeyhole, ReceiptText, ShieldCheck } from "lucide-react"
+import { FaqSection } from "@/components/faq-section"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 const PATH = "/agent-economy/clearing"
@@ -137,20 +131,12 @@ export default function AutonomousWorkClearingPage() {
       keywords,
       proficiencyLevel: "Beginner",
     }),
-    createBreadcrumbSchema(
-      [
-        { name: "Agent Economy", href: "/agent-economy" },
-        { name: "Autonomous Work Clearing", href: PATH },
-      ],
-      false
-    ),
-    createFAQSchema(faq),
   ]
 
   return (
     <BackgroundWrapper>
       {renderSchemaScripts(schemas)}
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="px-4 pb-16 pt-28 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
@@ -158,7 +144,7 @@ export default function AutonomousWorkClearingPage() {
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "Autonomous Work Clearing", href: PATH },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
@@ -274,7 +260,8 @@ export default function AutonomousWorkClearingPage() {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
+      <FaqSection items={faq} />
     </BackgroundWrapper>
   )
 }

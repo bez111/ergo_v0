@@ -1,15 +1,4 @@
-import {
-  Cpu,
-  Shield,
-  TrendingUp,
-  Coins,
-  Calculator,
-  HardDrive,
-  BarChart3,
-  Settings,
-  Wrench,
-  Play,
-} from 'lucide-react'
+import { Cpu, Shield, TrendingUp, Coins, Calculator, HardDrive, BarChart3, Settings, Wrench, Play } from 'lucide-react'
 
 export const coreValues = [
   {
@@ -21,7 +10,7 @@ export const coreValues = [
   {
     icon: Shield,
     title: "Fair Launch",
-    description: "Zero pre-mine. Zero dev tax. Zero VC allocation. Every ERG mined fairly since day one.",
+    description: "No pre-mine and no VC allocation. The 4.43% treasury was paid out in the first 2.5 years; today block rewards go to miners.",
     highlight: "No insider dumps"
   },
   {
@@ -35,44 +24,6 @@ export const coreValues = [
     title: "Long-term Economics",
     description: "Storage rent pays miners forever. When emissions end, you still earn. Built for decades, not pump & dump.",
     highlight: "Earn after emissions"
-  }
-]
-
-export const comparison = [
-  {
-    criterion: "Mining Hardware",
-    bitcoin: { status: "bad", text: "ASIC-only" },
-    ethereum: { status: "warning", text: "Proof-of-Stake" },
-    monero: { status: "good", text: "CPU/GPU friendly" },
-    ergo: { status: "good", text: "GPU-optimized" }
-  },
-  {
-    criterion: "Block Reward",
-    bitcoin: { status: "warning", text: "Halving every 4y" },
-    ethereum: { status: "bad", text: "No mining" },
-    monero: { status: "good", text: "Tail emission" },
-    ergo: { status: "good", text: "3 ERG + fees + storage rent" }
-  },
-  {
-    criterion: "Future Incentives",
-    bitcoin: { status: "warning", text: "Fees only" },
-    ethereum: { status: "bad", text: "No mining" },
-    monero: { status: "good", text: "Perpetual rewards" },
-    ergo: { status: "good", text: "Storage rent" }
-  },
-  {
-    criterion: "Network Utility",
-    bitcoin: { status: "good", text: "Store of value" },
-    ethereum: { status: "good", text: "Smart contracts" },
-    monero: { status: "good", text: "Privacy payments" },
-    ergo: { status: "good", text: "DeFi + Privacy" }
-  },
-  {
-    criterion: "Mining Accessibility",
-    bitcoin: { status: "bad", text: "Industrial scale" },
-    ethereum: { status: "bad", text: "No mining" },
-    monero: { status: "good", text: "Home mining" },
-    ergo: { status: "good", text: "GPU rigs viable" }
   }
 ]
 
@@ -121,7 +72,7 @@ export const miningPools = [
     fee: "0.9%",
     paymentSystem: "PPLNS",
     minPayout: "0.5 ERG",
-    features: ["Solo mining", "Telegram bot", "MEV rewards"],
+    features: ["Solo mining", "Telegram bot"],
     servers: ["EU", "US"],
     tags: ["low-fee", "decentralized"]
   },
@@ -184,8 +135,8 @@ export const miningSteps = [
     title: "Check Your Hardware",
     description: "Verify GPU compatibility and power requirements for optimal mining performance.",
     details: [
-      "NVIDIA GTX 1060 6GB+ or AMD RX 580 8GB+",
-      "Minimum 4GB VRAM required",
+      "NVIDIA RTX 3060 12GB+ or AMD RX 580 8GB+",
+      "Minimum 8GB VRAM required",
       "Stable power supply (80+ Gold recommended)",
       "Adequate cooling and ventilation"
     ],

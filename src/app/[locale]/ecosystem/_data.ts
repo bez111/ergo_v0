@@ -159,22 +159,22 @@ What sets SigmaUSD apart from other stablecoins is its non-custodial design with
     category: "INFRASTRUCTURE", 
     status: "OPERATIONAL", 
     description: "An open-source protocol for cross-chain asset transfers between Ergo and other blockchains like Cardano, Bitcoin Runes, and Dogecoin.", 
-    longDescription: `Rosen Bridge is a decentralized cross-chain protocol that enables trustless asset transfers between Ergo and multiple blockchain networks including Cardano, Bitcoin, Dogecoin, and Ethereum. Built on cutting-edge cryptographic techniques like NiPoPoWs (Non-Interactive Proofs of Proof-of-Work), Rosen Bridge eliminates the need for centralized custodians or federated multisigs.
+    longDescription: `Rosen Bridge is an open-source protocol that moves assets between Ergo and other blockchains, including Cardano, Bitcoin, Dogecoin and Ethereum. Its consensus runs on Ergo, so the connected networks need few or no smart contracts of their own.
 
-The bridge operates through a network of independent Watchers who monitor transactions across connected chains. These Watchers use cryptographic proofs to verify cross-chain transfers without requiring trust in any single party. The protocol's security model is designed to remain robust even if a majority of Watchers are compromised, thanks to economic incentives and cryptographic guarantees built into the smart contracts.
+Two groups keep the bridge running. Watchers follow the connected networks and report deposits to Ergo. Anyone can become a watcher by locking collateral, and correct reports earn a share of the fees. Guards are a federated group that admits new members itself. They check the reports, agree on the payout and sign it together. No single party can move the funds, and guards lose their collateral if they misbehave, but the bridge relies on the majority of them being honest.
 
-Rosen Bridge supports wrapped assets in both directions, allowing users to bring Bitcoin, ADA, and other tokens to Ergo's DeFi ecosystem, while also enabling ERG and Ergo-native tokens to be used on other chains. The bridge's open-source architecture means anyone can run a Watcher node, contributing to network security and earning fees. This decentralized approach to cross-chain interoperability positions Rosen Bridge as critical infrastructure for the multi-chain future of DeFi.`,
+Wrapped assets work in both directions: Bitcoin, ADA and other tokens can be used in Ergo’s DeFi, and ERG and Ergo tokens on other networks. As with any bridge, assets in it are at risk: check the current status and fees, and start with a small amount.`,
     icon: "🌉", 
     url: "https://rosen.tech",
     github: "https://github.com/rosen-bridge",
     twitter: "https://x.com/RosenBridge_erg",
     docs: "https://docs.rosen.tech",
-    features: ["Cross-chain Transfers", "Multi-blockchain Support", "Decentralized Watchers", "Trustless Bridge"],
+    features: ["Cross-chain Transfers", "Multi-blockchain Support", "Decentralized Watchers", "Guards Sign Together"],
     technologies: ["eUTXO", "ErgoScript", "NiPoPoWs"],
     relatedTags: ["NiPoPoW", "Cross-Chain", "Light Clients"],
     faq: [
-      { question: "What is Rosen Bridge?", answer: "Rosen Bridge is a decentralized protocol for transferring assets between Ergo and other blockchains like Cardano, Bitcoin, and Ethereum without relying on centralized custodians." },
-      { question: "How does Rosen Bridge work?", answer: "Rosen Bridge uses a network of Watchers who cryptographically verify cross-chain transactions. NiPoPoWs technology enables trustless verification without requiring full blockchain data." },
+      { question: "What is Rosen Bridge?", answer: "Rosen Bridge is an open-source protocol for transferring assets between Ergo and other blockchains such as Cardano, Bitcoin and Ethereum. A federated group of guards signs the transfers together, so there is no single custodian." },
+      { question: "How does Rosen Bridge work?", answer: "Watchers report deposits on the connected networks to Ergo. Guards check these reports, agree on the payout and sign it with a multisignature or a threshold signature." },
       { question: "What blockchains does Rosen Bridge support?", answer: "Rosen Bridge currently supports Ergo, Cardano, Bitcoin (including Runes), Dogecoin, and is expanding to additional chains." }
     ],
     lastVerified: "2026-05-08",
@@ -190,20 +190,20 @@ Rosen Bridge supports wrapped assets in both directions, allowing users to bring
     category: "PRIVACY", 
     status: "OPERATIONAL", 
     description: "The first non-interactive, non-custodial mixer in the crypto industry. It allows users to privately send tokens using Sigma-protocols for enhanced privacy.", 
-    longDescription: `ErgoMixer is a pioneering privacy tool that pioneered non-interactive, non-custodial token mixing. Unlike traditional mixers that require coordinated participation or trusted operators, ErgoMixer leverages Sigma Protocols to enable completely trustless transaction obfuscation.
+    longDescription: `ErgoMixer is an open-source, non-custodial mixer for ERG and Ergo tokens. It uses the ZeroJoin protocol, which needs no coordinator and lets people mix without being online at the same time.
 
-The mixer works by pooling user transactions in a way that breaks the on-chain link between sender and recipient addresses. Users deposit tokens into mixing contracts, and after a configurable number of mixing rounds, withdraw to fresh addresses. The entire process is secured by zero-knowledge proofs built on Sigma Protocols, meaning neither the mixer operators nor blockchain observers can trace the connection between deposits and withdrawals.
+Your coins enter a mixing contract and go through several rounds with the coins of other users. Ring signatures, built on Sigma protocols, hide which coin in a round is yours. After the last round you withdraw to a new address, and the direct link on chain is broken. The program runs on your own device, and your keys stay there.
 
-ErgoMixer supports not just ERG but also native tokens issued on the Ergo blockchain, making it a comprehensive privacy solution for the entire ecosystem. The non-interactive design means users don't need to be online simultaneously with other participants. This represents a significant advancement over previous mixing implementations and demonstrates the power of Ergo's cryptographic primitives for building practical privacy applications that respect user sovereignty while remaining compliant with transparent blockchain architecture.`,
+Mixing has limits. Amounts and token types stay visible, the result depends on how many people mix the same amount, and habits such as quick withdrawals or reused addresses can give you away. Use enough rounds, wait between steps, and check the rules of your country and of the services that you use before you send mixed coins.`,
     icon: "🔀", 
-    url: "https://ergomixer.io",
+    url: "https://github.com/ergoMixer/ergoMixBack/releases",
     github: "https://github.com/ergoMixer/ergoMixBack",
     features: ["Non-custodial Mixing", "Token Privacy", "Sigma Protocols", "Zero-knowledge Proofs"],
     technologies: ["Sigma Protocols", "ErgoScript", "Privacy Features"],
     relatedTags: ["Sigma Protocols", "Privacy", "Zero Knowledge"],
     faq: [
       { question: "What is ErgoMixer?", answer: "ErgoMixer is a decentralized, non-custodial token mixer that uses Sigma Protocols to break transaction links, providing financial privacy on the Ergo blockchain." },
-      { question: "Is ErgoMixer safe to use?", answer: "Yes, ErgoMixer is non-custodial, meaning you always control your funds. The mixing process uses cryptographic proofs that cryptographically protect privacy without trusting any third party." },
+      { question: "Is ErgoMixer safe to use?", answer: "ErgoMixer is non-custodial, so only your keys can spend your coins. The cryptography hides which coin in a mix is yours, but privacy is never absolute: it depends on how many people mix and on how you spend the coins afterwards. Some services do not accept mixed coins." },
       { question: "What tokens can I mix?", answer: "ErgoMixer supports ERG and all native tokens on the Ergo blockchain, making it a comprehensive privacy solution for the ecosystem." }
     ],
     lastVerified: "2026-05-08",
@@ -225,8 +225,8 @@ The wallet integrates Ledger hardware wallet support for maximum security, allow
 
 Nautilus also integrates with ErgoMixer for optional transaction privacy, demonstrating how wallets can enhance user sovereignty without compromising usability. The wallet supports all Ergo native tokens, displays NFTs, and provides real-time portfolio tracking. With its open-source codebase and active development, Nautilus Wallet represents the gold standard for cryptocurrency wallets that prioritize user control and privacy.`,
     icon: "🔒", 
-    url: "https://nautilus-wallet.io",
-    github: "https://github.com/capt-nemo429/nautilus-wallet",
+    url: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai",
+    github: "https://github.com/nautls/nautilus-wallet",
     twitter: "https://twitter.com/ArmeanioMing",
     features: ["Browser Extension", "Mobile App", "Ledger Support", "dApp Connector", "Multi-wallet"],
     technologies: ["eUTXO", "ErgoScript"],
@@ -413,7 +413,7 @@ The wallet provides all standard features expected from a modern cryptocurrency 
 
 SAFEW's interface is designed for simplicity without sacrificing functionality. Users can manage multiple addresses, view their token balances, and initiate mixing operations with just a few clicks. The open-source codebase allows security-conscious users to verify the wallet's behavior, while the browser extension format provides convenient access to Ergo DeFi directly from the browser.`,
     icon: "🛡️", 
-    url: "https://safew.org",
+    url: "https://github.com/ThierryM1212/SAFEW",
     github: "https://github.com/AgeUSE/SAFEW",
     features: ["Browser Extension", "ErgoMixer Integration", "Privacy Enhanced", "dApp Support"],
     technologies: ["eUTXO", "ErgoScript", "Privacy Features"],
@@ -872,7 +872,7 @@ export const categoryOrder: string[] = [
 
 export const statusOrder: Array<EcosystemProject["status"]> = ["OPERATIONAL", "TESTING", "PROTOTYPE", "NOT_OPERATING", "SUNSET"]
 
-export const categoryNameOrder: Record<string, string[]> = {
+const categoryNameOrder: Record<string, string[]> = {
   DEFI: [
     "ErgoDex",
     "SigmaUSD",
@@ -909,22 +909,6 @@ export const categoryNameOrder: Record<string, string[]> = {
     "SigmaRust",
     "ChainCash",
   ],
-}
-
-export const categoryLabels: Record<string, string> = {
-  DEFI: "DeFi",
-  INFRASTRUCTURE: "Infrastructure",
-  ORACLES: "Oracles",
-  PRIVACY: "Privacy",
-  NFT: "NFT",
-  WALLETS: "Wallets",
-  DAO: "DAO",
-  GAMING: "Gaming",
-  TOOLS: "Developer Tools",
-}
-
-export function getProjectBySlug(slug: string): EcosystemProject | undefined {
-  return projects.find(p => p.slug === slug)
 }
 
 export function getRelatedProjects(project: EcosystemProject, limit = 4): EcosystemProject[] {

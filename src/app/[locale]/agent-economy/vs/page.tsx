@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { FaqSection } from "@/components/faq-section"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { AgentVsClient } from "./AgentVsClient"
 
@@ -113,20 +114,13 @@ export default function AgentVsPage() {
       keywords: SEO.keywords,
       proficiencyLevel: "Intermediate",
     }),
-    createBreadcrumbSchema(
-      [
-        { name: "Agent Economy", href: "/agent-economy" },
-        { name: "Chain Comparison", href: "/agent-economy/vs" },
-      ],
-      false
-    ),
-    createFAQSchema(FAQ_ITEMS),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
       <AgentVsClient />
+      <FaqSection items={FAQ_ITEMS} />
     </>
   )
 }

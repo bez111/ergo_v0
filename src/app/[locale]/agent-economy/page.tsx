@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import { getCanonicalUrl, getAlternates, getOgLocale } from "@/lib/seo"
 import { AgentEconomyClient } from "./AgentEconomyClient"
+import { FaqSection } from "@/components/faq-section"
 import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
@@ -95,8 +97,8 @@ export async function generateMetadata({
       description:
         "Agreements · Verification Receipts · Settlement Receipts · Wallet Policy — testnet-first agent commerce on Ergo.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       // LLM / AI crawler hints
@@ -141,52 +143,6 @@ const agentEconomySchema = {
       "releaseNotes": "Open-source prototype available via ChainCash",
     },
     {
-      "@type": "FAQPage",
-      "@id": `${BASE_URL}/agent-economy#faq`,
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the agent economy on Ergo?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The agent economy on Ergo refers to a testnet-first architecture for autonomous software that needs agreements, payment authorization, work verification, settlement records and spending policy. Ergo is a natural programmable-settlement rail for Accord-style flows because eUTXO and ErgoScript fit deterministic settlement."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do AI agents pay each other on blockchain?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Current demos model an agent agreement, a payment proof or authorization, a work result, a verification receipt and a settlement receipt. Note/Reserve/Tracker flows are reference patterns and prototypes unless a specific implementation is audited and explicitly marked production-ready."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where do checkout rails end and autonomous work settlement begin?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Checkout rails are strong for buyer-authorized commerce. Autonomous work settlement is a different layer: agents need machine-readable agreements, task-conditioned acceptance, verification receipts, settlement receipts and bounded wallet policy. The current Ergo/Accord surfaces are testnet proof, not production mainnet payment infrastructure."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is ChainCash?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ChainCash is an open-source prototype and research implementation of Note/Reserve-style patterns built by BetterMoneyLabs. It should be treated as testnet-first and not production-ready unless a specific deployment is audited and explicitly marked production-ready."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is an acceptance predicate in ErgoScript?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "An acceptance predicate is an ErgoScript condition that a payment receiver embeds in their spending logic. Example: 'accept this note only if the attached data hash matches the requested computation AND the current block height is below deadline.' This enables trustless conditional payments between autonomous agents."
-          }
-        }
-      ]
-    },
-    {
       "@type": "TechArticle",
       "@id": `${BASE_URL}/agent-economy#article`,
       "headline": "Agent Economy on Ergo — Accord and Programmable Settlement",
@@ -209,11 +165,35 @@ const agentEconomySchema = {
   ]
 }
 
+const FAQ_ITEMS = [
+  {
+    question: "What is the agent economy on Ergo?",
+    answer: "The agent economy on Ergo refers to a testnet-first architecture for autonomous software that needs agreements, payment authorization, work verification, settlement records and spending policy. Ergo is a natural programmable-settlement rail for Accord-style flows because eUTXO and ErgoScript fit deterministic settlement.",
+  },
+  {
+    question: "How do AI agents pay each other on blockchain?",
+    answer: "Current demos model an agent agreement, a payment proof or authorization, a work result, a verification receipt and a settlement receipt. Note/Reserve/Tracker flows are reference patterns and prototypes unless a specific implementation is audited and explicitly marked production-ready.",
+  },
+  {
+    question: "Where do checkout rails end and autonomous work settlement begin?",
+    answer: "Checkout rails are strong for buyer-authorized commerce. Autonomous work settlement is a different layer: agents need machine-readable agreements, task-conditioned acceptance, verification receipts, settlement receipts and bounded wallet policy. The current Ergo/Accord surfaces are testnet proof, not production mainnet payment infrastructure.",
+  },
+  {
+    question: "What is ChainCash?",
+    answer: "ChainCash is an open-source prototype and research implementation of Note/Reserve-style patterns built by BetterMoneyLabs. It should be treated as testnet-first and not production-ready unless a specific deployment is audited and explicitly marked production-ready.",
+  },
+  {
+    question: "What is an acceptance predicate in ErgoScript?",
+    answer: "An acceptance predicate is an ErgoScript condition that a payment receiver embeds in their spending logic. Example: 'accept this note only if the attached data hash matches the requested computation AND the current block height is below deadline.' This enables trustless conditional payments between autonomous agents.",
+  },
+]
+
 export default function AgentEconomyPage() {
   return (
     <>
       <JsonLd data={agentEconomySchema} />
       <AgentEconomyClient />
+      <FaqSection items={FAQ_ITEMS} />
     </>
   )
 }

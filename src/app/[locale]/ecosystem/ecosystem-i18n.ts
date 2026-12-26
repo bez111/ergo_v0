@@ -1,4 +1,4 @@
-import { projects,type EcosystemProject } from "./_data"
+import { projects, type EcosystemProject } from "./_data"
 
 export interface EcosystemProjectTranslation {
   name?: string
@@ -9,30 +9,6 @@ export interface EcosystemProjectTranslation {
 }
 
 export type EcosystemTranslations = Record<string, EcosystemProjectTranslation>
-
-export function getLocalizedProjects(
-  translations?: EcosystemTranslations
-): EcosystemProject[] {
-  if (!translations) return projects
-
-  return projects.map((project) => {
-    const tr = translations[project.slug]
-    if (!tr) return project
-
-    const nextLongDescription = tr.longDescription ?? project.longDescription
-    const nextFeatures = tr.features ?? project.features
-    const nextFaq = tr.faq ?? project.faq
-
-    return {
-      ...project,
-      name: tr.name ?? project.name,
-      description: tr.description ?? project.description,
-      ...(nextLongDescription !== undefined ? { longDescription: nextLongDescription } : {}),
-      ...(nextFeatures !== undefined ? { features: nextFeatures } : {}),
-      ...(nextFaq !== undefined ? { faq: nextFaq } : {}),
-    }
-  })
-}
 
 export function getLocalizedProjectBySlug(
   slug: string,

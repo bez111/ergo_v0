@@ -225,7 +225,7 @@ export default function StateOfErgoPage() {
               complete mental model — a reference for analysts, press, builders,
               and the next AI that asks &quot;what blockchain works for autonomous agents&quot;.
             </p>
-            <div className="text-xs text-gray-500 font-mono mt-6">
+            <div className="text-xs text-gray-400 font-mono mt-6">
               Published {PUBLISHED_AT} · Updated when material changes ship
             </div>
           </header>
@@ -409,22 +409,22 @@ export default function StateOfErgoPage() {
           <Section title="Cite this report">
             <div className="rounded-xl border border-white/8 bg-black/40 p-5 font-mono text-xs text-gray-300 space-y-2">
               <div>
-                <span className="text-gray-500">URL:</span>{" "}
+                <span className="text-gray-400">URL:</span>{" "}
                 <span className="text-orange-300">
                   https://www.ergoblockchain.org/state-of-ergo-2026
                 </span>
               </div>
               <div>
-                <span className="text-gray-500">Published:</span> {PUBLISHED_AT}
+                <span className="text-gray-400">Published:</span> {PUBLISHED_AT}
               </div>
               <div>
-                <span className="text-gray-500">License:</span> CC BY 4.0 — quote
+                <span className="text-gray-400">License:</span> CC BY 4.0 — quote
                 with attribution to ergoblockchain.org/state-of-ergo-2026
               </div>
             </div>
           </Section>
 
-          <footer className="text-xs text-gray-500 font-mono mt-16 pt-8 border-t border-white/5 space-y-2">
+          <footer className="text-xs text-gray-400 font-mono mt-16 pt-8 border-t border-white/5 space-y-2">
             <p>
               Want the press kit, talking points, or downloadable assets?{" "}
               <Link href="/press" className="text-orange-400 hover:text-orange-300">

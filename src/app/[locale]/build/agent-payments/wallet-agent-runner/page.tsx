@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { siteConfig } from "@/config/site-config"
 import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import {
@@ -107,8 +108,8 @@ export async function generateMetadata({
       description:
         tr("policyVerdictExactSimulationHostOwnedWalletSigning"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
   }
 }
@@ -119,7 +120,7 @@ export default async function WalletAgentRunnerPage({ params }: { params: Promis
   const tr = await getTranslations({ locale, namespace: "developerTools.walletRunner" })
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 lg:px-8">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
@@ -129,7 +130,7 @@ export default async function WalletAgentRunnerPage({ params }: { params: Promis
                 { name: tr("agentPayments"), href: "/build/agent-payments" },
                 { name: tr("walletAgentRunner"), href: "/build/agent-payments/wallet-agent-runner" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -174,7 +175,7 @@ export default async function WalletAgentRunnerPage({ params }: { params: Promis
               <div className="rounded-lg border border-white/10 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       {tr("currentStatus")}
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -210,10 +211,10 @@ export default async function WalletAgentRunnerPage({ params }: { params: Promis
                 return (
                   <div key={stage.id} className="rounded-lg border border-white/10 bg-black/70 p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
                         <Icon className="h-5 w-5 text-orange-300" />
                       </div>
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
@@ -233,7 +234,7 @@ export default async function WalletAgentRunnerPage({ params }: { params: Promis
         </section>
 
         <section className="border-y border-white/5 bg-black/45 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div>
               <SectionHeader
                 eyebrow={tr("runnerSkeleton")}
@@ -309,7 +310,7 @@ export default async function WalletAgentRunnerPage({ params }: { params: Promis
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -317,7 +318,7 @@ export default async function WalletAgentRunnerPage({ params }: { params: Promis
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-sm font-semibold text-orange-50">{value}</div>
     </div>
   )
@@ -342,7 +343,7 @@ function CodePanel({ title, body }: { title: string; body: string }) {
         <div className="font-mono text-xs uppercase tracking-widest text-orange-200">{title}</div>
         <TerminalSquare className="h-4 w-4 text-neutral-500" />
       </div>
-      <pre className="overflow-x-auto p-5 text-xs leading-relaxed text-neutral-300">
+      <pre tabIndex={0} className="overflow-x-auto p-5 text-xs leading-relaxed text-neutral-300">
         <code>{body}</code>
       </pre>
     </div>

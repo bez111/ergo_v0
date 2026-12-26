@@ -1,19 +1,12 @@
 import type { Metadata } from "next"
 import EcosystemClient from "./EcosystemClient"
-import { projects as allProjects, sortProjectsForListing } from "./_data"
+import { projects as allProjects,sortProjectsForListing } from "./_data"
 import { getTranslations } from "next-intl/server"
-import {
-  createBreadcrumbSchema,
-  createFAQSchema,
-  createCollectionSchema,
-  getAlternates,
-  getCanonicalUrl,
-  getOgLocale,
-} from "@/lib/seo"
+import { createCollectionSchema,getAlternates,getCanonicalUrl,getOgLocale } from "@/lib/seo"
+import { FaqSection } from "@/components/faq-section"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { siteConfig } from "@/config/site-config"
-
-export const revalidate = 600
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 export async function generateMetadata({ searchParams, params }: {
   searchParams: Promise<Record<string, string | string[]>>,
@@ -38,34 +31,16 @@ export async function generateMetadata({ searchParams, params }: {
       siteName: "Ergo",
       locale: getOgLocale(locale),
     },
-    twitter: { card: "summary_large_image", site: "@ergoplatform", creator: "@ergoplatform" },
+    twitter: { card: "summary_large_image", site: siteConfig.twitterHandle, creator: siteConfig.twitterHandle },
     robots: hasQueries ? { index: false, follow: true } : { index: true, follow: true },
   }
 }
 
 const sortedAllProjects = sortProjectsForListing(allProjects)
 
-// FAQ Content
-const FAQ_ITEMS = [
-  {
-    question: "What is the Ergo ecosystem?",
-    answer: "The Ergo ecosystem consists of DeFi protocols, NFT marketplaces, developer tools, wallets, and community projects built on the Ergo blockchain."
-  },
-  {
-    question: "What DeFi projects are on Ergo?",
-    answer: "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Verify each project's current operational status before using real funds."
-  },
-  {
-    question: "Which wallets support Ergo?",
-    answer: "Popular Ergo wallets include Nautilus (browser extension), Satergo (desktop), SAFEW (mobile), and Ergo Wallet (mobile)."
-  },
-  {
-    question: "Are there NFT marketplaces on Ergo?",
-    answer: "Yes, Ergo has NFT marketplaces like SkyHarbor for minting and trading NFTs with low fees."
-  }
-]
-
-export default function EcosystemPage() {
+export default async function EcosystemPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const tFaq = await getTranslations({ locale, namespace: "ecosystem.faq" })
   const sorted = sortedAllProjects
 
   const schemas = [
@@ -100,18 +75,16 @@ export default function EcosystemPage() {
       description: "Complete directory of dApps, wallets, and tools built on Ergo blockchain",
       url: "/ecosystem",
     }),
-    // Breadcrumbs
-    createBreadcrumbSchema([
-      { name: "Ecosystem", href: "/ecosystem" },
-    ]),
     // FAQ
-    createFAQSchema(FAQ_ITEMS),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <EcosystemClient />
+      <ClientMessages locale={locale} pick={["ecosystem.title", "ecosystem.subtitle", "ecosystem.featuredProjects", "ecosystem.search", "ecosystem.filters", "ecosystem.projectPage.status", "ecosystemProjects", "ecosystemClient"]}>
+        <EcosystemClient />
+      </ClientMessages>
+      <FaqSection items={tFaq.raw("items") as { question: string; answer: string }[]} />
     </>
   )
 }

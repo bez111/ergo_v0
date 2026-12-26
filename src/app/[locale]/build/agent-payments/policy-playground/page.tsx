@@ -1,10 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import { SlidersHorizontal } from "lucide-react"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { PolicyPlaygroundClient } from "./PolicyPlaygroundClient"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
@@ -44,8 +46,8 @@ export async function generateMetadata({
       description:
         tr("changeAProposedWalletActionAndInspectThe"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
   }
 }
@@ -56,7 +58,7 @@ export default async function WalletAgentPolicyPlaygroundPage({ params }: { para
   const tr = await getTranslations({ locale, namespace: "developerTools.policy" })
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-10 pt-28 sm:px-6 lg:px-8">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
@@ -66,7 +68,7 @@ export default async function WalletAgentPolicyPlaygroundPage({ params }: { para
                 { name: tr("agentPayments"), href: "/build/agent-payments" },
                 { name: tr("policyPlayground"), href: "/build/agent-payments/policy-playground" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="max-w-5xl">
@@ -86,8 +88,10 @@ export default async function WalletAgentPolicyPlaygroundPage({ params }: { para
           </div>
         </section>
 
-        <PolicyPlaygroundClient />
-      </main>
+        <ClientMessages locale={locale} pick={["developerTools.policy"]}>
+          <PolicyPlaygroundClient />
+        </ClientMessages>
+      </div>
     </BackgroundWrapper>
   )
 }

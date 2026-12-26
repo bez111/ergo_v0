@@ -1,18 +1,20 @@
 import type { Metadata } from "next"
 import { Link } from "@/i18n/navigation"
 import { getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo/share-image"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: "Terms of Use | Ergo Platform",
+    title: "Terms of Use",
     description: "Terms of use for ergoblockchain.org. Informational site, no financial advice, no warranty.",
     alternates: getAlternates("/legal/terms", locale),
     openGraph: {
       type: "article",
       url: getCanonicalUrl("/legal/terms", locale),
       siteName: "Ergo Platform",
-      title: "Terms of Use | Ergo Platform",
+      title: "Terms of Use",
+      images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
     },
     robots: { index: true, follow: true },
   }
@@ -22,7 +24,7 @@ const LAST_UPDATED = "2026-04-25"
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
         <header className="mb-10">
           <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">Legal</p>
@@ -98,6 +100,6 @@ export default function TermsPage() {
           </section>
         </div>
       </article>
-    </main>
+    </div>
   )
 }

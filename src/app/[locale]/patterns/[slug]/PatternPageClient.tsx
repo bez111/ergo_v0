@@ -1,11 +1,8 @@
 "use client";
 
-/* eslint-disable react/no-unescaped-entities */
-
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   Clock,
@@ -22,7 +19,7 @@ import {
   FileText,
   AlertTriangle,
   Coins,
-  ChevronDown
+  ChevronDown,
 } from "lucide-react";
 import { DevPattern } from "@/data/dev-patterns";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
@@ -85,26 +82,17 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
       <div className="min-h-screen text-white">
         <div className="container mx-auto px-4 pt-28 pb-16 relative z-10">
           {/* Breadcrumbs */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-6"
-          >
+          <div className="mb-6">
             <Breadcrumbs
               items={[
                 { name: t('breadcrumbs.devPatterns'), href: '/patterns' },
                 { name: pattern.title, href: `/patterns/${pattern.slug}` }
               ]}
             />
-          </motion.div>
+          </div>
 
           {/* Hero Section */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="pb-12"
-          >
+          <section className="pb-12">
             <div className="max-w-4xl">
               {/* Meta badges */}
               <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -160,25 +148,21 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                 )}
               </div>
             </div>
-          </motion.section>
+          </section>
 
           <div className="grid min-w-0 lg:grid-cols-3 gap-8">
             {/* Main Content */}
             <div className="min-w-0 max-w-full lg:col-span-2 space-y-8">
               
               {/* Problem & Solution */}
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-              >
+              <section>
                 <Card className="min-w-0 max-w-full bg-black border border-white/10 rounded-2xl overflow-hidden">
                   <CardContent className="p-0">
                     <div className="grid min-w-0 md:grid-cols-2">
                       {/* Problem */}
                       <div className="min-w-0 p-6 border-b md:border-b-0 md:border-r border-white/10">
                         <div className="flex items-center gap-2 mb-3">
-                          <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
+                          <div className="w-8 h-8 shrink-0 rounded-lg bg-red-500/20 flex items-center justify-center">
                             <AlertTriangle className="w-4 h-4 text-red-400" />
                           </div>
                           <h2 className="text-lg font-semibold text-white">{t('sections.problem')}</h2>
@@ -189,7 +173,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                       {/* Solution */}
                       <div className="min-w-0 p-6">
                         <div className="flex items-center gap-2 mb-3">
-                          <div className="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                          <div className="w-8 h-8 shrink-0 rounded-lg bg-green-500/20 flex items-center justify-center">
                             <Zap className="w-4 h-4 text-green-400" />
                           </div>
                           <h2 className="text-lg font-semibold text-white">{t('sections.solution')}</h2>
@@ -199,14 +183,10 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                     </div>
                   </CardContent>
                 </Card>
-              </motion.section>
+              </section>
 
               {/* How It Works */}
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-              >
+              <section>
                 <Card className="bg-black border border-white/10 rounded-2xl">
                   <CardContent className="p-6">
                     <h2 className="text-xl font-semibold text-white mb-4">{t('sections.howItWorks')}</h2>
@@ -222,15 +202,10 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                     </ol>
                   </CardContent>
                 </Card>
-              </motion.section>
+              </section>
 
               {/* Code Examples */}
-              <motion.section
-                id="code-examples"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-              >
+              <section id="code-examples">
                 <h2 className="text-xl font-semibold text-white mb-4">{t('sections.codeExamples')}</h2>
                 <p className="mb-4 text-sm text-neutral-400">
                   These snippets are educational references. Before using them with real funds, pin the exact SDK/compiler versions,
@@ -260,7 +235,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                           <div className="border-t border-white/10">
                             {/* Code block */}
                             <div className="relative">
-                              <pre className="p-4 overflow-x-auto text-sm bg-neutral-900/50">
+                              <pre tabIndex={0} className="p-4 overflow-x-auto text-sm bg-neutral-900/50">
                                 <code className="text-neutral-300 font-mono whitespace-pre">
                                   {example.code}
                                 </code>
@@ -288,14 +263,10 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                     </Card>
                   ))}
                 </div>
-              </motion.section>
+              </section>
 
               {/* Use Cases */}
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-              >
+              <section>
                 <Card className="bg-black border border-white/10 rounded-2xl">
                   <CardContent className="p-6">
                     <h2 className="text-xl font-semibold text-white mb-4">{t('sections.useCases')}</h2>
@@ -309,15 +280,11 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                     </ul>
                   </CardContent>
                 </Card>
-              </motion.section>
+              </section>
 
               {/* Security Notes */}
               {pattern.securityNotes && pattern.securityNotes.length > 0 && (
-                <motion.section
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 }}
-                >
+                <section>
                   <Card className="bg-black border border-yellow-500/30 rounded-2xl">
                     <CardContent className="p-6">
                       <div className="flex items-center gap-2 mb-4">
@@ -334,16 +301,12 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                       </ul>
                     </CardContent>
                   </Card>
-                </motion.section>
+                </section>
               )}
 
               {/* Implementations */}
               {pattern.implementations && pattern.implementations.length > 0 && (
-                <motion.section
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6 }}
-                >
+                <section>
                   <Card className="bg-black border border-white/10 rounded-2xl">
                     <CardContent className="p-6">
                       <h2 className="text-xl font-semibold text-white mb-4">{t('sections.realWorldImplementations')}</h2>
@@ -355,7 +318,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                               <p className="text-sm text-neutral-400">{impl.description}</p>
                             </div>
                             {impl.url && (
-                              <a
+                              <a aria-label={impl.project}
                                 href={impl.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -369,7 +332,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                       </div>
                     </CardContent>
                   </Card>
-                </motion.section>
+                </section>
               )}
             </div>
 
@@ -377,11 +340,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
             <div className="min-w-0 max-w-full space-y-6">
               
               {/* Resources */}
-              <motion.section
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 }}
-              >
+              <section>
                 <Card className="bg-black border border-white/10 rounded-2xl sticky top-24">
                   <CardContent className="p-6">
                     <h2 className="text-lg font-semibold text-white mb-4">{t('sections.resources')}</h2>
@@ -416,15 +375,11 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                     )}
                   </CardContent>
                 </Card>
-              </motion.section>
+              </section>
 
               {/* Related Patterns */}
               {relatedPatterns.length > 0 && (
-                <motion.section
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 }}
-                >
+                <section>
                   <Card className="bg-black border border-white/10 rounded-2xl">
                     <CardContent className="p-6">
                       <h2 className="text-lg font-semibold text-white mb-4">{t('sections.relatedPatterns')}</h2>
@@ -442,18 +397,13 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                       </div>
                     </CardContent>
                   </Card>
-                </motion.section>
+                </section>
               )}
             </div>
           </div>
 
           {/* What's Next Section */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="mt-16 pb-8"
-          >
+          <section className="mt-16 pb-8">
             <Card className="bg-black border border-white/10 rounded-2xl">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-white mb-6 text-center">
@@ -464,7 +414,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                     href="/patterns"
                     className="flex items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                    <div className="w-10 h-10 shrink-0 rounded-lg bg-orange-500/20 flex items-center justify-center">
                       <Code className="w-5 h-5 text-orange-400" />
                     </div>
                     <div className="flex-1">
@@ -477,7 +427,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                     href="/playbooks"
                     className="flex items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                    <div className="w-10 h-10 shrink-0 rounded-lg bg-orange-500/20 flex items-center justify-center">
                       <BookOpen className="w-5 h-5 text-orange-400" />
                     </div>
                     <div className="flex-1">
@@ -490,7 +440,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                     href="/developers"
                     className="flex items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                    <div className="w-10 h-10 shrink-0 rounded-lg bg-orange-500/20 flex items-center justify-center">
                       <Zap className="w-5 h-5 text-orange-400" />
                     </div>
                     <div className="flex-1">
@@ -502,7 +452,7 @@ export function PatternPageClient({ pattern, relatedPatterns, categoryLabel }: P
                 </div>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* Email Capture */}
           <FinalCTASimple

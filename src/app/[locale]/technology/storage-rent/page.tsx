@@ -1,43 +1,28 @@
 "use client"
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
 import { useTranslations } from "next-intl"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Card,CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import {
-  Database,
-  Recycle,
-  TrendingUp,
-  Clock,
-  ArrowRight,
-  ExternalLink,
-  AlertTriangle,
-  Zap,
-  Shield,
-  Coins,
-  Timer,
-  BarChart3,
-  BookOpen,
-  RefreshCw,
-  Target,
-  ChevronDown,
+Database,
+Recycle,
+TrendingUp,
+Clock,
+AlertTriangle,
+Zap,
+Shield,
+Coins,
+Timer,
+BarChart3,
+RefreshCw,
+Target,
 } from "lucide-react"
-import { useState } from "react"
+import { useMemo,useState } from "react"
 import { Link } from "@/i18n/navigation"
-import { SchemaOrg } from "@/components/seo/schema-org"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
-import { FadeIn } from "@/components/animations/fade-in"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
-import { motion } from "framer-motion"
-import { useMemo } from "react"
-import { GlossaryLink } from "@/components/glossary"
-import { RelatedTechnologies, WhatsNextCTA, RelatedBlogPostsForTechnology } from "@/components/technology"
-
-const PUBLISHED = "2023-11-10"
-const UPDATED = "2025-08-10"
+import { GlossaryLink } from "@/components/glossary/GlossaryLink"
+import { FaqList } from "@/components/faq-list"
 
 function RentEstimator() {
   const t = useTranslations("technology.storageRent")
@@ -54,18 +39,18 @@ function RentEstimator() {
   return (
     <div className="grid md:grid-cols-3 gap-4 items-end">
       <div>
-        <label className="block text-xs text-neutral-400 mb-1">{t("estimator.boxAge")}</label>
-        <input type="number" min={0} step={1} value={ageYears} onChange={(e)=>setAgeYears(Number(e.target.value))} className="w-full bg-neutral-900/60 border border-neutral-700 rounded px-3 py-2 text-sm text-white" />
+        <label htmlFor="rent-box-age" className="block text-xs text-neutral-400 mb-1">{t("estimator.boxAge")}</label>
+        <input id="rent-box-age" type="number" min={0} step={1} value={ageYears} onChange={(e)=>setAgeYears(Number(e.target.value))} className="w-full bg-neutral-900/60 border border-neutral-700 rounded px-3 py-2 text-sm text-white" />
       </div>
       <div>
-        <label className="block text-xs text-neutral-400 mb-1">{t("estimator.boxValue")}</label>
-        <input type="number" min={0} step={0.01} value={boxValue} onChange={(e)=>setBoxValue(Number(e.target.value))} className="w-full bg-neutral-900/60 border border-neutral-700 rounded px-3 py-2 text-sm text-white" />
+        <label htmlFor="rent-box-value" className="block text-xs text-neutral-400 mb-1">{t("estimator.boxValue")}</label>
+        <input id="rent-box-value" type="number" min={0} step={0.01} value={boxValue} onChange={(e)=>setBoxValue(Number(e.target.value))} className="w-full bg-neutral-900/60 border border-neutral-700 rounded px-3 py-2 text-sm text-white" />
       </div>
       <div className="text-sm text-neutral-300" aria-live="polite">
         <div className="flex justify-between"><span>{t("estimator.estimatedRent")}:</span><span className="font-semibold">{estimatedRent} ERG</span></div>
         <div className="flex justify-between"><span>{t("estimator.topUpNeeded")}:</span><span className="font-semibold">{topUpNeeded} ERG</span></div>
         <div className="flex justify-between"><span>{t("estimator.remainingValue")}:</span><span className="font-semibold">{remaining} ERG</span></div>
-        <p className="text-xs text-neutral-500 mt-1">{t("estimator.disclaimer")}</p>
+        <p className="text-xs text-neutral-400 mt-1">{t("estimator.disclaimer")}</p>
       </div>
     </div>
   )
@@ -73,7 +58,6 @@ function RentEstimator() {
 
 export default function StorageRentPage() {
   const t = useTranslations("technology.storageRent")
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
 
   const problems = [
     {
@@ -83,7 +67,6 @@ export default function StorageRentPage() {
       color: "from-red-500 to-pink-500",
       bgColor: "bg-red-500/10",
       borderColor: "border-red-500/30",
-      stats: t("problems.bloat.stats"),
     },
     {
       title: t("problems.forgottenWallets.title"),
@@ -92,7 +75,6 @@ export default function StorageRentPage() {
       color: "from-yellow-500 to-orange-500",
       bgColor: "bg-yellow-500/10",
       borderColor: "border-yellow-500/30",
-      stats: t("problems.forgottenWallets.stats"),
     },
     {
       title: t("problems.networkStagnation.title"),
@@ -101,7 +83,6 @@ export default function StorageRentPage() {
       color: "from-purple-500 to-indigo-500",
       bgColor: "bg-purple-500/10",
       borderColor: "border-purple-500/30",
-      stats: t("problems.networkStagnation.stats"),
     },
   ]
 
@@ -231,61 +212,7 @@ export default function StorageRentPage() {
 
   return (
     <>
-      <SchemaOrg
-        type="BreadcrumbList"
-        data={{
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Technology", item: "https://www.ergoblockchain.org/technology" },
-            { "@type": "ListItem", position: 2, name: "Storage Rent", item: "https://www.ergoblockchain.org/technology/storage-rent" },
-          ],
-        }}
-      />
-      <SchemaOrg
-        type="FAQPage"
-        data={{
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: { "@type": "Answer", text: f.answer },
-          })),
-        }}
-      />
-      <SchemaOrg
-        type="TechArticle"
-        data={{
-          "@type": "TechArticle",
-          headline: t("seo.title"),
-          description: t("seo.description"),
-          image: "https://www.ergoblockchain.org/og/storage-rent.jpg",
-          datePublished: PUBLISHED,
-          dateModified: UPDATED,
-          author: { "@type": "Organization", name: "ergoblockchain.org", url: "https://www.ergoblockchain.org" },
-          publisher: {
-            "@type": "Organization",
-            name: "ergoblockchain.org",
-            url: "https://www.ergoblockchain.org",
-            logo: { "@type": "ImageObject", url: "https://www.ergoblockchain.org/favicon.ico" },
-          },
-          mainEntityOfPage: "https://www.ergoblockchain.org/technology/storage-rent",
-        }}
-      />
-      <SchemaOrg
-        type="HowTo"
-        data={{
-          "@type": "HowTo",
-          name: t("howTo.title"),
-          description: t("howTo.description"),
-          step: [
-            { "@type": "HowToStep", position: 1, name: t("howTo.steps.moveFunds.title"), text: t("howTo.steps.moveFunds.description") },
-            { "@type": "HowToStep", position: 2, name: t("howTo.steps.consolidateDust.title"), text: t("howTo.steps.consolidateDust.description") },
-            { "@type": "HowToStep", position: 3, name: t("howTo.steps.planTopUps.title"), text: t("howTo.steps.planTopUps.description") },
-          ],
-        }}
-      />
-
-      <BackgroundWrapper>
+<BackgroundWrapper>
         <div className="min-h-screen text-white">
         {/* Breadcrumbs */}
         <div className="sr-only">
@@ -300,7 +227,7 @@ export default function StorageRentPage() {
 
         <div className="container mx-auto px-4 py-16 relative z-10">
           {/* Hero Section */}
-          <FadeIn delay={0.1}>
+          <div>
             <div className="max-w-7xl mx-auto mb-16">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div>
@@ -317,11 +244,11 @@ export default function StorageRentPage() {
                     </Button>
                   </div>
                 </div>
-                <motion.div className="relative z-10" whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
+                <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                   <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                    <h3 className="text-2xl font-bold mb-6 text-center text-white">{t("corePrinciples.title")}</h3>
+                    <h2 className="text-2xl font-bold mb-6 text-center text-white">{t("corePrinciples.title")}</h2>
                     <div className="space-y-4">
-                      {corePrinciples.map((feature, index) => (
+                      {corePrinciples.map((feature) => (
                         <div
                           key={feature.name}
                           className={`p-4 rounded-lg bg-black/60 border border-white/20`}
@@ -329,7 +256,7 @@ export default function StorageRentPage() {
                           <div className="flex items-center space-x-3">
                             <div>{feature.icon}</div>
                             <div>
-                              <h4 className="font-semibold text-white">{feature.name}</h4>
+                              <h3 className="font-semibold text-white">{feature.name}</h3>
                               <p className="text-sm text-neutral-400">{feature.description}</p>
                             </div>
                           </div>
@@ -337,13 +264,13 @@ export default function StorageRentPage() {
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
-          </FadeIn>
+          </div>
 
           {/* Problems Section - Enhanced */}
-          <FadeIn delay={0.2}>
+          <div>
             <div className="max-w-7xl mx-auto mb-16" id="problem">
               <div className="text-center mb-16">
                 <h2 className="text-4xl font-bold text-center mb-10 md:mb-12 text-white">{t("problemSection.title")}</h2>
@@ -353,7 +280,7 @@ export default function StorageRentPage() {
               </div>
 
               <div className="grid md:grid-cols-3 gap-8">
-                {problems.map((problem, index) => (
+                {problems.map((problem) => (
                   <div
                     key={problem.title}
                     className="group cursor-pointer"
@@ -369,25 +296,17 @@ export default function StorageRentPage() {
                           </h3>
                         </div>
 
-                        <p className="text-neutral-300 leading-relaxed mb-4 flex-grow">{problem.description}</p>
-
-                        <div className="mt-auto">
-                          <div className="flex items-center gap-2">
-                            <Badge variant="outline" className="text-neutral-400 border-neutral-600">{t("problemSection.exampleMetric")}</Badge>
-                            <span className="text-xs text-neutral-500">{problem.stats}</span>
-                          </div>
-                          <p className="text-xs text-neutral-500 mt-2">{t("problemSection.disclaimer")}</p>
-                        </div>
+                        <p className="text-neutral-300 leading-relaxed">{problem.description}</p>
                       </CardContent>
                     </Card>
                   </div>
                 ))}
               </div>
             </div>
-          </FadeIn>
+          </div>
 
           {/* Quick estimator */}
-          <FadeIn delay={0.3}>
+          <div>
             <div className="max-w-4xl mx-auto mb-16" id="estimator">
               <Card className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                 <CardContent className="p-6">
@@ -397,7 +316,7 @@ export default function StorageRentPage() {
                 </CardContent>
               </Card>
             </div>
-          </FadeIn>
+          </div>
 
           {/* Avoid rent / Developer tips */}
           <section className="py-12 px-4" id="tips">
@@ -444,7 +363,7 @@ export default function StorageRentPage() {
               </div>
 
               <div className="grid md:grid-cols-3 gap-8">
-                {solutions.map((solution, index) => (
+                {solutions.map((solution) => (
                   <div
                     key={solution.title}
                     className="group cursor-pointer"
@@ -472,7 +391,7 @@ export default function StorageRentPage() {
               <div className="text-center mb-16">
                 <h2 className="text-4xl font-bold text-center mb-10 md:mb-12 text-white">{t("timeline.title")}</h2>
                 <p className="text-xl text-neutral-300 max-w-3xl mx-auto">
-                  {t("timeline.description")} <GlossaryLink term="eutxo" variant="subtle">{t("timeline.eutxoLink")}</GlossaryLink>.
+                  {t("timeline.description")} <GlossaryLink slug="eutxo" variant="subtle" hint="Extended Unspent Transaction Output - Ergo's programmable UTXO model that combines Bitcoin's security with smart contract capabilities.">{t("timeline.eutxoLink")}</GlossaryLink>.
                 </p>
               </div>
 
@@ -490,7 +409,7 @@ export default function StorageRentPage() {
                         <Card className={`bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300`}>
                           <CardContent className="p-8">
                             <div className="flex items-center mb-4">
-                              <div className={`w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-orange-400 mr-4`} aria-hidden="true">{phase.icon}</div>
+                              <div className={`w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center text-orange-400 mr-4`} aria-hidden="true">{phase.icon}</div>
                               <div>
                                 <h3 className={`text-2xl font-bold text-white`}>{phase.status}</h3>
                                 <p className="text-neutral-400 font-medium">{phase.year}</p>
@@ -553,43 +472,11 @@ export default function StorageRentPage() {
               <h2 className="text-4xl font-bold text-center mb-10 md:mb-12 text-white">{t("faq.title")}</h2>
 
               <div className="space-y-4">
-                {faqs.map((faq, index) => (
-                  <Card key={index} className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                    <Collapsible
-                      open={openFAQ === index}
-                      onOpenChange={(open) => setOpenFAQ(open ? index : null)}
-                    >
-                      <CollapsibleTrigger asChild>
-                        <button className="w-full" aria-expanded={openFAQ === index} aria-controls={`faq-panel-${index}`} id={`faq-trigger-${index}`}>
-                          <CardContent className="p-6 flex items-center justify-between hover:bg-black/70 transition-colors">
-                            <h3 className="text-lg font-semibold text-left text-white">{faq.question}</h3>
-                            <ChevronDown className={`w-5 h-5 text-neutral-400 transition-transform ${openFAQ === index ? "rotate-180" : ""}`} aria-hidden="true" />
-                          </CardContent>
-                        </button>
-                      </CollapsibleTrigger>
-                      <CollapsibleContent id={`faq-panel-${index}`} aria-labelledby={`faq-trigger-${index}`}>
-                        <CardContent className="px-6 pb-6 pt-0">
-                          <p className="text-neutral-300 leading-relaxed">{faq.answer}</p>
-                        </CardContent>
-                      </CollapsibleContent>
-                    </Collapsible>
-                  </Card>
-                ))}
+                <FaqList items={faqs} />
               </div>
             </div>
           </section>
 
-          {/* Related Technologies - Data-driven */}
-          <RelatedTechnologies 
-            currentSlug="storage-rent"
-            title="Related Technologies"
-          />
-
-          {/* Related Blog Articles - lightweight */}
-          <RelatedBlogPostsForTechnology currentSlug="storage-rent" />
-
-          {/* What's Next - CTA Section */}
-          <WhatsNextCTA currentSlug="storage-rent" />
         </div>
         </div>
       </BackgroundWrapper>

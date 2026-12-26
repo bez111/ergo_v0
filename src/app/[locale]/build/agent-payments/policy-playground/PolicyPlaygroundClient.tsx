@@ -236,7 +236,7 @@ export function PolicyPlaygroundClient() {
           <div className="rounded-lg border border-white/10 bg-black/75 p-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                   {tr("verdict")}
                 </div>
                 <div className={`mt-2 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold ${
@@ -426,11 +426,11 @@ export function PolicyPlaygroundClient() {
 function TextField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
   return (
     <label className="grid gap-2">
-      <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</span>
+      <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</span>
       <input
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-md border border-white/10 bg-white/[0.035] px-3 py-2 font-mono text-sm text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-orange-500/60"
+        className="w-full rounded-md border border-white/10 bg-white/[0.035] px-3 py-2 font-mono text-sm text-white outline-none transition-colors placeholder:text-neutral-400 focus:border-orange-500/60"
       />
     </label>
   )
@@ -451,7 +451,7 @@ function RangeField({
 }) {
   return (
     <label className="grid gap-2">
-      <span className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+      <span className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
         {label}
         <span className="text-orange-200">{value}</span>
       </span>
@@ -480,7 +480,7 @@ function ToggleGroup<T extends string>({
 }) {
   return (
     <div className="grid gap-2">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="grid grid-cols-2 gap-2">
         {options.map((option) => (
           <button
@@ -543,7 +543,7 @@ function ReasonPanel({
             {tr.has(`verdictMessages.${item}`) ? tr(`verdictMessages.${item}`) : item}
           </div>
         )) : (
-          <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-neutral-500">
+          <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-neutral-400">
             {empty}
           </div>
         )}
@@ -577,7 +577,7 @@ function JsonPanel({
           <Copy className="h-3.5 w-3.5" />
         </button>
       </div>
-      <pre className="max-h-[560px] overflow-auto p-5 text-xs leading-relaxed text-neutral-300">
+      <pre tabIndex={0} className="max-h-[560px] overflow-auto p-5 text-xs leading-relaxed text-neutral-300">
         <code>{body}</code>
       </pre>
     </div>
@@ -587,7 +587,7 @@ function JsonPanel({
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-sm font-semibold text-orange-50">{value}</div>
     </div>
   )

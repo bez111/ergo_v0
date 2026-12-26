@@ -1,65 +1,27 @@
-import { getAlternates, getOgLocale } from "@/lib/seo/metadata";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import dynamic from 'next/dynamic';
-
-// Critical above-the-fold components (loaded immediately)
-import { BackgroundWrapper } from "@/components/home/background-wrapper"
-import { HeroFinal } from "@/components/home/hero-final"
-import { WhyErgo } from "@/components/home/why-ergo-new"
-import { LiveNetworkStats } from "@/components/home/live-network-stats"
-import { AutonomousClearingSection } from "@/components/home/autonomous-clearing-section"
-import { LatestReceiptSection } from "@/components/home/latest-receipt-section"
-import { FAQSchema } from "@/components/seo/faq-schema"
-import { ERGProductSchema } from "@/components/seo/erg-product-schema"
-import { PerformanceOptimizations } from "@/components/seo/performance-optimizations"
-import { ScopedMessagesProvider } from "@/components/i18n/scoped-messages-provider"
+import { AgentEconomySection } from "@/components/home/agent-economy-section";
+import { AutonomousClearingSection } from "@/components/home/autonomous-clearing-section";
+import { BackgroundWrapper } from "@/components/home/background-wrapper";
+import { BlogSectionHome } from "@/components/home/blog-section-home";
+import { BuildForScale } from "@/components/home/build-for-scale";
+import { FAQSimple } from "@/components/home/faq-simple";
+import { FinalCTASimple } from "@/components/home/final-cta-simple";
+import { HeroFinal } from "@/components/home/hero-final";
+import { JoinCommunity } from "@/components/home/join-community";
+import { LatestReceiptSection } from "@/components/home/latest-receipt-section";
+import { LiveNetworkStats } from "@/components/home/live-network-stats";
+import { MadeForMassAdoption } from "@/components/home/made-for-mass-adoption";
+import { PoweredByErgo } from "@/components/home/powered-by-ergo";
+import { WhyErgo } from "@/components/home/why-ergo-new";
+import { ClientMessages } from "@/components/i18n/client-messages";
+import { ERGProductSchema } from "@/components/seo/erg-product-schema";
 import { siteConfig } from '@/config/site-config';
-import type { Locale } from '@/i18n/request';
+import { getAlternates, getOgLocale } from "@/lib/seo/metadata";
 import { getAllBlogPostsWithUploaded } from './blog/_lib/uploaded-posts';
 
-// Lazy-load below-the-fold components for better LCP
-const BuildForScale = dynamic(() => import("@/components/home/build-for-scale").then(mod => mod.BuildForScale), {
-  loading: () => <div className="h-96 bg-neutral-900/30 animate-pulse" />,
-  ssr: true
-});
-
-const AgentEconomySection = dynamic(() => import("@/components/home/agent-economy-section").then(mod => mod.AgentEconomySection), {
-  loading: () => <div className="h-64 bg-neutral-900/30 animate-pulse" />,
-  ssr: true
-});
-
-const MadeForMassAdoption = dynamic(() => import("@/components/home/made-for-mass-adoption").then(mod => mod.MadeForMassAdoption), {
-  loading: () => <div className="h-96 bg-neutral-900/30 animate-pulse" />,
-  ssr: true
-});
-
-const PoweredByErgo = dynamic(() => import("@/components/home/powered-by-ergo").then(mod => mod.PoweredByErgo), {
-  loading: () => <div className="h-64 bg-neutral-900/30 animate-pulse" />,
-  ssr: true
-});
-
-const BlogSectionHome = dynamic(() => import("@/components/home/blog-section-home").then(mod => mod.BlogSectionHome), {
-  loading: () => <div className="h-64 bg-neutral-900/30 animate-pulse" />,
-  ssr: true
-});
-
-const JoinCommunity = dynamic(() => import("@/components/home/join-community").then(mod => mod.JoinCommunity), {
-  loading: () => <div className="h-48 bg-neutral-900/30 animate-pulse" />,
-  ssr: true
-});
-
-const FAQSimple = dynamic(() => import("@/components/home/faq-simple").then(mod => mod.FAQSimple), {
-  loading: () => <div className="h-64 bg-neutral-900/30 animate-pulse" />,
-  ssr: true
-});
-
-const FinalCTASimple = dynamic(() => import("@/components/home/final-cta-simple").then(mod => mod.FinalCTASimple), {
-  loading: () => <div className="h-32 bg-neutral-900/30 animate-pulse" />,
-  ssr: true
-});
+// New articles from the blog CMS appear within five minutes.
+export const revalidate = 300;
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -103,53 +65,31 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'seo.home' });
   const homeBlogPosts = await getAllBlogPostsWithUploaded();
-
-  // FAQ data for schema - commercially important questions (localized)
-  const faqData = [
-    { question: t('faq.items.0.question'), answer: t('faq.items.0.answer') },
-    { question: t('faq.items.1.question'), answer: t('faq.items.1.answer') },
-    { question: t('faq.items.2.question'), answer: t('faq.items.2.answer') },
-    { question: t('faq.items.3.question'), answer: t('faq.items.3.answer') },
-    { question: t('faq.items.4.question'), answer: t('faq.items.4.answer') },
-    { question: t('faq.items.5.question'), answer: t('faq.items.5.answer') },
-  ]
 
   return (
     <>
-      {/* Performance Optimizations */}
-      <PerformanceOptimizations />
-      
-      {/* FAQ Schema */}
-      <FAQSchema
-        faqs={faqData}
-        pageUrl={siteConfig.siteUrl}
-      />
-
-      {/* ERG cryptocurrency schema (Product + FinancialProduct) */}
       <ERGProductSchema />
 
-      <ScopedMessagesProvider locale={locale as Locale} files={['home', 'manifesto']}>
-      <main className="min-h-screen bg-black text-white relative overflow-hidden">
-        <BackgroundWrapper>
-          <HeroFinal />
-          <LatestReceiptSection locale={locale} />
-          <AutonomousClearingSection locale={locale} />
-          <AgentEconomySection />
-          <WhyErgo />
-          <LiveNetworkStats />
-          <BuildForScale />
-          <MadeForMassAdoption />
-          <PoweredByErgo />
-          <BlogSectionHome posts={homeBlogPosts} />
-          <JoinCommunity />
-          <FAQSimple />
-          <FinalCTASimple />
-        </BackgroundWrapper>
-        
-      </main>
-      </ScopedMessagesProvider>
+      <ClientMessages locale={locale} pick={["hero"]}>
+        <div className="min-h-screen bg-black text-white relative overflow-hidden">
+          <BackgroundWrapper>
+            <HeroFinal />
+            <LatestReceiptSection />
+            <AutonomousClearingSection />
+            <AgentEconomySection />
+            <WhyErgo />
+            <LiveNetworkStats />
+            <BuildForScale />
+            <MadeForMassAdoption />
+            <PoweredByErgo />
+            <BlogSectionHome posts={homeBlogPosts} />
+            <JoinCommunity />
+            <FAQSimple />
+            <FinalCTASimple />
+          </BackgroundWrapper>
+        </div>
+      </ClientMessages>
     </>
   );
 }

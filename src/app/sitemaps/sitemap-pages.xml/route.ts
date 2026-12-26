@@ -1,6 +1,5 @@
 import docs from "@/lib/seo/docs-metadata.json"
 import { NextResponse } from 'next/server'
-import { translatedDeveloperRoutes } from '@/lib/seo/metadata'
 import { generateCanonicalSitemap, sitemapHeaders, filterIndexablePages } from '@/lib/sitemap-utils'
 
 export async function GET() {
@@ -11,18 +10,6 @@ export async function GET() {
     { url: '/hodlers', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/developers', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/technology', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/technology/privacy-features', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/ergoscript', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/eutxo-model', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/nipopows', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/storage-rent', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/oracle-pools', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/native-tokens', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/secure-pow', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/babel-fees', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/subblocks', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/velvet-forks', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/adaptive-emission', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/ecosystem', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/ergo-watch', priority: 0.8, changefreq: 'daily' as const },
     { url: '/ergo-watch/agents', priority: 0.8, changefreq: 'hourly' as const },
@@ -93,7 +80,7 @@ export async function GET() {
     { url: '/legal/security', priority: 0.4, changefreq: 'yearly' as const },
   ]
 
-  const sitemap = generateCanonicalSitemap(filterIndexablePages(staticPages), translatedDeveloperRoutes)
+  const sitemap = generateCanonicalSitemap(filterIndexablePages(staticPages))
 
   return new NextResponse(sitemap, { headers: sitemapHeaders })
 }

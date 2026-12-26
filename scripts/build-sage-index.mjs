@@ -155,7 +155,7 @@ const CURATED = [
     title: "Live testnet demos",
     tags: "demos, testnet, agent API payment, MCP, x402",
     content:
-      "Three live demos run on Ergo testnet showing agent-economy patterns end-to-end. (1) Agent API Payment: an agent pays per-call for an external API using a Note redeemed only when the API returns a valid response. (2) Agent Credit Note: an orchestrator issues a budget Note to a sub-agent; the sub-agent spends within the limit; unused funds expire back to the orchestrator. (3) MCP Paid Tool: a Claude/MCP-compatible tool that charges a small fee per invocation, settled on Ergo. (4) x402 Accord Gateway: an HTTP 402 payment-required flow where the server asks for an Accord Note instead of a Stripe charge. All demos are reproducible from the accord-protocol repo.",
+      "Four live demos run on Ergo testnet showing agent-economy patterns end-to-end. (1) Agent API Payment: an agent pays per-call for an external API using a Note redeemed only when the API returns a valid response. (2) Agent Credit Note: an orchestrator issues a budget Note to a sub-agent; the sub-agent spends within the limit; unused funds expire back to the orchestrator. (3) MCP Paid Tool: a Claude/MCP-compatible tool that charges a small fee per invocation, settled on Ergo. (4) x402 Accord Gateway: an HTTP 402 payment-required flow where the server asks for an Accord Note instead of a Stripe charge. All demos are reproducible from the accord-protocol repo.",
   },
   {
     id: "page:sage-widget",

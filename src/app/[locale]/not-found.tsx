@@ -1,8 +1,8 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Card, CardContent } from "@/components/ui/card"
-import { Search, Home, ArrowLeft, ExternalLink } from "lucide-react"
+import { ArrowLeft, ArrowRight, Home, Search } from "lucide-react"
 import { CyberButton } from "@/components/animations/cyber-button"
 
 export default function NotFound() {
@@ -82,7 +82,7 @@ export default function NotFound() {
                     >
                       <Link href={page.href} className="inline-flex items-center gap-2">
                         Visit Page
-                        <ExternalLink className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     </CyberButton>
                   </CardContent>

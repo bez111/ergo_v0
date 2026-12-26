@@ -59,7 +59,7 @@ ErgoScript natively supports: threshold signatures (k-of-n multisig), ring signa
 Sigma protocols are a class of zero-knowledge proofs used throughout ErgoScript. They enable: proving knowledge of a discrete logarithm without revealing it, ring signatures (prove you are one of N parties without revealing which), and composed proofs (AND, OR, threshold of multiple sigma statements).
 
 ### Autolykos v2
-Autolykos is Ergo's PoW algorithm. Version 2 (introduced in 2021) is memory-hard (2 GB table) but allows pools. It is ASIC-resistant due to the memory requirement. Block time is ~2 minutes. The algorithm provides one CPU-tick per attempt, with mining requiring random memory reads that cannot be cached efficiently on ASICs.
+Autolykos is Ergo's PoW algorithm. Version 2 (introduced in 2021) is memory-hard (the table started at 2 GB, grows with block height and takes about 7.5 GB in late 2026) but allows pools. It is ASIC-resistant due to the memory requirement. Block time is ~2 minutes. The algorithm provides one CPU-tick per attempt, with mining requiring random memory reads that cannot be cached efficiently on ASICs.
 
 ### Storage Rent
 Every unspent box on Ergo pays a storage rent fee of approximately 0.13 ERG per 4 years per kilobyte. If the box cannot pay (no ERG), miners can claim the box contents after the rent period expires. This mechanism: prevents permanent state bloat, provides a perpetual revenue stream for miners, and recirculates abandoned coins.

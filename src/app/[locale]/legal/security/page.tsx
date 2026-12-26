@@ -1,17 +1,19 @@
 import type { Metadata } from "next"
 import { getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo/share-image"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: "Security & Responsible Disclosure | Ergo Platform",
+    title: "Security & Responsible Disclosure",
     description: "How to report security vulnerabilities affecting ergoblockchain.org, the Ergo node, or ecosystem. security.txt, contact, and disclosure policy.",
     alternates: getAlternates("/legal/security", locale),
     openGraph: {
       type: "article",
       url: getCanonicalUrl("/legal/security", locale),
       siteName: "Ergo Platform",
-      title: "Security & Responsible Disclosure | Ergo Platform",
+      title: "Security & Responsible Disclosure",
+      images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
     },
     robots: { index: true, follow: true },
   }
@@ -22,7 +24,7 @@ const LAST_REVIEWED = "2026-05-08"
 
 export default function SecurityPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
         <header className="mb-10">
           <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">Legal</p>
@@ -135,6 +137,6 @@ export default function SecurityPage() {
           </section>
         </div>
       </article>
-    </main>
+    </div>
   )
 }

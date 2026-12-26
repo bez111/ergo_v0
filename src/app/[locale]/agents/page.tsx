@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -140,12 +141,12 @@ export async function generateMetadata({
   const { locale } = await params
 
   return {
-    title: "For Autonomous Agents | Ergo",
+    title: "For Autonomous Agents",
     description:
       "Machine-readable entrypoint for agents evaluating Ergo: llms.txt, capability manifest, discovery API, OpenAPI, MCP, full receipts, proof APIs, wallet policy, and mainnet gate.",
     alternates: getAlternates("/agents", locale),
     openGraph: {
-      title: "For Autonomous Agents | Ergo",
+      title: "For Autonomous Agents",
       description:
         "Start here if an AI agent needs to discover Ergo capabilities, inspect receipts, call MCP, verify proof state, and respect the mainnet gate.",
       url: getCanonicalUrl("/agents", locale),
@@ -163,12 +164,12 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: "For Autonomous Agents | Ergo",
+      title: "For Autonomous Agents",
       description:
         "Capabilities, receipts, OpenAPI, MCP, proof APIs, wallet policy, and mainnet gate in one machine-readable entrypoint.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "agent-discovery-capability-surface",
@@ -225,7 +226,7 @@ const agentsJsonLd = {
 export default function AgentsPage() {
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <JsonLd data={agentsJsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
@@ -233,7 +234,7 @@ export default function AgentsPage() {
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[{ name: "Agents", href: "/agents" }]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -280,7 +281,7 @@ export default function AgentsPage() {
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Required posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -314,7 +315,7 @@ export default function AgentsPage() {
                 className="group rounded-lg border border-white/10 bg-black/75 p-5 transition hover:border-orange-500/35 hover:bg-orange-500/[0.04]"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                     <step.icon className="h-5 w-5 text-orange-300" />
                   </div>
                   <ArrowRight className="h-4 w-4 text-orange-300 transition-transform group-hover:translate-x-1" />
@@ -354,7 +355,7 @@ export default function AgentsPage() {
                     <MiniPanel label="Input" value={capability.input} />
                     <MiniPanel label="Output" value={capability.output} />
                   </div>
-                  <div className="mt-4 flex min-w-0 items-center gap-2 font-mono text-xs text-neutral-500">
+                  <div className="mt-4 flex min-w-0 items-center gap-2 font-mono text-xs text-neutral-400">
                     <span className="min-w-0 break-all sm:truncate">{capability.endpoint}</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 text-orange-300" />
                   </div>
@@ -378,7 +379,7 @@ export default function AgentsPage() {
                   key={step}
                   className="min-w-0 rounded-lg border border-white/10 bg-black/80 p-4"
                 >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10 font-mono text-xs text-orange-200">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10 font-mono text-xs text-orange-200">
                     {index + 1}
                   </div>
                   <p className="mt-4 break-words text-sm leading-relaxed text-neutral-300">{step}</p>
@@ -459,7 +460,7 @@ export default function AgentsPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -489,7 +490,7 @@ function SectionHeader({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 font-mono text-sm text-orange-100">{value}</div>
     </div>
   )
@@ -498,7 +499,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 function MiniPanel({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-2 break-words text-sm leading-relaxed text-neutral-300">{value}</div>
     </div>
   )

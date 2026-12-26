@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server"
+import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { ProofExplorerClient } from "./ProofExplorerClient"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
@@ -40,8 +42,8 @@ export async function generateMetadata({
       title: tr("ergoAgentEconomyProofExplorer"),
       description: tr("receiptsConformanceEvidenceMCPHealthPackageStateAnd"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "agent-economy-proof-explorer",
@@ -52,5 +54,9 @@ export async function generateMetadata({
 
 export default async function AgentEconomyProofsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  return <ProofExplorerClient canonical={getCanonicalUrl("/agent-economy/proofs", locale)} />
+  return (
+    <ClientMessages locale={locale} pick={["developerTools.proofs"]}>
+      <ProofExplorerClient canonical={getCanonicalUrl("/agent-economy/proofs", locale)} />
+    </ClientMessages>
+  )
 }

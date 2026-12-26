@@ -1,15 +1,12 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import { getTranslations } from "next-intl/server"
 import MapClient from "./MapClient"
+import { projects } from "../_data"
 import { generateKnowledgeGraph } from "@/lib/entity-knowledge-graph"
-import {
-  createWebApplicationSchema,
-  createFAQSchema,
-  createDatasetSchema,
-  getAlternates,
-  getCanonicalUrl,
-} from "@/lib/seo"
+import { createWebApplicationSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -45,8 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: t('twitterTitle'),
       description: t('twitterDescription'),
       images: ["https://www.ergoblockchain.org/og/ecosystem-map.jpg"],
-      creator: "@ergoplatform",
-      site: "@ergoplatform"
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle
     },
     robots: {
       index: true,
@@ -59,7 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function EcosystemMapPage() {
+export default async function EcosystemMapPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
   // Centralized SEO schemas
   const mapSchema = createWebApplicationSchema({
     name: "Ergo Ecosystem Interactive Map",
@@ -68,39 +66,17 @@ export default function EcosystemMapPage() {
     url: "https://www.ergoblockchain.org/ecosystem/map",
   })
 
-  const faqSchema = createFAQSchema([
-    {
-      question: "What is the Ergo Ecosystem Map?",
-      answer: "An interactive visualization showing all active projects, protocols, and applications built on Ergo blockchain, organized by category.",
-    },
-    {
-      question: "How many projects are in the Ergo ecosystem?",
-      answer: "The Ergo ecosystem includes over 50 active projects spanning DeFi, NFTs, wallets, infrastructure, developer tools, and community initiatives.",
-    },
-    {
-      question: "How do I add my project to the map?",
-      answer: "Submit your project through the ecosystem submission form or contact the Ergo Foundation to be included in the ecosystem map.",
-    },
-    {
-      question: "Is the ecosystem map updated regularly?",
-      answer: "Yes, the ecosystem map is regularly updated to include new projects and remove inactive ones, providing an accurate view of the active ecosystem.",
-    },
-  ])
-
-  const datasetSchema = createDatasetSchema({
-    name: "Ergo Ecosystem Projects Dataset",
-    description: "Complete dataset of projects building on Ergo blockchain",
-    contentUrl: "https://www.ergoblockchain.org/api/ecosystem",
-    temporalCoverage: "2019/..",
-    keywords: ["blockchain", "defi", "ecosystem", "ergo", "projects"],
-  })
-
   const knowledgeGraph = generateKnowledgeGraph("ecosystem")
+  const operational = projects
+    .filter((project) => project.status === "OPERATIONAL")
+    .map(({ slug, name, category }) => ({ slug, name, category }))
 
   return (
     <>
-      {renderSchemaScripts([mapSchema, faqSchema, datasetSchema, knowledgeGraph])}
-      <MapClient />
+      {renderSchemaScripts([mapSchema, knowledgeGraph])}
+      <ClientMessages locale={locale} pick={["mapClient", "ecosystem.filters"]}>
+        <MapClient projects={operational} />
+      </ClientMessages>
     </>
   )
 }

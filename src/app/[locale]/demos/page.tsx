@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import { getCanonicalUrl, getAlternates } from "@/lib/seo"
 import { DemosClient } from "./DemosClient"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 export async function generateMetadata({
   params,
@@ -64,12 +66,17 @@ export async function generateMetadata({
       description:
         "Agent buys API call. Agent issues credit to a sub-agent. Community reserve. Testnet reference flows with code.",
       images: ["https://www.ergoblockchain.org/og/demos.jpg"],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
   }
 }
 
-export default function DemosPage() {
-  return <DemosClient />
+export default async function DemosPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  return (
+    <ClientMessages locale={locale} pick={["demosPage"]}>
+      <DemosClient />
+    </ClientMessages>
+  )
 }

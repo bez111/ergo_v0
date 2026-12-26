@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import TechnologyMapClient from "./TechnologyMapClient";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ClientMessages } from "@/components/i18n/client-messages";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -21,7 +22,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates,
     title: t("title"),
     description: t("description"),
-    keywords: t("keywords"),
     openGraph: {
       url: alternates.canonical,
       title: t("ogTitle"),
@@ -142,7 +142,7 @@ export default async function TechnologyMapPage({ params }: Props) {
         "name": "What makes Sigma protocols special for blockchain?",
         "acceptedAnswer": {
           "@type": "Answer", 
-          "text": "Sigma protocols provide zero-knowledge proofs without trusted setup, enabling privacy features like ring signatures and confidential transactions. They're built directly into ErgoScript, making advanced cryptography accessible to developers."
+          "text": "Sigma protocols provide zero-knowledge proofs without trusted setup, enabling privacy features like ring signatures and non-interactive mixing. They're built directly into ErgoScript, making advanced cryptography accessible to developers."
         }
       }
     ]
@@ -153,7 +153,9 @@ export default async function TechnologyMapPage({ params }: Props) {
       <JsonLd data={techArticleSchema} />
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
-      <TechnologyMapClient />
+      <ClientMessages locale={locale} pick={["technology.map"]}>
+        <TechnologyMapClient />
+      </ClientMessages>
     </>
   );
 }

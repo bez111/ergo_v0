@@ -42,13 +42,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params
   const profile = await getProvider(id)
   if (!profile) {
-    return { title: "Agent not found — Accord Protocol registry | Ergo" }
+    return { title: "Agent not found — Accord Protocol registry" }
   }
   const desc =
     profile.description?.slice(0, 160) ??
     `${profile.display_name} — an Accord Protocol provider listed on the Ergo registry.`
   return {
-    title: `${profile.display_name} — Accord Protocol agent profile | Ergo`,
+    title: `${profile.display_name} — Accord Protocol agent profile`,
     description: desc,
     alternates: { canonical: `${siteConfig.siteUrl}/ergo-watch/agents/${id}` },
     openGraph: {
@@ -128,7 +128,7 @@ export default async function AgentProfilePage({ params }: PageProps) {
 
           <Link
             href="/ergo-watch/agents"
-            className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-orange-300 font-mono uppercase tracking-widest mt-6 mb-8 transition-colors"
+            className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-orange-300 font-mono uppercase tracking-widest mt-6 mb-8 transition-colors"
           >
             <ArrowLeft className="w-3 h-3" /> All agents
           </Link>
@@ -144,7 +144,7 @@ export default async function AgentProfilePage({ params }: PageProps) {
               <h1 className="text-3xl md:text-4xl font-bold text-white font-mono leading-tight tracking-tight">
                 {profile.display_name}
               </h1>
-              <div className="text-xs text-gray-500 font-mono mt-2 break-all">
+              <div className="text-xs text-gray-400 font-mono mt-2 break-all">
                 {profile.provider_id}
               </div>
             </div>
@@ -183,7 +183,7 @@ export default async function AgentProfilePage({ params }: PageProps) {
             <Section title="Live settlements">
               <div className="rounded-2xl border border-orange-500/20 bg-orange-500/[0.04] divide-y divide-orange-500/10 overflow-hidden">
                 {recent.map((s) => (
-                  <a
+                  <Link
                     key={s.txId}
                     href={`/r/sage/${s.txId}`}
                     className="flex items-center gap-4 px-4 sm:px-5 py-3 hover:bg-orange-500/5 transition-colors group"
@@ -195,7 +195,7 @@ export default async function AgentProfilePage({ params }: PageProps) {
                       <div className="font-mono text-xs text-gray-300 truncate">
                         {s.txId}
                       </div>
-                      <div className="text-[10px] text-gray-500 font-mono mt-0.5">
+                      <div className="text-[10px] text-gray-400 font-mono mt-0.5">
                         block {s.blockHeight.toLocaleString()} ·{" "}
                         <time dateTime={new Date(s.timestamp).toISOString()}>
                           {new Date(s.timestamp).toLocaleString("en-US", {
@@ -207,9 +207,9 @@ export default async function AgentProfilePage({ params }: PageProps) {
                     </div>
                     <div className="shrink-0 text-right font-mono text-sm text-orange-200">
                       {nanoToErg(s.paymentNanoErg)}{" "}
-                      <span className="text-gray-500 text-[10px] uppercase">erg</span>
+                      <span className="text-gray-400 text-[10px] uppercase">erg</span>
                     </div>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </Section>
@@ -351,7 +351,7 @@ export default async function AgentProfilePage({ params }: PageProps) {
                   <div className="text-[10px] uppercase tracking-widest text-orange-400 font-mono mb-2">
                     React / Next.js
                   </div>
-                  <pre className="bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-xs text-orange-200 font-mono overflow-x-auto">
+                  <pre tabIndex={0} className="bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-xs text-orange-200 font-mono overflow-x-auto">
 {`npm install @ergoblockchain/sage-widget
 
 import { SageActivityFeed } from "@ergoblockchain/sage-widget/react"
@@ -363,7 +363,7 @@ import { SageActivityFeed } from "@ergoblockchain/sage-widget/react"
                   <div className="text-[10px] uppercase tracking-widest text-orange-400 font-mono mb-2">
                     Zero install (iframe drop-in)
                   </div>
-                  <pre className="bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-xs text-orange-200 font-mono overflow-x-auto">
+                  <pre tabIndex={0} className="bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-xs text-orange-200 font-mono overflow-x-auto">
 {`<div id="sage-feed"></div>
 <script src="https://www.ergoblockchain.org/agents.js"
         data-target="#sage-feed" data-height="320" async></script>`}
@@ -414,9 +414,9 @@ import { SageActivityFeed } from "@ergoblockchain/sage-widget/react"
             </Section>
           )}
 
-          <footer className="mt-16 pt-8 border-t border-white/5 text-xs text-gray-600 font-mono space-y-2">
+          <footer className="mt-16 pt-8 border-t border-white/5 text-xs text-gray-400 font-mono space-y-2">
             <p>
-              <CheckCircle2 className="w-3 h-3 inline-block mr-1 text-orange-500/60" />
+              <CheckCircle2 className="w-3 h-3 inline-block mr-1 text-orange-400/80" />
               This profile is fetched live from the canonical Accord Protocol registry on each request.
             </p>
             <p>
@@ -451,7 +451,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function ChipGrid({ items, accent }: { items: string[]; accent?: boolean }) {
   if (!items.length) {
-    return <span className="text-xs text-gray-600 font-mono">—</span>
+    return <span className="text-xs text-gray-400 font-mono">—</span>
   }
   return (
     <div className="flex flex-wrap gap-2">
@@ -482,7 +482,7 @@ function KV({
 }) {
   return (
     <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-3 px-4 py-3 rounded-lg border border-white/8 bg-white/[0.015]">
-      <span className="text-[10px] uppercase tracking-widest text-gray-500 font-mono md:w-40 shrink-0">
+      <span className="text-[10px] uppercase tracking-widest text-gray-400 font-mono md:w-40 shrink-0">
         {label}
       </span>
       <span className={mono ? "font-mono text-sm" : "text-sm"}>{children}</span>

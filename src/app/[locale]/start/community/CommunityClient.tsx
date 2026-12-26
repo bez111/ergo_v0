@@ -1,41 +1,32 @@
-"use client"
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+ 
 
 import React from "react"
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
+import { Card,CardContent } from "@/components/ui/card"
 import { SectionHeading } from "@/components/section-heading"
-import { FadeIn } from "@/components/animations/fade-in"
-import { StaggerContainer } from "@/components/animations/stagger-container"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
+import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { PersonaPathPanel } from "@/components/persona-path-panel"
 import {
-  MessageCircle,
-  Users,
-  Globe,
-  Heart,
-  Code,
-  FileText,
-  Vote,
-  Server,
-  Target,
-  Network,
-  ArrowRight,
-  CheckCircle,
-  AlertTriangle,
-  Twitter,
-  Youtube,
-  Instagram,
-  Mail,
-  Send,
+MessageCircle,
+Users,
+Globe,
+Heart,
+Code,
+FileText,
+Vote,
+Server,
+Target,
+ArrowRight,
+CheckCircle,
+AlertTriangle,
+Twitter,
+Youtube,
+Instagram,
 } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
 
 // Custom icons for platforms not available in Lucide
 type SimpleIconProps = { className?: string }
@@ -53,157 +44,137 @@ const MediumIcon = ({ className }: SimpleIconProps) => (
   </svg>
 )
 
-// Platforms organized by function
-const platformGroups = [
-  {
-    title: "Real-time & Operations",
-    subtitle: "Live support, quick updates, breaking news",
-    platforms: [
-      {
-        name: "Discord",
-        description: "Live support, AMA sessions, mining & hardware channels",
-        members: "15K+",
-        activity: "24/7",
-        icon: MessageCircle,
-        href: "https://discord.com/invite/ergo-platform-668903786361651200",
-        features: ["Live Support", "AMA Sessions", "Mining Channels", "Pool Discussions"],
-      },
-      {
-        name: "Telegram",
-        description: "Quick updates and mobile notifications",
-        members: "12K+",
-        activity: "Active",
-        icon: Users,
-        href: "https://t.me/ergoplatform",
-        features: ["Quick Updates", "Mobile Alerts", "Instant News", "Global Community"],
-      },
-      {
-        name: "X (Twitter)",
-        description: "Network status, announcements, breaking news",
-        members: "25K+",
-        activity: "Daily",
-        icon: Twitter,
-        href: "https://x.com/BuildOnErgo",
-        features: ["Breaking News", "Network Status", "Announcements", "Quick Updates"],
-      },
-    ],
-  },
-  {
-    title: "Deep Content & Research",
-    subtitle: "Tutorials, essays, EIPs, governance",
-    platforms: [
-      {
-        name: "YouTube",
-        description: "Tutorials, guides, and technical deep-dives",
-        members: "5K+",
-        activity: "Weekly",
-        icon: Youtube,
-        href: "https://youtube.com/@ergoplatform",
-        features: ["Tutorials", "Beginner Guides", "Tech Deep-dives", "How-to Videos"],
-      },
-      {
-        name: "Medium",
-        description: "In-depth essays, comparisons, and playbooks",
-        members: "1.5K+",
-        activity: "Weekly",
-        icon: MediumIcon,
-        href: "https://medium.com/@buildonergo",
-        features: ["Long-form Essays", "Infographic Explainers", "Builder Playbooks", "Technical Analysis"],
-      },
-      {
-        name: "ErgoForum",
-        description: "EIPs, research papers, and governance",
-        members: "3K+",
-        activity: "Weekly",
-        icon: FileText,
-        href: "https://ergoforum.org",
-        features: ["EIP Discussions", "Research Papers", "Governance", "Advanced Topics"],
-      },
-    ],
-  },
-  {
-    title: "Community & Discovery",
-    subtitle: "Discussions, visual content, discovery",
-    platforms: [
-      {
-        name: "Reddit",
-        description: "Long-form discussions and community stories",
-        members: "8K+",
-        activity: "Daily",
-        icon: Globe,
-        href: "https://reddit.com/r/ergonauts",
-        features: ["Long Discussions", "User Experience", "Community Voting", "Shared Stories"],
-      },
-      {
-        name: "Instagram",
-        description: "Visual stories and behind-the-scenes",
-        members: "3K+",
-        activity: "Regular",
-        icon: Instagram,
-        href: "https://instagram.com/BuildOnErgo",
-        features: ["Visual Stories", "Behind-the-Scenes", "Team Updates", "Community Highlights"],
-      },
-      {
-        name: "TikTok",
-        description: "Short highlights and viral content",
-        members: "2.5K+",
-        activity: "Regular",
-        icon: TikTokIcon,
-        href: "https://tiktok.com/@BuildOnErgo",
-        features: ["Short Highlights", "Quick Tips", "Viral Content", "Community Memes"],
-      },
-    ],
-  },
-]
-
-// contributions moved to component
-
-const guidelines = [
-  {
-    type: "positive",
-    title: "Encouraged Behavior",
-    icon: CheckCircle,
-    color: "text-status-success-500",
-    items: [
-      "Respectful and constructive discussions",
-      "Helping newcomers and sharing knowledge",
-      "Contributing to projects and documentation",
-      "Providing constructive feedback",
-      "Following community guidelines",
-    ],
-  },
-  {
-    type: "negative",
-    title: "Discouraged Behavior",
-    icon: AlertTriangle,
-    color: "text-status-error-500",
-    items: [
-      "Spam, flooding, or off-topic content",
-      "Spreading misinformation or FUD",
-      "Personal attacks or harassment",
-      "Excessive self-promotion",
-      "Violating platform-specific rules",
-    ],
-  },
-]
-
 export default function CommunityClient() {
   const t = useTranslations('start.community')
-  const [email, setEmail] = useState('')
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (email) {
-      setIsSubmitted(true)
-      // TODO: wire up email to backend
-      setTimeout(() => {
-        setIsSubmitted(false)
-        setEmail('')
-      }, 3000)
-    }
-  }
-  
+  const tCommunityClient = useTranslations("communityClient")
+  const tCommunity = useTranslations("community")
+
+  const channel = (name: string) => ({
+    description: t(`channels.${name}.description`),
+    features: [0, 1, 2, 3].map((item) => t(`channels.${name}.features.${item}`)),
+  })
+
+  const platformGroups = [
+    {
+      title: tCommunityClient("platformGroups.0.title"),
+      subtitle: tCommunityClient("platformGroups.0.subtitle"),
+      platforms: [
+        {
+          name: tCommunity("platforms.discord.name"),
+          ...channel("discord"),
+          members: "15K+",
+          activity: "24/7",
+          icon: MessageCircle,
+          href: "https://discord.com/invite/ergo-platform-668903786361651200",
+        },
+        {
+          name: tCommunity("platforms.telegram.name"),
+          ...channel("telegram"),
+          members: "12K+",
+          activity: t("activity.active"),
+          icon: Users,
+          href: "https://t.me/ergoplatform",
+        },
+        {
+          name: t("marketingGuide.coreChannels.5.name"),
+          ...channel("x"),
+          members: "25K+",
+          activity: t("activity.daily"),
+          icon: Twitter,
+          href: "https://x.com/BuildOnErgo",
+        },
+      ],
+    },
+    {
+      title: tCommunityClient("platformGroups.1.title"),
+      subtitle: tCommunityClient("platformGroups.1.subtitle"),
+      platforms: [
+        {
+          name: t("marketingGuide.additionalPlatforms.categories.2.platforms.3.name"),
+          ...channel("youtube"),
+          members: "5K+",
+          activity: t("activity.weekly"),
+          icon: Youtube,
+          href: "https://youtube.com/@ergoplatform",
+        },
+        {
+          name: t("marketingGuide.additionalPlatforms.categories.0.platforms.1.name"),
+          ...channel("medium"),
+          members: "1.5K+",
+          activity: t("activity.weekly"),
+          icon: MediumIcon,
+          href: "https://medium.com/@buildonergo",
+        },
+        {
+          name: tCommunity("platforms.forum.name"),
+          ...channel("forum"),
+          members: "3K+",
+          activity: t("activity.weekly"),
+          icon: FileText,
+          href: "https://ergoforum.org",
+        },
+      ],
+    },
+    {
+      title: tCommunityClient("platformGroups.2.title"),
+      subtitle: tCommunityClient("platformGroups.2.subtitle"),
+      platforms: [
+        {
+          name: tCommunity("platforms.reddit.name"),
+          ...channel("reddit"),
+          members: "8K+",
+          activity: t("activity.daily"),
+          icon: Globe,
+          href: "https://reddit.com/r/ergonauts",
+        },
+        {
+          name: "Instagram",
+          ...channel("instagram"),
+          members: "3K+",
+          activity: t("activity.regular"),
+          icon: Instagram,
+          href: "https://instagram.com/BuildOnErgo",
+        },
+        {
+          name: "TikTok",
+          ...channel("tiktok"),
+          members: "2.5K+",
+          activity: t("activity.regular"),
+          icon: TikTokIcon,
+          href: "https://tiktok.com/@BuildOnErgo",
+        },
+      ],
+    },
+  ]
+
+  const guidelines = [
+    {
+      type: "positive",
+      title: tCommunity("guidelines.encouraged.title"),
+      icon: CheckCircle,
+      color: "text-status-success-500",
+      items: [
+        tCommunity("guidelines.encouraged.items.respectfulDiscussions"),
+        tCommunity("guidelines.encouraged.items.helpingNewcomers"),
+        tCommunity("guidelines.encouraged.items.contributingProjects"),
+        tCommunity("guidelines.encouraged.items.constructiveFeedback"),
+        tCommunity("guidelines.encouraged.items.followingGuidelines"),
+      ],
+    },
+    {
+      type: "negative",
+      title: tCommunity("guidelines.discouraged.title"),
+      icon: AlertTriangle,
+      color: "text-status-error-500",
+      items: [
+        tCommunity("guidelines.discouraged.items.spamContent"),
+        tCommunity("guidelines.discouraged.items.misinformation"),
+        tCommunity("guidelines.discouraged.items.personalAttacks"),
+        tCommunity("guidelines.discouraged.items.selfPromotion"),
+        tCommunity("guidelines.discouraged.items.violatingRules"),
+      ],
+    },
+  ]
   // Base order from translations:
   // 0: Development
   // 1: Documentation
@@ -269,8 +240,8 @@ export default function CommunityClient() {
           {/* Breadcrumbs */}
           <Breadcrumbs
             items={[
-              { name: 'Start', href: '/start' },
-              { name: 'Community', href: '/start/community' },
+              { name: t("marketingGuide.breadcrumbs.start"), href: '/start' },
+              { name: t("marketingGuide.breadcrumbs.community"), href: '/start/community' },
             ]}
             className="mb-8 pt-24"
           />
@@ -278,61 +249,56 @@ export default function CommunityClient() {
           {/* Hero Section */}
           <section className="pt-8 pb-16 px-4">
             <div className="max-w-7xl mx-auto text-center">
-              <FadeIn>
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8 }}
-                  className="mb-8"
-                >
+              <div>
+                <div className="mb-8">
                   <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white leading-snug pb-2 align-baseline block text-center">
-                    ERGO <span className="text-orange-400">COMMUNITY</span>
+                    {tCommunityClient("hero.title")} <span className="text-orange-400">{tCommunityClient("hero.titleHighlight")}</span>
                   </h1>
                   <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                    Connect with passionate developers, researchers, and enthusiasts building the future of decentralized finance. Your voice matters in shaping Ergo's evolution.
+                    {tCommunityClient("hero.subtitle")}
                   </p>
                   <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-6 py-3 rounded-xl border border-orange-500/50">
                       <a href="https://discord.com/invite/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer">
                         <MessageCircle className="w-5 h-5 mr-2" />
-                        Join Discord
+                        {tCommunity("platforms.discord.buttonText")}
                       </a>
                     </Button>
                     <Button asChild variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 px-6 py-3 rounded-xl">
                       <a href="#contribution-matrix">
-                        Find your contribution path
+                        {t("findPath")}
                         <ArrowRight className="w-5 h-5 ml-2" />
                       </a>
                     </Button>
                   </div>
-                </motion.div>
-              </FadeIn>
+                </div>
+              </div>
             </div>
           </section>
 
           <PersonaPathPanel
-            eyebrow="Community path"
-            title="Find the right place to contribute."
-            description="A route for people who care about fair launch, public goods, culture, governance, and building with the community rather than around it."
+            eyebrow={t("path.eyebrow")}
+            title={t("path.title")}
+            description={t("path.description")}
             steps={[
               {
-                label: "Join channels",
-                description: "Start with Discord, Telegram, X, forums, and long-form community spaces.",
+                label: t("path.steps.0.label"),
+                description: t("path.steps.0.description"),
                 href: "/start/community#communication-hubs",
               },
               {
-                label: "Explore projects",
-                description: "See wallets, DeFi, tools, miners, and ecosystem applications.",
+                label: t("path.steps.1.label"),
+                description: t("path.steps.1.description"),
                 href: "/ecosystem",
               },
               {
-                label: "Read manifesto",
-                description: "Understand the values behind ergonomic money and community-first design.",
+                label: t("path.steps.2.label"),
+                description: t("path.steps.2.description"),
                 href: "/blog/ergo-manifesto",
               },
               {
-                label: "Contribute",
-                description: "Pick a concrete path across development, docs, support, governance, or marketing.",
+                label: t("path.steps.3.label"),
+                description: t("path.steps.3.description"),
                 href: "/start/community#contribution-matrix",
               },
             ]}
@@ -341,16 +307,16 @@ export default function CommunityClient() {
           {/* Platforms Section - Organized by Function */}
           <section id="communication-hubs" className="py-20 px-4">
             <div className="max-w-7xl mx-auto">
-              <SectionHeading text="COMMUNICATION HUBS" className="text-center" />
+              <SectionHeading text={tCommunity("platforms.title")} className="text-center" />
 
               {/* Единая сетка 3x3, заголовки групп занимают всю ширину */}
-              <StaggerContainer>
+              <div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {platformGroups.map((group, groupIndex) => (
                     <React.Fragment key={group.title ?? groupIndex}>
                       {/* Group Header - col-span-3 чтобы выравнивание колонок было единым */}
                       <div className={`md:col-span-3 ${groupIndex > 0 ? "mt-12 md:mt-16" : ""}`}>
-                        <FadeIn>
+                        <div>
                           <div className="mb-6">
                             <div className="flex items-center gap-3 mb-1">
                               <div className="w-8 h-0.5 bg-orange-500" />
@@ -360,7 +326,7 @@ export default function CommunityClient() {
                             </div>
                             <p className="text-gray-400 ml-11">{group.subtitle}</p>
                           </div>
-                        </FadeIn>
+                        </div>
                       </div>
 
                       {/* Cards for this group - 3 столбца, общая сетка для всех рядов */}
@@ -368,12 +334,7 @@ export default function CommunityClient() {
                         const IconComponent = platform.icon as React.ComponentType<{ className?: string }>
 
                         return (
-                          <motion.div
-                            key={`${group.title}-${index}`}
-                            className="group h-full"
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ type: "spring", stiffness: 300 }}
-                          >
+                          <div key={`${group.title}-${index}`} className="group h-full transition-transform duration-200 hover:scale-[1.02]">
                             <Link 
                               href={platform.href} 
                               target="_blank" 
@@ -406,16 +367,16 @@ export default function CommunityClient() {
                                       <div className="text-orange-400 font-bold text-sm group-hover:text-[#ff8800] transition-colors duration-300">
                                         {platform.members}
                                       </div>
-                                      <div className="text-gray-500 text-[10px] uppercase tracking-wider">
-                                        Followers
+                                      <div className="text-gray-400 text-[10px] uppercase tracking-wider">
+                                        {tCommunityClient("platforms.followers")}
                                       </div>
                                     </div>
                                     <div>
                                       <div className="text-orange-400 font-bold text-sm group-hover:text-[#ff8800] transition-colors duration-300">
                                         {platform.activity}
                                       </div>
-                                      <div className="text-gray-500 text-[10px] uppercase tracking-wider">
-                                        Updates
+                                      <div className="text-gray-400 text-[10px] uppercase tracking-wider">
+                                        {tCommunityClient("platforms.updates")}
                                       </div>
                                     </div>
                                   </div>
@@ -425,7 +386,7 @@ export default function CommunityClient() {
                                     {platform.features.map((feature, featureIndex) => (
                                       <div key={featureIndex} className="flex items-center gap-1.5">
                                         <CheckCircle className="w-3 h-3 text-orange-400 flex-shrink-0 group-hover:text-[#ff8800] transition-colors duration-300" />
-                                        <span className="text-gray-300 text-xs truncate">
+                                        <span className="text-gray-300 text-xs">
                                           {feature}
                                         </span>
                                       </div>
@@ -435,32 +396,32 @@ export default function CommunityClient() {
                                 </CardContent>
                               </Card>
                             </Link>
-                          </motion.div>
+                          </div>
                         )
                       })}
                     </React.Fragment>
                   ))}
                 </div>
-              </StaggerContainer>
+              </div>
             </div>
           </section>
 
           {/* Contribution Opportunities */}
           <section id="contribution-matrix" className="py-20 px-4">
             <div className="max-w-7xl mx-auto">
-              <SectionHeading text="CONTRIBUTION MATRIX" className="text-center" />
+              <SectionHeading text={tCommunityClient("contributions.sectionTitle")} className="text-center" />
 
-              <FadeIn>
+              <div>
                 <div className="text-center mb-16">
                   <p className="text-xl text-gray-300 font-mono max-w-3xl mx-auto">
                     <span className="text-orange-400">[</span>
-                    Every contribution strengthens the Ergo ecosystem. Find your path to make an impact.
+                    {tCommunityClient("contributions.subtitle")}
                     <span className="text-orange-400">]</span>
                   </p>
                 </div>
-              </FadeIn>
+              </div>
 
-              <StaggerContainer>
+              <div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {contributions.map((contribution, index) => {
                     const isMarketing = contribution.title === contributionBase[5]?.title // Marketing card
@@ -468,24 +429,19 @@ export default function CommunityClient() {
                     const cardProps = isMarketing ? { href: '/start/community/marketing' } : {}
                     
                     return (
-                      <motion.div
-                        key={index}
-                        className="group"
-                        whileHover={{ scale: 1.02 }}
-                        transition={{ type: "spring", stiffness: 300 }}
-                      >
+                      <div key={index} className="group transition-transform duration-200 hover:scale-[1.02]">
                         <CardWrapper {...cardProps} className={isMarketing ? "block focus:outline-none focus:ring-2 focus:ring-orange-500/60 rounded-3xl" : ""}>
                           <Card className={`bg-black/80 border-white/10 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 h-full backdrop-blur-sm rounded-3xl ${isMarketing ? 'cursor-pointer group-hover:shadow-lg group-hover:shadow-orange-500/10' : ''}`}>
                             <CardContent className="p-8">
                               <div className="flex items-center gap-4 mb-6">
-                                <div className="w-12 h-12 bg-orange-500/20 border border-orange-500/30 rounded-xl flex items-center justify-center">
+                                <div className="w-12 h-12 shrink-0 bg-orange-500/20 border border-orange-500/30 rounded-xl flex items-center justify-center">
                                   <contribution.icon className="w-6 h-6 text-orange-400" />
                                 </div>
                                 <div className="flex-1">
                                   <h3 className="text-xl font-bold text-white font-mono">{contribution.title}</h3>
                                   {isMarketing && (
                                     <div className="flex items-center gap-2 mt-1">
-                                      <span className="text-xs text-orange-400 font-medium">Click for detailed guide</span>
+                                      <span className="text-xs text-orange-400 font-medium">{tCommunityClient("contributions.clickForGuide")}</span>
                                       <ArrowRight className="w-3 h-3 text-orange-400 group-hover:translate-x-1 transition-transform duration-300" />
                                     </div>
                                   )}
@@ -504,22 +460,22 @@ export default function CommunityClient() {
                             </CardContent>
                           </Card>
                         </CardWrapper>
-                      </motion.div>
+                      </div>
                     )
                   })}
                 </div>
-              </StaggerContainer>
+              </div>
             </div>
           </section>
 
           {/* Community Guidelines */}
           <section className="py-20 px-4">
             <div className="max-w-7xl mx-auto">
-              <SectionHeading text="COMMUNITY PROTOCOL" className="text-center" />
+              <SectionHeading text={tCommunityClient("guidelines.sectionTitle")} className="text-center" />
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {guidelines.map((guideline, index) => (
-                  <FadeIn key={index}>
+                  <div key={index}>
                     <Card className="bg-black/80 border-white/10 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 h-full backdrop-blur-sm rounded-3xl">
                       <CardContent className="p-8">
                         <div className="flex items-center gap-4 mb-6">
@@ -545,62 +501,13 @@ export default function CommunityClient() {
                         </div>
                       </CardContent>
                     </Card>
-                  </FadeIn>
+                  </div>
                 ))}
               </div>
             </div>
           </section>
 
-          {/* CTA Section */}
-          <section className="py-20 px-4">
-            <div className="max-w-5xl mx-auto">
-              <FadeIn>
-                <Card className="bg-black/80 border-white/10 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 backdrop-blur-sm rounded-3xl">
-                  <CardContent className="p-12 text-center">
-                    <div className="mb-8">
-                      <div className="inline-flex items-center gap-4 mb-6">
-                        <div className="w-12 h-12 bg-orange-500/20 border border-orange-500/30 rounded-xl flex items-center justify-center">
-                          <Mail className="w-6 h-6 text-orange-400" />
-                        </div>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white">Stay <span className="text-orange-400">Connected</span></h2>
-                      </div>
-                      <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
-                        Get the latest updates, announcements, and community highlights delivered to your inbox
-                      </p>
-                    </div>
-
-                    {isSubmitted ? (
-                      <div className="bg-green-500/20 border border-green-500/50 rounded-xl p-6 mb-6">
-                        <CheckCircle className="w-8 h-8 text-green-400 mx-auto mb-2" />
-                        <p className="text-green-400 font-semibold">Thank you for subscribing!</p>
-                        <p className="text-gray-300 text-sm">You'll receive updates about the Ergo community.</p>
-                      </div>
-                    ) : (
-                      <form onSubmit={handleEmailSubmit} className="max-w-md mx-auto mb-8">
-                        <div className="flex gap-3">
-                          <Input
-                            type="email"
-                            placeholder="Enter your email address"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="flex-1 bg-black/60 border-white/20 text-white placeholder:text-gray-400 focus:border-orange-400/50 focus:ring-orange-400/20 rounded-xl"
-                            required
-                          />
-                          <Button
-                            type="submit"
-                            className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-6 rounded-xl border border-orange-500/50 transition-all duration-300"
-                          >
-                            <Send className="w-4 h-4 mr-2" />
-                            Subscribe
-                          </Button>
-                        </div>
-                      </form>
-                    )}
-                  </CardContent>
-                </Card>
-              </FadeIn>
-            </div>
-          </section>
+          <FinalCTASimple />
         </div>
       </div>
     </BackgroundWrapper>

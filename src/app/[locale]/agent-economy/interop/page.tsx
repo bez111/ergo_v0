@@ -4,7 +4,7 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 const PATH = "/agent-economy/interop"
@@ -121,19 +121,12 @@ export default function AgentPaymentInteropPage() {
       keywords,
       proficiencyLevel: "Intermediate",
     }),
-    createBreadcrumbSchema(
-      [
-        { name: "Agent Economy", href: "/agent-economy" },
-        { name: "Interop Map", href: PATH },
-      ],
-      false
-    ),
   ]
 
   return (
     <BackgroundWrapper>
       {renderSchemaScripts(schemas)}
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="px-4 pb-16 pt-28 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
@@ -141,7 +134,7 @@ export default function AgentPaymentInteropPage() {
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "Interop Map", href: PATH },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
@@ -208,16 +201,16 @@ export default function AgentPaymentInteropPage() {
                       <p className="font-mono text-xs uppercase tracking-[0.2em] text-orange-300">{layer.role}</p>
                       <h3 className="mt-2 text-2xl font-bold">{layer.name}</h3>
                     </div>
-                    <a
+                    <Link
                       href={layer.source}
                       className="inline-flex items-center gap-1 rounded-md border border-white/10 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-300 transition hover:border-orange-500/40 hover:text-orange-200"
                     >
                       Source <Globe2 className="h-3.5 w-3.5" />
-                    </a>
+                    </Link>
                   </div>
                   <div className="mt-5 grid gap-4 md:grid-cols-2">
                     <div className="rounded-md border border-white/10 bg-black/60 p-4">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">Best at</p>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">Best at</p>
                       <p className="mt-2 text-sm leading-relaxed text-neutral-300">{layer.bestAt}</p>
                     </div>
                     <div className="rounded-md border border-orange-500/20 bg-orange-500/10 p-4">
@@ -250,7 +243,7 @@ export default function AgentPaymentInteropPage() {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }

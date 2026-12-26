@@ -1,9 +1,11 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Metadata } from "next"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { FaqSection } from "@/components/faq-section"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { QuickstartClient } from "./QuickstartClient"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 const origin = siteConfig.siteUrl
 const PATH = "/build/quickstart"
@@ -104,20 +106,15 @@ export default async function QuickstartPage({ params }: { params: Promise<{ loc
       keywords: SEO.keywords,
       proficiencyLevel: "Beginner",
     }),
-    createBreadcrumbSchema(
-      [
-        { name: tr("build"), href: getCanonicalUrl("/build/agent-payments", locale) },
-        { name: tr("quickstart"), href: path },
-      ],
-      false
-    ),
-    { ...createFAQSchema(FAQ_ITEMS), inLanguage },
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <QuickstartClient />
+      <ClientMessages locale={locale} pick={["developerTools.quickstart", "quickstartPage"]}>
+        <QuickstartClient />
+      </ClientMessages>
+      {locale === "en" && <FaqSection items={FAQ_ITEMS} />}
     </>
   )
 }

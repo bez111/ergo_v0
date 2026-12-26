@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -51,7 +52,7 @@ export async function generateMetadata({
   const { locale } = await params
 
   return {
-    title: "Agent Economy Roadmap | Ergo",
+    title: "Agent Economy Roadmap",
     description:
       "A strategic roadmap for Ergo's autonomous work clearing and proof surface: what is live now, what is being built next, and what remains audit-gated before mainnet.",
     alternates: getAlternates("/agent-economy/roadmap", locale),
@@ -78,8 +79,8 @@ export async function generateMetadata({
       description:
         "Live proof now, receipt-first developer surfaces next, and a closed mainnet gate until review artifacts exist.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "agent-economy-roadmap",
@@ -96,7 +97,7 @@ export default function AgentEconomyRoadmapPage() {
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
@@ -105,7 +106,7 @@ export default function AgentEconomyRoadmapPage() {
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "Roadmap", href: "/agent-economy/roadmap" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -153,7 +154,7 @@ export default function AgentEconomyRoadmapPage() {
               <div className="rounded-lg border border-white/10 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Public posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -211,7 +212,7 @@ export default function AgentEconomyRoadmapPage() {
                       key={step}
                       className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 py-2"
                     >
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 font-mono text-[10px] font-bold text-black">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-500 font-mono text-[10px] font-bold text-black">
                         {index + 1}
                       </span>
                       <span className="text-sm text-neutral-200">{step}</span>
@@ -323,13 +324,13 @@ export default function AgentEconomyRoadmapPage() {
                   className="group rounded-lg border border-white/10 bg-black/70 p-5 transition hover:border-orange-500/35 hover:bg-orange-500/[0.035]"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                       <Route className="h-5 w-5 text-orange-300" />
                     </div>
                     <ArrowRight className="h-4 w-4 text-orange-300 transition-transform group-hover:translate-x-1" />
                   </div>
                   <h3 className="mt-5 text-lg font-semibold capitalize text-white">{label.replace(/_/g, " ")}</h3>
-                  <p className="mt-2 truncate font-mono text-xs text-neutral-500">{shortUrl(href)}</p>
+                  <p className="mt-2 truncate font-mono text-xs text-neutral-400">{shortUrl(href)}</p>
                 </RoadmapLink>
               ))}
             </div>
@@ -348,7 +349,7 @@ export default function AgentEconomyRoadmapPage() {
                 <div className="grid gap-4 md:grid-cols-2">
                   {roadmap.ergo_connect.capabilities.map((capability) => (
                     <div key={capability} className="rounded-md border border-white/10 bg-white/[0.035] p-4">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-400">
                         Capability
                       </div>
                       <div className="mt-2 break-words font-mono text-sm text-neutral-200">{capability}</div>
@@ -394,7 +395,7 @@ export default function AgentEconomyRoadmapPage() {
                     >
                       {action.blocked_by_external ? "external gate" : "repo work"}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       owner: {action.owner}
                     </span>
                   </div>
@@ -425,7 +426,7 @@ export default function AgentEconomyRoadmapPage() {
             </div>
             <div className="rounded-lg border border-white/10 bg-black/80 p-5">
               <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-xs uppercase tracking-widest text-neutral-500">Status</span>
+                <span className="font-mono text-xs uppercase tracking-widest text-neutral-400">Status</span>
                 <span className="rounded-full border border-red-400/35 bg-red-500/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-red-100">
                   {roadmap.mainnet_gate.status}
                 </span>
@@ -441,7 +442,7 @@ export default function AgentEconomyRoadmapPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -459,7 +460,7 @@ function SectionHeader({ eyebrow, title, body }: { eyebrow: string; title: strin
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 text-lg font-semibold text-white">{value}</div>
     </div>
   )
@@ -468,7 +469,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 function CodeLine({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-black/45 p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-xs text-neutral-200">{value}</div>
     </div>
   )

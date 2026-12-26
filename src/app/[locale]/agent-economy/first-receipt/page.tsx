@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -28,7 +29,7 @@ export async function generateMetadata({
   const { locale } = await params
 
   return {
-    title: "Build First Agent Receipt | Ergo",
+    title: "Build First Agent Receipt",
     description:
       "One golden path for developers and agents: inspect the May 21 archived Sage payment, run wallet policy, read OpenAPI/MCP, and verify the closed mainnet gate.",
     alternates: getAlternates(PATH, locale),
@@ -55,8 +56,8 @@ export async function generateMetadata({
       description:
         "One receipt, one policy check, one mainnet gate: the fastest developer path through Ergo's agent proof surface.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "first-receipt-flow",
@@ -109,7 +110,7 @@ export default function FirstReceiptPage() {
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
@@ -120,7 +121,7 @@ export default function FirstReceiptPage() {
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "First Receipt", href: PATH },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -165,7 +166,7 @@ export default function FirstReceiptPage() {
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Expected outcome
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -190,7 +191,7 @@ export default function FirstReceiptPage() {
 
         <section className="border-y border-white/5 bg-black/55 px-4 py-10 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <div className="grid gap-4 lg:grid-cols-[0.75fr_1.25fr] lg:items-stretch">
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-stretch">
               <div className="rounded-lg border border-orange-500/25 bg-orange-500/[0.06] p-5">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-orange-300">
                   <TerminalSquare className="h-4 w-4" />
@@ -201,7 +202,7 @@ export default function FirstReceiptPage() {
                   route, not just a marketing page.
                 </p>
               </div>
-              <pre className="min-w-0 overflow-x-auto rounded-lg border border-white/10 bg-black/85 p-5 text-xs leading-relaxed text-orange-100">
+              <pre tabIndex={0} className="min-w-0 overflow-x-auto rounded-lg border border-white/10 bg-black/85 p-5 text-xs leading-relaxed text-orange-100">
                 {flow.one_command_probe.command}
               </pre>
             </div>
@@ -230,7 +231,7 @@ export default function FirstReceiptPage() {
                   </div>
                   <div className="space-y-4 p-5">
                     <MiniPanel label="Endpoint" value={step.endpoint} mono />
-                    <pre className="max-w-full overflow-x-auto rounded-md border border-white/10 bg-white/[0.035] p-4 text-xs leading-relaxed text-orange-100">
+                    <pre tabIndex={0} className="max-w-full overflow-x-auto rounded-md border border-white/10 bg-white/[0.035] p-4 text-xs leading-relaxed text-orange-100">
                       {step.command}
                     </pre>
                     <MiniPanel label="Expect" value={step.expect} />
@@ -242,7 +243,7 @@ export default function FirstReceiptPage() {
         </section>
 
         <section className="border-y border-white/5 bg-black/55 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             <div>
               <SectionHeader
                 eyebrow="Receipt object"
@@ -269,7 +270,7 @@ export default function FirstReceiptPage() {
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <SectionHeader
                 eyebrow="Policy"
@@ -277,7 +278,7 @@ export default function FirstReceiptPage() {
                 body="The safe example is allowed. Change the amount, recipient, reserve, network, expiry, task hash, or receipt expectation and it fails closed."
               />
               <div className="mt-8 rounded-lg border border-white/10 bg-black/80 p-5">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                   Example verdict
                 </div>
                 <div className="mt-2 text-2xl font-bold text-white">
@@ -342,7 +343,7 @@ export default function FirstReceiptPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -368,7 +369,7 @@ function SectionHeader({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-sm text-orange-100">{value}</div>
     </div>
   )
@@ -385,7 +386,7 @@ function MiniPanel({
 }) {
   return (
     <div className="min-w-0 rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className={`mt-2 break-all text-sm leading-relaxed text-neutral-300 ${mono ? "font-mono" : ""}`}>
         {value}
       </div>

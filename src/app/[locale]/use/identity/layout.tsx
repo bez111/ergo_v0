@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { createTechArticleSchema, createFAQSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 // Layout with Schemas
-export default function IdentityLayout({ children }: { children: React.ReactNode }) {
+export default function IdentityLayout({ children }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const schemas = [
     createTechArticleSchema(`/use/${SEO.slug}`, {
       headline: "Digital Identity on Ergo",
@@ -51,16 +50,6 @@ export default function IdentityLayout({ children }: { children: React.ReactNode
         { name: "Self-sovereign identity" },
       ],
     }),
-    createFAQSchema([
-      {
-        question: "What is self-sovereign identity on Ergo?",
-        answer: "Self-sovereign identity on Ergo allows users to control their digital identity using cryptographic proofs without relying on centralized authorities."
-      },
-      {
-        question: "How do Sigma protocols enable privacy?",
-        answer: "Sigma protocols allow proving statements about your identity (like being over 18) without revealing the underlying data."
-      }
-    ]),
   ]
 
   return (

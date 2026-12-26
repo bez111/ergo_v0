@@ -1,4 +1,4 @@
-import { 
+import {
   Globe,
   FileText,
   MessageSquare,
@@ -13,7 +13,7 @@ import {
   Clock,
   Eye,
   Play,
-  Rocket
+  Rocket,
 } from "lucide-react"
 
 export const coreChannels = [
@@ -61,7 +61,7 @@ export const coreChannels = [
   }
 ]
 
-export const redditCategories = [
+const redditCategories = [
   {
     title: "General Crypto",
     icon: TrendingUp,

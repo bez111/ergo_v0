@@ -1,54 +1,49 @@
 "use client";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { siteConfig } from "@/config/site-config";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle,
-  BookOpen,
-  FileText,
-  Layers,
-  Image as ImageIcon,
-  Lightbulb,
-  Code,
-  HelpCircle,
-  ExternalLink,
-  Share2,
-  Copy,
-  Check,
-  Wallet,
-  Shield,
-  Pickaxe,
-  Leaf,
-  Sparkles,
-  GraduationCap,
-  Hammer,
-  Heart,
-  Eye,
-  ChevronDown,
-  ChevronUp,
-  Target,
-  Zap
+ArrowRight,
+CheckCircle,
+BookOpen,
+FileText,
+Layers,
+Image as ImageIcon,
+Lightbulb,
+Code,
+HelpCircle,
+ExternalLink,
+Share2,
+Copy,
+Check,
+Wallet,
+Shield,
+Pickaxe,
+Leaf,
+Sparkles,
+GraduationCap,
+Hammer,
+Heart,
+Eye,
+ChevronDown,Target,
+Zap
 } from "lucide-react";
-import { useState, useEffect } from "react";
-import { TopicHub, TopicResource, TopicTerm, TopicQuestion } from "@/data/topics";
-import { getBlogPost, type BlogPost } from "@/app/[locale]/blog/_lib/blog-data";
+import { useState } from "react";
+import { TopicHub,TopicResource,TopicTerm,TopicQuestion } from "@/data/topics";
+import { RelatedPosts,type PostCard } from "@/components/related-cards";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card,CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { BackToTop } from "@/components/ui/back-to-top";
+import { StickyTOC } from "@/components/blog/sticky-toc";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { cn } from "@/lib/utils";
 
 interface Props {
   topic: TopicHub;
   relatedTopics: TopicHub[];
+  posts: PostCard[];
   nextTopic?: TopicHub | null;
 }
 
@@ -81,162 +76,13 @@ const resourceTypeIcons: Record<string, React.ElementType> = {
   'question': HelpCircle
 };
 
-// Extract blog posts from topic resources
-const getTopicBlogPosts = (topic: TopicHub): BlogPost[] => {
-  const allResources = [
-    ...topic.startHere,
-    ...topic.buildWithIt,
-    ...topic.philosophy,
-  ];
-  
-  const blogSlugs = allResources
-    .filter(r => r.type === 'blog' && r.url.startsWith('/blog/'))
-    .map(r => r.url.replace('/blog/', ''))
-    .slice(0, 3); // Max 3 articles
-  
-  return blogSlugs
-    .map(slug => getBlogPost(slug))
-    .filter((post): post is BlogPost => post !== undefined);
-};
-
-// TOC Items for the topic page
-const getTocItems = (topic: TopicHub, hasBlogPosts: boolean) => [
-  { label: "Overview", href: "#overview" },
-  { label: "Why Ergo Is Different", href: "#why-different" },
-  { label: "Key Differentiators", href: "#differentiators" },
-  { label: "Start Here", href: "#start-here" },
-  { label: "Build With It", href: "#build-with-it" },
-  { label: "Philosophy", href: "#philosophy" },
-  ...(hasBlogPosts ? [{ label: "Recommended Reading", href: "#articles" }] : []),
-  { label: "Visual Guides", href: "#visuals" },
-  { label: "Key Terms", href: "#key-terms" },
-  ...(topic.relatedQuestions.length > 0 ? [{ label: "Questions", href: "#questions" }] : []),
-  { label: "Related Topics", href: "#related" },
-];
-
-// Sticky TOC Component (like in blog)
-function TopicStickyTOC({ items, title = "On This Page" }: { items: { label: string; href: string }[]; title?: string }) {
-  const [activeSection, setActiveSection] = useState<string>("");
-  const [isVisible, setIsVisible] = useState(false);
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 400);
-      
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight - windowHeight;
-      const scrolled = window.scrollY;
-      setProgress(Math.min((scrolled / documentHeight) * 100, 100));
-
-      const sections = items.map(item => item.href.replace('#', ''));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section) {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 150) {
-            setActiveSection(sections[i]);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [items]);
-
-  const scrollToSection = (href: string) => {
-    const id = href.replace('#', '');
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 100;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-    }
-  };
-
-  return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.aside
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 20 }}
-          transition={{ duration: 0.3 }}
-          className="fixed top-32 z-40 hidden 2xl:block"
-          style={{ 
-            maxHeight: "calc(100vh - 200px)",
-            left: "calc(50% + 520px)"
-          }}
-        >
-          <div className="bg-black/90 backdrop-blur-sm border border-white/10 rounded-2xl p-4 w-56 shadow-2xl">
-            {/* Progress bar */}
-            <div className="absolute left-0 top-0 bottom-0 w-1 bg-white/5 rounded-l-2xl overflow-hidden">
-              <motion.div 
-                className="w-full bg-gradient-to-b from-orange-500 to-orange-600"
-                style={{ height: `${progress}%` }}
-                transition={{ duration: 0.1 }}
-              />
-            </div>
-
-            {/* Header */}
-            <div className="flex items-center justify-between mb-4 pl-2">
-              <div className="flex items-center gap-2">
-                <Eye className="w-4 h-4 text-orange-400" />
-                <span className="text-sm font-medium text-white">{title}</span>
-              </div>
-              <span className="text-xs text-neutral-500">{Math.round(progress)}%</span>
-            </div>
-
-            {/* Navigation */}
-            <nav className="space-y-1 pl-2">
-              {items.map((item) => {
-                const isActive = activeSection === item.href.replace('#', '');
-                return (
-                  <button
-                    key={item.href}
-                    onClick={() => scrollToSection(item.href)}
-                    className={cn(
-                      "w-full text-left text-sm py-1.5 px-2 rounded-lg transition-all duration-200 flex items-center gap-2",
-                      isActive 
-                        ? "bg-orange-500/20 text-orange-400 font-medium" 
-                        : "text-neutral-400 hover:text-white hover:bg-white/5"
-                    )}
-                  >
-                    <span className={cn(
-                      "w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors",
-                      isActive ? "bg-orange-400" : "bg-neutral-600"
-                    )} />
-                    <span className="truncate">{item.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Back to top */}
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="mt-4 w-full flex items-center justify-center gap-2 text-xs text-neutral-500 hover:text-orange-400 transition-colors py-2 border-t border-white/5"
-            >
-              <ChevronUp className="w-3 h-3" />
-              Back to top
-            </button>
-          </div>
-        </motion.aside>
-      )}
-    </AnimatePresence>
-  );
-}
-
 // Learning Path Progress Component
-function LearningPath({ topic, colors }: { topic: TopicHub; colors: { bg: string; text: string } }) {
+function LearningPath({ colors }: { colors: { bg: string; text: string } }) {
+  const t = useTranslations("topicPage.path")
   const steps = [
-    { label: "Learn Basics", section: "#start-here", icon: GraduationCap },
-    { label: "Explore Docs", section: "#build-with-it", icon: Hammer },
-    { label: "Understand Why", section: "#philosophy", icon: Heart },
+    { label: t("learn"), section: "#start-here", icon: GraduationCap },
+    { label: t("docs"), section: "#build-with-it", icon: Hammer },
+    { label: t("why"), section: "#philosophy", icon: Heart },
   ];
 
   return (
@@ -252,7 +98,7 @@ function LearningPath({ topic, colors }: { topic: TopicHub; colors: { bg: string
           }}
           className="group flex items-center gap-2 px-4 py-2 bg-black/60 border border-white/10 rounded-full hover:border-orange-500/30 transition-all"
         >
-          <span className={`flex items-center justify-center w-6 h-6 rounded-full ${colors.bg} text-xs font-bold ${colors.text}`}>
+          <span className={`flex items-center justify-center w-6 h-6 shrink-0 rounded-full ${colors.bg} text-xs font-bold ${colors.text}`}>
             {index + 1}
           </span>
           <step.icon className="w-4 h-4 text-neutral-400 group-hover:text-orange-400 transition-colors" />
@@ -266,70 +112,61 @@ function LearningPath({ topic, colors }: { topic: TopicHub; colors: { bg: string
   );
 }
 
-// Accordion Term Component
-function AccordionTerm({ 
-  term, 
-  colors, 
-  topicSlug,
-  isOpen,
-  onToggle
-}: { 
-  term: TopicTerm; 
-  colors: { bg: string; border: string; text: string };
-  topicSlug: string;
-  isOpen: boolean;
-  onToggle: () => void;
-}) {
+// The answer stays in the HTML while the row is closed; the shared name keeps one row open at a time.
+function AccordionTerm({ term, colors }: { term: TopicTerm; colors: { text: string } }) {
+  const t = useTranslations("topicPage")
+
   return (
-    <div className="border border-white/10 rounded-xl overflow-hidden hover:border-orange-500/30 transition-all">
-      <button
-        onClick={onToggle}
-        className="w-full flex items-center justify-between gap-4 p-4 text-left bg-black/80 hover:bg-black/90 transition-colors"
-      >
-        <div className="flex items-center gap-3">
-          <Lightbulb className={`w-5 h-5 ${colors.text} flex-shrink-0`} />
+    <details
+      name="key-terms"
+      className="group overflow-hidden rounded-xl border border-white/10 transition-colors hover:border-orange-500/30"
+    >
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-black/80 p-4 transition-colors hover:bg-black/90 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-3">
+          <Lightbulb className={`h-5 w-5 flex-shrink-0 ${colors.text}`} aria-hidden="true" />
           <span className={`font-semibold ${colors.text}`}>{term.term}</span>
-        </div>
-        <motion.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          <ChevronDown className="w-5 h-5 text-neutral-400" />
-        </motion.div>
-      </button>
-      
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
+        </span>
+        <ChevronDown
+          className="h-5 w-5 flex-shrink-0 text-neutral-400 transition-transform group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="bg-black/60 px-4 pb-4 pt-2">
+        <p className="text-neutral-300">{term.shortDefinition}</p>
+        {term.slug && (
+          <Link
+            href={`/learn/glossary/${term.slug}`}
+            className="mt-3 inline-flex items-center gap-2 text-sm text-orange-400 transition-colors hover:text-orange-300"
           >
-            <div className="px-4 pb-4 pt-2 bg-black/60">
-              <p className="text-neutral-300 mb-3">{term.shortDefinition}</p>
-              <Link
-                href={`/learn/glossary/${term.slug}`}
-                className="inline-flex items-center gap-2 text-sm text-orange-400 hover:text-orange-300 transition-colors"
-              >
-                Learn more
-                <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
-          </motion.div>
+            <span>{t("learnMore")}<span className="sr-only">: {term.term}</span></span>
+            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+          </Link>
         )}
-      </AnimatePresence>
-    </div>
+      </div>
+    </details>
   );
 }
 
-export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
+export function TopicPageClient({ topic, relatedTopics, posts, nextTopic }: Props) {
+  const t = useTranslations("topicPage")
+
+  const getTocItems = (topic: TopicHub, hasBlogPosts: boolean) => [
+    { label: t("overview"), href: "#overview" },
+    { label: t("whyDifferent"), href: "#why-different" },
+    { label: t("keyDifferentiators"), href: "#differentiators" },
+    { label: t("schema.resourceSections.startHere"), href: "#start-here" },
+    { label: t("schema.resourceSections.buildWithIt"), href: "#build-with-it" },
+    { label: t("schema.resourceSections.philosophy"), href: "#philosophy" },
+    ...(hasBlogPosts ? [{ label: t("recommended.title"), href: "#articles" }] : []),
+    { label: t("visualGuides.title"), href: "#visuals" },
+    { label: t("keyTerms"), href: "#key-terms" },
+    ...(topic.relatedQuestions.length > 0 ? [{ label: t("commonQuestions.title"), href: "#questions" }] : []),
+    { label: t("relatedTopics"), href: "#related" },
+  ];
   const [copied, setCopied] = useState(false);
-  const [openTermIndex, setOpenTermIndex] = useState<number | null>(null);
   const Icon = iconMap[topic.icon] || Code;
   const colors = colorMap[topic.color] || colorMap['orange'];
-  const blogPosts = getTopicBlogPosts(topic);
-  const tocItems = getTocItems(topic, blogPosts.length > 0);
+  const tocItems = getTocItems(topic, posts.length > 0);
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(window.location.href);
@@ -369,32 +206,23 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
   return (
     <BackgroundWrapper>
       {/* Sticky TOC for wide screens */}
-      <TopicStickyTOC items={tocItems} />
+      <StickyTOC items={tocItems} title="On This Page" />
 
       <div className="container mx-auto px-4 pt-24 pb-12">
         <div className="max-w-4xl mx-auto">
           
           {/* Breadcrumbs */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-6"
-          >
+          <div className="mb-6">
             <Breadcrumbs
               items={[
-                { name: 'Topics', href: '/topics' },
+                { name: t("breadcrumbs.topics"), href: '/topics' },
                 { name: topic.title, href: `/topics/${topic.slug}` }
               ]}
             />
-          </motion.div>
+          </div>
 
           {/* Hero Section */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-8"
-          >
+          <header className="mb-8">
             <div className="flex items-start gap-4 mb-6">
               <div className={`p-4 ${colors.bg} rounded-2xl`}>
                 <Icon className={`w-8 h-8 ${colors.text}`} />
@@ -417,79 +245,57 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
                 className="bg-orange-500 hover:bg-orange-600 text-black border-orange-500 hover:border-orange-600"
               >
                 <Share2 className="w-4 h-4 mr-2" />
-                Share
+                {t("share")}
               </Button>
               <Button variant="outline" size="sm" onClick={handleCopy} className="border-white/20 text-neutral-300 hover:text-white">
-                {copied ? <><Check className="w-4 h-4 mr-2 text-green-400" />Copied</> : <><Copy className="w-4 h-4 mr-2" />Copy link</>}
+                {copied ? <><Check className="w-4 h-4 mr-2 text-green-400" />Copied</> : <><Copy className="w-4 h-4 mr-2" />{t("copyLink")}</>}
               </Button>
             </div>
-          </motion.header>
+          </header>
 
           {/* Learning Path Progress */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.15 }}
-          >
-            <LearningPath topic={topic} colors={colors} />
-          </motion.div>
+          <div>
+            <LearningPath colors={colors} />
+          </div>
 
           {/* SECTION 1: Overview (Hero Statement) */}
-          <motion.section
-            id="overview"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-10 scroll-mt-24"
-          >
+          <section id="overview" className="mb-10 scroll-mt-24">
             <Card className={`bg-black/80 border ${colors.border} rounded-2xl`}>
               <CardContent className="p-8">
                 <div className="flex items-center gap-2 mb-4">
                   <Target className={`w-5 h-5 ${colors.text}`} />
-                  <span className="text-sm font-medium text-neutral-400 uppercase tracking-wide">Core Idea</span>
+                  <span className="text-sm font-medium text-neutral-400 uppercase tracking-wide">{t("coreIdea")}</span>
                 </div>
                 <blockquote className="text-2xl md:text-3xl font-bold text-white mb-6 leading-tight">
-                  "{topic.heroStatement}"
+                  “{topic.heroStatement}”
                 </blockquote>
                 <p className="text-lg text-neutral-300 leading-relaxed">
                   {topic.introduction}
                 </p>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* SECTION 2: Why Ergo Is Different */}
-          <motion.section
-            id="why-different"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mb-10 scroll-mt-24"
-          >
+          <section id="why-different" className="mb-10 scroll-mt-24">
             <Card className="bg-black/60 border border-white/10 rounded-2xl">
               <CardContent className="p-8">
                 <div className="flex items-center gap-2 mb-4">
                   <Zap className={`w-5 h-5 ${colors.text}`} />
-                  <span className="text-sm font-medium text-neutral-400 uppercase tracking-wide">Why Ergo Is Different</span>
+                  <span className="text-sm font-medium text-neutral-400 uppercase tracking-wide">{t("whyDifferent")}</span>
                 </div>
                 <p className="text-neutral-300 leading-relaxed">
                   {topic.whatMakesUnique}
                 </p>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* SECTION 3: Key Differentiators */}
-          <motion.section
-            id="differentiators"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-10 scroll-mt-24"
-          >
+          <section id="differentiators" className="mb-10 scroll-mt-24">
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <Sparkles className={`w-6 h-6 ${colors.text}`} />
-              Key Differentiators
+              {t("keyDifferentiators")}
             </h2>
             
             <div className="grid md:grid-cols-2 gap-4">
@@ -503,128 +309,88 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
                 </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* SECTION 4: Start Here */}
-          <motion.section
-            id="start-here"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className="mb-10 scroll-mt-24"
-          >
+          <section id="start-here" className="mb-10 scroll-mt-24">
             <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
               <GraduationCap className={`w-6 h-6 ${colors.text}`} />
-              Start Here
+              {t("schema.resourceSections.startHere")}
             </h2>
-            <p className="text-neutral-400 mb-6">Essential resources to understand the fundamentals.</p>
+            <p className="text-neutral-400 mb-6">{t("startHere.description")}</p>
             
             <div className="grid md:grid-cols-3 gap-4">
               {topic.startHere.map((resource, index) => (
-                <ResourceCard key={index} resource={resource} colors={colors} topicSlug={topic.slug} />
+                <ResourceCard key={index} resource={resource} colors={colors} />
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* SECTION 5: Build With It */}
-          <motion.section
-            id="build-with-it"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mb-10 scroll-mt-24"
-          >
+          <section id="build-with-it" className="mb-10 scroll-mt-24">
             <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
               <Hammer className={`w-6 h-6 ${colors.text}`} />
-              Build With It
+              {t("schema.resourceSections.buildWithIt")}
             </h2>
-            <p className="text-neutral-400 mb-6">Developer documentation, patterns, and guides.</p>
+            <p className="text-neutral-400 mb-6">{t("buildWithIt.description")}</p>
             
             <div className="grid md:grid-cols-2 gap-4">
               {topic.buildWithIt.map((resource, index) => (
-                <ResourceCard key={index} resource={resource} colors={colors} topicSlug={topic.slug} compact />
+                <ResourceCard key={index} resource={resource} colors={colors} compact />
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* SECTION 6: Philosophy */}
-          <motion.section
-            id="philosophy"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mb-10 scroll-mt-24"
-          >
+          <section id="philosophy" className="mb-10 scroll-mt-24">
             <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
               <Heart className={`w-6 h-6 ${colors.text}`} />
-              Philosophy & Narrative
+              {t("philosophy.title")}
             </h2>
-            <p className="text-neutral-400 mb-6">The vision and principles behind the technology.</p>
+            <p className="text-neutral-400 mb-6">{t("philosophy.description")}</p>
             
             <div className="grid md:grid-cols-3 gap-4">
               {topic.philosophy.map((resource, index) => (
-                <ResourceCard key={index} resource={resource} colors={colors} topicSlug={topic.slug} />
+                <ResourceCard key={index} resource={resource} colors={colors} />
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* SECTION 7: Recommended Reading - Featured Articles */}
-          {blogPosts.length > 0 && (
-            <motion.section
-              id="articles"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="mb-10 scroll-mt-24"
-            >
+          {posts.length > 0 && (
+            <section id="articles" className="mb-10 scroll-mt-24">
               <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
                 <BookOpen className={`w-6 h-6 ${colors.text}`} />
-                Recommended Reading
+                {t("recommended.title")}
               </h2>
-              <p className="text-neutral-400 mb-6">Deep-dive articles to master this topic.</p>
+              <p className="text-neutral-400 mb-6">{t("recommended.description")}</p>
               
-              <div className="grid gap-4">
-                {blogPosts.map((post, index) => (
-                  <FeaturedArticleCard key={post.slug} post={post} colors={colors} index={index} />
-                ))}
-              </div>
-            </motion.section>
+              <RelatedPosts posts={posts} />
+            </section>
           )}
 
           {/* SECTION 8: Visual Guides - with image previews */}
-          <motion.section
-            id="visuals"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mb-10 scroll-mt-24"
-          >
+          <section id="visuals" className="mb-10 scroll-mt-24">
             <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
               <Eye className={`w-6 h-6 ${colors.text}`} />
-              Visual Guides
+              {t("visualGuides.title")}
             </h2>
-            <p className="text-neutral-400 mb-6">Infographics and visual explanations to share.</p>
+            <p className="text-neutral-400 mb-6">{t("visualGuides.description")}</p>
             
             <div className="grid md:grid-cols-2 gap-4">
               {topic.visuals.map((resource, index) => (
-                <VisualCard key={index} resource={resource} colors={colors} topicSlug={topic.slug} />
+                <VisualCard key={index} resource={resource} />
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* SECTION 9: Key Terms (Accordion) */}
-          <motion.section
-            id="key-terms"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mb-10 scroll-mt-24"
-          >
+          <section id="key-terms" className="mb-10 scroll-mt-24">
             <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
               <Lightbulb className={`w-6 h-6 ${colors.text}`} />
-              Key Terms
+              {t("keyTerms")}
             </h2>
-            <p className="text-neutral-400 mb-6">Essential vocabulary for understanding this topic.</p>
+            <p className="text-neutral-400 mb-6">{t("keyTermsDescription")}</p>
             
             <div className="space-y-3">
               {topic.keyTerms.map((term, index) => (
@@ -632,49 +398,34 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
                   key={index}
                   term={term}
                   colors={colors}
-                  topicSlug={topic.slug}
-                  isOpen={openTermIndex === index}
-                  onToggle={() => setOpenTermIndex(openTermIndex === index ? null : index)}
                 />
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* SECTION 10: Common Questions */}
           {topic.relatedQuestions.length > 0 && (
-            <motion.section
-              id="questions"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="mb-10 scroll-mt-24"
-            >
+            <section id="questions" className="mb-10 scroll-mt-24">
               <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
                 <HelpCircle className={`w-6 h-6 ${colors.text}`} />
-                Common Questions
+                {t("commonQuestions.title")}
               </h2>
-              <p className="text-neutral-400 mb-6">Frequently asked questions about this topic.</p>
+              <p className="text-neutral-400 mb-6">{t("commonQuestions.description")}</p>
               
               <div className="space-y-3">
                 {topic.relatedQuestions.map((question, index) => (
-                  <QuestionCard key={index} question={question} colors={colors} topicSlug={topic.slug} />
+                  <QuestionCard key={index} question={question} colors={colors} />
                 ))}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* SECTION 11: Related Topics */}
           {relatedTopics.length > 0 && (
-            <motion.section
-              id="related"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.65 }}
-              className="mb-10 scroll-mt-24"
-            >
+            <section id="related" className="mb-10 scroll-mt-24">
               <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
                 <Layers className={`w-6 h-6 ${colors.text}`} />
-                Related Topics
+                {t("relatedTopics")}
               </h2>
               
               <div className="grid md:grid-cols-2 gap-4">
@@ -704,37 +455,32 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
                   );
                 })}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* Consolidated CTA + Next Topic */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-12"
-          >
+          <section className="mt-12">
             <Card className={`bg-gradient-to-br from-black/90 to-black/70 border ${colors.border} rounded-2xl overflow-hidden`}>
               <CardContent className="p-8">
                 <div className="grid md:grid-cols-2 gap-8 items-center">
                   {/* Left: CTA */}
                   <div>
                     <h3 className="text-2xl font-bold text-white mb-3">
-                      Ready to dive deeper?
+                      {t("cta.title")}
                     </h3>
                     <p className="text-neutral-300 mb-6">
-                      Join our community to ask questions, share ideas, and connect with other Ergo enthusiasts.
+                      {t("cta.description")}
                     </p>
                     <div className="flex flex-wrap gap-3">
-                      <Button asChild className="bg-orange-500 hover:bg-orange-600 text-white">
+                      <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black">
                         <Link href="/start/community">
-                          Join Community
+                          {t("cta.joinCommunity")}
                           <ExternalLink className="w-4 h-4 ml-2" />
                         </Link>
                       </Button>
                       <Button asChild variant="outline" className="border-white/20 text-white hover:bg-white/10">
                         <Link href="/topics">
-                          All Topics
+                          {t("cta.exploreAllTopics")}
                         </Link>
                       </Button>
                     </div>
@@ -743,7 +489,7 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
                   {/* Right: Next Topic */}
                   {actualNextTopic && (
                     <div className="border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8">
-                      <p className="text-sm text-neutral-400 mb-3 uppercase tracking-wide">Next Topic</p>
+                      <p className="text-sm text-neutral-400 mb-3 uppercase tracking-wide">{t("nextTopic")}</p>
                       <Link href={`/topics/${actualNextTopic.slug}`} className="group block">
                         <div className="flex items-center gap-4">
                           <div className={`p-3 ${colorMap[actualNextTopic.color]?.bg || colors.bg} rounded-xl`}>
@@ -766,7 +512,7 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
                 </div>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
         </div>
       </div>
@@ -777,34 +523,28 @@ export function TopicPageClient({ topic, relatedTopics, nextTopic }: Props) {
   );
 }
 
-function topicLink(href: string, medium: string, campaign: string) {
-  if (!href.startsWith("/")) return href;
-  const url = new URL(href, siteConfig.siteUrl);
-  url.searchParams.set("utm_source", "topic");
-  url.searchParams.set("utm_medium", medium);
-  url.searchParams.set("utm_campaign", campaign);
-  return url.pathname + url.search + url.hash;
-}
-
 // Resource Card Component
 function ResourceCard({ 
   resource, 
   colors, 
-  topicSlug,
   compact = false 
 }: { 
   resource: TopicResource; 
   colors: { bg: string; border: string; text: string; gradient: string };
-  topicSlug: string;
   compact?: boolean;
 }) {
   const Icon = resourceTypeIcons[resource.type] || FileText;
   const isExternal = resource.url.startsWith('http');
-  const href = topicLink(resource.url, resource.type, topicSlug);
+  const href = resource.url;
   const ResourceLink = href.startsWith("/api/") ? "a" : Link;
 
   return (
-    <ResourceLink href={href} className="group block" target={isExternal ? "_blank" : undefined}>
+    <ResourceLink
+      href={href}
+      className="group block"
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+    >
       <Card className="bg-black/80 border border-white/10 rounded-2xl hover:border-orange-500/30 transition-all h-full">
         <CardContent className={compact ? "p-4" : "p-5"}>
           <div className="flex items-start gap-3">
@@ -841,12 +581,10 @@ function ResourceCard({
 // Question Card Component
 function QuestionCard({ 
   question, 
-  colors,
-  topicSlug 
+  colors
 }: { 
   question: TopicQuestion; 
   colors: { bg: string; border: string; text: string; gradient: string };
-  topicSlug: string;
 }) {
   return (
     <Link 
@@ -866,107 +604,14 @@ function QuestionCard({
   );
 }
 
-// Featured Article Card Component - prominent with image
-function FeaturedArticleCard({ 
-  post, 
-  colors,
-  index
-}: { 
-  post: BlogPost; 
-  colors: { bg: string; border: string; text: string; gradient: string };
-  index: number;
-}) {
-  // Get OG image or fallback
-  const imageUrl = post.image || `/og/${post.slug}.jpg`;
-  
-  return (
-    <Link 
-      href={`/blog/${post.slug}`}
-      className="group block"
-    >
-      <div className="flex flex-col md:flex-row gap-4 p-4 rounded-2xl border border-white/10 hover:border-orange-500/30 transition-all bg-black/60 hover:bg-black/80">
-        {/* Image Preview */}
-        <div className="relative w-full md:w-48 h-32 flex-shrink-0 overflow-hidden rounded-xl bg-neutral-900">
-          <Image
-            src={imageUrl}
-            alt={post.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 192px"
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-          {/* Category badge */}
-          <div className="absolute top-2 left-2">
-            <span className={`px-2 py-1 text-xs font-medium rounded-full ${colors.bg} ${colors.text}`}>
-              {post.category}
-            </span>
-          </div>
-        </div>
-        
-        {/* Content */}
-        <div className="flex-1 flex flex-col justify-center">
-          <h3 className="text-lg font-semibold text-white group-hover:text-orange-400 transition-colors mb-2 line-clamp-2">
-            {post.title}
-          </h3>
-          <p className="text-sm text-neutral-400 line-clamp-2 mb-3">
-            {post.excerpt}
-          </p>
-          <div className="flex items-center gap-4 text-xs text-neutral-500">
-            <span className="flex items-center gap-1">
-              <div className="w-5 h-5 rounded-full bg-neutral-700 overflow-hidden">
-                {post.author.avatar ? (
-                  <Image
-                    src={post.author.avatar}
-                    alt={post.author.name}
-                    width={20}
-                    height={20}
-                    className="object-cover"
-                  />
-                ) : (
-                  <span className="flex items-center justify-center h-full text-white text-xs">
-                    {post.author.name.charAt(0)}
-                  </span>
-                )}
-              </div>
-              {post.author.name}
-            </span>
-            <span>{post.readTime} min read</span>
-            {post.difficulty && (
-              <span className={`px-2 py-0.5 rounded-full text-xs ${
-                post.difficulty === 'Beginner' ? 'bg-green-500/20 text-green-400' :
-                post.difficulty === 'Intermediate' ? 'bg-yellow-500/20 text-yellow-400' :
-                'bg-red-500/20 text-red-400'
-              }`}>
-                {post.difficulty}
-              </span>
-            )}
-          </div>
-        </div>
-        
-        {/* Arrow */}
-        <div className="hidden md:flex items-center">
-          <ArrowRight className="w-5 h-5 text-neutral-500 group-hover:text-orange-400 group-hover:translate-x-1 transition-all" />
-        </div>
-      </div>
-    </Link>
-  );
-}
-
 // Visual Card Component - horizontal with image preview
-function VisualCard({ 
-  resource, 
-  colors, 
-  topicSlug 
-}: { 
-  resource: TopicResource; 
-  colors: { bg: string; border: string; text: string; gradient: string };
-  topicSlug: string;
-}) {
+function VisualCard({ resource }: { resource: TopicResource }) {
   // Extract slug from URL like /infographics/some-slug -> some-slug
   const urlParts = resource.url.split('/');
   const slug = urlParts[urlParts.length - 1];
   const imageUrl = `/infographics/${slug}.avif`;
   
-  const href = topicLink(resource.url, "visual", topicSlug);
+  const href = resource.url;
 
   return (
     <Link href={href} className="group block">
@@ -984,9 +629,9 @@ function VisualCard({
         
         {/* Text Content */}
         <div className="flex-1 min-w-0">
-          <h4 className="font-medium text-white group-hover:text-orange-400 transition-colors line-clamp-1 mb-1">
+          <h3 className="font-medium text-white group-hover:text-orange-400 transition-colors line-clamp-1 mb-1">
             {resource.title}
-          </h4>
+          </h3>
           {resource.description && (
             <p className="text-sm text-neutral-400 line-clamp-2">
               {resource.description}

@@ -6,6 +6,7 @@ import {
   getCanonicalUrl
 } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { TechnologyFrame } from "@/components/technology/TechnologyFrame"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -46,7 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function StorageRentLayout({ children }: { children: React.ReactNode }) {
+export default async function StorageRentLayout({ children, params }: Props) {
+  const { locale } = await params
   const schemas = [
     createTechArticleSchema(`/technology/${SEO.slug}`, {
       headline: "Storage Rent: Ergo's Solution to State Bloat",
@@ -67,7 +69,7 @@ export default function StorageRentLayout({ children }: { children: React.ReactN
   return (
     <>
       {renderSchemaScripts(schemas)}
-      {children}
+      <TechnologyFrame locale={locale} slug={SEO.slug} messages={["technology.storageRent"]}>{children}</TechnologyFrame>
     </>
   )
 }

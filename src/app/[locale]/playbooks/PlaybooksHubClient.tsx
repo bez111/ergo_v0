@@ -1,29 +1,12 @@
 "use client";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import { useState, useMemo } from "react";
+import { useState,useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { motion } from "framer-motion";
-import {
-  Code,
-  Shield,
-  Pickaxe,
-  Leaf,
-  Scale,
-  Globe,
-  TrendingUp,
-  Layers,
-  ArrowRight,
-  Clock,
-  BookOpen,
-  Zap,
-  Bot,
-} from "lucide-react";
+import { Code,Shield,Pickaxe,Leaf,Scale,Globe,TrendingUp,Layers,ArrowRight,BookOpen,Bot } from "lucide-react";
 import { Playbook } from "@/data/playbooks";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card,CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -73,6 +56,7 @@ const difficultyRank: Record<string, number> = {
 
 export function PlaybooksHubClient({ playbooks, clusters }: Props) {
   const t = useTranslations('playbooksPage');
+  const tPlaybooksHub = useTranslations("playbooksHub")
   const [selectedCluster, setSelectedCluster] = useState<string>("all");
 
   const filteredPlaybooks = useMemo(() => {
@@ -99,12 +83,7 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
       <div className="min-h-screen text-white">
         <div className="container mx-auto px-4 py-16 relative z-10">
           {/* Hero Section - Standard two-column layout (like /use) */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="pt-28 pb-14 px-4"
-          >
+          <section className="pt-28 pb-14 px-4">
             <div className="max-w-7xl mx-auto">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 {/* Left column: text + stats */}
@@ -142,15 +121,11 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                 </div>
 
                 {/* Right column: compact featured playbooks card */}
-                <motion.div
-                  className="relative z-10"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                >
+                <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                   <div className="bg-black/80 border border-white/10 rounded-3xl p-6 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                    <h3 className="text-2xl font-bold mb-4 text-center text-white">
+                    <h2 className="text-2xl font-bold mb-4 text-center text-white">
                       {t('hero.featuredTitle')}
-                    </h3>
+                    </h2>
                             <div className="space-y-3">
                       {[
                         "first-transaction-10-minutes",
@@ -189,18 +164,13 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                         })}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Filter Buttons - min 44px touch targets on mobile */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="pb-8"
-          >
+          <section className="pb-8">
             <div className="max-w-6xl mx-auto">
               <div className="flex flex-wrap justify-center gap-2" role="radiogroup" aria-label={t('filters.ariaLabel')}>
                 <Button
@@ -229,36 +199,25 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                       }`}
                       role="radio"
                       aria-checked={selectedCluster === cluster.id}
-                      aria-label={`Filter by ${cluster.name}`}
                     >
                       <Icon className="w-4 h-4 mr-1.5" aria-hidden="true" />
-                      {cluster.name}
+                      {t(`clusters.${cluster.id}` as 'clusters.defi')}
                     </Button>
                   );
                 })}
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* All Playbooks in One Grid */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="pb-16"
-          >
+          <section className="pb-16">
             <div className="max-w-7xl mx-auto" aria-live="polite">
               {filteredPlaybooks.length > 0 ? (
-                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6" role="list" aria-label="Available playbooks">
-                  {filteredPlaybooks.map((playbook, index) => {
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6" role="list" aria-label={tPlaybooksHub("aria.playbooksList")}>
+                  {filteredPlaybooks.map((playbook) => {
                     const PlaybookIcon = iconMap[playbook.icon] || BookOpen;
                     return (
-                      <motion.li
-                        key={playbook.slug}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.05 }}
-                      >
+                      <li key={playbook.slug}>
                         <Link href={`/playbooks/${playbook.slug}`}>
                           <Card className="bg-black border border-white/10 rounded-2xl hover:border-orange-400/40 transition-all duration-300 h-full group cursor-pointer">
                             <CardContent className="p-5">
@@ -268,15 +227,15 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                                   <PlaybookIcon className="w-5 h-5 text-orange-400" />
                                 </div>
                                   <div className="flex-1 min-w-0">
-                                  <h3
+                                  <h2
                                     className="text-sm font-bold text-white group-hover:text-orange-400 transition-colors line-clamp-2"
                                   >
                                     {playbook.title}
-                                  </h3>
+                                  </h2>
                                   <div className="flex items-center gap-2 text-[10px] text-neutral-400">
                                     <span>{playbook.timeToComplete}</span>
                                     <span>·</span>
-                                    <span>{playbook.steps.length} {t('card.steps')}</span>
+                                    <span>{t('card.steps', { count: playbook.steps.length })}</span>
                                   </div>
                                 </div>
                               </div>
@@ -309,7 +268,7 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                             </CardContent>
                           </Card>
                         </Link>
-                      </motion.li>
+                      </li>
                     );
                   })}
                 </ul>
@@ -320,15 +279,10 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                 </div>
               )}
             </div>
-          </motion.section>
+          </section>
 
           {/* Agent Economy Banner */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="pb-8"
-          >
+          <section data-reveal className="pb-8">
             <div className="max-w-7xl mx-auto">
               <div className="bg-gradient-to-r from-orange-500/10 to-orange-600/5 border border-orange-500/30 rounded-3xl p-6 flex flex-col md:flex-row items-center gap-6 justify-between">
                 <div className="flex items-start gap-4">
@@ -337,7 +291,7 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                   </div>
                   <div>
                     <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-1">{t('agentBanner.badge')}</p>
-                    <h3 className="font-bold text-white text-base">{t('agentBanner.title')}</h3>
+                    <h2 className="font-bold text-white text-base">{t('agentBanner.title')}</h2>
                     <p className="text-neutral-400 text-sm mt-1 max-w-xl">
                       {t('agentBanner.description')}
                     </p>
@@ -352,15 +306,10 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                 </Link>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* CTA Section */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="py-16"
-          >
+          <section data-reveal className="py-16">
             <div className="max-w-4xl mx-auto">
               <div className="text-center bg-black border border-white/10 rounded-3xl px-6 py-10 sm:px-10 shadow-xl shadow-black/40">
                 <h2 className="text-3xl font-bold text-white mb-4">
@@ -385,7 +334,7 @@ export function PlaybooksHubClient({ playbooks, clusters }: Props) {
                 </div>
               </div>
             </div>
-          </motion.section>
+          </section>
         </div>
       </div>
     </BackgroundWrapper>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import ResearchClient from "./ResearchClient"
-import { createBreadcrumbSchema, createFAQSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { FaqSection } from "@/components/faq-section"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 interface Props {
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'learnResearch' })
 
-  const title = `${t('title')} | Ergo`
+  const title = `${t('title')}`
   const description = t('description')
 
   return {
@@ -37,14 +38,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-// FAQ Content
-const FAQ_ITEMS = [
-  { question: "What research topics does Ergo cover?", answer: "Ergo research covers consensus algorithms (Autolykos), cryptography (Sigma protocols), smart contracts (ErgoScript), storage rent economics, and NIPoPoWs." },
-  { question: "Are Ergo papers peer-reviewed?", answer: "Yes, core Ergo research papers are peer-reviewed and published in academic conferences and journals." },
-  { question: "Can I contribute to Ergo research?", answer: "Yes, Ergo welcomes academic collaboration. Contact the team if you're interested in blockchain research." }
-]
+export default async function ResearchPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const tFaq = await getTranslations({ locale, namespace: "learn.researchPage.faq" })
 
-export default function ResearchPage() {
   // ScholarlyArticle schema (special type, kept structured)
   const scholarlyArticleSchema = {
     "@context": "https://schema.org",
@@ -63,17 +60,13 @@ export default function ResearchPage() {
 
   const schemas = [
     scholarlyArticleSchema,
-    createBreadcrumbSchema([
-      { name: "Learn", href: "/learn" },
-      { name: "Research", href: "/learn/research" }
-    ]),
-    createFAQSchema(FAQ_ITEMS)
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
       <ResearchClient />
+      <FaqSection items={tFaq.raw("items") as { question: string; answer: string }[]} />
     </>
   )
 }

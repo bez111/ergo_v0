@@ -21,6 +21,7 @@ import { ArrowUpRight, Download, ExternalLink, Mail } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { siteConfig } from "@/config/site-config"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo/share-image"
 
 export const dynamic = "force-static"
 
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
     description:
       "Logos, OG cards, boilerplate copy, and contact channels for journalists, podcasters, and integration partners covering Ergo and Accord Protocol.",
     type: "website",
+    images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
   },
   robots: { index: true, follow: true },
 }
@@ -200,7 +202,7 @@ export default function PressKitPage() {
                 </a>
               ))}
             </div>
-            <p className="mt-4 text-xs text-gray-500 font-mono">
+            <p className="mt-4 text-xs text-gray-400 font-mono">
               All assets above are released for editorial reuse. Don&apos;t alter
               the wordmark; brand color is{" "}
               <code className="text-orange-300">#ff8800</code>; preferred type
@@ -270,11 +272,11 @@ export default function PressKitPage() {
                   <Mail className="w-4 h-4 text-orange-400 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="text-sm text-white">{s.label}</div>
-                    <div className="text-xs text-gray-500 font-mono mt-0.5 truncate">
+                    <div className="text-xs text-gray-400 font-mono mt-0.5 truncate">
                       {s.contact}
                     </div>
                   </div>
-                  <span className="text-[10px] uppercase tracking-widest font-mono text-gray-500 shrink-0">
+                  <span className="text-[10px] uppercase tracking-widest font-mono text-gray-400 shrink-0">
                     {s.via}
                   </span>
                 </a>
@@ -282,7 +284,7 @@ export default function PressKitPage() {
             </div>
           </Section>
 
-          <footer className="text-xs text-gray-500 font-mono mt-16 pt-8 border-t border-white/5">
+          <footer className="text-xs text-gray-400 font-mono mt-16 pt-8 border-t border-white/5">
             <p>
               Last updated 2026-05-15. Page is canonical at{" "}
               <Link href="/press" className="text-orange-400 hover:text-orange-300">
@@ -311,7 +313,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="p-5 rounded-2xl border border-white/8 bg-white/[0.015]">
-      <div className="text-[10px] uppercase tracking-widest text-gray-500 font-mono mb-3">
+      <div className="text-[10px] uppercase tracking-widest text-gray-400 font-mono mb-3">
         {label}
       </div>
       {children}

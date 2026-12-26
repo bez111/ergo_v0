@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import {
   AlertTriangle,
   ArrowRight,
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const { locale } = await params
 
   return {
-    title: "Agent Economy Trust Gate | Ergo",
+    title: "Agent Economy Trust Gate",
     description:
       "Inspect the public evidence pack for Ergo's agent-economy testnet proof, mainnet gate, audit blockers, script identity manifests, receipts, and signed conformance artifacts.",
     alternates: getAlternates("/agent-economy/trust", locale),
@@ -53,8 +54,8 @@ export async function generateMetadata({
       description:
         "Inspect the evidence pack and the remaining audit blockers before any mainnet claims.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
   }
 }
@@ -67,7 +68,7 @@ const pendingBlockers = agentEconomyMainnetGate.blockers.filter((blocker) => blo
 export default function AgentEconomyTrustPage() {
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
@@ -76,7 +77,7 @@ export default function AgentEconomyTrustPage() {
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "Trust Gate", href: "/agent-economy/trust" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end">
@@ -124,7 +125,7 @@ export default function AgentEconomyTrustPage() {
               <div className="rounded-lg border border-red-500/25 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Public posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-red-50">
@@ -160,7 +161,7 @@ export default function AgentEconomyTrustPage() {
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.035]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.035]">
                       {blocker.state === "open" ? (
                         <CheckCircle2 className="h-5 w-5 text-orange-300" />
                       ) : (
@@ -173,7 +174,7 @@ export default function AgentEconomyTrustPage() {
                   </div>
                   <h2 className="mt-5 text-lg font-bold text-white">{blocker.label}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-neutral-400">{blocker.detail}</p>
-                  <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                  <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                     Owner: {blocker.owner}
                   </div>
                 </div>
@@ -227,7 +228,7 @@ export default function AgentEconomyTrustPage() {
             />
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -235,7 +236,7 @@ export default function AgentEconomyTrustPage() {
 function GateStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-sm font-semibold text-red-50">{value}</div>
     </div>
   )
@@ -273,7 +274,7 @@ function ArtifactRow({ name, href, first }: { name: string; href: string | null;
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       ) : (
-        <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-600">Pending</span>
+        <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-400">Pending</span>
       )}
     </div>
   )

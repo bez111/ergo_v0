@@ -1,33 +1,10 @@
-"use client"
-
 /* eslint-disable react/no-unescaped-entities */
 
-import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
-import {
-  Bot,
-  CheckCircle,
-  XCircle,
-  AlertCircle,
-  ArrowRight,
-  Shield,
-  Zap,
-  Code2,
-  Coins,
-} from "lucide-react"
+import { Bot, CheckCircle, XCircle, AlertCircle, ArrowRight, Shield, Zap, Code2, Coins } from "lucide-react"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
-}
 
 // ── Comparison data ──────────────────────────────────────────────────────────
 type Score = "yes" | "no" | "partial" | "unknown"
@@ -242,67 +219,46 @@ export function AgentVsClient() {
           { name: "Agent Economy", href: "/agent-economy" },
           { name: "Chain Comparison", href: "/agent-economy/vs" },
         ]}
-        className="mb-10 opacity-70"
+        className="mb-10"
       />
 
       {/* ── Hero ── */}
       <section className="container mx-auto px-4 pt-16 pb-12 max-w-5xl">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="visible"
-          className="text-center"
-        >
-          <motion.div variants={fadeUp} className="flex justify-center mb-6">
+        <div className="text-center">
+          <div className="flex justify-center mb-6">
             <span className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 text-orange-400 text-sm font-medium px-4 py-2 rounded-full">
               <Bot className="w-4 h-4" />
               Agent Economy — Chain Comparison
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            variants={fadeUp}
-            className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight"
-          >
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
             Which settlement rail for
             <br />
             <span className="text-orange-400">autonomous work?</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={fadeUp}
-            className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed mb-4"
-          >
+          <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed mb-4">
             Ergo, Ethereum, Solana, and Cardano compared across the traits that matter when
             autonomous work needs payment, acceptance rules, receipts, policy checks, and settlement.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
       </section>
 
       {/* ── Summary scores ── */}
       <section className="container mx-auto px-4 py-8 max-w-5xl">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
-        >
+        <div data-reveal className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: "Ergo", score: ergoScore, highlight: true },
             { label: "Ethereum", score: ethScore },
             { label: "Solana", score: solScore },
             { label: "Cardano", score: adaScore },
           ].map((chain) => (
-            <motion.div
-              key={chain.label}
-              variants={fadeUp}
-              className={`rounded-xl p-5 border text-center ${
+            <div key={chain.label} className={`rounded-xl p-5 border text-center ${
                 chain.highlight
                   ? "bg-orange-500/10 border-orange-500/30"
                   : "bg-white/5 border-white/10"
-              }`}
-            >
+              }`}>
               <div
                 className={`text-lg font-bold mb-3 ${chain.highlight ? "text-orange-400" : "text-white"}`}
               >
@@ -322,9 +278,9 @@ export function AgentVsClient() {
                   <span className="font-bold text-red-400">{chain.score.no}/10</span>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       {/* ── Legend ── */}
@@ -344,22 +300,12 @@ export function AgentVsClient() {
 
       {/* ── Comparison table ── */}
       <section className="container mx-auto px-4 py-8 max-w-6xl">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-6"
-        >
+        <div data-reveal className="space-y-6">
           {CRITERIA.map((row, i) => (
-            <motion.div
-              key={i}
-              variants={fadeUp}
-              className="bg-white/5 border border-white/10 rounded-xl overflow-hidden"
-            >
+            <div key={i} className="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
               {/* Row header */}
               <div className="bg-white/5 border-b border-white/10 px-5 py-3">
-                <h3 className="text-white font-semibold">{row.criterion}</h3>
+                <h2 className="text-white font-semibold">{row.criterion}</h2>
                 <p className="text-gray-400 text-sm">{row.description}</p>
               </div>
               {/* Chain scores */}
@@ -370,26 +316,21 @@ export function AgentVsClient() {
                 <ScorePill score={row.cardano} note={row.cardanoNote} />
               </div>
               {/* Chain labels (hidden on mobile) */}
-              <div className="hidden md:grid grid-cols-4 px-4 pb-2 text-center text-xs text-gray-500">
+              <div className="hidden md:grid grid-cols-4 px-4 pb-2 text-center text-xs text-gray-400">
                 <span className="text-orange-400 font-medium">Ergo</span>
                 <span>Ethereum</span>
                 <span>Solana</span>
                 <span>Cardano</span>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       {/* ── Why Ergo fits ── */}
       <section className="container mx-auto px-4 py-16 max-w-5xl">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <motion.div variants={fadeUp} className="text-center mb-10">
+        <div data-reveal>
+          <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-white mb-3">
               What makes Ergo a strong fit
             </h2>
@@ -397,35 +338,25 @@ export function AgentVsClient() {
               These are structural properties of Ergo's protocol that line up well with
               task-conditioned payments, receipt bundles, wallet policy and audit-gated settlement.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {HIGHLIGHTS.map((h, i) => (
-              <motion.div
-                key={i}
-                variants={fadeUp}
-                className="bg-orange-500/5 border border-orange-500/20 rounded-xl p-6"
-              >
+              <div key={i} className="bg-orange-500/5 border border-orange-500/20 rounded-xl p-6">
                 <div className="p-2 bg-orange-500/10 rounded-lg w-fit mb-4">
                   <h.icon className="w-5 h-5 text-orange-400" />
                 </div>
                 <h3 className="text-white font-semibold mb-2">{h.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed">{h.body}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* ── Bottom CTA ── */}
       <section className="container mx-auto px-4 py-8 max-w-4xl">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="bg-white/5 border border-white/10 rounded-xl p-6 flex flex-wrap gap-4 items-center justify-between"
-        >
+        <div data-reveal className="bg-white/5 border border-white/10 rounded-xl p-6 flex flex-wrap gap-4 items-center justify-between">
           <div>
             <p className="text-white font-semibold mb-1">
               Ready to build agent payments on Ergo?
@@ -437,7 +368,7 @@ export function AgentVsClient() {
           <div className="flex gap-3">
             <Link
               href="/build/quickstart"
-              className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2.5 rounded-lg transition-colors text-sm"
+              className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-semibold px-5 py-2.5 rounded-lg transition-colors text-sm"
             >
               10-min Quickstart <ArrowRight className="w-4 h-4" />
             </Link>
@@ -448,7 +379,7 @@ export function AgentVsClient() {
               Architecture
             </Link>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       <FinalCTASimple

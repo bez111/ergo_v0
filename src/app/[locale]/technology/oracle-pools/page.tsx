@@ -1,231 +1,161 @@
-"use client"
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+ 
 
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SchemaOrg } from "@/components/seo/schema-org"
+import { Tabs,TabsContent,TabsList,TabsTrigger } from "@/components/ui/tabs"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
-import { FadeIn } from "@/components/animations/fade-in"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import OracleComparisonTable from "@/components/oracle-comparison-table"
-import { Eye, Shield, Zap, ExternalLink, ArrowRight, Lock, CheckCircle, Layers, Database, Globe, Activity, TrendingUp, Users, Server, AlertCircle, ChevronDown, Terminal, BookOpen, Cpu, Network, Clock, BarChart3, DollarSign } from "lucide-react"
-import { Link } from "@/i18n/navigation"
-import { useState } from "react"
-import React from "react"
-import { RelatedTechnologies, WhatsNextCTA, RelatedBlogPostsForTechnology } from "@/components/technology"
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
-}
-
-const features = [
-  {
-    title: "Reliable Price Feeds",
-    description: "Consensus-based data aggregation ensures accurate, manipulation-resistant prices",
-    icon: TrendingUp,
-  },
-  {
-    title: "Universal Compatibility",
-    description: "Any smart contract can access oracle data without special integrations",
-    icon: Globe,
-  },
-  {
-    title: "Fully Decentralized",
-    description: "No central authority or single point of failure in the data pipeline",
-    icon: Users,
-  },
-  {
-    title: "Economic Security",
-    description: "Stake-based incentives ensure honest data provision",
-    icon: Shield,
-  },
-  {
-    title: "Consensus Mechanism",
-    description: "Outlier detection and averaging for robust data quality",
-    icon: CheckCircle,
-  },
-  {
-    title: "Low Latency Updates",
-    description: "Frequent updates ensure data freshness for DeFi applications",
-    icon: Activity,
-  },
-]
-
-const oraclePools = [
-  {
-    name: "ERG/USD",
-    status: "Live",
-    providers: 14,
-    updateFreq: "5 min",
-    deviation: "0.5%",
-  },
-  {
-    name: "ADA/USD",
-    status: "Live",
-    providers: 12,
-    updateFreq: "5 min",
-    deviation: "0.5%",
-  },
-  {
-    name: "BTC/USD",
-    status: "Live",
-    providers: 10,
-    updateFreq: "10 min",
-    deviation: "1%",
-  },
-  {
-    name: "Gold/USD",
-    status: "Testing",
-    providers: 8,
-    updateFreq: "30 min",
-    deviation: "0.25%",
-  },
-]
-
-const technicalDetails = [
-  {
-    title: "Data Aggregation",
-    content: "The oracle pool uses a robust averaging mechanism that filters out outliers by removing the top and bottom 25% of submissions, then calculating the average of remaining values for consensus.",
-  },
-  {
-    title: "Update Triggers",
-    content: "New data is published when price deviation exceeds threshold (e.g., 0.5%), maximum time since last update (e.g., 1 hour), or minimum oracle submissions are reached.",
-  },
-  {
-    title: "Economic Security",
-    content: "Oracle operators must stake collateral, with slashing for malicious behavior and rewards for honest participation, creating strong economic incentives for reliable data.",
-  },
-  {
-    title: "Attack Resistance",
-    content: "Sybil attack protection via staking, outlier filtering prevents manipulation, and decentralization prevents censorship of oracle data.",
-  },
-]
-
-const useCases = [
-  {
-    title: "SigmaUSD Stablecoin",
-    description: "Algorithmic stablecoin using ERG/USD price feed for collateral calculations",
-    link: "https://sigmausd.io",
-    icon: DollarSign,
-  },
-  {
-    title: "DEXs on Ergo",
-    description: "Decentralized exchanges use oracle price feeds for limit orders and liquidations",
-    link: "/ecosystem?category=DeFi",
-    icon: BarChart3,
-  },
-  {
-    title: "Lending Protocols",
-    description: "Collateralized lending using oracle prices for liquidation thresholds",
-    link: "/docs/ecosystem/financial",
-    icon: Shield,
-  },
-]
+import { Shield,CheckCircle,Globe,Activity,TrendingUp,Users,BarChart3,DollarSign } from "lucide-react"
+import { FaqList } from "@/components/faq-list"
 
 export default function OraclePoolsPage() {
   const t = useTranslations("technology.oraclePools")
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
-  const [activeTab, setActiveTab] = useState("overview")
+  const tFeatures = useTranslations("technology.features")
+
+  const features = [
+    {
+      title: t("featuresArray.0.title"),
+      description: t("featuresArray.0.description"),
+      icon: TrendingUp,
+    },
+    {
+      title: t("featuresArray.1.title"),
+      description: t("featuresArray.1.description"),
+      icon: Globe,
+    },
+    {
+      title: t("featuresArray.2.title"),
+      description: tFeatures("oraclePools.features.2.description"),
+      icon: Users,
+    },
+    {
+      title: tFeatures("oraclePools.features.3.title"),
+      description: tFeatures("oraclePools.features.3.description"),
+      icon: Shield,
+    },
+    {
+      title: tFeatures("oraclePools.features.4.title"),
+      description: tFeatures("oraclePools.features.4.description"),
+      icon: CheckCircle,
+    },
+    {
+      title: tFeatures("oraclePools.features.5.title"),
+      description: tFeatures("oraclePools.features.5.description"),
+      icon: Activity,
+    },
+  ]
+
+  const oraclePools = [
+    {
+      name: tFeatures("oraclePools.oraclePools.0.name"),
+      status: "Live",
+      providers: 14,
+      updateFreq: tFeatures("oraclePools.oraclePools.0.updateFreq"),
+      deviation: "0.5%",
+    },
+    {
+      name: tFeatures("oraclePools.oraclePools.1.name"),
+      status: "Live",
+      providers: 12,
+      updateFreq: tFeatures("oraclePools.oraclePools.1.updateFreq"),
+      deviation: "0.5%",
+    },
+    {
+      name: tFeatures("oraclePools.oraclePools.2.name"),
+      status: "Live",
+      providers: 10,
+      updateFreq: tFeatures("oraclePools.oraclePools.2.updateFreq"),
+      deviation: "1%",
+    },
+    {
+      name: tFeatures("oraclePools.oraclePools.3.name"),
+      status: "Testing",
+      providers: 8,
+      updateFreq: tFeatures("oraclePools.oraclePools.3.updateFreq"),
+      deviation: "0.25%",
+    },
+  ]
+
+  const technicalDetails = [
+    {
+      title: tFeatures("oraclePools.technicalDetails.0.title"),
+      content: tFeatures("oraclePools.technicalDetails.0.content"),
+    },
+    {
+      title: tFeatures("oraclePools.technicalDetails.1.title"),
+      content: tFeatures("oraclePools.technicalDetails.1.content"),
+    },
+    {
+      title: tFeatures("oraclePools.technicalDetails.2.title"),
+      content: tFeatures("oraclePools.technicalDetails.2.content"),
+    },
+    {
+      title: tFeatures("oraclePools.technicalDetails.3.title"),
+      content: tFeatures("oraclePools.technicalDetails.3.content"),
+    },
+  ]
+
+  const useCases = [
+    {
+      title: tFeatures("oraclePools.useCases.0.title"),
+      description: tFeatures("oraclePools.useCases.0.description"),
+      link: "https://sigmausd.io",
+      icon: DollarSign,
+    },
+    {
+      title: "DEXs on Ergo",
+      description: "Decentralized exchanges use oracle price feeds for limit orders and liquidations",
+      link: "/ecosystem?category=DeFi",
+      icon: BarChart3,
+    },
+    {
+      title: tFeatures("oraclePools.useCases.2.title"),
+      description: tFeatures("oraclePools.useCases.2.description"),
+      link: "/docs/ecosystem/financial",
+      icon: Shield,
+    },
+  ]
 
   const faqs = [
     {
-      question: "How do Oracle Pools ensure data accuracy?",
-      answer: "Oracle Pools use a consensus mechanism that aggregates data from multiple independent providers, removes outliers, and publishes the median value. This prevents manipulation and ensures reliable price feeds."
+      question: tFeatures("oraclePools.faqs.0.question"),
+      answer: tFeatures("oraclePools.faqs.0.answer")
     },
     {
-      question: "What happens if an oracle provides false data?",
-      answer: "Oracle operators stake collateral that can be slashed for malicious behavior. The consensus mechanism also filters out outliers, making it difficult for individual bad actors to manipulate the final price."
+      question: tFeatures("oraclePools.faqs.1.question"),
+      answer: tFeatures("oraclePools.faqs.1.answer")
     },
     {
-      question: "How often do oracle prices update?",
-      answer: "Update frequency varies by pool, typically ranging from 5 minutes to 1 hour. Updates are triggered by price deviations or time thresholds, ensuring data freshness while minimizing unnecessary on-chain transactions."
+      question: tFeatures("oraclePools.faqs.2.question"),
+      answer: tFeatures("oraclePools.faqs.2.answer")
     },
     {
-      question: "Can any smart contract use oracle data?",
-      answer: "Yes, any Ergo smart contract can access oracle data by reading from oracle pool boxes. No special permissions or integrations are required - it's a built-in protocol feature."
+      question: tFeatures("oraclePools.faqs.3.question"),
+      answer: tFeatures("oraclePools.faqs.3.answer")
     },
     {
-      question: "How do I become an oracle operator?",
-      answer: "To become an oracle operator, you need to run oracle software, stake collateral, and submit data to the pool. Check the documentation for technical requirements and setup instructions."
+      question: tFeatures("oraclePools.faqs.4.question"),
+      answer: tFeatures("oraclePools.faqs.4.answer")
     },
   ]
 
   return (
     <>
-      {/* BreadcrumbList Schema */}
-      <SchemaOrg
-        type="BreadcrumbList"
-        data={{
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Technology",
-              item: "https://www.ergoblockchain.org/technology"
-            },
-            {
-              "@type": "ListItem", 
-              position: 2,
-              name: "Oracle Pools",
-              item: "https://www.ergoblockchain.org/technology/oracle-pools"
-            }
-          ]
-        }}
-      />
-
-      {/* FAQPage Schema */}
-      <SchemaOrg
-        type="FAQPage"
-        data={{
-          "@type": "FAQPage",
-          mainEntity: faqs.map(faq => ({
-              "@type": "Question",
-            name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer", 
-              text: faq.answer
-              }
-          }))
-        }}
-      />
       
       <BackgroundWrapper>
         {/* Breadcrumbs */}
         <div className="sr-only">
           <Breadcrumbs
             items={[
-              { name: "Technology", href: "/technology" },
-              { name: "Oracle Pools", href: "/technology/oracle-pools" }
+              { name: tFeatures("oraclePools.breadcrumbs.technology"), href: "/technology" },
+              { name: tFeatures("oraclePools.breadcrumbs.oraclePools"), href: "/technology/oracle-pools" }
             ]}
             className="mb-8"
           />
         </div>
 
-        <FadeIn>
+        <div>
           {/* Hero Section */}
           <section className="pt-28 md:pt-32 pb-12 md:pb-16 px-4">
             <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
@@ -240,79 +170,72 @@ export default function OraclePoolsPage() {
                   {t("description")}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <a href="https://oracle-core.ergoplatform.com/" target="_blank" rel="noopener noreferrer">
-                    <Button className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl">
+                  <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl"><a href="https://oracle-core.ergoplatform.com/" target="_blank" rel="noopener noreferrer">
                       {t("buttons.exploreOracles")}
-                    </Button>
-                  </a>
-                  <a href="https://github.com/ergoplatform/oracle-core" target="_blank" rel="noopener noreferrer">
-                    <Button
-                      variant="outline"
-                      className="border-neutral-700 text-neutral-300 hover:bg-orange-500/10 hover:border-orange-500/50 hover:text-orange-400 px-8 py-3 rounded-xl"
-                    >
+                    </a></Button>
+                  <Button asChild variant="outline" className="border-neutral-700 text-neutral-300 hover:bg-orange-500/10 hover:border-orange-500/50 hover:text-orange-400 px-8 py-3 rounded-xl"><a href="https://github.com/ergoplatform/oracle-core" target="_blank" rel="noopener noreferrer">
                       {t("buttons.readDocs")}
-                    </Button>
-                  </a>
+                    </a></Button>
                 </div>
               </div>
-              <motion.div className="relative z-10" whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
+              <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                 <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                   <div className="mb-8">
-                    <h3 className="text-2xl font-bold text-white">Quick Start</h3>
+                    <h2 className="text-2xl font-bold text-white">{tFeatures("oraclePools.quickStart.title")}</h2>
                   </div>
                   <div className="space-y-4">
                     {[
                       {
                         number: "01",
-                        title: "Explore Live Pools",
-                        description: "View active oracle pools and price feeds",
+                        title: tFeatures("oraclePools.quickStart.steps.0.title"),
+                        description: tFeatures("oraclePools.quickStart.steps.0.description"),
                         link: "https://oracle-core.ergoplatform.com/"
                       },
                       {
                         number: "02", 
-                        title: "Read Documentation",
-                        description: "Learn how to integrate oracle data",
+                        title: tFeatures("oraclePools.quickStart.steps.1.title"),
+                        description: tFeatures("oraclePools.quickStart.steps.1.description"),
                         link: "/docs"
                       },
                       {
                         number: "03",
-                        title: "Join Network",
-                        description: "Connect with oracle operators",
+                        title: tFeatures("oraclePools.quickStart.steps.2.title"),
+                        description: tFeatures("oraclePools.quickStart.steps.2.description"),
                         link: "https://discord.gg/ergo"
                       },
                     ].map((item) => (
                       <div key={item.number} className="flex items-center gap-4 p-4 rounded-2xl bg-black/60 border border-white/20 hover:bg-black/70 hover:border-orange-400/40 transition-all duration-300">
-                        <div className="w-8 h-8 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 font-bold text-sm">
+                        <div className="w-8 h-8 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 font-bold text-sm">
                           {item.number}
                         </div>
                         <div className="flex-1">
-                          <h4 className="font-semibold text-white text-lg">{item.title}</h4>
+                          <h3 className="font-semibold text-white text-lg">{item.title}</h3>
                           <p className="text-sm text-neutral-400">{item.description}</p>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.2}>
+        <div>
           {/* Features Section */}
           <section id="features" className="py-16 px-4">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-                  Key Features
+                  {tFeatures("oraclePools.featuresSection.title")}
                 </h2>
                 <p className="text-xl text-neutral-400 max-w-3xl mx-auto">
-                  Built-in oracle infrastructure that provides reliable, decentralized data feeds for any application
+                  {tFeatures("oraclePools.featuresSection.subtitle")}
                 </p>
               </div>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {features.map((feature, index) => (
+                {features.map((feature) => (
                   <div key={feature.title} className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 h-full">
                     <div className="flex items-center gap-4 mb-6">
                       <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -326,69 +249,62 @@ export default function OraclePoolsPage() {
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.4}>
+        <div>
           {/* Technical Details Section */}
           <section id="technical" className="py-16 px-4 bg-neutral-900/20">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-                  Technical Details
+                  {tFeatures("oraclePools.technicalSection.title")}
                 </h2>
                 <p className="text-xl text-neutral-400 max-w-3xl mx-auto">
-                  Deep dive into oracle pool architecture and consensus mechanisms
+                  {tFeatures("oraclePools.technicalSection.subtitle")}
                 </p>
               </div>
 
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-3 bg-neutral-900/50 border border-neutral-700">
+              <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="w-full bg-neutral-900/50 border border-neutral-700">
                   <TabsTrigger value="overview" className="data-[state=active]:bg-orange-500 data-[state=active]:text-black">
-                    Overview
+                    {tFeatures("oraclePools.tabs.overview")}
                   </TabsTrigger>
                   <TabsTrigger value="pools" className="data-[state=active]:bg-orange-500 data-[state=active]:text-black">
-                    Live Pools
+                    {tFeatures("oraclePools.tabs.pools")}
                   </TabsTrigger>
                   <TabsTrigger value="details" className="data-[state=active]:bg-orange-500 data-[state=active]:text-black">
-                    Implementation
+                    {tFeatures("oraclePools.tabs.details")}
                   </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overview" className="mt-8">
                   <div className="grid md:grid-cols-2 gap-8">
-                    {technicalDetails.map((detail, index) => (
-                      <motion.div
-                        key={detail.title}
-                        variants={itemVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                        className="motion-reduce:transform-none"
-                      >
+                    {technicalDetails.map((detail) => (
+                      <div key={detail.title} data-reveal className="motion-reduce:transform-none">
                         <div className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm h-full hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                           <h3 className="text-white text-xl font-semibold mb-4">{detail.title}</h3>
                           <p className="text-neutral-300 leading-relaxed">
                             {detail.content}
                           </p>
                         </div>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
                 </TabsContent>
 
                 <TabsContent value="pools" className="mt-8">
                   <div className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm">
-                    <h3 className="text-white text-xl font-semibold mb-2">Live Oracle Pools</h3>
-                    <p className="text-neutral-400 mb-6">Current oracle pools providing price feeds</p>
-                      <div className="overflow-x-auto">
+                    <h3 className="text-white text-xl font-semibold mb-2">{tFeatures("oraclePools.livePools.title")}</h3>
+                    <p className="text-neutral-400 mb-6">{tFeatures("oraclePools.livePools.subtitle")}</p>
+                      <div tabIndex={0} className="overflow-x-auto">
                         <table className="w-full">
                           <thead>
                             <tr className="border-b border-neutral-700">
-                              <th className="text-left py-3 px-4 text-neutral-300">Pool</th>
-                              <th className="text-left py-3 px-4 text-neutral-300">Status</th>
-                              <th className="text-left py-3 px-4 text-neutral-300">Providers</th>
-                              <th className="text-left py-3 px-4 text-neutral-300">Update Freq</th>
-                              <th className="text-left py-3 px-4 text-neutral-300">Deviation</th>
+                              <th className="text-left py-3 px-4 text-neutral-300">{tFeatures("oraclePools.livePools.tableHeaders.pool")}</th>
+                              <th className="text-left py-3 px-4 text-neutral-300">{tFeatures("oraclePools.livePools.tableHeaders.status")}</th>
+                              <th className="text-left py-3 px-4 text-neutral-300">{tFeatures("oraclePools.livePools.tableHeaders.providers")}</th>
+                              <th className="text-left py-3 px-4 text-neutral-300">{tFeatures("oraclePools.livePools.tableHeaders.updateFreq")}</th>
+                              <th className="text-left py-3 px-4 text-neutral-300">{tFeatures("oraclePools.livePools.tableHeaders.deviation")}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -418,35 +334,33 @@ export default function OraclePoolsPage() {
                 <TabsContent value="details" className="mt-8">
                   <div className="space-y-8">
                     <div className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm">
-                      <h3 className="text-white text-xl font-semibold mb-4">Oracle Pool Architecture</h3>
+                      <h3 className="text-white text-xl font-semibold mb-4">{tFeatures("oraclePools.implementation.architecture.title")}</h3>
                       <div className="space-y-4">
                         <div className="text-neutral-400 leading-relaxed">
                           <p className="mb-4">
-                            Oracle pools are implemented as a collection of smart contracts that manage data aggregation, 
-                            consensus, and reward distribution. The architecture consists of:
+                            {tFeatures("oraclePools.implementation.architecture.description")}
                           </p>
                           <ul className="list-disc list-inside space-y-2 ml-4">
-                            <li>Pool contract that holds the current price and metadata</li>
-                            <li>Oracle contracts that submit data and stake collateral</li>
-                            <li>Aggregation logic that filters outliers and calculates consensus</li>
-                            <li>Reward distribution mechanism for honest participants</li>
+                            <li>{tFeatures("oraclePools.implementation.architecture.items.0")}</li>
+                            <li>{tFeatures("oraclePools.implementation.architecture.items.1")}</li>
+                            <li>{tFeatures("oraclePools.implementation.architecture.items.2")}</li>
+                            <li>{tFeatures("oraclePools.implementation.architecture.items.3")}</li>
                           </ul>
                         </div>
                       </div>
                     </div>
 
                     <div className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm">
-                      <h3 className="text-white text-xl font-semibold mb-4">Integration Guide</h3>
+                      <h3 className="text-white text-xl font-semibold mb-4">{tFeatures("oraclePools.implementation.integration.title")}</h3>
                         <div className="text-neutral-400 leading-relaxed">
                           <p className="mb-4">
-                            Any Ergo smart contract can read oracle data by accessing the oracle pool box. 
-                            The data is stored in a standardized format that includes:
+                            {tFeatures("oraclePools.implementation.integration.description")}
                           </p>
                           <ul className="list-disc list-inside space-y-2 ml-4">
-                            <li>Current price value</li>
-                            <li>Timestamp of last update</li>
-                            <li>Number of contributing oracles</li>
-                            <li>Confidence interval and deviation metrics</li>
+                            <li>{tFeatures("oraclePools.implementation.integration.items.0")}</li>
+                            <li>{tFeatures("oraclePools.implementation.integration.items.1")}</li>
+                            <li>{tFeatures("oraclePools.implementation.integration.items.2")}</li>
+                            <li>{tFeatures("oraclePools.implementation.integration.items.3")}</li>
                           </ul>
                         </div>
                     </div>
@@ -455,32 +369,32 @@ export default function OraclePoolsPage() {
               </Tabs>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.6}>
+        <div>
           {/* Oracle Comparison Section */}
           <section className="py-16 px-4">
             <div className="max-w-7xl mx-auto">
               <OracleComparisonTable />
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.8}>
+        <div>
           {/* Use Cases Section */}
           <section className="py-16 px-4">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-                  Use Cases
+                  {tFeatures("oraclePools.useCasesSection.title")}
                 </h2>
                 <p className="text-xl text-neutral-400 max-w-3xl mx-auto">
-                  Real-world applications using Ergo oracle pools for reliable price data
+                  {tFeatures("oraclePools.useCasesSection.subtitle")}
                 </p>
               </div>
               
               <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((useCase, index) => (
+                {useCases.map((useCase) => (
                   <div key={useCase.title} className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 h-full">
                     <div className="flex items-center gap-4 mb-6">
                       <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -494,69 +408,29 @@ export default function OraclePoolsPage() {
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={1.0}>
+        <div>
           {/* FAQ Section */}
           <section id="faq" className="py-16 px-4 bg-neutral-900/20"
           >
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-                  Frequently Asked Questions
+                  {tFeatures("oraclePools.faqSection.title")}
                 </h2>
                 <p className="text-xl text-neutral-400">
-                  Common questions about oracle pools and their implementation
+                  {tFeatures("oraclePools.faqSection.subtitle")}
                 </p>
               </div>
               
               <div className="space-y-4">
-                {faqs.map((faq, index) => (
-                  <div key={index}>
-                    <Collapsible
-                      open={openFAQ === index}
-                      onOpenChange={() => setOpenFAQ(openFAQ === index ? null : index)}
-                    >
-                      <div className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm">
-                        <CollapsibleTrigger asChild>
-                          <div className="cursor-pointer hover:bg-neutral-800/30 transition-colors p-8">
-                            <div className="flex items-center justify-between">
-                              <h3 className="text-white text-left font-semibold">{faq.question}</h3>
-                              <ChevronDown 
-                                className={`w-5 h-5 text-neutral-400 transition-transform ${
-                                  openFAQ === index ? 'rotate-180' : ''
-                                }`} 
-                              />
-                            </div>
-                          </div>
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          <div className="px-8 pb-8">
-                            <p className="text-neutral-300 leading-relaxed">
-                              {faq.answer}
-                            </p>
-                          </div>
-                        </CollapsibleContent>
-                      </div>
-                    </Collapsible>
-                  </div>
-                ))}
+                <FaqList items={faqs} />
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        {/* Related Technologies - Data-driven */}
-        <RelatedTechnologies 
-          currentSlug="oracle-pools"
-          title="Related Technologies"
-        />
-
-        {/* Related Blog Articles - lightweight */}
-        <RelatedBlogPostsForTechnology currentSlug="oracle-pools" />
-
-        {/* What's Next - CTA Section */}
-        <WhatsNextCTA currentSlug="oracle-pools" />
       </BackgroundWrapper>
     </>
   )

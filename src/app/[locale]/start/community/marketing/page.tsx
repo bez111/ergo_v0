@@ -1,9 +1,7 @@
 import { getAlternates } from "@/lib/seo/metadata";
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import type { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
-import { MarketingGuideClient } from './MarketingGuideClient'
+import type { Metadata } from 'next';
+import { MarketingGuideClient } from './MarketingGuideClient';
 
 interface MarketingGuidePageProps {
   params: Promise<{ locale: string }>
@@ -39,8 +37,6 @@ export async function generateMetadata({ params }: MarketingGuidePageProps): Pro
   }
 }
 
-export default async function MarketingGuidePage({ params }: MarketingGuidePageProps) {
-  const { locale } = await params
-  
+export default function MarketingGuidePage() {
   return <MarketingGuideClient />
 }

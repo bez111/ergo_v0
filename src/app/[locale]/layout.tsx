@@ -1,24 +1,21 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { notFound } from 'next/navigation';
-import { locales, isRtlLocale, getLocaleConfig, type Locale } from '../../i18n/request';
-import { getClientMessages, getTranslations } from '@/lib/messages';
-import { ThemeProvider } from "@/components/theme-provider";
+import { locales, isRtlLocale, getLocaleConfig } from '../../i18n/request';
+import { pickMessages, SHARED_MESSAGES } from '@/i18n/pick-messages';
 import { ErrorBoundary } from "@/components/error-boundary";
 import { SiteDocument, siteMetadata } from "@/app/_components/site-document";
 import { getOgLocale } from "@/lib/seo/metadata";
 
 export { viewport } from "@/app/viewport";
-export const revalidate = 300;
 import { NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { siteConfig } from "@/config/site-config";
+import { RevealOnScroll } from '@/components/reveal-on-scroll';
 
-// Sage chat widget — client-only, lazy-loaded so it doesn't pull
-// framer-motion + the chat hook into the initial bundle.
+// Loaded separately: the chat is not part of what a page needs to start.
 const SageWidget = dynamic(
   () => import("@/components/sage/SageWidget").then((m) => m.SageWidget),
   { ssr: true },
@@ -37,8 +34,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     notFound();
   }
 
-  const messages = await getClientMessages(locale as Locale);
-  const t = getTranslations(messages, 'seo');
+  const t = await getTranslations({ locale, namespace: 'seo' });
 
   return {
     ...siteMetadata,
@@ -113,33 +109,28 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   }
 
   setRequestLocale(locale);
-  const messages = await getClientMessages(locale as Locale);
+  const t = await getTranslations({ locale, namespace: 'common' });
+  const messages = pickMessages(await getMessages({ locale }), SHARED_MESSAGES);
   const localeConfig = getLocaleConfig(locale);
   const isRtl = isRtlLocale(locale);
 
   return (
     <SiteDocument lang={localeConfig.hreflang} dir={isRtl ? 'rtl' : 'ltr'}>
       <NextIntlClientProvider locale={locale} messages={messages}>
-        <ThemeProvider
-          attribute="class"
-          enableSystem={false}
-          defaultTheme="dark"
-          disableTransitionOnChange
-        >
-          <ErrorBoundary>
-            <a href="#main-content" className="skip-link">
-              Skip to main content
-            </a>
-            <div className="relative flex min-h-screen flex-col">
-              <Header />
-              <main id="main-content" className="flex-1" tabIndex={-1}>
-                {children}
-              </main>
-              <Footer />
-            </div>
-            <SageWidget />
-          </ErrorBoundary>
-        </ThemeProvider>
+        <ErrorBoundary>
+          <a href="#main-content" className="skip-link">
+            {t('skip_to_main_content')}
+          </a>
+          <div className="relative flex min-h-screen flex-col">
+            <Header />
+            <main id="main-content" className="flex-1" tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+          </div>
+          <SageWidget />
+          <RevealOnScroll />
+        </ErrorBoundary>
       </NextIntlClientProvider>
     </SiteDocument>
   );

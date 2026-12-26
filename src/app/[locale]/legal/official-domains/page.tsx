@@ -6,7 +6,7 @@ import { ShieldCheck, AlertTriangle, ExternalLink, Github, MessagesSquare, Globe
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: "Official Domains & Verification | Ergo Platform",
+    title: "Official Domains & Verification",
     description: "Authoritative list of official Ergo domains, GitHub orgs, wallets and social accounts. Use this page to verify a link before clicking, and to spot phishing impersonators.",
     alternates: getAlternates("/legal/official-domains", locale),
     openGraph: {
@@ -35,9 +35,9 @@ const githubOrgs = [
 ]
 
 const wallets = [
-  { name: "Nautilus Wallet", url: "https://nautilus-wallet.io", note: "Browser extension. Verify the Chrome Web Store listing matches `nautilus-wallet.io` before installing." },
+  { name: "Nautilus Wallet", url: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai", note: "Browser extension. Install it from this Chrome Web Store listing or from addons.mozilla.org/firefox/addon/nautilus. Source code: github.com/nautls/nautilus-wallet. Neither names a separate website, so do not trust a “Nautilus” site that offers a download." },
   { name: "Satergo", url: "https://satergo.com", note: "Desktop wallet. Releases on github.com/Satergo/Satergo only." },
-  { name: "SAFEW", url: "https://safew.org", note: "Browser & desktop wallet. Verify the source URL before installing — web wallets carry phishing risk." },
+  { name: "SAFEW", url: "https://github.com/ThierryM1212/SAFEW", note: "Browser and desktop wallet. Use the releases and the store links of this repository; ErgoDocs names no separate website." },
   { name: "Ledger (Ergo app)", url: "https://www.ledger.com", note: "Hardware. Only install via Ledger Live." },
   { name: "Ergo mobile (Android / iOS)", url: "https://github.com/ergoplatform/ergo-wallet-app", note: "Official mobile wallet. Use the app store links from the linked README only." },
 ]
@@ -74,7 +74,7 @@ function LinkRow({ url, label, role }: { url: string; label?: string; role: stri
 
 export default function OfficialDomainsPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white">
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
         <header className="mb-10">
           <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">Trust &amp; Safety</p>
@@ -166,6 +166,6 @@ export default function OfficialDomainsPage() {
           and we&apos;ll add a row.
         </p>
       </article>
-    </main>
+    </div>
   )
 }

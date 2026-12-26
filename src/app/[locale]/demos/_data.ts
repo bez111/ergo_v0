@@ -27,7 +27,7 @@ export type AgentDemo = {
   sample: string
 }
 
-export const agentDemos: Record<AgentDemoSlug, AgentDemo> = {
+const agentDemos: Record<AgentDemoSlug, AgentDemo> = {
   "x402-accord-gateway": {
     slug: "x402-accord-gateway",
     badge: "Gateway demo",

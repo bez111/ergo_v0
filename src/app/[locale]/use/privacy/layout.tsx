@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { createTechArticleSchema, createHowToSchema, createFAQSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { createTechArticleSchema, createHowToSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 // Layout with Schemas
-export default function PrivacyLayout({ children }: { children: React.ReactNode }) {
+export default function PrivacyLayout({ children }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const schemas = [
     createTechArticleSchema(`/use/${SEO.slug}`, {
       headline: "Privacy & Confidentiality on Ergo",
@@ -61,16 +60,6 @@ export default function PrivacyLayout({ children }: { children: React.ReactNode 
         { name: "Mix Coins", text: "Execute the mixing transaction and wait for completion" },
       ],
     }),
-    createFAQSchema([
-      {
-        question: "What is ErgoMixer?",
-        answer: "ErgoMixer is a non-custodial mixing service that uses Sigma protocols to break the link between sender and receiver addresses."
-      },
-      {
-        question: "Is privacy on Ergo optional?",
-        answer: "Yes, privacy on Ergo is optional. Users can choose when to use privacy features like ErgoMixer for specific transactions."
-      }
-    ]),
   ]
 
   return (

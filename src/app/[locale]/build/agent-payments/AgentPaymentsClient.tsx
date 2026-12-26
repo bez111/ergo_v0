@@ -1,7 +1,4 @@
-"use client"
-
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
 import {
   Terminal,
@@ -224,20 +221,11 @@ const STATUS_ITEMS = [
   { tKey: "identityLayer" as const, status: "open", url: "/agent-economy" },
 ]
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, delay: i * 0.06 },
-  }),
-}
-
 export function AgentPaymentsClient() {
   const t = useTranslations('buildPage')
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="relative pt-32 pb-20 overflow-hidden">
@@ -249,7 +237,7 @@ export function AgentPaymentsClient() {
                 { name: t('breadcrumbs.agentEconomy'), href: "/agent-economy" },
                 { name: t('breadcrumbs.agentPayments'), href: "/build/agent-payments" },
               ]}
-              className="mb-10 opacity-70"
+              className="mb-10"
             />
 
             <div className="max-w-4xl">
@@ -284,7 +272,7 @@ export function AgentPaymentsClient() {
               </p>
 
               <div className="flex flex-wrap gap-4">
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <a
                     href="https://github.com/kushti/chaincash"
                     target="_blank"
@@ -294,8 +282,8 @@ export function AgentPaymentsClient() {
                     <Github className="w-4 h-4" />
                     <span>{t('hero.ctaChainCash')}</span>
                   </a>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                </div>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <a
                     href="https://github.com/accord-protocol/accord-protocol"
                     target="_blank"
@@ -305,8 +293,8 @@ export function AgentPaymentsClient() {
                     <Github className="w-4 h-4" />
                     <span>{t('hero.ctaCodeExamples')}</span>
                   </a>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                </div>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <Link
                     href="/demos"
                     className="inline-flex items-center gap-2 bg-transparent hover:bg-orange-500/10 text-orange-400 font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500/50 hover:border-orange-500 transition-all text-sm"
@@ -314,7 +302,7 @@ export function AgentPaymentsClient() {
                     <span>{t('hero.ctaLiveDemos')}</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
@@ -340,17 +328,8 @@ export function AgentPaymentsClient() {
             </div>
 
             <div className="grid min-w-0 lg:grid-cols-2 gap-6">
-              {PRIMITIVES.map((p, i) => (
-                <motion.div
-                  key={p.id}
-                  id={p.id}
-                  className="min-w-0"
-                  custom={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                >
+              {PRIMITIVES.map((p) => (
+                <div key={p.id} id={p.id} data-reveal className="min-w-0">
                   <Card className="h-full min-w-0 bg-black/80 border border-white/8 rounded-3xl hover:border-orange-500/30 transition-all duration-300">
                     <CardContent className="min-w-0 p-5 sm:p-7">
                       {/* Header */}
@@ -360,7 +339,7 @@ export function AgentPaymentsClient() {
                         </div>
                         <div className="min-w-0">
                           <h3 className="font-bold text-white text-lg leading-tight">{t(`primitives.${p.tKey}.title`)}</h3>
-                          <p className="text-orange-400/70 font-mono text-xs">{t(`primitives.${p.tKey}.subtitle`)}</p>
+                          <p className="text-orange-400/90 font-mono text-xs">{t(`primitives.${p.tKey}.subtitle`)}</p>
                         </div>
                       </div>
 
@@ -380,15 +359,15 @@ export function AgentPaymentsClient() {
                       <div className="min-w-0 max-w-full rounded-2xl bg-neutral-950 border border-white/8 overflow-hidden">
                         <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/8">
                           <Terminal className="w-3.5 h-3.5 text-orange-400" />
-                          <span className="text-neutral-500 font-mono text-xs">ErgoScript</span>
+                          <span className="text-neutral-400 font-mono text-xs">ErgoScript</span>
                         </div>
-                        <pre className="max-w-full px-4 py-4 text-xs text-neutral-300 font-mono leading-relaxed overflow-x-auto">
+                        <pre tabIndex={0} className="max-w-full px-4 py-4 text-xs text-neutral-300 font-mono leading-relaxed overflow-x-auto">
                           <code>{p.ergoScript}</code>
                         </pre>
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -414,20 +393,11 @@ export function AgentPaymentsClient() {
             </div>
 
             <div className="space-y-8">
-              {FLOW_DATA.map((flow, fi) => (
-                <motion.div
-                  key={flow.id}
-                  id={flow.id}
-                  className="min-w-0"
-                  custom={fi}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                >
+              {FLOW_DATA.map((flow) => (
+                <div key={flow.id} id={flow.id} data-reveal className="min-w-0">
                   <Card className="min-w-0 bg-black/80 border border-white/8 rounded-3xl hover:border-orange-500/20 transition-all duration-300">
                     <CardContent className="min-w-0 p-5 sm:p-8">
-                      <div className="grid min-w-0 lg:grid-cols-[1fr_1.1fr] gap-10">
+                      <div className="grid min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-10">
 
                         {/* Left: description + steps */}
                         <div className="min-w-0">
@@ -449,7 +419,7 @@ export function AgentPaymentsClient() {
                                 </div>
                                 <div className="min-w-0">
                                   <p className="text-white text-sm font-semibold break-words">{step.label}</p>
-                                  <p className="text-neutral-500 text-xs mt-0.5 break-words">{step.detail}</p>
+                                  <p className="text-neutral-400 text-xs mt-0.5 break-words">{step.detail}</p>
                                 </div>
                               </li>
                             ))}
@@ -470,9 +440,9 @@ export function AgentPaymentsClient() {
                         <div className="min-w-0 max-w-full rounded-2xl bg-neutral-950 border border-white/8 overflow-hidden">
                           <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/8">
                             <Code2 className="w-3.5 h-3.5 text-orange-400" />
-                            <span className="text-neutral-500 font-mono text-xs">Fleet SDK (TypeScript)</span>
+                            <span className="text-neutral-400 font-mono text-xs">Fleet SDK (TypeScript)</span>
                           </div>
-                          <pre className="max-w-full px-4 py-4 text-xs text-neutral-300 font-mono leading-relaxed overflow-x-auto">
+                          <pre tabIndex={0} className="max-w-full px-4 py-4 text-xs text-neutral-300 font-mono leading-relaxed overflow-x-auto">
                             <code>{flow.code}</code>
                           </pre>
                         </div>
@@ -480,7 +450,7 @@ export function AgentPaymentsClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -506,21 +476,14 @@ export function AgentPaymentsClient() {
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {TOOLS.map((tool, i) => (
-                <motion.div
-                  key={tool.name}
-                  custom={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                >
+              {TOOLS.map((tool) => (
+                <div key={tool.name} data-reveal>
                   <Card className="h-full bg-black/80 border border-white/8 rounded-3xl hover:border-orange-500/40 hover:-translate-y-0.5 transition-all duration-300">
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between mb-3">
                         <div>
                           <p className="font-bold text-white text-base">{tool.name}</p>
-                          <p className="text-orange-400/70 font-mono text-xs">{tool.lang}</p>
+                          <p className="text-orange-400/90 font-mono text-xs">{tool.lang}</p>
                         </div>
                         {tool.recommended && (
                           <span className="text-xs font-mono text-orange-400 border border-orange-500/30 bg-orange-500/10 rounded-full px-2 py-0.5">
@@ -534,7 +497,7 @@ export function AgentPaymentsClient() {
                           href={tool.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-neutral-500 hover:text-orange-400 font-mono text-xs transition-colors"
+                          className="inline-flex items-center gap-1 text-neutral-400 hover:text-orange-400 font-mono text-xs transition-colors"
                         >
                           <span>{t('sdks.docs')}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -543,7 +506,7 @@ export function AgentPaymentsClient() {
                           href={tool.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-neutral-500 hover:text-white font-mono text-xs transition-colors"
+                          className="inline-flex items-center gap-1 text-neutral-400 hover:text-white font-mono text-xs transition-colors"
                         >
                           <Github className="w-3 h-3" />
                           <span>GitHub</span>
@@ -551,7 +514,7 @@ export function AgentPaymentsClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -560,7 +523,7 @@ export function AgentPaymentsClient() {
         {/* ── Status ───────────────────────────────────────────────────────── */}
         <section className="py-24 bg-neutral-950/40 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 items-start">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 lg:gap-16 items-start">
 
               <div>
                 <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">
@@ -586,7 +549,7 @@ export function AgentPaymentsClient() {
                     <span className="text-neutral-300">{t('status.legendLive')}</span>
                   </div>
                   <div className="flex items-center gap-3 text-sm">
-                    <Circle className="w-4 h-4 text-yellow-500/70 flex-shrink-0" />
+                    <Circle className="w-4 h-4 text-yellow-500 flex-shrink-0" />
                     <span className="text-neutral-300">{t('status.legendSoon')}</span>
                   </div>
                   <div className="flex items-center gap-3 text-sm">
@@ -597,24 +560,16 @@ export function AgentPaymentsClient() {
               </div>
 
               <div className="space-y-2">
-                {STATUS_ITEMS.map((item, i) => (
-                  <motion.div
-                    key={item.tKey}
-                    custom={i}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                    className={`
+                {STATUS_ITEMS.map((item) => (
+                  <div key={item.tKey} data-reveal className={`
                       flex items-center justify-between gap-4 rounded-2xl border px-5 py-3.5 transition-all
                       ${item.status === "live"
                         ? "bg-orange-500/5 border-orange-500/20 hover:border-orange-500/40"
                         : item.status === "soon"
-                        ? "bg-yellow-500/5 border-yellow-500/15 opacity-70"
-                        : "bg-neutral-900/30 border-white/6 opacity-50"
+                        ? "bg-yellow-500/5 border-yellow-500/15"
+                        : "bg-neutral-900/30 border-white/6"
                       }
-                    `}
-                  >
+                    `}>
                     <span className="text-white text-sm font-medium">{t(`status.${item.tKey}`)}</span>
                     <div className="flex items-center gap-2">
                       {item.status === "live" && item.url !== "#" ? (
@@ -634,12 +589,12 @@ export function AgentPaymentsClient() {
                           <span>{t('status.live')}</span>
                         </span>
                       ) : item.status === "soon" ? (
-                        <span className="text-yellow-500/70 font-mono text-xs">{t('status.soon')}</span>
+                        <span className="text-yellow-500 font-mono text-xs">{t('status.soon')}</span>
                       ) : (
-                        <span className="text-neutral-500 font-mono text-xs">{t('status.open')}</span>
+                        <span className="text-neutral-400 font-mono text-xs">{t('status.open')}</span>
                       )}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
@@ -670,8 +625,8 @@ export function AgentPaymentsClient() {
                   href: "/technology/babel-fees",
                   external: false,
                 },
-              ].map((link, i) => (
-                <motion.div key={link.tKey} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+              ].map((link) => (
+                <div key={link.tKey} data-reveal>
                   {link.external ? (
                     <a href={link.href} target="_blank" rel="noopener noreferrer" className="group block focus:outline-none rounded-2xl">
                       <Card className="bg-black/80 border border-white/8 rounded-2xl group-hover:border-orange-500/30 group-hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
@@ -681,7 +636,7 @@ export function AgentPaymentsClient() {
                           </div>
                           <div>
                             <p className="font-semibold text-white text-sm group-hover:text-orange-100 transition-colors">{t(`links.${link.tKey}.title`)}</p>
-                            <p className="text-neutral-500 text-xs">{t(`links.${link.tKey}.desc`)}</p>
+                            <p className="text-neutral-400 text-xs">{t(`links.${link.tKey}.desc`)}</p>
                           </div>
                           <ExternalLink className="w-3.5 h-3.5 text-neutral-600 group-hover:text-orange-400 ml-auto transition-colors" />
                         </CardContent>
@@ -696,14 +651,14 @@ export function AgentPaymentsClient() {
                           </div>
                           <div>
                             <p className="font-semibold text-white text-sm group-hover:text-orange-100 transition-colors">{t(`links.${link.tKey}.title`)}</p>
-                            <p className="text-neutral-500 text-xs">{t(`links.${link.tKey}.desc`)}</p>
+                            <p className="text-neutral-400 text-xs">{t(`links.${link.tKey}.desc`)}</p>
                           </div>
                           <ChevronRight className="w-4 h-4 text-neutral-600 group-hover:text-orange-400 ml-auto transition-colors" />
                         </CardContent>
                       </Card>
                     </Link>
                   )}
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -715,7 +670,7 @@ export function AgentPaymentsClient() {
           description={t('cta.description')}
         />
 
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }

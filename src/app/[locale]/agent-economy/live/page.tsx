@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { AgentEconomyLiveClient } from "./AgentEconomyLiveClient"
 
@@ -38,8 +39,8 @@ export async function generateMetadata({
       title: "Ergo Agent Economy Live Hub",
       description: "Sage receipts, Accord, MCP and ErgoScript status in one live cockpit.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "agentic-blockchain-live-proof",

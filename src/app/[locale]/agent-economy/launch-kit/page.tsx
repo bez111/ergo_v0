@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -33,7 +34,7 @@ export async function generateMetadata({
   const { locale } = await params
 
   return {
-    title: "Agent Economy Developer Launch Kit | Ergo",
+    title: "Agent Economy Developer Launch Kit",
     description:
       "A practical developer launch kit for Ergo's testnet agent economy: live status, policy checks, receipts, MCP, Sage widget, and audit-gated mainnet rules.",
     alternates: getAlternates("/agent-economy/launch-kit", locale),
@@ -60,8 +61,8 @@ export async function generateMetadata({
       description:
         "The shortest path for builders: live status, receipt bundle, policy playground, MCP, developer services, and Sage widget.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
   }
 }
@@ -140,7 +141,7 @@ export default function AgentEconomyLaunchKitPage() {
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
@@ -149,7 +150,7 @@ export default function AgentEconomyLaunchKitPage() {
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "Launch Kit", href: "/agent-economy/launch-kit" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -211,7 +212,7 @@ export default function AgentEconomyLaunchKitPage() {
               <div className="rounded-lg border border-white/10 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Public posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -243,7 +244,7 @@ export default function AgentEconomyLaunchKitPage() {
                 className="group rounded-lg border border-white/10 bg-black/70 p-5 transition hover:border-orange-500/35 hover:bg-orange-500/[0.035]"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                     <item.icon className="h-5 w-5 text-orange-300" />
                   </div>
                   <ArrowRight className="h-4 w-4 text-orange-300 transition-transform group-hover:translate-x-1" />
@@ -270,7 +271,7 @@ export default function AgentEconomyLaunchKitPage() {
                   className="rounded-lg border border-white/10 bg-black/70 p-4 transition hover:border-orange-500/35 hover:bg-orange-500/[0.035]"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10 font-mono text-xs text-orange-200">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10 font-mono text-xs text-orange-200">
                       {index + 1}
                     </div>
                     <ExternalLink className="h-3.5 w-3.5 text-neutral-500" />
@@ -287,7 +288,7 @@ export default function AgentEconomyLaunchKitPage() {
         </section>
 
         <section className="border-y border-white/5 bg-black/50 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
             <div>
               <SectionHeader
                 eyebrow="Builder kernel"
@@ -304,7 +305,7 @@ export default function AgentEconomyLaunchKitPage() {
                     <div className="mt-1 text-xl font-bold text-white">{kit.builder_kit.status.replace(/_/g, " ")}</div>
                   </div>
                 </div>
-                <pre className="mt-5 max-w-full overflow-auto rounded-md border border-white/10 bg-black/70 p-4 text-sm text-orange-100">
+                <pre tabIndex={0} className="mt-5 max-w-full overflow-auto rounded-md border border-white/10 bg-black/70 p-4 text-sm text-orange-100">
                   {kit.builder_kit.install}
                 </pre>
               </div>
@@ -313,7 +314,7 @@ export default function AgentEconomyLaunchKitPage() {
             <div className="grid gap-4">
               <div className="rounded-lg border border-white/10 bg-black/75">
                 <div className="border-b border-white/10 p-4">
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">CLI commands</div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">CLI commands</div>
                   <h3 className="mt-1 text-lg font-semibold text-white">Run the kernel locally</h3>
                 </div>
                 <div className="grid gap-2 p-4">
@@ -351,26 +352,27 @@ export default function AgentEconomyLaunchKitPage() {
                 <div key={recipe.id} className="min-w-0 rounded-lg border border-white/10 bg-black/75">
                   <div className="flex items-start justify-between gap-4 border-b border-white/10 p-4">
                     <div className="min-w-0">
-                      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                         {recipe.method}
                       </div>
                       <h3 className="mt-1 text-lg font-semibold text-white">{recipe.label}</h3>
                     </div>
                     <LaunchLink
                       href={recipe.url}
+                      label={recipe.label}
                       className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-neutral-300 transition hover:border-orange-500/35 hover:text-orange-200"
                     >
                       <ExternalLink className="h-4 w-4" />
                     </LaunchLink>
                   </div>
-                  <pre className="max-w-full overflow-auto border-b border-white/10 p-4 text-xs leading-relaxed text-orange-100">
+                  <pre tabIndex={0} className="max-w-full overflow-auto border-b border-white/10 p-4 text-xs leading-relaxed text-orange-100">
                     {recipe.curl}
                   </pre>
                   <div className="flex flex-wrap gap-2 p-4">
                     {recipe.checks.map((check) => (
                       <span
                         key={check}
-                        className="rounded-md border border-white/10 bg-white/[0.035] px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-400"
+                        className="rounded-md border border-white/10 bg-white/[0.035] px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-400 [overflow-wrap:anywhere]"
                       >
                         {check}
                       </span>
@@ -383,7 +385,7 @@ export default function AgentEconomyLaunchKitPage() {
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl min-w-0 gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="mx-auto grid max-w-7xl min-w-0 gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
             <div className="min-w-0">
               <SectionHeader
                 eyebrow="Widget"
@@ -400,7 +402,7 @@ export default function AgentEconomyLaunchKitPage() {
                     <div className="mt-1 text-2xl font-bold text-white">v{kit.npm.version}</div>
                   </div>
                 </div>
-                <pre className="mt-5 max-w-full overflow-auto rounded-md border border-white/10 bg-black/70 p-4 text-sm text-orange-100">
+                <pre tabIndex={0} className="mt-5 max-w-full overflow-auto rounded-md border border-white/10 bg-black/70 p-4 text-sm text-orange-100">
                   {kit.npm.install}
                 </pre>
               </div>
@@ -433,7 +435,7 @@ export default function AgentEconomyLaunchKitPage() {
         </section>
 
         <section className="border-t border-white/5 bg-black/55 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-red-200">Mainnet gate</p>
               <h2 className="mt-3 text-3xl font-bold text-white">Two external artifacts still decide the next level.</h2>
@@ -460,30 +462,33 @@ export default function AgentEconomyLaunchKitPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
 
 function LaunchLink({
   href,
+  label,
   className,
   children,
 }: {
   href: string
+  /** Name for screen readers when the link shows only an icon. */
+  label?: string
   className: string
   children: ReactNode
 }) {
   if (href.startsWith("http")) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={className}>
         {children}
       </a>
     )
   }
 
   return (
-    <Link href={href} className={className}>
+    <Link href={href} aria-label={label} className={className}>
       {children}
     </Link>
   )
@@ -492,7 +497,7 @@ function LaunchLink({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-lg font-semibold text-orange-100">{value}</div>
     </div>
   )

@@ -1,4 +1,5 @@
-import { DeveloperPanelMessages } from "@/components/i18n/developer-panel-messages"
+import { ClientMessages } from "@/components/i18n/client-messages"
+import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import {
   ArrowRight,
@@ -144,8 +145,8 @@ export async function generateMetadata({
       description:
         "React and vanilla embed surface for Sage paid testnet turns, receipt bundles, and Accord evidence.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
   }
 }
@@ -224,7 +225,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
   const { locale } = await params
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
@@ -233,7 +234,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
                 { name: "Agent Economy", href: "/agent-economy" },
                 { name: "Sage Widget", href: "/agent-economy/sage-widget" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end">
@@ -292,7 +293,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
               <div className="rounded-lg border border-white/10 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Release posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">v0.5 source ready</div>
@@ -324,7 +325,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
 
         <section className="border-y border-white/5 bg-black/45 px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
                   Payment lifecycle
@@ -351,7 +352,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <DeveloperPanelMessages locale={locale} panel="widget"><SageWidgetLiveDemo /></DeveloperPanelMessages>
+            <ClientMessages locale={locale} pick={["developerTools.widget"]}><SageWidgetLiveDemo /></ClientMessages>
           </div>
         </section>
 
@@ -365,7 +366,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_420px]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_420px]">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
                 Release gate
@@ -420,7 +421,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl rounded-lg border border-orange-500/25 bg-orange-500/[0.045] p-6 sm:p-8">
-            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div>
                 <h2 className="text-2xl font-bold text-white">Next product move</h2>
                 <p className="mt-3 max-w-3xl leading-relaxed text-orange-50/75">
@@ -440,7 +441,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -471,7 +472,7 @@ function StatusCard({
           {item.tone}
         </span>
       </div>
-      <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-500">{item.label}</div>
+      <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-400">{item.label}</div>
       <div className="mt-1 text-2xl font-bold text-white">{item.value}</div>
       <p className="mt-3 text-sm leading-relaxed text-neutral-400">{item.detail}</p>
     </div>
@@ -489,10 +490,10 @@ function FlowCard({
   return (
     <div className="rounded-lg border border-white/10 bg-black/65 p-5">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
           <Icon className="h-5 w-5 text-orange-300" />
         </div>
-        <div className="font-mono text-xs text-neutral-500">0{index + 1}</div>
+        <div className="font-mono text-xs text-neutral-400">0{index + 1}</div>
       </div>
       <h3 className="mt-5 text-lg font-bold text-white">{item.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-neutral-400">{item.body}</p>
@@ -507,7 +508,7 @@ function CodePanel({ title, body }: { title: string; body: string }) {
         <Code2 className="h-4 w-4 text-orange-300" />
         <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-300">{title}</h2>
       </div>
-      <pre className="overflow-x-auto p-4 text-[12px] leading-relaxed text-neutral-300">
+      <pre tabIndex={0} className="overflow-x-auto p-4 text-[12px] leading-relaxed text-neutral-300">
         <code>{body}</code>
       </pre>
     </div>

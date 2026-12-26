@@ -1,36 +1,36 @@
 "use client";
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { motion } from "framer-motion";
 import {
-  ArrowRight,
-  HelpCircle,
-  CheckCircle,
-  BookOpen,
-  FileText,
-  Layers,
-  Image as ImageIcon,
-  Lightbulb,
-  Code,
-  ExternalLink,
-  Share2,
-  Copy,
-  Check,
-  Clock
+ArrowRight,
+HelpCircle,
+CheckCircle,
+BookOpen,
+FileText,
+Layers,
+Image as ImageIcon,
+Lightbulb,
+Code,
+ExternalLink,
+Share2,
+Copy,
+Check,
+Clock,
 } from "lucide-react";
 import { useState } from "react";
-import { QuestionEntry, QuestionResource } from "@/data/questions";
+import { QuestionEntry } from "@/data/questions";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card,CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { GlossaryRichText } from "@/components/glossary";
 
 interface Props {
   question: QuestionEntry;
+  /** Texts with their glossary links in place. */
+  answer: { short: React.ReactNode; points: React.ReactNode[] };
   relatedQuestions: QuestionEntry[];
 }
 
@@ -44,30 +44,12 @@ const resourceTypeIcons: Record<string, React.ElementType> = {
   'technology': Code
 };
 
-const resourceTypeLabels: Record<string, string> = {
-  'doc': 'Documentation',
-  'blog': 'Blog Article',
-  'playbook': 'Playbook',
-  'infographic': 'Infographic',
-  'glossary': 'Glossary',
-  'compare': 'Comparison',
-  'technology': 'Technology'
-};
-
 const intentColors: Record<string, string> = {
   'how_to': 'bg-green-500/20 text-green-400 border-green-500/30',
   'what_is': 'bg-blue-500/20 text-blue-400 border-blue-500/30',
   'compare': 'bg-purple-500/20 text-purple-400 border-purple-500/30',
   'problem': 'bg-orange-500/20 text-orange-400 border-orange-500/30',
   'philosophy': 'bg-amber-500/20 text-amber-400 border-amber-500/30'
-};
-
-const intentLabels: Record<string, string> = {
-  'how_to': 'How-to Guide',
-  'what_is': 'Explainer',
-  'compare': 'Comparison',
-  'problem': 'Solution',
-  'philosophy': 'Philosophy'
 };
 
 // Category to Topic mapping for internal linking
@@ -80,7 +62,9 @@ const categoryToTopic: Record<string, { slug: string; title: string }> = {
   'Philosophy': { slug: 'ergo-philosophy', title: 'Ergo Philosophy' },
 };
 
-export function QuestionPageClient({ question, relatedQuestions }: Props) {
+export function QuestionPageClient({ question, answer, relatedQuestions }: Props) {
+  const t = useTranslations("questionPage")
+
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -115,41 +99,24 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
     }
   };
 
-  // Group resources by type for organized display
-  const resourcesByType = question.bestResources.reduce((acc, resource) => {
-    const type = resource.type;
-    if (!acc[type]) acc[type] = [];
-    acc[type].push(resource);
-    return acc;
-  }, {} as Record<string, QuestionResource[]>);
-
   return (
     <BackgroundWrapper>
       <div className="container mx-auto px-4 pt-24 pb-12">
         <div className="max-w-4xl mx-auto">
           {/* Breadcrumbs */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-6"
-          >
+          <div className="mb-6">
             <Breadcrumbs
               type="questions"
               currentTitle={question.query}
               category={question.category}
             />
-          </motion.div>
+          </div>
 
           {/* Question Header */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-10"
-          >
+          <header className="mb-10">
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <Badge className={intentColors[question.intent]}>
-                {intentLabels[question.intent]}
+                {t(`intentLabels.${question.intent}`)}
               </Badge>
               <Badge variant="outline" className="border-white/20 text-neutral-300">
                 {question.category}
@@ -174,7 +141,7 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                 className="bg-orange-500 hover:bg-orange-600 text-black font-semibold"
               >
                 <Share2 className="w-4 h-4 mr-2" />
-                Share
+                {t("share")}
               </Button>
               <Button
                 variant="outline"
@@ -190,37 +157,26 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                 ) : (
                   <>
                     <Copy className="w-4 h-4 mr-2" />
-                    Copy link
+                    {t("copyLink")}
                   </>
                 )}
               </Button>
             </div>
-          </motion.header>
+          </header>
 
           {/* Featured Snippet Answer - THE KEY SEO ELEMENT */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-10"
-          >
+          <section className="mb-10">
             <Card className="bg-black border border-white/10 rounded-2xl">
               <CardContent className="p-6 md:p-8">
-                <GlossaryRichText 
-                  maxLinksPerNode={3} 
-                  firstOccurrenceOnly={true}
-                  variant="subtle"
-                  showTooltip={true}
-                >
                   {/* Short answer - optimized for featured snippets */}
                   <p className="text-lg md:text-xl text-white leading-relaxed mb-6">
-                    {question.shortAnswer}
+                    {answer.short}
                   </p>
 
                   {/* Key points as bullet list */}
-                  {question.keyPoints && question.keyPoints.length > 0 && (
+                  {answer.points.length > 0 && (
                     <ul className="space-y-3">
-                      {question.keyPoints.map((point, index) => (
+                      {answer.points.map((point, index) => (
                         <li key={index} className="flex items-start gap-3">
                           <CheckCircle className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
                           <span className="text-neutral-300">{point}</span>
@@ -228,18 +184,12 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                       ))}
                     </ul>
                   )}
-                </GlossaryRichText>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* Deep Dive Resources */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-orange-400" />
               Deep Dive Resources
@@ -252,7 +202,7 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                 return (
                   <Link
                     key={index}
-                    href={`${resource.url}?utm_source=qa&utm_medium=resource&utm_campaign=${question.slug}`}
+                    href={resource.url}
                     className="group block"
                   >
                     <Card className="bg-black border border-white/10 rounded-2xl hover:border-orange-500/30 transition-all duration-300 h-full">
@@ -264,7 +214,7 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
                               <span className="text-xs text-neutral-400">
-                                {resourceTypeLabels[resource.type]}
+                                {t(`resourceTypes.${resource.type}`)}
                               </span>
                               {resource.badge && (
                                 <Badge variant="outline" className="text-xs border-orange-500/30 text-orange-400">
@@ -284,22 +234,17 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                 );
               })}
             </div>
-          </motion.section>
+          </section>
 
           {/* Related Topic */}
           {categoryToTopic[question.category] && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="mb-12"
-            >
+            <section className="mb-12">
               <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
                 <Layers className="w-5 h-5 text-orange-400" />
-                Explore This Topic
+                {t("exploreTopic")}
               </h2>
               <Link
-                href={`/topics/${categoryToTopic[question.category].slug}?utm_source=qa&utm_medium=topic&utm_campaign=${question.slug}`}
+                href={`/topics/${categoryToTopic[question.category].slug}`}
                 className="group block"
               >
                 <Card className="bg-black border border-white/10 rounded-xl hover:border-orange-500/30 transition-all">
@@ -323,20 +268,15 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                   </CardContent>
                 </Card>
               </Link>
-            </motion.section>
+            </section>
           )}
 
           {/* Related Questions */}
           {relatedQuestions.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="mb-12"
-            >
+            <section className="mb-12">
               <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
                 <HelpCircle className="w-6 h-6 text-orange-400" />
-                Related Questions
+                {t("relatedQuestions")}
               </h2>
 
               <div className="space-y-3">
@@ -358,15 +298,11 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                   </Link>
                 ))}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* CTA */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-          >
+          <section>
             <Card className="bg-black border border-white/10 rounded-2xl">
               <CardContent className="p-8 text-center">
                 <h3 className="text-xl font-bold text-white mb-2">
@@ -376,21 +312,21 @@ export function QuestionPageClient({ question, relatedQuestions }: Props) {
                   Join our community and get answers from Ergo experts.
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center">
-                  <Button asChild className="bg-orange-500 hover:bg-orange-600 text-white">
+                  <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black">
                     <Link href="/start/community">
-                      Join Community
+                      {t("joinCommunity")}
                       <ExternalLink className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
                   <Button asChild variant="outline" className="border-white/20 text-white hover:bg-white/10">
                     <Link href="/questions">
-                      Browse All Questions
+                      {t("browseAllQuestions")}
                     </Link>
                   </Button>
                 </div>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
         </div>
       </div>

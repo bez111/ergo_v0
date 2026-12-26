@@ -1,13 +1,9 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import { getTranslations } from "next-intl/server"
 import GrantsClient from "./GrantsClient"
 import { generateKnowledgeGraph } from "@/lib/entity-knowledge-graph"
-import {
-  createFinancialServiceSchema,
-  createFAQSchema,
-  getAlternates,
-  getCanonicalUrl,
-} from "@/lib/seo"
+import { getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 interface Props {
@@ -44,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       images: ["https://www.ergoblockchain.org/og/grants.jpg"],
-      creator: "@ergoplatform",
-      site: "@ergoplatform"
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle
     },
     robots: {
       index: true,
@@ -58,38 +54,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function GrantsPage({ params }: Props) {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'ecosystem.grantsPage' })
-
-  // Centralized SEO schemas
-  const grantsSchema = createFinancialServiceSchema({
-    name: "Ergo Grants Program",
-    description: "Funding program for projects building on Ergo blockchain",
-    url: "https://www.ergoblockchain.org/ecosystem/grants",
-    audienceType: "Developers, Researchers, Community Builders",
-  })
-
-  const faqSchema = createFAQSchema([
-    {
-      question: t('schema.faq.items.0.question'),
-      answer: t('schema.faq.items.0.answer'),
-    },
-    {
-      question: t('schema.faq.items.1.question'),
-      answer: t('schema.faq.items.1.answer'),
-    },
-    {
-      question: t('schema.faq.items.2.question'),
-      answer: t('schema.faq.items.2.answer'),
-    },
-  ])
-
-  const knowledgeGraph = generateKnowledgeGraph("ecosystem")
-
+export default function GrantsPage() {
   return (
     <>
-      {renderSchemaScripts([grantsSchema, faqSchema, knowledgeGraph])}
+      {renderSchemaScripts([generateKnowledgeGraph("ecosystem")])}
       <GrantsClient />
     </>
   )

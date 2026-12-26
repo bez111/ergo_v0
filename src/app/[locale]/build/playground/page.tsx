@@ -3,8 +3,9 @@ import { useTranslations } from "next-intl"
 import type { Metadata } from "next"
 import dynamic from "next/dynamic"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 const ErgoScriptPlaygroundClient = dynamic(
   () => import("./ErgoScriptPlaygroundClient").then((mod) => mod.ErgoScriptPlaygroundClient),
@@ -85,19 +86,14 @@ export default async function ErgoScriptPlaygroundPage({ params }: { params: Pro
       keywords: tr("keywordTags").split(/[,،，、]/).map(term => term.trim()),
       proficiencyLevel: "Intermediate",
     }),
-    createBreadcrumbSchema(
-      [
-        { name: tr("build"), href: getCanonicalUrl("/build/agent-payments", locale) },
-        { name: tr("ergoScriptPlayground"), href: path },
-      ],
-      false,
-    ),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <ErgoScriptPlaygroundClient />
+      <ClientMessages locale={locale} pick={["developerTools.playground"]}>
+        <ErgoScriptPlaygroundClient />
+      </ClientMessages>
     </>
   )
 }

@@ -1,8 +1,4 @@
-"use client"
-
 import { Link } from "@/i18n/navigation"
-import Image from "next/image"
-import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import {
   ExternalLink,
@@ -19,21 +15,19 @@ import {
   Lock,
   Coins,
   Twitter,
-  ChevronDown,
-  ChevronUp,
   BookOpen,
   ArrowRight,
   AlertCircle,
 } from "lucide-react"
-import { useState } from "react"
+import { FaqList } from "@/components/faq-list"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { type EcosystemProject, getRelatedProjects, techToBlogTagMapping } from "../_data"
-import { blogPosts, type BlogPost } from "../../blog/_lib/blog-data"
+import type { AuditStatus, EcosystemProject } from "../_data"
+import { RelatedPosts, type PostCard } from "@/components/related-cards"
 
 // Technology icons mapping
 const technologyIcons: Record<string, React.ReactNode> = {
@@ -61,74 +55,22 @@ const technologyLinks: Record<string, string> = {
   "Autolykos": "/technology/secure-pow",
 }
 
-// Function to get related blog posts based on project technologies and tags
-function getRelatedBlogPostsForProject(project: EcosystemProject, limit = 3): BlogPost[] {
-  const projectTags = new Set<string>()
-  
-  // Add tags from project's relatedTags
-  if (project.relatedTags) {
-    project.relatedTags.forEach(tag => projectTags.add(tag.toLowerCase()))
-  }
-  
-  // Add tags from project's technologies
-  if (project.technologies) {
-    project.technologies.forEach(tech => {
-      const blogTags = techToBlogTagMapping[tech] || []
-      blogTags.forEach(tag => projectTags.add(tag.toLowerCase()))
-    })
-  }
-  
-  // Score each blog post
-  const scoredPosts = blogPosts.map(post => {
-    let score = 0
-    const postTags = post.tags?.map(t => t.toLowerCase()) || []
-    
-    projectTags.forEach(tag => {
-      if (postTags.includes(tag)) {
-        score += 2
-      }
-    })
-    
-    // Bonus for category match
-    if (project.category === "DEFI" && post.category === "Technology") score += 1
-    if (project.category === "PRIVACY" && post.category === "Privacy") score += 2
-    if (project.category === "ORACLES" && postTags.includes("oracle pools")) score += 3
-    
-    return { post, score }
-  })
-  
-  return scoredPosts
-    .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map(item => item.post)
-}
-
-// Image mapping for blog posts
-const blogImageMapping: Record<string, string> = {
-  'oracle-pools-explained': '/og/oracle-pools-explained.jpg',
-  'sigma-protocols-privacy': '/og/sigma-protocols-privacy.jpg',
-  'ergo-in-5-minutes': '/og/ergo-in-five-minutes.jpg',
-  'ergo-manifesto': '/og/ergo-manifesto.jpg',
-  'nipopows-explained': '/og/nipopows-explained.jpg',
-  'storage-rent': '/og/storage-rent.jpg',
-  'sigma-protocols-explained': '/og/sigma-protocols-explained.jpg',
-  'eutxo-vs-accounts': '/og/eutxo-vs-accounts.jpg',
-  'babel-fees': '/og/babel-fees.jpg',
-  'ergoscript-introduction': '/og/ergoscript-introduction.jpg',
-  'autolykos-proof-of-work': '/og/autolykos-proof-of-work.jpg',
+const AUDIT_COLOR: Record<AuditStatus, string> = {
+  "audited": "text-green-400",
+  "partial-audit": "text-yellow-400",
+  "not-audited": "text-red-400",
+  "unknown": "text-neutral-400",
 }
 
 interface ProjectClientProps {
   project: EcosystemProject
   categoryLabel: string
+  posts: PostCard[]
+  relatedProjects: Pick<EcosystemProject, "slug" | "name" | "description" | "status">[]
 }
 
-export default function ProjectClient({ project, categoryLabel }: ProjectClientProps) {
+export default function ProjectClient({ project, categoryLabel, posts, relatedProjects }: ProjectClientProps) {
   const t = useTranslations('ecosystem.projectPage')
-  const relatedProjects = getRelatedProjects(project, 4)
-  const relatedBlogPosts = getRelatedBlogPostsForProject(project, 3)
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
 
   const statusConfig = {
     OPERATIONAL: { 
@@ -152,11 +94,29 @@ export default function ProjectClient({ project, categoryLabel }: ProjectClientP
       icon: <Beaker className="w-4 h-4" />
     },
     SUNSET: {
-      label: "Sunset",
+      label: t('status.sunset'),
       color: "bg-red-500/20 text-red-400 border-red-500/30",
       icon: <AlertCircle className="w-4 h-4" />
     },
   }
+
+  const tCheck = useTranslations('ecosystemClient.check')
+  const wasChecked = [project.lastVerified, project.verificationSource, project.verificationStatus, project.auditStatus, project.fundsAtRisk].some((fact) => fact !== undefined)
+  const source = project.verificationSource ?? "unknown"
+  const audit = project.auditStatus ?? "unknown"
+  const checks = {
+    "ok": { value: t('verification.results.ok'), color: "text-green-400" },
+    "redirect": { value: t('verification.results.redirect'), color: "text-yellow-400" },
+    "js-only": { value: tCheck('script'), color: "text-yellow-400" },
+    "site-down": { value: tCheck('down'), color: "text-red-400" },
+    "404": { value: tCheck('gone'), color: "text-red-400" },
+    "sunset-notice": { value: tCheck('sunset'), color: "text-red-400" },
+    "not-checked": { value: t('verification.results.not-checked'), color: "text-neutral-400" },
+  }
+  const funds =
+    project.fundsAtRisk === undefined ? { value: t('verification.audits.unknown'), color: "text-neutral-400" }
+    : project.fundsAtRisk ? { value: t('verification.fundsYes'), color: "text-yellow-400" }
+    : { value: t('verification.fundsNo'), color: "text-green-400" }
 
   const breadcrumbs = [
     { name: t('breadcrumbs.ecosystem'), href: "/ecosystem" },
@@ -171,12 +131,7 @@ export default function ProjectClient({ project, categoryLabel }: ProjectClientP
           <Breadcrumbs items={breadcrumbs} className="mb-6" />
 
           {/* Hero Section */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-12"
-          >
+          <header className="mb-12">
             <div className="flex flex-wrap items-start gap-4 mb-6">
               {/* Title and Badges (icon removed for cleaner headings) */}
               <div className="flex-1">
@@ -292,101 +247,31 @@ export default function ProjectClient({ project, categoryLabel }: ProjectClientP
               {project.description}
             </p>
 
-            {/* Transparency strip — exposes the verification metadata so the
-                "Verified YYYY-MM-DD" claim is auditable, not just decorative. */}
-            {(project.lastVerified || project.verificationSource || project.verificationStatus || project.auditStatus !== undefined || project.fundsAtRisk !== undefined) && (
+            {/* How and when the entry was checked, so that "Verified" can be judged. */}
+            {wasChecked && (
               <div className="mt-6 rounded-xl border border-neutral-800 bg-neutral-900/40 p-4">
-                <h2 className="sr-only">Verification &amp; risk</h2>
-                <dl className="grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs">
-                  <div>
-                    <dt className="font-mono uppercase tracking-wider text-neutral-500 mb-1">Verified</dt>
-                    <dd className="text-neutral-200">{project.lastVerified ?? "—"}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono uppercase tracking-wider text-neutral-500 mb-1">Source</dt>
-                    <dd className="text-neutral-200 capitalize">
-                      {project.verificationSource
-                        ? project.verificationSource.replace(/-/g, " ")
-                        : "—"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono uppercase tracking-wider text-neutral-500 mb-1">Check result</dt>
-                    <dd className={
-                      project.verificationStatus === "ok"
-                        ? "text-green-400 capitalize"
-                        : project.verificationStatus === "site-down"
-                        ? "text-red-400"
-                        : project.verificationStatus === "404"
-                        ? "text-red-400"
-                        : project.verificationStatus === "sunset-notice"
-                        ? "text-red-400"
-                        : project.verificationStatus === "redirect"
-                        ? "text-yellow-400"
-                        : project.verificationStatus === "js-only"
-                        ? "text-yellow-400"
-                        : "text-neutral-400 capitalize"
-                    }>
-                      {project.verificationStatus === "ok"
-                        ? "OK"
-                        : project.verificationStatus === "site-down"
-                        ? "Site unavailable on last check"
-                        : project.verificationStatus === "404"
-                        ? "404 — page gone"
-                        : project.verificationStatus === "sunset-notice"
-                        ? "Project sunset"
-                        : project.verificationStatus === "redirect"
-                        ? "Followed a redirect"
-                        : project.verificationStatus === "js-only"
-                        ? "Loads JS-only"
-                        : "Not checked"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono uppercase tracking-wider text-neutral-500 mb-1">Audit</dt>
-                    <dd className={`capitalize ${
-                      project.auditStatus === "audited"
-                        ? "text-green-400"
-                        : project.auditStatus === "partial-audit"
-                        ? "text-yellow-400"
-                        : project.auditStatus === "not-audited"
-                        ? "text-red-400"
-                        : "text-neutral-400"
-                    }`}>
-                      {project.auditStatus
-                        ? project.auditStatus.replace(/-/g, " ")
-                        : "unknown"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono uppercase tracking-wider text-neutral-500 mb-1">Funds at risk</dt>
-                    <dd className={
-                      project.fundsAtRisk === true
-                        ? "text-yellow-400"
-                        : project.fundsAtRisk === false
-                        ? "text-green-400"
-                        : "text-neutral-400"
-                    }>
-                      {project.fundsAtRisk === true
-                        ? "Yes — verify before depositing"
-                        : project.fundsAtRisk === false
-                        ? "No — info only"
-                        : "Unknown"}
-                    </dd>
-                  </div>
+                <h2 className="sr-only">{t('verification.title')}</h2>
+                <dl className="grid grid-cols-2 gap-4 text-xs sm:grid-cols-5">
+                  {[
+                    { name: t('verification.verified'), value: project.lastVerified ?? "—", color: "text-neutral-200" },
+                    { name: t('verification.source'), value: t(`verification.sources.${source}`), color: "text-neutral-200" },
+                    { name: t('verification.result'), ...checks[project.verificationStatus ?? "not-checked"] },
+                    { name: t('verification.audit'), value: t(`verification.audits.${audit}`), color: AUDIT_COLOR[audit] },
+                    { name: t('verification.funds'), ...funds },
+                  ].map(({ name, value, color }) => (
+                    <div key={name}>
+                      <dt className="mb-1 font-mono uppercase tracking-wider text-neutral-400">{name}</dt>
+                      <dd className={color}>{value}</dd>
+                    </div>
+                  ))}
                 </dl>
               </div>
             )}
-          </motion.header>
+          </header>
 
           {/* Extended Description for SEO */}
           {project.longDescription && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="mb-12"
-            >
+            <section className="mb-12">
               <div className="prose prose-invert prose-lg max-w-none">
                 {project.longDescription.split('\n\n').map((paragraph, index) => (
                   <p key={`para-${index}`} className="text-gray-300 leading-relaxed mb-4">
@@ -394,17 +279,12 @@ export default function ProjectClient({ project, categoryLabel }: ProjectClientP
                   </p>
                 ))}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* Features */}
           {project.features && project.features.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mb-12"
-            >
+            <section className="mb-12">
               <h2 className="text-2xl font-bold text-white mb-6">{t('sections.keyFeatures')}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {project.features.map((feature) => (
@@ -417,17 +297,12 @@ export default function ProjectClient({ project, categoryLabel }: ProjectClientP
                   </div>
                 ))}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* Technologies Used */}
           {project.technologies && project.technologies.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="mb-12"
-            >
+            <section className="mb-12">
               <h2 className="text-2xl font-bold text-white mb-6">{t('sections.builtWith')}</h2>
               <div className="flex flex-wrap gap-3">
                 {project.technologies.map((tech) => {
@@ -458,17 +333,12 @@ export default function ProjectClient({ project, categoryLabel }: ProjectClientP
                   )
                 })}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* Related Blog Posts */}
-          {relatedBlogPosts.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-              className="mb-12"
-            >
+          {posts.length > 0 && (
+            <section className="mb-12">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-white flex items-center gap-2">
                   <BookOpen className="w-6 h-6 text-orange-400" />
@@ -482,87 +352,23 @@ export default function ProjectClient({ project, categoryLabel }: ProjectClientP
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {relatedBlogPosts.map((post) => {
-                  const imageUrl = blogImageMapping[post.slug] || post.image || '/og/blog-default.svg'
-                  return (
-                    <Link
-                      key={post.slug}
-                      href={`/blog/${post.slug}`}
-                      className="group"
-                    >
-                      <Card className="h-full bg-black border border-white/10 hover:border-orange-500/30 transition-all overflow-hidden">
-                        <div className="relative aspect-[16/9] overflow-hidden">
-                          <Image
-                            src={imageUrl}
-                            alt={post.title}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                        </div>
-                        <CardContent className="p-4">
-                          <h3 className="text-white font-semibold line-clamp-2 group-hover:text-orange-400 transition-colors mb-2">
-                            {post.title}
-                          </h3>
-                          <div className="flex items-center gap-2 text-xs text-gray-500">
-                            <span>{post.readTime} min read</span>
-                            <span>·</span>
-                            <span>{post.category}</span>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  )
-                })}
-              </div>
-            </motion.section>
+              <RelatedPosts posts={posts} />
+            </section>
           )}
 
           {/* FAQ Section */}
           {project.faq && project.faq.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="mb-12"
-            >
+            <section className="mb-12">
               <h2 className="text-2xl font-bold text-white mb-6">{t('sections.faq')}</h2>
               <div className="space-y-3">
-                {project.faq.map((item, index) => (
-                  <div
-                    key={item.question}
-                    className="bg-black rounded-2xl border border-white/10 overflow-hidden"
-                  >
-                    <button
-                      onClick={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
-                      className="w-full flex items-center justify-between p-4 text-left hover:bg-white/5 transition-colors"
-                    >
-                      <span className="text-white font-medium pr-4">{item.question}</span>
-                      {openFaqIndex === index ? (
-                        <ChevronUp className="w-5 h-5 text-orange-400 flex-shrink-0" />
-                      ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                      )}
-                    </button>
-                    {openFaqIndex === index && (
-                      <div className="px-4 pb-4">
-                        <p className="text-gray-300">{item.answer}</p>
-                      </div>
-                    )}
-                  </div>
-                ))}
+                <FaqList items={project.faq} />
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* Related Projects */}
           {relatedProjects.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.45 }}
-              className="mb-12"
-            >
+            <section className="mb-12">
               <h2 className="text-2xl font-bold text-white mb-6">
                 {t('sections.relatedProjects', { category: categoryLabel })}
               </h2>
@@ -601,20 +407,16 @@ export default function ProjectClient({ project, categoryLabel }: ProjectClientP
                   </Link>
                 ))}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-          >
+          <div>
             <FinalCTASimple 
               title={t('cta.title')}
               description={t('cta.description')}
             />
-          </motion.div>
+          </div>
         </div>
       </div>
     </BackgroundWrapper>

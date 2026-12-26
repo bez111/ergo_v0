@@ -1,11 +1,15 @@
+import { ClientMessages } from "@/components/i18n/client-messages"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getMessages } from 'next-intl/server'
 import { siteConfig } from "@/config/site-config"
-import { glossaryTerms, getTermBySlug } from "@/data/glossary"
-import { getLocalizedGlossaryTerm, type GlossaryTermsTranslations } from "@/data/glossary-i18n"
+import { glossaryCategories,glossaryTerms,getTermBySlug } from "@/data/glossary"
+import { topics } from "@/data/topics"
+import { rankByTags } from "@/lib/rank-by-tags"
+import { questionsForTerm,relatedInfographics,relatedPosts } from "@/lib/related-content"
+import { getLocalizedGlossaryTerm,type GlossaryTermsTranslations } from "@/data/glossary-i18n"
 import { GlossaryTermClient } from "./GlossaryTermClient"
-import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema,getCanonicalUrl,getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { selectPrebuildParams } from "@/lib/build-surface"
 
@@ -106,12 +110,6 @@ export default async function GlossaryTermPage(props: Props) {
     },
   }
 
-  // FAQ items
-  const faqItems = term.faq.map(item => ({
-    question: item.question,
-    answer: item.answer
-  }))
-
   const schemas = [
     definedTermSchema,
     createTechArticleSchema(url, {
@@ -123,18 +121,28 @@ export default async function GlossaryTermPage(props: Props) {
       proficiencyLevel: term.difficulty === 'beginner' ? 'Beginner' : 
                         term.difficulty === 'intermediate' ? 'Intermediate' : 'Advanced',
     }),
-    createBreadcrumbSchema([
-      { name: "Learn", href: "/learn" },
-      { name: "Glossary", href: "/learn/glossary" },
-      { name: term.term, href: url },
-    ]),
-    createFAQSchema(faqItems),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <GlossaryTermClient term={term} />
+      <ClientMessages locale={params.locale} pick={["glossaryTermPage"]}>
+        <GlossaryTermClient
+          term={term}
+          category={glossaryCategories[term.category]}
+          infographics={await relatedInfographics(term.relatedTags, 4, params.locale)}
+          posts={relatedPosts(term.relatedTags, 4)}
+          questions={questionsForTerm(term, 4)}
+          topics={rankByTags(topics, term.relatedTags, (topic) => topic.relatedTags, () => 0)
+            .slice(0, 3)
+            .map(({ slug, title, subtitle }) => ({ slug, title, subtitle }))}
+          otherTerms={glossaryTerms
+            .filter((item) => item.slug !== term.slug)
+            .sort((a, b) => Number(b.category === term.category) - Number(a.category === term.category))
+            .slice(0, 6)
+            .map(({ slug, term: name }) => ({ slug, term: name }))}
+        />
+      </ClientMessages>
     </>
   )
 }

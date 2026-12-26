@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site-config"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -100,7 +101,7 @@ export async function generateMetadata({
   const { locale } = await params
 
   return {
-    title: "Provider Onboarding | Ergo",
+    title: "Provider Onboarding",
     description:
       "Golden path for onboarding Ergo provider agents: service manifest validation, MCP publish contract, job acceptance, quote scaffold, receipt expectation, wallet boundary, and operator review.",
     alternates: getAlternates(PATH, locale),
@@ -127,8 +128,8 @@ export async function generateMetadata({
       description:
         "Manifest -> publish validator -> MCP tool -> accept/quote -> receipt expectation -> wallet boundary -> operator review.",
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "provider-onboarding-golden-path",
@@ -182,7 +183,7 @@ export default function ProviderOnboardingPage() {
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
@@ -193,7 +194,7 @@ export default function ProviderOnboardingPage() {
                 { name: "Agents", href: "/agents" },
                 { name: "Onboarding", href: PATH },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -231,7 +232,7 @@ export default function ProviderOnboardingPage() {
               <div className="rounded-lg border border-white/10 bg-black/85 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Required boundary
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -269,10 +270,10 @@ export default function ProviderOnboardingPage() {
                 return (
                   <div key={step.id} className="rounded-lg border border-white/10 bg-black/80 p-5">
                     <div className="flex items-start justify-between gap-4">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                         <Icon className="h-5 w-5 text-orange-300" />
                       </div>
-                      <span className="font-mono text-xs text-neutral-500">{index + 1}</span>
+                      <span className="font-mono text-xs text-neutral-400">{index + 1}</span>
                     </div>
                     <div className="mt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-orange-300/80">
                       {step.actor}
@@ -280,7 +281,7 @@ export default function ProviderOnboardingPage() {
                     <h2 className="mt-2 text-lg font-semibold text-white">{step.label}</h2>
                     <p className="mt-3 text-sm leading-relaxed text-neutral-300">{step.action}</p>
                     <div className="mt-4 rounded-md border border-white/10 bg-white/[0.035] p-3">
-                      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                         Boundary
                       </div>
                       <p className="mt-2 text-sm leading-relaxed text-neutral-400">{step.boundary}</p>
@@ -320,7 +321,7 @@ export default function ProviderOnboardingPage() {
                       </span>
                       <span className="min-w-0">
                         <span className="block font-semibold text-white">{item.label}</span>
-                        <span className="block min-w-0 break-all font-mono text-xs text-neutral-500 sm:truncate">
+                        <span className="block min-w-0 break-all font-mono text-xs text-neutral-400 sm:truncate">
                           {item.href}
                         </span>
                       </span>
@@ -336,7 +337,7 @@ export default function ProviderOnboardingPage() {
                 <FileJson2 className="h-4 w-4" />
                 Machine contract
               </div>
-              <pre className="mt-4 max-h-[760px] min-w-0 max-w-full overflow-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
+              <pre tabIndex={0} className="mt-4 max-h-[760px] min-w-0 max-w-full overflow-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
                 {JSON.stringify(
                   {
                     type: path.type,
@@ -370,7 +371,7 @@ export default function ProviderOnboardingPage() {
                     </div>
                     <FileJson2 className="h-5 w-5 shrink-0 text-orange-300" />
                   </div>
-                  <pre className="mt-5 max-h-[360px] overflow-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
+                  <pre tabIndex={0} className="mt-5 max-h-[360px] overflow-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
                     {JSON.stringify(item.json, null, 2)}
                   </pre>
                 </div>
@@ -394,13 +395,13 @@ export default function ProviderOnboardingPage() {
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <h3 className="font-semibold text-white">{command.label}</h3>
-                      <p className="mt-2 text-sm text-neutral-500">Expected: {command.expected.join(", ")}</p>
+                      <p className="mt-2 text-sm text-neutral-400">Expected: {command.expected.join(", ")}</p>
                     </div>
                     <span className="rounded-full border border-orange-500/25 bg-orange-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-orange-200">
                       no custody
                     </span>
                   </div>
-                  <pre className="mt-4 overflow-auto rounded-md border border-white/10 bg-black/90 p-3 font-mono text-xs text-neutral-300">
+                  <pre tabIndex={0} className="mt-4 overflow-auto rounded-md border border-white/10 bg-black/90 p-3 font-mono text-xs text-neutral-300">
                     {command.command}
                   </pre>
                 </div>
@@ -436,7 +437,7 @@ export default function ProviderOnboardingPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -458,7 +459,7 @@ function SectionHeader({ eyebrow, title, body }: { eyebrow: string; title: strin
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-sm text-orange-100">{value}</div>
     </div>
   )

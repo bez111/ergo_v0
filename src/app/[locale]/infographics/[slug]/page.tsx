@@ -6,6 +6,7 @@ import { UniversalInfographicClient } from '@/components/infographics/UniversalI
 import { infographics } from '@/data/infographics';
 import { getLocalizedInfographic, type InfographicTranslations } from '@/data/infographics-i18n';
 import { siteConfig } from '@/config/site-config';
+import { shareImage } from '@/lib/seo/share-image';
 import { selectPrebuildParams } from '@/lib/build-surface';
 
 interface Props {
@@ -51,7 +52,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title,
       description,
       images: [{
-        url: infographic.ogImageUrl || `${origin}${infographic.fullImageUrl}`,
+        url: shareImage(infographic.ogImageUrl || infographic.fullImageUrl),
         width: 1200,
         height: 630,
         alt: infographic.imageAlt
@@ -62,7 +63,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: [infographic.ogImageUrl || `${origin}${infographic.fullImageUrl}`],
+      images: [shareImage(infographic.ogImageUrl || infographic.fullImageUrl)],
       site: siteConfig.twitterHandle,
       creator: siteConfig.twitterHandle,
     },

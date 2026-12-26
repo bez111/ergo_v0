@@ -1,32 +1,14 @@
-"use client"
-
-/* eslint-disable react/no-unescaped-entities */
-
-import type React from "react"
-import { useState } from "react"
-import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Card, CardContent } from "@/components/ui/card"
 import { Zap, Users, Target, Lightbulb, Info } from "lucide-react"
-import { FadeIn } from "@/components/animations/fade-in"
 import { SectionHeading } from "@/components/section-heading"
-import { HexagonalGrid } from "@/components/ui-kit/signature-effects"
+import { FinalCTASimple } from "@/components/home/final-cta-simple"
+import { siteConfig } from "@/config/site-config"
+import { Link } from "@/i18n/navigation"
 
 function GrantsClient() {
   const t = useTranslations('ecosystem.grants')
-  const [email, setEmail] = useState("")
-  const [isSubscribed, setIsSubscribed] = useState(false)
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (email) {
-      setIsSubscribed(true)
-      setEmail("")
-    }
-  }
-
   const features = [
     {
       icon: Zap,
@@ -52,11 +34,9 @@ function GrantsClient() {
 
   return (
     <div className="min-h-screen bg-black text-white relative overflow-hidden">
-      {/* subtle background grid */}
-      <HexagonalGrid className="opacity-[0.03]" />
       <div className="relative z-10">
         {/* Hero Section */}
-        <FadeIn>
+        <div>
           <section className="pt-32 pb-20 px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white leading-snug pb-2">
@@ -81,7 +61,7 @@ function GrantsClient() {
                       this site is <strong>not open yet</strong>. Funding for Ergo
                       ecosystem work today happens primarily through the{" "}
                       <a
-                        href="https://github.com/ergoplatform/ergo-improvement-proposals"
+                        href="https://github.com/ergoplatform/eips"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline underline-offset-2 hover:text-yellow-300"
@@ -90,7 +70,7 @@ function GrantsClient() {
                       </a>{" "}
                       on GitHub and via direct community proposals on{" "}
                       <a
-                        href="https://discord.gg/ergo-platform"
+                        href={siteConfig.discordLink}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline underline-offset-2 hover:text-yellow-300"
@@ -106,8 +86,8 @@ function GrantsClient() {
                       >
                         ergoforum.org
                       </a>
-                      . Subscribe below to be notified when an application
-                      window opens here, and see the &quot;What we&apos;d fund&quot;
+                      . The newsletter at the end of this page will say when an
+                      application window opens here. See the &quot;What we&apos;d fund&quot;
                       section further down for the kinds of work we&apos;d
                       prioritise.
                     </p>
@@ -115,34 +95,15 @@ function GrantsClient() {
                 </div>
               </div>
 
-              {/* Email Subscription */}
-              <div className="max-w-md mx-auto">
-                {!isSubscribed ? (
-                  <form onSubmit={handleSubscribe} className="flex gap-2">
-                    <Input
-                      type="email"
-                      placeholder={t('subscribe.placeholder')}
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="bg-neutral-900/80 border-neutral-700 text-white placeholder-neutral-500"
-                      required
-                    />
-                    <Button type="submit" className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl">
-                      {t('subscribe.button')}
-                    </Button>
-                  </form>
-                ) : (
-                  <div className="text-green-400 text-lg">
-                    {t('subscribe.success')}
-                  </div>
-                )}
-              </div>
+              <Button asChild className="rounded-xl bg-orange-500 px-8 py-3 font-semibold text-black hover:bg-orange-600">
+                <a href="#grant-news">{t('subscribe.button')}</a>
+              </Button>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
         {/* Features */}
-        <FadeIn delay={0.2}>
+        <div>
           <section className="py-20 px-4">
             <div className="max-w-6xl mx-auto">
               <SectionHeading
@@ -153,14 +114,7 @@ function GrantsClient() {
 
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                 {features.map((feature, index) => (
-                  <motion.div
-                    key={feature.icon.displayName || `feature-${index}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + index * 0.1 }}
-                    whileHover={{ scale: 1.05, rotateY: 5 }}
-                    className="group"
-                  >
+                  <div key={feature.icon.displayName || `feature-${index}`} className="group transition-transform duration-200 hover:scale-[1.05]">
                     <Card
                       className={`bg-neutral-900/50 border-neutral-700 backdrop-blur-sm hover:border-orange-500/50 transition-all duration-300 rounded-xl h-full`}
                     >
@@ -170,16 +124,16 @@ function GrantsClient() {
                         <p className="text-neutral-400 leading-relaxed">{feature.description}</p>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
         {/* What we'd fund + how decisions get made — the audit specifically
             asked for amounts/eligibility/process/timelines transparency. */}
-        <FadeIn delay={0.3}>
+        <div>
           <section className="py-16 px-4">
             <div className="max-w-5xl mx-auto">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">
@@ -209,7 +163,7 @@ function GrantsClient() {
                     <li>Research grants for protocol-level / cryptography work</li>
                     <li>Audit co-funding for production-bound deployments</li>
                   </ul>
-                  <p className="text-xs text-neutral-500 mt-3">
+                  <p className="text-xs text-neutral-400 mt-3">
                     Specific amounts will be published when an application
                     window opens. Today, funding flows through community
                     channels listed above.
@@ -236,17 +190,17 @@ function GrantsClient() {
                   </ul>
                 </div>
               </div>
-              <p className="text-xs text-neutral-500 mt-6">
+              <p className="text-xs text-neutral-400 mt-6">
                 Conflict of interest: reviewers disclose any prior involvement
                 with applicants. Where a clear conflict exists, that reviewer
                 steps out of the decision for that application.
               </p>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
         {/* Call to Action */}
-        <FadeIn delay={0.4}>
+        <div>
           <section className="py-20 px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white leading-[1.1] pb-1">
@@ -256,19 +210,19 @@ function GrantsClient() {
                 {t('cta.description')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl">
-                  {t('cta.buttons.discord')}
+                <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl">
+                  <a href={siteConfig.discordLink} target="_blank" rel="noopener noreferrer">{t('cta.buttons.discord')}</a>
                 </Button>
-                <Button
-                  variant="outline"
-                  className="border-neutral-700 text-neutral-300 hover:bg-neutral-900/60 px-8 py-3 rounded-xl backdrop-blur-sm"
-                >
-                  {t('cta.buttons.learn')}
+                <Button asChild variant="outline" className="border-neutral-700 text-neutral-300 hover:bg-neutral-900/60 px-8 py-3 rounded-xl backdrop-blur-sm">
+                  <Link href="/start">{t('cta.buttons.learn')}</Link>
                 </Button>
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
+        <div id="grant-news" className="scroll-mt-24">
+          <FinalCTASimple />
+        </div>
       </div>
     </div>
   )

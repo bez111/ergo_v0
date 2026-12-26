@@ -1,9 +1,6 @@
 "use client"
 
-/* eslint-disable react/no-unescaped-entities */
-
 import { useEffect, useState } from "react"
-import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import {
@@ -67,16 +64,6 @@ function useStepProgress(totalSteps: number) {
   }
   const completed = done.filter(Boolean).length
   return { done, hydrated, toggle, reset, completed, total: totalSteps }
-}
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
 }
 
 // ── Code snippets ─────────────────────────────────────────────────────────────
@@ -158,7 +145,7 @@ function CodeBlock({ code, language, copiedLabel, copyLabel }: { code: string; l
   return (
     <div className="relative group min-w-0 max-w-full">
       <div className="flex min-w-0 items-center justify-between bg-black/60 border border-white/10 rounded-t-lg px-4 py-2">
-        <span className="text-xs text-gray-500 font-mono">{language}</span>
+        <span className="text-xs text-gray-400 font-mono">{language}</span>
         <button
           onClick={handleCopy}
           className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors"
@@ -176,7 +163,7 @@ function CodeBlock({ code, language, copiedLabel, copyLabel }: { code: string; l
           )}
         </button>
       </div>
-      <pre className="max-w-full bg-black/40 border border-t-0 border-white/10 rounded-b-lg p-4 text-sm font-mono text-gray-200 overflow-x-auto leading-relaxed">
+      <pre tabIndex={0} className="max-w-full bg-black/40 border border-t-0 border-white/10 rounded-b-lg p-4 text-sm font-mono text-gray-200 overflow-x-auto leading-relaxed">
         {code}
       </pre>
     </div>
@@ -217,61 +204,44 @@ export function QuickstartClient() {
           { name: t('breadcrumbBuild'), href: "/build/agent-payments" },
           { name: t('breadcrumbQuickstart'), href: "/build/quickstart" },
         ]}
-        className="mb-10 opacity-70"
+        className="mb-10"
       />
 
       {/* ── Hero ── */}
       <section className="container mx-auto px-4 pt-16 pb-12 max-w-4xl">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="visible"
-          className="text-center"
-        >
-          <motion.div variants={fadeUp} className="flex justify-center mb-6">
+        <div className="text-center">
+          <div className="flex justify-center mb-6">
             <span className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 text-orange-400 text-sm font-medium px-4 py-2 rounded-full">
               <Zap className="w-4 h-4" />
               {t('badge')}
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            variants={fadeUp}
-            className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight"
-          >
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
             {t('heroTitle1')}
             <br />
             <span className="text-orange-400">{t('heroTitle2')}</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={fadeUp}
-            className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8"
-          >
+          <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
             {t('heroDescription')}
-          </motion.p>
+          </p>
 
           {/* Quick install */}
-          <motion.div variants={fadeUp} className="max-w-xl mx-auto">
+          <div className="max-w-xl mx-auto">
             <div className="flex items-center justify-between bg-black/60 border border-white/10 rounded-t-lg px-4 py-2">
-              <span className="text-xs text-gray-500 font-mono">{tr("bash")}</span>
+              <span className="text-xs text-gray-400 font-mono">{tr("bash")}</span>
             </div>
-            <pre className="max-w-full overflow-x-auto bg-black/40 border border-t-0 border-white/10 rounded-b-lg px-4 py-3 text-sm font-mono text-orange-300 text-left">
+            <pre tabIndex={0} className="max-w-full overflow-x-auto bg-black/40 border border-t-0 border-white/10 rounded-b-lg px-4 py-3 text-sm font-mono text-orange-300 text-left">
               {STEP_1_CODE}
             </pre>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </section>
 
       {/* ── Skip-the-typing: clone the starter repo ── */}
       <section className="container mx-auto px-4 pt-4 pb-2 max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="rounded-2xl bg-gradient-to-br from-orange-500/8 via-black/80 to-black/80 border border-orange-500/25 p-6 md:p-7"
-        >
+        <div data-reveal className="rounded-2xl bg-gradient-to-br from-orange-500/8 via-black/80 to-black/80 border border-orange-500/25 p-6 md:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-4 max-w-2xl">
               <div className="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center shrink-0">
@@ -279,7 +249,7 @@ export function QuickstartClient() {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                  <h3 className="text-white font-bold text-base">{tr("donAposTWantToTypeCloneThe")}</h3>
+                  <h2 className="text-white font-bold text-base">{tr("donAposTWantToTypeCloneThe")}</h2>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-orange-400 bg-orange-500/10 border border-orange-500/30 rounded-full px-2 py-0.5">
                     {tr("10Examples")}
                   </span>
@@ -299,20 +269,14 @@ export function QuickstartClient() {
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
-          <pre className="mt-5 font-mono text-xs bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-orange-300 overflow-x-auto">{`git clone https://github.com/accord-protocol/accord-protocol
+          <pre tabIndex={0} className="mt-5 font-mono text-xs bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-orange-300 overflow-x-auto">{`git clone https://github.com/accord-protocol/accord-protocol
 cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</pre>
-        </motion.div>
+        </div>
       </section>
 
       {/* ── Prerequisites ── */}
       <section className="container mx-auto px-4 py-8 max-w-4xl">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="bg-white/5 border border-white/10 rounded-xl p-6"
-        >
+        <div data-reveal className="bg-white/5 border border-white/10 rounded-xl p-6">
           <h2 className="text-white font-semibold mb-4 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-orange-400" />
             {t('prerequisitesTitle')}
@@ -325,7 +289,7 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </section>
 
       {/* ── Progress tracker ── */}
@@ -375,26 +339,16 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
 
       {/* ── Steps ── */}
       <section className="container mx-auto px-4 py-12 max-w-4xl">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-10"
-        >
+        <div data-reveal className="space-y-10">
           {STEPS.map((step, i) => {
             const StepIcon = STEP_ICONS[i]
             const isDone = progress.hydrated && progress.done[i]
             return (
-              <motion.div
-                key={i}
-                variants={fadeUp}
-                className={`rounded-2xl border transition-colors p-5 md:p-6 ${
+              <div key={i} className={`rounded-2xl border transition-colors p-5 md:p-6 ${
                   isDone
                     ? "border-orange-500/40 bg-orange-500/[0.04]"
                     : "border-white/8 bg-white/[0.015]"
-                }`}
-              >
+                }`}>
                 <div className="flex items-center gap-4 mb-4">
                   <button
                     type="button"
@@ -410,13 +364,13 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
                   </button>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3 flex-wrap">
-                      <span className="text-orange-400/50 font-mono text-sm">{step.number}</span>
+                      <span className="text-orange-400/80 font-mono text-sm">{step.number}</span>
                       <h3
                         className={`font-bold text-lg ${isDone ? "text-orange-100 line-through decoration-orange-400/40" : "text-white"}`}
                       >
                         {t(step.titleKey)}
                       </h3>
-                      <span className="text-xs text-gray-500 bg-white/5 px-2 py-0.5 rounded-full">
+                      <span className="text-xs text-gray-400 bg-white/5 px-2 py-0.5 rounded-full">
                         ~{t(step.timeKey)}
                       </span>
                     </div>
@@ -439,21 +393,15 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
                   <CheckCircle className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
                   {t(step.noteKey)}
                 </p>
-              </motion.div>
+              </div>
             )
           })}
-        </motion.div>
+        </div>
       </section>
 
       {/* ── Explorer check ── */}
       <section className="container mx-auto px-4 py-8 max-w-4xl">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="bg-orange-500/10 border border-orange-500/30 rounded-xl p-6"
-        >
+        <div data-reveal className="bg-orange-500/10 border border-orange-500/30 rounded-xl p-6">
           <h2 className="text-white font-bold text-lg mb-3 flex items-center gap-2">
             <ExternalLink className="w-5 h-5 text-orange-400" />
             {t('explorerTitle')}
@@ -464,23 +412,18 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
           <code className="block max-w-full overflow-x-auto whitespace-normal break-all bg-black/40 rounded-lg px-4 py-3 text-sm font-mono text-orange-300">
             https://testnet.ergoplatform.com/transactions/&#123;TX_ID&#125;
           </code>
-        </motion.div>
+        </div>
       </section>
 
       {/* ── What's next ── */}
       <section className="container mx-auto px-4 py-12 max-w-4xl">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <motion.h2 variants={fadeUp} className="text-2xl font-bold text-white mb-6">
+        <div data-reveal>
+          <h2 className="text-2xl font-bold text-white mb-6">
             {t('whatsNextTitle')}
-          </motion.h2>
+          </h2>
           <div className="grid md:grid-cols-3 gap-4">
             {NEXT_CARDS.map((item, i) => (
-              <motion.div key={i} variants={fadeUp}>
+              <div key={i}>
                 <Link
                   href={item.href}
                   className="block bg-white/5 border border-white/10 hover:border-orange-500/30 rounded-xl p-5 transition-colors group"
@@ -493,10 +436,10 @@ cd accord-protocol/examples/01-basic-payment && npm install && npm run start`}</
                     {t('readMore')} <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </section>
 
       <FinalCTASimple

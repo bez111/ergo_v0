@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { createHubMetadata, getAlternates, getOgLocale } from "@/lib/seo/metadata"
+import { createHubMetadata } from "@/lib/seo/metadata"
 import { ArrowRight, Code2, Play, ReceiptText, ServerCog, TerminalSquare, WalletCards } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
@@ -8,9 +8,7 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const tr = await getTranslations({ locale, namespace: "developerTools.build" })
-  const metadata = createHubMetadata("/build", tr("buildOnErgo"), tr("metaDescription"))
-  const alternates = getAlternates("/build", locale)
-  return { ...metadata, alternates, openGraph: { ...metadata.openGraph, url: alternates.canonical, locale: getOgLocale(locale) } }
+  return createHubMetadata("/build", tr("buildOnErgo"), tr("metaDescription"), undefined, [], locale)
 }
 
 export default async function BuildIndexPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -57,7 +55,7 @@ export default async function BuildIndexPage({ params }: { params: Promise<{ loc
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <Breadcrumbs items={[{ name: tr("build"), href: "/build" }]} variant="hidden" />
 
         <section className="px-4 pb-16 pt-28">
@@ -83,7 +81,7 @@ export default async function BuildIndexPage({ params }: { params: Promise<{ loc
                   className="group flex min-h-[260px] flex-col rounded-2xl border border-white/10 bg-black/75 p-6 transition-colors hover:border-orange-500/45 hover:bg-orange-500/[0.035]"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-orange-500/25 bg-orange-500/10">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-orange-500/25 bg-orange-500/10">
                       <tool.icon className="h-5 w-5 text-orange-300" />
                     </div>
                     <ArrowRight className="h-5 w-5 text-neutral-500 transition-transform group-hover:translate-x-1 group-hover:text-orange-300" />
@@ -102,7 +100,7 @@ export default async function BuildIndexPage({ params }: { params: Promise<{ loc
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }

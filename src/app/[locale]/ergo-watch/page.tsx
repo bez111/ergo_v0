@@ -1,4 +1,4 @@
-import { DeveloperPanelMessages } from "@/components/i18n/developer-panel-messages"
+import { ClientMessages } from "@/components/i18n/client-messages"
 import type { Metadata } from "next"
 import {
   Activity,
@@ -113,7 +113,7 @@ function trendClass(stats: ErgoWatchSeriesStats) {
   if (stats.direction === "up") return "text-orange-300"
   if (stats.direction === "down") return "text-cyan-300"
   if (stats.direction === "flat") return "text-neutral-300"
-  return "text-neutral-500"
+  return "text-neutral-400"
 }
 
 function TrendIcon({ stats }: { stats: ErgoWatchSeriesStats }) {
@@ -134,7 +134,7 @@ function BarSeries({
   if (!points.length) {
     return (
       <div
-        className={`${heightClassName} flex items-center justify-center rounded-2xl border border-white/8 bg-white/[0.03] text-sm text-neutral-500`}
+        className={`${heightClassName} flex items-center justify-center rounded-2xl border border-white/8 bg-white/[0.03] text-sm text-neutral-400`}
       >
         Unavailable
       </div>
@@ -165,7 +165,7 @@ function BarSeries({
           )
         })}
       </div>
-      <div className="flex items-center justify-between gap-4 font-mono text-xs text-neutral-500">
+      <div className="flex items-center justify-between gap-4 font-mono text-xs text-neutral-400">
         <span>#{points[0]?.height}</span>
         <span className="text-orange-300">
           Latest: {latest ? formatSeriesValue(latest.value, mode) : "Unavailable"}
@@ -200,7 +200,7 @@ function SeriesStatsRow({
           key={item.label}
           className={`rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 ${item.trend ? trendClass(stats) : ""}`}
         >
-          <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+          <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
             {item.label}
           </p>
           <p className="flex items-center gap-2 font-mono text-sm text-white">
@@ -441,7 +441,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden pt-32 pb-12">
           <div className="absolute inset-0 bg-gradient-to-b from-orange-500/5 via-transparent to-transparent pointer-events-none" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -450,10 +450,10 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                 { name: "Ecosystem", href: "/ecosystem" },
                 { name: "Ergo Watch", href: "/ergo-watch" },
               ]}
-              className="mb-10 opacity-70"
+              className="mb-10"
             />
 
-            <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end">
               <div>
                 <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <BarChart3 className="h-3.5 w-3.5 text-orange-400" />
@@ -536,7 +536,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                         </div>
                         <div className="shrink-0 text-right">
                           <p className="font-mono text-sm text-orange-300">{item.value}</p>
-                          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                             {healthStatusLabel(item.status)}
                           </p>
                         </div>
@@ -572,7 +572,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                 <Card key={item.label} className="bg-black/80 border border-white/8 rounded-3xl">
                   <CardContent className="p-6">
                     <div className="mb-4 flex items-center justify-between gap-4">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
                         <item.icon className="h-5 w-5 text-orange-400" />
                       </div>
                       <span
@@ -581,7 +581,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                         {healthStatusLabel(item.status as ErgoWatchHealthStatus)}
                       </span>
                     </div>
-                    <p className="mb-2 font-mono text-xs uppercase tracking-wider text-neutral-500">
+                    <p className="mb-2 font-mono text-xs uppercase tracking-wider text-neutral-400">
                       {item.label}
                     </p>
                     <div className="mb-3 text-3xl font-extrabold text-white">{item.value}</div>
@@ -642,7 +642,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
 
         <section id="activity" className="scroll-mt-32 py-20 bg-neutral-950/40 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12 grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
+            <div className="mb-12 grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-end">
               <div>
                 <p className="mb-3 font-mono text-xs uppercase tracking-widest text-orange-400">
                   Runtime activity
@@ -702,7 +702,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                             <p className="font-mono text-sm text-white">{shortHash(transaction.id)}</p>
                             <ExternalLink className="h-3.5 w-3.5 text-orange-400" />
                           </div>
-                          <div className="grid gap-2 font-mono text-xs text-neutral-500 sm:grid-cols-4">
+                          <div className="grid gap-2 font-mono text-xs text-neutral-400 sm:grid-cols-4">
                             <span>{transaction.age}</span>
                             <span>{formatErgValue(transaction.valueErg, 4)}</span>
                             <span>
@@ -760,13 +760,13 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                           <div className="mb-2 flex items-center justify-between gap-3">
                             <div className="min-w-0">
                               <p className="truncate font-bold text-white">{asset.name}</p>
-                              <p className="truncate font-mono text-xs text-neutral-500">
+                              <p className="truncate font-mono text-xs text-neutral-400">
                                 {shortHash(asset.id)}
                               </p>
                             </div>
                             <ExternalLink className="h-3.5 w-3.5 shrink-0 text-orange-400" />
                           </div>
-                          <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                          <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                             <span>{asset.type}</span>
                             <span>Emission {formatNumber(asset.emissionAmount)}</span>
                             <span>Decimals {formatNumber(asset.decimals)}</span>
@@ -784,14 +784,14 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
             </div>
 
             <div className="mt-6">
-              <DeveloperPanelMessages locale={locale} panel="lookup"><ErgoWatchLookupPanel /></DeveloperPanelMessages>
+              <ClientMessages locale={locale} pick={["developerTools.lookup"]}><ErgoWatchLookupPanel /></ClientMessages>
             </div>
           </div>
         </section>
 
         <section id="mining" className="scroll-mt-32 py-20 bg-neutral-950/40 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
               <Card id="emission" className="scroll-mt-32 bg-black/80 border border-white/8 rounded-3xl">
                 <CardContent className="p-7 md:p-8">
                   <div className="mb-8 flex items-start justify-between gap-6">
@@ -803,7 +803,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                         Last {formatNumber(snapshot.sampleSize)} blocks by miner.
                       </h2>
                     </div>
-                    <div className="hidden h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10 sm:flex">
+                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10 sm:flex">
                       <Activity className="h-6 w-6 text-orange-400" />
                     </div>
                   </div>
@@ -815,7 +815,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                           <div className="mb-2 flex items-center justify-between gap-4">
                             <div className="min-w-0">
                               <p className="truncate font-bold text-white">{miner.label}</p>
-                              <p className="truncate font-mono text-xs text-neutral-500">
+                              <p className="truncate font-mono text-xs text-neutral-400">
                                 {miner.address ?? "Unknown address"}
                               </p>
                             </div>
@@ -823,7 +823,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                               <p className="font-mono text-sm text-orange-300">
                                 {formatPercent(miner.share)}
                               </p>
-                              <p className="font-mono text-xs text-neutral-500">
+                              <p className="font-mono text-xs text-neutral-400">
                                 {formatNumber(miner.blocks)} blocks
                               </p>
                             </div>
@@ -859,7 +859,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                   <div className="space-y-5">
                     <div>
                       <div className="mb-2 flex justify-between gap-4 font-mono text-xs uppercase tracking-wider">
-                        <span className="text-neutral-500">Circulating</span>
+                        <span className="text-neutral-400">Circulating</span>
                         <span className="text-orange-300">
                           {formatPercent(snapshot.emission.circulatingPercent)}
                         </span>
@@ -911,7 +911,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
 
         <section id="defi" className="scroll-mt-32 py-20 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12 grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
+            <div className="mb-12 grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-end">
               <div>
                 <p className="mb-3 font-mono text-xs uppercase tracking-widest text-orange-400">
                   DeFi / SigmaUSD
@@ -948,19 +948,19 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                     </div>
                   </div>
                   <div className="shrink-0 rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                       Snapshot time
                     </p>
                     <p className="mt-1 font-mono text-xs text-orange-300">
                       {formatSourceTime(snapshot.defi.sigmaUsd.updatedAt)}
                     </p>
                     {snapshot.defi.sigmaUsd.bankBox.height ? (
-                      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                         Bank box height #{formatNumber(snapshot.defi.sigmaUsd.bankBox.height)}
                       </p>
                     ) : null}
                     {snapshot.defi.sigmaUsd.oracleBox.height ? (
-                      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                         Oracle height #{formatNumber(snapshot.defi.sigmaUsd.oracleBox.height)}
                       </p>
                     ) : null}
@@ -984,7 +984,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                         </span>
                         <ExternalLink className="h-3.5 w-3.5 text-orange-400" />
                       </div>
-                      <p className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+                      <p className="font-mono text-xs uppercase tracking-wider text-neutral-400">
                         {item.title}
                       </p>
                       <p className="mt-2 text-2xl font-extrabold text-white">{item.value}</p>
@@ -1001,7 +1001,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                       key={item.label}
                       className="rounded-2xl border border-white/8 bg-white/[0.03] p-5"
                     >
-                      <p className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+                      <p className="font-mono text-xs uppercase tracking-wider text-neutral-400">
                         {item.label}
                       </p>
                       <p className="mt-2 text-2xl font-extrabold text-white">{item.value}</p>
@@ -1010,7 +1010,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                   ))}
                 </div>
 
-                <div className="mt-8 grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
+                <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
                   <div className="rounded-2xl border border-orange-500/20 bg-orange-500/10 p-5">
                     <p className="mb-2 font-mono text-xs uppercase tracking-widest text-orange-300">
                       Calculation policy
@@ -1040,7 +1040,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                       {sigmaUsdFormulaRows.map((item) => (
                         <div
                           key={item.label}
-                          className="grid gap-2 rounded-xl border border-white/8 bg-black/30 p-3 sm:grid-cols-[0.35fr_0.65fr] sm:items-center"
+                          className="grid gap-2 rounded-xl border border-white/8 bg-black/30 p-3 sm:grid-cols-[minmax(0,0.35fr)_minmax(0,0.65fr)] sm:items-center"
                         >
                           <p className="font-bold text-white">{item.label}</p>
                           <p className="overflow-x-auto font-mono text-xs text-neutral-400">
@@ -1058,7 +1058,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
 
         <section id="agent-economy" className="scroll-mt-32 py-20 bg-neutral-950/40 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-6 lg:grid-cols-[0.75fr_1.25fr]">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
               <Card className="bg-black/80 border border-white/8 rounded-3xl">
                 <CardContent className="p-7 md:p-8">
                   <div className="mb-7 flex items-start gap-4">
@@ -1077,7 +1077,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                   <p className="leading-relaxed text-neutral-400">{snapshot.agentEconomy.note}</p>
                   <div className="mt-7 grid gap-3 sm:grid-cols-2">
                     <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                         Prototype events
                       </p>
                       <p className="mt-1 font-mono text-sm text-orange-300">
@@ -1085,7 +1085,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
                       </p>
                     </div>
                     <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                         Latest event
                       </p>
                       <p className="mt-1 font-mono text-sm text-orange-300">
@@ -1149,7 +1149,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
         <section id="sources" className="scroll-mt-32 py-20 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Card className="bg-black/80 border border-white/8 rounded-3xl">
-              <CardContent className="grid gap-6 p-7 md:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+              <CardContent className="grid gap-6 p-7 md:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
                 <div>
                   <p className="mb-3 font-mono text-xs uppercase tracking-widest text-orange-400">
                     Source policy
@@ -1181,7 +1181,7 @@ export default async function ErgoWatchPage({ params }: { params: Promise<{ loca
             </Card>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }

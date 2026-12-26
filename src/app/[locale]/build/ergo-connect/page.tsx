@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import {
@@ -73,8 +74,8 @@ export async function generateMetadata({
       description:
         tr("walletPolicyErgoAuthErgoPayReceiptExpectationsAndSafe"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "wallet-boundary-spec",
@@ -143,7 +144,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 lg:px-8">
@@ -154,7 +155,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
                 { name: tr("build"), href: "/build" },
                 { name: "ErgoConnect", href: PATH },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -199,7 +200,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       {tr("currentPosture")}
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -258,7 +259,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
                 return (
                   <div key={step} className="rounded-lg border border-white/10 bg-black/75 p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
                         <Icon className="h-5 w-5 text-orange-300" />
                       </div>
                       <span className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
@@ -274,7 +275,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
         </section>
 
         <section className="border-y border-white/5 bg-black/55 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
             <div>
               <SectionHeader
                 eyebrow={tr("cAIPNamespace")}
@@ -335,7 +336,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
         </section>
 
         <section className="border-y border-white/5 bg-black/55 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div>
               <SectionHeader
                 eyebrow={tr("policyDemo")}
@@ -353,7 +354,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
               <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300">
                 {tr("examplePolicy")}
               </div>
-              <pre className="mt-4 overflow-x-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
+              <pre tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
                 {JSON.stringify(spec.example_policy, null, 2)}
               </pre>
             </div>
@@ -376,7 +377,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
             </div>
 
             <div className="mt-8 rounded-lg border border-white/10 bg-black/80 p-6">
-              <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+              <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300">
                     {tr("localPackageSkeleton")}
@@ -431,7 +432,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -459,7 +460,7 @@ function SectionHeader({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-sm text-neutral-100">{value}</div>
     </div>
   )
@@ -503,7 +504,7 @@ function LanguagePanel({
 function CodeLine({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid gap-2 border-b border-white/10 py-3 last:border-b-0 sm:grid-cols-[120px_minmax(0,1fr)]">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="break-all font-mono text-sm text-neutral-200">{value}</div>
     </div>
   )

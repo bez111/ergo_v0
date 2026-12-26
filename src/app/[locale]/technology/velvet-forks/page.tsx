@@ -1,21 +1,12 @@
-"use client"
+ 
 
-/* eslint-disable react/no-unescaped-entities */
-
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { SchemaOrg } from "@/components/seo/schema-org"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
-import { FadeIn } from "@/components/animations/fade-in"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { useTranslations } from "next-intl"
-import { 
-  GitBranch, Shield, Lock, CheckCircle, Layers, RefreshCw, Settings, Users, TrendingUp, ChevronDown, Terminal
-} from "lucide-react"
+import { GitBranch,Shield,Lock,CheckCircle,Layers,RefreshCw,Settings,Users,TrendingUp,Terminal } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { useState } from "react"
-import { RelatedTechnologies, WhatsNextCTA, RelatedBlogPostsForTechnology } from "@/components/technology"
+import { FaqList } from "@/components/faq-list"
 
 // Feature icons mapping
 const featureIcons = [RefreshCw, TrendingUp, Settings, Users, Shield, CheckCircle] as const
@@ -24,7 +15,7 @@ const howItWorksIcons = [GitBranch, Users, CheckCircle, TrendingUp] as const
 
 export default function VelvetForksPage() {
   const t = useTranslations("technologyPages.velvetForks")
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
+
 
   // Build data arrays from translations
   const features = Array.from({ length: 6 }, (_, i) => ({
@@ -58,33 +49,6 @@ export default function VelvetForksPage() {
 
   return (
     <>
-      <SchemaOrg
-        type="TechArticle"
-        data={{
-          "@type": "TechArticle",
-          headline: t("title"),
-          description: t("description"),
-          keywords: "velvet forks, protocol upgrades, backward compatibility, blockchain evolution",
-          datePublished: "2023-11-10",
-          dateModified: "2025-08-10",
-          image: "https://www.ergoblockchain.org/og/technology/velvet-forks.jpg",
-          author: {
-            "@type": "Organization",
-            name: "Ergo Platform",
-            url: "https://ergoplatform.org",
-          },
-          publisher: {
-            "@type": "Organization",
-            name: "Ergo Platform",
-            url: "https://www.ergoblockchain.org",
-            logo: {
-              "@type": "ImageObject",
-              url: "https://www.ergoblockchain.org/favicon.ico"
-            }
-          },
-        }}
-      />
-
       <BackgroundWrapper>
         <div className="sr-only">
           <Breadcrumbs
@@ -96,7 +60,7 @@ export default function VelvetForksPage() {
           />
         </div>
 
-        <FadeIn>
+        <div>
           <section className="pt-28 md:pt-32 pb-12 md:pb-16 px-4">
             <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -110,46 +74,39 @@ export default function VelvetForksPage() {
                   {t("description")}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Link href="/technology/velvet-forks">
-                    <Button className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl">
+                  <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl"><Link href="/docs/miners/governance/forking/velvet-forks">
                       {t("buttons.readDocumentation")}
-                    </Button>
-                  </Link>
-                  <Link href="/technology">
-                    <Button
-                      variant="outline"
-                      className="border-neutral-700 text-neutral-300 hover:bg-orange-500/10 hover:border-orange-500/50 hover:text-orange-400 px-8 py-3 rounded-xl"
-                    >
+                    </Link></Button>
+                  <Button asChild variant="outline" className="border-neutral-700 text-neutral-300 hover:bg-orange-500/10 hover:border-orange-500/50 hover:text-orange-400 px-8 py-3 rounded-xl"><Link href="/technology">
                       {t("buttons.exploreOther")}
-                    </Button>
-                  </Link>
+                    </Link></Button>
                 </div>
               </div>
-              <motion.div className="relative z-10" whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
+              <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                 <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                   <div className="mb-8">
-                    <h3 className="text-2xl font-bold text-white">{t("quickStart.title")}</h3>
+                    <h2 className="text-2xl font-bold text-white">{t("quickStart.title")}</h2>
                   </div>
                   <div className="space-y-4">
                     {quickStartSteps.map((item) => (
                       <div key={item.number} className="flex items-center gap-4 p-4 rounded-2xl bg-black/60 border border-white/20 hover:bg-black/70 hover:border-orange-400/40 transition-all duration-300">
-                        <div className="w-8 h-8 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 font-bold text-sm">
+                        <div className="w-8 h-8 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center text-orange-400 font-bold text-sm">
                           {item.number}
                         </div>
                         <div className="flex-1">
-                          <h4 className="font-semibold text-white text-lg">{item.title}</h4>
+                          <h3 className="font-semibold text-white text-lg">{item.title}</h3>
                           <p className="text-sm text-neutral-400">{item.description}</p>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.2}>
+        <div>
           <section className="py-16 px-4">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
@@ -176,9 +133,9 @@ export default function VelvetForksPage() {
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.4}>
+        <div>
           <section className="py-16 px-4 bg-neutral-900/20">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
@@ -196,7 +153,7 @@ export default function VelvetForksPage() {
                     <div className="absolute -top-3 -left-3 w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-black font-bold text-sm">
                       {index + 1}
                     </div>
-                    <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mb-4 mt-2">
+                    <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center mb-4 mt-2">
                       <step.icon className="w-6 h-6 text-orange-400" />
                     </div>
                     <h3 className="text-xl font-semibold mb-4 text-white">{step.title}</h3>
@@ -206,9 +163,9 @@ export default function VelvetForksPage() {
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.6}>
+        <div>
           <section className="py-16 px-4">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
@@ -230,11 +187,11 @@ export default function VelvetForksPage() {
                       <ul className="space-y-1">
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <CheckCircle className="w-4 h-4 text-green-400" />
-                          Complete protocol redesign possible
+                          {t("comparison.hardFork.pros.0")}
                         </li>
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <CheckCircle className="w-4 h-4 text-green-400" />
-                          Can fix fundamental issues
+                          {t("comparison.hardFork.pros.1")}
                         </li>
                       </ul>
                     </div>
@@ -243,11 +200,11 @@ export default function VelvetForksPage() {
                       <ul className="space-y-1">
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <Shield className="w-4 h-4 text-red-400" />
-                          Risk of network split
+                          {t("comparison.hardFork.cons.0")}
                         </li>
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <Shield className="w-4 h-4 text-red-400" />
-                          Requires coordinated upgrade
+                          {t("comparison.hardFork.cons.1")}
                         </li>
                       </ul>
                     </div>
@@ -263,11 +220,11 @@ export default function VelvetForksPage() {
                       <ul className="space-y-1">
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <CheckCircle className="w-4 h-4 text-green-400" />
-                          Maintains backward compatibility
+                          {t("comparison.softFork.pros.0")}
                         </li>
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <CheckCircle className="w-4 h-4 text-green-400" />
-                          No forced upgrades required
+                          {t("comparison.softFork.pros.1")}
                         </li>
                       </ul>
                     </div>
@@ -276,11 +233,11 @@ export default function VelvetForksPage() {
                       <ul className="space-y-1">
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <Shield className="w-4 h-4 text-red-400" />
-                          Limited to rule tightening
+                          {t("comparison.softFork.cons.0")}
                         </li>
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <Shield className="w-4 h-4 text-red-400" />
-                          Cannot add new features easily
+                          {t("comparison.softFork.cons.1")}
                         </li>
                       </ul>
                     </div>
@@ -296,15 +253,15 @@ export default function VelvetForksPage() {
                       <ul className="space-y-1">
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <CheckCircle className="w-4 h-4 text-green-400" />
-                          No breaking changes ever
+                          {t("comparison.velvetFork.pros.0")}
                         </li>
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <CheckCircle className="w-4 h-4 text-green-400" />
-                          Gradual feature adoption
+                          {t("comparison.velvetFork.pros.1")}
                         </li>
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <CheckCircle className="w-4 h-4 text-green-400" />
-                          Preserves ecosystem stability
+                          {t("comparison.velvetFork.pros.2")}
                         </li>
                       </ul>
                     </div>
@@ -313,11 +270,11 @@ export default function VelvetForksPage() {
                       <ul className="space-y-1">
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-yellow-400" />
-                          Slower feature rollout
+                          {t("comparison.velvetFork.tradeoffs.0")}
                         </li>
                         <li className="text-neutral-300 text-sm flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-yellow-400" />
-                          Requires careful design
+                          {t("comparison.velvetFork.tradeoffs.1")}
                         </li>
                       </ul>
                     </div>
@@ -326,9 +283,9 @@ export default function VelvetForksPage() {
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.8}>
+        <div>
           <section className="py-16 px-4 bg-neutral-900/20">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
@@ -355,9 +312,9 @@ export default function VelvetForksPage() {
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={1.0}>
+        <div>
           <section className="py-16 px-4">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-16">
@@ -370,52 +327,12 @@ export default function VelvetForksPage() {
               </div>
               
               <div className="space-y-4">
-                {faqs.map((faq, index) => (
-                  <div key={index}>
-                    <Collapsible
-                      open={openFAQ === index}
-                      onOpenChange={() => setOpenFAQ(openFAQ === index ? null : index)}
-                    >
-                      <div className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm">
-                        <CollapsibleTrigger asChild>
-                          <div className="cursor-pointer hover:bg-neutral-800/30 transition-colors p-8">
-                            <div className="flex items-center justify-between">
-                              <h3 className="text-white text-left font-semibold">{faq.question}</h3>
-                              <ChevronDown 
-                                className={`w-5 h-5 text-neutral-400 transition-transform ${
-                                  openFAQ === index ? 'rotate-180' : ''
-                                }`} 
-                              />
-                            </div>
-                          </div>
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          <div className="px-8 pb-8">
-                            <p className="text-neutral-300 leading-relaxed">
-                              {faq.answer}
-                            </p>
-                          </div>
-                        </CollapsibleContent>
-                      </div>
-                    </Collapsible>
-                  </div>
-                ))}
+                <FaqList items={faqs} />
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        {/* Related Technologies - Data-driven */}
-        <RelatedTechnologies 
-          currentSlug="velvet-forks"
-          title={t("relatedTitle")}
-        />
-
-        {/* Related Blog Articles - lightweight */}
-        <RelatedBlogPostsForTechnology currentSlug="velvet-forks" />
-
-        {/* What's Next - CTA Section */}
-        <WhatsNextCTA currentSlug="velvet-forks" />
       </BackgroundWrapper>
     </>
   )

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import IntroductionClient from "./IntroductionClient"
-import { createBreadcrumbSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -11,7 +11,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     alternates: getAlternates('/start/introduction', locale),
     openGraph: {
       title: t('ogTitle'),
@@ -53,10 +52,6 @@ export default function IntroductionPage() {
       proficiencyLevel: "Beginner",
     }),
     learningResourceSchema,
-    createBreadcrumbSchema([
-      { name: "Start", href: "/start" },
-      { name: "Introduction", href: "/start/introduction" },
-    ]),
   ]
   
   return (

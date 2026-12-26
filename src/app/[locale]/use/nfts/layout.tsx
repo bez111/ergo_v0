@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { createTechArticleSchema, createFAQSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 // Layout with Schemas
-export default function NFTsLayout({ children }: { children: React.ReactNode }) {
+export default function NFTsLayout({ children }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const schemas = [
     createTechArticleSchema(`/use/${SEO.slug}`, {
       headline: "NFTs on Ergo: Native Digital Assets",
@@ -51,16 +50,6 @@ export default function NFTsLayout({ children }: { children: React.ReactNode }) 
         { name: "Native tokens" },
       ],
     }),
-    createFAQSchema([
-      {
-        question: "How do I mint NFTs on Ergo?",
-        answer: "Mint NFTs using platforms like SkyHarbor or Ergo Auction House. Connect your wallet, upload media, set metadata, and pay a small ERG fee."
-      },
-      {
-        question: "Why are Ergo NFTs different?",
-        answer: "Ergo NFTs are native tokens, not smart contract records. This means lower fees, better security, and true ownership without contract dependencies."
-      }
-    ]),
   ]
 
   return (

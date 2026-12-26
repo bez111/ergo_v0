@@ -2,18 +2,20 @@ import { AnalyticsPreference } from "@/components/analytics/consent"
 import type { Metadata } from "next"
 import { getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { siteConfig } from "@/config/site-config"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo/share-image"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: "Privacy Policy | Ergo Platform",
+    title: "Privacy Policy",
     description: "How ergoblockchain.org collects, uses, and protects information. Cookies, analytics, third-party services, and your rights.",
     alternates: getAlternates("/legal/privacy", locale),
     openGraph: {
       type: "article",
       url: getCanonicalUrl("/legal/privacy", locale),
       siteName: "Ergo Platform",
-      title: "Privacy Policy | Ergo Platform",
+      title: "Privacy Policy",
+      images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
     },
     robots: { index: true, follow: true },
   }
@@ -24,7 +26,7 @@ const CONTACT_EMAIL = "privacy@ergoplatform.org"
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
         <header className="mb-10">
           <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">Legal</p>
@@ -95,6 +97,6 @@ export default function PrivacyPage() {
           </section>
         </div>
       </article>
-    </main>
+    </div>
   )
 }

@@ -23,7 +23,7 @@ function statusClass(status: AgentDemo["status"]) {
 export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden pt-32 pb-14">
           <div className="absolute inset-0 bg-gradient-to-b from-orange-500/5 via-transparent to-transparent pointer-events-none" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -32,7 +32,7 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
                 { name: "Demos", href: "/demos" },
                 { name: demo.title, href: `/demos/${demo.slug}` },
               ]}
-              className="mb-10 opacity-70"
+              className="mb-10"
             />
 
             <Link
@@ -43,7 +43,7 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
               Back to demos
             </Link>
 
-            <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end">
               <div>
                 <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <Bot className="h-3.5 w-3.5 text-orange-400" />
@@ -108,11 +108,11 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
         </section>
 
         <section className="border-t border-white/5 py-20">
-          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:px-8">
             <Card className="rounded-3xl border border-white/8 bg-black/80">
               <CardContent className="p-7 md:p-8">
                 <div className="mb-8 flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
                     <GitBranch className="h-5 w-5 text-orange-400" />
                   </div>
                   <div>
@@ -138,7 +138,7 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
             <Card className="rounded-3xl border border-white/8 bg-black/80">
               <CardContent className="p-7 md:p-8">
                 <div className="mb-8 flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
                     <FileText className="h-5 w-5 text-orange-400" />
                   </div>
                   <div>
@@ -168,7 +168,7 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
             <Card className="rounded-3xl border border-white/8 bg-black/80">
               <CardContent className="p-7 md:p-8">
                 <div className="mb-7 flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
                     <Terminal className="h-5 w-5 text-orange-400" />
                   </div>
                   <h2 className="text-2xl font-extrabold text-white">Run modes</h2>
@@ -193,7 +193,7 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
             <Card className="rounded-3xl border border-white/8 bg-black/80">
               <CardContent className="p-7 md:p-8">
                 <div className="mb-7 flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
                     <ShieldCheck className="h-5 w-5 text-orange-400" />
                   </div>
                   <h2 className="text-2xl font-extrabold text-white">Safety rules</h2>
@@ -214,10 +214,10 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
         <section className="border-t border-white/5 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Card className="rounded-3xl border border-white/8 bg-black/80">
-              <CardContent className="grid gap-6 p-7 md:p-8 lg:grid-cols-[0.95fr_1.05fr]">
+              <CardContent className="grid gap-6 p-7 md:p-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
                 <div>
                   <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
                       <Terminal className="h-5 w-5 text-orange-400" />
                     </div>
                     <div>
@@ -242,7 +242,7 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
 
                 <div>
                   <div className="mb-4 flex items-center justify-between gap-4">
-                    <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+                    <p className="font-mono text-xs uppercase tracking-widest text-neutral-400">
                       API preview
                     </p>
                     <a
@@ -255,10 +255,10 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
-                  <pre className="overflow-x-auto rounded-2xl border border-white/8 bg-neutral-950 p-5 font-mono text-sm leading-relaxed text-neutral-300">
+                  <pre tabIndex={0} className="overflow-x-auto rounded-2xl border border-white/8 bg-neutral-950 p-5 font-mono text-sm leading-relaxed text-neutral-300">
                     <code>{`curl https://www.ergoblockchain.org${demo.apiPreviewHref}`}</code>
                   </pre>
-                  <p className="mt-4 text-sm leading-relaxed text-neutral-500">
+                  <p className="mt-4 text-sm leading-relaxed text-neutral-400">
                     This endpoint is prototype telemetry. It is intentionally separate from live
                     usage counters until demos emit signed receipts.
                   </p>
@@ -283,14 +283,14 @@ export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
                     No mainnet
                   </span>
                 </div>
-                <pre className="overflow-x-auto rounded-2xl border border-white/8 bg-neutral-950 p-5 font-mono text-sm leading-relaxed text-neutral-300">
+                <pre tabIndex={0} className="overflow-x-auto rounded-2xl border border-white/8 bg-neutral-950 p-5 font-mono text-sm leading-relaxed text-neutral-300">
                   <code>{demo.sample}</code>
                 </pre>
               </CardContent>
             </Card>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }

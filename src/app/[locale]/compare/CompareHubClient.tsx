@@ -1,80 +1,35 @@
-"use client";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { comparisons } from "@/data/comparisons";
-import { infographics, filterInfographics } from "@/data/infographics";
+import type { ComparisonData } from "@/data/comparisons";
+import type { InfographicMeta } from "@/types/infographic";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
-import { PageTransition } from "@/components/animations/page-transition";
 import { FinalCTASimple } from "@/components/home/final-cta-simple";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Scale, Shield, Zap, Eye, Users, TrendingUp } from "lucide-react";
+import { ArrowRight,Scale,Shield,Eye } from "lucide-react";
 
-const iconMap: Record<string, React.ElementType> = {
-  Shield,
-  Scale,
-  Zap,
-  Eye,
-  Users,
-  TrendingUp,
-};
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
-
-export function CompareHubClient() {
+export function CompareHubClient({ comparisons, infographics }: { comparisons: ComparisonData[]; infographics: InfographicMeta[] }) {
   const t = useTranslations("compare.hub");
-  const comparisonInfographics = filterInfographics(infographics, {
-    category: "comparisons-matrices",
-    sort: "popular",
-  }).slice(0, 6);
+  const tInfographics = useTranslations("infographicsPage.grid");
 
   return (
     <BackgroundWrapper>
       <div className="container mx-auto px-4 py-16">
-        <PageTransition>
+        <div>
           <div className="max-w-6xl mx-auto">
             {/* Hero Section */}
-            <motion.section
-              className="text-center mb-16"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              <motion.div variants={itemVariants}>
+            <section className="text-center mb-16">
+              <div>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                   {t("title")}
                 </h1>
                 <p className="text-xl text-neutral-300 max-w-3xl mx-auto mb-8">
                   {t("subtitle")}
                 </p>
-              </motion.div>
+              </div>
 
               {/* Quick Stats */}
-              <motion.div
-                variants={itemVariants}
-                className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12"
-              >
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12">
                 <div className="bg-black/60 border border-white/10 rounded-xl p-4 hover:border-orange-400/40 transition-colors">
                   <div className="text-2xl font-bold text-orange-400">PoW</div>
                   <div className="text-sm text-neutral-400">{t("quickStats.consensus")}</div>
@@ -91,17 +46,12 @@ export function CompareHubClient() {
                   <div className="text-2xl font-bold text-orange-400">Sigma</div>
                   <div className="text-sm text-neutral-400">{t("quickStats.privacy")}</div>
                 </div>
-              </motion.div>
-            </motion.section>
+              </div>
+            </section>
 
             {/* Comparison Cards Grid */}
-            <motion.section
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <motion.div variants={itemVariants} className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+            <section data-reveal>
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-white">
                   {t("chooseComparison")}
                 </h2>
@@ -112,11 +62,11 @@ export function CompareHubClient() {
                   {t("seeFullComparisonTable")}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-              </motion.div>
+              </div>
 
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label={t("aria.comparisonsList")}>
                 {comparisons.map((comparison) => (
-                  <motion.div key={comparison.slug} variants={itemVariants} className="h-full" role="listitem">
+                  <div key={comparison.slug} role="listitem" className="h-full">
                     <Link
                       href={`/compare/ergo-vs-${comparison.slug}`}
                       className="block group h-full"
@@ -130,7 +80,7 @@ export function CompareHubClient() {
                         <div className="flex items-center justify-between mb-4">
                           <div className="flex items-center gap-3">
                             <div
-                              className="w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold"
+                              className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-lg font-bold"
                               style={{
                                 backgroundColor: `${comparison.color}20`,
                                 color: comparison.color,
@@ -165,77 +115,53 @@ export function CompareHubClient() {
                         </div>
                       </div>
                     </Link>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
-            </motion.section>
+            </section>
 
             {/* Why Compare Section */}
-            <motion.section
-              className="mt-20"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <motion.div variants={itemVariants} className="text-center mb-12">
+            <section data-reveal className="mt-20">
+              <div className="text-center mb-12">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
                   {t("whyMatters")}
                 </h2>
                 <p className="text-neutral-400 max-w-2xl mx-auto">
                   {t("whyMattersSubtitle")}
                 </p>
-              </motion.div>
+              </div>
 
               <div className="grid md:grid-cols-3 gap-6">
-                <motion.div
-                  variants={itemVariants}
-                  className="bg-black/60 border border-white/10 rounded-xl p-6 hover:border-orange-400/40 transition-colors"
-                >
+                <div className="bg-black/60 border border-white/10 rounded-xl p-6 hover:border-orange-400/40 transition-colors">
                   <Shield className="w-10 h-10 text-orange-400 mb-4" />
                   <h3 className="text-lg font-bold text-white mb-2">{t("securityFirst")}</h3>
                   <p className="text-neutral-400 text-sm">
                     {t("securityFirstDesc")}
                   </p>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  variants={itemVariants}
-                  className="bg-black/60 border border-white/10 rounded-xl p-6 hover:border-orange-400/40 transition-colors"
-                >
+                <div className="bg-black/60 border border-white/10 rounded-xl p-6 hover:border-orange-400/40 transition-colors">
                   <Scale className="w-10 h-10 text-orange-400 mb-4" />
                   <h3 className="text-lg font-bold text-white mb-2">{t("fairLaunch")}</h3>
                   <p className="text-neutral-400 text-sm">
                     {t("fairLaunchDesc")}
                   </p>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  variants={itemVariants}
-                  className="bg-black/60 border border-white/10 rounded-xl p-6 hover:border-orange-400/40 transition-colors"
-                >
+                <div className="bg-black/60 border border-white/10 rounded-xl p-6 hover:border-orange-400/40 transition-colors">
                   <Eye className="w-10 h-10 text-orange-400 mb-4" />
                   <h3 className="text-lg font-bold text-white mb-2">{t("programmablePrivacy")}</h3>
                   <p className="text-neutral-400 text-sm">
                     {t("programmablePrivacyDesc")}
                   </p>
-                </motion.div>
+                </div>
               </div>
-            </motion.section>
+            </section>
 
             {/* Visual Comparisons & Matrices */}
-            {comparisonInfographics.length > 0 && (
-              <motion.section
-                className="mt-20"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-              >
-                <motion.div
-                  variants={itemVariants}
-                  className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8"
-                >
+            {infographics.length > 0 && (
+              <section data-reveal className="mt-20">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
                   <div>
                     <h2 className="text-2xl md:text-3xl font-bold text-white">
                       {t("visualSection.title")}
@@ -251,20 +177,15 @@ export function CompareHubClient() {
                     {t("visualSection.viewAll")}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
-                </motion.div>
+                </div>
 
                 <div
                   className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
                   role="list"
                   aria-label={t("aria.visualComparisonsList")}
                 >
-                  {comparisonInfographics.map((info, index) => (
-                    <motion.div
-                      key={info.slug}
-                      variants={itemVariants}
-                      role="listitem"
-                      className="h-full"
-                    >
+                  {infographics.map((info) => (
+                    <div key={info.slug} role="listitem" className="h-full">
                       <Link
                         href={`/infographics/${info.slug}`}
                         className="block group h-full"
@@ -295,35 +216,26 @@ export function CompareHubClient() {
                             {info.shortDescription}
                           </p>
 
-                          <div className="mt-auto flex items-center justify-between text-xs text-neutral-500">
+                          <div className="mt-auto flex items-center justify-between text-xs text-neutral-400">
                             <span className="truncate max-w-[60%]">
                               {info.tags.slice(0, 2).join(" • ")}
                             </span>
                             <span className="inline-flex items-center gap-1 text-orange-400">
-                              <span>Open infographic</span>
+                              <span>{tInfographics("viewInfographic")}</span>
                               <ArrowRight className="w-3 h-3" />
                             </span>
                           </div>
                         </div>
                       </Link>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
-              </motion.section>
+              </section>
             )}
 
             {/* CTA Section */}
-            <motion.section
-              className="mt-20 text-center"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <motion.div
-                variants={itemVariants}
-                className="bg-black border border-white/10 rounded-2xl p-8"
-              >
+            <section data-reveal className="mt-20 text-center">
+              <div className="bg-black border border-white/10 rounded-2xl p-8">
                 <h2 className="text-2xl font-bold text-white mb-4">
                   {t("readyToBuild")}
                 </h2>
@@ -345,10 +257,10 @@ export function CompareHubClient() {
                     {t("exploreEcosystem")}
                   </Link>
                 </div>
-              </motion.div>
-            </motion.section>
+              </div>
+            </section>
           </div>
-        </PageTransition>
+        </div>
       </div>
 
       <FinalCTASimple />

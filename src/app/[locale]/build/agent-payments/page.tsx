@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server"
+import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import { getCanonicalUrl, getAlternates, getOgLocale } from "@/lib/seo"
 import { AgentPaymentsClient } from "./AgentPaymentsClient"
@@ -83,8 +84,8 @@ export async function generateMetadata({
       description:
         tr("reserveNoteTrackerAcceptancePredicateTheReferenceArchitecture"),
       images: [`${BASE_URL}/og/agent-payments.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "technical-reference-autonomous-work-clearing-agent-payments",

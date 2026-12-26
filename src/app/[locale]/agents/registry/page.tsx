@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { useTranslations } from "next-intl"
+import { siteConfig } from "@/config/site-config"
 import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -57,8 +57,8 @@ export async function generateMetadata({
       description:
         tr("capabilitiesAcceptedPaymentRailsPredicatesReceiptSchemasAnd"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     other: {
       "ai-content-type": "agent-service-registry",
@@ -114,7 +114,7 @@ export default async function AgentServiceRegistryPage({ params }: { params: Pro
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <JsonLd data={registryJsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
@@ -125,7 +125,7 @@ export default async function AgentServiceRegistryPage({ params }: { params: Pro
                 { name: tr("agents"), href: "/agents" },
                 { name: tr("registry"), href: "/agents/registry" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -184,7 +184,7 @@ export default async function AgentServiceRegistryPage({ params }: { params: Pro
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       {tr("registryPosture")}
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -231,7 +231,7 @@ export default async function AgentServiceRegistryPage({ params }: { params: Pro
             />
             <div className="mt-8 grid gap-5 lg:grid-cols-2">
               {registry.services.map((service) => (
-                <ServiceCard key={service.id} service={service} />
+                <ServiceCard key={service.id} service={service} tr={tr} />
               ))}
             </div>
           </div>
@@ -262,13 +262,14 @@ export default async function AgentServiceRegistryPage({ params }: { params: Pro
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
 
-function ServiceCard({ service }: { service: AgentService }) {
-  const tr = useTranslations("developerTools.registry")
+type RegistryTranslator = Awaited<ReturnType<typeof getTranslations<"developerTools.registry">>>
+
+function ServiceCard({ service, tr }: { service: AgentService; tr: RegistryTranslator }) {
   return (
     <div className="rounded-lg border border-white/10 bg-black/80 p-5">
       <div className="flex items-start justify-between gap-4">
@@ -318,7 +319,7 @@ function ServiceCard({ service }: { service: AgentService }) {
             >
               <ExternalLink className="h-3.5 w-3.5 shrink-0 text-orange-300" />
               <span className="shrink-0 capitalize">{label.replace(/_/g, " ")}</span>
-              <span className="min-w-0 truncate font-mono text-neutral-500">{shortUrl(href)}</span>
+              <span className="min-w-0 truncate font-mono text-neutral-400">{shortUrl(href)}</span>
             </RegistryLink>
           )
         })}
@@ -376,7 +377,7 @@ function PolicyCard({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 font-mono text-sm text-orange-100">{value}</div>
     </div>
   )
@@ -385,7 +386,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 function MiniPanel({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-2 break-words text-sm leading-relaxed text-neutral-300">{value}</div>
     </div>
   )
