@@ -22,6 +22,21 @@ const siteCsp = [
   "form-action 'self'",
 ].join('; ');
 
+type Redirect = Awaited<ReturnType<NonNullable<NextConfig['redirects']>>>[number];
+
+// Languages with a prefix in the address, the same as in src/i18n/routing.ts.
+const prefixed = 'de|fr|es|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr';
+
+/** An old address with a language prefix leads to the same language. Documentation exists in English only. */
+const inEveryLanguage = (rules: Redirect[]): Redirect[] => rules.flatMap((rule) => [
+  rule,
+  {
+    ...rule,
+    source: `/:locale(${prefixed})${rule.source}`,
+    destination: /^\/docs(?:\/|$)/.test(rule.destination) ? rule.destination : `/:locale${rule.destination}`,
+  } as Redirect,
+]);
+
 const agentsHost = 'agents.ergoblockchain.org';
 const agentsHostRoutes = [
   ['/', '/agent-economy/live'],
@@ -68,7 +83,10 @@ const nextConfig: NextConfig = {
   // Экспериментальные оптимизации
   experimental: {
     globalNotFound: true,
-    optimizePackageImports: ['lucide-react', 'framer-motion', '@radix-ui/react-*', 'react-icons'],
+    // English addresses have no language prefix. After a translated home page (/ru) the router would guess
+    // that /docs is the home page of a language called "docs" and repeat the failed prefetch without end.
+    optimisticRouting: false,
+    optimizePackageImports: ['lucide-react', 'react-icons'],
     webpackBuildWorker: false,
     optimizeCss: false,
   },
@@ -158,7 +176,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+            value: 'camera=(), microphone=(), geolocation=()',
           },
           {
             key: 'Content-Security-Policy',
@@ -194,16 +212,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/static/(.*)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=86400, immutable',
-          },
-        ],
-      },
-      {
-        source: '/(.*\\.(?:jpg|jpeg|gif|png|svg|ico|webp|avif))',
+        // Hashed files under /_next/static keep the one-year lifetime that Next.js gives them.
+        source: '/((?!_next/static/).*\\.(?:jpg|jpeg|gif|png|svg|ico|webp|avif))',
         headers: [
           {
             key: 'Cache-Control',
@@ -212,11 +222,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/(.*\\.(?:js|css|woff|woff2|ttf|eot))',
+        source: '/((?!_next/static/).*\\.(?:js|css|woff|woff2|ttf|eot))',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=86400, immutable',
+            value: 'public, max-age=86400, stale-while-revalidate=86400',
           },
         ],
       },
@@ -252,8 +262,8 @@ const nextConfig: NextConfig = {
     };
   },
 
-  // Webpack оптимизации
-  webpack: (config, { dev, isServer }) => {
+  // The playground loads a WebAssembly compiler. Splitting into chunks is left to Next.js.
+  webpack: (config) => {
     config.experiments = {
       ...config.experiments,
       asyncWebAssembly: true,
@@ -265,60 +275,6 @@ const nextConfig: NextConfig = {
         asyncFunction: true,
       },
     };
-
-    // Оптимизация для продакшена
-    if (!dev && !isServer) {
-      config.optimization = {
-        ...config.optimization,
-        splitChunks: {
-          chunks: 'all',
-          minSize: 10000, // Уменьшаем для более агрессивного splitting
-          maxSize: 200000, // Уменьшаем максимальный размер chunk
-          cacheGroups: {
-            framework: {
-              chunks: 'all',
-              name: 'framework',
-              test: /(?<!node_modules.*)[\\/]node_modules[\\/](react|react-dom|scheduler|prop-types|use-subscription)[\\/]/,
-              priority: 40,
-              enforce: true,
-              reuseExistingChunk: true,
-            },
-            lib: {
-              test: /[\\/]node_modules[\\/]/,
-              name(module: { context?: string }) {
-                const packageName =
-                  module.context?.match(/[\\/]node_modules[\\/](.*?)([\\/]|$)/)?.[1] || 'unknown';
-                return `npm.${packageName.replace('@', '')}`;
-              },
-              priority: 30,
-              chunks: 'all',
-              reuseExistingChunk: true,
-            },
-            commons: {
-              name: 'commons',
-              minChunks: 2,
-              priority: 20,
-              chunks: 'async',
-              reuseExistingChunk: true,
-            },
-            default: {
-              minChunks: 2,
-              priority: -20,
-              reuseExistingChunk: true,
-            },
-          },
-        },
-        minimize: true, // Минификация
-      };
-    }
-
-    // В dev отключаем часть оптимизаций
-    if (dev && !isServer) {
-      config.optimization = {
-        ...config.optimization,
-        minimize: false,
-      };
-    }
 
     return config;
   },
@@ -353,256 +309,204 @@ const nextConfig: NextConfig = {
           permanent: true,
         },
       ] : []),
-      {
-        source: '/use/use-cases/algorithmic-stablecoins',
-        destination: '/use/stablecoins',
-        permanent: true,
-      },
-      {
-        source: '/use/use-cases/privacy',
-        destination: '/use/privacy',
-        permanent: true,
-      },
-      {
-        source: '/use/use-cases/privacy-confidentiality',
-        destination: '/use/privacy',
-        permanent: true,
-      },
-      {
-        source: '/use/use-cases/cross-chain-bridges',
-        destination: '/use/bridges',
-        permanent: true,
-      },
-      {
-        source: '/use/use-cases/daos-alternative-economies',
-        destination: '/use/daos',
-        permanent: true,
-      },
-      {
-        source: '/use/use-cases/nfts-digital-assets',
-        destination: '/use/nfts',
-        permanent: true,
-      },
-      {
-        source: '/use/use-cases/oracles-data-feeds',
-        destination: '/use/oracles',
-        permanent: true,
-      },
-      {
-        source: '/use/use-cases/identity-reputation',
-        destination: '/use/identity',
-        permanent: true,
-      },
-      {
-        source: '/use/use-cases/gaming-metaverse',
-        destination: '/use/gaming',
-        permanent: true,
-      },
-      {
-        source: '/:locale(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/use/use-cases/:slug',
-        destination: '/:locale/use/:slug',
-        permanent: true,
-      },
-      {
-        source: '/use/babel-fees',
-        destination: '/technology/babel-fees',
-        permanent: true,
-      },
-      {
-        source: '/:locale(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/use/babel-fees',
-        destination: '/:locale/technology/babel-fees',
-        permanent: true,
-      },
+      // A language prefix written twice: /ru/ru/blog
+      { source: `/:locale(${prefixed})/:again(${prefixed})/:path*`, destination: '/:locale/:path*', permanent: true },
 
-      // ── Legacy URL redirects (from old site version, found in Search Console 404s) ──
-
-      // Double locale prefix bug: /ru/ru/* → /ru/*
-      {
-        source: '/:locale(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/:locale2(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/:path*',
-        destination: '/:locale/:path*',
-        permanent: true,
-      },
-
-      // Strip .md extension from old docs URLs
+      // Documentation addresses once ended in .md
       { source: '/docs/:path*\\.md', destination: '/docs/:path*', permanent: true },
-      { source: '/:locale(en|de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/docs/:path*\\.md', destination: '/docs/:path*', permanent: true },
-      // One public URL for English documentation, including static files and old bookmarks.
-      { source: '/:locale(ru|zh-cn|zh-tw|tr|ko-kr|es|pt-br|ja|de|fr|it)/docs/:path*', destination: '/docs/:path*', permanent: true },
+      { source: `/:locale(en|${prefixed})/docs/:path*\\.md`, destination: '/docs/:path*', permanent: true },
+
+      // Addresses of earlier versions of the site, found among the 404s in Search Console
+      ...inEveryLanguage([
+        { source: '/use/use-cases/algorithmic-stablecoins', destination: '/use/stablecoins', permanent: true },
+        { source: '/use/use-cases/privacy', destination: '/use/privacy', permanent: true },
+        { source: '/use/use-cases/privacy-confidentiality', destination: '/use/privacy', permanent: true },
+        { source: '/use/use-cases/cross-chain-bridges', destination: '/use/bridges', permanent: true },
+        { source: '/use/use-cases/daos-alternative-economies', destination: '/use/daos', permanent: true },
+        { source: '/use/use-cases/nfts-digital-assets', destination: '/use/nfts', permanent: true },
+        { source: '/use/use-cases/oracles-data-feeds', destination: '/use/oracles', permanent: true },
+        { source: '/use/use-cases/identity-reputation', destination: '/use/identity', permanent: true },
+        { source: '/use/use-cases/gaming-metaverse', destination: '/use/gaming', permanent: true },
+        { source: '/use/babel-fees', destination: '/technology/babel-fees', permanent: true },
+
+        // ── Legacy URL redirects (from old site version, found in Search Console 404s) ──
+
+        // Old use-case URLs without /use-cases/ prefix
+        { source: '/use/identity-reputation', destination: '/use/identity', permanent: true },
+        { source: '/use/cross-chain-bridges', destination: '/use/bridges', permanent: true },
+        { source: '/use/gaming-metaverse', destination: '/use/gaming', permanent: true },
+        { source: '/use/daos-alternative-economies', destination: '/use/daos', permanent: true },
+        { source: '/use/oracles-data-feeds', destination: '/use/oracles', permanent: true },
+        { source: '/use/privacy-confidentiality', destination: '/use/privacy', permanent: true },
+        { source: '/use/nfts-digital-assets', destination: '/use/nfts', permanent: true },
+        { source: '/use/mining', destination: '/miners', permanent: true },
+        { source: '/use/staking', destination: '/use', permanent: true },
+        { source: '/use/guides/:path*', destination: '/use', permanent: true },
+
+        // Old technology paths under /docs/developers/ → /technology/
+        { source: '/docs/developers/babel-fees', destination: '/technology/babel-fees', permanent: true },
+        { source: '/docs/developers/storage-rent', destination: '/technology/storage-rent', permanent: true },
+        { source: '/docs/developers/eutxo-model', destination: '/technology/eutxo-model', permanent: true },
+        { source: '/docs/developers/oracles', destination: '/technology/oracle-pools', permanent: true },
+        { source: '/docs/developers/oracles/core', destination: '/technology/oracle-pools', permanent: true },
+        { source: '/docs/developers/light-clients', destination: '/technology/nipopows', permanent: true },
+        { source: '/docs/developers/emission', destination: '/technology/adaptive-emission', permanent: true },
+        { source: '/docs/developers/privacy', destination: '/technology/privacy-features', permanent: true },
+        { source: '/docs/developers/nipopows', destination: '/technology/nipopows', permanent: true },
+        { source: '/docs/developers/quickstart', destination: '/build/quickstart', permanent: true },
+        { source: '/docs/developers/fleet-sdk', destination: '/build/quickstart', permanent: true },
+        { source: '/docs/developers/sigma', destination: '/technology/privacy-features', permanent: true },
+        { source: '/docs/developers/multi', destination: '/docs/developers', permanent: true },
+        { source: '/docs/developers/integration', destination: '/docs/developers', permanent: true },
+        { source: '/docs/developers/deployment', destination: '/docs/developers', permanent: true },
+        { source: '/docs/developers/min-fee', destination: '/docs/developers', permanent: true },
+        { source: '/docs/developers/schnorr', destination: '/technology/privacy-features', permanent: true },
+        { source: '/docs/developers/crypto/sigma-protocols', destination: '/technology/privacy-features', permanent: true },
+        { source: '/docs/developers/defi/amm', destination: '/docs/ecosystem/financial/dex', permanent: true },
+        { source: '/docs/developers/defi/atomic-swaps', destination: '/docs/ecosystem/financial/defi', permanent: true },
+        { source: '/docs/developers/defi/lending', destination: '/docs/ecosystem/financial/defi', permanent: true },
+        { source: '/docs/developers/defi/sigmausd', destination: '/docs/ecosystem/financial/monetary-systems/sigmausd', permanent: true },
+        { source: '/docs/developers/defi/staking', destination: '/docs/ecosystem/financial/defi', permanent: true },
+        { source: '/docs/developers/tokens/eip4', destination: '/docs/developers/data-model-apis/assets/standards/asset-standard', permanent: true },
+        { source: '/docs/developers/tokens/eip4-nft', destination: '/docs/developers/data-model-apis/assets/nfts', permanent: true },
+        { source: '/docs/developers/tokens/lifecycle', destination: '/docs/developers/data-model-apis/lifecycle', permanent: true },
+        { source: '/docs/developers/tutorials/quick-start', destination: '/build/quickstart', permanent: true },
+        { source: '/docs/developers/ergoscript-languages/basics', destination: '/docs/developers/ergoscript-languages', permanent: true },
+        { source: '/docs/developers/data-model-apis/node-api', destination: '/docs/developers/infrastructure/node', permanent: true },
+        { source: '/docs/developers/tooling/sdks', destination: '/docs/developers/tooling', permanent: true },
+
+        // Old /docs/users/ prefix
+        { source: '/docs/users/storage-rent', destination: '/technology/storage-rent', permanent: true },
+        { source: '/docs/users/privacy', destination: '/technology/privacy-features', permanent: true },
+        { source: '/docs/users/ergomixer', destination: '/technology/privacy-features', permanent: true },
+
+        // Old /docs/technology/ prefix → /technology/
+        { source: '/docs/technology', destination: '/technology', permanent: true },
+        { source: '/docs/technology/privacy-features', destination: '/technology/privacy-features', permanent: true },
+        { source: '/docs/technology/autolykos', destination: '/technology/secure-pow', permanent: true },
+        { source: '/docs/technology/ergoscript', destination: '/technology/ergoscript', permanent: true },
+
+        // Old /docs/eco/ → /docs/ecosystem/
+        { source: '/docs/eco/:path*', destination: '/docs/ecosystem/:path*', permanent: true },
+
+        // Old /docs/ergoscript/* → /technology/ergoscript
+        { source: '/docs/ergoscript/:path*', destination: '/technology/ergoscript', permanent: true },
+
+        // Old /docs/sigma-protocols → /technology/privacy-features
+        { source: '/docs/sigma-protocols', destination: '/technology/privacy-features', permanent: true },
+
+        // Old top-level /docs/* legacy pages
+        { source: '/docs/protocol-overview', destination: '/technology', permanent: true },
+        { source: '/docs/protocol/eutxo', destination: '/technology/eutxo-model', permanent: true },
+        { source: '/docs/protocol/velvet-forks', destination: '/technology/velvet-forks', permanent: true },
+        { source: '/docs/privacy', destination: '/technology/privacy-features', permanent: true },
+        { source: '/docs/tokens', destination: '/technology/native-tokens', permanent: true },
+        { source: '/docs/tokenomics', destination: '/technology/adaptive-emission', permanent: true },
+        { source: '/docs/tokenomics/storage-rent', destination: '/technology/storage-rent', permanent: true },
+        { source: '/docs/governance', destination: '/docs/miners/governance', permanent: true },
+        { source: '/docs/mining', destination: '/miners', permanent: true },
+
+        // Old /docs/miners/* legacy pages
+        { source: '/docs/miners/optimization', destination: '/miners', permanent: true },
+        { source: '/docs/miners/configuration', destination: '/miners', permanent: true },
+        { source: '/docs/miners/pool-mining', destination: '/docs/miners/mining-guides/pools', permanent: true },
+        { source: '/docs/miners/solo-vs-pool', destination: '/miners', permanent: true },
+        { source: '/docs/miners/solo-mining', destination: '/miners', permanent: true },
+        { source: '/docs/miners/software', destination: '/miners', permanent: true },
+        { source: '/docs/miners/troubleshooting', destination: '/docs/miners/resources', permanent: true },
+        { source: '/docs/miners/gpu-comparison', destination: '/miners', permanent: true },
+        { source: '/docs/miners/mining-setup', destination: '/miners', permanent: true },
+        { source: '/docs/miners/hardware', destination: '/miners', permanent: true },
+
+        // Old /docs/introduction/* legacy
+        { source: '/docs/introduction', destination: '/docs', permanent: true },
+        { source: '/docs/introduction/atomic-swaps', destination: '/docs/introduction/eutxo', permanent: true },
+        { source: '/docs/introduction/ergoscript', destination: '/technology/ergoscript', permanent: true },
+        { source: '/docs/introduction/foundation/treasury', destination: '/docs/introduction/ergo-foundation', permanent: true },
+        { source: '/docs/introduction/marketing', destination: '/start/community/marketing', permanent: true },
+        { source: '/docs/introduction/privacy-features', destination: '/technology/privacy-features', permanent: true },
+        { source: '/docs/introduction/scaling', destination: '/docs/introduction/roadmap/scaling-roadmap', permanent: true },
+
+        // /community/* → /start/community
+        { source: '/community/:path*', destination: '/start/community', permanent: true },
+
+        // /learn/guides/* → /learn
+        { source: '/learn/guides/:path*', destination: '/learn', permanent: true },
+        { source: '/learn/guides', destination: '/learn', permanent: true },
+        { source: '/learn/Handbook', destination: '/learn', permanent: true },
+
+        // /ecosystem/* category pages → /ecosystem
+        { source: '/ecosystems/:path*', destination: '/ecosystem', permanent: true },
+        { source: '/ecosystem/projects/:slug', destination: '/ecosystem/:slug', permanent: true },
+        { source: '/ecosystem/nfts', destination: '/ecosystem', permanent: true },
+        { source: '/ecosystem/financial', destination: '/docs/ecosystem/financial', permanent: true },
+        { source: '/ecosystem/privacy', destination: '/ecosystem', permanent: true },
+        { source: '/ecosystem/market', destination: '/ergo-watch', permanent: true },
+        { source: '/ecosystem/tools', destination: '/ecosystem', permanent: true },
+        { source: '/ecosystem/gaming', destination: '/ecosystem', permanent: true },
+        { source: '/ecosystem/spectrum', destination: '/ecosystem/spectrum-finance', permanent: true },
+
+        // Removed playbook (Spectrum sunset, see playbooks.ts comment) → /use/defi
+        { source: '/playbooks/provide-liquidity-spectrum', destination: '/use/defi', permanent: true },
+
+        // Old blog slugs now point at the closest live pattern/reference page.
+        { source: '/blog/vesting-contracts', destination: '/patterns/ergo-block-height-time-lock', permanent: true },
+        { source: '/blog/stealth-addresses', destination: '/patterns/ergo-privacy-one-time-address', permanent: true },
+        { source: '/blog/deflationary-tokens', destination: '/patterns/ergo-token-burning-supply-control', permanent: true },
+        { source: '/blog/cross-chain-swaps', destination: '/patterns/ergo-cross-chain-atomic-swap', permanent: true },
+        { source: '/blog/assurance-contracts', destination: '/patterns/ergo-crowdfunding-assurance-contract', permanent: true },
+
+        // Misc legacy
+        { source: '/builders', destination: '/developers', permanent: true },
+        { source: '/technology/extended-utxo', destination: '/technology/eutxo-model', permanent: true },
+        { source: '/technology/proof-of-work-\\(pow\\)', destination: '/technology/secure-pow', permanent: true },
+        { source: '/technology/sigma-protocols', destination: '/technology/privacy-features', permanent: true },
+        { source: '/technology/ergomixer', destination: '/use/privacy', permanent: true },
+        { source: '/technology/whitepaper', destination: '/technology', permanent: true },
+        { source: '/tokenomics', destination: '/technology/adaptive-emission', permanent: true },
+        { source: '/transactions', destination: '/technology', permanent: true },
+        { source: '/contribute', destination: '/docs/contribute', permanent: true },
+        { source: '/start/wallet', destination: '/wallet', permanent: true },
+        { source: '/start/security', destination: '/faq', permanent: true },
+        { source: '/start/get-erg', destination: '/use/get-erg', permanent: true },
+        { source: '/start/mining', destination: '/miners', permanent: true },
+        { source: '/miners-pools', destination: '/miners', permanent: true },
+        { source: '/miners-calculator', destination: '/miners', permanent: true },
+        { source: '/compare/ergo-vs-vc-chain', destination: '/compare/ergo-vs-vc-chains', permanent: true },
+        { source: '/patterns/time-locked-contracts', destination: '/patterns/ergo-block-height-time-lock', permanent: true },
+        { source: '/patterns/amm-contracts', destination: '/patterns/ergo-amm-liquidity-pool', permanent: true },
+        { source: '/patterns/liquidity-pool', destination: '/patterns/ergo-amm-liquidity-pool', permanent: true },
+        { source: '/patterns/multi-signature', destination: '/patterns/ergo-multisig-wallet-m-of-n', permanent: true },
+        { source: '/patterns/ring-signatures', destination: '/patterns/ergo-privacy-one-time-address', permanent: true },
+        { source: '/patterns/stealth-addresses', destination: '/patterns/ergo-privacy-one-time-address', permanent: true },
+        { source: '/playbooks/defi-developer', destination: '/playbooks/build-defi-on-ergo', permanent: true },
+        { source: '/playbooks/privacy-developer', destination: '/playbooks/private-transaction-ergomixer', permanent: true },
+        { source: '/playbooks/smart-contract-developer', destination: '/patterns', permanent: true },
+        { source: '/topics/ergo-tokenomics', destination: '/topics/ergo-sustainability', permanent: true },
+        { source: '/topics/ergoscript', destination: '/topics/ergo-technology', permanent: true },
+        { source: '/topics/eutxo', destination: '/topics/ergo-technology', permanent: true },
+        { source: '/topics/privacy', destination: '/topics/ergo-privacy', permanent: true },
+        { source: '/topics/technology', destination: '/topics/ergo-technology', permanent: true },
+        { source: '/about/:path*', destination: '/start/community', permanent: true },
+        { source: '/build/smart-contracts', destination: '/build/agent-payments', permanent: true },
+        { source: '/build/tutorials', destination: '/build/quickstart', permanent: true },
+        { source: '/us/get-erg', destination: '/use/get-erg', permanent: true },
+      ]),
+
+      // Social cards that were replaced by JPEG files
+      { source: '/og/:name(agent-payments|community|comparison|defi|demos|ecosystem-map|ergo-features|ergoscript|faq|get-erg|glossary|grants|homepage|intro|introduction|quiz|research|technology|wallets)\\.png', destination: '/og-image.png', permanent: true },
+      { source: '/og/:name(blog-default|blog|infographics-hub)\\.svg', destination: '/og-image.png', permanent: true },
+
+      // One public address for English documentation, including static files and old bookmarks
+      { source: `/:locale(${prefixed})/docs/:path*`, destination: '/docs/:path*', permanent: true },
       // The English App Router segment also serves the internal rewrite from /docs.
       { source: '/en/docs/:path*', destination: '/docs/:path*', permanent: true,
         missing: [{ type: 'header', key: 'x-ergo-internal-locale-rewrite', value: '1' }] },
-
-      // Old use-case URLs without /use-cases/ prefix
-      { source: '/use/identity-reputation', destination: '/use/identity', permanent: true },
-      { source: '/use/cross-chain-bridges', destination: '/use/bridges', permanent: true },
-      { source: '/use/gaming-metaverse', destination: '/use/gaming', permanent: true },
-      { source: '/use/daos-alternative-economies', destination: '/use/daos', permanent: true },
-      { source: '/use/oracles-data-feeds', destination: '/use/oracles', permanent: true },
-      { source: '/use/privacy-confidentiality', destination: '/use/privacy', permanent: true },
-      { source: '/use/nfts-digital-assets', destination: '/use/nfts', permanent: true },
-      { source: '/use/mining', destination: '/miners', permanent: true },
-      { source: '/use/staking', destination: '/use', permanent: true },
-      { source: '/use/guides/:path*', destination: '/use', permanent: true },
-      { source: '/:locale(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/use/mining', destination: '/:locale/miners', permanent: true },
-
-      // Old technology paths under /docs/developers/ → /technology/
-      { source: '/docs/developers/babel-fees', destination: '/technology/babel-fees', permanent: true },
-      { source: '/docs/developers/storage-rent', destination: '/technology/storage-rent', permanent: true },
-      { source: '/docs/developers/eutxo-model', destination: '/technology/eutxo-model', permanent: true },
-      { source: '/docs/developers/oracles', destination: '/technology/oracle-pools', permanent: true },
-      { source: '/docs/developers/oracles/core', destination: '/technology/oracle-pools', permanent: true },
-      { source: '/docs/developers/light-clients', destination: '/technology/nipopows', permanent: true },
-      { source: '/docs/developers/emission', destination: '/technology/adaptive-emission', permanent: true },
-      { source: '/docs/developers/privacy', destination: '/technology/privacy-features', permanent: true },
-      { source: '/docs/developers/nipopows', destination: '/technology/nipopows', permanent: true },
-      { source: '/docs/developers/quickstart', destination: '/build/quickstart', permanent: true },
-      { source: '/docs/developers/fleet-sdk', destination: '/build/quickstart', permanent: true },
-      { source: '/docs/developers/sigma', destination: '/technology/privacy-features', permanent: true },
-      { source: '/docs/developers/multi', destination: '/docs/developers', permanent: true },
-      { source: '/docs/developers/integration', destination: '/docs/developers', permanent: true },
-      { source: '/docs/developers/deployment', destination: '/docs/developers', permanent: true },
-      { source: '/docs/developers/min-fee', destination: '/docs/developers', permanent: true },
-      { source: '/docs/developers/schnorr', destination: '/technology/privacy-features', permanent: true },
-      { source: '/docs/developers/crypto/sigma-protocols', destination: '/technology/privacy-features', permanent: true },
-      { source: '/docs/developers/defi/amm', destination: '/docs/ecosystem/financial/dex', permanent: true },
-      { source: '/docs/developers/defi/atomic-swaps', destination: '/docs/ecosystem/financial/defi', permanent: true },
-      { source: '/docs/developers/defi/lending', destination: '/docs/ecosystem/financial/defi', permanent: true },
-      { source: '/docs/developers/defi/sigmausd', destination: '/docs/ecosystem/financial/monetary-systems/sigmausd', permanent: true },
-      { source: '/docs/developers/defi/staking', destination: '/docs/ecosystem/financial/defi', permanent: true },
-      { source: '/docs/developers/tokens/eip4', destination: '/docs/developers/data-model-apis/assets/standards/asset-standard', permanent: true },
-      { source: '/docs/developers/tokens/eip4-nft', destination: '/docs/developers/data-model-apis/assets/nfts', permanent: true },
-      { source: '/docs/developers/tokens/lifecycle', destination: '/docs/developers/data-model-apis/lifecycle', permanent: true },
-      { source: '/docs/developers/tutorials/quick-start', destination: '/build/quickstart', permanent: true },
-      { source: '/docs/developers/ergoscript-languages/basics', destination: '/docs/developers/ergoscript-languages', permanent: true },
-      { source: '/docs/developers/data-model-apis/node-api', destination: '/docs/developers/infrastructure/node', permanent: true },
-      { source: '/docs/developers/tooling/sdks', destination: '/docs/developers/tooling', permanent: true },
-
-      // Old /docs/users/ prefix
-      { source: '/docs/users/storage-rent', destination: '/technology/storage-rent', permanent: true },
-      { source: '/docs/users/privacy', destination: '/technology/privacy-features', permanent: true },
-      { source: '/docs/users/ergomixer', destination: '/technology/privacy-features', permanent: true },
-
-      // Old /docs/technology/ prefix → /technology/
-      { source: '/docs/technology', destination: '/technology', permanent: true },
-      { source: '/docs/technology/privacy-features', destination: '/technology/privacy-features', permanent: true },
-      { source: '/docs/technology/autolykos', destination: '/technology/secure-pow', permanent: true },
-      { source: '/docs/technology/ergoscript', destination: '/technology/ergoscript', permanent: true },
-
-      // Old /docs/eco/ → /docs/ecosystem/
-      { source: '/docs/eco/:path*', destination: '/docs/ecosystem/:path*', permanent: true },
-
-      // Old /docs/ergoscript/* → /technology/ergoscript
-      { source: '/docs/ergoscript/:path*', destination: '/technology/ergoscript', permanent: true },
-
-      // Old /docs/sigma-protocols → /technology/privacy-features
-      { source: '/docs/sigma-protocols', destination: '/technology/privacy-features', permanent: true },
-
-      // Old top-level /docs/* legacy pages
-      { source: '/docs/protocol-overview', destination: '/technology', permanent: true },
-      { source: '/docs/protocol/eutxo', destination: '/technology/eutxo-model', permanent: true },
-      { source: '/docs/protocol/velvet-forks', destination: '/technology/velvet-forks', permanent: true },
-      { source: '/docs/privacy', destination: '/technology/privacy-features', permanent: true },
-      { source: '/docs/tokens', destination: '/technology/native-tokens', permanent: true },
-      { source: '/docs/tokenomics', destination: '/technology/adaptive-emission', permanent: true },
-      { source: '/docs/tokenomics/storage-rent', destination: '/technology/storage-rent', permanent: true },
-      { source: '/docs/governance', destination: '/docs/miners/governance', permanent: true },
-      { source: '/docs/mining', destination: '/miners', permanent: true },
-
-      // Old /docs/miners/* legacy pages
-      { source: '/docs/miners/optimization', destination: '/miners', permanent: true },
-      { source: '/docs/miners/configuration', destination: '/miners', permanent: true },
-      { source: '/docs/miners/pool-mining', destination: '/docs/miners/mining-guides/pools', permanent: true },
-      { source: '/docs/miners/solo-vs-pool', destination: '/miners', permanent: true },
-      { source: '/docs/miners/solo-mining', destination: '/miners', permanent: true },
-      { source: '/docs/miners/software', destination: '/miners', permanent: true },
-      { source: '/docs/miners/troubleshooting', destination: '/docs/miners/resources', permanent: true },
-      { source: '/docs/miners/gpu-comparison', destination: '/miners', permanent: true },
-      { source: '/docs/miners/mining-setup', destination: '/miners', permanent: true },
-      { source: '/docs/miners/hardware', destination: '/miners', permanent: true },
-
-      // Old /docs/introduction/* legacy
-      { source: '/docs/introduction', destination: '/docs', permanent: true },
-      { source: '/docs/introduction/atomic-swaps', destination: '/docs/introduction/eutxo', permanent: true },
-      { source: '/docs/introduction/ergoscript', destination: '/technology/ergoscript', permanent: true },
-      { source: '/docs/introduction/foundation/treasury', destination: '/docs/introduction/ergo-foundation', permanent: true },
-      { source: '/docs/introduction/marketing', destination: '/start/community/marketing', permanent: true },
-      { source: '/docs/introduction/privacy-features', destination: '/technology/privacy-features', permanent: true },
-      { source: '/docs/introduction/scaling', destination: '/docs/introduction/roadmap/scaling-roadmap', permanent: true },
-
-      // /community/* → /start/community
-      { source: '/community/:path*', destination: '/start/community', permanent: true },
-
-      // /learn/guides/* → /learn
-      { source: '/learn/guides/:path*', destination: '/learn', permanent: true },
-      { source: '/learn/guides', destination: '/learn', permanent: true },
-      { source: '/learn/Handbook', destination: '/learn', permanent: true },
-
-      // /ecosystem/* category pages → /ecosystem
-      { source: '/ecosystems/:path*', destination: '/ecosystem', permanent: true },
-      { source: '/ecosystem/projects/:slug', destination: '/ecosystem/:slug', permanent: true },
-      { source: '/ecosystem/nfts', destination: '/ecosystem', permanent: true },
-      { source: '/ecosystem/financial', destination: '/docs/ecosystem/financial', permanent: true },
-      { source: '/ecosystem/privacy', destination: '/ecosystem', permanent: true },
-      { source: '/ecosystem/market', destination: '/ergo-watch', permanent: true },
-      { source: '/ecosystem/tools', destination: '/ecosystem', permanent: true },
-      { source: '/ecosystem/gaming', destination: '/ecosystem', permanent: true },
-      { source: '/ecosystem/spectrum', destination: '/ecosystem/spectrum-finance', permanent: true },
-
-      // Removed playbook (Spectrum sunset, see playbooks.ts comment) → /use/defi
-      { source: '/playbooks/provide-liquidity-spectrum', destination: '/use/defi', permanent: true },
-      { source: '/:locale(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/playbooks/provide-liquidity-spectrum', destination: '/:locale/use/defi', permanent: true },
-
-      // Old blog slugs now point at the closest live pattern/reference page.
-      { source: '/blog/vesting-contracts', destination: '/patterns/ergo-block-height-time-lock', permanent: true },
-      { source: '/blog/stealth-addresses', destination: '/patterns/ergo-privacy-one-time-address', permanent: true },
-      { source: '/blog/deflationary-tokens', destination: '/patterns/ergo-token-burning-supply-control', permanent: true },
-      { source: '/blog/cross-chain-swaps', destination: '/patterns/ergo-cross-chain-atomic-swap', permanent: true },
-      { source: '/blog/assurance-contracts', destination: '/patterns/ergo-crowdfunding-assurance-contract', permanent: true },
-
-      // Misc legacy
-      { source: '/builders', destination: '/developers', permanent: true },
-      { source: '/:locale(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/builders', destination: '/:locale/developers', permanent: true },
-      { source: '/technology/extended-utxo', destination: '/technology/eutxo-model', permanent: true },
-      { source: '/technology/proof-of-work-(pow)', destination: '/technology/secure-pow', permanent: true },
-      { source: '/technology/sigma-protocols', destination: '/technology/privacy-features', permanent: true },
-      { source: '/technology/ergomixer', destination: '/use/privacy', permanent: true },
-      { source: '/technology/whitepaper', destination: '/technology', permanent: true },
-      { source: '/tokenomics', destination: '/technology/adaptive-emission', permanent: true },
-      { source: '/transactions', destination: '/technology', permanent: true },
-      { source: '/contribute', destination: '/docs/contribute', permanent: true },
-      { source: '/start/wallet', destination: '/wallet', permanent: true },
-      { source: '/start/security', destination: '/faq', permanent: true },
-      { source: '/start/get-erg', destination: '/use/get-erg', permanent: true },
-      { source: '/:locale(de|fr|es|ar|zh-cn|zh-tw|tr|ru|pt-br|it|ja|ko-kr)/start/get-erg', destination: '/:locale/use/get-erg', permanent: true },
-      { source: '/start/mining', destination: '/miners', permanent: true },
-      { source: '/miners-pools', destination: '/miners', permanent: true },
-      { source: '/miners-calculator', destination: '/miners', permanent: true },
-      { source: '/compare/ergo-vs-vc-chain', destination: '/compare/ergo-vs-vc-chains', permanent: true },
-      { source: '/patterns/time-locked-contracts', destination: '/patterns/ergo-block-height-time-lock', permanent: true },
-      { source: '/patterns/amm-contracts', destination: '/patterns/ergo-amm-liquidity-pool', permanent: true },
-      { source: '/patterns/liquidity-pool', destination: '/patterns/ergo-amm-liquidity-pool', permanent: true },
-      { source: '/patterns/multi-signature', destination: '/patterns/ergo-multisig-wallet-m-of-n', permanent: true },
-      { source: '/patterns/ring-signatures', destination: '/patterns/ergo-privacy-one-time-address', permanent: true },
-      { source: '/patterns/stealth-addresses', destination: '/patterns/ergo-privacy-one-time-address', permanent: true },
-      { source: '/playbooks/defi-developer', destination: '/playbooks/build-defi-on-ergo', permanent: true },
-      { source: '/playbooks/privacy-developer', destination: '/playbooks/private-transaction-ergomixer', permanent: true },
-      { source: '/playbooks/smart-contract-developer', destination: '/patterns', permanent: true },
-      { source: '/topics/ergo-tokenomics', destination: '/topics/ergo-sustainability', permanent: true },
-      { source: '/topics/ergoscript', destination: '/topics/ergo-technology', permanent: true },
-      { source: '/topics/eutxo', destination: '/topics/ergo-technology', permanent: true },
-      { source: '/topics/privacy', destination: '/topics/ergo-privacy', permanent: true },
-      { source: '/topics/technology', destination: '/topics/ergo-technology', permanent: true },
-      { source: '/about/:path*', destination: '/start/community', permanent: true },
-      { source: '/build/smart-contracts', destination: '/build/agent-payments', permanent: true },
-      { source: '/build/tutorials', destination: '/build/quickstart', permanent: true },
-      { source: '/us/get-erg', destination: '/use/get-erg', permanent: true },
     ];
   },
 
-  // Оптимизация бандла
   poweredByHeader: false,
   reactStrictMode: true,
-
 
   typescript: {
     ignoreBuildErrors: false,

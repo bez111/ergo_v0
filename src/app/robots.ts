@@ -40,7 +40,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
         disallow: [
           '/api/',
-          '/_next/',
           '/static/',
           '/search', // block internal search result pages
           '/*?sort=*', // block sort parameters
@@ -64,14 +63,6 @@ export default function robots(): MetadataRoute.Robots {
           '/*?mkt_tok=*',
           '/*?igshid=*',
           '/*?_ga=*',
-          '/*?page=6', // block deep pagination
-          '/*?page=7',
-          '/*?page=8',
-          '/*?page=9',
-          '/*?page=1*', // block page=10+
-          '/*?page=2*', // block page=20+
-          '/ui-kit*', // internal UI components
-          '/test*', // test pages
           '/wallet/transaction/*', // node API endpoints, not pages
           '/wallet/transactions',
           '/wallet/balances',
@@ -84,9 +75,6 @@ export default function robots(): MetadataRoute.Robots {
           '/script/*', // node API endpoints
           '/utxo/*', // node API endpoints
           '/*.json$',
-          '/*_buildManifest.js$',
-          '/*_middlewareManifest.js$',
-          '/*_ssgManifest.js$',
           '/*.js.map$',
         ],
       },
