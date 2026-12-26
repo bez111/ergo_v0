@@ -529,7 +529,7 @@ li a[href] {
     word-break: break-word;
     overflow-wrap: anywhere;
     hyphens: auto;
-    hyphenate-limit-chars: 10 4 4;
+    hyphenate-limit-chars: 13 5 5; /* only words that may not fit on a line of their own */
   }
   /* Tighten extreme display sizes that don't cascade */
   .text-7xl { font-size: 3rem; line-height: 1.05; }
