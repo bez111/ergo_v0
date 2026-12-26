@@ -90,12 +90,12 @@ reviewed without reconstructing intent from a large diff.
   - Live Hub heading exposes clean accessible text
   - local webpack dev check passed for `/agent-economy/live`, `/agent-economy/launch-kit`, and `/blog`
 - Adjacent package check:
-  - `/Users/alexanderbezkrovny/Desktop/sage-widget`
+  - `../sage-widget`
   - `@ergoblockchain/sage-widget@0.3.0`
   - `npm run typecheck` clean
   - `npm run smoke` clean
 - Adjacent MCP check:
-  - `/Users/alexanderbezkrovny/Desktop/ergoblockchain-mcp`
+  - `../ergoblockchain-mcp`
   - `@ergoblockchain/mcp-server@0.1.0`
   - `npm run type-check` clean
   - `npm run build` clean

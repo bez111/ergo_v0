@@ -10,15 +10,17 @@
  *   public/favicon-16.png / 32.png / 48.png — explicit-size fallbacks.
  *   public/apple-touch-icon.png       — 180x180 (iOS home screen, also used by
  *                                       WhatsApp / Telegram as a fallback share image).
- *   public/icon-192x192.png           — PWA / manifest 192.
- *   public/icon-512x512.png           — PWA / manifest 512.
+ *   public/icon-192x192.png / 512x512 — PWA / manifest, transparent.
+ *   public/icon-maskable-512x512.png  — PWA / manifest, with room for the mask that
+ *                                       Android cuts out of the icon.
  *   src/app/icon.png                  — Next.js convention 192x192.
  *   src/app/apple-icon.png            — Next.js convention 180x180.
  *   public/og-image.png               — 1200x630 Open Graph / Twitter card image
  *                                       (logo on the left + headline + tagline).
  *
- * Run with `node scripts/build-icons.mjs` from the repo root after editing
- * public/icon.svg or public/og-image.svg.
+ * Run `npm run icons` after editing public/icon.svg or public/og-image.svg and
+ * commit the result. It is not part of the build: the text in the share image is
+ * drawn with the fonts of the machine that runs this script.
  */
 
 import { mkdir, readFile, writeFile } from "node:fs/promises"
@@ -156,9 +158,7 @@ async function main() {
   await ensureDir(APP)
 
   // Multi-size PNG icons (transparent background).
-  // 72/96/128/152/384 are referenced by public/manifest.json so we need to
-  // emit them as well, otherwise PWA installs use a broken icon.
-  const sizes = [16, 32, 48, 72, 96, 128, 144, 152, 180, 192, 384, 512]
+  const sizes = [16, 32, 48, 180, 192, 512]
   const png = {}
   for (const s of sizes) png[s] = await renderIcon(s)
 
@@ -167,9 +167,14 @@ async function main() {
   await writeFile(join(PUBLIC, "favicon-48.png"), png[48])
   await writeFile(join(PUBLIC, "apple-touch-icon.png"), png[180])
   // Manifest icons (kept in sync with public/manifest.json).
-  for (const s of [72, 96, 128, 144, 152, 192, 384, 512]) {
+  for (const s of [192, 512]) {
     await writeFile(join(PUBLIC, `icon-${s}x${s}.png`), png[s])
   }
+  const maskable = await sharp({ create: { width: 512, height: 512, channels: 3, background: "#000000" } })
+    .composite([{ input: await renderIcon(300), gravity: "center" }])
+    .png({ compressionLevel: 9 })
+    .toBuffer()
+  await writeFile(join(PUBLIC, "icon-maskable-512x512.png"), maskable)
 
   // Real multi-size ICO at /favicon.ico
   const ico = buildIco([
@@ -192,49 +197,7 @@ async function main() {
   await writeFile(join(PUBLIC, "logo-ergo.svg"), svgSource)
   await writeFile(join(PUBLIC, "logo.png"), await renderIcon(1024))
 
-  // OG image — 1200×630 PNG. Written both as the canonical
-  // /og-image.png and at every per-page path the app references but
-  // didn't have a file for. Per-page OG cards are the long-term answer;
-  // until those land, ensure no share-preview crawler ever 404s on us
-  // (Telegram / WhatsApp drop the preview entirely on 404 and fall back
-  // to apple-touch-icon).
-  const og = await buildOgImage()
-  await writeFile(join(PUBLIC, "og-image.png"), og)
-
-  await ensureDir(join(PUBLIC, "og"))
-  const fallbackOgPaths = [
-    "homepage.png",
-    "agent-payments.png",
-    "comparison.png",
-    "community.png",
-    "defi.png",
-    "demos.png",
-    "ecosystem-map.png",
-    "ergo-features.png",
-    "ergoscript.png",
-    "faq.png",
-    "get-erg.png",
-    "glossary.png",
-    "grants.png",
-    "intro.png",
-    "introduction.png",
-    "quiz.png",
-    "research.png",
-    "technology.png",
-    "wallets.png",
-  ]
-  for (const f of fallbackOgPaths) {
-    await writeFile(join(PUBLIC, "og", f), og)
-  }
-  // SVG fallbacks referenced by some routes — write the same OG card as
-  // an embedded PNG inside an SVG wrapper so the URL resolves.
-  const svgWrapper = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
-  <image width="1200" height="630" xlink:href="data:image/png;base64,${og.toString("base64")}"/>
-</svg>`
-  await writeFile(join(PUBLIC, "og", "blog.svg"), svgWrapper)
-  await writeFile(join(PUBLIC, "og", "blog-default.svg"), svgWrapper)
-  await writeFile(join(PUBLIC, "og", "infographics-hub.svg"), svgWrapper)
+  await writeFile(join(PUBLIC, "og-image.png"), await buildOgImage())
 
   console.log("✓ icons + favicon + OG image regenerated")
 }

@@ -37,21 +37,21 @@ Quick local gate while we are still batching changes and intentionally not
 deploying every step:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0
+cd .
 npm run preflight:batch
 ```
 
 Final build gate for the deploy window:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0
+cd .
 npm run preflight:batch -- --build
 ```
 
 Manual equivalent:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0
+cd .
 npm run audit:claims
 npm run audit:blog
 npm run audit:agent-economy-gate
@@ -94,7 +94,7 @@ BASE_URL=http://localhost:3001 npm run qa:mobile-crawl -- --out artifacts/mobile
 Widget package:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/sage-widget
+cd ../sage-widget
 npm run typecheck
 npm run build
 ```
@@ -102,7 +102,7 @@ npm run build
 MCP:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergoblockchain-mcp
+cd ../ergoblockchain-mcp
 npx tsc --noEmit --pretty false
 npm run smoke
 ```

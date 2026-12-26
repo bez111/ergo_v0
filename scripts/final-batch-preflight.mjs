@@ -7,11 +7,6 @@ const includeBuild = args.has("--build") || args.has("--full")
 
 const steps = [
   {
-    label: "Clean Next dev tsconfig noise",
-    command: "node",
-    args: ["scripts/strip-next-dev-types.mjs"],
-  },
-  {
     label: "Refresh Sage index",
     command: npm,
     args: ["run", "sage:index"],

@@ -23,7 +23,7 @@ The crawl writes both machine-readable JSON and a Markdown report.
 Start from the site repo:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0
+cd .
 ```
 
 Discovery only:

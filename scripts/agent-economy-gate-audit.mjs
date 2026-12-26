@@ -313,7 +313,9 @@ for (const required of [
   assert(reviewPackSource.includes(required), `review pack source is missing: ${required}`)
 }
 
-const proofExplorerClientSource = readText("src/app/[locale]/agent-economy/proofs/ProofExplorerClient.tsx")
+// Interface texts of the developer tools live in the message files.
+const developerToolTexts = readText("messages/en/developer-tools.json")
+const proofExplorerClientSource = readText("src/app/[locale]/agent-economy/proofs/ProofExplorerClient.tsx") + developerToolTexts
 for (const required of [
   "Verify this yourself",
   "verify_steps",
@@ -955,7 +957,7 @@ assert(
 
 const walletAgentPolicyPlaygroundSource = readText(
   "src/app/[locale]/build/agent-payments/policy-playground/PolicyPlaygroundClient.tsx",
-)
+) + developerToolTexts
 for (const required of [
   "/api/agent-economy/wallet-agent/policy-check",
   "wrong_recipient_address",

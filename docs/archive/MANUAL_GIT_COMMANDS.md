@@ -4,7 +4,7 @@
 
 ```bash
 # 1. Перейдите в директорию проекта
-cd /Users/alexanderbezkrovny/Desktop/ERGO5
+cd ../ERGO5
 
 # 2. Инициализируйте git (если не инициализирован)
 git init
@@ -41,7 +41,7 @@ git push -u origin feature/landing-pages-update-$(date +%Y%m%d-%H%M)
 ## Или выполните одной командой:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ERGO5 && \
+cd ../ERGO5 && \
 git init && \
 git remote add origin https://github.com/Wastelandhub/v0-ergo.git && \
 git add . && \

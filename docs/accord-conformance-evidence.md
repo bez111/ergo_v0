@@ -40,7 +40,7 @@ accord.settlement_receipt_json present
 ## 2. Run conformance and evidence export
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0
+cd .
 npm run sage:conformance:evidence
 ```
 
@@ -64,7 +64,7 @@ That keeps the pipeline machine-readable instead of relying on memory.
 Use the Accord conformance signer from the Accord repo:
 
 ```bash
-node /Users/alexanderbezkrovny/Desktop/accord-protocol/packages/accord-conformance/dist/cli.js \
+node ../accord-protocol/packages/accord-conformance/dist/cli.js \
   sign \
   --key-file <private-key-file> \
   --signer provider://sage-ergoblockchain \
@@ -111,7 +111,7 @@ Conformance evidence alone does not open mainnet readiness.
 After the evidence is published and the site is deployed, run:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0
+cd .
 npm run watch:agent-economy
 ```
 
