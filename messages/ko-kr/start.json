@@ -460,7 +460,7 @@
             },
             {
               "text": "개발자 Discord 채널 참여",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "text": "개발자 그랜트 확인",
@@ -470,7 +470,7 @@
           "communityChannels": [
             {
               "name": "개발자 Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoForum - 개발",
@@ -556,13 +556,13 @@
             },
             {
               "text": "DeFi 토론 참여",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "DeFi Discord 채널",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "트레이딩 커뮤니티",
@@ -638,13 +638,13 @@
             },
             {
               "text": "투자자 커뮤니티 참여",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "트레이딩 Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "가격 토론",
@@ -715,13 +715,13 @@
             },
             {
               "text": "채굴 커뮤니티 참여",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "채굴 Discord 채널",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "채굴 풀 커뮤니티",
@@ -787,13 +787,13 @@
             },
             {
               "text": "NFT 커뮤니티 참여",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "NFT Discord 채널",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "아티스트 커뮤니티",
@@ -859,13 +859,13 @@
             },
             {
               "text": "프라이버시 토론 참여",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "프라이버시 Discord 채널",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoMixer 커뮤니티",
@@ -942,7 +942,7 @@
           "communityChannels": [
             {
               "name": "일반 Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "신규 회원 지원",
@@ -1593,7 +1593,7 @@
           "questions": [
             {
               "question": "마케팅을 처음 시작합니다. 어디서부터 시작해야 하나요?",
-              "answer": "1단계로 시작하세요: Discord (discord.gg/ergo-platform)에 참여하고 다른 커뮤니티 구성원이 콘텐츠를 공유하는 방법을 살펴보세요. 그 다음 편안한 채널 하나를 선택하세요 - 보통 Twitter나 Reddit - 그리고 확장하기 전에 2주 동안 이 가이드의 전략을 연습하세요."
+              "answer": "1단계로 시작하세요: Discord (discord.gg/ergo-platform-668903786361651200)에 참여하고 다른 커뮤니티 구성원이 콘텐츠를 공유하는 방법을 살펴보세요. 그 다음 편안한 채널 하나를 선택하세요 - 보통 Twitter나 Reddit - 그리고 확장하기 전에 2주 동안 이 가이드의 전략을 연습하세요."
             },
             {
               "question": "공유할 콘텐츠는 어디서 찾나요?",
@@ -1877,45 +1877,45 @@
       "documentation_learning": "문서 및 학습",
       "explore_developer_documentation_link_build_docs": "개발자 문서 탐색\", link: \"/docs/developers",
       "try_the_ergoscript_playground_link": "ErgoScript 플레이그라운드 체험\", link: \"/docs/developers/tooling/playgrounds",
-      "join_developer_discord_channels_link": "개발자 Discord 채널 참여\", link: \"https://discord.gg/ergo-platform",
+      "join_developer_discord_channels_link": "개발자 Discord 채널 참여\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "check_out_developer_grants_link_build_grants": "개발자 그랜트 확인\", link: \"/ecosystem/grants",
-      "developer_discord_link_https_discord": "개발자 Discord\", link: \"https://discord.gg/ergo-platform",
+      "developer_discord_link_https_discord": "개발자 Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergoforum_development_link_https_ergoforum_org": "ErgoForum - 개발\", link: \"https://ergoforum.org",
       "github_organization_link_https_github": "GitHub 조직\", link: \"https://github.com/ergoplatform",
       "network_and_defi_analytics_link_https_ergo_watch": "네트워크 및 DeFi 분석\", link: \"https://ergo.watch",
       "learn_about_sigmausd_stablecoin_link": "SigmaUSD 스테이블코인 알아보기\", link: \"/ecosystem/sigmausd",
       "try_trading_on_spectrum_finance": "Review Current DeFi Venues\", link: \"/use/defi",
-      "join_defi_discussions_on_discord": "Discord에서 DeFi 토론 참여\", link: \"https://discord.gg/ergo-platform",
-      "defi_discord_channels_link_https": "DeFi Discord 채널\", link: \"https://discord.gg/ergo-platform",
+      "join_defi_discussions_on_discord": "Discord에서 DeFi 토론 참여\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "defi_discord_channels_link_https": "DeFi Discord 채널\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "spectrum_finance_community_link_https_spectrum_fi": "Spectrum Finance Historical Notice\", link: \"https://spectrum.fi/sunset-notice",
       "sigmausd_community_link_ecosystem_projects": "SigmaUSD 커뮤니티\", link: \"/ecosystem/sigmausd",
       "read_the_ergo_whitepaper_link": "Ergo 백서 읽기\", link: \"/docs/introduction/research-whitepapers",
       "explore_the_ecosystem_link_ecosystem": "생태계 탐색\", link: \"/ecosystem",
       "learn_about_erg_tokenomics_link_learn_tokenomics": "ERG 토큰노믹스 알아보기\", link: \"/technology/adaptive-emission",
-      "join_investor_discussions_link_https": "투자자 토론 참여\", link: \"https://discord.gg/ergo-platform",
-      "general_discord_link_https_discord": "일반 Discord\", link: \"https://discord.gg/ergo-platform",
+      "join_investor_discussions_link_https": "투자자 토론 참여\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "general_discord_link_https_discord": "일반 Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "reddit_community_link_https_reddit_com_r_ergonauts": "Reddit 커뮤니티\", link: \"https://reddit.com/r/ergonauts",
       "telegram_group_link_https_t_me_ergoplatform": "Telegram 그룹\", link: \"https://t.me/ergoplatform",
       "understanding_the_algorithm_link_use_mining": "알고리즘 이해하기\", link: \"/miners",
       "find_mining_pools_link_ecosystem_mining": "채굴 풀 찾기\", link: \"/ecosystem/mining",
       "calculate_mining_profitability_link_use": "채굴 수익성 계산\", link: \"/miners",
-      "join_mining_community_link_https": "채굴 커뮤니티 참여\", link: \"https://discord.gg/ergo-platform",
-      "mining_discord_channels_link_https": "채굴 Discord 채널\", link: \"https://discord.gg/ergo-platform",
+      "join_mining_community_link_https": "채굴 커뮤니티 참여\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "mining_discord_channels_link_https": "채굴 Discord 채널\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "mining_pools_community_link_ecosystem_mining": "채굴 풀 커뮤니티\", link: \"/ecosystem/mining",
       "technical_support_link_https_ergoforum_org": "기술 지원\", link: \"https://ergoforum.org",
       "explore_ergo_auction_house_link": "Ergo 경매장 탐색\", link: \"/docs/ecosystem/financial/dex/trade-house",
       "learn_about_nft_creation_link": "NFT 창작 알아보기\", link: \"/ecosystem/tokenjay",
       "browse_nft_collections_link_ecosystem_nfts": "NFT 컬렉션 둘러보기\", link: \"/docs/ecosystem/nfts",
-      "join_nft_community_link_https": "NFT 커뮤니티 참여\", link: \"https://discord.gg/ergo-platform",
-      "nft_discord_channels_link_https": "NFT Discord 채널\", link: \"https://discord.gg/ergo-platform",
+      "join_nft_community_link_https": "NFT 커뮤니티 참여\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "nft_discord_channels_link_https": "NFT Discord 채널\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "artist_community_link_community_artists": "아티스트 커뮤니티\", link: \"/start/community",
       "collector_groups_link_community_collectors": "컬렉터 그룹\", link: \"/start/community",
       "educational_resources": "교육 자료",
       "learn_about_ergomixer_link_ecosystem": "ErgoMixer 알아보기\", link: \"/ecosystem/ergomixer",
       "understand_sigma_protocols_link_technology": "Sigma 프로토콜 이해하기\", link: \"/technology/privacy-features",
       "read_privacy_best_practices_link_learn_privacy": "프라이버시 모범 사례 읽기\", link: \"/use/privacy",
-      "join_privacy_discussions_link_https": "프라이버시 토론 참여\", link: \"https://discord.gg/ergo-platform",
-      "privacy_discord_channels_link_https": "프라이버시 Discord 채널\", link: \"https://discord.gg/ergo-platform",
+      "join_privacy_discussions_link_https": "프라이버시 토론 참여\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "privacy_discord_channels_link_https": "프라이버시 Discord 채널\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergomixer_community_link_ecosystem_projects": "ErgoMixer 커뮤니티\", link: \"/ecosystem/ergomixer",
       "technical_discussions_link_https_ergoforum_org": "기술 토론\", link: \"https://ergoforum.org",
       "read_the_faq_for_beginners_link_start_faq": "초보자용 FAQ 읽기\", link: \"/start/faq",

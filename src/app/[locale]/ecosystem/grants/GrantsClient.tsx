@@ -90,7 +90,7 @@ function GrantsClient() {
                       </a>{" "}
                       on GitHub and via direct community proposals on{" "}
                       <a
-                        href="https://discord.gg/ergo-platform"
+                        href="https://discord.gg/ergo-platform-668903786361651200"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline underline-offset-2 hover:text-yellow-300"

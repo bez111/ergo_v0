@@ -333,8 +333,8 @@ export default function APIHowToPage() {
                 <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
                   <h4 className="text-md font-semibold text-purple-400 mb-2">Community resources:</h4>
                   <ul className="list-disc ml-6 text-gray-300 space-y-1">
-                    <li><a href="https://discord.gg/ergo" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Ergo Discord <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
-                    <li><a href="https://t.me/ergo_platform" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Ergo Telegram <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
+                    <li><a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Ergo Discord <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
+                    <li><a href="https://t.me/ergoplatform" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Ergo Telegram <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
                     <li><a href="https://github.com/ergoplatform" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Ergo GitHub <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
                     <li><a href="https://ergoplatform.org/en/blog/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Ergo Blog <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
                     <li>Stack Overflow with #ergo tag</li>

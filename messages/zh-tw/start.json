@@ -460,7 +460,7 @@
             },
             {
               "text": "加入開發者 Discord 頻道",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "text": "了解開發者資助",
@@ -470,7 +470,7 @@
           "communityChannels": [
             {
               "name": "開發者 Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoForum - 開發",
@@ -556,13 +556,13 @@
             },
             {
               "text": "加入 DeFi 討論",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "DeFi Discord 頻道",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "交易社群",
@@ -638,13 +638,13 @@
             },
             {
               "text": "加入投資者社群",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "交易 Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "價格討論",
@@ -715,13 +715,13 @@
             },
             {
               "text": "加入挖礦社群",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "挖礦 Discord 頻道",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "礦池社群",
@@ -787,13 +787,13 @@
             },
             {
               "text": "加入 NFT 社群",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "NFT Discord 頻道",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "藝術家社群",
@@ -859,13 +859,13 @@
             },
             {
               "text": "加入隱私討論",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "隱私 Discord 頻道",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoMixer 社群",
@@ -942,7 +942,7 @@
           "communityChannels": [
             {
               "name": "一般 Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "新手支援",
@@ -1593,7 +1593,7 @@
           "questions": [
             {
               "question": "我是行銷新手，應該從哪裡開始？",
-              "answer": "從第一步開始：加入 Discord（discord.gg/ergo-platform），觀察其他社群成員如何分享內容。然後選擇一個您熟悉的管道——通常是 Twitter 或 Reddit——並在擴展之前用兩週時間練習本指南中的策略。"
+              "answer": "從第一步開始：加入 Discord（discord.gg/ergo-platform-668903786361651200），觀察其他社群成員如何分享內容。然後選擇一個您熟悉的管道——通常是 Twitter 或 Reddit——並在擴展之前用兩週時間練習本指南中的策略。"
             },
             {
               "question": "我在哪裡可以找到要分享的內容？",
@@ -1877,45 +1877,45 @@
       "documentation_learning": "文檔與學習",
       "explore_developer_documentation_link_build_docs": "探索開發者文檔\", link: \"/docs/developers",
       "try_the_ergoscript_playground_link": "試用 ErgoScript 遊樂場\", link: \"/docs/developers/tooling/playgrounds",
-      "join_developer_discord_channels_link": "加入開發者 Discord 頻道\", link: \"https://discord.gg/ergo-platform",
+      "join_developer_discord_channels_link": "加入開發者 Discord 頻道\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "check_out_developer_grants_link_build_grants": "了解開發者資助\", link: \"/ecosystem/grants",
-      "developer_discord_link_https_discord": "開發者 Discord\", link: \"https://discord.gg/ergo-platform",
+      "developer_discord_link_https_discord": "開發者 Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergoforum_development_link_https_ergoforum_org": "ErgoForum - 開發\", link: \"https://ergoforum.org",
       "github_organization_link_https_github": "GitHub 組織\", link: \"https://github.com/ergoplatform",
       "network_and_defi_analytics_link_https_ergo_watch": "網絡與 DeFi 分析\", link: \"https://ergo.watch",
       "learn_about_sigmausd_stablecoin_link": "了解 SigmaUSD 穩定幣\", link: \"/ecosystem/sigmausd",
       "try_trading_on_spectrum_finance": "Review Current DeFi Venues\", link: \"/use/defi",
-      "join_defi_discussions_on_discord": "加入 Discord 上的 DeFi 討論\", link: \"https://discord.gg/ergo-platform",
-      "defi_discord_channels_link_https": "DeFi Discord 頻道\", link: \"https://discord.gg/ergo-platform",
+      "join_defi_discussions_on_discord": "加入 Discord 上的 DeFi 討論\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "defi_discord_channels_link_https": "DeFi Discord 頻道\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "spectrum_finance_community_link_https_spectrum_fi": "Spectrum Finance Historical Notice\", link: \"https://spectrum.fi/sunset-notice",
       "sigmausd_community_link_ecosystem_projects": "SigmaUSD 社群\", link: \"/ecosystem/sigmausd",
       "read_the_ergo_whitepaper_link": "閱讀 Ergo 白皮書\", link: \"/docs/introduction/research-whitepapers",
       "explore_the_ecosystem_link_ecosystem": "探索生態系統\", link: \"/ecosystem",
       "learn_about_erg_tokenomics_link_learn_tokenomics": "了解 ERG 代幣經濟學\", link: \"/technology/adaptive-emission",
-      "join_investor_discussions_link_https": "加入投資者討論\", link: \"https://discord.gg/ergo-platform",
-      "general_discord_link_https_discord": "一般 Discord\", link: \"https://discord.gg/ergo-platform",
+      "join_investor_discussions_link_https": "加入投資者討論\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "general_discord_link_https_discord": "一般 Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "reddit_community_link_https_reddit_com_r_ergonauts": "Reddit 社群\", link: \"https://reddit.com/r/ergonauts",
       "telegram_group_link_https_t_me_ergoplatform": "Telegram 群組\", link: \"https://t.me/ergoplatform",
       "understanding_the_algorithm_link_use_mining": "了解該算法\", link: \"/miners",
       "find_mining_pools_link_ecosystem_mining": "查找礦池\", link: \"/ecosystem/mining",
       "calculate_mining_profitability_link_use": "計算挖礦收益\", link: \"/miners",
-      "join_mining_community_link_https": "加入挖礦社群\", link: \"https://discord.gg/ergo-platform",
-      "mining_discord_channels_link_https": "挖礦 Discord 頻道\", link: \"https://discord.gg/ergo-platform",
+      "join_mining_community_link_https": "加入挖礦社群\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "mining_discord_channels_link_https": "挖礦 Discord 頻道\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "mining_pools_community_link_ecosystem_mining": "礦池社群\", link: \"/ecosystem/mining",
       "technical_support_link_https_ergoforum_org": "技術支援\", link: \"https://ergoforum.org",
       "explore_ergo_auction_house_link": "探索 Ergo 拍賣行\", link: \"/docs/ecosystem/financial/dex/trade-house",
       "learn_about_nft_creation_link": "了解 NFT 創作\", link: \"/ecosystem/tokenjay",
       "browse_nft_collections_link_ecosystem_nfts": "瀏覽 NFT 收藏\", link: \"/docs/ecosystem/nfts",
-      "join_nft_community_link_https": "加入 NFT 社群\", link: \"https://discord.gg/ergo-platform",
-      "nft_discord_channels_link_https": "NFT Discord 頻道\", link: \"https://discord.gg/ergo-platform",
+      "join_nft_community_link_https": "加入 NFT 社群\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "nft_discord_channels_link_https": "NFT Discord 頻道\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "artist_community_link_community_artists": "藝術家社群\", link: \"/start/community",
       "collector_groups_link_community_collectors": "收藏家群組\", link: \"/start/community",
       "educational_resources": "教育資源",
       "learn_about_ergomixer_link_ecosystem": "了解 ErgoMixer\", link: \"/ecosystem/ergomixer",
       "understand_sigma_protocols_link_technology": "了解 Sigma 協議\", link: \"/technology/privacy-features",
       "read_privacy_best_practices_link_learn_privacy": "閱讀隱私最佳實踐\", link: \"/use/privacy",
-      "join_privacy_discussions_link_https": "加入隱私討論\", link: \"https://discord.gg/ergo-platform",
-      "privacy_discord_channels_link_https": "隱私 Discord 頻道\", link: \"https://discord.gg/ergo-platform",
+      "join_privacy_discussions_link_https": "加入隱私討論\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "privacy_discord_channels_link_https": "隱私 Discord 頻道\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergomixer_community_link_ecosystem_projects": "ErgoMixer 社群\", link: \"/ecosystem/ergomixer",
       "technical_discussions_link_https_ergoforum_org": "技術討論\", link: \"https://ergoforum.org",
       "read_the_faq_for_beginners_link_start_faq": "閱讀初學者常見問題\", link: \"/start/faq",

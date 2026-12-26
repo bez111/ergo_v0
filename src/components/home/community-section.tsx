@@ -8,7 +8,7 @@ export function CommunitySection() {
       name: "Discord",
       description: "Join our community chat",
       icon: Discord,
-      url: "https://discord.gg/ergo",
+      url: "https://discord.gg/ergo-platform-668903786361651200",
       color: "bg-[#5865F2]/10 text-[#5865F2]",
     },
     {

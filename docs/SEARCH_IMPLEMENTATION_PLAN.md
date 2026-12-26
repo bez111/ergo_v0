@@ -348,5 +348,5 @@ const technicalTerms = [
 ## 🤝 Поддержка
 
 - Создайте issue в [GitHub](https://github.com/ergoplatform/ergo-docs/issues)
-- Обратитесь в [Discord](https://discord.gg/ergo)
+- Обратитесь в [Discord](https://discord.gg/ergo-platform-668903786361651200)
 - Проверьте [FAQ](https://docs.ergoplatform.org/faq) 

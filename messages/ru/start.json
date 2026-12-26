@@ -460,7 +460,7 @@
             },
             {
               "text": "Присоединиться к каналам Discord разработчика",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "text": "Оцените гранты для разработчиков",
@@ -470,7 +470,7 @@
           "communityChannels": [
             {
               "name": "Разработчик Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoForum - Разработка",
@@ -556,13 +556,13 @@
             },
             {
               "text": "Присоединиться к обсуждениям DeFi",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "DeFi Discord каналы",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Торговое сообщество",
@@ -638,13 +638,13 @@
             },
             {
               "text": "Присоединиться к сообществу инвесторов",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Торговый Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Ценовое обсуждение",
@@ -715,13 +715,13 @@
             },
             {
               "text": "Присоединиться к сообществу горнодобывающей промышленности",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Добыча каналов Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Сообщество майнинг-пулов",
@@ -787,13 +787,13 @@
             },
             {
               "text": "Присоединиться к сообществу NFT",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "NFT Discord каналы",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Сообщество художников",
@@ -859,13 +859,13 @@
             },
             {
               "text": "Присоединиться к приватным обсуждениям",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Личные каналы Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Сообщество ErgoMixer",
@@ -942,7 +942,7 @@
           "communityChannels": [
             {
               "name": "Общий Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Поддержка новичков",
@@ -1593,7 +1593,7 @@
           "questions": [
             {
               "question": "Я новичок в маркетинге. Где начать?",
-              "answer": "Начните с шага 1: Присоединяйтесь к Discord (discord.gg/ergo-platform) и посмотрите, как другие члены сообщества делятся контентом. Затем выберите ОДИН канал вам удобно - обычно Twitter или Reddit - и практикуйте стратегии из этого руководства на 2 недели до расширения."
+              "answer": "Начните с шага 1: Присоединяйтесь к Discord (discord.gg/ergo-platform-668903786361651200) и посмотрите, как другие члены сообщества делятся контентом. Затем выберите ОДИН канал вам удобно - обычно Twitter или Reddit - и практикуйте стратегии из этого руководства на 2 недели до расширения."
             },
             {
               "question": "Где найти контент для делиться?",
@@ -1877,45 +1877,45 @@
       "documentation_learning": "Документация и обучение",
       "explore_developer_documentation_link_build_docs": "Исследуйте документацию разработчика\", ссылка: \"/docs/developers",
       "try_the_ergoscript_playground_link": "Попробуйте ErgoScript Playground\", ссылка: \"/docs/developers/tooling/playgrounds",
-      "join_developer_discord_channels_link": "Присоединяйтесь к каналам Discord для разработчиков\", ссылка: \"https://discord.gg/ergo-platform",
+      "join_developer_discord_channels_link": "Присоединяйтесь к каналам Discord для разработчиков\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
       "check_out_developer_grants_link_build_grants": "Проверьте гранты разработчиков\", ссылка: \"/ecosystem/grants",
-      "developer_discord_link_https_discord": "Разработчик Discord\", ссылка: \"https://discord.gg/ergo-platform",
+      "developer_discord_link_https_discord": "Разработчик Discord\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergoforum_development_link_https_ergoforum_org": "ErgoForum - Разработка\", ссылка: \"https://ergoforum.org",
       "github_organization_link_https_github": "GitHub Организация\", ссылка: \"https://github.com/ergoplatform",
       "network_and_defi_analytics_link_https_ergo_watch": "Сетевой и DeFi аналитик\", ссылка: \"https://ergo.watch",
       "learn_about_sigmausd_stablecoin_link": "Узнайте о СигмаУР Стаблекоин\", ссылка: \"/ecosystem/sigmausd",
       "try_trading_on_spectrum_finance": "Review Current DeFi Venues\", link: \"/use/defi",
-      "join_defi_discussions_on_discord": "Присоединяйтесь к обсуждениям DeFi в Discord\", ссылка: \"https://discord.gg/ergo-platform",
-      "defi_discord_channels_link_https": "DeFi Discord каналы\", ссылка: \"https://discord.gg/ergo-platform",
+      "join_defi_discussions_on_discord": "Присоединяйтесь к обсуждениям DeFi в Discord\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
+      "defi_discord_channels_link_https": "DeFi Discord каналы\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
       "spectrum_finance_community_link_https_spectrum_fi": "Spectrum Finance Historical Notice\", link: \"https://spectrum.fi/sunset-notice",
       "sigmausd_community_link_ecosystem_projects": "Сообщество SigmaUS\", ссылка: \"/ecosystems/projects/sigmausd",
       "read_the_ergo_whitepaper_link": "Читать белую бумагу \"Эрго\", ссылка: \"/docs/introduction/research-whitepapers",
       "explore_the_ecosystem_link_ecosystem": "Исследование экосистемы\", ссылка: \"/ecosystem",
       "learn_about_erg_tokenomics_link_learn_tokenomics": "Узнайте о ERG Tokenomics\", ссылка: \"/technology/adaptive-emission",
-      "join_investor_discussions_link_https": "Присоединяйтесь к обсуждениям с инвесторами\", link: \"https://discord.gg/ergo-platform",
-      "general_discord_link_https_discord": "Общий Discord\", ссылка: \"https://discord.gg/ergo-platform",
+      "join_investor_discussions_link_https": "Присоединяйтесь к обсуждениям с инвесторами\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "general_discord_link_https_discord": "Общий Discord\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
       "reddit_community_link_https_reddit_com_r_ergonauts": "Сообщество Reddit\", ссылка: \"https://reddit.com/r/ergonauts",
       "telegram_group_link_https_t_me_ergoplatform": "Telegram Group\", ссылка: \"https://t.me/ergoplatform",
       "understanding_the_algorithm_link_use_mining": "Понимание алгоритма\", ссылка: \"/miners",
       "find_mining_pools_link_ecosystem_mining": "Найдите Горные пулы\", ссылка: \"/ecosystemtem/mining",
       "calculate_mining_profitability_link_use": "Вычислить прибыльность, ссылка: \"/miners",
-      "join_mining_community_link_https": "Присоединиться к сообществу добычи\", ссылка: \"https://discord.gg/ergo-platform",
-      "mining_discord_channels_link_https": "Добыча каналов Discord\", ссылка: \"https://discord.gg/ergo-platform",
+      "join_mining_community_link_https": "Присоединиться к сообществу добычи\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
+      "mining_discord_channels_link_https": "Добыча каналов Discord\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
       "mining_pools_community_link_ecosystem_mining": "Сообщество майнинг-пулов\", ссылка: \"/ecosystemum/mining",
       "technical_support_link_https_ergoforum_org": "Техническая поддержка\", ссылка: \"https://ergoforum.org",
       "explore_ergo_auction_house_link": "Исследуйте Аукционный дом Эрго \", ссылка: \"/docs/ecosystem/financial/dex/trade-house",
       "learn_about_nft_creation_link": "Узнайте о NFT Creation\", ссылка: \"/ecosystem/tokenjay",
       "browse_nft_collections_link_ecosystem_nfts": "Обзор коллекций NFT\", ссылка: \"/docs/ecosystem/nfts",
-      "join_nft_community_link_https": "Присоединиться к сообществу NFT\", link: \"https://discord.gg/ergo-platform",
-      "nft_discord_channels_link_https": "NFT Discord каналы\", ссылка: \"https://discord.gg/ergo-platform",
+      "join_nft_community_link_https": "Присоединиться к сообществу NFT\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "nft_discord_channels_link_https": "NFT Discord каналы\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
       "artist_community_link_community_artists": "Художник\", ссылка: \"/start/community",
       "collector_groups_link_community_collectors": "Коллекторские группы\", ссылка: \"/start/community",
       "educational_resources": "Учебные ресурсы",
       "learn_about_ergomixer_link_ecosystem": "Узнайте о ErgoMixer\", ссылка: \"/ecosystem/ergomixer",
       "understand_sigma_protocols_link_technology": "Понимание протоколов Сигма\", ссылка: \"/technology/privacy-features",
       "read_privacy_best_practices_link_learn_privacy": "Прочтите лучшие примеры конфиденциальности\", ссылка: \"/use/privacy",
-      "join_privacy_discussions_link_https": "Присоединяйтесь к обсуждениям о конфиденциальности\", ссылка: \"https://discord.gg/ergo-platform",
-      "privacy_discord_channels_link_https": "Конфиденциальность Discord Channels\", ссылка: \"https://discord.gg/ergo-platform",
+      "join_privacy_discussions_link_https": "Присоединяйтесь к обсуждениям о конфиденциальности\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
+      "privacy_discord_channels_link_https": "Конфиденциальность Discord Channels\", ссылка: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergomixer_community_link_ecosystem_projects": "Ссылка на ErgoMixer Community: \"/ecosystem/ergomixer",
       "technical_discussions_link_https_ergoforum_org": "Технические обсуждения\", ссылка: \"https://ergoforum.org",
       "read_the_faq_for_beginners_link_start_faq": "Читайте FAQ для начинающих\", ссылка: \"/start/faq",

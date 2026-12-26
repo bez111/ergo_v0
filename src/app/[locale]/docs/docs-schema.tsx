@@ -155,7 +155,7 @@ export function generateDocsSchema() {
         'https://twitter.com/ergoplatformorg',
         'https://github.com/ergoplatform',
         'https://t.me/ergoplatform',
-        'https://discord.gg/ergo-platform',
+        'https://discord.gg/ergo-platform-668903786361651200',
         'https://reddit.com/r/ergonauts'
       ],
       knowsAbout: [

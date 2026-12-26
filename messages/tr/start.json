@@ -460,7 +460,7 @@
             },
             {
               "text": "Geliştirici Discord Kanallarına Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "text": "Geliştirici Hibelerini İncele",
@@ -470,7 +470,7 @@
           "communityChannels": [
             {
               "name": "Geliştirici Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoForum - Geliştirme",
@@ -556,13 +556,13 @@
             },
             {
               "text": "DeFi Tartışmalarına Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "DeFi Discord Kanalları",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Ticaret Topluluğu",
@@ -638,13 +638,13 @@
             },
             {
               "text": "Yatırımcı Topluluğuna Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Ticaret Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Fiyat Tartışması",
@@ -715,13 +715,13 @@
             },
             {
               "text": "Madencilik Topluluğuna Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Madencilik Discord Kanalları",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Madencilik Havuzları Topluluğu",
@@ -787,13 +787,13 @@
             },
             {
               "text": "NFT Topluluğuna Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "NFT Discord Kanalları",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Sanatçı Topluluğu",
@@ -859,13 +859,13 @@
             },
             {
               "text": "Gizlilik Tartışmalarına Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Gizlilik Discord Kanalları",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoMixer Topluluğu",
@@ -942,7 +942,7 @@
           "communityChannels": [
             {
               "name": "Genel Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Yeni Üye Desteği",
@@ -1593,7 +1593,7 @@
           "questions": [
             {
               "question": "Pazarlamaya yeniyim. Nereden başlamalıyım?",
-              "answer": "Adım 1 ile başlayın: Discord'a katılın (discord.gg/ergo-platform) ve diğer topluluk üyelerinin içeriği nasıl paylaştığını görün. Ardından, genellikle Twitter veya Reddit olmak üzere, rahat olduğunuz BİR kanal seçin ve genişlemeden önce 2 hafta boyunca bu kılavuzdaki stratejileri uygulayın."
+              "answer": "Adım 1 ile başlayın: Discord'a katılın (discord.gg/ergo-platform-668903786361651200) ve diğer topluluk üyelerinin içeriği nasıl paylaştığını görün. Ardından, genellikle Twitter veya Reddit olmak üzere, rahat olduğunuz BİR kanal seçin ve genişlemeden önce 2 hafta boyunca bu kılavuzdaki stratejileri uygulayın."
             },
             {
               "question": "Paylaşmak için içeriği nerede bulabilirim?",
@@ -1877,45 +1877,45 @@
       "documentation_learning": "Dokümantasyon ve Öğrenme",
       "explore_developer_documentation_link_build_docs": "Geliştirici Dokümantasyonunu Keşfet\", link: \"/docs/developers",
       "try_the_ergoscript_playground_link": "ErgoScript Playground'u Dene\", link: \"/docs/developers/tooling/playgrounds",
-      "join_developer_discord_channels_link": "Geliştirici Discord Kanallarına Katıl\", link: \"https://discord.gg/ergo-platform",
+      "join_developer_discord_channels_link": "Geliştirici Discord Kanallarına Katıl\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "check_out_developer_grants_link_build_grants": "Geliştirici Hibelerini İncele\", link: \"/ecosystem/grants",
-      "developer_discord_link_https_discord": "Geliştirici Discord\", link: \"https://discord.gg/ergo-platform",
+      "developer_discord_link_https_discord": "Geliştirici Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergoforum_development_link_https_ergoforum_org": "ErgoForum - Geliştirme\", link: \"https://ergoforum.org",
       "github_organization_link_https_github": "GitHub Organizasyonu\", link: \"https://github.com/ergoplatform",
       "network_and_defi_analytics_link_https_ergo_watch": "Ağ ve DeFi analitiği\", link: \"https://ergo.watch",
       "learn_about_sigmausd_stablecoin_link": "SigmaUSD Stablecoin Hakkında Bilgi Edin\", link: \"/ecosystem/sigmausd",
       "try_trading_on_spectrum_finance": "Review Current DeFi Venues\", link: \"/use/defi",
-      "join_defi_discussions_on_discord": "Discord'da DeFi Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform",
-      "defi_discord_channels_link_https": "DeFi Discord Kanalları\", link: \"https://discord.gg/ergo-platform",
+      "join_defi_discussions_on_discord": "Discord'da DeFi Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "defi_discord_channels_link_https": "DeFi Discord Kanalları\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "spectrum_finance_community_link_https_spectrum_fi": "Spectrum Finance Historical Notice\", link: \"https://spectrum.fi/sunset-notice",
       "sigmausd_community_link_ecosystem_projects": "SigmaUSD Topluluğu\", link: \"/ecosystem/sigmausd",
       "read_the_ergo_whitepaper_link": "Ergo Teknik Belgesini Oku\", link: \"/docs/introduction/research-whitepapers",
       "explore_the_ecosystem_link_ecosystem": "Ekosistemi Keşfet\", link: \"/ecosystem",
       "learn_about_erg_tokenomics_link_learn_tokenomics": "ERG Tokenomics Hakkında Bilgi Edin\", link: \"/technology/adaptive-emission",
-      "join_investor_discussions_link_https": "Yatırımcı Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform",
-      "general_discord_link_https_discord": "Genel Discord\", link: \"https://discord.gg/ergo-platform",
+      "join_investor_discussions_link_https": "Yatırımcı Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "general_discord_link_https_discord": "Genel Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "reddit_community_link_https_reddit_com_r_ergonauts": "Reddit Topluluğu\", link: \"https://reddit.com/r/ergonauts",
       "telegram_group_link_https_t_me_ergoplatform": "Telegram Grubu\", link: \"https://t.me/ergoplatform",
       "understanding_the_algorithm_link_use_mining": "Algoritmayı anlama\", link: \"/miners",
       "find_mining_pools_link_ecosystem_mining": "Madencilik Havuzlarını Bul\", link: \"/ecosystem/mining",
       "calculate_mining_profitability_link_use": "Madencilik Karlılığını Hesapla\", link: \"/miners",
-      "join_mining_community_link_https": "Madencilik Topluluğuna Katıl\", link: \"https://discord.gg/ergo-platform",
-      "mining_discord_channels_link_https": "Madencilik Discord Kanalları\", link: \"https://discord.gg/ergo-platform",
+      "join_mining_community_link_https": "Madencilik Topluluğuna Katıl\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "mining_discord_channels_link_https": "Madencilik Discord Kanalları\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "mining_pools_community_link_ecosystem_mining": "Madencilik Havuzları Topluluğu\", link: \"/ecosystem/mining",
       "technical_support_link_https_ergoforum_org": "Teknik Destek\", link: \"https://ergoforum.org",
       "explore_ergo_auction_house_link": "Ergo Auction House'u Keşfet\", link: \"/docs/ecosystem/financial/dex/trade-house",
       "learn_about_nft_creation_link": "NFT Oluşturma Hakkında Bilgi Edin\", link: \"/ecosystem/tokenjay",
       "browse_nft_collections_link_ecosystem_nfts": "NFT Koleksiyonlarına Göz At\", link: \"/docs/ecosystem/nfts",
-      "join_nft_community_link_https": "NFT Topluluğuna Katıl\", link: \"https://discord.gg/ergo-platform",
-      "nft_discord_channels_link_https": "NFT Discord Kanalları\", link: \"https://discord.gg/ergo-platform",
+      "join_nft_community_link_https": "NFT Topluluğuna Katıl\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "nft_discord_channels_link_https": "NFT Discord Kanalları\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "artist_community_link_community_artists": "Sanatçı Topluluğu\", link: \"/start/community",
       "collector_groups_link_community_collectors": "Koleksiyoner Grupları\", link: \"/start/community",
       "educational_resources": "Eğitim Kaynakları",
       "learn_about_ergomixer_link_ecosystem": "ErgoMixer Hakkında Bilgi Edin\", link: \"/ecosystem/ergomixer",
       "understand_sigma_protocols_link_technology": "Sigma Protokollerini Anla\", link: \"/technology/privacy-features",
       "read_privacy_best_practices_link_learn_privacy": "Gizlilik En İyi Uygulamalarını Oku\", link: \"/use/privacy",
-      "join_privacy_discussions_link_https": "Gizlilik Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform",
-      "privacy_discord_channels_link_https": "Gizlilik Discord Kanalları\", link: \"https://discord.gg/ergo-platform",
+      "join_privacy_discussions_link_https": "Gizlilik Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "privacy_discord_channels_link_https": "Gizlilik Discord Kanalları\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergomixer_community_link_ecosystem_projects": "ErgoMixer Topluluğu\", link: \"/ecosystem/ergomixer",
       "technical_discussions_link_https_ergoforum_org": "Teknik Tartışmalar\", link: \"https://ergoforum.org",
       "read_the_faq_for_beginners_link_start_faq": "Yeni Başlayanlar için SSS'yi Oku\", link: \"/start/faq",

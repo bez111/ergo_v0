@@ -82,7 +82,7 @@ export default function RosenBridgePage() {
               Back to Infrastructure
             </a>
             <a
-              href="https://t.me/rosen_bridge"
+              href="https://t.me/rosenbridge_erg"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105"
@@ -114,7 +114,7 @@ export default function RosenBridgePage() {
           </p>
           <div className="flex flex-wrap gap-4 mt-4">
           <a
-            href="https://t.me/rosen_bridge"
+            href="https://t.me/rosenbridge_erg"
             target="_blank"
             rel="noopener noreferrer"
               className="inline-flex items-center px-4 py-2 bg-cyan-600 rounded-lg font-semibold text-white hover:bg-cyan-700 transition-colors"
@@ -485,7 +485,7 @@ export default function RosenBridgePage() {
           </p>
           <div className="flex flex-wrap gap-4">
             <a
-              href="https://t.me/rosen_bridge"
+              href="https://t.me/rosenbridge_erg"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-4 py-2 bg-orange-600 rounded-lg font-semibold text-white hover:bg-orange-700 transition-colors"

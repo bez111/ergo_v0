@@ -256,7 +256,7 @@ export default function AdaptiveEmissionPage() {
                         number: "03",
                         title: "Join Community",
                         description: "Participate in governance discussions",
-                        link: "https://discord.gg/ergo"
+                        link: "https://discord.gg/ergo-platform-668903786361651200"
                       },
                     ].map((item) => (
                       <div key={item.number} className="flex items-center gap-4 p-4 rounded-2xl bg-black/60 border border-white/20 hover:bg-black/70 hover:border-orange-400/40 transition-all duration-300">

@@ -460,7 +460,7 @@
             },
             {
               "text": "開発者Discordチャンネルに参加する",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "text": "開発者グラントを確認する",
@@ -470,7 +470,7 @@
           "communityChannels": [
             {
               "name": "開発者Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoForum - 開発",
@@ -556,13 +556,13 @@
             },
             {
               "text": "DeFiディスカッションに参加する",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "DeFi Discordチャンネル",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "トレーディングコミュニティ",
@@ -638,13 +638,13 @@
             },
             {
               "text": "投資家コミュニティに参加する",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "トレーディングDiscord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "価格ディスカッション",
@@ -715,13 +715,13 @@
             },
             {
               "text": "マイニングコミュニティに参加する",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "マイニングDiscordチャンネル",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "マイニングプールコミュニティ",
@@ -787,13 +787,13 @@
             },
             {
               "text": "NFTコミュニティに参加する",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "NFT Discordチャンネル",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "アーティストコミュニティ",
@@ -859,13 +859,13 @@
             },
             {
               "text": "プライバシーディスカッションに参加する",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "プライバシーDiscordチャンネル",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoMixerコミュニティ",
@@ -942,7 +942,7 @@
           "communityChannels": [
             {
               "name": "一般Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "新規ユーザーサポート",
@@ -1593,7 +1593,7 @@
           "questions": [
             {
               "question": "マーケティング初心者です。どこから始めればいいですか？",
-              "answer": "ステップ1から始めましょう：Discord（discord.gg/ergo-platform）に参加し、他のコミュニティメンバーがコンテンツをシェアする方法を見てください。次に、使いやすいチャンネルを1つ選び（通常TwitterまたはReddit）、このガイドの戦略を2週間練習してから拡大してください。"
+              "answer": "ステップ1から始めましょう：Discord（discord.gg/ergo-platform-668903786361651200）に参加し、他のコミュニティメンバーがコンテンツをシェアする方法を見てください。次に、使いやすいチャンネルを1つ選び（通常TwitterまたはReddit）、このガイドの戦略を2週間練習してから拡大してください。"
             },
             {
               "question": "シェアするコンテンツはどこで見つければいいですか？",
@@ -1877,45 +1877,45 @@
       "documentation_learning": "ドキュメントと学習",
       "explore_developer_documentation_link_build_docs": "開発者ドキュメントを探索する\", link: \"/docs/developers",
       "try_the_ergoscript_playground_link": "ErgoScriptプレイグラウンドを試す\", link: \"/docs/developers/tooling/playgrounds",
-      "join_developer_discord_channels_link": "開発者Discordチャンネルに参加する\", link: \"https://discord.gg/ergo-platform",
+      "join_developer_discord_channels_link": "開発者Discordチャンネルに参加する\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "check_out_developer_grants_link_build_grants": "開発者グラントを確認する\", link: \"/ecosystem/grants",
-      "developer_discord_link_https_discord": "開発者Discord\", link: \"https://discord.gg/ergo-platform",
+      "developer_discord_link_https_discord": "開発者Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergoforum_development_link_https_ergoforum_org": "ErgoForum - 開発\", link: \"https://ergoforum.org",
       "github_organization_link_https_github": "GitHub Organization\", link: \"https://github.com/ergoplatform",
       "network_and_defi_analytics_link_https_ergo_watch": "ネットワークとDeFiアナリティクス\", link: \"https://ergo.watch",
       "learn_about_sigmausd_stablecoin_link": "SigmaUSDステーブルコインについて学ぶ\", link: \"/ecosystem/sigmausd",
       "try_trading_on_spectrum_finance": "Review Current DeFi Venues\", link: \"/use/defi",
-      "join_defi_discussions_on_discord": "DiscordでDeFiディスカッションに参加する\", link: \"https://discord.gg/ergo-platform",
-      "defi_discord_channels_link_https": "DeFi Discordチャンネル\", link: \"https://discord.gg/ergo-platform",
+      "join_defi_discussions_on_discord": "DiscordでDeFiディスカッションに参加する\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "defi_discord_channels_link_https": "DeFi Discordチャンネル\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "spectrum_finance_community_link_https_spectrum_fi": "Spectrum Finance Historical Notice\", link: \"https://spectrum.fi/sunset-notice",
       "sigmausd_community_link_ecosystem_projects": "SigmaUSDコミュニティ\", link: \"/ecosystem/sigmausd",
       "read_the_ergo_whitepaper_link": "Ergoホワイトペーパーを読む\", link: \"/docs/introduction/research-whitepapers",
       "explore_the_ecosystem_link_ecosystem": "エコシステムを探索する\", link: \"/ecosystem",
       "learn_about_erg_tokenomics_link_learn_tokenomics": "ERGトークノミクスを学ぶ\", link: \"/technology/adaptive-emission",
-      "join_investor_discussions_link_https": "投資家ディスカッションに参加する\", link: \"https://discord.gg/ergo-platform",
-      "general_discord_link_https_discord": "一般Discord\", link: \"https://discord.gg/ergo-platform",
+      "join_investor_discussions_link_https": "投資家ディスカッションに参加する\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "general_discord_link_https_discord": "一般Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "reddit_community_link_https_reddit_com_r_ergonauts": "Redditコミュニティ\", link: \"https://reddit.com/r/ergonauts",
       "telegram_group_link_https_t_me_ergoplatform": "Telegramグループ\", link: \"https://t.me/ergoplatform",
       "understanding_the_algorithm_link_use_mining": "アルゴリズムを理解する\", link: \"/miners",
       "find_mining_pools_link_ecosystem_mining": "マイニングプールを探す\", link: \"/ecosystem/mining",
       "calculate_mining_profitability_link_use": "マイニング収益性を計算する\", link: \"/miners",
-      "join_mining_community_link_https": "マイニングコミュニティに参加する\", link: \"https://discord.gg/ergo-platform",
-      "mining_discord_channels_link_https": "マイニングDiscordチャンネル\", link: \"https://discord.gg/ergo-platform",
+      "join_mining_community_link_https": "マイニングコミュニティに参加する\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "mining_discord_channels_link_https": "マイニングDiscordチャンネル\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "mining_pools_community_link_ecosystem_mining": "マイニングプールコミュニティ\", link: \"/ecosystem/mining",
       "technical_support_link_https_ergoforum_org": "テクニカルサポート\", link: \"https://ergoforum.org",
       "explore_ergo_auction_house_link": "Ergo Auction Houseを探索する\", link: \"/docs/ecosystem/financial/dex/trade-house",
       "learn_about_nft_creation_link": "NFT作成について学ぶ\", link: \"/ecosystem/tokenjay",
       "browse_nft_collections_link_ecosystem_nfts": "NFTコレクションを閲覧する\", link: \"/docs/ecosystem/nfts",
-      "join_nft_community_link_https": "NFTコミュニティに参加する\", link: \"https://discord.gg/ergo-platform",
-      "nft_discord_channels_link_https": "NFT Discordチャンネル\", link: \"https://discord.gg/ergo-platform",
+      "join_nft_community_link_https": "NFTコミュニティに参加する\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "nft_discord_channels_link_https": "NFT Discordチャンネル\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "artist_community_link_community_artists": "アーティストコミュニティ\", link: \"/start/community",
       "collector_groups_link_community_collectors": "コレクターグループ\", link: \"/start/community",
       "educational_resources": "教育リソース",
       "learn_about_ergomixer_link_ecosystem": "ErgoMixerについて学ぶ\", link: \"/ecosystem/ergomixer",
       "understand_sigma_protocols_link_technology": "Sigmaプロトコルを理解する\", link: \"/technology/privacy-features",
       "read_privacy_best_practices_link_learn_privacy": "プライバシーのベストプラクティスを読む\", link: \"/use/privacy",
-      "join_privacy_discussions_link_https": "プライバシーディスカッションに参加する\", link: \"https://discord.gg/ergo-platform",
-      "privacy_discord_channels_link_https": "プライバシーDiscordチャンネル\", link: \"https://discord.gg/ergo-platform",
+      "join_privacy_discussions_link_https": "プライバシーディスカッションに参加する\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "privacy_discord_channels_link_https": "プライバシーDiscordチャンネル\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergomixer_community_link_ecosystem_projects": "ErgoMixerコミュニティ\", link: \"/ecosystem/ergomixer",
       "technical_discussions_link_https_ergoforum_org": "テクニカルディスカッション\", link: \"https://ergoforum.org",
       "read_the_faq_for_beginners_link_start_faq": "初心者向けFAQを読む\", link: \"/start/faq",

@@ -46,7 +46,7 @@ export default function ContributePage() {
                   <b>Grants:</b> Consider applying for <a href="https://ergoplatform.org/en/grants/" target="_blank" className="text-cyan-400 hover:underline">Development Grants</a> for larger projects.
                 </li>
                 <li>
-                  <b>Community:</b> Join the development discussions on the <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">Ergo Discord Server</a> (check relevant <span className="text-orange-400">#dev</span> channels).
+                  <b>Community:</b> Join the development discussions on the <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" className="text-cyan-400 hover:underline">Ergo Discord Server</a> (check relevant <span className="text-orange-400">#dev</span> channels).
                 </li>
               </ul>
             </div>
@@ -98,7 +98,7 @@ export default function ContributePage() {
               <h3 className="text-lg font-semibold mb-2">Getting Started</h3>
               <ul className="list-disc ml-6 text-gray-300 space-y-2">
                 <li><b>Explore:</b> Browse the different contribution areas linked above.</li>
-                <li><b>Connect:</b> Join the <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">Ergo Discord Server</a> and introduce yourself in relevant channels (e.g., #development, #documentation, #marketing).</li>
+                <li><b>Connect:</b> Join the <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" className="text-cyan-400 hover:underline">Ergo Discord Server</a> and introduce yourself in relevant channels (e.g., #development, #documentation, #marketing).</li>
                 <li><b>Find a Task:</b> Look for open issues, bounties, or areas needing improvement that match your skills and interests. Don't hesitate to ask for guidance!</li>
                 <li><b>Contribute:</b> Follow the specific guidelines for the area you're contributing to (e.g., technical guidelines for code, documentation style guide for docs).</li>
               </ul>
@@ -124,7 +124,7 @@ export default function ContributePage() {
             <div>
               <h2 className="text-2xl font-bold mb-4">How to Contribute as a Developer</h2>
               <ol className="list-decimal ml-6 text-gray-300 space-y-2 mb-4">
-                <li><b>Join the Ergo Community:</b> Connect with other developers and Ergo team members on our <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">Discord Server</a>. Make sure to enable the development channels for relevant discussions.</li>
+                <li><b>Join the Ergo Community:</b> Connect with other developers and Ergo team members on our <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" className="text-cyan-400 hover:underline">Discord Server</a>. Make sure to enable the development channels for relevant discussions.</li>
                 <li><b>Explore Opportunities:</b> Visit our <a href="https://bounties.ergo.community/" target="_blank" className="text-cyan-400 hover:underline">Bounties</a> and <a href="https://ergoplatform.org/en/grants/" target="_blank" className="text-cyan-400 hover:underline">Grants</a> pages to find out about ongoing projects and tasks you can contribute to.</li>
                 <li><b>Submit Your Work:</b> Once you've completed a task or project, you can submit your work for review.</li>
               </ol>
@@ -221,7 +221,7 @@ export default function ContributePage() {
               <h2 className="text-2xl font-bold mb-4">Join the Conversation</h2>
               <ul className="list-disc ml-6 text-gray-300 space-y-2">
                 <li>
-                  <b>Telegram and Discord:</b> Dive into discussions on our <a href="https://t.me/ergoplatform" target="_blank" className="text-cyan-400 hover:underline">Telegram group</a> or the <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">#marketing channel on Discord</a>. Collaborate, share ideas, and help steer our grassroots initiatives.
+                  <b>Telegram and Discord:</b> Dive into discussions on our <a href="https://t.me/ergoplatform" target="_blank" className="text-cyan-400 hover:underline">Telegram group</a> or the <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" className="text-cyan-400 hover:underline">#marketing channel on Discord</a>. Collaborate, share ideas, and help steer our grassroots initiatives.
                 </li>
               </ul>
             </div>
@@ -353,7 +353,7 @@ export default function ContributePage() {
                     <b>Learn more:</b> <a href="https://sigmanauts.org/" target="_blank" className="text-cyan-400 hover:underline">Sigmanauts.org</a>
                   </div>
                   <div className="mb-2">
-                    <b>Discord:</b> <a href="https://discord.gg/ergo" target="_blank" className="text-cyan-400 hover:underline">Join the Ergo Discord</a>
+                    <b>Discord:</b> <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" className="text-cyan-400 hover:underline">Join the Ergo Discord</a>
                   </div>
                 </CardContent>
               </Card>

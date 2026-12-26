@@ -23,7 +23,7 @@ const faqs = [
     question: "Need help getting started?",
     answer: "Join our active Discord community for real-time support and discussions.",
     cta: "Ask in Discord",
-    link: "https://discord.gg/ergo",
+    link: "https://discord.gg/ergo-platform-668903786361651200",
   },
 ]
 

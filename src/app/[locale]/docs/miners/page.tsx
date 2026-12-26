@@ -764,7 +764,7 @@ export default async function MinersResourcesPage({ params }: { params: Promise<
                className="flex items-center justify-center p-4 bg-neutral-800/50 rounded-lg hover:bg-neutral-800 transition-colors">
               <span className="text-white font-semibold">Telegram Mining</span>
             </a>
-            <a href="https://discord.gg/ergo-platform" target="_blank" rel="noopener noreferrer" 
+            <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" 
                className="flex items-center justify-center p-4 bg-neutral-800/50 rounded-lg hover:bg-neutral-800 transition-colors">
               <span className="text-white font-semibold">Discord #mining</span>
             </a>

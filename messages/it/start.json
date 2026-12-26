@@ -460,7 +460,7 @@
             },
             {
               "text": "Unisciti ai Canali Discord per Sviluppatori",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "text": "Scopri i Grant per Sviluppatori",
@@ -470,7 +470,7 @@
           "communityChannels": [
             {
               "name": "Discord Sviluppatori",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "ErgoForum - Sviluppo",
@@ -556,13 +556,13 @@
             },
             {
               "text": "Partecipa alle Discussioni DeFi",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Canali Discord DeFi",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Community di Trading",
@@ -638,13 +638,13 @@
             },
             {
               "text": "Unisciti alla Community degli Investitori",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Discord Trading",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Discussioni sui Prezzi",
@@ -715,13 +715,13 @@
             },
             {
               "text": "Unisciti alla Community dei Miner",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Canali Discord per il Mining",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Community dei Pool di Mining",
@@ -787,13 +787,13 @@
             },
             {
               "text": "Unisciti alla Community NFT",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Canali Discord NFT",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Community degli Artisti",
@@ -859,13 +859,13 @@
             },
             {
               "text": "Unisciti alle Discussioni sulla Privacy",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             }
           ],
           "communityChannels": [
             {
               "name": "Canali Discord sulla Privacy",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Community ErgoMixer",
@@ -942,7 +942,7 @@
           "communityChannels": [
             {
               "name": "Discord Generale",
-              "link": "https://discord.gg/ergo-platform"
+              "link": "https://discord.gg/ergo-platform-668903786361651200"
             },
             {
               "name": "Supporto per Nuovi Arrivati",
@@ -1593,7 +1593,7 @@
           "questions": [
             {
               "question": "Sono nuovo al marketing. Da dove devo iniziare?",
-              "answer": "Inizia dal Passo 1: Unisciti a Discord (discord.gg/ergo-platform) e osserva come gli altri membri della community condividono i contenuti. Poi scegli UN canale con cui ti trovi a tuo agio - di solito Twitter o Reddit - e pratica le strategie di questa guida per 2 settimane prima di espanderti."
+              "answer": "Inizia dal Passo 1: Unisciti a Discord (discord.gg/ergo-platform-668903786361651200) e osserva come gli altri membri della community condividono i contenuti. Poi scegli UN canale con cui ti trovi a tuo agio - di solito Twitter o Reddit - e pratica le strategie di questa guida per 2 settimane prima di espanderti."
             },
             {
               "question": "Dove trovo contenuti da condividere?",
@@ -1877,45 +1877,45 @@
       "documentation_learning": "Documentazione e Apprendimento",
       "explore_developer_documentation_link_build_docs": "Esplora la Documentazione per Sviluppatori\", link: \"/docs/developers",
       "try_the_ergoscript_playground_link": "Prova il Playground di ErgoScript\", link: \"/docs/developers/tooling/playgrounds",
-      "join_developer_discord_channels_link": "Unisciti ai Canali Discord per Sviluppatori\", link: \"https://discord.gg/ergo-platform",
+      "join_developer_discord_channels_link": "Unisciti ai Canali Discord per Sviluppatori\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "check_out_developer_grants_link_build_grants": "Scopri i Grant per Sviluppatori\", link: \"/ecosystem/grants",
-      "developer_discord_link_https_discord": "Discord Sviluppatori\", link: \"https://discord.gg/ergo-platform",
+      "developer_discord_link_https_discord": "Discord Sviluppatori\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergoforum_development_link_https_ergoforum_org": "ErgoForum - Sviluppo\", link: \"https://ergoforum.org",
       "github_organization_link_https_github": "Organizzazione GitHub\", link: \"https://github.com/ergoplatform",
       "network_and_defi_analytics_link_https_ergo_watch": "Analisi della rete e della DeFi\", link: \"https://ergo.watch",
       "learn_about_sigmausd_stablecoin_link": "Scopri lo Stablecoin SigmaUSD\", link: \"/ecosystem/sigmausd",
       "try_trading_on_spectrum_finance": "Review Current DeFi Venues\", link: \"/use/defi",
-      "join_defi_discussions_on_discord": "Partecipa alle Discussioni DeFi su Discord\", link: \"https://discord.gg/ergo-platform",
-      "defi_discord_channels_link_https": "Canali Discord DeFi\", link: \"https://discord.gg/ergo-platform",
+      "join_defi_discussions_on_discord": "Partecipa alle Discussioni DeFi su Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "defi_discord_channels_link_https": "Canali Discord DeFi\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "spectrum_finance_community_link_https_spectrum_fi": "Spectrum Finance Historical Notice\", link: \"https://spectrum.fi/sunset-notice",
       "sigmausd_community_link_ecosystem_projects": "Community SigmaUSD\", link: \"/ecosystem/sigmausd",
       "read_the_ergo_whitepaper_link": "Leggi il Whitepaper di Ergo\", link: \"/docs/introduction/research-whitepapers",
       "explore_the_ecosystem_link_ecosystem": "Esplora l'Ecosistema\", link: \"/ecosystem",
       "learn_about_erg_tokenomics_link_learn_tokenomics": "Scopri la Tokenomics di ERG\", link: \"/technology/adaptive-emission",
-      "join_investor_discussions_link_https": "Unisciti alle Discussioni degli Investitori\", link: \"https://discord.gg/ergo-platform",
-      "general_discord_link_https_discord": "Discord Generale\", link: \"https://discord.gg/ergo-platform",
+      "join_investor_discussions_link_https": "Unisciti alle Discussioni degli Investitori\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "general_discord_link_https_discord": "Discord Generale\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "reddit_community_link_https_reddit_com_r_ergonauts": "Community Reddit\", link: \"https://reddit.com/r/ergonauts",
       "telegram_group_link_https_t_me_ergoplatform": "Gruppo Telegram\", link: \"https://t.me/ergoplatform",
       "understanding_the_algorithm_link_use_mining": "Comprensione dell'algoritmo\", link: \"/miners",
       "find_mining_pools_link_ecosystem_mining": "Trova Pool di Mining\", link: \"/ecosystem/mining",
       "calculate_mining_profitability_link_use": "Calcola la Redditività del Mining\", link: \"/miners",
-      "join_mining_community_link_https": "Unisciti alla Community dei Miner\", link: \"https://discord.gg/ergo-platform",
-      "mining_discord_channels_link_https": "Canali Discord per il Mining\", link: \"https://discord.gg/ergo-platform",
+      "join_mining_community_link_https": "Unisciti alla Community dei Miner\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "mining_discord_channels_link_https": "Canali Discord per il Mining\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "mining_pools_community_link_ecosystem_mining": "Community dei Pool di Mining\", link: \"/ecosystem/mining",
       "technical_support_link_https_ergoforum_org": "Supporto Tecnico\", link: \"https://ergoforum.org",
       "explore_ergo_auction_house_link": "Esplora Ergo Auction House\", link: \"/docs/ecosystem/financial/dex/trade-house",
       "learn_about_nft_creation_link": "Scopri la Creazione di NFT\", link: \"/ecosystem/tokenjay",
       "browse_nft_collections_link_ecosystem_nfts": "Sfoglia le Collezioni NFT\", link: \"/docs/ecosystem/nfts",
-      "join_nft_community_link_https": "Unisciti alla Community NFT\", link: \"https://discord.gg/ergo-platform",
-      "nft_discord_channels_link_https": "Canali Discord NFT\", link: \"https://discord.gg/ergo-platform",
+      "join_nft_community_link_https": "Unisciti alla Community NFT\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "nft_discord_channels_link_https": "Canali Discord NFT\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "artist_community_link_community_artists": "Community degli Artisti\", link: \"/start/community",
       "collector_groups_link_community_collectors": "Gruppi di Collezionisti\", link: \"/start/community",
       "educational_resources": "Risorse Educative",
       "learn_about_ergomixer_link_ecosystem": "Scopri ErgoMixer\", link: \"/ecosystem/ergomixer",
       "understand_sigma_protocols_link_technology": "Comprendi i Protocolli Sigma\", link: \"/technology/privacy-features",
       "read_privacy_best_practices_link_learn_privacy": "Leggi le Migliori Pratiche per la Privacy\", link: \"/use/privacy",
-      "join_privacy_discussions_link_https": "Unisciti alle Discussioni sulla Privacy\", link: \"https://discord.gg/ergo-platform",
-      "privacy_discord_channels_link_https": "Canali Discord sulla Privacy\", link: \"https://discord.gg/ergo-platform",
+      "join_privacy_discussions_link_https": "Unisciti alle Discussioni sulla Privacy\", link: \"https://discord.gg/ergo-platform-668903786361651200",
+      "privacy_discord_channels_link_https": "Canali Discord sulla Privacy\", link: \"https://discord.gg/ergo-platform-668903786361651200",
       "ergomixer_community_link_ecosystem_projects": "Community ErgoMixer\", link: \"/ecosystem/ergomixer",
       "technical_discussions_link_https_ergoforum_org": "Discussioni Tecniche\", link: \"https://ergoforum.org",
       "read_the_faq_for_beginners_link_start_faq": "Leggi le FAQ per Principianti\", link: \"/start/faq",

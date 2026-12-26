@@ -211,7 +211,7 @@ export function buildDocsSearchIndex(t?: (key: string) => string, locale = "en")
             },
             {
               title: "Discord: Privacy Channel",
-              url: "https://discord.gg/ergo",
+              url: "https://discord.gg/ergo-platform-668903786361651200",
               type: "discord"
             }
           ];
