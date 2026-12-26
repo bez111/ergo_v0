@@ -70,7 +70,7 @@ export const agentEntrypoints = {
   agent_host: AGENT_HOST_URL,
 } as const
 
-export const agentCapabilities = [
+const agentCapabilities = [
   {
     id: "discover_agent_economy",
     label: "Discover Agent Economy surfaces",
