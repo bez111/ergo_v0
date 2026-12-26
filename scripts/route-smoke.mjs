@@ -136,7 +136,8 @@ for (const route of routesToCheck) {
     fetchError = error instanceof Error ? error.message : String(error)
   }
 
-  const lower = body.toLowerCase()
+  // Next.js puts its own "not found" page into the scripts of every page.
+  const lower = body.replace(/<script\b[\s\S]*?<\/script>/gi, "").toLowerCase()
   const badBody =
     lower.includes("internal server error") ||
     lower.includes("application error") ||
