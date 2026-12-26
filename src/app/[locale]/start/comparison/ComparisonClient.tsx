@@ -567,7 +567,7 @@ export default function ComparisonClient() {
               
               <div className="mt-8 text-center">
                 <p className="text-xs text-neutral-400">
-                  {tComparisonClient("whatsNext.sourcesLabel")} {isoDate}. Sources: <a href="https://ergoplatform.org/en/blog/2021-07-20-autolykosv2/" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80">{tComparison("cta.links.autolykos")}</a> · <a href="https://github.com/ergoplatform/ergo" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80">{tComparison("cta.links.github")}</a>
+                  {tComparisonClient("whatsNext.sourcesLabel")} {isoDate}. Sources: <a href="https://ergoplatform.org/docs/ErgoPow.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80">{tComparison("cta.links.autolykos")}</a> · <a href="https://github.com/ergoplatform/ergo" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80">{tComparison("cta.links.github")}</a>
                 </p>
               </div>
             </div>

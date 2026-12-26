@@ -201,7 +201,7 @@ const tx = appkit.newTx()
             <h3 className="font-bold text-orange-400 mb-2">Official App</h3>
             <p className="text-gray-300 text-sm">Launch the Duckpools dApp and try live pools and farming.</p>
           </a>
-          <a href="https://ergoplatform.org/en/blog/2023-10-01-duckpools/" target="_blank" rel="noopener noreferrer"
+          <a href="https://ergoplatform.org/en/blog/2023-01-22-Duckpools-A-Lending-and-Borrowing-Protocol-on-Ergo/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
             <h3 className="font-bold text-orange-400 mb-2">Protocol Overview</h3>
             <p className="text-gray-300 text-sm">Read the official blog post about Duckpools protocol.</p>

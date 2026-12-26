@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             <Shield className="w-5 h-5 mr-2" /> Explore Privacy Features
           </Link>
           <Link
-            href="https://ergoplatform.org/en/blog/2021-11-10-learning-ergo-101-eutxo-explained-for-human-beings/"
+            href="https://dav009.medium.com/learning-ergo-101-blockchain-paradigm-eutxo-c90b0274cf5e"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"

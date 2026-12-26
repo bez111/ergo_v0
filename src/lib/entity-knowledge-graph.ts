@@ -47,7 +47,7 @@ const entities = {
     "subjectOf": {
       "@type": "Book",
       "name": "Ergo Whitepaper",
-      "url": "https://ergoplatform.org/en/whitepaper.pdf"
+      "url": "https://ergoplatform.org/docs/whitepaper.pdf"
     }
   },
   

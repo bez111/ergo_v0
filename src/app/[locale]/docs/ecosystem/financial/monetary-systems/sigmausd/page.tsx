@@ -384,19 +384,19 @@ const tx = appkit.newTx()
              <ul className="space-y-2 text-gray-300">
                <li className="flex items-center gap-2">
                  <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="https://ergoplatform.org/en/blog/2021-03-18-ageusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Building Ergo: How the AgeUSD stablecoin works</a>
+                 <a href="https://ergoplatform.org/en/blog/2021-02-05-building-ergo-how-the-ageusd-stablecoin-works/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Building Ergo: How the AgeUSD stablecoin works</a>
                </li>
                <li className="flex items-center gap-2">
                  <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="https://ergoplatform.org/en/blog/2021-03-18-ageusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">AgeUSD Protocol: SigRSV and SigUSD</a>
+                 <a href="https://ergoplatform.org/en/blog/2021-07-30-ergos-ageusd-protocol-sigrsv-and-sigusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">AgeUSD Protocol: SigRSV and SigUSD</a>
                </li>
                <li className="flex items-center gap-2">
                  <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="https://ergoplatform.org/en/blog/2021-03-18-ageusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">SigmaUSD vs the competition</a>
+                 <a href="https://curiaregiscrypto.medium.com/sigmausd-vs-the-competition-e70b23fe37a3" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">SigmaUSD vs the competition</a>
                </li>
                <li className="flex items-center gap-2">
                  <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="https://ergoplatform.org/en/blog/2021-03-18-ageusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Risk and reward mechanism</a>
+                 <a href="https://veriumfellow.medium.com/introduction-to-ergos-sigmausd-stablecoin-risk-and-reward-mechanism-18690b52d672" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Risk and reward mechanism</a>
                </li>
              </ul>
            </div>

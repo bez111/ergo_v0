@@ -2450,7 +2450,7 @@ async function fulfillBabelBox(opp: BabelOpportunity): Promise<string> {
     solution: "Design contracts with rent awareness: sufficient ERG reserves, refresh mechanisms, and state recreation patterns. Anyone can refresh a box to reset the rent timer.",
 
     howItWorks: [
-      "Ergo charges ~0.14 ERG/byte per 4 years for storage",
+      "After about 4 years Ergo charges 0.00125 ERG per byte, so about 0.14 ERG for a simple box",
       "Boxes below minimum value can be collected by miners after rent period",
       "Refresh = spend and recreate box with same state (resets timer)",
       "Anyone can refresh (no signature needed if state preserved)",

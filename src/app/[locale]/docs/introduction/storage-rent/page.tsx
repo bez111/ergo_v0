@@ -68,7 +68,7 @@ export default function StorageRentPage() {
               <Shield className="w-5 h-5 mr-2" /> Key Features
             </Link>
             <Link
-              href="https://ergoplatform.org/en/blog/2023-07-20-storage-rent/"
+              href="https://ergoplatform.org/en/blog/2022-02-18-ergo-explainer-storage-rent/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"
@@ -136,7 +136,7 @@ export default function StorageRentPage() {
             Ergo's demurrage mechanism rewards miners uniquely by allowing them to claim valuable assets within a UTXO if the ERGs available are insufficient to cover the rent. This principle applies to various assets, including NFTs and stablecoins like SigUSD, and promotes increased participation and active asset management.
           </p>
           <p className="text-gray-300 mb-4">
-            While it enhances network security and reduces blockchain bloat, it could lead to uninformed users inadvertently losing valuable assets if they fail to maintain enough ERGs. Users are strongly advised to thoroughly understand Ergo's demurrage mechanism and ensure they possess enough ERGs to protect their valuable assets. <a href="https://ergoplatform.org/en/blog/2023-07-20-storage-rent/" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">For more information, click here.</a>
+            While it enhances network security and reduces blockchain bloat, it could lead to uninformed users inadvertently losing valuable assets if they fail to maintain enough ERGs. Users are strongly advised to thoroughly understand Ergo's demurrage mechanism and ensure they possess enough ERGs to protect their valuable assets. <a href="https://ergoplatform.org/en/blog/2022-02-18-ergo-explainer-storage-rent/" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">For more information, click here.</a>
           </p>
         </div>
 
@@ -163,7 +163,7 @@ export default function StorageRentPage() {
           <h3 className="text-xl font-bold mb-4 text-center">Additional Resources</h3>
           <div className="grid md:grid-cols-2 gap-4">
             <a
-              href="https://ergoplatform.org/en/blog/2023-07-20-storage-rent/"
+              href="https://docs.ergoplatform.com/mining/rent/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 bg-neutral-800 rounded-lg p-4 hover:bg-orange-500/10 transition-all hover:scale-105"
@@ -349,7 +349,7 @@ export default function StorageRentPage() {
           </p>
           <div className="grid md:grid-cols-3 gap-4">
             <a
-              href="https://ergoplatform.org/blog/2022-02-18-ergo-explainer-storage-rent/"
+              href="https://ergoplatform.org/en/blog/2022-02-18-ergo-explainer-storage-rent/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 bg-neutral-800 rounded-lg p-4 hover:bg-orange-500/10 transition-all hover:scale-105"
@@ -369,7 +369,7 @@ export default function StorageRentPage() {
               <ExternalLink className="w-4 h-4 ml-auto text-gray-400" />
             </a>
             <a
-              href="https://ergoplatform.org/blog/2020_04_21_ergo_positioning/"
+              href="https://ergoplatform.org/en/blog/2020_04_21_ergo_positioning/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 bg-neutral-800 rounded-lg p-4 hover:bg-orange-500/10 transition-all hover:scale-105"

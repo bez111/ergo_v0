@@ -117,7 +117,7 @@ export default function ResearchClient() {
     { title: "ErgoTree Specification", url: "https://ergoplatform.org/docs/ErgoTree.pdf", icon: FileText },
     { title: t("developerResources.items.2.title"), url: "https://github.com/ergoplatform/ergo", icon: GitBranch },
     { title: t("developerResources.items.3.title"), url: "https://github.com/ergoplatform/sigma-rust", icon: Shield },
-    { title: t("developerResources.items.4.title"), url: "https://ergoplatform.org/en/blog/2020_05_28-ergomixer/", icon: Eye },
+    { title: t("developerResources.items.4.title"), url: "https://ergoplatform.org/en/blog/2021-05-12-ergomixer/", icon: Eye },
   ]
 
   return (

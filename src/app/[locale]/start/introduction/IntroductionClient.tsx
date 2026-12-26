@@ -158,7 +158,7 @@ export default function IntroductionClient() {
                 </div>
               </Alert>
               <div className="mt-4 text-xs text-neutral-400">
-                {tIntroductionClient("headings.references")}: <a href="https://ergoplatform.org/en/blog/2021-07-20-autolykosv2/" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80">{t("introduction.references.autolykos")}</a> ·
+                {tIntroductionClient("headings.references")}: <a href="https://ergoplatform.org/docs/ErgoPow.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80">{t("introduction.references.autolykos")}</a> ·
                 <a href="https://github.com/ergoplatform/ergo" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80 ml-2">{t("introduction.references.ergoGithub")}</a>
               </div>
             </div>

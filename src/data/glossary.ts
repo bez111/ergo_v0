@@ -327,7 +327,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Keeps full node requirements manageable",
     ],
     
-    technicalDetails: "After 1,051,200 blocks (~4 years), a box's storage rent equals 0.14 ERG per 1KB of box size. Miners can include a 'storage rent collection' transaction that either: (1) reduces the box value by the rent amount, or (2) if value < rent, claims the entire box. Users can reset the timer by moving their funds.",
+    technicalDetails: "After 1,051,200 blocks (~4 years), a box owes storage rent of 0.00125 ERG per byte: about 0.14 ERG for a simple box, 1.25 ERG per 1,000 bytes. Miners can include a 'storage rent collection' transaction that either: (1) reduces the box value by the rent amount, or (2) if value < rent, claims the entire box. Users can reset the timer by moving their funds.",
     
     useCases: [
       "Automatic dust cleanup (tiny UTXOs)",
@@ -345,7 +345,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       },
       {
         question: "Will I lose my ERG to Storage Rent?",
-        answer: "Only if you don't touch your funds for ~4 years AND don't have enough to cover the tiny rent (~0.14 ERG per KB). Simply moving your funds resets the timer. Active users are unaffected.",
+        answer: "Only if you don't touch your funds for ~4 years AND don't have enough to cover the tiny rent (~0.14 ERG for a simple box). Simply moving your funds resets the timer. Active users are unaffected.",
       },
       {
         question: "Why does Ergo need Storage Rent?",

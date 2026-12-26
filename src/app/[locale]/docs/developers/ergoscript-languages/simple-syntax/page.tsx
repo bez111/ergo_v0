@@ -183,7 +183,7 @@ val computeAsVal: Int => Int = {
             : Comprehensive language specification for ErgoScript.
           </li>
           <li>
-            <a href="https://ergoplatform.org/en/blog/2021_07_26_ergo_script_guide/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">
+            <a href="https://ergoplatform.org/docs/ErgoScript.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">
               ErgoScript Reference Guide
             </a>
             : A detailed guide on writing ErgoScript.

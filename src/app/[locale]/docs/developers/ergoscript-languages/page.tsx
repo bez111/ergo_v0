@@ -253,7 +253,7 @@ export default function ErgoScriptLanguagesPage() {
             <li><Link href="/docs/developers/ergoscript-languages/sigma-propositions" className="text-cyan-400 hover:underline">Schnorr Signatures</Link></li>
             <li><Link href="/docs/introduction/nipopows" className="text-cyan-400 hover:underline">Light Verifying Nodes</Link></li>
             <li><Link href="/docs/introduction/eutxo" className="text-cyan-400 hover:underline">eUTXO Model Explanation</Link></li>
-            <li><a href="https://ergoplatform.org/en/whitepaper/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Whitepaper</a></li>
+            <li><a href="https://ergoplatform.org/docs/whitepaper.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Whitepaper</a></li>
             <li><a href="https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/docs/LangSpec.md" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ErgoScript Language Specification</a> (Detailed reference)</li>
             <li><a href="https://ergoplatform.org/docs/AdvancedErgoScriptTutorial.pdf" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Advanced ErgoScript Tutorial</a></li>
           </ul>

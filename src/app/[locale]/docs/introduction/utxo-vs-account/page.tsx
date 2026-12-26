@@ -59,8 +59,8 @@ export default function EutxoPage() {
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h3 className="text-xl font-semibold mb-2">Articles</h3>
             <ul className="list-disc pl-6 space-y-2 text-gray-300">
-              <li><a href="https://ergoplatform.org/en/blog/2021-11-10-learning-ergo-101-eutxo-explained-for-human-beings/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">Learning Ergo 101 : eUTXO explained for human beings <ExternalLink className="w-4 h-4" /></a></li>
-              <li><a href="https://ergoplatform.org/en/blog/2022-01-10-off-chain-logic-and-eutxo/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">Off-chain logic & eUTXO <ExternalLink className="w-4 h-4" /></a></li>
+              <li><a href="https://dav009.medium.com/learning-ergo-101-blockchain-paradigm-eutxo-c90b0274cf5e" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">Learning Ergo 101 : eUTXO explained for human beings <ExternalLink className="w-4 h-4" /></a></li>
+              <li><a href="https://ergoplatform.org/en/blog/2021-10-04-off-chain-logic-and-eutxo/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">Off-chain logic & eUTXO <ExternalLink className="w-4 h-4" /></a></li>
               <li><a href="https://iohk.io/en/blog/posts/2021/08/12/the-utxo-alliance-announcement/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">The UTXO Alliance Announcement <ExternalLink className="w-4 h-4" /></a></li>
             </ul>
           </div>

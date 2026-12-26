@@ -44,7 +44,7 @@ export default function ContributePage() {
                   <b>Bounties:</b> Explore the <a href="https://bounties.ergo.community/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">official Ergo Bounties Board</a> for funded tasks.
                 </li>
                 <li>
-                  <b>Grants:</b> Consider applying for <a href="https://ergoplatform.org/en/grants/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Development Grants</a> for larger projects.
+                  <b>Grants:</b> Consider applying for <a href="https://ergoplatform.org/en/discover/#GrantsAndBounties" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Development Grants</a> for larger projects.
                 </li>
                 <li>
                   <b>Community:</b> Join the development discussions on the <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Discord Server</a> (check relevant <span className="text-orange-400">#dev</span> channels).
@@ -126,7 +126,7 @@ export default function ContributePage() {
               <h2 className="text-2xl font-bold mb-4">How to Contribute as a Developer</h2>
               <ol className="list-decimal ml-6 text-gray-300 space-y-2 mb-4">
                 <li><b>Join the Ergo Community:</b> Connect with other developers and Ergo team members on our <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Discord Server</a>. Make sure to enable the development channels for relevant discussions.</li>
-                <li><b>Explore Opportunities:</b> Visit our <a href="https://bounties.ergo.community/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Bounties</a> and <a href="https://ergoplatform.org/en/grants/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Grants</a> pages to find out about ongoing projects and tasks you can contribute to.</li>
+                <li><b>Explore Opportunities:</b> Visit our <a href="https://bounties.ergo.community/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Bounties</a> and <a href="https://ergoplatform.org/en/discover/#GrantsAndBounties" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Grants</a> pages to find out about ongoing projects and tasks you can contribute to.</li>
                 <li><b>Submit Your Work:</b> Once you've completed a task or project, you can submit your work for review.</li>
               </ol>
             </div>
@@ -192,7 +192,7 @@ export default function ContributePage() {
               <p className="mb-2 text-gray-300">The Educational Reward Program is designed to stimulate the creation of educational content that benefits the Ergo community. We believe in the power of knowledge-sharing and empowerment as key drivers of growth. If you have educational content, even if it's not explicitly mentioned here, it could still be eligible for a reward. We invite you to contribute any educational materials that can enrich learning experiences.</p>
               <p className="mb-2 text-gray-300">At present, we are actively rewarding contributions to Developer Tutorials and Guides. These rewards are open to contributors of all skill levels. If you have valuable insights or knowledge to share, you can submit your educational contributions directly to our documentation repository. <a href="https://github.com/ergoplatform/ergodocs" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Visit this link to make your valuable contributions.</a></p>
               <h4 className="font-semibold mb-1">Development Reward Program</h4>
-              <p className="mb-2 text-gray-300">The Development Reward Program is our way of acknowledging and appreciating significant contributions to the Ergo repositories. If your contributions have significantly enhanced the development and improvement of the Ergo ecosystem, you could be eligible for a reward. <a href="https://ergoplatform.org/en/grants/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">You can find the details and guidelines for this program here.</a></p>
+              <p className="mb-2 text-gray-300">The Development Reward Program is our way of acknowledging and appreciating significant contributions to the Ergo repositories. If your contributions have significantly enhanced the development and improvement of the Ergo ecosystem, you could be eligible for a reward. <a href="https://ergoplatform.org/en/discover/#GrantsAndBounties" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">You can find the details and guidelines for this program here.</a></p>
               <p className="text-gray-400">We deeply appreciate the time, dedication, and expertise you invest in enhancing our ecosystem. By participating in our mission to improve educational materials and drive development within the Ergo community, you are playing a crucial role in the collective growth and success of the platform.</p>
             </div>
             <div>

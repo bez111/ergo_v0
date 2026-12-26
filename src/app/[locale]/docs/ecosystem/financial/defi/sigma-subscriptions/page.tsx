@@ -202,7 +202,7 @@ const tx = appkit.newTx()
             <h3 className="font-bold text-orange-400 mb-2">Official App</h3>
             <p className="text-gray-300 text-sm">Launch the Sigma Subscriptions dApp and try live subscriptions.</p>
           </a>
-          <a href="https://ergoplatform.org/en/blog/2023-11-13-sigma-subscriptions/" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/cornbelt-dev/sigma-subscriptions" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
             <h3 className="font-bold text-orange-400 mb-2">Protocol Overview</h3>
             <p className="text-gray-300 text-sm">Read the official blog post about Sigma Subscriptions protocol.</p>

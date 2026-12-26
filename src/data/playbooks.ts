@@ -439,7 +439,7 @@ export const playbooks: Playbook[] = [
         duration: "30 minutes",
         resources: [
           { type: 'doc', title: "Governance Model", href: "/docs/miners/governance" },
-          { type: 'link', title: "Ergo Foundation", href: "https://ergoplatform.org/foundation" },
+          { type: 'link', title: "Ergo Foundation", href: "https://ergoplatform.org/en/about/" },
         ]
       },
       {

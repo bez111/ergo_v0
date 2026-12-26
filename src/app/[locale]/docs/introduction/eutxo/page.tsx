@@ -31,8 +31,8 @@ export const metadata = docsMetadata("/docs/introduction/eutxo")
 
 const resourceLinks = {
   articles: [
-    { title: "Learning Ergo 101 : eUTXO explained for human beings", url: "https://ergoplatform.org/en/blog/2021-11-10-learning-ergo-101-eutxo-explained-for-human-beings/" },
-    { title: "Off-chain logic & eUTXO", url: "https://ergoplatform.org/en/blog/2022-01-10-off-chain-logic-and-eutxo/" },
+    { title: "Learning Ergo 101 : eUTXO explained for human beings", url: "https://dav009.medium.com/learning-ergo-101-blockchain-paradigm-eutxo-c90b0274cf5e" },
+    { title: "Off-chain logic & eUTXO", url: "https://ergoplatform.org/en/blog/2021-10-04-off-chain-logic-and-eutxo/" },
     { title: "The UTXO Alliance Announcement", url: "https://iohk.io/en/blog/posts/2021/08/12/the-utxo-alliance-announcement/" },
   ],
   docs: [

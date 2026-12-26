@@ -32,7 +32,7 @@ const wallets = [
     description: "A user-friendly, feature-rich mobile wallet. Supports ERG, tokens, NFTs, creating offline (\"cold\") wallets, and ErgoPay QR code scanning. A community favorite.",
     bestFor: "Everyday mobile use, managing diverse assets, easy payments.",
     icon: <Smartphone className="w-6 h-6 text-orange-400" />,
-    link: "https://ergoplatform.org/en/wallets/"
+    link: "https://ergoplatform.org/en/get-erg/#Wallets"
   },
   {
     name: "Nautilus",
@@ -97,7 +97,7 @@ const wallets = [
     description: "A method to generate wallet keys offline and print them on paper (or save securely offline). Provides maximum security from online threats.",
     bestFor: "Long-term 'cold storage' of significant amounts, gifting ERG. Less convenient for frequent use.",
     icon: <Lock className="w-6 h-6 text-neutral-400" />,
-    link: "https://ergoplatform.org/en/wallets/"
+    link: "https://ergoplatform.org/en/get-erg/#Wallets"
   },
   {
     name: "Node Wallet (Core)",
@@ -110,7 +110,7 @@ const wallets = [
     description: "The basic wallet functionality built into the core Ergo reference node software. Accessed via command line or API.",
     bestFor: "Developers or advanced users comfortable with command-line interfaces who are already running a core node. Satergo offers a graphical alternative for node users.",
     icon: <Key className="w-6 h-6 text-yellow-400" />,
-    link: "https://ergoplatform.org/en/wallets/"
+    link: "https://ergoplatform.org/en/get-erg/#Wallets"
   },
 ];
 
@@ -298,7 +298,7 @@ export default function WalletsPage() {
       <div className="bg-gradient-to-r from-orange-400/10 to-cyan-400/10 border border-orange-400/20 rounded-xl p-5 flex items-center gap-4">
         <AlertTriangle className="w-7 h-7 text-orange-400" />
         <div>
-          <span className="font-semibold text-orange-300">Funds stuck in Yoroi?</span> Yoroi wallet no longer supports Ergo. If you have funds in an old Yoroi Ergo wallet and know the password, you might be able to use this <a href="https://github.com/satsen/yoroi-ergo-wallet-recover" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">community recovery tool</a> to send funds to a new Ergo wallet. Alternatively, check the <a href="https://ergoplatform.org/en/blog/access-issues-guide/" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">access issues guide</a> for other troubleshooting tips.
+          <span className="font-semibold text-orange-300">Funds stuck in Yoroi?</span> Yoroi wallet no longer supports Ergo. If you have funds in an old Yoroi Ergo wallet and know the password, you might be able to use this <a href="https://github.com/satsen/yoroi-ergo-wallet-recover" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">community recovery tool</a> to send funds to a new Ergo wallet. Alternatively, check the <a href="https://docs.ergoplatform.com/tutorials/access-issues/" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">access issues guide</a> for other troubleshooting tips.
         </div>
       </div>
       {/* Canonical wallet registry pointer — keep this docs page short and
