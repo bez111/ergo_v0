@@ -1,35 +1,31 @@
-"use client"
-
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { Link } from "@/i18n/navigation"
 import { Card } from "@/components/ui/card"
 import { CyberButton } from "@/components/animations/cyber-button"
 import { Badge } from "@/components/ui/badge"
-import { Link2, Coins, Droplet, DollarSign, Ticket, ArrowRightLeft } from "lucide-react"
+import { Link2, Coins, DollarSign, Ticket, Vote, Wallet, type LucideIcon } from "lucide-react"
 import { featuredProjects } from "@/app/[locale]/ecosystem/_data"
 import { useTranslations } from "next-intl"
 
+const iconMap: Record<string, LucideIcon> = {
+  "rosen-bridge": Link2,
+  "sigmausd": DollarSign,
+  "nautilus-wallet": Wallet,
+  "paideia": Vote,
+  "ergoraffle": Ticket,
+}
+
 export function PoweredByErgo() {
   const t = useTranslations('poweredByErgoHome')
-  // Icon mapping for projects
-  const iconMap: Record<string, any> = {
-    "Rosen Bridge": Link2,
-    "Mew Finance": Coins,
-    "DuckPools": Droplet,
-    "SigmaUSD": DollarSign,
-    "ErgoRaffle": Ticket,
-    "ErgoDex": ArrowRightLeft
-  }
+  const tEcosystem = useTranslations('ecosystem')
+  const tProjects = useTranslations('ecosystemProjects')
 
-  // Use actual featured projects from ecosystem
   const apps = featuredProjects.map(project => ({
     name: project.name,
-    category: project.category,
-    desc: project.description,
+    category: tEcosystem(`filters.${project.category.toLowerCase()}`),
+    desc: tProjects.has(`${project.slug}.description`) ? tProjects(`${project.slug}.description`) : project.description,
     status: project.status,
     url: project.url,
-    IconComponent: iconMap[project.name] || Coins
+    IconComponent: iconMap[project.slug] ?? Coins
   }))
 
   return (
@@ -75,11 +71,11 @@ export function PoweredByErgo() {
                     {/* Header with icon, name, category, status */}
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-orange-500/10 border border-orange-500/30 group-hover:bg-orange-500/20 group-hover:border-orange-500/50 transition-all duration-300 flex items-center justify-center">
+                        <div className="w-12 h-12 shrink-0 rounded-full bg-orange-500/10 border border-orange-500/30 group-hover:bg-orange-500/20 group-hover:border-orange-500/50 transition-all duration-300 flex items-center justify-center">
                           <app.IconComponent className="w-6 h-6 text-orange-400 group-hover:text-orange-300 transition-colors" />
                         </div>
                         <div>
-                          <h2 className="text-xl font-bold text-white group-hover:text-orange-100 transition-colors">{app.name}</h2>
+                          <h3 className="text-xl font-bold text-white group-hover:text-orange-100 transition-colors">{app.name}</h3>
                           <Badge
                             variant="secondary"
                             className="mt-1 bg-neutral-800 text-neutral-300 border-neutral-700 group-hover:bg-neutral-700 group-hover:text-neutral-200 transition-all duration-300"
@@ -88,17 +84,12 @@ export function PoweredByErgo() {
                           </Badge>
                         </div>
                       </div>
-                      <div className={`flex items-center gap-2 ${
-                        app.status === 'OPERATIONAL'
-                          ? 'text-green-400'
-                          : 'text-yellow-400'
-                      }`}>
-                        {app.status === 'OPERATIONAL' ? (
-                          <div className="w-2 h-2 bg-green-400 rounded-full group-hover:shadow-sm group-hover:shadow-green-400/50 transition-all duration-300" />
-                        ) : (
-                          <div className="w-2 h-2 bg-yellow-400 rounded-full group-hover:shadow-sm group-hover:shadow-yellow-400/50 transition-all duration-300" />
-                        )}
-                      </div>
+                      {app.status === 'OPERATIONAL' && (
+                        <span className="flex items-center text-green-400">
+                          <span className="h-2 w-2 rounded-full bg-green-400" aria-hidden="true" />
+                          <span className="sr-only">{tEcosystem('projectPage.status.operational')}</span>
+                        </span>
+                      )}
                     </div>
 
                     {/* Description */}

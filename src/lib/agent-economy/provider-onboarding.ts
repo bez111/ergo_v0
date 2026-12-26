@@ -14,7 +14,7 @@ const BASE_URL = "https://www.ergoblockchain.org"
 const MCP_URL = "https://mcp.ergoblockchain.org"
 const KIT_URL = "https://github.com/buildonergo/agent-economy-kit"
 
-export const providerOnboardingLastReviewed = "2026-05-29"
+const providerOnboardingLastReviewed = "2026-05-29"
 
 export const providerOnboardingPath = {
   type: "ergo.provider_onboarding_path.v0",

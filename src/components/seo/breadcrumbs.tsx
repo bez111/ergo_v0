@@ -236,7 +236,7 @@ export function Breadcrumbs({
             ) : (
               <Link 
                 href={item.href}
-                className="hover:text-orange-400 transition-colors flex items-center gap-1"
+                className="flex min-w-6 items-center justify-center gap-1 transition-colors hover:text-orange-400"
               >
                 {index === 0 && showHome ? (
                   <>
@@ -254,9 +254,3 @@ export function Breadcrumbs({
     </>
   )
 }
-
-// Legacy exports for backwards compatibility during migration
-export { Breadcrumbs as ProgrammaticBreadcrumbs }
-export { Breadcrumbs as HiddenBreadcrumbs }
-
-export default Breadcrumbs

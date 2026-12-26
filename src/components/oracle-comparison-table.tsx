@@ -1,6 +1,4 @@
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
 
 interface ComparisonRow {
   k: string;
@@ -126,7 +124,7 @@ const getColoredContent = (content: string, platform: 'ergo' | 'chainlink' | 'py
 
 export default function OracleComparisonTable() {
   return (
-    <section className="w-full">
+    <section lang="en" className="w-full">
       <header className="mb-8 text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Oracle Comparison: <span className="text-orange-400">Ergo vs Leading Alternatives</span>
@@ -137,7 +135,7 @@ export default function OracleComparisonTable() {
       </header>
       
       <div className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 mb-12 overflow-hidden">
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-neutral-700">
@@ -151,7 +149,7 @@ export default function OracleComparisonTable() {
               </tr>
             </thead>
             <tbody className="text-neutral-300">
-              {comparisonData.map((row, index) => (
+              {comparisonData.map((row) => (
                 <tr key={row.k} className="border-b border-neutral-800 hover:bg-neutral-800/30">
                   <th scope="row" className="p-4 font-medium text-white">{row.k}</th>
                   <td className="p-4">

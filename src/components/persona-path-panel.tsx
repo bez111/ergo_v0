@@ -1,5 +1,3 @@
-"use client"
-
 import { ArrowRight, ExternalLink } from "lucide-react"
 
 import { Link } from "@/i18n/navigation"
@@ -62,7 +60,7 @@ export function PersonaPathPanel({ eyebrow, title, description, steps }: Persona
   return (
     <section className="px-4 pb-10">
       <div className="mx-auto max-w-7xl rounded-3xl border border-orange-500/20 bg-black/70 p-5 shadow-2xl shadow-orange-950/10 backdrop-blur-sm md:p-6">
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
           <div>
             <p className="mb-3 font-mono text-xs uppercase tracking-widest text-orange-400">
               {eyebrow}
@@ -75,7 +73,7 @@ export function PersonaPathPanel({ eyebrow, title, description, steps }: Persona
             </p>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2">
             {steps.map((step, index) => (
               <StepLink key={`${step.label}-${step.href}`} step={step} index={index} />
             ))}

@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { MainNav } from "@/components/main-nav"
 import { MobileNav } from "@/components/mobile-nav"
-import { Search, Wallet } from "lucide-react"
-import { useState, useEffect } from "react"
+import { Search,Wallet } from "lucide-react"
+import { useState,useEffect } from "react"
 import { useTranslations } from "next-intl"
 import dynamic from "next/dynamic"
 import { OPEN_SITE_SEARCH } from "@/lib/site-search/open"
@@ -119,10 +119,6 @@ export function Header() {
             <MobileNav />
           </div>
         </div>
-
-        {/* Scanline effect */}
-        {/* With rgba(0,0,0,0.2) this scanline not visible */}
-        {/* <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.2)_50%,transparent_100%)] bg-size-[100%_4px] animate-scanline pointer-events-none"></div> */}
       </header>
       {searchOpen && <SiteSearchDialog onClose={() => setSearchOpen(false)} />}
     </>

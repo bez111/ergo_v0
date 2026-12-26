@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Info } from "lucide-react"
 
 /**
@@ -20,8 +20,6 @@ export interface EvidenceLink {
 }
 
 export interface EvidenceProps {
-  /** What the evidence supports — used for screen readers. */
-  claim?: string
   /** Sources backing the claim. */
   sources: EvidenceLink[]
   /** Optional honest caveat on the claim's scope or limitation. */
@@ -35,7 +33,6 @@ export interface EvidenceProps {
 }
 
 export function Evidence({
-  claim,
   sources,
   caveat,
   className = "",
@@ -45,8 +42,8 @@ export function Evidence({
   return (
     <p
       role="note"
-      aria-label={claim ? `${evidenceLabel} for: ${claim}` : evidenceLabel}
-      className={`text-xs text-neutral-400 leading-snug mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 ${className}`}
+      aria-label={evidenceLabel}
+      className={`text-xs text-neutral-400 leading-snug mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-2.5 ${className}`}
     >
       <span className="inline-flex items-center gap-1 font-mono uppercase tracking-wider text-neutral-400">
         <Info className="w-3 h-3" aria-hidden="true" />
@@ -73,7 +70,7 @@ export function Evidence({
                 {s.label}
               </Link>
             )}
-            {i < sources.length - 1 && <span className="mx-1 text-neutral-600">·</span>}
+            {i < sources.length - 1 && <span className="mx-1 text-neutral-400">·</span>}
           </span>
         )
       })}

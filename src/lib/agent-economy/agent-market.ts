@@ -498,6 +498,19 @@ export const agentJobsBoard = {
 
 const firstBootstrapJob = agentJobsBoard.jobs[0]
 
+/** The board as of now: a job whose deadline has passed is expired, not open. */
+export function getAgentJobsBoard(now = Date.now()) {
+  const jobs = agentJobsBoard.jobs.map((job) => ({
+    ...job,
+    status: new Date(job.deadline).getTime() < now ? ("expired" as const) : job.status,
+  }))
+  return {
+    ...agentJobsBoard,
+    counts: { ...agentJobsBoard.counts, open_bootstrap: jobs.filter((job) => job.status === "open_bootstrap").length },
+    jobs,
+  }
+}
+
 export const exampleAgentJobAcceptanceIntent = {
   job_id: firstBootstrapJob.id,
   agent_id: "receipt-verifier-agent-example",

@@ -1,15 +1,16 @@
 import { ArrowRight, ExternalLink, FileCheck2, LockKeyhole, ReceiptText } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { archivedSageReceiptId as receiptId } from "@/lib/agent-economy/agent-discovery"
 
-export function LatestReceiptSection({ locale }: { locale: string }) {
-  const ru = locale === "ru"
+export function LatestReceiptSection() {
+  const t = useTranslations("receiptHome")
 
   const proofAtoms = [
-    { label: ru ? "Платёж" : "Payment", value: "0.001 testnet ERG" },
-    { label: ru ? "Блок" : "Block", value: "356728" },
-    { label: ru ? "Дата расчёта" : "Settlement date", value: "2026-05-21" },
-    { label: ru ? "Архив Accord" : "Accord archive", value: ru ? "Три хеша артефактов" : "Three artifact hashes" },
+    { label: t("payment"), value: "0.001 testnet ERG" },
+    { label: t("block"), value: "356728" },
+    { label: t("date"), value: "2026-05-21" },
+    { label: t("archive"), value: t("archiveValue") },
   ]
 
   return (
@@ -19,17 +20,13 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
           <div>
             <div className="inline-flex items-center gap-2 border border-orange-500/30 bg-orange-500/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-orange-300">
               <ReceiptText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{ru ? "Архивная квитанция" : "Archived testnet receipt"}</span>
+              <span>{t("badge")}</span>
             </div>
             <h2 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
-              {ru
-                ? "Проверьте платёж Sage в тестовой сети."
-                : "Trace a Sage payment on Ergo testnet."}
+              {t("title")}
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-neutral-300">
-              {ru
-                ? "В архиве доступны сумма, Note, транзакция расчёта и хеши соглашения, проверки и расчёта. Исходный вопрос скрыт."
-                : "Inspect the amount, Note, settlement transaction and three historical Accord hashes. The original question stays private."}
+              {t("text")}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
@@ -38,7 +35,7 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
                 style={{ borderRadius: 8 }}
               >
                 <FileCheck2 className="h-4 w-4" aria-hidden="true" />
-                {ru ? "Открыть квитанцию" : "Open receipt"}
+                {t("open")}
               </Link>
               <a
                 href={`/api/sage/receipt/${receiptId}`}
@@ -56,7 +53,7 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
                 style={{ borderRadius: 8 }}
               >
                 <LockKeyhole className="h-4 w-4" aria-hidden="true" />
-                {ru ? "Mainnet gate" : "Mainnet gate"}
+                {t("gate")}
               </Link>
             </div>
           </div>
@@ -65,7 +62,7 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
             <div className="flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
                 <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
-                  Receipt id
+                  {t("id")}
                 </div>
                 <div className="mt-1 break-all font-mono text-sm text-orange-100">
                   {receiptId}
@@ -73,7 +70,7 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
               </div>
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-orange-200">
                 <span className="h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_18px_rgba(251,146,60,0.8)]" />
-                testnet settled
+                {t("status")}
               </span>
             </div>
 
@@ -94,12 +91,10 @@ export function LatestReceiptSection({ locale }: { locale: string }) {
             >
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-orange-300">
-                  {ru ? "Proof explorer" : "Proof explorer"}
+                  {t("proofs")}
                 </div>
                 <div className="mt-1 text-sm text-neutral-300">
-                  {ru
-                    ? "Проверьте этот receipt рядом с conformance, MCP, widget и mainnet gate."
-                    : "Verify this receipt beside conformance, MCP, widget, and the mainnet gate."}
+                  {t("proofsText")}
                 </div>
               </div>
               <ArrowRight className="h-4 w-4 shrink-0 text-orange-300 transition-transform group-hover:translate-x-1" aria-hidden="true" />

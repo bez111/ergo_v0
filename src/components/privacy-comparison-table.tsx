@@ -1,18 +1,4 @@
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
-
-/**
- * Ergo vs Zcash vs Monero — Privacy Comparison
- * Styled to match /technology/ergoscript page design
- */
-
-const BRAND = {
-  accent: "#ff7a00", // Ergo orange highlight
-  border: "border-white/10",
-  textMuted: "text-neutral-400",
-  bgSoft: "bg-black/80",
-};
 
 interface Row { 
   k: string; 
@@ -98,7 +84,7 @@ const rows: Row[] = [
 
 export default function PrivacyComparisonTable() {
   return (
-    <section className="w-full">
+    <section lang="en" className="w-full">
       <header className="mb-8 text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Privacy Comparison: <span className="text-orange-400">Ergo vs Zcash vs Monero</span>
@@ -109,7 +95,7 @@ export default function PrivacyComparisonTable() {
       </header>
       
       <div className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 mb-12 overflow-hidden">
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className="w-full text-sm">
             <caption className="sr-only">
               Privacy feature comparison between Ergo, Zcash, and Monero protocols
@@ -123,7 +109,7 @@ export default function PrivacyComparisonTable() {
               </tr>
             </thead>
             <tbody className="text-neutral-300">
-              {rows.map((row, idx) => {
+              {rows.map((row) => {
                 // Определяем цвета для каждой строки на основе содержания
                 const getColoredContent = (content: string, platform: 'ergo' | 'zec' | 'xmr') => {
                   const lower = content.toLowerCase();

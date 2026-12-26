@@ -4,7 +4,7 @@ import { agentMarketPosture } from "./agent-market"
 const BASE_URL = "https://www.ergoblockchain.org"
 const MCP_URL = "https://mcp.ergoblockchain.org"
 
-export const economicMcpLastReviewed = "2026-06-01"
+const economicMcpLastReviewed = "2026-06-01"
 
 export const economicMcpManifest = {
   type: "ergo.economic_mcp_tools.v0",

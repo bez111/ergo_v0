@@ -1,5 +1,5 @@
 export type SearchItemType =
-  | "page" | "docs" | "blog" | "glossary" | "playbook" | "pattern" | "topic" | "question" | "infographic"
+  | "page" | "docs" | "blog" | "glossary" | "playbook" | "pattern" | "topic" | "question" | "infographic" | "project"
 
 export interface SearchItem {
   title: string
@@ -17,7 +17,17 @@ interface Words {
   excerpt: string[]
 }
 
-const FILLER = new Set("a an and are can do does for how i in is it of on or the to vs what where which why with".split(" "))
+/** Words that say nothing about the subject, after normalize(). They count only when there is nothing else. */
+const FILLER = new Set([
+  "a an and are can do does for how i in is it of on or the to vs what where which why with", // English
+  "как что где и или в на с со для по о об от до это чем ли мне можно могу", // Russian
+  "wie was wo und oder im auf mit fur der die das den ein eine ist ich man kann", // German
+  "como que donde y o en con para por de del la el los las un una es puedo", // Spanish
+  "comment quoi ou et avec pour du des le les une est l d j je puis peux", // French
+  "come che cosa dove e per di della il lo gli i posso", // Italian
+  "onde em do da os as um uma", // Portuguese
+  "nasıl nasil ne nerede ve veya ile icin bir bu mi mı", // Turkish
+].join(" ").split(" "))
 const cache = new WeakMap<SearchItem, Words>()
 
 /** Lower case without accents, so that "кошелёк" finds "кошелек" and "Résumé" finds "resume". */
@@ -25,7 +35,7 @@ function normalize(text: string): string {
   return text.normalize("NFKD").replace(/\p{M}+/gu, "").toLowerCase()
 }
 
-export function searchTerms(text: string): string[] {
+function searchTerms(text: string): string[] {
   return normalize(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 }
 
@@ -43,15 +53,27 @@ function wordsOf(item: SearchItem): Words {
   return words
 }
 
+/** Chinese and Japanese are written without spaces, and two of their characters already are a word. */
+const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u
+
 /** Points for the best match of one term among the words of one field. */
 function fieldScore(term: string, words: string[], exact: number, prefix: number, inside: number): number {
+  const anywhere = term.length > 2 || NO_SPACES.test(term)
   let best = 0
   for (const word of words) {
     if (word === term) return exact
     if (word.startsWith(term)) best = Math.max(best, prefix)
-    else if (term.length > 2 && word.includes(term)) best = Math.max(best, inside)
+    else if ((anywhere && word.includes(term)) || isSameWord(term, word)) best = Math.max(best, inside)
   }
   return best
+}
+
+/** Russian words change their endings: "кошелёк" and "кошельки", "майнер" and "майнинг". */
+function isSameWord(a: string, b: string): boolean {
+  if (!/[\u0400-\u04FF]/.test(a)) return false
+  let same = 0
+  while (same < a.length && a[same] === b[same]) same++
+  return same >= 4 && Math.max(a.length, b.length) - same <= Math.max(3, same - 3)
 }
 
 function hasTypoMatch(term: string, words: string[]): boolean {
@@ -95,8 +117,10 @@ function scoreItem(terms: string[], phrase: string, item: SearchItem): number {
   if (title === phrase) total += 14
   else if (title.startsWith(phrase)) total += 7
   else if (title.includes(phrase)) total += 4
-  // Entry pages of a section first, then titles that are about the term and little else.
-  if (inTitle && item.type === "page") total += 10
+  // Entry pages first: the words of a page are chosen by hand and say what it is about.
+  if (item.type === "page") total += terms.every((term) => words.tags.includes(term)) ? 35 : inTitle ? 10 : 0
+  else if (item.type === "project" && inTitle) total += 12
+  // Then titles that are about the term and little else.
   return total + terms.length / Math.max(words.title.length, terms.length)
 }
 

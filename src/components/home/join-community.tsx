@@ -1,14 +1,12 @@
-"use client"
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
+ 
 
 import { Link } from "@/i18n/navigation"
-import { Code2, Twitter } from "lucide-react"
+import { Code2 } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { CyberButton } from "@/components/animations/cyber-button"
 import { siteConfig } from "@/config/site-config"
 import { FaDiscord, FaTelegram } from "react-icons/fa"
-import { FaXTwitter } from "react-icons/fa6";
+import { FaXTwitter } from "react-icons/fa6"
 import { useTranslations } from "next-intl"
 
 export function JoinCommunity() {

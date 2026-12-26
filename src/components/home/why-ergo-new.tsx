@@ -1,15 +1,10 @@
-"use client"
-
-import React from "react"
 import { Shield, Zap, Database, Lock, Users, Cpu } from "lucide-react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { Evidence } from "@/components/seo/Evidence"
 
 export function WhyErgo() {
-  const locale = useLocale()
   const t = useTranslations('whyErgo')
   const tc = useTranslations('common')
-  const ru = locale === "ru"
   const evidenceLabel = tc('evidence')
   const caveatLabel = tc('caveat')
 
@@ -48,16 +43,10 @@ export function WhyErgo() {
           <div className="mb-8 w-full max-w-6xl border border-white/10 bg-black/70 p-4 shadow-[0_18px_80px_rgba(0,0,0,0.32)] backdrop-blur-sm sm:p-5 md:mb-10" style={{ borderRadius: 8 }}>
             <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-center">
               <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">
-                {ru
-                  ? "Это не смена темы. Те же свойства, которые сделали Ergo PoW/eUTXO сетью для DeFi, приватности и sound money, становятся базой для автономной работы: предсказуемые расходы, условия в скрипте, нативные токены и нейтральный расчёт."
-                  : "This is the same thesis extended. The properties that make Ergo a PoW/eUTXO chain for DeFi, privacy, and sound money also make it a credible base for autonomous work: predictable costs, script-level conditions, native tokens, and neutral settlement."}
+                {t("thesis")}
               </p>
               <div className="grid grid-cols-3 gap-px overflow-hidden border border-white/10 bg-white/10" style={{ borderRadius: 6 }}>
-                {[
-                  ru ? "DeFi" : "DeFi",
-                  ru ? "Privacy" : "Privacy",
-                  ru ? "Sound money" : "Sound money",
-                ].map((label) => (
+                {["DeFi", tc("privacy"), t("soundMoney")].map((label) => (
                   <div key={label} className="bg-neutral-950/95 px-3 py-3 text-center font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-orange-300 sm:text-xs">
                     {label}
                   </div>
@@ -84,10 +73,9 @@ export function WhyErgo() {
                 <Evidence
                   evidenceLabel={evidenceLabel}
                   caveatLabel={caveatLabel}
-                  claim="Deterministic eUTXO costs"
                   sources={[
-                    { label: "eUTXO docs", href: "/technology/eutxo-model" },
-                    { label: "Ergo whitepaper", href: "https://docs.ergoplatform.com/whitepaper.pdf" },
+                    { label: t("sources.eutxo"), href: "/technology/eutxo-model" },
+                    { label: t("sources.whitepaper"), href: "https://docs.ergoplatform.com/whitepaper.pdf" },
                   ]}
                 />
               </div>
@@ -107,12 +95,11 @@ export function WhyErgo() {
                 <Evidence
                   evidenceLabel={evidenceLabel}
                   caveatLabel={caveatLabel}
-                  claim="Programmable credit primitives"
                   sources={[
-                    { label: "Architecture", href: "/build/agent-payments" },
-                    { label: "Accord Protocol repo", href: "https://github.com/accord-protocol/accord-protocol" },
+                    { label: t("sources.architecture"), href: "/build/agent-payments" },
+                    { label: t("sources.accord"), href: "https://github.com/accord-protocol/accord-protocol" },
                   ]}
-                  caveat="Reference implementations (ChainCash, Accord SDKs) are open-source prototypes — not yet audited."
+                  caveat={t("caveats.prototypes")}
                 />
               </div>
 
@@ -145,10 +132,9 @@ export function WhyErgo() {
                 <Evidence
                   evidenceLabel={evidenceLabel}
                   caveatLabel={caveatLabel}
-                  claim="Babel Fees — supported token fee paths"
                   sources={[
-                    { label: "Babel Fees doc", href: "/technology/babel-fees" },
-                    { label: "Pattern reference", href: "/patterns/ergo-babel-fees-box-pattern" },
+                    { label: t("sources.babel"), href: "/technology/babel-fees" },
+                    { label: t("sources.pattern"), href: "/patterns/ergo-babel-fees-box-pattern" },
                   ]}
                 />
               </div>
@@ -182,12 +168,11 @@ export function WhyErgo() {
                 <Evidence
                   evidenceLabel={evidenceLabel}
                   caveatLabel={caveatLabel}
-                  claim="No governance kill switch on Ergo PoW"
                   sources={[
-                    { label: "Ergo node source", href: "https://github.com/ergoplatform/ergo" },
-                    { label: "Audit & disclosures", href: "/legal/security" },
+                    { label: t("sources.node"), href: "https://github.com/ergoplatform/ergo" },
+                    { label: t("sources.security"), href: "/legal/security" },
                   ]}
-                  caveat="Third-party dApps, bridges and wallets may have their own controls — verify per-project."
+                  caveat={t("caveats.thirdParty")}
                 />
               </div>
             </div>

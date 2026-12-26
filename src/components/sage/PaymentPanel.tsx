@@ -1,7 +1,7 @@
 "use client"
 
+import { Link } from "@/i18n/navigation"
 import { useEffect, useState } from "react"
-import { motion } from "framer-motion"
 import { ArrowLeft, Check, Copy, ExternalLink, Sparkles, Loader2 } from "lucide-react"
 import type { SageQuote } from "@/lib/sage/payments/types"
 
@@ -75,13 +75,8 @@ export function PaymentPanel({
 
   if (isPaid) {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ type: "spring", stiffness: 320, damping: 30 }}
-        className="flex flex-col items-center justify-center py-10 gap-4 px-4"
-      >
-        <div className="flex items-center justify-center w-14 h-14 rounded-full bg-orange-500/20 border-2 border-orange-500/50">
+      <div className="flex flex-col items-center justify-center py-10 gap-4 px-4">
+        <div className="flex items-center justify-center w-14 h-14 shrink-0 rounded-full bg-orange-500/20 border-2 border-orange-500/50">
           <Check className="w-7 h-7 text-orange-300" />
         </div>
         <div className="text-center space-y-1">
@@ -91,14 +86,14 @@ export function PaymentPanel({
           </div>
         </div>
         {receiptId && (
-          <a
+          <Link
             href={`/r/sage/${receiptId}`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs text-orange-400 hover:text-orange-300 font-mono underline decoration-orange-500/40 inline-flex items-center gap-1"
           >
             View public receipt <ExternalLink className="w-3 h-3" />
-          </a>
+          </Link>
         )}
         {settlementTxId && (
           <a
@@ -110,7 +105,7 @@ export function PaymentPanel({
             settlement tx · {settlementTxId.slice(0, 16)}…
           </a>
         )}
-      </motion.div>
+      </div>
     )
   }
 
@@ -200,7 +195,7 @@ export function PaymentPanel({
         </summary>
         <ol className="mt-2 space-y-1.5 list-decimal pl-4 leading-relaxed">
           <li>
-            Open <a href="https://github.com/capt-nemo429/nautilus-wallet" target="_blank" rel="noopener noreferrer" className="text-orange-300 hover:text-orange-200 underline decoration-orange-500/40">Nautilus</a> testnet wallet.
+            Open <a href="https://github.com/nautls/nautilus-wallet" target="_blank" rel="noopener noreferrer" className="text-orange-300 hover:text-orange-200 underline decoration-orange-500/40">Nautilus</a> testnet wallet.
           </li>
           <li>
             Issue a Note via <code className="text-orange-200 bg-black/40 px-1 rounded">ergo-agent-pay</code>&apos;s <code className="text-orange-200 bg-black/40 px-1 rounded">issueNote</code> with the address + task hash above (matching <code className="text-orange-200 bg-black/40 px-1 rounded">{quote?.deadline ?? "+120 blocks"}</code> deadline).
@@ -231,7 +226,7 @@ export function PaymentPanel({
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
-          className="w-full bg-black/60 border border-white/10 rounded px-2.5 py-2 text-[11px] text-white font-mono placeholder:text-gray-500 focus:border-orange-500/40 focus:outline-none disabled:opacity-50"
+          className="w-full bg-black/60 border border-white/10 rounded px-2.5 py-2 text-[11px] text-white font-mono placeholder:text-gray-400 focus:border-orange-500/40 focus:outline-none disabled:opacity-50"
         />
       </div>
 

@@ -4,12 +4,12 @@ import { useLocale, useTranslations } from "next-intl"
 import { useRouter } from "next/navigation"
 import { type FormEvent, type KeyboardEvent, type ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState } from "react"
 import {
-  BookOpen, Clock, Code, FileText, Globe, HelpCircle, Image as ImageIcon, Layers, Lightbulb, Map as MapIcon, Search, Trash2, X,
+  Blocks, BookOpen, Clock, Code, FileText, Globe, HelpCircle, Image as ImageIcon, Layers, Lightbulb, Map as MapIcon, Search, Trash2, X,
   type LucideIcon,
 } from "lucide-react"
 import { useSearchHistory } from "@/hooks/use-search-history"
 import { Link, getPathname } from "@/i18n/navigation"
-import { searchSite, searchTerms, type SearchItem, type SearchItemType } from "@/lib/site-search/match"
+import { searchSite, type SearchItem, type SearchItemType } from "@/lib/site-search/match"
 
 const TYPE_STYLE: Record<SearchItemType, { icon: LucideIcon; color: string }> = {
   page: { icon: Globe, color: "text-slate-300" },
@@ -21,11 +21,9 @@ const TYPE_STYLE: Record<SearchItemType, { icon: LucideIcon; color: string }> = 
   topic: { icon: Layers, color: "text-sky-400" },
   question: { icon: HelpCircle, color: "text-pink-400" },
   infographic: { icon: ImageIcon, color: "text-amber-400" },
+  project: { icon: Blocks, color: "text-orange-300" },
 }
 
-const POPULAR = [
-  "eUTXO", "mining", "wallet", "privacy", "ErgoScript", "DeFi", "Sigma protocols", "SigmaUSD", "Autolykos", "smart contracts",
-]
 const MAX_RESULTS = 50
 
 const indexes = new Map<string, Promise<SearchItem[]>>()
@@ -44,9 +42,9 @@ function loadIndex(locale: string): Promise<SearchItem[]> {
 }
 
 function highlight(text: string, query: string): ReactNode {
-  const terms = searchTerms(query)
-  if (!terms.length) return text
-  const pattern = new RegExp(`(${terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi")
+  const words = query.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  if (!words.length) return text
+  const pattern = new RegExp(`(${words.join("|")})`, "giu")
   // A capture group puts every match at an odd position.
   return text.split(pattern).map((part, i) =>
     i % 2 ? <mark key={i} className="rounded bg-orange-400/40 px-0.5 text-orange-200">{part}</mark> : part,
@@ -58,6 +56,19 @@ export default function SiteSearchDialog({ onClose }: { onClose: () => void }) {
   const locale = useLocale()
   const t = useTranslations()
   const labels = useTranslations("interfaceLabels")
+  const popular = labels("popularSearches").split(", ")
+  const typeNames: Record<SearchItemType, string> = {
+    page: labels("pages"),
+    docs: t("navigation.docs"),
+    blog: t("navigation.blog"),
+    glossary: t("navigation.glossary"),
+    playbook: t("navigation.playbooks"),
+    pattern: t("footer.patterns"),
+    topic: t("navigation.topics"),
+    question: t("navigation.q&a hub"),
+    infographic: t("navigation.infographics"),
+    project: t("navigation.ecosystem"),
+  }
   const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
@@ -111,6 +122,11 @@ export default function SiteSearchDialog({ onClose }: { onClose: () => void }) {
   }
 
   function onKeyDown(event: KeyboardEvent) {
+    // The browser's own Escape in a search field only clears the text.
+    if (event.key === "Escape") {
+      event.preventDefault()
+      onClose()
+    }
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
     event.preventDefault()
     select(active + (event.key === "ArrowDown" ? 1 : -1))
@@ -122,8 +138,11 @@ export default function SiteSearchDialog({ onClose }: { onClose: () => void }) {
     addToHistory(query.trim())
     const chosen = results[active]
     // Without an index the results page still answers: it searches on the server.
-    router.push(chosen ? getPathname({ locale, href: chosen.href }) : resultsPage)
+    const target = chosen ? getPathname({ locale, href: chosen.href }) : resultsPage
     onClose()
+    // The router does not tell the page that only the part after # has changed.
+    if (target.includes("#")) window.location.assign(target)
+    else router.push(target)
   }
 
   return (
@@ -179,7 +198,7 @@ export default function SiteSearchDialog({ onClose }: { onClose: () => void }) {
                 <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-gray-300">
                   <Search className="size-4" aria-hidden="true" /> {labels("popular")}
                 </h2>
-                <Suggestions items={POPULAR} onPick={search} />
+                <Suggestions items={popular} onPick={search} />
               </section>
             </div>
           ) : (
@@ -198,20 +217,21 @@ export default function SiteSearchDialog({ onClose }: { onClose: () => void }) {
                     onClick={() => { setType(type === name ? null : name); setSelected(0) }}
                     className={`rounded-full px-3 py-1 text-xs transition-colors ${type === name ? "bg-orange-400 font-semibold text-black" : "bg-neutral-800 text-gray-300 hover:bg-neutral-700"}`}
                   >
-                    {name}
+                    {typeNames[name]}
                   </button>
                 ))}
               </div>
               {Array.isArray(index) && !matches.length && (
-                <div className="p-6"><Suggestions items={POPULAR} onPick={search} /></div>
+                <div className="p-6"><Suggestions items={popular} onPick={search} /></div>
               )}
               <ul ref={listRef}>
                 {results.map((item, i) => {
                   const { icon: Icon, color } = TYPE_STYLE[item.type]
+                  const Anchor = item.href.includes("#") ? "a" : Link
                   return (
                     <li key={item.href + item.title}>
-                      <Link
-                        href={item.href}
+                      <Anchor
+                        href={Anchor === "a" ? getPathname({ locale, href: item.href }) : item.href}
                         onClick={() => { addToHistory(query.trim()); onClose() }}
                         onMouseEnter={() => setSelected(i)}
                         onFocus={() => setSelected(i)}
@@ -225,7 +245,7 @@ export default function SiteSearchDialog({ onClose }: { onClose: () => void }) {
                           )}
                           <span className="mt-1 block truncate text-xs text-gray-400">{item.section} · {item.href}</span>
                         </span>
-                      </Link>
+                      </Anchor>
                     </li>
                   )
                 })}

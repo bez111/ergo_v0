@@ -1,7 +1,5 @@
 "use client"
 
-/* eslint-disable @typescript-eslint/no-unused-vars, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect */
-
 import { useEffect, useState } from "react"
 import { Link } from "@/i18n/navigation"
 import {

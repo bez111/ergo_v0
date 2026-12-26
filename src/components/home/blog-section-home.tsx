@@ -1,5 +1,3 @@
-"use client"
-
 import { Link } from "@/i18n/navigation"
 import Image from "next/image"
 import { Clock } from "lucide-react"
@@ -9,17 +7,10 @@ import { CyberButton } from "@/components/animations/cyber-button"
 import { useTranslations, useLocale } from "next-intl"
 import { blogPosts, type BlogPost } from "@/app/[locale]/blog/_lib/blog-data"
 
-// Map our app locales to Intl date locales
-const INTL_LOCALE: Record<string, string> = {
-  en: 'en-US', ru: 'ru-RU', de: 'de-DE', fr: 'fr-FR', es: 'es-ES',
-  it: 'it-IT', 'pt-br': 'pt-BR', ja: 'ja-JP', 'ko-kr': 'ko-KR',
-  'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', tr: 'tr-TR',
-}
-
 export function BlogSectionHome({ posts = blogPosts }: { posts?: BlogPost[] }) {
   const t = useTranslations('blogSectionHome')
   const locale = useLocale()
-  const intlLocale = INTL_LOCALE[locale] || 'en-US'
+  const readTime = new Intl.NumberFormat(locale, { style: "unit", unit: "minute", unitDisplay: "short" })
 
   // Get 3 latest posts (do not mutate original array)
   const latestPosts = [...posts]
@@ -123,11 +114,11 @@ export function BlogSectionHome({ posts = blogPosts }: { posts?: BlogPost[] }) {
                   <div className="flex items-center gap-4 text-sm text-neutral-400 pt-4 border-t border-neutral-800 group-hover:text-neutral-300 group-hover:border-neutral-700 transition-all duration-300">
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4" />
-                      <span>{post.readTime} min</span>
+                      <span>{readTime.format(post.readTime)}</span>
                     </div>
                     <span>•</span>
                     <time dateTime={post.date}>
-                      {new Date(post.date).toLocaleDateString(intlLocale, {
+                      {new Date(post.date).toLocaleDateString(locale, {
                         month: 'short',
                         day: 'numeric',
                         year: 'numeric',
@@ -149,7 +140,7 @@ export function BlogSectionHome({ posts = blogPosts }: { posts?: BlogPost[] }) {
             asChild
           >
             <Link href="/blog" className="inline-flex items-center justify-center">
-              <span>View all articles</span>
+              <span>{t("viewAll")}</span>
             </Link>
           </CyberButton>
         </div>

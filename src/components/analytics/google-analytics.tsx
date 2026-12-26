@@ -17,7 +17,7 @@ declare global {
   }
 }
 
-export function pageview(path: string) {
+function pageview(path: string) {
   if (!GA_ID || !hasAnalyticsConsent() || !window.gtag ||
       isSageReceiptPath(window.location.pathname) || isSageReceiptPath(path)) return
   const page = new URL(path, window.location.origin)
@@ -28,16 +28,6 @@ export function pageview(path: string) {
   }
   window.gtag("config", GA_ID, { ...fields, send_page_view: false, anonymize_ip: true })
   window.gtag("event", "page_view", fields)
-}
-
-export function event({ action, category, label, value }: {
-  action: string
-  category?: string
-  label?: string
-  value?: number
-}) {
-  if (!GA_ID || !hasAnalyticsConsent() || !window.gtag || isSageReceiptPath(window.location.pathname)) return
-  window.gtag("event", action, { event_category: category, event_label: label, value })
 }
 
 export function GoogleAnalytics() {

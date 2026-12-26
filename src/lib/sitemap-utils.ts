@@ -1,15 +1,11 @@
 // Sitemap utilities for multilingual support
 import { isDocsPath } from '@/i18n/docs-path'
+import { locales, type Locale } from '@/i18n/locales'
 import { siteConfig } from '@/config/site-config'
+import { isTranslated } from '@/lib/seo/metadata'
 import { shouldNoIndex } from '@/lib/seo/noindex-config'
 
-// Active locales for sitemaps — must match i18n/request.ts
-export const sitemapLocales = [
-  'en', 'ru', 'zh-cn', 'zh-tw',
-  'tr', 'ko-kr', 'es', 'pt-br',
-  'ja', 'de', 'fr', 'it'
-] as const
-export type SitemapLocale = typeof sitemapLocales[number]
+export type SitemapLocale = Locale
 
 const BASE_URL = siteConfig.siteUrl
 
@@ -23,7 +19,7 @@ interface PageConfig {
 /**
  * Get full URL with locale prefix
  */
-export function getLocalizedUrl(path: string, locale: SitemapLocale): string {
+function getLocalizedUrl(path: string, locale: SitemapLocale): string {
   if (locale === 'en' || isDocsPath(path)) {
     return `${BASE_URL}${path}`
   }
@@ -35,7 +31,7 @@ export function getLocalizedUrl(path: string, locale: SitemapLocale): string {
  */
 function generateHreflangLinks(path: string): string {
   if (isDocsPath(path)) return ''
-  const links = sitemapLocales.map(locale => {
+  const links = locales.map(locale => {
     const href = getLocalizedUrl(path, locale)
     const hreflang = Intl.getCanonicalLocales(locale)[0]
     return `      <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`
@@ -50,13 +46,13 @@ function generateHreflangLinks(path: string): string {
 /**
  * Generate a single URL entry with all localized versions
  */
-export function generateMultilingualUrlEntry(page: PageConfig): string {
+function generateMultilingualUrlEntry(page: PageConfig): string {
   if (isDocsPath(page.url)) return generateCanonicalUrlEntry(page)
   const entries: string[] = []
   const priority = page.priority ?? 0.8
   const changefreq = page.changefreq ?? 'weekly'
   
-  for (const locale of sitemapLocales) {
+  for (const locale of locales) {
     const loc = getLocalizedUrl(page.url, locale)
     entries.push(`  <url>
     <loc>${loc}</loc>${page.lastmod ? `
@@ -68,19 +64,6 @@ ${generateHreflangLinks(page.url)}
   }
   
   return entries.join('\n')
-}
-
-/**
- * Generate complete sitemap XML with multilingual support
- */
-export function generateMultilingualSitemap(pages: PageConfig[]): string {
-  const urlEntries = pages.map(page => generateMultilingualUrlEntry(page)).join('\n')
-  
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urlEntries}
-</urlset>`
 }
 
 function normalizePath(path: string): string {
@@ -100,7 +83,7 @@ function absoluteLoc(path: string): string {
  * localized pages may still expose hreflang in page metadata, but the sitemap
  * should only submit self-canonical, indexable URLs.
  */
-export function generateCanonicalUrlEntry(page: PageConfig): string {
+function generateCanonicalUrlEntry(page: PageConfig): string {
   const priority = page.priority ?? 0.8
   const changefreq = page.changefreq ?? 'weekly'
 
@@ -113,13 +96,13 @@ export function generateCanonicalUrlEntry(page: PageConfig): string {
 }
 
 /** Submit localized URLs only for routes with verified, self-canonical translations. */
-export function generateCanonicalSitemap(pages: PageConfig[], localizedPaths?: ReadonlySet<string>): string {
-  const urlEntries = pages.map(page => localizedPaths?.has(page.url)
+export function generateCanonicalSitemap(pages: PageConfig[]): string {
+  const urlEntries = pages.map(page => isTranslated(page.url)
     ? generateMultilingualUrlEntry(page)
     : generateCanonicalUrlEntry(page)).join('\n')
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${localizedPaths?.size ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''}>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${pages.some(page => isTranslated(page.url)) ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''}>
 ${urlEntries}
 </urlset>`
 }
@@ -152,49 +135,6 @@ interface ImageConfig {
 
 interface PageWithImage extends PageConfig {
   image?: ImageConfig
-}
-
-/**
- * Generate URL entry with image support and multilingual hreflang
- */
-export function generateMultilingualImageUrlEntry(page: PageWithImage): string {
-  const entries: string[] = []
-  const priority = page.priority ?? 0.8
-  const changefreq = page.changefreq ?? 'weekly'
-  
-  for (const locale of isDocsPath(page.url) ? ['en'] as const : sitemapLocales) {
-    const loc = getLocalizedUrl(page.url, locale)
-    const imageTag = page.image ? `
-    <image:image>
-      <image:loc>${BASE_URL}${page.image.loc}</image:loc>
-      <image:title>${escapeXml(page.image.title)}</image:title>${page.image.caption ? `
-      <image:caption>${escapeXml(page.image.caption)}</image:caption>` : ''}
-    </image:image>` : ''
-    
-    entries.push(`  <url>
-    <loc>${loc}</loc>${page.lastmod ? `
-    <lastmod>${escapeXml(page.lastmod)}</lastmod>` : ""}
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-${generateHreflangLinks(page.url)}${imageTag}
-  </url>`)
-  }
-  
-  return entries.join('\n')
-}
-
-/**
- * Generate sitemap with image support
- */
-export function generateMultilingualImageSitemap(pages: PageWithImage[]): string {
-  const urlEntries = pages.map(page => generateMultilingualImageUrlEntry(page)).join('\n')
-  
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urlEntries}
-</urlset>`
 }
 
 /**
@@ -235,43 +175,6 @@ interface BlogPostConfig {
 }
 
 /**
- * Generate blog sitemap with News schema and multilingual support
- */
-export function generateMultilingualBlogSitemap(posts: BlogPostConfig[]): string {
-  const entries: string[] = []
-  
-  for (const post of posts) {
-    for (const locale of sitemapLocales) {
-      const loc = getLocalizedUrl(post.url, locale)
-      const newsLang = locale === 'en' ? 'en' : locale
-      
-      entries.push(`  <url>
-    <loc>${loc}</loc>
-    <lastmod>${post.lastmod || post.date}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${post.priority ?? 0.8}</priority>
-${generateHreflangLinks(post.url)}
-    <news:news>
-      <news:publication>
-        <news:name>Ergo Platform</news:name>
-        <news:language>${newsLang}</news:language>
-      </news:publication>
-      <news:publication_date>${post.date}</news:publication_date>
-      <news:title>${escapeXml(post.title)}</news:title>
-    </news:news>
-  </url>`)
-    }
-  }
-  
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
-        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-${entries.join('\n')}
-</urlset>`
-}
-
-/**
  * Generate canonical blog sitemap. The blog article pages currently canonicalize
  * to the root English slug, so the submitted sitemap should do the same.
  */
@@ -304,12 +207,4 @@ ${entries}
  */
 export function filterIndexablePages<T extends { url: string }>(pages: T[]): T[] {
   return pages.filter(page => !shouldNoIndex(page.url))
-}
-
-/**
- * Generate sitemap with automatic noindex filtering
- */
-export function generateFilteredMultilingualSitemap(pages: PageConfig[]): string {
-  const indexablePages = filterIndexablePages(pages)
-  return generateMultilingualSitemap(indexablePages)
 }

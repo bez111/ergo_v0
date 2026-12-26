@@ -17,62 +17,6 @@
  * METRICS_VERIFIED_AT below.
  */
 
-export interface NetworkMetrics {
-  hashrate: {
-    value: number
-    unit: string
-    /** @deprecated Hand-curated trend %s were misleading; consumers should
-     *  treat this as undefined and render the verifiedAt date instead. */
-    trend?: string
-  }
-  activeAddresses: {
-    value: number
-    trend?: string
-  }
-  defiTVL: {
-    value: number
-    unit: string
-    note?: string
-    trend?: string
-  }
-  supply: {
-    current: number
-    max: number
-    left: number
-    unit: string
-  }
-  blockTime: {
-    value: number
-    unit: string
-    status?: string
-  }
-  activeNodes: {
-    value: number
-    trend?: string
-  }
-  transactionsPerDay: {
-    value: number
-    trend?: string
-  }
-  difficulty: {
-    value: number
-    unit: string
-    trend?: string
-  }
-  blockReward: {
-    value: number
-    unit: string
-  }
-  activeMiners: {
-    value: number
-    trend?: string
-  }
-  miningPools: {
-    count: number
-    status?: string
-  }
-}
-
 /** ISO date the snapshot below was last confirmed. */
 export const METRICS_VERIFIED_AT = "2026-05-08"
 /** Citable source for the snapshot. */
@@ -85,18 +29,14 @@ export const METRICS_VERIFIED_SOURCE = "explorer.ergoplatform.com + api.ergoplat
 // Active miners + miningPools.count are intentionally absent from any
 // live feed; they were previously made up. They now hold conservative
 // "approx" values and the UI labels them as such.
-export const networkMetrics: NetworkMetrics = {
+export const networkMetrics = {
   hashrate: {
     value: 1.44,
     unit: "TH/s",
   },
-  activeAddresses: {
-    value: 12500,
-  },
   defiTVL: {
     value: 1.24,
     unit: "M",
-    note: "Liquidity is early-stage — verify current depth before trading.",
   },
   supply: {
     current: 82.373,
@@ -106,8 +46,6 @@ export const networkMetrics: NetworkMetrics = {
   },
   blockTime: {
     value: 2.0,
-    unit: "min",
-    status: "stable",
   },
   activeNodes: {
     value: 1156,
@@ -129,9 +67,10 @@ export const networkMetrics: NetworkMetrics = {
   },
   miningPools: {
     count: 6,
-    status: "stable",
   },
 }
+
+type NetworkMetrics = typeof networkMetrics
 
 // Helper functions to format metrics for display
 export function formatHashrate(metrics: NetworkMetrics): string {
@@ -142,20 +81,12 @@ export function formatTVL(metrics: NetworkMetrics): string {
   return `$${metrics.defiTVL.value}${metrics.defiTVL.unit}`
 }
 
-export function formatSupply(metrics: NetworkMetrics): string {
-  return `${metrics.supply.current}${metrics.supply.unit.split(' ')[0]} ${metrics.supply.unit.split(' ')[1]}`
-}
-
 export function formatSupplyShort(metrics: NetworkMetrics): string {
   return `${Math.round(metrics.supply.current * 10) / 10}M ERG`
 }
 
-export function formatBlockTime(metrics: NetworkMetrics): string {
-  return `${metrics.blockTime.value} ${metrics.blockTime.unit}`
-}
-
-export function formatActiveAddresses(metrics: NetworkMetrics): string {
-  return metrics.activeAddresses.value.toLocaleString("en-US")
+export function formatBlockTime(metrics: NetworkMetrics, locale = "en"): string {
+  return new Intl.NumberFormat(locale, { style: "unit", unit: "minute", unitDisplay: "short" }).format(metrics.blockTime.value)
 }
 
 export function formatActiveNodes(metrics: NetworkMetrics): string {
@@ -174,8 +105,8 @@ export function formatBlockReward(metrics: NetworkMetrics): string {
   return `${metrics.blockReward.value} ${metrics.blockReward.unit}`
 }
 
-export function formatActiveMiners(metrics: NetworkMetrics): string {
-  return metrics.activeMiners.value.toLocaleString("en-US")
+export function formatActiveMiners(metrics: NetworkMetrics, locale = "en"): string {
+  return metrics.activeMiners.value.toLocaleString(locale)
 }
 
 export function formatMiningPools(metrics: NetworkMetrics): string {

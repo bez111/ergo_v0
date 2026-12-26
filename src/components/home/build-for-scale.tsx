@@ -1,16 +1,11 @@
-"use client"
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
 
 import React from "react";
-import { Shield, Zap, Code2, Coins } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 type TranslateFunction = ReturnType<typeof useTranslations>;
 
 type StatItem = {
-  icon: React.ReactNode;
   value: string;
   label: string;
   hint: string;
@@ -24,28 +19,24 @@ export function BuildForScale() {
   
   const items: StatItem[] = [
     {
-      icon: <Zap className="w-4 h-4" />,
       value: t('stats.blockTime.value'),
       label: t('stats.blockTime.label'),
       hint: t('stats.blockTime.hint'),
       href: "/technology/subblocks",
     },
     {
-      icon: <Shield className="w-4 h-4" />,
       value: t('stats.mev.value'),
       label: t('stats.mev.label'),
       hint: t('stats.mev.hint'),
       href: "/questions/what-is-mev-resistance",
     },
     {
-      icon: <Coins className="w-4 h-4" />,
       value: t('stats.fee.value'),
       label: t('stats.fee.label'),
       hint: t('stats.fee.hint'),
       href: "/technology/babel-fees",
     },
     {
-      icon: <Code2 className="w-4 h-4" />,
       value: t('stats.ergoscript.value'),
       label: t('stats.ergoscript.label'),
       hint: t('stats.ergoscript.hint'),
@@ -55,7 +46,7 @@ export function BuildForScale() {
 
   return (
     <section className="py-16 md:py-32 relative overflow-hidden">
-      <div className="mx-auto grid max-w-7xl items-start gap-6 md:gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-start gap-6 md:gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:px-8">
         <LeftCopy t={t} />
         <RightMetrics items={items} />
       </div>
@@ -127,7 +118,7 @@ function RightMetrics({ items }: { items: StatItem[] }) {
   );
 }
 
-function StatCard({ icon, value, label, hint, href }: StatItem) {
+function StatCard({ value, label, hint, href }: StatItem) {
   const cardContent = (
     <>
       <div
@@ -152,7 +143,6 @@ function StatCard({ icon, value, label, hint, href }: StatItem) {
       <Link
         href={href}
         className={className}
-        aria-label={`${value} — ${label}${hint ? " — " + hint : ""}`}
       >
         {cardContent}
       </Link>
@@ -162,7 +152,6 @@ function StatCard({ icon, value, label, hint, href }: StatItem) {
   return (
     <div
       className={className}
-      aria-label={`${value} — ${label}${hint ? " — " + hint : ""}`}
     >
       {cardContent}
     </div>

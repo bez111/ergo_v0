@@ -21,12 +21,12 @@ export function MessageBody({ text }: { text: string }) {
     <>
       {blocks.map((b, i) =>
         b.kind === "code" ? (
-          <pre
+          <pre tabIndex={0}
             key={i}
             className="my-2 overflow-x-auto rounded-md border border-orange-500/15 bg-black/60 p-3 text-[12px] leading-relaxed"
           >
             {b.lang && (
-              <div className="mb-1 text-[10px] uppercase tracking-widest text-orange-400/60">
+              <div className="mb-1 text-[10px] uppercase tracking-widest text-orange-400/80">
                 {b.lang}
               </div>
             )}

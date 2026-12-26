@@ -25,34 +25,6 @@ import { JsonLd } from "@/components/seo/json-ld"
  * }
  */
 
-interface SEOSchemasProps {
-  schemas: object[]
-}
-
-/**
- * Component version for rendering schemas
- */
-export function SEOSchemas({ schemas }: SEOSchemasProps) {
-  if (!schemas || schemas.length === 0) return null
-
-  return (
-    <>
-      {schemas.map((schema, index) => (
-        <JsonLd key={index} data={schema} />
-      ))}
-    </>
-  )
-}
-
-/**
- * Render a single JSON-LD schema script
- */
-export function renderSchemaScript(schema: object) {
-  return (
-    <JsonLd data={schema} />
-  )
-}
-
 /**
  * Render multiple JSON-LD schema scripts
  */
@@ -65,5 +37,3 @@ export function renderSchemaScripts(schemas: object[]) {
     </>
   )
 }
-
-export default SEOSchemas

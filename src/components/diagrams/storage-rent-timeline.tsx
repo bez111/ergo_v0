@@ -1,10 +1,7 @@
-"use client"
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import { motion } from "framer-motion"
 import { Card, CardContent } from "@/components/ui/card"
-import { Clock, Coins, RefreshCw, TrendingUp } from "lucide-react"
+import { Clock, Coins, RefreshCw } from "lucide-react"
 
 export function StorageRentTimeline() {
   const phases = [
@@ -42,17 +39,11 @@ export function StorageRentTimeline() {
         </h3>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {phases.map((phase, index) => (
-            <motion.div
-              key={phase.phase}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
-              className="text-center"
-            >
+          {phases.map((phase) => (
+            <div key={phase.phase} className="text-center">
               <div className={`bg-black ${phase.border} border rounded-2xl p-6 mb-4`}>
                 <div className="flex justify-center mb-4">
-                  <div className="w-16 h-16 bg-black border border-white/20 rounded-full flex items-center justify-center">
+                  <div className="w-16 h-16 shrink-0 bg-black border border-white/20 rounded-full flex items-center justify-center">
                     <phase.icon className={`w-8 h-8 ${phase.color}`} />
                   </div>
                 </div>
@@ -64,7 +55,7 @@ export function StorageRentTimeline() {
                 </div>
                 <p className="text-gray-300 text-sm">{phase.description}</p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -90,69 +81,6 @@ export function StorageRentTimeline() {
           </div>
           <p className="text-xs text-neutral-400 text-center mt-4">
             Storage rent mechanism ensures blockchain sustainability through predictable economics and state management.
-          </p>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-export function FairLaunchComparison() {
-  const launches = [
-    {
-      type: "ICO Projects",
-      description: "Pre-sale to VCs and insiders",
-      icon: "❌",
-      color: "text-red-400",
-      examples: "Most altcoins, Ethereum"
-    },
-    {
-      type: "VC-Backed",
-      description: "Private funding rounds",
-      icon: "❌", 
-      color: "text-red-400",
-      examples: "Solana, Avalanche"
-    },
-    {
-      type: "Fair Launch",
-      description: "Mining only, no pre-mine",
-      icon: "✅",
-      color: "text-green-400", 
-      examples: "Bitcoin, Ergo"
-    }
-  ]
-
-  return (
-    <Card className="bg-black border border-white/10 rounded-3xl overflow-hidden">
-      <CardContent className="p-6 sm:p-8">
-        <h3 className="text-xl font-bold text-white mb-6 text-center">
-          Launch Mechanisms: Fair vs Unfair
-        </h3>
-        
-        <div className="grid gap-4">
-          {launches.map((launch, index) => (
-            <motion.div
-              key={launch.type}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="flex items-center gap-4 p-4 bg-neutral-900/50 border border-white/10 rounded-xl"
-            >
-              <div className="text-2xl">{launch.icon}</div>
-              <div className="flex-1">
-                <h4 className={`font-semibold ${launch.color} mb-1`}>
-                  {launch.type}
-                </h4>
-                <p className="text-gray-300 text-sm mb-1">{launch.description}</p>
-                <p className="text-gray-500 text-xs">{launch.examples}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-6 text-center">
-          <p className="text-orange-300 font-medium">
-            Ergo chose the fair launch path - no ICO, no pre-mine, just pure Proof-of-Work
           </p>
         </div>
       </CardContent>

@@ -1,5 +1,3 @@
-"use client"
-
 import { Link } from "@/i18n/navigation"
 import { Wallet, Pickaxe, Code, TrendingUp, Bot } from "lucide-react"
 import { CyberButton } from "@/components/animations/cyber-button"
@@ -8,6 +6,9 @@ import { useTranslations } from "next-intl"
 
 export function MadeForMassAdoption() {
   const t = useTranslations('madeForMassAdoption')
+  const footer = useTranslations('footer')
+  const common = useTranslations('common')
+  const navigation = useTranslations('navigation')
   
   const paths = [
     {
@@ -17,9 +18,9 @@ export function MadeForMassAdoption() {
       cta: t('paths.freedomSeekers.cta'),
       href: "/hodlers",
       steps: [
-        { label: "Wallets", href: "/wallet" },
-        { label: "Privacy", href: "/use/privacy" },
-        { label: "Get ERG", href: "/use/get-erg" },
+        { label: footer("wallets"), href: "/wallet" },
+        { label: common("privacy"), href: "/use/privacy" },
+        { label: t("steps.getErg"), href: "/use/get-erg" },
       ],
     },
     {
@@ -29,9 +30,9 @@ export function MadeForMassAdoption() {
       cta: t('paths.cypherpunks.cta'),
       href: "/developers",
       steps: [
-        { label: "Developers", href: "/developers" },
+        { label: common("developers"), href: "/developers" },
         { label: "ErgoScript", href: "/technology/ergoscript" },
-        { label: "Patterns", href: "/patterns" },
+        { label: footer("patterns"), href: "/patterns" },
       ],
     },
     {
@@ -41,9 +42,9 @@ export function MadeForMassAdoption() {
       cta: t('paths.miners.cta'),
       href: "/miners",
       steps: [
-        { label: "Mining guide", href: "/miners" },
-        { label: "Mining metrics", href: "/ergo-watch#mining" },
-        { label: "Emission", href: "/ergo-watch#emission" },
+        { label: t("steps.miningGuide"), href: "/miners" },
+        { label: t("steps.miningMetrics"), href: "/ergo-watch#mining" },
+        { label: t("steps.emission"), href: "/ergo-watch#emission" },
       ],
     },
     {
@@ -53,9 +54,9 @@ export function MadeForMassAdoption() {
       cta: t('paths.agentBuilders.cta'),
       href: "/agent-economy",
       steps: [
-        { label: "Agent Economy", href: "/agent-economy" },
-        { label: "Demos", href: "/demos" },
-        { label: "Agent metrics", href: "/ergo-watch#agent-economy" },
+        { label: navigation("menu.agents"), href: "/agent-economy" },
+        { label: footer("demos"), href: "/demos" },
+        { label: t("steps.agentMetrics"), href: "/ergo-watch#agent-economy" },
       ],
     },
     {
@@ -65,9 +66,9 @@ export function MadeForMassAdoption() {
       cta: t('paths.community.cta'),
       href: "/start/community",
       steps: [
-        { label: "Community", href: "/start/community" },
-        { label: "Ecosystem", href: "/ecosystem" },
-        { label: "Manifesto", href: "/blog/ergo-manifesto" },
+        { label: navigation("community"), href: "/start/community" },
+        { label: footer("ecosystem"), href: "/ecosystem" },
+        { label: t("steps.manifesto"), href: "/blog/ergo-manifesto" },
       ],
     }
   ]

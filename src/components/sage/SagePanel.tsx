@@ -1,9 +1,8 @@
 "use client"
 
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 
 import { useEffect, useRef, useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import { X, Send, RotateCcw, Sparkles } from "lucide-react"
 import { useSageChat } from "@/hooks/useSageChat"
 import { useSagePayment } from "@/hooks/useSagePayment"
@@ -101,203 +100,192 @@ export function SagePanel({ open, onClose }: { open: boolean; onClose: () => voi
     send(value)
   }
 
+  if (!open) return null
+
   return (
     <>
-      {/* Chat panel — full-screen sheet on mobile, floating card on md+ */}
-      <AnimatePresence>
-        {open && (
-          <>
-            {/* Backdrop on mobile only */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
-              onClick={onClose}
-              aria-hidden="true"
-              className="fixed inset-0 z-[55] bg-black/60 backdrop-blur-sm md:hidden"
-            />
+      {/* Chat panel: full-screen sheet on phones, floating card on md+ */}
+      {/* Backdrop on phones only */}
+      <div
+        onClick={onClose}
+        aria-hidden="true"
+        className="fixed inset-0 z-[55] bg-black/60 backdrop-blur-sm duration-150 animate-in fade-in md:hidden"
+      />
 
-            <motion.div
-              role="dialog"
-              aria-label="Sage chat"
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 320, damping: 30 }}
-              className="
-                fixed z-[60] flex flex-col
-                inset-0 md:inset-auto
-                md:bottom-6 md:right-6
-                md:w-[440px] md:h-[640px]
-                md:max-h-[calc(100vh-3rem)]
-                bg-black border border-orange-500/30
-                md:rounded-2xl
-                shadow-2xl shadow-orange-500/20
-                overflow-hidden
-              "
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-orange-500/20 bg-orange-500/5">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-500/30">
-                    <Sparkles className="w-4 h-4 text-orange-400" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-mono font-bold text-sm text-white tracking-wider">
-                      SAGE
-                    </div>
-                    <div className="text-[10px] uppercase tracking-widest text-orange-400/70 leading-none mt-0.5">
-                      Ergo agent concierge
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1">
-                  {messages.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={reset}
-                      aria-label="Reset conversation"
-                      className="flex items-center justify-center w-9 h-9 rounded-lg text-gray-400 hover:text-orange-300 hover:bg-orange-500/10 transition-colors"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    aria-label="Close Sage"
-                    className="flex items-center justify-center w-9 h-9 rounded-lg text-gray-400 hover:text-orange-300 hover:bg-orange-500/10 transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
+      <div
+        role="dialog"
+        aria-label="Sage chat"
+        className="
+          duration-200 animate-in fade-in slide-in-from-bottom-6
+          fixed z-[60] flex flex-col
+          inset-0 md:inset-auto
+          md:bottom-6 md:right-6
+          md:w-[440px] md:h-[640px]
+          md:max-h-[calc(100vh-3rem)]
+          bg-black border border-orange-500/30
+          md:rounded-2xl
+          shadow-2xl shadow-orange-500/20
+          overflow-hidden
+        "
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-orange-500/20 bg-orange-500/5">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center justify-center w-8 h-8 shrink-0 rounded-lg bg-orange-500/15 border border-orange-500/30">
+              <Sparkles className="w-4 h-4 text-orange-400" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <div className="font-mono font-bold text-sm text-white tracking-wider">
+                SAGE
               </div>
-
-              {/* Messages area — replaced by PaymentPanel when premium-required */}
-              <div
-                ref={scrollRef}
-                role="log"
-                aria-label="Conversation with Sage"
-                aria-busy={isStreaming}
-                tabIndex={0}
-                className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scroll-smooth"
+              <div className="text-[10px] uppercase tracking-widest text-orange-400/90 leading-none mt-0.5">
+                Ergo agent concierge
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-1">
+            {messages.length > 0 && (
+              <button
+                type="button"
+                onClick={reset}
+                aria-label="Reset conversation"
+                className="flex items-center justify-center w-9 h-9 rounded-lg text-gray-400 hover:text-orange-300 hover:bg-orange-500/10 transition-colors"
               >
-                {paymentRequired ? (
-                  <PaymentPanel
-                    question={paymentRequired.question}
-                    rationale={paymentRequired.rationale}
-                    status={payment.status}
-                    quote={payment.quote}
-                    error={payment.error}
-                    receiptId={payment.receiptId}
-                    settlementTxId={payment.settlementTxId}
-                    onSubmitPayment={(boxId) =>
-                      void payment.submitPayment(boxId, paymentRequired.question)
-                    }
-                    onCancel={() => {
-                      payment.reset()
-                      clearPaymentRequired()
-                    }}
-                  />
-                ) : messages.length === 0 ? (
-                  <EmptyState onPick={(p) => onSend(p)} />
-                ) : (
-                  messages.map((m, i) => m.failed && !m.content ? null : (
-                    <MessageBubble
-                      key={i}
-                      role={m.role}
-                      content={m.content}
-                      tier={m.tier ?? (i === messages.length - 1 ? currentTier ?? undefined : undefined)}
-                      receiptId={m.receiptId}
-                      settlementTxId={m.settlementTxId}
-                      streaming={isStreaming && i === messages.length - 1 && m.role === "assistant"}
-                    />
-                  ))
-                )}
-                {error && !paymentRequired && (
-                  <div role="alert" className="rounded-lg border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-200">
-                    <p>{error}</p>
-                    {retry && (
-                      <button
-                        type="button"
-                        onClick={retry}
-                        className="mt-2 rounded border border-red-300/40 px-3 py-1.5 font-mono text-xs text-red-100 hover:bg-red-500/20"
-                      >
-                        Try again
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
+                <RotateCcw className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close Sage"
+              className="flex items-center justify-center w-9 h-9 rounded-lg text-gray-400 hover:text-orange-300 hover:bg-orange-500/10 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
 
-              {/* Composer — hidden during the payment flow so the user
-                  can't fire a parallel free question while paying for
-                  the previous one. */}
-              <form
-                onSubmit={(e) => {
+        {/* Messages area — replaced by PaymentPanel when premium-required */}
+        <div
+          ref={scrollRef}
+          role="log"
+          aria-label="Conversation with Sage"
+          aria-busy={isStreaming}
+          tabIndex={0}
+          className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scroll-smooth"
+        >
+          {paymentRequired ? (
+            <PaymentPanel
+              question={paymentRequired.question}
+              rationale={paymentRequired.rationale}
+              status={payment.status}
+              quote={payment.quote}
+              error={payment.error}
+              receiptId={payment.receiptId}
+              settlementTxId={payment.settlementTxId}
+              onSubmitPayment={(boxId) =>
+                void payment.submitPayment(boxId, paymentRequired.question)
+              }
+              onCancel={() => {
+                payment.reset()
+                clearPaymentRequired()
+              }}
+            />
+          ) : messages.length === 0 ? (
+            <EmptyState onPick={(p) => onSend(p)} />
+          ) : (
+            messages.map((m, i) => m.failed && !m.content ? null : (
+              <MessageBubble
+                key={i}
+                role={m.role}
+                content={m.content}
+                tier={m.tier ?? (i === messages.length - 1 ? currentTier ?? undefined : undefined)}
+                receiptId={m.receiptId}
+                settlementTxId={m.settlementTxId}
+                streaming={isStreaming && i === messages.length - 1 && m.role === "assistant"}
+              />
+            ))
+          )}
+          {error && !paymentRequired && (
+            <div role="alert" className="rounded-lg border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-200">
+              <p>{error}</p>
+              {retry && (
+                <button
+                  type="button"
+                  onClick={retry}
+                  className="mt-2 rounded border border-red-300/40 px-3 py-1.5 font-mono text-xs text-red-100 hover:bg-red-500/20"
+                >
+                  Try again
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Composer — hidden during the payment flow so the user
+            can't fire a parallel free question while paying for
+            the previous one. */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            onSend()
+          }}
+          className={`border-t border-orange-500/20 p-3 bg-black/80 ${paymentRequired ? "hidden" : ""}`}
+        >
+          <div className="flex items-end gap-2">
+            <span className="font-mono text-orange-400 text-sm pb-3 select-none" aria-hidden="true">
+              $
+            </span>
+            <textarea
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
                   e.preventDefault()
                   onSend()
-                }}
-                className={`border-t border-orange-500/20 p-3 bg-black/80 ${paymentRequired ? "hidden" : ""}`}
+                }
+              }}
+              rows={1}
+              maxLength={MAX_QUESTION_CHARS}
+              placeholder="Ask about Ergo, receipts, Notes…"
+              disabled={isStreaming}
+              aria-label="Message Sage"
+              aria-describedby="sage-privacy"
+              className="
+                flex-1 bg-transparent text-white text-sm font-mono
+                placeholder:text-gray-400 resize-none outline-none
+                max-h-32 py-2.5 leading-snug
+                disabled:opacity-50
+              "
+              style={{ minHeight: "44px" }}
+            />
+            {isStreaming ? (
+              <button
+                type="button"
+                onClick={cancel}
+                aria-label="Stop generating"
+                className="flex items-center justify-center w-10 h-10 rounded-lg bg-orange-500/20 border border-orange-500/40 text-orange-300 hover:bg-orange-500/30 transition-colors"
               >
-                <div className="flex items-end gap-2">
-                  <span className="font-mono text-orange-400 text-sm pb-3 select-none" aria-hidden="true">
-                    $
-                  </span>
-                  <textarea
-                    ref={inputRef}
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault()
-                        onSend()
-                      }
-                    }}
-                    rows={1}
-                    maxLength={MAX_QUESTION_CHARS}
-                    placeholder="Ask about Ergo, receipts, Notes…"
-                    disabled={isStreaming}
-                    aria-label="Message Sage"
-                    aria-describedby="sage-privacy"
-                    className="
-                      flex-1 bg-transparent text-white text-sm font-mono
-                      placeholder:text-gray-400 resize-none outline-none
-                      max-h-32 py-2.5 leading-snug
-                      disabled:opacity-50
-                    "
-                    style={{ minHeight: "44px" }}
-                  />
-                  {isStreaming ? (
-                    <button
-                      type="button"
-                      onClick={cancel}
-                      aria-label="Stop generating"
-                      className="flex items-center justify-center w-10 h-10 rounded-lg bg-orange-500/20 border border-orange-500/40 text-orange-300 hover:bg-orange-500/30 transition-colors"
-                    >
-                      <span className="block w-2.5 h-2.5 bg-orange-400" aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <button
-                      type="submit"
-                      aria-label="Send message"
-                      disabled={!input.trim()}
-                      className="flex items-center justify-center w-10 h-10 rounded-lg bg-orange-500 text-black hover:bg-orange-400 disabled:bg-gray-800 disabled:text-gray-400 transition-colors"
-                    >
-                      <Send className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-                <p id="sage-privacy" className="mt-2 px-1 text-xs leading-relaxed text-gray-400">
-                  Anthropic processes your message and recent chat history to answer. Keep private keys and personal details out of chat.{" "}
-                  <Link className="underline" href="/legal/privacy#sage">Privacy policy</Link>
-                </p>
-              </form>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                <span className="block w-2.5 h-2.5 bg-orange-400" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                aria-label="Send message"
+                disabled={!input.trim()}
+                className="flex items-center justify-center w-10 h-10 rounded-lg bg-orange-500 text-black hover:bg-orange-400 disabled:bg-gray-800 disabled:text-gray-400 transition-colors"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+          <p id="sage-privacy" className="mt-2 px-1 text-xs leading-relaxed text-gray-400">
+            Anthropic processes your message and recent chat history to answer. Keep private keys and personal details out of chat.{" "}
+            <Link className="underline" href="/legal/privacy#sage">Privacy policy</Link>
+          </p>
+        </form>
+      </div>
     </>
   )
 }
@@ -361,7 +349,7 @@ function MessageBubble({
         <span className="font-mono text-xs uppercase tracking-widest text-orange-400/80">
           sage
         </span>
-        <span className="font-mono text-xs text-gray-500" aria-hidden="true">$</span>
+        <span className="font-mono text-xs text-gray-400" aria-hidden="true">$</span>
         {tier === "premium" && (
           <span className="ml-1 inline-flex items-center px-1.5 py-px rounded border border-orange-500/40 bg-orange-500/10 text-[9px] uppercase tracking-widest text-orange-300 font-mono">
             premium · paid
@@ -378,7 +366,7 @@ function MessageBubble({
         )}
       </div>
       {!streaming && receiptAnchor && (
-        <a
+        <Link
           href={`/r/sage/${receiptAnchor}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -386,7 +374,7 @@ function MessageBubble({
         >
           <span>view receipt</span>
           <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       )}
     </div>
   )

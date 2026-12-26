@@ -1,14 +1,13 @@
-'use client';
-
-import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { Link } from "@/i18n/navigation";
 import { HelpCircle, ArrowRight, MessageCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { QuestionEntry } from '@/data/questions';
 
+export type RelatedQuestion = Pick<QuestionEntry, 'slug' | 'query' | 'shortAnswer' | 'category' | 'intent'>;
+
 interface RelatedQuestionsProps {
-  questions: QuestionEntry[];
+  questions: RelatedQuestion[];
   title?: string;
   className?: string;
   /** Compact mode shows fewer details */
@@ -40,14 +39,9 @@ export function RelatedQuestions({
   if (!questions.length) return null;
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className={className}
-    >
+    <section data-reveal className={className}>
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+        <div className="w-10 h-10 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
           <HelpCircle className="w-5 h-5 text-blue-400" />
         </div>
         <div>
@@ -149,9 +143,7 @@ export function RelatedQuestions({
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-    </motion.section>
+    </section>
   );
 }
-
-export default RelatedQuestions;
 

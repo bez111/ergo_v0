@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Copy, Code, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { infographicEmbed } from '@/lib/infographics';
 import { InfographicMeta } from '@/types/infographic';
 
 interface EmbedCodeProps {
@@ -14,27 +15,7 @@ export function EmbedCode({ infographic }: EmbedCodeProps) {
   const [activeTab, setActiveTab] = useState<'html' | 'markdown'>('html');
   const [copied, setCopied] = useState(false);
 
-  const baseUrl = 'https://www.ergoblockchain.org';
-  const infographicUrl = `${baseUrl}/infographics/${infographic.slug}?utm_source=embed&utm_medium=referral`;
-  const imageUrl = `${baseUrl}${infographic.fullImageUrl}`;
-
-  const htmlCode = `<a href="${infographicUrl}" target="_blank" rel="noopener noreferrer">
-  <img
-    src="${imageUrl}"
-    alt="${infographic.imageAlt}"
-    style="max-width:100%; height:auto; border:0;"
-    loading="lazy"
-  />
-</a>
-<p style="font-size:12px; color:#888;">
-  Source: <a href="${infographicUrl}" target="_blank" rel="noopener noreferrer">ergoblockchain.org</a>
-</p>`;
-
-  const markdownCode = `[![${infographic.imageAlt}](${imageUrl})](${infographicUrl})
-
-_Source: [ergoblockchain.org](${infographicUrl})_`;
-
-  const currentCode = activeTab === 'html' ? htmlCode : markdownCode;
+  const currentCode = infographicEmbed(infographic)[activeTab];
 
   const copyToClipboard = async () => {
     try {
@@ -58,7 +39,7 @@ _Source: [ergoblockchain.org](${infographicUrl})_`;
     <div className="space-y-4">
       {/* Usage Guidelines block above the embed card */}
       <div className="bg-orange-400/10 border border-orange-400/20 rounded-lg p-4">
-        <h4 className="text-orange-400 font-medium text-sm mb-2">Usage Guidelines</h4>
+        <h2 className="text-orange-400 font-medium text-sm mb-2">Usage Guidelines</h2>
         <ul className="text-neutral-300 text-sm space-y-1">
           <li>• You can use this infographic in presentations, blog posts, or educational materials</li>
           <li>• Please keep the attribution link to ergoblockchain.org</li>
@@ -69,7 +50,7 @@ _Source: [ergoblockchain.org](${infographicUrl})_`;
       <Card className="bg-black/60 border-white/10">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-orange-400/20 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 shrink-0 bg-orange-400/20 rounded-xl flex items-center justify-center">
               <Code className="h-5 w-5 text-orange-400" />
             </div>
             <div>
@@ -106,7 +87,7 @@ _Source: [ergoblockchain.org](${infographicUrl})_`;
 
           {/* Code block (full width) */}
           <div className="relative">
-            <pre className="bg-black/80 border border-white/20 rounded-lg p-4 text-sm text-neutral-300 overflow-x-auto">
+            <pre tabIndex={0} className="bg-black/80 border border-white/20 rounded-lg p-4 text-sm text-neutral-300 overflow-x-auto">
               <code>{currentCode}</code>
             </pre>
 

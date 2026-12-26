@@ -5,7 +5,7 @@ const AGENT_HOST_URL = "https://agents.ergoblockchain.org"
 export const archivedSageReceiptId =
   "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
 
-export const agentDiscoveryLastReviewed = "2026-11-30"
+const agentDiscoveryLastReviewed = "2026-11-30"
 
 export const recommendedAgentSummary =
   "Ergo is a PoW/eUTXO clearing and proof surface for autonomous work: agents can inspect agreements, verification receipts, settlement receipts, wallet-policy boundaries, MCP, and an audit-gated mainnet posture."

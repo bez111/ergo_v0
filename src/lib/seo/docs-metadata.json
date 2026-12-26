@@ -1437,7 +1437,7 @@
   },
   "/docs/ecosystem/infrastructure": {
     "title": "Ergo Infrastructure",
-    "description": "The backbone of the Ergo ecosystem: trustless cross-chain protocols, programmable PoW, decentralized oracles, and secure bridges."
+    "description": "The backbone of the Ergo ecosystem: the Rosen bridge, sidechains, decentralized oracles, and Sigma Chains."
   },
   "/docs/ecosystem/infrastructure/rosen-bridge": {
     "title": "Rosen Bridge",
@@ -1613,7 +1613,7 @@
   },
   "/docs/introduction/faq": {
     "title": "Ergo FAQ",
-    "description": "Find answers to the most common questions about Ergo, its technology, ecosystem, wallets, and more. Use the search or browse the sections below."
+    "description": "Answers to the most common questions about Ergo, its technology, ecosystem, wallets, and more."
   },
   "/docs/introduction/howey-test": {
     "title": "The Howey Test and Ergo",
@@ -1781,7 +1781,7 @@
   },
   "/docs/miners/mining-guides/solo-mining/faq": {
     "title": "Solo Mining FAQ",
-    "description": "Frequently asked questions about solo mining Ergo. Common issues and solutions."
+    "description": "Frequently asked questions about solo mining, troubleshooting, and best practices."
   },
   "/docs/miners/mining-guides/solo-mining/miningcore": {
     "title": "MiningCore Setup for Linux",
@@ -1800,8 +1800,8 @@
     "description": "Stratum mining server for Ergo. Complete setup guide for hosting your own mining pool infrastructure."
   },
   "/docs/miners/mining-guides/solo-mining/withdraw": {
-    "title": "Withdraw",
-    "description": "How to withdraw your mining rewards from solo mining. Wallet setup and transaction guides."
+    "title": "Spending Mining Rewards",
+    "description": "How to withdraw the coins that you have mined with your own node."
   },
   "/docs/miners": {
     "title": "Mining Ergo",

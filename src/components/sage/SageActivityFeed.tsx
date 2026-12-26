@@ -15,7 +15,7 @@
  */
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { ArrowUpRight, Sparkles } from "lucide-react"
 import { sageActivitySnapshot } from "@/lib/agent-economy/static-proof-snapshots"
 
@@ -84,7 +84,8 @@ export function SageActivityFeed({
 }) {
   const [data, setData] = useState<SageActivityResponse | null>(initialData)
   const [loading, setLoading] = useState(!initialData)
-  const [now, setNow] = useState(() => Date.now())
+  // The page is prerendered, so the server cannot know how long ago an event was.
+  const [now, setNow] = useState<number | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -101,9 +102,11 @@ export function SageActivityFeed({
         if (!cancelled) setLoading(false)
       }
     }
+    const updateNow = () => setNow(Date.now())
     load()
+    updateNow()
     const id = setInterval(load, REFRESH_MS)
-    const tick = setInterval(() => setNow(Date.now()), 15_000)
+    const tick = setInterval(updateNow, 15_000)
     return () => {
       cancelled = true
       clearInterval(id)
@@ -179,10 +182,10 @@ export function SageActivityFeed({
                     {evt.txId}
                   </div>
                   <div className="text-[11px] text-gray-400 font-mono mt-0.5 flex items-center gap-2">
-                    <span>block {evt.blockHeight.toLocaleString()}</span>
-                    <span className="text-gray-700">·</span>
+                    <span>block {evt.blockHeight.toLocaleString("en-US")}</span>
+                    <span className="text-gray-400">·</span>
                     <time dateTime={new Date(evt.timestamp).toISOString()}>
-                      {relativeTime(evt.timestamp, now)}
+                      {now === null ? new Date(evt.timestamp).toISOString().slice(0, 10) : relativeTime(evt.timestamp, now)}
                     </time>
                   </div>
                 </div>
@@ -206,7 +209,7 @@ export function SageActivityFeed({
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono text-gray-400">
-          <Sparkles className="w-3.5 h-3.5 text-orange-400/60" />
+          <Sparkles className="w-3.5 h-3.5 text-orange-400/80" />
           <span>
             Each <span className="text-orange-300">Settled</span> row is a Note
             redeemed by Sage — a buyer paid for a premium answer and the seller

@@ -3,7 +3,6 @@ import {
   BarChart3,
   Boxes,
   Braces,
-  CheckCircle2,
   ClipboardCheck,
   Code2,
   Droplets,
@@ -11,7 +10,6 @@ import {
   Fingerprint,
   Gauge,
   GitBranch,
-  Globe2,
   Hash,
   Network,
   ReceiptText,
@@ -20,7 +18,6 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
-  TerminalSquare,
   UploadCloud,
   WalletCards,
   type LucideIcon,
@@ -477,21 +474,4 @@ export function serializableDevServices() {
     machineReadable: service.machineReadable,
     notes: service.notes,
   }))
-}
-
-export function stateLabel(state: DevServiceState) {
-  switch (state) {
-    case "live":
-      return "Live"
-    case "guarded":
-      return "Guarded"
-    case "external":
-      return "External"
-    case "planned":
-      return "Planned"
-  }
-}
-
-export function stateIcon(state: DevServiceState) {
-  return state === "live" ? CheckCircle2 : state === "guarded" ? TerminalSquare : Globe2
 }

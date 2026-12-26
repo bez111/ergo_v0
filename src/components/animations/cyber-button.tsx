@@ -1,6 +1,5 @@
 "use client"
 
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import type React from "react"
 
@@ -24,20 +23,7 @@ export function CyberButton({
   asChild = false,
 }: CyberButtonProps) {
   return (
-    <motion.div
-      style={style}
-      whileHover={{
-        scale: 1.02,
-      }}
-      whileTap={{
-        scale: 0.95,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 400,
-        damping: 17,
-      }}
-    >
+    <div style={style} className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.95]">
       <Button 
         variant={variant} 
         size={size} 
@@ -47,6 +33,6 @@ export function CyberButton({
       >
         {children}
       </Button>
-    </motion.div>
+    </div>
   )
 }

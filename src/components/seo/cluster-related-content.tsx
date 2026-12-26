@@ -1,22 +1,20 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
+ 
 
 import { Link } from "@/i18n/navigation";
-import { 
-  BookOpen, 
-  FileText, 
-  Layers, 
-  Image as ImageIcon, 
-  Lightbulb, 
+import {
+  BookOpen,
+  FileText,
+  Layers,
+  Image as ImageIcon,
+  Lightbulb,
   Code,
   GitCompare,
   HelpCircle,
   Users,
   Cpu,
-  ArrowRight
+  ArrowRight,
 } from "lucide-react";
-import { getRelatedContent, getPillarForUrl, ClusterLink } from "@/data/topic-clusters";
+import { getRelatedContent, getPillarForUrl } from "@/data/topic-clusters";
 
 interface Props {
   currentUrl: string;
@@ -97,7 +95,7 @@ export function ClusterRelatedContent({
               className="group block bg-gradient-to-r from-orange-500/10 to-transparent border border-orange-500/30 rounded-3xl p-6 hover:border-orange-400/50 hover:bg-orange-500/5 transition-all duration-300"
             >
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                <div className="w-14 h-14 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                   <Layers className="w-7 h-7 text-orange-400" />
                 </div>
                 <div className="flex-1">
@@ -155,44 +153,6 @@ export function ClusterRelatedContent({
         </div>
       </div>
     </section>
-  );
-}
-
-// Compact version for sidebars or smaller sections
-export function ClusterRelatedCompact({ 
-  currentUrl, 
-  title = "Related",
-  maxItems = 5
-}: { currentUrl: string; title?: string; maxItems?: number }) {
-  const relatedContent = getRelatedContent(currentUrl).slice(0, maxItems);
-  
-  if (relatedContent.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className="bg-black/60 border border-white/10 rounded-2xl p-4">
-      <h3 className="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-3">
-        {title}
-      </h3>
-      <ul className="space-y-2">
-        {relatedContent.map((link, index) => {
-          const Icon = typeIcons[link.type] || FileText;
-          
-          return (
-            <li key={index}>
-              <Link
-                href={link.url}
-                className="flex items-center gap-2 text-sm text-neutral-300 hover:text-orange-400 transition-colors group"
-              >
-                <Icon className="w-4 h-4 text-neutral-400 group-hover:text-orange-400 transition-colors" />
-                <span className="truncate">{link.title}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
   );
 }
 

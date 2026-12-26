@@ -110,7 +110,7 @@ export function quoteToAgreement(quote: SageQuote): AccordAgreement {
   }
 }
 
-export function canonicalizeQuestion(question: string): string {
+function canonicalizeQuestion(question: string): string {
   return question
     .trim()
     .replace(/\s+/g, " ")
