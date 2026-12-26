@@ -1,3 +1,4 @@
+# Pull requests get the English crawl in ci.yml. This one takes every language and the external links.
 name: Broken Links Check
 
 on:
@@ -6,14 +7,9 @@ on:
     - cron: '0 9 * * 1'
   # Allow manual trigger
   workflow_dispatch:
-  # Run on PRs that modify content/data files
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'messages/**'
-      - 'scripts/crawl-site.py'
-      - 'scripts/site-crawl-inputs.cjs'
-      - '.github/workflows/broken-links.yml'
+
+permissions:
+  contents: read
 
 jobs:
   check-links:
@@ -44,18 +40,10 @@ jobs:
           PORT: 3000
 
       - name: Wait for server
-        run: |
-          echo "Waiting for server to start..."
-          sleep 10
-          curl --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3000 || exit 1
+        run: npx --yes wait-on@8 http://localhost:3000 --timeout 60000
 
       - name: Verify internal links, fragments and metadata
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            npm run qa:site-crawl
-          else
-            npm run qa:site-crawl -- --all-locales
-          fi
+        run: npm run qa:site-crawl -- --all-locales
 
       - name: Install external link checker
         run: npm install -g broken-link-checker

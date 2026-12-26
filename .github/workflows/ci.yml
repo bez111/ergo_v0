@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  code:
+    name: Lint, types, unit tests, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run type-check
+      - run: npm run test:unit
+      - name: Audit production dependencies
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm --prefix scripts/sage-signer audit --omit=dev --audit-level=high
+      - name: Check that security.txt stays valid for another month
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          const file = readFileSync('public/.well-known/security.txt', 'utf8')
+          const expiry = Date.parse(file.match(/^Expires: (.+)$/m)?.[1])
+          if (!(expiry > Date.now() + 30 * 86400_000)) {
+            throw Error('Review the published security contacts and renew security.txt before it expires.')
+          }
+          JS
+
+  # One build serves every check that needs a running site.
+  site:
+    name: Build, browser tests, links, Lighthouse
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - run: npm ci
+      - name: Build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if grep MISSING_MESSAGE "$RUNNER_TEMP/build.log"; then
+            echo '::error::A page asks for a text that its language file, or the ClientMessages around it, does not have.'
+            exit 1
+          fi
+      - name: Check that the build leaves tracked files alone
+        run: git diff --exit-code
+      - run: npx playwright install --with-deps chromium
+      - name: Browser and accessibility tests
+        run: npx playwright test --project=chromium
+
+      - name: Start the site
+        if: ${{ !cancelled() }}
+        run: |
+          npm start &
+          npx --yes wait-on@8 http://localhost:3000 --timeout 60000
+      - name: Links, fragments and metadata
+        if: ${{ !cancelled() }}
+        run: npm run qa:site-crawl
+      - name: Lighthouse
+        if: ${{ !cancelled() }}
+        run: npm run lighthouse
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: site-reports
+          path: |
+            playwright-report/
+            test-results/
+            artifacts/site-crawl.json
+            artifacts/lighthouse/
+          retention-days: 7

@@ -14,7 +14,7 @@ on:
         required: true
         default: qa-check
         type: choice
-        options: [qa-check, status, download, upload, sync, seed-tools]
+        options: [qa-check, status, download, upload, sync, seed-tools, push-translations]
   schedule:
     - cron: '0 2 * * *'
 
@@ -50,8 +50,8 @@ jobs:
           LOKALISE_PROJECT_ID: ${{ secrets.LOKALISE_PROJECT_ID }}
           LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
 
-  seed-tools:
-    if: github.event_name == 'workflow_dispatch' && inputs.action == 'seed-tools'
+  seed:
+    if: github.event_name == 'workflow_dispatch' && (inputs.action == 'seed-tools' || inputs.action == 'push-translations')
     needs: qa
     runs-on: ubuntu-latest
     steps:
@@ -59,8 +59,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/lokalise-cli.js seed-tools
+      - run: node scripts/lokalise-cli.js "$ACTION"
         env:
+          ACTION: ${{ inputs.action }}
           LOKALISE_PROJECT_ID: ${{ secrets.LOKALISE_PROJECT_ID }}
           LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
 
