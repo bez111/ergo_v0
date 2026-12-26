@@ -1,5 +1,5 @@
 /** The brand card, for pages without a picture of their own. */
-export const DEFAULT_SHARE_IMAGE = "/og/homepage.jpg"
+export const DEFAULT_SHARE_IMAGE = "/og/general.jpg"
 
 /**
  * The picture for link previews. Social networks do not show AVIF or SVG, so an

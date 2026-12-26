@@ -15,12 +15,12 @@
  *                                       Android cuts out of the icon.
  *   src/app/icon.png                  — Next.js convention 192x192.
  *   src/app/apple-icon.png            — Next.js convention 180x180.
- *   public/og-image.png               — 1200x630 Open Graph / Twitter card image
- *                                       (logo on the left + headline + tagline).
+ *   public/og-image.png, public/og/*.jpg — 1200x630 preview pictures for links (Open Graph,
+ *                                       Twitter): pages about agents from public/og-image.svg,
+ *                                       general pages from public/og/general.svg.
  *
- * Run `npm run icons` after editing public/icon.svg or public/og-image.svg and
- * commit the result. It is not part of the build: the text in the share image is
- * drawn with the fonts of the machine that runs this script.
+ * Run `npm run icons` after editing one of the three SVG files and
+ * commit the result. It is not part of the build.
  */
 
 import { mkdir, readFile, writeFile } from "node:fs/promises"
@@ -34,7 +34,6 @@ const PUBLIC = join(ROOT, "public")
 const APP = join(ROOT, "src", "app")
 
 const ICON_SVG = join(PUBLIC, "icon.svg")
-const OG_SVG = join(PUBLIC, "og-image.svg")
 
 async function ensureDir(p) {
   await mkdir(p, { recursive: true })
@@ -86,72 +85,14 @@ function buildIco(pngBuffers /* [{ size, buffer }] */) {
   return Buffer.concat([dirBuf, ...pngBuffers.map((p) => p.buffer)])
 }
 
-async function buildOgImage() {
-  // If the og-image.svg source exists, use it verbatim. Otherwise emit a
-  // minimal branded card built from the icon + tagline.
-  let svgSource
-  try {
-    svgSource = await readFile(OG_SVG, "utf-8")
-  } catch {
-    const iconSvg = await readFile(ICON_SVG, "utf-8")
-    // Strip the outer <svg> wrapper so we can embed the geometry inline,
-    // scaled and translated into our 1200×630 layout.
-    const inner = iconSvg
-      .replace(/<\?xml[^>]*\?>/g, "")
-      .replace(/<svg[^>]*>/g, "")
-      .replace(/<\/svg>/g, "")
-      .trim()
-    svgSource = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#000000"/>
-      <stop offset="1" stop-color="#0a0a0a"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.18" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#F97316" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <!-- subtle hex grid overlay -->
-  <g stroke="#F97316" stroke-opacity="0.05" stroke-width="1" fill="none">
-    ${Array.from({ length: 14 }, (_, r) =>
-      Array.from({ length: 24 }, (_, c) => {
-        const x = c * 60 + (r % 2 ? 30 : 0)
-        const y = r * 52
-        return `<polygon points="${x},${y + 17} ${x + 17},${y} ${x + 34},${y + 17} ${x + 34},${y + 35} ${x + 17},${y + 52} ${x},${y + 35}"/>`
-      }).join(""),
-    ).join("")}
-  </g>
-
-  <!-- Ergo logo, scaled from 100×90 viewBox to 320×288 and placed left -->
-  <g transform="translate(110 171) scale(3.2)">
-    ${inner}
-  </g>
-
-  <!-- Wordmark + tagline -->
-  <g transform="translate(540 230)" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto" fill="#ffffff">
-    <text x="0" y="0" font-size="92" font-weight="800" letter-spacing="-2">ERGO</text>
-    <text x="0" y="78" font-size="40" font-weight="600" fill="#F97316">The Agentic Blockchain</text>
-    <text x="0" y="138" font-size="24" font-weight="400" fill="#9ca3af">PoW · eUTXO · ErgoScript</text>
-    <text x="0" y="172" font-size="24" font-weight="400" fill="#9ca3af">Built for autonomous agent payments</text>
-  </g>
-
-  <!-- Footer URL -->
-  <g transform="translate(0 580)">
-    <rect x="0" y="-2" width="1200" height="2" fill="#F97316" opacity="0.4"/>
-    <text x="60" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#9ca3af">www.ergoblockchain.org</text>
-  </g>
-</svg>`
-  }
-
-  return sharp(Buffer.from(svgSource), { density: 144 })
-    .resize(1200, 630, { fit: "cover", background: "#000" })
-    .png({ compressionLevel: 9 })
-    .toBuffer()
-}
+/** Preview pictures. Their text is drawn as outlines, so they look the same on every machine. */
+const picture = async (file) => sharp(await readFile(join(PUBLIC, file)), { density: 144 }).resize(1200, 630)
+const jpeg = async (file) => (await picture(file)).jpeg({ quality: 86, mozjpeg: true }).toBuffer()
+const AGENT_PICTURES = ["homepage", "agent-payments", "demos"]
+const GENERAL_PICTURES = [
+  "community", "comparison", "defi", "ecosystem-map", "ergo-features", "ergoscript", "faq", "get-erg",
+  "general", "glossary", "grants", "intro", "introduction", "quiz", "research", "technology", "wallets",
+]
 
 async function main() {
   await ensureDir(PUBLIC)
@@ -197,7 +138,11 @@ async function main() {
   await writeFile(join(PUBLIC, "logo-ergo.svg"), svgSource)
   await writeFile(join(PUBLIC, "logo.png"), await renderIcon(1024))
 
-  await writeFile(join(PUBLIC, "og-image.png"), await buildOgImage())
+  await writeFile(join(PUBLIC, "og-image.png"), await (await picture("og-image.svg")).png({ compressionLevel: 9 }).toBuffer())
+  for (const [source, names] of [["og-image.svg", AGENT_PICTURES], ["og/general.svg", GENERAL_PICTURES]]) {
+    const data = await jpeg(source)
+    for (const name of names) await writeFile(join(PUBLIC, "og", `${name}.jpg`), data)
+  }
 
   console.log("✓ icons + favicon + OG image regenerated")
 }
