@@ -1,18 +1,15 @@
 {
   "minersPage": {
+    "seo": {
+      "title": "Ergo (ERG) Madenciliği — GPU Dostu, ASIC Dirençli",
+      "description": "GPU ile Ergo madenciliğine başlayın: ASIC dirençli Autolykos algoritması, donanım ve yazılım, etkin havuzlar, adım adım kurulum ve kârlılık hesaplayıcı."
+    },
     "hero": {
-      "title": "GPU'larla madencilik yapın. Sonsuza kadar kazanın. Kârlı kalın.",
-      "subtitle": "ASIC dirençli algoritma. Adil ödüller. Depolama kirası, emisyonlar sona erdikten sonra madencilere ödeme yapmaya devam eder.",
+      "title": "GPU ile ERG madenciliği yapın.",
+      "subtitle": "ASIC'e dirençli algoritma. Adil ödüller. Depolama kirası, emisyon bittikten sonra da madencilere ödeme yapar. Kârlılık; zorluğa, ERG fiyatına ve elektrik maliyetinize bağlıdır — donanım almadan önce hesaplayıcıya bakın.",
       "cta": "Ergo Madenciliğine Başla",
       "checkProfitability": "Kârlılığı Kontrol Et",
       "whyMine": "Neden diğer coinler yerine Ergo madenciliği yapmalısınız?"
-    },
-    "stats": {
-      "networkHashrate": "Ağ Hash Gücü",
-      "blockReward": "Blok Ödülü",
-      "blockTime": "Blok Süresi",
-      "activeMiners": "Aktif Madenciler",
-      "miningPools": "Madencilik Havuzları"
     },
     "breadcrumbs": {
       "home": "Ana Sayfa",
@@ -47,19 +44,19 @@
     },
     "coreValues": {
       "asicResistant": {
-        "title": "ASIC Dirençli",
-        "description": "Yalnızca GPU madenciliği. ASIC yok. Sizi dışlayan endüstriyel çiftlik yok. Oyun bilgisayarınız rekabetçi kalır.",
-        "highlight": "Eşit rekabet ortamı"
+        "title": "Tasarımı gereği ASIC'e dirençli",
+        "description": "Autolykos v2 bellek yoğundur ve madenciliği GPU sahiplerine açık tutmak için tasarlanmıştır. Kârlılık yine de donanıma, elektriğe, ERG fiyatına, zorluğa ve havuz ücretlerine bağlıdır; donanım almadan önce güncel bir hesaplayıcıyla kontrol edin.",
+        "highlight": "GPU dostu"
       },
       "fairLaunch": {
         "title": "Adil Başlangıç",
-        "description": "Sıfır ön madencilik. Sıfır geliştirici vergisi. Sıfır VC tahsisi. Her ERG, ilk günden bu yana adil şekilde çıkarıldı.",
+        "description": "Ön madencilik ve VC payı yok. %4,43'lük hazine ilk 2,5 yılda ödendi; bugün blok ödülleri madencilere gider.",
         "highlight": "İçeriden satış yok"
       },
       "realUseCases": {
-        "title": "Gerçek Kullanım Alanları",
-        "description": "DeFi, DEX'ler, gizlilik özellikleri gerçek talep yaratır. Yalnızca spekülasyon değil — değeri artıran gerçek fayda.",
-        "highlight": "Sürdürülebilir talep"
+        "title": "Etkin ekosistem",
+        "description": "DeFi, DEX'ler, gizlilik özellikleri ve ajan ekonomisi, salt spekülasyonun ötesinde zincir üstü etkinlik yaratır. Talep ve fiyat yine de genel piyasa koşullarına bağlıdır.",
+        "highlight": "Zincir üstü etkinlik"
       },
       "storageRent": {
         "title": "Depolama Kirası",
@@ -87,8 +84,11 @@
       "gpuPresets": "Popüler GPU Ön Ayarları:",
       "readyToStart": "Madenciliğe başlamaya hazır mısınız?",
       "poolFee": "Havuz Ücreti (%)",
-      "monthlyProfit": "Aylık Kâr",
-      "yearlyProfit": "Yıllık Kâr"
+      "perDay": "≈ günde {amount} USD",
+      "days": "{count, plural, one {# gün} other {# gün}}",
+      "months": "≈ {count} ay",
+      "notProfitable": "Kârlı değil",
+      "guide": "GPU’nuzla ERG kazmak için adım adım rehberimizi izleyin"
     },
     "pools": {
       "title": "Madencilik",
@@ -98,7 +98,15 @@
       "miners": "Madenciler",
       "minPayout": "Min Ödeme",
       "payment": "Ödeme",
-      "noPoolsFound": "Kriterlerinizle eşleşen havuz yok"
+      "noPoolsFound": "Kriterlerinizle eşleşen havuz yok",
+      "subtitle": "Ücrete, özelliklere ve konumunuza göre bir havuz seçin",
+      "all": "Tüm havuzlar",
+      "beginner": "Yeni başlayanlar için",
+      "lowFee": "En düşük ücret",
+      "decentralized": "Merkeziyetsiz",
+      "fee": "Ücret: {fee}",
+      "volatile": "Hashrate ve madenci sayısı hızla değişir: başlamadan önce havuzun kendi sayfasına bakın.",
+      "visit": "Havuza git"
     },
     "software": {
       "title": "Madencilik",
@@ -145,77 +153,8 @@
           "fee": "1%",
           "recommended": "İleri düzey kullanıcılar"
         }
-      ]
-    },
-    "miningPools": {
-      "items": [
-        {
-          "name": "GetBlok",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "Otomatik değişim",
-            "Mobil uygulama",
-            "API erişimi"
-          ]
-        },
-        {
-          "name": "2Miners",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.1 ERG",
-          "features": [
-            "7/24 Destek",
-            "Telegram botu",
-            "E-posta uyarıları"
-          ]
-        },
-        {
-          "name": "HeroMiners",
-          "fee": "0.9%",
-          "paymentSystem": "PROP",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "SSL desteği",
-            "İşçi istatistikleri",
-            "Discord botu"
-          ]
-        },
-        {
-          "name": "WoolyPooly",
-          "fee": "0.9%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "Solo madencilik",
-            "Telegram botu",
-            "MEV ödülleri"
-          ]
-        },
-        {
-          "name": "F2Pool",
-          "fee": "2%",
-          "paymentSystem": "PPS+",
-          "minPayout": "1 ERG",
-          "features": [
-            "Mobil uygulama",
-            "Çok coinli",
-            "Anında ödemeler"
-          ]
-        },
-        {
-          "name": "Nanopool",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "1 ERG",
-          "features": [
-            "E-posta bildirimleri",
-            "API",
-            "Çok dilli"
-          ]
-        }
-      ]
+      ],
+      "subtitle": "GPU’nuza uygun madenci yazılımını seçin"
     },
     "miningSteps": {
       "items": [
@@ -224,8 +163,8 @@
           "title": "Donanımınızı Kontrol Edin",
           "description": "Optimum madencilik performansı için GPU uyumluluğunu ve güç gereksinimlerini doğrulayın.",
           "details": [
-            "NVIDIA GTX 1060 6GB+ veya AMD RX 580 8GB+",
-            "Minimum 4GB VRAM gerekli",
+            "NVIDIA RTX 3060 12GB+ veya AMD RX 580 8GB+",
+            "Minimum 8GB VRAM gerekli",
             "Kararlı güç kaynağı (80+ Gold önerilir)",
             "Yeterli soğutma ve havalandırma"
           ],
@@ -267,10 +206,14 @@
           ],
           "duration": "Sürekli"
         }
-      ]
+      ],
+      "title": "Adım adım Ergo madenciliğine başlama",
+      "subtitle": "GPU’nuzdan ilk ERG’ye uzanan net bir yol.",
+      "step": "Adım {number}",
+      "openGuide": "Madencilik rehberini aç"
     },
     "comparison": {
-      "title": "ERG Madenciliği Nasıl Karşılaştırılır",
+      "title": "BTC, ETH ve XMR yerine neden Ergo?",
       "headers": {
         "criterion": "Kriter",
         "bitcoin": "Bitcoin",
@@ -375,7 +318,10 @@
             "text": "GPU rig'leri uygulanabilir"
           }
         }
-      ]
+      ],
+      "subtitle": "Ergo, GPU madencilerinin kısa ömürlü yükselişlerin peşinden koşmak yerine yararlı bir ağın güvenliğine gerçekten katılabilmesi için tasarlandı.",
+      "tableTitle": "Madencilik karşılaştırması: Ergo, BTC, ETH ve XMR",
+      "footnote": "Karşılaştırma, GPU madencileri için erişilebilirliği, sürdürülebilirliği ve uzun vadeli geleceği ele alır."
     },
     "tools": {
       "openTool": "Aracı Aç",
@@ -397,250 +343,98 @@
           "name": "Depolama Kirası Ekonomisi",
           "description": "Depolama kirasının uzun vadeli madenci teşviklerini nasıl sağladığı."
         }
-      ]
+      ],
+      "title": "Madencilik hesaplayıcısı ve araçları"
     },
     "joinNetwork": {
       "title": "Ağa",
       "titleHighlight": "Katılın",
       "startMining": {
         "title": "Şimdi Madenciliğe Başla",
-        "subtitle": "Eksiksiz Kılavuz"
+        "subtitle": "Eksiksiz Kılavuz",
+        "text": "Araçlar ve iyileştirme ipuçlarıyla adım adım kurulum rehberi"
       },
       "joinChat": {
         "title": "Madenciler Sohbetine Katıl",
-        "subtitle": "Topluluk Desteği"
+        "subtitle": "Topluluk Desteği",
+        "text": "Deneyimli madencilerle konuşun ve anında yardım alın"
       },
       "learnEconomics": {
         "title": "Ekonomiyi Öğren",
-        "subtitle": "Uzun Vadeli Uygulanabilirlik"
+        "subtitle": "Uzun Vadeli Uygulanabilirlik",
+        "text": "Ergo’nun sürdürülebilir madencilik ekonomisini ve depolama kirasını anlayın"
       },
       "holdLongTerm": {
         "title": "Uzun vadeli tutmak ister misiniz?",
-        "description": "ERG'yi değer saklama ve yatırım olarak öğrenin"
-      }
+        "description": "ERG'yi değer saklama ve yatırım olarak öğrenin",
+        "cta": "Hodler'lar için"
+      },
+      "subtitle": "Madenciliğe hazır mısınız? Sonraki adımı seçin"
     },
     "faq": {
       "title": "Madencilik SSS",
       "questions": {
         "0": {
-          "question": "ERG madenciliği için hangi donanıma ihtiyacım var?",
-          "answer": "4GB+ VRAM'a sahip herhangi bir modern GPU, ERG'yi verimli şekilde çıkarabilir. AMD ve NVIDIA kartların ikisi de iyi çalışır. Popüler seçenekler RTX 3070, RTX 4070 ve RX 6800'dür."
-        },
-        "1": {
-          "question": "Hangi madencilik yazılımını kullanmalıyım?",
-          "answer": "lolMiner ve T-Rex, ERG madenciliği için en popüler seçeneklerdir. Her ikisi de ücretsizdir (geliştirici ücreti ile) ve Windows ve Linux'u destekler."
-        },
-        "2": {
-          "question": "Mevcut blok ödülü nedir?",
-          "answer": "Mevcut blok ödülü dinamik olarak ayarlanır. En son ödül miktarı için yukarıdaki ağ istatistiklerini kontrol edin."
-        },
-        "3": {
-          "question": "Solo madencilik kârlı mı?",
-          "answer": "Çoğu madenci için havuz madenciliği daha tutarlıdır. Solo madencilik, blokları düzenli olarak bulmak için önemli miktarda hash gücü gerektirir."
+          "question": "ERG madenciliği için hangi donanıma ihtiyacım var?"
         },
         "4": {
-          "question": "Ergo madenciliği hâlâ kârlı mı?",
-          "answer": "Kârlılık elektrik maliyetlerinize, donanım verimliliğinize ve mevcut ağ zorluğuna bağlıdır. Kazançları tahmin etmek için madencilik hesaplayıcısı kullanın. Pek çok madenci, büyük coinlere kıyasla daha az rekabet nedeniyle Ergo'yu kârlı buluyor."
+          "question": "Ergo madenciliği hâlâ kârlı mı?"
         },
         "5": {
-          "question": "Ergo'ya ASIC'ler gelir mi?",
-          "answer": "Ergo, bellek yoğun hesaplamalar aracılığıyla ASIC dirençli olacak şekilde özel olarak tasarlanmış Autolykos algoritmasını kullanır. ASIC'ler merkeziyetsizleşmeyi tehdit ederse algoritma güncellenebilir. Topluluk, madenciliği GPU madencilerine erişilebilir tutmaya kararlıdır."
+          "question": "Ergo'ya ASIC'ler gelir mi?"
         },
         "6": {
-          "question": "Ergo geliştirme ekibi ne kadar kararlı?",
-          "answer": "Ergo, deneyimli kriptograflar ve blok zinciri araştırmacıları tarafından yönetilen güçlü, aktif bir geliştirme ekibine sahiptir. Proje, düzenli güncellemeler ve net bir yol haritasıyla açık kaynaklıdır. GitHub aktivitesini kontrol edin ve aktif topluluğu görmek için Discord'a katılın."
+          "question": "Ergo geliştirme ekibi ne kadar kararlı?"
         },
         "7": {
-          "question": "Depolama kirası madencileri nasıl etkiler?",
-          "answer": "Depolama kirası, madencilere blok ödüllerinin ötesinde gelir sağlayan benzersiz bir mekanizmadır. Emisyonlar sona erdiğinde, madenciler uyuyan kutulardan toplanan depolama kirasından kazanmaya devam edecektir. Bu, uzun vadeli ağ güvenliği ve madenci kârlılığını sağlar."
+          "question": "Depolama kirası madencileri nasıl etkiler?"
         }
       }
-    }
-  },
-  "mining": {
-    "title": "Ergo (ERG) Madenciliği",
-    "description": "Autolykos iş kanıtı algoritmasını kullanarak ERG'yi nasıl çıkaracağınızı öğrenin",
-    "subDescription": "Eksiksiz kılavuzumuzla bugün ERG madenciliğine başlayın. Kurulum, kârlılık hesaplayıcısı ve havuz önerileri.",
-    "seo": {
-      "title": "ERG Madenciliği - Eksiksiz Ergo Madencilik Kılavuzu | Autolykos PoW",
-      "description": "Ergo (ERG) kripto para madenciliği için eksiksiz kılavuz. Autolykos algoritması, madencilik kurulumu, kârlılık ve en iyi madencilik havuzları hakkında bilgi edinin.",
-      "keywords": "ERG madenciliği, Ergo madenciliği, Autolykos, iş kanıtı, madencilik havuzları, GPU madenciliği, madencilik kârlılığı",
-      "openGraph": {
-        "title": "ERG Madenciliği - Eksiksiz Kılavuz",
-        "description": "Kapsamlı kılavuzumuzla Ergo kripto para madenciliğine başlayın",
-        "imageAlt": "Ergo Madencilik Kılavuzu"
+    },
+    "path": {
+      "eyebrow": "Madenci yolu",
+      "title": "Donanım merakınızı ağa katılıma dönüştürün.",
+      "text": "Madenciler için kısa bir yol: kurulum, ağın durumu, emisyon verileri, havuz ve solo madencilik belgeleri.",
+      "start": {
+        "label": "Madenciliğe başlayın",
+        "text": "Donanım, yazılım, havuzlar ve ilk kurulum bu sayfadaki rehberde."
       },
-      "twitter": {
-        "title": "ERG Madenciliği - Eksiksiz Kılavuz",
-        "description": "Ergo (ERG) kripto parasını nasıl çıkaracağınızı öğrenin"
+      "data": {
+        "label": "Madencilik verilerini izleyin",
+        "text": "Hashrate, zorluk, blok süresi, ödül ve kaynakların durumu."
+      },
+      "emission": {
+        "label": "Emisyonu kontrol edin",
+        "text": "Dolaşımdaki arz, güncel blok ödülü ve azalmalar."
+      },
+      "docs": {
+        "label": "Belgeleri okuyun",
+        "text": "Havuz, solo madencilik, düğüm ve sorun giderme rehberleri."
       }
     },
-    "cta": {
-      "calculator": "Madencilik Hesaplayıcısı"
+    "snapshot": {
+      "title": "Ağın durumu",
+      "note": "Elle doğrulandı, canlı veri değildir.",
+      "verified": "{date} tarihinde {source} ile doğrulandı.",
+      "hint": "Ödülünüzü hashrate ve zorluk belirler. Donanım almadan önce her zaman gezgine bakın.",
+      "explorer": "Gezginde görüntüle"
     },
-    "networkStats": {
-      "title": "Ağ İstatistikleri",
-      "hashrate": "Hash Gücü",
-      "blockTime": "Blok Süresi",
-      "reward": "Blok Ödülü",
-      "miners": "Aktif Madenciler"
+    "related": {
+      "title": "Madenciliği keşfet",
+      "text": "Ergo madencilik teknolojisi ve kaynakları ayrıntılı olarak"
     },
-    "tabs": {
-      "overview": "Genel Bakış",
-      "setup": "Kurulum Kılavuzu",
-      "pools": "Madencilik Havuzları",
-      "profitability": "Kârlılık",
-      "gettingStarted": "Başlarken",
-      "hardware": "Donanım",
-      "calculator": "Hesaplayıcı",
-      "help": "Yardım"
+    "newsletter": {
+      "title": "Madencilik haberlerini takip edin",
+      "text": "Madencilik rehberleri, kârlılık güncellemeleri ve teknik gelişmeler e-posta kutunuzda"
     },
-    "stats": {
-      "hashrate": "210 TH/s",
-      "blockTime": "2 dk",
-      "reward": "1.2 ERG",
-      "miners": "12,847"
-    },
-    "seoSchema": {
-      "name": "Ergo (ERG) Nasıl Çıkarılır",
-      "description": "GPU kullanarak Ergo kripto para madenciliği için eksiksiz kılavuz",
-      "supply": {
-        "gpu": "Grafik Kartı (GPU)",
-        "software": "Madencilik Yazılımı",
-        "wallet": "Ergo Cüzdanı"
-      },
-      "tool": {
-        "miner": "Madencilik Yazılımı",
-        "pool": "Madencilik Havuzu"
-      },
-      "steps": {
-        "compatibility": {
-          "name": "GPU Uyumluluğunu Kontrol Et",
-          "text": "GPU'nuzun en az 4GB belleği olduğundan emin olun"
-        },
-        "download": {
-          "name": "Madencilik Yazılımını İndir",
-          "text": "NBMiner veya TeamRedMiner gibi uyumlu bir madenci edinin"
-        },
-        "pool": {
-          "name": "Madencilik Havuzu Seçin",
-          "text": "İyi hash gücüne ve düşük ücretlere sahip bir madencilik havuzu seçin"
-        },
-        "configure": {
-          "name": "Madenciyi Yapılandır",
-          "text": "Madenci yapılandırmasında havuz adresini ve cüzdanı ayarlayın"
-        },
-        "start": {
-          "name": "Madenciliğe Başlayın",
-          "text": "Madenciyi çalıştırın ve hash gücünüzü izleyin"
-        }
-      },
-      "calculator": {
-        "name": "Ergo Madencilik Hesaplayıcısı",
-        "description": "Potansiyel madencilik kârlarınızı hesaplayın"
-      }
-    },
-    "faq": {
-      "profitability": {
-        "question": "ERG madenciliği kârlı mı?",
-        "answer": "Kârlılık elektrik maliyetlerine, donanım verimliliğine ve ERG fiyatına bağlıdır. Tahmin için hesaplayıcımızı kullanın."
-      },
-      "bestGpu": {
-        "question": "ERG madenciliği için en iyi GPU hangisidir?",
-        "answer": "AMD RX 6800 XT ve NVIDIA RTX 3070, Autolykos için mükemmel verimlilik sunar."
-      },
-      "whichPool": {
-        "question": "Hangi madencilik havuzunu kullanmalıyım?",
-        "answer": "Popüler havuzlar arasında HeroMiners, 2Miners ve WoolyPooly yer alır. Ücretlere ve konuma göre seçin."
-      },
-      "earnings": {
-        "question": "Ne kadar kazanabilirim?",
-        "answer": "Kazançlar hash gücüne, ağ zorluğuna ve ERG fiyatına göre değişir. Tahminler için hesaplayıcımızı kontrol edin."
-      }
-    }
-  },
-  "minersData": {
-    "asic-resistant": {
-      "title": "ASIC Dirençli",
-      "description": "Yalnızca GPU madenciliği. ASIC yok. Sizi dışlayan endüstriyel çiftlik yok. Oyun bilgisayarınız rekabetçi kalır."
-    },
-    "fair-launch": {
-      "title": "Adil Başlangıç",
-      "description": "Sıfır ön madencilik. Sıfır geliştirici vergisi. Sıfır VC tahsisi. Her ERG, ilk günden bu yana adil şekilde çıkarıldı."
-    },
-    "real-use-cases": {
-      "title": "Gerçek Kullanım Alanları",
-      "description": "DeFi, DEX'ler, gizlilik özellikleri gerçek talep yaratır. Yalnızca spekülasyon değil — değeri artıran gerçek fayda."
-    },
-    "long-term-economics": {
-      "title": "Uzun Vadeli Ekonomi",
-      "description": "Depolama kirası madencilere sonsuza kadar ödeme yapar. Emisyonlar sona erdiğinde, hâlâ kazanırsınız. On yıllar için inşa edildi, pump & dump için değil."
-    },
-    "getblok": {
-      "name": "GetBlok"
-    },
-    "2miners": {
-      "name": "2Miners"
-    },
-    "herominers": {
-      "name": "HeroMiners"
-    },
-    "woolypooly": {
-      "name": "WoolyPooly"
-    },
-    "f2pool": {
-      "name": "F2Pool"
-    },
-    "nanopool": {
-      "name": "Nanopool"
-    },
-    "nbminer": {
-      "name": "NBMiner"
-    },
-    "trex": {
-      "name": "T-Rex"
-    },
-    "teamredminer": {
-      "name": "TeamRedMiner"
-    },
-    "lolminer": {
-      "name": "lolMiner"
-    },
-    "calculator": {
-      "description": "Donanımınıza ve elektrik maliyetlerinize göre potansiyel kazançları hesaplayın.",
-      "name": "Madencilik Kârlılık Hesaplayıcısı"
-    },
-    "guide": {
-      "description": "Yeni başlayanlar ve ileri düzey madenciler için kapsamlı kurulum kılavuzu.",
-      "name": "Resmi Madencilik Kılavuzu"
-    },
-    "autolykos": {
-      "description": "Ergo hakkında bilgi edinin",
-      "name": "Autolykos Algoritması"
-    },
-    "storage-rent": {
-      "question": "Depolama kirası madencileri nasıl etkiler?",
-      "answer": "Storage rent creates a sustainable fee mechanism that benefits miners long-term. Unused UTXOs pay rent over time, which goes to miners as additional rewards beyond block emissions. This ensures miner incentives continue after the emission schedule ends. Learn more about <a href=\\"
-    },
-    "profitable": {
-      "question": "Ergo madenciliği hâlâ kârlı mı?",
-      "answer": "Profitability depends on your electricity costs, hardware efficiency, and current network difficulty. Use a <a href=\\"
-    },
-    "asics": {
-      "question": "Ergo'ya ASIC'ler gelir mi?",
-      "answer": "Ergo uses the Autolykos algorithm specifically designed to be ASIC-resistant through memory-hard computations. The algorithm can be updated if ASICs threaten decentralization. The community is committed to keeping mining accessible to GPU miners. Read more about <a href=\\"
-    },
-    "team": {
-      "question": "Ergo geliştirme ekibi ne kadar kararlı?",
-      "answer": "Ergo has a strong, active development team led by experienced cryptographers and blockchain researchers. The project is open-source with regular updates and a clear roadmap. Check the <a href=\\"
-    },
-    "pools": {
-      "question": "Hangi madencilik havuzları Ergo'yu destekler?",
-      "answer": "Popüler Ergo madencilik havuzları arasında Herominers, Woolypooly, 2Miners, Nanopool ve F2Pool yer alır. Her birinin farklı ücret yapıları ve ödeme yöntemleri vardır. Daha büyük işlemler için solo madencilik de mümkündür. Ayrıntılar için bu sayfadaki eksiksiz havuz karşılaştırmasına bakın."
-    },
-    "hardware": {
-      "question": "What",
-      "answer": "En az 4GB VRAM'a sahip bir GPU'ya ihtiyacınız var. NVIDIA GTX 1060 6GB veya AMD RX 580 8GB iyi başlangıç noktalarıdır. RTX 3070+ veya RX 6700 XT+ gibi daha güçlü kartlar daha kârlı olacaktır. Ayrıntılı öneriler ve optimizasyon ipuçları için bu sayfadaki donanım kılavuzunu kontrol edin."
+    "answers": {
+      "hardware": "En az 8 GB VRAM’li bir GPU gerekir. NVIDIA RTX 3060 12GB veya AMD RX 580 8GB iyi bir başlangıçtır; RTX 3070, RX 6700 XT ve daha yeni kartlar daha hızlıdır. Öneriler ve iyileştirme ipuçları için yukarıdaki <a>donanım rehberine</a> bakın.",
+      "profit": "Elektrik fiyatına, donanımın verimliliğine, ERG fiyatına, ağın zorluğuna, havuz ücretine ve vergilere bağlıdır ve bunlar her gün değişir. Donanım almadan önce <a>minerstat</a> veya <b>WhatToMine</b> gibi bir dış hesaplayıcıya bakın. Bazı kart ve elektrik fiyatlarıyla madencilik zarar ettirir.",
+      "asic": "Ergo, çok bellek gerektiren hesaplamalarla ASIC’lere direnmek üzere tasarlanmış Autolykos algoritmasını kullanır. ASIC’ler merkeziyetsizliği tehdit ederse güncellenebilir ve topluluk, madenciliğin GPU’lara açık kalmasını istiyor. Ayrıntılar: <a>Ergo’nun PoW tasarımı</a>.",
+      "team": "Ergo, deneyimli kriptograflar ve blok zinciri araştırmacıları tarafından başlatılan açık kaynaklı bir projedir. Çalışmaları kendiniz izleyebilirsiniz: <a>GitHub’daki etkinliğe</a> bakın ve <b>Discord</b>’a katılın.",
+      "rent": "Kullanılmayan box’lar zamanla kira öder ve bu kira, blok ödüllerine ek olarak madencilere gider. Böylece emisyon bittikten sonra da madenciler için teşvik kalır. Ayrıntılar: <a>depolama kirası</a>.",
+      "poolsQuestion": "Hangi madencilik havuzları Ergo’yu destekliyor?",
+      "pools": "Bilinen havuzlar arasında HeroMiners, WoolyPooly, 2Miners, Nanopool ve F2Pool var. Ücretleri ve ödeme yöntemleri farklıdır. Büyük işletmeler solo madencilik de yapabilir. Ayrıntılar için yukarıdaki <a>havuz karşılaştırmasına</a> bakın."
     }
   }
 }

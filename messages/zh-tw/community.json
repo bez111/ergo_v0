@@ -1,130 +1,25 @@
 {
   "community": {
     "hero": {
-      "title": "ERGO 社群",
-      "description": "與充滿熱情的開發者、研究人員和愛好者聯繫，共同建構去中心化金融的未來。您的聲音在塑造 Ergo 的演進中至關重要。"
+      "title": "ERGO 社群"
     },
     "platforms": {
       "title": "溝通中心",
-      "labels": {
-        "members": "成員",
-        "activity": "活躍度"
-      },
       "discord": {
         "name": "Discord",
-        "description": "即時討論、AMA 問答、技術支援",
-        "members": "15K+",
-        "activity": "全天候",
-        "buttonText": "加入 Discord",
-        "features": {
-          "liveChat": "即時聊天",
-          "voiceChannels": "語音頻道",
-          "developerSupport": "開發者支援",
-          "communityEvents": "社群活動"
-        }
+        "buttonText": "加入 Discord"
       },
       "telegram": {
-        "name": "Telegram",
-        "description": "快速更新、公告、全球社群",
-        "members": "12K+",
-        "activity": "活躍",
-        "buttonText": "加入 Telegram",
-        "features": {
-          "instantUpdates": "即時更新",
-          "mobileFirst": "行動優先",
-          "globalReach": "全球覆蓋",
-          "newsAlerts": "新聞與提醒"
-        }
+        "name": "Telegram"
       },
       "reddit": {
-        "name": "Reddit",
-        "description": "深度討論、表情包、社群內容",
-        "members": "8K+",
-        "activity": "每日",
-        "buttonText": "訪問 r/ergonauts",
-        "features": {
-          "longFormPosts": "長篇文章",
-          "communityVoting": "社群投票",
-          "memesContent": "表情包與內容",
-          "discussions": "討論"
-        }
+        "name": "Reddit"
       },
       "forum": {
-        "name": "ErgoForum",
-        "description": "技術討論、EIP、治理",
-        "members": "3K+",
-        "activity": "每週",
-        "buttonText": "訪問論壇",
-        "features": {
-          "technicalDeepDives": "技術深度剖析",
-          "governance": "治理",
-          "eipDiscussions": "EIP 討論",
-          "research": "研究"
-        }
-      }
-    },
-    "contributions": {
-      "title": "貢獻矩陣",
-      "description": "每一項貢獻都能強化 Ergo 生態系統。找到您的方式來發揮影響力。",
-      "types": {
-        "development": {
-          "title": "開發",
-          "description": "構建 dApp、工具和基礎設施",
-          "tasks": {
-            "smartContracts": "智能合約",
-            "frontendApps": "前端應用",
-            "toolsLibraries": "工具與函式庫"
-          }
-        },
-        "content": {
-          "title": "內容創作",
-          "description": "文章、影片、教程、文件",
-          "tasks": {
-            "technicalWriting": "技術寫作",
-            "videoContent": "影片內容",
-            "tutorials": "教程"
-          }
-        },
-        "support": {
-          "title": "社群支援",
-          "description": "幫助新手並回答問題",
-          "tasks": {
-            "userSupport": "用戶支援",
-            "onboarding": "新人引導",
-            "mentoring": "導師輔導"
-          }
-        },
-        "governance": {
-          "title": "治理",
-          "description": "參與協議決策",
-          "tasks": {
-            "eipReviews": "EIP 審查",
-            "voting": "投票",
-            "proposals": "提案"
-          }
-        },
-        "infrastructure": {
-          "title": "基礎設施",
-          "description": "運行節點、挖礦、網路支援",
-          "tasks": {
-            "nodeOperation": "節點運營",
-            "mining": "挖礦",
-            "networkSecurity": "網路安全"
-          }
-        },
-        "research": {
-          "title": "研究",
-          "description": "協議研究與改進",
-          "tasks": {
-            "academicResearch": "學術研究",
-            "protocolAnalysis": "協議分析",
-            "innovation": "創新"
-          }
-        }
+        "name": "ErgoForum"
       }
     },
     "guidelines": {
-      "title": "社群準則",
       "encouraged": {
         "title": "鼓勵的行為",
         "items": {
@@ -145,12 +40,6 @@
           "violatingRules": "違反各平台特定規則"
         }
       }
-    },
-    "cta": {
-      "title": "準備好聯繫了嗎？",
-      "description": "加入數千名正在構建 DeFi 未來的開發者、研究人員和愛好者",
-      "joinDiscord": "加入 Discord",
-      "exploreMore": "探索更多"
     }
   },
   "communityClient": {
@@ -160,7 +49,6 @@
       "subtitle": "與充滿熱情的開發者、研究人員和愛好者聯繫，共同建構去中心化金融的未來。您的聲音在塑造 Ergo 的演進中至關重要。"
     },
     "platforms": {
-      "sectionTitle": "溝通中心",
       "followers": "追蹤者",
       "updates": "更新"
     },
@@ -184,36 +72,7 @@
       "clickForGuide": "點擊查看詳細指南"
     },
     "guidelines": {
-      "sectionTitle": "社群準則",
-      "positive": {
-        "title": "鼓勵的行為",
-        "items": [
-          "尊重且具建設性的討論",
-          "幫助新手並分享知識",
-          "為專案和文件做出貢獻",
-          "提供建設性的反饋",
-          "遵循社群準則"
-        ]
-      },
-      "negative": {
-        "title": "不鼓勵的行為",
-        "items": [
-          "垃圾訊息、洗版或離題內容",
-          "散播錯誤資訊或 FUD",
-          "人身攻擊或騷擾",
-          "過度自我推銷",
-          "違反各平台特定規則"
-        ]
-      }
-    },
-    "cta": {
-      "title": "保持",
-      "titleHighlight": "聯繫",
-      "subtitle": "將最新更新、公告和社群精選內容直接發送到您的收件匣",
-      "emailPlaceholder": "請輸入您的電子郵件地址",
-      "subscribe": "訂閱",
-      "thankYou": "感謝您的訂閱！",
-      "confirmationMessage": "您將收到有關 Ergo 社群的更新。"
+      "sectionTitle": "社群準則"
     }
   }
 }

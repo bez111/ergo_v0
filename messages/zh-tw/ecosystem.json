@@ -4,9 +4,7 @@
     "subtitle": "探索 Ergo 生態系統",
     "description": "探索不斷成長的 Ergo 生態系統",
     "sections": {
-      "dapps": "去中心化應用程式",
-      "tools": "開發者工具",
-      "services": "服務與基礎設施"
+      "tools": "開發者工具"
     },
     "grants": {
       "hero": {
@@ -14,9 +12,7 @@
         "description": "為在 Ergo 上構建去中心化金融未來的開發者、研究人員和創新者提供資金支持"
       },
       "subscribe": {
-        "placeholder": "輸入您的電子郵件以獲取更新",
-        "button": "通知我",
-        "success": "感謝您！當資助計劃啟動時，我們會通知您。"
+        "button": "通知我"
       },
       "features": {
         "title": "將要提供的內容",
@@ -25,23 +21,19 @@
         "items": [
           {
             "title": "開發者支持",
-            "description": "為創新型 dApp、工具和基礎設施項目提供資金",
-            "icon": "Zap"
+            "description": "為創新型 dApp、工具和基礎設施項目提供資金"
           },
           {
             "title": "研究資助",
-            "description": "支持學術研究和協議改進",
-            "icon": "Target"
+            "description": "支持學術研究和協議改進"
           },
           {
             "title": "社群項目",
-            "description": "為社群驅動的倡議和教育內容提供資助",
-            "icon": "Users"
+            "description": "為社群驅動的倡議和教育內容提供資助"
           },
           {
             "title": "創新資助",
-            "description": "為突破性想法和實驗性項目提供專項資金",
-            "icon": "Lightbulb"
+            "description": "為突破性想法和實驗性項目提供專項資金"
           }
         ]
       },
@@ -57,113 +49,37 @@
     "grantsPage": {
       "seo": {
         "title": "Ergo 資助計劃 | 區塊鏈項目資金支持",
-        "description": "為您的 Ergo 項目獲取資金。面向開發者、研究人員和社群建設者的資助。在 Ergo 區塊鏈上構建工具、基礎設施和應用程式。",
-        "keywords": "ergo 資助, 區塊鏈資金, 開發者資助, 加密貨幣資助, 項目資金, 開源資助",
-        "ogTitle": "Ergo 資助 - 為您的區塊鏈創新提供資金",
-        "ogDescription": "申請在 Ergo 上構建的資助。支持開發者、研究人員和社群倡議。",
-        "ogAlt": "Ergo 資助計劃",
-        "twitterTitle": "Ergo 資助計劃 | 獲取資金",
-        "twitterDescription": "為在 Ergo 上構建的開發者提供資金。申請資助並保持更新。"
+        "description": "為您的 Ergo 項目獲取資金。面向開發者、研究人員和社群建設者的資助。在 Ergo 區塊鏈上構建工具、基礎設施和應用程式。"
       },
       "schema": {
         "financialService": {
-          "name": "Ergo 資助計劃",
-          "description": "為在 Ergo 區塊鏈上構建項目提供的資助計劃",
-          "audienceType": "開發者、研究人員、社群建設者"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "誰可以申請 Ergo 資助？",
-              "answer": "在對 Ergo 生態系統有益的項目上工作的開發者、研究人員、社群建設者和組織均可申請資助。"
-            },
-            {
-              "question": "哪些類型的項目可以獲得資助？",
-              "answer": "推進 Ergo 技術的 DeFi 協議、開發者工具、基礎設施、教育內容、社群倡議和研究項目。"
-            },
-            {
-              "question": "可獲得多少資金？",
-              "answer": "資助金額根據項目規模和影響力而異，從小型社群資助到核心基礎設施項目的大量資金均有涵蓋。"
-            }
-          ]
+          "description": "為在 Ergo 區塊鏈上構建項目提供的資助計劃"
         }
       }
     },
     "mapPage": {
       "seo": {
         "title": "Ergo 生態系統地圖 | 互動式 DeFi 和 dApp 目錄",
-        "description": "以視覺化方式探索完整的 Ergo 生態系統。DeFi 協議、NFT 平台、錢包、基礎設施和開發者工具的互動式地圖。",
-        "keywords": "ergo 生態系統, defi 地圖, dapp 目錄, 區塊鏈生態系統, ergo 項目, 互動式地圖, 加密貨幣生態系統",
-        "ogTitle": "互動式 Ergo 生態系統地圖 | 50+ 個項目",
-        "ogDescription": "視覺化探索 Ergo 項目：DeFi、NFT、錢包和基礎設施。",
-        "ogAlt": "Ergo 生態系統互動式地圖",
-        "twitterTitle": "Ergo 生態系統地圖 | 視覺化項目探索器",
-        "twitterDescription": "Ergo 項目的互動式視覺化。探索 DeFi、NFT 和基礎設施。"
+        "description": "以視覺化方式探索完整的 Ergo 生態系統。DeFi 協議、NFT 平台、錢包、基礎設施和開發者工具的互動式地圖。"
       },
       "schema": {
         "webApp": {
-          "name": "Ergo 生態系統互動式地圖",
           "description": "Ergo 區塊鏈項目和應用程式的視覺化探索器"
         },
         "dataset": {
-          "name": "Ergo 生態系統項目資料集",
           "description": "在 Ergo 區塊鏈上構建的項目完整資料集"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "什麼是 Ergo 生態系統地圖？",
-              "answer": "一個互動式視覺化工具，展示在 Ergo 區塊鏈上構建的所有活躍項目、協議和應用程式，按類別組織。"
-            },
-            {
-              "question": "Ergo 生態系統中有多少個項目？",
-              "answer": "Ergo 生態系統包括 50 多個活躍項目，涵蓋 DeFi、NFT、錢包、基礎設施、開發者工具和社群倡議。"
-            },
-            {
-              "question": "如何將我的項目添加到地圖上？",
-              "answer": "通過生態系統提交表單提交您的項目，或聯繫 Ergo 基金會以納入生態系統地圖。"
-            },
-            {
-              "question": "生態系統地圖會定期更新嗎？",
-              "answer": "是的。生態系統地圖會定期更新，以包含新項目並刪除不活躍的項目。"
-            }
-          ]
         }
       }
     },
     "ecosystemPage": {
       "schema": {
-        "breadcrumbs": {
-          "ecosystem": "生態系統"
-        },
         "collection": {
-          "name": "Ergo 生態系統",
           "description": "在 Ergo 區塊鏈上構建的 dApp、錢包和工具的完整目錄"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "什麼是 Ergo 生態系統？",
-              "answer": "Ergo 生態系統由構建在 Ergo 區塊鏈上的 DeFi 協議、NFT 市場、開發者工具、錢包和社群項目組成。"
-            },
-            {
-              "question": "Ergo 上有哪些 DeFi 項目？",
-              "answer": "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Always verify each project current operational status before using real funds."
-            },
-            {
-              "question": "哪些錢包支援 Ergo？",
-              "answer": "流行的 Ergo 錢包包括 Nautilus、Satergo、SAFEW 和 Ergo Mobile Wallet。"
-            },
-            {
-              "question": "Ergo 上有 NFT 市場嗎？",
-              "answer": "有。Ergo 擁有像 SkyHarbor 這樣的 NFT 市場，可以以低費用鑄造和交易 NFT。"
-            }
-          ]
         }
       }
     },
     "seo": {
-      "title": "生態系統 - Ergo 區塊鏈項目 | Ergo 平台",
+      "title": "生態系統 - Ergo 區塊鏈項目",
       "description": "探索蓬勃發展的 Ergo 生態系統：DeFi 協議、NFT 市場、工具和應用程式。",
       "keywords": "Ergo 生態系統, DeFi, NFT, dApp, 區塊鏈項目",
       "ogTitle": "Ergo 生態系統 - 區塊鏈項目與應用",
@@ -195,15 +111,6 @@
         "description": "社交平台和社群"
       }
     },
-    "stats": {
-      "projects": "活躍項目",
-      "activeProjects": "活躍項目",
-      "categories": "類別",
-      "status": "上線項目",
-      "developers": "開發者",
-      "tvl": "總鎖倉價值",
-      "users": "活躍用戶"
-    },
     "filters": {
       "all": "全部",
       "defi": "DeFi",
@@ -221,74 +128,20 @@
       "resultsCount": "{count} 個項目"
     },
     "featuredProjects": {
-      "title": "精選項目",
-      "badge": "精選"
+      "title": "精選項目"
     },
     "featured": {
-      "title": "精選項目",
-      "viewAll": "查看所有項目"
+      "title": "精選項目"
     },
     "cta": {
       "title": "在 Ergo 上構建",
-      "description": "加入生態系統，構建區塊鏈的未來",
-      "startBuilding": "開始構建",
-      "viewGrants": "查看資助"
-    },
-    "mining": {
-      "no_pools_match_your_criteria": "沒有符合您條件的礦池",
-      "new_to_mining": "挖礦新手？",
-      "best_for": "最適合",
-      "ready_to_start_mining": "準備好開始挖礦了嗎？",
-      "pplns_minpayout": "PPLNS\",\n      minPayout:",
-      "auto_exchange_mobile_app_api_access_ssl_tls": "Auto-exchange\", \"Mobile app\", \"API access\", \"SSL/TLS",
-      "auto_exchange_mobile_app": "Auto-exchange\", \"Mobile App",
-      "telegram_bot_email_alerts_ddos_protection": "Telegram bot\", \"Email alerts\", \"DDoS protection",
-      "telegram_bot_email_alerts": "Telegram Bot\", \"Email Alerts\",",
-      "eu_us_asia_ru": "EU\", \"US\", \"Asia\", \"RU",
-      "prop_minpayout": "PROP\",\n      minPayout:",
-      "ssl_support_worker_stats_profit": "SSL support\", \"Worker stats\", \"Profit calculator\", \"Discord bot",
-      "low_fee_discord_bot_profit_calc": "Low Fee\", \"Discord Bot\", \"Profit Calc",
-      "solo_mining_telegram_bot_mev_rewards_low_latency": "Solo mining\", \"Telegram bot\", \"MEV rewards\", \"Low latency",
-      "solo_mining_mev_rewards_low_fee": "Solo Mining\", \"MEV Rewards\", \"Low Fee",
-      "pps_minpayout": "PPS+\",\n      minPayout:",
-      "mobile_app_multi_coin_instant": "Mobile app\", \"Multi-coin\", \"Instant payments\", \"Chinese support",
-      "multi_coin_instant_pay_mobile_app": "Multi-coin\", \"Instant Pay\", \"Mobile App",
-      "mining_os_instant_payouts_profit": "Mining OS\", \"Instant payouts\", \"Profit switching\", \"Dashboard",
-      "mining_os_profit_switch_dashboard": "Mining OS\", \"Profit Switch\", \"Dashboard",
-      "api_access_multi_lang_mobile_app": "API Access\", \"Multi-lang\", \"Mobile App",
-      "eu_us_asia_au": "EU\", \"US\", \"Asia\", \"AU",
-      "best_for_mixed_rigs_download": "Best for mixed rigs\",\n      download: \"https://github.com/NebuTech/NBMiner/releases",
-      "best_for_nvidia_cards_download": "Best for NVIDIA cards\",\n      download: \"https://github.com/trexminer/T-Rex/releases",
-      "best_for_amd_cards_download": "Best for AMD cards\",\n      download: \"https://github.com/todxx/teamredminer/releases",
-      "advanced_users_download_https_github": "Advanced users\",\n      download: \"https://github.com/Lolliedieb/lolMiner-releases/releases",
-      "mining_pools_directory": "礦池目錄",
-      "smaller_pools_for_better_decentralization": "較小的礦池以實現更好的去中心化",
-      "ergo_mining_software_options": "Ergo 挖礦軟體選項",
-      "for_beginners": "適合初學者",
-      "all_pools": "所有礦池",
-      "fair_launch_asic_resistant_truly": "公平啟動，抗 ASIC，真正去中心化。查找礦池、軟體和資源。",
-      "i_m_new_start_here": "我是新手 - 從這裡開始",
-      "browse_pools_directory": "瀏覽礦池目錄",
-      "start_with_nbminer_mixed_rigs": "從 NBMiner（混合礦機）或 T-Rex（僅 NVIDIA）開始，設置最簡單。",
-      "how_to_choose_a_pool": "如何選擇礦池？",
-      "beginners_choose_pools_with_good": "初學者：選擇支援良好的礦池。進階用戶：優化費率和伺服器位置。",
-      "minimum_requirements": "最低要求？",
-      "depends_on_hashrate_and_electricity_cost": "取決於哈希率和電費成本。",
-      "view_all_faqs": "查看所有常見問題",
-      "join_thousands_of_miners_securing": "加入數千名礦工，保護 Ergo 網路。公平、去中心化且獲利。"
+      "description": "加入生態系統，構建區塊鏈的未來"
     },
     "map": {
       "title": "Ergo 生態系統地圖",
-      "subtitle": "互動式 DeFi 和 dApp 目錄",
       "description": "以視覺化方式探索完整的 Ergo 生態系統。DeFi 協議、NFT 平台、錢包、基礎設施和開發者工具的互動式地圖。探索 50 多個活躍項目。",
-      "lastUpdated": "最後更新",
-      "buttons": {
-        "exploreProjects": "探索項目",
-        "visitSigmaverse": "訪問 Sigmaverse"
-      },
       "features": {
         "title": "生態系統特色",
-        "subtitle": "探索 Ergo 生態系統的獨特之處",
         "interactive": {
           "title": "互動式視覺化",
           "description": "通過直觀的視覺介面探索項目"
@@ -303,12 +156,7 @@
         }
       },
       "cta": {
-        "title": "準備好探索了嗎？",
-        "subtitle": "深入了解不斷成長的 Ergo 生態系統，探索創新項目",
-        "buttons": {
-          "exploreEcosystem": "探索生態系統",
-          "visitSigmaverse": "訪問 Sigmaverse"
-        }
+        "title": "準備好探索了嗎？"
       },
       "seo": {
         "title": "Ergo 生態系統地圖 | 互動式 DeFi 和 dApp 目錄",
@@ -317,36 +165,11 @@
         "ogDescription": "視覺化探索所有 Ergo 項目。已繪製 DeFi、NFT、錢包和基礎設施地圖。",
         "twitterTitle": "Ergo 生態系統地圖 | 視覺化項目探索器",
         "twitterDescription": "50 多個 Ergo 項目的互動式視覺化。探索 DeFi、NFT 和基礎設施。"
-      },
-      "jump_to": "跳轉到：",
-      "filter_by_category": "按類別篩選：",
-      "defi_infrastructure_oracles_privacy_nft": "DEFI\",\n  \"INFRASTRUCTURE\",\n  \"ORACLES\",\n  \"PRIVACY\",\n  \"NFT\",\n  \"WALLETS\",\n  \"DAO\",\n  \"TOOLS",
-      "suggest_a_project": "建議一個項目",
-      "no_projects_found": "未找到項目",
-      "ergo_ecosystem_interactive_map": "Ergo 生態系統互動式地圖",
-      "datadownload_encodingformat_application_json_contenturl": "DataDownload\",\n      encodingFormat: \"application/json\",\n      contentUrl: \"https://ergoblockchain.org/api/ecosystem",
-      "ergo_ecosystem_map_interactive_defi_dapp_directory": "Ergo 生態系統地圖 | 互動式 DeFi 和 dApp 目錄",
-      "interactive_ergo_ecosystem_map_50_projects": "互動式 Ergo 生態系統地圖 | 50+ 個項目",
-      "ergo_ecosystem_map_visual_project_explorer": "Ergo 生態系統地圖 | 視覺化項目探索器",
-      "interactive_visualization_of_50_ergo": "50 多個 Ergo 項目的互動式視覺化。探索 DeFi、NFT 和基礎設施。",
-      "visual_explorer_for_ergo_blockchain": "Ergo 區塊鏈項目和應用程式的視覺化探索器"
+      }
     },
     "projectPage": {
       "breadcrumbs": {
         "ecosystem": "生態系統"
-      },
-      "defaultFaq": {
-        "whatIs": {
-          "q": "{name} 是什麼？"
-        },
-        "features": {
-          "q": "{name} 提供哪些功能？",
-          "a": "{name} 提供：{features}。"
-        },
-        "technologies": {
-          "q": "{name} 使用哪些 Ergo 技術？",
-          "a": "{name} 基於 {technologies} 構建。"
-        }
       },
       "buttons": {
         "visitProject": "訪問項目",
@@ -360,7 +183,8 @@
         "operational": "運行中",
         "testing": "測試中",
         "prototype": "原型階段",
-        "notOperating": "未運行"
+        "notOperating": "未運行",
+        "sunset": "已關閉"
       },
       "sections": {
         "keyFeatures": "主要功能",
@@ -368,64 +192,72 @@
         "relatedArticles": "相關文章",
         "viewAll": "查看全部",
         "faq": "常見問題",
-        "relatedProjects": "相關 {category} 項目",
-        "minRead": "{time} 分鐘閱讀"
+        "relatedProjects": "相關 {category} 項目"
       },
       "cta": {
         "title": "探索更多 dApp",
-        "description": "探索包含 DeFi、錢包、工具等的完整 Ergo 生態系統。",
-        "primaryButton": "查看所有項目",
-        "secondaryButton": "開始構建"
-      }
+        "description": "探索包含 DeFi、錢包、工具等的完整 Ergo 生態系統。"
+      },
+      "verification": {
+        "title": "核實與風險",
+        "verified": "核實日期",
+        "source": "來源",
+        "result": "檢查結果",
+        "audit": "稽核",
+        "funds": "資金風險",
+        "sources": {
+          "site": "網站",
+          "github": "GitHub",
+          "team": "團隊",
+          "explorer": "瀏覽器",
+          "sunset-notice": "停運公告",
+          "unknown": "未核實"
+        },
+        "results": {
+          "ok": "正常",
+          "redirect": "已跟隨重新導向",
+          "not-checked": "未檢查"
+        },
+        "audits": {
+          "audited": "已稽核",
+          "partial-audit": "部分稽核",
+          "not-audited": "未稽核",
+          "unknown": "未知"
+        },
+        "fundsYes": "有——存入前請先核實",
+        "fundsNo": "無——僅提供資訊"
+      },
+      "seoTitle": "{name} | Ergo 區塊鏈上的{category}"
     },
     "infographicPage": {
-      "breadcrumbs": {
-        "infographics": "資訊圖表"
-      },
-      "meta": {
-        "minRead": "{time} 分鐘閱讀"
-      },
-      "image": {
-        "clickToEnlarge": "點擊放大",
-        "fullSize": "完整尺寸"
-      },
       "share": {
-        "title": "分享此資訊圖表",
-        "subtitle": "幫助他人了解 Ergo",
-        "telegram": "Telegram",
-        "pinterest": "Pinterest",
-        "download": "下載",
-        "copyLink": "複製連結",
-        "copied": "已複製！"
-      },
-      "sections": {
-        "about": "關於此資訊圖表",
-        "systemsCompared": "比較的系統",
-        "keyPoints": "關鍵要點",
-        "howToRead": "如何閱讀此資訊圖表",
-        "relatedTopics": "相關主題"
+        "title": "分享此資訊圖表"
       },
       "cta": {
         "title": "探索更多 Ergo 資訊圖表",
-        "description": "探索關於 Ergo 的 PoW、eUTXO 智能合約、儲存租金、隱私等視覺指南。",
-        "button": "瀏覽所有資訊圖表"
+        "description": "探索關於 Ergo 的 PoW、eUTXO 智能合約、儲存租金、隱私等視覺指南。"
       }
+    },
+    "faq": {
+      "items": [
+        {
+          "question": "什麼是 Ergo 生態系？",
+          "answer": "就是建立在 Ergo 區塊鏈上的一切：DeFi 協議、NFT 市集、開發者工具、錢包和社群專案。"
+        },
+        {
+          "question": "Ergo 上有哪些 DeFi 專案？",
+          "answer": "最知名的是穩定幣 SigmaUSD、借貸協議和預言機池。ErgoDEX 和 Spectrum 是 Ergo 交易所歷史的一部分。使用真實資金前，請先確認專案的目前狀態。"
+        },
+        {
+          "question": "哪些錢包支援 Ergo？",
+          "answer": "常用的有 Nautilus 和 SAFEW（瀏覽器）、Satergo（桌面）以及 Ergo Wallet（行動裝置）。"
+        },
+        {
+          "question": "Ergo 上有 NFT 市集嗎？",
+          "answer": "有。您可以在 SkyHarbor 等市集建立並交易 Ergo 上的 NFT。上架之前，請先確認該市集仍在營運。"
+        }
+      ]
     }
-  },
-  "ecosystemGrants": {
-    "title": "生態系統資助",
-    "description": "Ergo 生態系統發展的資金機會",
-    "subtitle": "在社群支持下構建區塊鏈的未來"
-  },
-  "ecosystemMap": {
-    "title": "生態系統地圖",
-    "description": "Ergo 生態系統的互動式視覺化",
-    "subtitle": "探索項目、工具和服務"
-  },
-  "ecosystemMining": {
-    "title": "生態系統挖礦",
-    "description": "面向 Ergo 礦工的礦池、工具和資源",
-    "subtitle": "開始挖掘 ERG 所需的一切"
   },
   "ecosystemData": {
     "spectrum-finance": {
@@ -454,7 +286,7 @@
     "sigmausd": {
       "name": "SigmaUSD",
       "description": "第一個基於 eUTXO 的穩定幣，實現了 AgeUSD 協議。與美元掛鉤，由 ERG 支持，浮動儲備比率為 400%-800%。",
-      "longDescription": "SigmaUSD 是一種開創性的演算法穩定幣，率先在 Ergo 區塊鏈上推出了 AgeUSD 協議。作為第一個基於擴展 UTXO 模型構建的穩定幣，它展示了去中心化金融如何在不依賴中心化儲備或可信第三方的情況下實現價格穩定。\n\n該協議通過獨特的雙代幣機制維持其美元掛鉤：SigmaUSD（穩定幣）和 SigRSV（儲備幣）。用戶通過存入 ERG 作為抵押鑄造 SigmaUSD，而儲備提供者鑄造 SigRSV 以吸收價格波動。系統維持 400% 至 800% 之間的浮動儲備比率，即使在市場壓力下也能確保強大的超額抵押。\n\nSigmaUSD 與其他穩定幣的區別在於其完全去中心化的設計，用戶無清算風險。價格數據來自 Ergo 的無信任預言機池，消除了對中心化預言機的依賴。整個協議在鏈上驗證的智能合約上運行，儲備比率對任何人透明可見。這使 SigmaUSD 成為 Ergo DeFi 生態系統的理想穩定價值單位，無需交易對手風險即可實現可預測的價值儲存和交易。",
+      "longDescription": "SigmaUSD 是一種演算法穩定幣，在 Ergo 區塊鏈上率先實現了 AgeUSD 協議。作為建立在擴展 UTXO 模型上的早期穩定幣，它展示了去中心化金融如何在不依賴中心化儲備或可信第三方的情況下追求價格穩定。\n\n協議以兩種代幣維持與美元的掛鉤：SigmaUSD（穩定幣）和 SigRSV（儲備幣）。使用者存入 ERG 作為抵押來鑄造 SigmaUSD，儲備提供者則鑄造 SigRSV 來吸收價格波動。系統的儲備率在 400% 到 800% 之間浮動，目標是在市場承壓時仍維持充足的超額抵押。\n\nSigmaUSD 與其他穩定幣的不同之處，在於非託管且沒有針對個別使用者的清算機制。價格資料來自 Ergo 的預言機池，降低了對中心化預言機的依賴。協議在可於鏈上驗證的智能合約上運行，任何人都能查看儲備率。這讓 SigmaUSD 成為 Ergo DeFi 生態系統中實用而穩定的計價單位，但使用者仍應考慮協議、流動性、預言機和市場風險。",
       "features": [
         "演算法穩定幣",
         "ERG 抵押",
@@ -479,21 +311,21 @@
     "rosen-bridge": {
       "name": "Rosen Bridge",
       "description": "一個用於 Ergo 與 Cardano、Bitcoin Runes 和 Dogecoin 等其他區塊鏈之間跨鏈資產轉移的開源協議。",
-      "longDescription": "Rosen Bridge 是一個去中心化的跨鏈協議，能夠在 Ergo 和 Cardano、Bitcoin、Dogecoin 及以太坊等多個區塊鏈網路之間實現無需信任的資產轉移。基於 NiPoPoWs（非互動式工作量證明証明）等尖端密碼學技術，Rosen Bridge 無需中心化托管人或聯合多簽。\n\n該橋通過獨立的監視者網路運行，監視連接鏈上的交易。這些監視者使用密碼學証明來驗證跨鏈轉移，無需信任任何單一方。該協議的安全模型設計為即使大多數監視者被攻擊也能保持穩健，這得益於嵌入智能合約中的經濟激勵和密碼學保障。\n\nRosen Bridge 支援雙向封裝資產，允許用戶將 Bitcoin、ADA 和其他代幣帶入 Ergo 的 DeFi 生態系統，同時也使 ERG 和 Ergo 原生代幣能夠在其他鏈上使用。該橋的開源架構意味著任何人都可以運行監視者節點，為網路安全做出貢獻並賺取費用。這種去中心化的跨鏈互操作性方法將 Rosen Bridge 定位為 DeFi 多鏈未來的關鍵基礎設施。",
+      "longDescription": "Rosen Bridge 是一個開源協議，用於在 Ergo 與 Cardano、Bitcoin、Dogecoin、Ethereum 等區塊鏈之間轉移資產。它的共識在 Ergo 上運行，因此所連接的網路幾乎不需要自己的智能合約。\n\n跨鏈橋由兩組參與者維持運作。觀察者關注所連接的網路，並向 Ergo 回報存款。任何人鎖定抵押品後都可以成為觀察者，正確的回報可以獲得一部分手續費。守衛是一個聯盟式小組，由小組自行接納新成員。他們核對回報、就付款達成一致並共同簽名。任何一方都無法單獨動用資金，行為不當的守衛會失去抵押品，但跨鏈橋仰賴多數守衛保持誠實。\n\n封裝資產可以雙向使用：Bitcoin、ADA 等代幣可用於 Ergo 的 DeFi，ERG 和 Ergo 代幣也可用於其他網路。與任何跨鏈橋一樣，資金存在風險：請先查看目前狀態和手續費，並從小額開始。",
       "features": [
         "跨鏈轉移",
         "多區塊鏈支援",
         "去中心化監視者",
-        "無信任橋"
+        "守衛共同簽名"
       ],
       "faq": [
         {
           "question": "什麼是 Rosen Bridge？",
-          "answer": "Rosen Bridge 是一個去中心化協議，用於在 Ergo 和 Cardano、Bitcoin 及以太坊等其他區塊鏈之間轉移資產，無需依賴中心化托管人。"
+          "answer": "Rosen Bridge 是一個開源協議，用於在 Ergo 與 Cardano、Bitcoin、Ethereum 等區塊鏈之間轉移資產。轉帳由一個聯盟式的守衛小組共同簽名，因此沒有單一託管方。"
         },
         {
           "question": "Rosen Bridge 是如何工作的？",
-          "answer": "Rosen Bridge 使用密碼學方式驗證跨鏈交易的監視者網路。NiPoPoWs 技術無需完整區塊鏈數據即可實現無信任驗證。"
+          "answer": "觀察者把所連接網路上的存款回報給 Ergo。守衛核對這些回報，就付款達成一致，並以多重簽名或門檻簽名進行簽署。"
         },
         {
           "question": "Rosen Bridge 支援哪些區塊鏈？",
@@ -504,7 +336,7 @@
     "ergomixer": {
       "name": "ErgoMixer",
       "description": "加密行業首個非互動式、非托管混幣器。它允許用戶使用 Sigma 協議私密發送代幣以增強隱私。",
-      "longDescription": "ErgoMixer 是一個開創性的隱私工具，推出了世界上首個非互動式、非托管代幣混幣器。與需要協調參與或受信任運營商的傳統混幣器不同，ErgoMixer 利用 Sigma 協議實現完全無需信任的交易混淆。\n\n該混幣器通過匯集用戶交易的方式工作，打破發送方和接收方地址之間的鏈上聯系。用戶將代幣存入混幣合約，經過可配置的混幣輪數後，提取到新地址。整個過程由基於 Sigma 協議構建的零知識証明保護，這意味著混幣器運營者和區塊鏈觀察者都無法追蹤存款和提款之間的聯系。\n\nErgoMixer 不僅支援 ERG，還支援在 Ergo 區塊鏈上發行的原生代幣，為整個生態系統提供全面的隱私解決方案。非互動式設計意味著用戶無需與其他參與者同時在線。這代表了對以往混幣實現的重大改進，展示了 Ergo 密碼學原語在構建實用隱私應用方面的能力，在尊重用戶主權的同時保持透明區塊鏈架構的合規性。",
+      "longDescription": "ErgoMixer 是開源的非託管混幣器，支援 ERG 和 Ergo 代幣。它使用 ZeroJoin 協議，不需要協調者，參與者也不必同時在線。\n\n您的幣進入混幣合約，與其他使用者的幣一起經過多個回合。以 Sigma 協議為基礎的環簽名會隱藏回合中哪一枚幣是您的。最後一個回合之後，您把幣提領到新地址，鏈上的直接關聯就此切斷。程式在您自己的裝置上運行，金鑰也留在那裡。\n\n混幣有其限制。金額和代幣種類仍然可見，效果取決於有多少人混合相同的金額，而快速提領或重複使用地址等習慣可能會暴露您的身分。請設定足夠的回合數，在步驟之間間隔一段時間，並在轉出混過的幣之前，查看您所在國家和所用服務的規定。",
       "features": [
         "非托管混幣",
         "代幣隱私",
@@ -518,7 +350,7 @@
         },
         {
           "question": "ErgoMixer 安全嗎？",
-          "answer": "是的，ErgoMixer 是非托管的，這意味著您始終控制自己的資金。混幣過程使用密碼學証明，在數學上保証隱私，無需信任任何第三方。"
+          "answer": "ErgoMixer 是非託管工具，只有您的金鑰能動用您的幣。密碼學會隱藏混幣中哪一枚是您的，但隱私從來不是絕對的：它取決於有多少人混幣，以及您之後如何花用這些幣。有些服務不接受混過的幣。"
         },
         {
           "question": "我可以混合哪些代幣？",
@@ -555,7 +387,7 @@
     "duckpools": {
       "name": "DuckPools",
       "description": "一個具有演算法借貸池的抵押借貸平台。用戶提供 ERG 或原生資產以賺取收入，或以 ERG 抵押借入資產。",
-      "longDescription": "DuckPools 是一個去中心化借貸協議，將傳統借貸機制帶到 Ergo 區塊鏈。該平台使用戶能夠將 ERG 和其他原生資產存入演算法借貸池以賺取收益，而借款人可以通過提供超額抵押頭寸來獲取流動性。\n\n該協議使用 Ergo 的預言機池獲取準確、最小信任的價格數據，確保抵押比率和清算閾值保持公平和透明。利率根據池的利用率演算法調整，無需人工干預即可平衡供需。所有借貸邏輯通過經過審計的 ErgoScript 智能合約執行，提供確定性結果並消除基於帳戶系統中常見的重入攻擊可能性。\n\nDuckPools 展示了 eUTXO 模型如何以增強的安全保証支持複雜的 DeFi 原語。每筆貸款被表示為具有顯式狀態的離散 UTXO，使頭寸易於審計和驗證。該平台支援多種抵押類型，旨在與其他 Ergo DeFi 協議整合，在整個生態系統中實現可組合的收益策略。",
+      "longDescription": "DuckPools 是一個去中心化借貸協議，把傳統的借貸機制帶到 Ergo 區塊鏈。使用者把 ERG 和其他原生資產存入演算法借貸池以賺取收益，借款人則提供超額抵押來取得流動性。\n\n協議使用 Ergo 的預言機池取得信任需求最小化的價格資料，讓抵押率和清算門檻保持透明。利率會依借貸池的使用率以演算法調整，無需人工介入即可平衡供需。借貸邏輯在 ErgoScript 智能合約中執行，結果具有確定性，也縮小了帳戶型系統中常見的重入空間。\n\nDuckPools 展示了 eUTXO 模型如何以明確的狀態支援複雜的 DeFi 元件。每筆貸款都是獨立的 UTXO，因此更容易檢視和驗證部位。平台支援多種抵押品，並設計為可與其他 Ergo DeFi 協議整合。不過，借貸協議仍是資金有風險的 DeFi 軟體。",
       "features": [
         "借貸池",
         "抵押貸款",
@@ -925,6 +757,22 @@
     "emailCapture": {
       "title": "保持關注生態系統更新",
       "description": "獲取新 dApp、協議更新和生態系統發展的通知"
+    },
+    "liquidityNotice": {
+      "title": "Ergo DeFi 生態系統的流動性仍處於早期階段。",
+      "text": "「運行中」表示應用程式可以存取，並不代表市場深度充足。在兌換或提供流動性之前，請先查看目前的流動性、價差和 24 小時交易量。"
+    },
+    "lastChecked": "狀態查核日期：{date}",
+    "agentBanner": {
+      "title": "正在開發給代理人使用的 dApp？",
+      "text": "Ergo 的代理人經濟技術堆疊（Note、儲備、驗收述詞）開放給所有人使用。請看測試網上的參考示範。",
+      "cta": "測試網示範"
+    },
+    "check": {
+      "down": "上次檢查時網站沒有回應",
+      "gone": "找不到頁面（404）",
+      "script": "需要 JavaScript 才能載入",
+      "sunset": "已公告關停"
     }
   },
   "mapClient": {
@@ -933,7 +781,7 @@
       "subtitle": "Ergo 項目、工具和團隊的視覺化地圖。探索群集、按類別篩選，發現正在構建的內容。",
       "projects": "項目",
       "categories": "類別",
-      "trending": "熱門"
+      "trending": "精選"
     },
     "buttons": {
       "browseEcosystem": "瀏覽生態系統",
@@ -941,7 +789,7 @@
     },
     "controls": {
       "searchPlaceholder": "搜尋項目...",
-      "trendingLabel": "熱門"
+      "trendingLabel": "精選"
     },
     "navigation": {
       "jumpTo": "跳轉到：",
@@ -950,23 +798,8 @@
     },
     "map": {
       "noProjectsFound": "未找到項目",
-      "open": "開啟",
-      "close": "關閉"
+      "open": "開啟"
     },
-    "legend": "圖例：",
-    "categories": {
-      "DEFI": "DEFI",
-      "INFRASTRUCTURE": "INFRASTRUCTURE",
-      "ORACLES": "ORACLES",
-      "PRIVACY": "PRIVACY",
-      "NFT": "NFT",
-      "WALLETS": "WALLETS",
-      "DAO": "DAO",
-      "TOOLS": "TOOLS"
-    },
-    "download": {
-      "png": "PNG",
-      "svg": "SVG"
-    }
+    "legend": "圖例："
   }
 }

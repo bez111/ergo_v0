@@ -17,36 +17,7 @@
         "twitter": {
           "title": "Ergo — DeFi, Privacy & Autonomous Work Clearing",
           "description": "PoW/eUTXO for DeFi, privacy, sound money and autonomous work clearing: receipts, wallet policy, and audit-gated mainnet claims."
-        },
-        "heroImageAlt": "Ergo Platform — Public Proof Surface for Autonomous Work"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "What is Ergo?",
-            "answer": "Ergo is a secure, open-source Proof-of-Work blockchain for programmable, censorship-resistant money. It uses the eUTXO model combining Bitcoin's security with smart contract capabilities, optional privacy, and predictable low fees (~$0.01)."
-          },
-          {
-            "question": "How to buy ERG?",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet (Nautilus, SAFEW, or Ergo Mobile Wallet), then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Is Ergo a good investment?",
-            "answer": "Ergo has a fixed supply of 97.7M ERG with no pre-mine and fair launch. It's a Proof-of-Work blockchain with unique technology (eUTXO, Sigma Protocols). As with any cryptocurrency, do your own research and only invest what you can afford to lose."
-          },
-          {
-            "question": "Why is Ergo a strong fit for autonomous work settlement?",
-            "answer": "Ergo's eUTXO model gives deterministic transaction costs, ErgoScript can encode acceptance rules, Babel Fees reduce native-token bootstrapping, and receipt-bearing workflows can connect payment, task verification and settlement. The current agent-economy stack is presented as testnet-first proof until audit gates open."
-          },
-          {
-            "question": "How to get started with Ergo?",
-            "answer": "1) Download a wallet (Nautilus for browser, Ergo Mobile Wallet for phone). 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project's status."
-          },
-          {
-            "question": "What wallets support Ergo?",
-            "answer": "Popular Ergo wallets include Nautilus (browser extension), SAFEW (full-featured web wallet), Ergo Mobile Wallet (iOS/Android), Terminus (mobile), and Satergo (desktop). Hardware wallet support is available through Ledger integration."
-          }
-        ]
+        }
       }
     }
   },
@@ -66,15 +37,25 @@
     "faq": "FAQ",
     "playbooks": "Playbooks",
     "patterns": "Dev Patterns",
-    "github": "GitHub",
     "grants": "Grants",
     "blog": "Blog",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "ALL RIGHTS RESERVED.",
-    "copyright": "© {{year}} ERGO PLATFORM. ALL RIGHTS RESERVED.",
     "openSource": "ERGO IS AN OPEN-SOURCE PROJECT.",
-    "contributeOnGithub": "CONTRIBUTE ON GITHUB"
+    "contributeOnGithub": "CONTRIBUTE ON GITHUB",
+    "tagline": "Money without masters. Programmable settlement for autonomous agents — censorship-resistant, deterministic, eUTXO-native.",
+    "socials": "Ergo on social networks",
+    "label": "Site footer",
+    "build": "Build",
+    "agents": "Agents",
+    "firstReceipt": "First receipt",
+    "publishService": "Publish a service",
+    "reputation": "Reputation",
+    "acceptJob": "Accept a job",
+    "quoteJob": "Quote a job",
+    "demos": "Demos",
+    "legal": "Legal",
+    "terms": "Terms",
+    "risk": "Risk",
+    "security": "Security",
+    "officialDomains": "Official domains"
   }
 }

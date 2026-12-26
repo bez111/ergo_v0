@@ -2,7 +2,7 @@
   "compare": {
     "page": {
       "seo": {
-        "title": "Ergo vs Bitcoin, Ethereum, Cardano — Tam Karşılaştırma | Ergo",
+        "title": "Ergo vs Bitcoin, Ethereum, Cardano — Tam Karşılaştırma",
         "description": "Ergo'yu Bitcoin, Ethereum, Cardano, Monero ve daha fazlasıyla karşılaştırın. Konsensüs, akıllı sözleşmeler, gizlilik ve tokenomiksin yan yana analizi.",
         "keywords": "ergo karşılaştırması, ergo vs bitcoin, ergo vs ethereum, blok zinciri karşılaştırması, ergo vs cardano, ergo vs monero, kripto para karşılaştırması, en iyi blok zinciri 2025"
       },
@@ -18,7 +18,7 @@
           "items": [
             {
               "question": "Ergo, Ethereum'dan daha mı iyi?",
-              "answer": "Ergo ve Ethereum farklı amaçlara hizmet eder. Ergo, MEV'ye karşı dayanıklı eUTXO modelini kullanır (ön çalışma yok), tahmin edilebilir ücretlere (~0,01$) sahiptir ve DeFi için daha güvenlidir. Ethereum'un daha büyük ekosistemi ve daha fazla geliştirici topluluğu vardır. Ergo, MEV çıkarımı olmadan adil ve tahmin edilebilir işlemler isteyen kullanıcılar için daha iyidir."
+              "answer": "Ergo ve Ethereum farklı amaçlara hizmet eder. Ergo'nun eUTXO modeli güçlü MEV direnci ve öngörülebilir ücretler sağlar; Ethereum'un ise ekosistemi daha büyük, geliştiricisi daha çoktur. Ergo, yaygın front-running kalıplarına daha az maruz kalan, daha adil ve öngörülebilir DeFi isteyenlere uygundur."
             },
             {
               "question": "Ergo, Cardano'dan nasıl farklı?",
@@ -34,7 +34,7 @@
             },
             {
               "question": "Ergo, Monero'dan daha mı gizli?",
-              "answer": "Ergo, Sigma Protokolleri ve ErgoMixer aracılığıyla isteğe bağlı gizlilik sunarken Monero zorunlu gizlilik sağlar. Ergo'nun yaklaşımı, gerektiğinde uyumluluğa olanak tanırken güçlü gizliliği de etkinleştirir. Monero maksimum anonimlik için daha iyiyken Ergo, akıllı sözleşme yetenekleriyle esnek gizlilik için daha iyidir."
+              "answer": "Ergo, Sigma Protokolleri ve ErgoMixer ile isteğe bağlı gizlilik sunar; Monero'da gizlilik zorunludur. Ergo seçici ifşayı destekleyebilir, ancak yasal uyumluluk yargı bölgesine, uygulamaya ve hizmet sağlayıcılara bağlıdır. En yüksek anonimlik için Monero, akıllı sözleşmeli programlanabilir gizlilik için Ergo daha uygundur."
             }
           ]
         }
@@ -70,63 +70,27 @@
       "securityFirst": "Önce Güvenlik",
       "securityFirstDesc": "Ergo'nun eUTXO modeli, hesap tabanlı zincirleri etkileyen tüm güvenlik açığı sınıflarını ortadan kaldırır.",
       "fairLaunch": "Adil Lansman",
-      "fairLaunchDesc": "ICO yok, ön madencilik yok, VC tahsisi yok. Tüm ERG, Bitcoin gibi madencilik yoluyla kazanılır.",
+      "fairLaunchDesc": "ICO yok, ön madencilik yok, yatırımcı payı yok: %95,57 madencilere, %4,43 bir hazineye.",
       "programmablePrivacy": "Programlanabilir Gizlilik",
       "programmablePrivacyDesc": "Sigma Protokolleri, güvenilir kurulum olmadan sıfır bilgi kanıtlarını temel protokole entegre ederek etkinleştirir.",
       "readyToBuild": "Ergo Üzerinde İnşa Etmeye Hazır mısınız?",
       "readyToBuildDesc": "Merkezi olmayan finansın geleceğini yaratan inşacılar topluluğuna katılın.",
       "startBuilding": "İnşa Etmeye Başla",
       "exploreEcosystem": "Ekosistemi Keşfet"
-    },
-    "detail": {
-      "seo": {
-        "notFound": {
-          "title": "Karşılaştırma Bulunamadı",
-          "description": "İstenen karşılaştırma bulunamadı."
-        },
-        "imageAltTemplate": "Ergo vs {name} Karşılaştırması"
-      },
-      "allComparisons": "Tüm Karşılaştırmalar",
-      "featureComparison": "Özellik Karşılaştırması",
-      "deepDive": "Derinlemesine İnceleme",
-      "ergoAdvantage": "Ergo Avantajı",
-      "relatedInfographics": "İlgili İnfografikler",
-      "faq": "Sık Sorulan Sorular",
-      "moreComparisons": "Daha Fazla Karşılaştırma",
-      "readyToExperience": "Ergo'yu Denemeye Hazır mısınız?",
-      "readyToExperienceDesc": "Merkezi olmayan yapıyı, güvenliği ve finansal özgürlüğü seçen binlerce kullanıcıya katılın.",
-      "getWallet": "Cüzdan Edinin",
-      "startBuilding": "İnşa Etmeye Başla",
-      "lastUpdated": "Son güncelleme"
-    },
-    "features": {
-      "consensus": "Konsensüs",
-      "stateModel": "Durum Modeli",
-      "smartContracts": "Akıllı Sözleşmeler",
-      "privacy": "Gizlilik",
-      "sustainability": "Sürdürülebilirlik",
-      "lightClients": "Hafif İstemciler",
-      "miningAlgorithm": "Madencilik Algoritması",
-      "blockTime": "Blok Süresi",
-      "launchModel": "Lansman Modeli",
-      "networkEffect": "Ağ Etkisi"
     }
   },
   "comparePageClient": {
-    "breadcrumbTitle": "Ergo vs {name}",
     "heroVs": "vs",
     "heroTitle": "Ergo vs",
     "sections": {
       "featureComparison": "Özellik",
       "featureComparisonHighlight": "Karşılaştırması",
-      "feature": "Özellik",
       "advantageNote": "o kategoride avantajı gösterir. Son güncelleme:",
       "deepDive": "Derinlemesine",
       "deepDiveHighlight": "İnceleme",
       "ergoAdvantage": "Ergo Avantajı",
       "relatedArticles": "İlgili",
       "relatedArticlesHighlight": "Makaleler",
-      "minRead": "dk okuma",
       "relatedInfographics": "İlgili",
       "relatedInfographicsHighlight": "İnfografikler",
       "faq": "Sık Sorulan",
@@ -141,81 +105,14 @@
       "startBuilding": "İnşa Etmeye Başla"
     }
   },
-  "comparisonsData": {
-    "bitcoin": {
-      "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025: Akıllı Sözleşmeler, Gizlilik ve Sürdürülebilirlik Karşılaştırması",
-      "seoDescription": "Ergo ve Bitcoin'in tam karşılaştırması: eUTXO akıllı sözleşmeleri vs basit UTXO, Sigma Protokolleri gizliliği, depolama kirası sürdürülebilirliği ve NiPoPoWs hafif istemcileri."
-    },
-    "ethereum": {
-      "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025: eUTXO vs Hesap Modeli, PoW vs PoS Karşılaştırması",
-      "seoDescription": "Ergo ve Ethereum'un tam karşılaştırması: eUTXO vs hesap modeli, tahmin edilebilir ücretler, yeniden giriş saldırısı yok, PoW güvenliği ve Sigma Protokolleri ile yerel gizlilik."
-    },
-    "cardano": {
-      "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025: Farklı Felsefeli eUTXO Kuzenleri",
-      "seoDescription": "Ergo ve Cardano karşılaştırması: her ikisi de eUTXO kullanır, ancak Ergo'nun PoW konsensüsü, depolama kirası, adil lansmanı ve yerel Sigma Protokolleri gizliliği vardır."
-    },
-    "monero": {
-      "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025: Gizlilik Yaklaşımları Karşılaştırması",
-      "seoDescription": "Ergo ve Monero gizliliğini karşılaştırın: Sigma Protokolleri vs Halka İmzaları, isteğe bağlı vs zorunlu gizlilik, akıllı sözleşmeler ve düzenleyici değerlendirmeler."
-    },
-    "zcash": {
-      "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025: Sigma Protokolleri vs zk-SNARKs Gizlilik Karşılaştırması",
-      "seoDescription": "Ergo ve Zcash karşılaştırması: Sigma Protokolleri vs zk-SNARKs, güvenilir kurulum yok, akıllı sözleşmeler, adil lansman vs kurucu ödülü."
-    },
-    "solana": {
-      "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025: Merkeziyetsizlik vs Hız Uzlaşmaları",
-      "seoDescription": "Ergo ve Solana karşılaştırması: PoW vs PoS, merkeziyetsizlik vs TPS, adil lansman vs VC finansmanı ve sürdürülebilirlik yaklaşımları."
-    },
-    "cbdc": {
-      "name": "CBDC'ler",
-      "seoTitle": "Ergo vs CBDC'ler 2025: Merkezi Olmayan Para vs Merkez Bankası Dijital Paraları",
-      "seoDescription": "Ergo blok zincirini Merkez Bankası Dijital Paralarıyla karşılaştırın: gizlilik, sansüre direnç, programlanabilir para ve finansal özgürlük."
-    },
-    "vc-chains": {
-      "name": "VC Destekli Zincirler",
-      "seoTitle": "Ergo vs VC Destekli Blok Zincirleri 2025: Adil Lansman vs İçeriden Tahsisat",
-      "seoDescription": "Ergo'nun adil lansmanını VC destekli blok zincirleriyle karşılaştırın: token dağıtımı, yönetişim, teşvik uyumu ve uzun vadeli sürdürülebilirlik."
-    },
-    "kaspa": {
-      "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025: Akıllı Sözleşmeler, Sürdürülebilirlik ve PoW Karşılaştırması",
-      "seoDescription": "Ergo vs Kaspa karşılaştırması: eUTXO akıllı sözleşmeleri vs saf ödemeler, depolama kirası vs kira yok, gizlilik özellikleri ve uzun vadeli sürdürülebilirlik."
-    },
-    "ravencoin": {
-      "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025: Akıllı Sözleşmeler, Gizlilik ve Token Özellikleri Karşılaştırması",
-      "seoDescription": "Ergo vs Ravencoin karşılaştırması: eUTXO akıllı sözleşmeleri vs varlık odaklı betik, gizlilik özellikleri, DeFi yetenekleri ve sürdürülebilirlik."
-    },
-    "litecoin": {
-      "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025: Akıllı Sözleşmeler, Gizlilik ve Özellikler Karşılaştırması",
-      "seoDescription": "Ergo vs Litecoin karşılaştırması: eUTXO akıllı sözleşmeleri vs basit ödemeler, Sigma Protokolleri vs MWEB gizliliği ve DeFi yetenekleri."
-    },
-    "avalanche": {
-      "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025: Adil Lansman PoW vs VC Destekli PoS Karşılaştırması",
-      "seoDescription": "Ergo vs Avalanche karşılaştırması: adil lansman vs VC finansmanı, ASIC'e dirençli PoW vs PoS, eUTXO vs hesap modeli ve gerçek merkeziyetsizlik."
-    },
-    "algorand": {
-      "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025: Merkezi Olmayan PoW vs Kurumsal PoS Karşılaştırması",
-      "seoDescription": "Ergo vs Algorand karşılaştırması: tabandan gelen PoW vs MIT destekli PoS, adil lansman vs vakıf kontrolü ve gerçek merkeziyetsizlik vs kurumsal blok zinciri."
-    }
-  },
   "comparisonItems": {
     "bitcoin": {
       "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025: Akıllı Sözleşmeler, Gizlilik ve Sürdürülebilirlik Karşılaştırması",
+      "seoTitle": "Ergo vs Bitcoin: Akıllı Sözleşmeler, Gizlilik ve Sürdürülebilirlik Karşılaştırması",
       "seoDescription": "Ergo ve Bitcoin'in tam karşılaştırması: eUTXO akıllı sözleşmeleri vs basit UTXO, Sigma Protokolleri gizliliği, depolama kirası sürdürülebilirliği ve NiPoPoWs hafif istemcileri.",
       "summary": {
-        "headline": "Bitcoin",
-        "subheadline": "Ergo, Bitcoin'i Genişletir",
+        "headline": "Bitcoin'in güvenlik modeli ve akıllı sözleşmelerin gücü",
+        "subheadline": "Ergo, Bitcoin'in kanıtlanmış UTXO güvenliğini programlanabilir akıllı sözleşmeler, yerleşik gizlilik ve uzun vadeli sürdürülebilirlikle genişletir.",
         "points": [
           {
             "title": "Programlanabilir eUTXO",
@@ -227,7 +124,7 @@
           },
           {
             "title": "Uzun Vadeli Sürdürülebilirlik",
-            "description": "Depolama kirası, blok ödüllerinin ötesinde madenci gelirini güvence altına alarak Bitcoin'in sorununu çözer"
+            "description": "Depolama kirası, hareketsiz UTXO'lardan ücret toplayarak madencilere blok ödüllerinin ötesinde gelir sağlar. Uzun vadeli güvenlik bütçesi sorusunu ele alır; sonuç yine de benimsenmeye ve ücret piyasasına bağlıdır."
           },
           {
             "title": "Güvensiz Hafif İstemciler",
@@ -238,7 +135,7 @@
       "sections": [
         {
           "title": "Akıllı Sözleşme Yetenekleri",
-          "content": "Bitcoin",
+          "content": "Bitcoin'in Script dili bilinçli olarak basit harcama koşullarıyla sınırlıdır. Bu, sadelik sayesinde güvenlik sağlar ama karmaşık DeFi uygulamalarını engeller. ErgoScript, belirli sınırlar içinde Turing-tam, güçlü bir dildir; UTXO modelinin güvenlik avantajlarını korurken gelişmiş akıllı sözleşmelere olanak tanır.",
           "ergoAdvantage": "Tam DeFi yetenekleri: DEX'ler, kredi protokolleri, stablecoin'ler, DAO'lar ve daha fazlası — hepsi UTXO tabanlı bir L1 üzerinde."
         },
         {
@@ -248,18 +145,18 @@
         },
         {
           "title": "Uzun Vadeli Güvenlik Bütçesi",
-          "content": "Bitcoin",
-          "ergoAdvantage": "Bitcoin'in henüz çözmediği güvenlik bütçesi sorununa protokol düzeyinde çözüm."
+          "content": "Bitcoin'in blok ödülleri her 4 yılda bir yarıya iner ve sonunda yalnızca işlem ücretleri kalır. Bu, madencilerin uzun vadeli teşvikleri konusunda açık sorular bırakır. Ergo'nun depolama kirası, hareketsiz UTXO'lardan ücret toplayarak madencilere emisyon ve işlem ücretlerinin yanında protokol düzeyinde bir gelir sağlar.",
+          "ergoAdvantage": "Uzun vadeli güvenlik bütçesi sorusunu ele alan, protokol düzeyinde bir mekanizma (depolama kirası). Uzun vadeli sonuç yine de benimsenmeye, ücret piyasasına ve madencilerin davranışına bağlıdır."
         }
       ],
       "faq": [
         {
           "question": "Ergo, Bitcoin'den nasıl farklı?",
-          "answer": "Bitcoin'in temel tasarımını paylaşırken"
+          "answer": "Ergo, UTXO modelini ve PoW mutabakatını Bitcoin ile paylaşır; buna ErgoScript ile programlanabilir akıllı sözleşmeleri, Sigma Protokolleri ile yerleşik gizliliği, uzun vadeli sürdürülebilirlik için depolama kirasını ve güven gerektirmeyen hafif istemciler için NiPoPoWs'u ekler."
         },
         {
           "question": "Ergo, Bitcoin'den daha mı gizli?",
-          "answer": "Evet. Ergo, L1'de sıfır bilgi kanıtlarını etkinleştiren yerel Sigma Protokollerine sahipken Bitcoin, gizlilik için harici araçlar veya L2 çözümleri gerektirir. Ergo"
+          "answer": "Evet. Ergo'nun yerleşik Sigma Protokolleri L1'de sıfır bilgi kanıtlarını mümkün kılar; Bitcoin ise gizlilik için harici araçlara veya L2 çözümlerine ihtiyaç duyar. Ergo'da gizlilik isteğe bağlıdır ve seçici ifşaya izin verir."
         },
         {
           "question": "Ergo, Bitcoin'in yaptığı her şeyi yapabilir mi?",
@@ -269,23 +166,80 @@
           "question": "Ergo, Bitcoin'in bir çatalı mı?",
           "answer": "Hayır. Ergo, kendi kod tabanıyla sıfırdan inşa edilmiştir, ancak Bitcoin ile felsefi uyum paylaşır: adil lansman, PoW konsensüsü, UTXO modeli ve kriptoanarşist değerler."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "PoW (Autolykos v2, GPU dostu)",
+          "competitor": "PoW (SHA-256, ASIC ağırlıklı)"
+        },
+        {
+          "feature": "Lansman ve dağıtım",
+          "ergo": "Adil lansman: ICO, ön madencilik ve risk sermayesi yok",
+          "competitor": "Adil lansman: ICO ve ön madencilik yok"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir UTXO)",
+          "competitor": "UTXO (sınırlı betikler)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript ve Sigma protokolleri",
+          "competitor": "Bitcoin Script (çok sınırlı)"
+        },
+        {
+          "feature": "L1'de gizlilik",
+          "ergo": "Programlanabilir gizlilik (Sigma protokolleri)",
+          "competitor": "L1'de yok (takma adlı)"
+        },
+        {
+          "feature": "Depolama kirası",
+          "ergo": "Hareketsiz kutulardan ücret (4 yıl sonra)",
+          "competitor": "Yok (durum sınırsız büyür)"
+        },
+        {
+          "feature": "MEV'e karşı direnç",
+          "ergo": "Tasarımda gözetilir (eUTXO ve yerel sıralama)",
+          "competitor": "Düşük MEV (basit işlemler)"
+        },
+        {
+          "feature": "Ücretler ve kesinlik",
+          "ergo": "Ücret ~0,01 $; ~2 dk bloklar; olasılıksal PoW kesinliği",
+          "competitor": "Değişken ücret; ~10 dk bloklar; 6 onay"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez, ~1 MB kanıt)",
+          "competitor": "SPV (güvene dayalı)"
+        },
+        {
+          "feature": "Sansüre karşı direnç",
+          "ergo": "Güçlü (PoW, baskı yapılacak doğrulayıcı yok)",
+          "competitor": "Güçlü (PoW, büyük ağ)"
+        },
+        {
+          "feature": "Yerel varlıklar",
+          "ergo": "L1'de yerel token'lar (sarmalayıcı sözleşme yok)",
+          "competitor": "Sınırlı (Ordinals, Runes)"
+        }
       ]
     },
     "ethereum": {
       "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025: eUTXO vs Hesap Modeli, PoW vs PoS Karşılaştırması",
-      "seoDescription": "Ergo ve Ethereum'un tam karşılaştırması: eUTXO vs hesap modeli, tahmin edilebilir ücretler, yeniden giriş saldırısı yok, PoW güvenliği ve Sigma Protokolleri ile yerel gizlilik.",
+      "seoTitle": "Ergo vs Ethereum: eUTXO vs Hesap Modeli, PoW vs PoS Karşılaştırması",
+      "seoDescription": "Ergo ve Ethereum'un ayrıntılı karşılaştırması: hesap modeline karşı eUTXO, öngörülebilir ücretler, yapısı gereği protokol düzeyinde yeniden giriş olmaması, PoW güvenliği ve Sigma Protokolleri ile yerel gizlilik.",
       "summary": {
-        "headline": "Tahmin Edilebilir, Güvenli ve Gerçekten Merkezi Olmayan",
-        "subheadline": "Ergo, güvenlik tuzakları, tahmin edilemez ücretler veya merkezileşme riskleri olmadan Ethereum düzeyinde programlanabilirlik sunar.",
+        "headline": "Öngörülebilir, güvenli ve merkeziyetsiz",
+        "subheadline": "Ergo, Ethereum düzeyinde programlanabilirliği farklı bir dengeyle sunar: belirlenimci ücretler, yapısı gereği yeniden giriş olmaması ve PoW güvenlik modeli. Doğru zincir, neye öncelik verdiğinize bağlıdır.",
         "points": [
           {
-            "title": "Yeniden Giriş Saldırısı Yok",
-            "description": "eUTXO modeli, Ethereum'u etkileyen akıllı sözleşme güvenlik açığı sınıflarının tamamını ortadan kaldırır"
+            "title": "Yapısı gereği yeniden giriş yok",
+            "description": "eUTXO modeli, hesap tabanlı sanal makinelerin uygulama kodunda korunmak zorunda olduğu yeniden giriş açıkları sınıfını ortadan kaldırır."
           },
           {
             "title": "Tahmin Edilebilir Ücretler",
-            "description": "Gaz fiyatı açık artırması veya MEV çıkarımı yok — ücretler kararlı ve tahmin edilebilir"
+            "description": "EVM tarzı gas ihaleleri yok: ücretler sabit ve öngörülebilir, MEV'e daha az alan kalır"
           },
           {
             "title": "Gerçek Merkeziyetsizlik",
@@ -300,24 +254,24 @@
       "sections": [
         {
           "title": "Güvenlik Modeli",
-          "content": "Ethereum",
+          "content": "Ethereum'un değiştirilebilir küresel duruma dayanan hesap modeli; yeniden giriş saldırıları, flash loan istismarları ve diğer açıklar yüzünden milyarlarca dolarlık kayba yol açtı. Ergo'nun eUTXO modeli bu saldırı yollarını tasarım gereği imkânsız kılar: her UTXO atomik olarak tüketilir, manipüle edilecek paylaşılan bir durum yoktur.",
           "ergoAdvantage": "DAO hack yok, yeniden giriş açığı kullanımı mümkün değil. Dikkatli kodlamayla değil, tasarım gereği güvenlik."
         },
         {
           "title": "Ücret Ekonomisi",
-          "content": "Ethereum",
+          "content": "Ethereum'un gas açık artırması, özellikle ağ yoğunken öngörülemeyen ücretlere yol açar. MEV çıkarımı (sandviç saldırıları, frontrunning) kullanıcılara ek yük bindirir. Ergo'nun ücret modeli öngörülebilirdir; yerel işlem sıralamasına dayanan, MEV'i hesaba katan tasarımı ise çıkarım fırsatlarını azaltır.",
           "ergoAdvantage": "İşlem yapmadan önce ücretlerinizi bilin. Sürpriz gaz artışları veya MEV vergileri yok."
         },
         {
           "title": "Konsensüs ve Merkeziyetsizlik",
-          "content": "Ethereum",
+          "content": "Ethereum'un PoS'a geçişi gücü büyük staker'larda topladı ve yeni sansür yolları açtı (doğrulayıcıların OFAC uyumu). Ergo'nun GPU dostu Autolykos ile çalışan PoW'u madenciliği erişilebilir tutar ve sansüre daha güçlü direnç gösterir.",
           "ergoAdvantage": "Konsensüse gerçek anlamda izinsiz katılım. Minimum stake yok, doğrulayıcı karteli yok."
         }
       ],
       "faq": [
         {
           "question": "Ergo'nun Ethereum'a kıyasla hangi avantajları var?",
-          "answer": "Ergo, MEV çıkarımı olmadan tahmin edilebilir ücretler sunar, yeniden giriş saldırılarını tasarım gereği ortadan kaldırır, Sigma Protokolleri aracılığıyla yerel gizlilik sağlar, PoW merkeziyetsizliğini korur ve sarmalayıcı sözleşmeler olmadan birinci sınıf yerel tokenlara sahiptir."
+          "answer": "Ergo; öngörülebilir ücretler, güçlü MEV direnci, protokol düzeyinde yeniden girişin olmaması, Sigma Protokolleri ile yerel gizlilik, PoW merkeziyetsizliği ve sarmalayıcı sözleşme gerektirmeyen yerel token'lar sunar."
         },
         {
           "question": "Ergo, Ethereum dApp'lerini çalıştırabilir mi?",
@@ -329,13 +283,70 @@
         },
         {
           "question": "Ergo, Ethereum'dan daha hızlı mı?",
-          "answer": "Ergo'nun ~2 dakikalık blokları varken Ethereum"
+          "answer": "Ergo'da bloklar yaklaşık 2 dakika, Ethereum'da ise yaklaşık 12 saniyedir. Ancak Ergo'nun UTXO modeli paralel doğrulamaya izin verir ve yakında gelecek alt blok teknolojisi onay sürelerini belirgin biçimde kısaltacaktır."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "PoW (Autolykos v2, GPU dostu)",
+          "competitor": "PoS (Beacon/Gasper)"
+        },
+        {
+          "feature": "Lansman ve dağıtım",
+          "ergo": "Adil lansman: ICO, ön madencilik ve risk sermayesi yok",
+          "competitor": "ICO ve ön madencilik"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir UTXO)",
+          "competitor": "Hesap modeli (genel durum)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript ve Sigma protokolleri",
+          "competitor": "Solidity/Vyper (EVM, Turing-tam)"
+        },
+        {
+          "feature": "L1'de gizlilik",
+          "ergo": "Programlanabilir gizlilik (Sigma protokolleri)",
+          "competitor": "L1'de yok (şeffaf hesaplar)"
+        },
+        {
+          "feature": "Depolama kirası",
+          "ergo": "Hareketsiz kutulardan ücret (4 yıl sonra)",
+          "competitor": "Yok (durum sınırsız büyür)"
+        },
+        {
+          "feature": "MEV'e karşı direnç",
+          "ergo": "Tasarımda gözetilir (eUTXO ve yerel sıralama)",
+          "competitor": "Yüksek MEV (sandviç saldırıları, frontrunning)"
+        },
+        {
+          "feature": "Ücretler ve kesinlik",
+          "ergo": "Ücret ~0,01 $; ~2 dk bloklar; olasılıksal PoW kesinliği",
+          "competitor": "Yüksek L1 ücretleri; ~12 sn slot; ~15 dk kesinlik"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez, ~1 MB kanıt)",
+          "competitor": "Hafif eşitleme (güvenilir node gerekir)"
+        },
+        {
+          "feature": "Sansüre karşı direnç",
+          "ergo": "Güçlü (PoW, baskı yapılacak doğrulayıcı yok)",
+          "competitor": "Daha zayıf (OFAC'a uyan doğrulayıcılar)"
+        },
+        {
+          "feature": "Yerel varlıklar",
+          "ergo": "L1'de yerel token'lar (sarmalayıcı sözleşme yok)",
+          "competitor": "ERC-20/721 sözleşmeleri (sarmalayıcı)"
         }
       ]
     },
     "cardano": {
       "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025: Farklı Felsefeli eUTXO Kuzenleri",
+      "seoTitle": "Ergo vs Cardano: Farklı Felsefeli eUTXO Kuzenleri",
       "seoDescription": "Ergo ve Cardano karşılaştırması: her ikisi de eUTXO kullanır, ancak Ergo'nun PoW konsensüsü, depolama kirası, adil lansmanı ve yerel Sigma Protokolleri gizliliği vardır.",
       "summary": {
         "headline": "Farklı DNA'ya Sahip eUTXO Kardeşler",
@@ -347,7 +358,7 @@
           },
           {
             "title": "Adil Lansman",
-            "description": "ICO yok, ön madencilik yok, VC tahsisi yok — Ergo"
+            "description": "ICO yok, ön madencilik yok, yatırımcı payı yok: %95,57 madencilere, %4,43 bir hazineye"
           },
           {
             "title": "Depolama Kirası",
@@ -355,7 +366,7 @@
           },
           {
             "title": "Yerel Gizlilik",
-            "description": "Yerleşik Sigma Protokolleri vs Cardano"
+            "description": "Sigma Protokolleri yerleşiktir; Cardano ise Midnight yan zincirini planlıyor"
           }
         ]
       },
@@ -367,7 +378,7 @@
         },
         {
           "title": "Token Dağıtımı",
-          "content": "Cardano'nun bir ICO'su ve vakıf tahsisi vardı. Ergo'nun ICO'su, ön madenciliği ve VC yatırımcısı yoktu. Tüm ERG, Bitcoin'e benzer şekilde madencilik yoluyla kazanılır",
+          "content": "Cardano'nun bir ICO'su ve vakıf payı vardı. Ergo'nun ICO'su, ön madenciliği ve VC yatırımcısı olmadı. ERG blok blok çıkarılır: %95,57'si madencilere gider, %4,43'ü ise ilk 2,5 yılda bir hazineye ödendi.",
           "ergoAdvantage": "İçeriden avantaj yok. Herkes birinci günden itibaren eşit koşullarda rekabet eder."
         },
         {
@@ -383,17 +394,74 @@
         },
         {
           "question": "Ergo, Cardano ile ilişkili mi?",
-          "answer": "Evet, tarihsel olarak. Alex Chepurnoy (Ergo"
+          "answer": "Evet, tarihsel olarak. Ergo'nun kurucusu Alex Chepurnoy, Cardano'yu geliştiren IOHK şirketinde çekirdek geliştiriciydi. İki proje de akademik titizliği paylaşır, ancak farklı tasarım tercihleri yapmıştır."
         },
         {
           "question": "DeFi için hangisi daha iyi, Ergo mu Cardano mu?",
-          "answer": "Both support DeFi on eUTXO. Ergo has pioneering references such as ErgoDEX/Spectrum and SigmaUSD, while Cardano has a larger live DeFi ecosystem. The better choice depends on whether you value Ergo PoW/fair-launch design and smaller experimental surface or Cardano larger liquidity and app count."
+          "answer": "İkisi de eUTXO üzerinde DeFi'yi destekler. Ergo'nun ErgoDEX ve SigmaUSD gibi öncü uygulamaları vardır. Cardano'nun daha büyük ekosistemi sayesinde projesi daha çoktur. PoW ve depolama kirası, Ergo'ya farklı güvenlik ve sürdürülebilirlik özellikleri kazandırır."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "PoW (Autolykos v2, GPU dostu)",
+          "competitor": "PoS (Ouroboros)"
+        },
+        {
+          "feature": "Lansman ve dağıtım",
+          "ergo": "Adil lansman: ICO, ön madencilik ve risk sermayesi yok",
+          "competitor": "ICO ve vakıf payı"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir UTXO)",
+          "competitor": "eUTXO (Plutus)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript ve Sigma protokolleri",
+          "competitor": "Plutus/Aiken (eUTXO)"
+        },
+        {
+          "feature": "L1'de gizlilik",
+          "ergo": "Programlanabilir gizlilik (Sigma protokolleri)",
+          "competitor": "L1'de yok (Midnight yan zinciri planlanıyor)"
+        },
+        {
+          "feature": "Depolama kirası",
+          "ergo": "Hareketsiz kutulardan ücret (4 yıl sonra)",
+          "competitor": "Yok"
+        },
+        {
+          "feature": "MEV'e karşı direnç",
+          "ergo": "Tasarımda gözetilir (eUTXO ve yerel sıralama)",
+          "competitor": "Daha düşük MEV (eUTXO sayesinde)"
+        },
+        {
+          "feature": "Ücretler ve kesinlik",
+          "ergo": "Ücret ~0,01 $; ~2 dk bloklar; olasılıksal PoW kesinliği",
+          "competitor": "Düşük ücretler; ~20 sn bloklar"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez, ~1 MB kanıt)",
+          "competitor": "Mithril (farklı yaklaşım)"
+        },
+        {
+          "feature": "Sansüre karşı direnç",
+          "ergo": "Güçlü (PoW, baskı yapılacak doğrulayıcı yok)",
+          "competitor": "Orta (PoS, stake havuzları)"
+        },
+        {
+          "feature": "Yerel varlıklar",
+          "ergo": "L1'de yerel token'lar (sarmalayıcı sözleşme yok)",
+          "competitor": "Yerel varlıklar (Ergo'ya benzer)"
         }
       ]
     },
     "monero": {
       "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025: Gizlilik Yaklaşımları Karşılaştırması",
+      "seoTitle": "Ergo vs Monero: Gizlilik Yaklaşımları Karşılaştırması",
       "seoDescription": "Ergo ve Monero gizliliğini karşılaştırın: Sigma Protokolleri vs Halka İmzaları, isteğe bağlı vs zorunlu gizlilik, akıllı sözleşmeler ve düzenleyici değerlendirmeler.",
       "summary": {
         "headline": "Gizlilik: Zorunlu mu Programlanabilir mi?",
@@ -401,11 +469,11 @@
         "points": [
           {
             "title": "Programlanabilir Gizlilik",
-            "description": "Ergo"
+            "description": "Ergo'nun Sigma Protokolleri seçici ifşaya izin verir: her şeyi açıklamadan yalnızca gerekeni kanıtlayın"
           },
           {
             "title": "Akıllı Sözleşmeler",
-            "description": "Monero'nun yapamadığı tam DeFi yetenekleri"
+            "description": "Monero'nun gizlilik modelinin desteklemediği eksiksiz DeFi yetenekleri"
           },
           {
             "title": "Düzenleyici Esneklik",
@@ -425,19 +493,19 @@
         },
         {
           "title": "Akıllı Sözleşme Yetenekleri",
-          "content": "Monero",
+          "content": "Monero'nun gizlilik modeli (halka imzalar, gizli adresler) karmaşık akıllı sözleşmelerle uyumlu değildir. Ergo'nun Sigma Protokolleri eUTXO modeli içinde çalışır ve özel DeFi uygulamalarını mümkün kılar.",
           "ergoAdvantage": "Özel DEX'ler, kredi protokolleri ve stablecoin'ler Ergo'da mümkün iken Monero'da değil."
         },
         {
           "title": "Düzenleyici Ortam",
-          "content": "Monero, zorunlu gizlilik coinleri üzerindeki düzenleyici baskı nedeniyle pek çok borsadan çıkarıldı. Ergo",
+          "content": "Monero, gizliliği zorunlu olan coinlere yönelik düzenleyici baskı nedeniyle birçok borsadan çıkarıldı. Ergo'nun isteğe bağlı gizlilik modeli daha fazla esneklik sunar ve gerektiğinde güçlü gizlilik sağlar.",
           "ergoAdvantage": "Gizlilik özelliklerini ihtiyaç duyanlar için korurken daha iyi borsa erişilebilirliği."
         }
       ],
       "faq": [
         {
           "question": "Ergo, Monero gibi bir gizlilik coini mi?",
-          "answer": "Ergo'nun Sigma Protokolleri aracılığıyla güçlü gizlilik yetenekleri vardır, ancak gizlilik zorunlu değil isteğe bağlıdır. Bu, kullanıcılara seçenek tanır ve Monero'nun yapamadığı akıllı sözleşmeleri mümkün kılar"
+          "answer": "Ergo, Sigma Protokolleri ile güçlü gizlilik sunar; ancak gizlilik zorunlu değil, isteğe bağlıdır. Bu, kullanıcılara seçim hakkı verir ve Monero'nun destekleyemediği akıllı sözleşmeleri mümkün kılar."
         },
         {
           "question": "Hangisi daha gizli, Ergo mu Monero mu?",
@@ -447,27 +515,84 @@
           "question": "Ergo gizli işlemler için kullanılabilir mi?",
           "answer": "Evet. ErgoMixer ve Sigma Protokolleri gizli işlemleri mümkün kılar. Fark, Ergo kullanıcılarının gizlilik özelliklerini ne zaman kullanacaklarını seçmesidir; zorunlu olarak uygulanmaz."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "PoW (Autolykos v2, GPU dostu)",
+          "competitor": "PoW (RandomX, CPU dostu)"
+        },
+        {
+          "feature": "Lansman ve dağıtım",
+          "ergo": "Adil lansman: ICO, ön madencilik ve risk sermayesi yok",
+          "competitor": "Adil lansman: ön madencilik yok"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir UTXO)",
+          "competitor": "UTXO (halka imzalar)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript ve Sigma protokolleri",
+          "competitor": "Yok (gizlilik odaklı)"
+        },
+        {
+          "feature": "L1'de gizlilik",
+          "ergo": "Programlanabilir gizlilik (Sigma protokolleri)",
+          "competitor": "Varsayılan gizlilik (halka imzalar)"
+        },
+        {
+          "feature": "Depolama kirası",
+          "ergo": "Hareketsiz kutulardan ücret (4 yıl sonra)",
+          "competitor": "Yok"
+        },
+        {
+          "feature": "MEV'e karşı direnç",
+          "ergo": "Tasarımda gözetilir (eUTXO ve yerel sıralama)",
+          "competitor": "Düşük MEV (DeFi yok)"
+        },
+        {
+          "feature": "Ücretler ve kesinlik",
+          "ergo": "Ücret ~0,01 $; ~2 dk bloklar; olasılıksal PoW kesinliği",
+          "competitor": "Düşük ücretler; ~2 dk bloklar"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez, ~1 MB kanıt)",
+          "competitor": "Uzak node'lar (güvene dayalı)"
+        },
+        {
+          "feature": "Sansüre karşı direnç",
+          "ergo": "Güçlü (PoW, baskı yapılacak doğrulayıcı yok)",
+          "competitor": "Güçlü (PoW ve gizlilik)"
+        },
+        {
+          "feature": "Yerel varlıklar",
+          "ergo": "L1'de yerel token'lar (sarmalayıcı sözleşme yok)",
+          "competitor": "Yok (yalnızca XMR)"
+        }
       ]
     },
     "zcash": {
       "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025: Sigma Protokolleri vs zk-SNARKs Gizlilik Karşılaştırması",
+      "seoTitle": "Ergo vs Zcash: Sigma Protokolleri vs zk-SNARKs Gizlilik Karşılaştırması",
       "seoDescription": "Ergo ve Zcash karşılaştırması: Sigma Protokolleri vs zk-SNARKs, güvenilir kurulum yok, akıllı sözleşmeler, adil lansman vs kurucu ödülü.",
       "summary": {
         "headline": "Güvenilir Kurulum Olmadan Sıfır Bilgi",
-        "subheadline": "Her ikisi de ZK kanıtlarını etkinleştirir, ancak Ergo",
+        "subheadline": "İkisi de ZK kanıtlarına olanak tanır, ancak Ergo'nun Sigma Protokolleri güvenilir kurulum töreni gerektirmez.",
         "points": [
           {
             "title": "Güvenilir Kurulum Yok",
-            "description": "Sigma Protokolleri gerektirmez"
+            "description": "Sigma Protokolleri, ele geçirilebilecek güvenilir kurulum törenleri gerektirmez"
           },
           {
             "title": "Akıllı Sözleşmeler",
-            "description": "Zcash'e karşı tam DeFi yetenekleri"
+            "description": "Zcash'in sınırlı programlanabilirliğine karşı eksiksiz DeFi yetenekleri"
           },
           {
             "title": "Adil Lansman",
-            "description": "Kurucu ödülü veya geliştirici vergisi yok — tüm coinler madencilik yoluyla kazanılır"
+            "description": "ICO yok, ön madencilik yok, yatırımcı payı yok: %95,57 madencilere, %4,43 bir hazineye"
           },
           {
             "title": "Birleştirilebilir Gizlilik",
@@ -478,29 +603,86 @@
       "sections": [
         {
           "title": "Güvenilir Kurulum Endişesi",
-          "content": "Zcash",
+          "content": "Zcash'in zk-SNARK'ları güvenilir bir kurulum töreni gerektirdi. Katılımcılardan biri sırrını sakladıysa sınırsız coin üretebilir. Zcash birden çok tören düzenledi, ancak risk sürüyor. Ergo'nun Sigma Protokolleri güvenilir kurulum gerektirmez.",
           "ergoAdvantage": "Tören güveni varsayımları olmadan matematiksel güvenlik."
         },
         {
           "title": "Tokenomik",
-          "content": "Zcash'in %20",
+          "content": "Zcash'te blok ödüllerinin %20'si ilk dört yıl kuruculara ve yatırımcılara, sonra da bir geliştirme fonuna gitti. Ergo'da ICO da ön madencilik de olmadı. ERG blok blok çıkarılır: %95,57'si madencilere gider, %4,43'ü ise ilk 2,5 yılda bir hazineye ödendi.",
           "ergoAdvantage": "İçeriden avantaj olmadan hizalanmış teşvikler."
         }
       ],
       "faq": [
         {
-          "question": "Ergo nasıl",
+          "question": "Ergo'nun gizliliği Zcash'inkinden nasıl farklıdır?",
           "answer": "Ergo, Sigma Protokolleri kullanır (güvenilir kurulum gerekmez), Zcash ise zk-SNARKs kullanır (güvenilir kurulum gerektirdi). Ergo'nun tam akıllı sözleşmeleri de varken Zcash yalnızca transferlerle sınırlıdır."
         },
         {
           "question": "Hangisinin daha iyi gizlilik teknolojisi var?",
-          "answer": "Her ikisi de kriptografik olarak sağlamdır. zk-SNARKs daha küçük kanıtlar üretir ama güvenilir kurulum gerektirir. Sigma Protokollerinin kurulum riski yoktur ancak daha büyük kanıtlar üretir. Ergo"
+          "answer": "İkisi de kriptografik olarak sağlamdır. zk-SNARK'lar daha küçük kanıtlar üretir ama güvenilir kurulum gerektirir. Sigma Protokollerinde kurulum riski yoktur, ancak kanıtlar daha büyüktür. Ergo'nun avantajı akıllı sözleşmelerle bütünleşmesidir."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "PoW (Autolykos v2, GPU dostu)",
+          "competitor": "PoW (Equihash, ASIC)"
+        },
+        {
+          "feature": "Lansman ve dağıtım",
+          "ergo": "Adil lansman: ICO, ön madencilik ve risk sermayesi yok",
+          "competitor": "%20 kurucu payı"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir UTXO)",
+          "competitor": "UTXO ve korumalı havuzlar"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript ve Sigma protokolleri",
+          "competitor": "Sınırlı betikler"
+        },
+        {
+          "feature": "L1'de gizlilik",
+          "ergo": "Programlanabilir gizlilik (Sigma protokolleri)",
+          "competitor": "İsteğe bağlı korumalı havuzlar"
+        },
+        {
+          "feature": "Depolama kirası",
+          "ergo": "Hareketsiz kutulardan ücret (4 yıl sonra)",
+          "competitor": "Yok"
+        },
+        {
+          "feature": "MEV'e karşı direnç",
+          "ergo": "Tasarımda gözetilir (eUTXO ve yerel sıralama)",
+          "competitor": "Düşük MEV (az DeFi)"
+        },
+        {
+          "feature": "Ücretler ve kesinlik",
+          "ergo": "Ücret ~0,01 $; ~2 dk bloklar; olasılıksal PoW kesinliği",
+          "competitor": "Düşük ücretler; ~75 sn bloklar"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez, ~1 MB kanıt)",
+          "competitor": "Hafif cüzdan (güvene dayalı)"
+        },
+        {
+          "feature": "Sansüre karşı direnç",
+          "ergo": "Güçlü (PoW, baskı yapılacak doğrulayıcı yok)",
+          "competitor": "Orta (PoW, ama daha küçük ağ)"
+        },
+        {
+          "feature": "Yerel varlıklar",
+          "ergo": "L1'de yerel token'lar (sarmalayıcı sözleşme yok)",
+          "competitor": "Yok (yalnızca ZEC)"
         }
       ]
     },
     "solana": {
       "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025: Merkeziyetsizlik vs Hız Uzlaşmaları",
+      "seoTitle": "Ergo vs Solana: Merkeziyetsizlik vs Hız Uzlaşmaları",
       "seoDescription": "Ergo ve Solana karşılaştırması: PoW vs PoS, merkeziyetsizlik vs TPS, adil lansman vs VC finansmanı ve sürdürülebilirlik yaklaşımları.",
       "summary": {
         "headline": "Hız Tiyatrosu Değil, Gerçek Merkeziyetsizlik",
@@ -516,7 +698,7 @@
           },
           {
             "title": "Ağ Kararlılığı",
-            "description": "Kesinti yok vs Solana"
+            "description": "Solana ağının sık durmalarına karşı kesintisiz çalışma"
           },
           {
             "title": "Sürdürülebilir Güvenlik",
@@ -527,12 +709,12 @@
       "sections": [
         {
           "title": "Merkeziyetsizlik Gerçeği",
-          "content": "Solana",
+          "content": "Solana'nın yüksek işlem hacmi pahalı donanım (50.000 doların üzerinde) gerektirir ve doğrulayıcılığı sermayesi güçlü kuruluşlarla sınırlar. Ergo'nun GPU madenciliği, sıradan donanıma sahip herkesin mutabakata katılmasını sağlar.",
           "ergoAdvantage": "Gerçek merkeziyetsizlik, sadece iyi finanse edilmiş doğrulayıcıların değil herkesin bir node çalıştırıp madencilik yapabilmesi anlamına gelir."
         },
         {
           "title": "Token Dağıtımı",
-          "content": "Solana'nın önemli VC finansmanı ve içeriden tahsisatı vardı. Tokenların yaklaşık %50'si genel kullanılabilirlikten önce içeridekilere gitti. Ergo'nun ICO'su, ön madenciliği ve VC'si yoktu — tüm tokenlar madencilik yoluyla kazanıldı.",
+          "content": "Solana'nın önemli VC finansmanı ve içeriden tahsisatı vardı. Tokenların yaklaşık %50'si genel kullanılabilirlikten önce içeridekilere gitti. Ergo'nun ICO'su, ön madenciliği ve VC'si yoktu. ERG blok blok çıkarılır: %95,57'si madencilere gider, %4,43'ü ise ilk 2,5 yılda bir hazineye ödendi.",
           "ergoAdvantage": "İçeriden avantaj yok. Birinci günden itibaren adil rekabet."
         },
         {
@@ -544,17 +726,74 @@
       "faq": [
         {
           "question": "Ergo neden Solana'dan daha yavaş?",
-          "answer": "Ergo, ham hız yerine güvenlik ve merkeziyetsizliği önceliklendirir. Solana"
+          "answer": "Ergo, güvenliği ve merkeziyetsizliği ham hızın önüne koyar. Solana'nın hızının bir bedeli vardır: doğrulayıcılar için pahalı gereksinimler, ağ kesintileri ve merkezileşme kaygıları."
         },
         {
           "question": "Solana, Ergo'dan daha mı merkeziyetsiz?",
-          "answer": "Hayır. Solana"
+          "answer": "Hayır. Solana'nın yüksek donanım gereksinimleri doğrulayıcıları sermayesi güçlü kuruluşlarda toplar. Ergo'nun GPU madenciliği daha geniş katılıma izin verir. Gerçek merkeziyetsizlik doğrulayıcı sayısıyla değil, erişilebilirlikle ilgilidir."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "PoW (Autolykos v2, GPU dostu)",
+          "competitor": "PoS ve Proof of History"
+        },
+        {
+          "feature": "Lansman ve dağıtım",
+          "ergo": "Adil lansman: ICO, ön madencilik ve risk sermayesi yok",
+          "competitor": "Risk sermayesi, içeridekilere büyük pay"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir UTXO)",
+          "competitor": "Hesap modeli (paralel Sealevel)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript ve Sigma protokolleri",
+          "competitor": "Rust/C (SVM)"
+        },
+        {
+          "feature": "L1'de gizlilik",
+          "ergo": "Programlanabilir gizlilik (Sigma protokolleri)",
+          "competitor": "L1'de yok"
+        },
+        {
+          "feature": "Depolama kirası",
+          "ergo": "Hareketsiz kutulardan ücret (4 yıl sonra)",
+          "competitor": "Hesaplar için kira (farklı model)"
+        },
+        {
+          "feature": "MEV'e karşı direnç",
+          "ergo": "Tasarımda gözetilir (eUTXO ve yerel sıralama)",
+          "competitor": "Yüksek MEV (öncelik ücretleri, Jito)"
+        },
+        {
+          "feature": "Ücretler ve kesinlik",
+          "ergo": "Ücret ~0,01 $; ~2 dk bloklar; olasılıksal PoW kesinliği",
+          "competitor": "Çok düşük ücretler; 1 sn altı; hızlı kesinlik"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez, ~1 MB kanıt)",
+          "competitor": "Güvenilir RPC gerekir"
+        },
+        {
+          "feature": "Sansüre karşı direnç",
+          "ergo": "Güçlü (PoW, baskı yapılacak doğrulayıcı yok)",
+          "competitor": "Daha zayıf (doğrulayıcılar yoğunlaşmış)"
+        },
+        {
+          "feature": "Yerel varlıklar",
+          "ergo": "L1'de yerel token'lar (sarmalayıcı sözleşme yok)",
+          "competitor": "SPL token'ları (program tabanlı)"
         }
       ]
     },
     "cbdc": {
       "name": "CBDC'ler",
-      "seoTitle": "Ergo vs CBDC'ler 2025: Merkezi Olmayan Para vs Merkez Bankası Dijital Paraları",
+      "seoTitle": "Ergo vs CBDC'ler: Merkezi Olmayan Para vs Merkez Bankası Dijital Paraları",
       "seoDescription": "Ergo blok zincirini Merkez Bankası Dijital Paralarıyla karşılaştırın: gizlilik, sansüre direnç, programlanabilir para ve finansal özgürlük.",
       "summary": {
         "headline": "Efendisiz Para vs Programlanabilir Kontrol",
@@ -570,7 +809,7 @@
           },
           {
             "title": "Son Kullanma Tarihi Yok",
-            "description": "Paranız"
+            "description": "Programlanabilir son kullanma tarihlerine karşı süresi dolmayan para"
           },
           {
             "title": "Öz Saklama",
@@ -581,12 +820,12 @@
       "sections": [
         {
           "title": "Gözetim vs Gizlilik",
-          "content": "CBDC'ler merkez bankalarına her işlem üzerinde tam görünürlük sağlar. Tüm harcamaları takip edebilir, analiz edebilir ve profilleyebilirler. Ergo",
+          "content": "CBDC'ler merkez bankalarına her işlemi eksiksiz görme olanağı verir. Tüm harcamaları izleyebilir, analiz edebilir ve profil çıkarabilirler. Ergo'nun Sigma Protokolleri gizliliği mümkün kılar; seçici ifşa yalnızca kullanıcı isterse yapılır.",
           "ergoAdvantage": "Finansal gizlilik bir insan hakkıdır. Ergo onu korur; CBDC'ler onu ortadan kaldırır."
         },
         {
           "title": "Programlanabilir Kontrol",
-          "content": "CBDC'ler harcama kısıtlamaları, son kullanma tarihleri, coğrafi sınırlamalar ve onaylı satıcı listeleriyle programlanabilir. Paranız bir kontrol aracına dönüşür. Ergo",
+          "content": "CBDC'ler harcama kısıtlamaları, son kullanma tarihleri, coğrafi sınırlar ve onaylı satıcı listeleriyle programlanabilir. Paranız bir denetim aracına dönüşür. Ergo'nun programlanabilirliği yetkililere değil, kullanıcılara hizmet eder.",
           "ergoAdvantage": "Kullanıcıları kısıtlamayan, güçlendiren akıllı sözleşmeler."
         },
         {
@@ -598,7 +837,7 @@
       "faq": [
         {
           "question": "CBDC'leri neden önemsemeliyim?",
-          "answer": "CBDC'ler hükümetlere para üzerinde benzeri görülmemiş kontrol sağlar: tüm işlemlerin gözetimi, hesapları dondurma yeteneği, programlanabilir kısıtlamalar ve potansiyel negatif faiz oranları. Bunlar"
+          "answer": "CBDC'ler hükümetlere para üzerinde benzeri görülmemiş bir denetim verir: tüm işlemlerin gözetimi, hesapların dondurulması, programlanabilir kısıtlamalar ve olası negatif faizler. Finansal özgürlüğün tam tersidirler."
         },
         {
           "question": "Ergo, CBDC tarzı kontrole karşı nasıl koruma sağlar?",
@@ -608,19 +847,76 @@
           "question": "Ergo ve CBDC'ler bir arada var olabilir mi?",
           "answer": "Evet, ancak zıt amaçlara hizmet ederler. CBDC'ler kontrol araçlarıdır; Ergo özgürlük aracıdır. CBDC'ler hayata geçtikçe Ergo gibi alternatifler finansal özerkliği korumak için daha önemli hale gelir."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "PoW (Autolykos v2, GPU dostu)",
+          "competitor": "Merkezi (izinli)"
+        },
+        {
+          "feature": "Lansman ve dağıtım",
+          "ergo": "Adil lansman: ICO, ön madencilik ve risk sermayesi yok",
+          "competitor": "%100 merkez bankası denetiminde"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir UTXO)",
+          "competitor": "Hesaplar (merkezi defter)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript ve Sigma protokolleri",
+          "competitor": "Programlanabilir kısıtlamalar"
+        },
+        {
+          "feature": "L1'de gizlilik",
+          "ergo": "Programlanabilir gizlilik (Sigma protokolleri)",
+          "competitor": "Tam gözetim"
+        },
+        {
+          "feature": "Depolama kirası",
+          "ergo": "Hareketsiz kutulardan ücret (4 yıl sonra)",
+          "competitor": "Uygulanamaz (merkezi)"
+        },
+        {
+          "feature": "MEV'e karşı direnç",
+          "ergo": "Tasarımda gözetilir (eUTXO ve yerel sıralama)",
+          "competitor": "Uygulanamaz (açık piyasa yok)"
+        },
+        {
+          "feature": "Ücretler ve kesinlik",
+          "ergo": "Ücret ~0,01 $; ~2 dk bloklar; olasılıksal PoW kesinliği",
+          "competitor": "Ücret yok (ama tam denetim)"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez, ~1 MB kanıt)",
+          "competitor": "Uygulanamaz (merkezi)"
+        },
+        {
+          "feature": "Sansüre karşı direnç",
+          "ergo": "Güçlü (PoW, baskı yapılacak doğrulayıcı yok)",
+          "competitor": "Yok (tamamen sansürlenebilir)"
+        },
+        {
+          "feature": "Yerel varlıklar",
+          "ergo": "L1'de yerel token'lar (sarmalayıcı sözleşme yok)",
+          "competitor": "Yalnızca tek para birimi"
+        }
       ]
     },
     "vc-chains": {
       "name": "VC Destekli Zincirler",
-      "seoTitle": "Ergo vs VC Destekli Blok Zincirleri 2025: Adil Lansman vs İçeriden Tahsisat",
-      "seoDescription": "Ergo",
+      "seoTitle": "Ergo vs VC Destekli Blok Zincirleri: Adil Lansman vs İçeriden Tahsisat",
+      "seoDescription": "Ergo'nun adil lansmanını VC destekli blokzincirlerle karşılaştırın: token dağılımı, yönetişim, teşviklerin uyumu ve uzun vadeli sürdürülebilirlik.",
       "summary": {
         "headline": "Yatırımcılar İçin Değil, Kullanıcılar İçin İnşa Edildi",
         "subheadline": "VC zincirleri yatırımcı getirileri için optimize eder. Ergo, kullanıcı güçlendirmesi için optimize eder.",
         "points": [
           {
             "title": "Adil Dağıtım",
-            "description": "Tüm ERG madencilik yoluyla kazanılır — içeriden tahsisat yok, ICO yok, ön madencilik yok"
+            "description": "ICO yok, ön madencilik yok, yatırımcı payı yok: %95,57 madencilere, %4,43 bir hazineye"
           },
           {
             "title": "Hizalanmış Teşvikler",
@@ -639,42 +935,99 @@
       "sections": [
         {
           "title": "Token Dağıtımı",
-          "content": "Tipik VC zincirleri, tokenların %40-60'ını içeridekilere tahsis eder: kurucular, ekip, danışmanlar ve VC'ler. Bu tokenlar zaman içinde kilidini açar ve sürekli satış baskısı yaratır. Ergo'nun sıfır içeriden tahsisatı vardır — tüm ERG, PoW aracılığıyla madencilik yapılır.",
+          "content": "Tipik VC zincirleri, tokenların %40-60'ını içeridekilere tahsis eder: kurucular, ekip, danışmanlar ve VC'ler. Bu tokenlar zaman içinde kilidini açar ve sürekli satış baskısı yaratır. Ergo'da yatırımcılara ayrılmış pay yoktur. ERG blok blok çıkarılır: %95,57'si madencilere gider, %4,43'ü ise ilk 2,5 yılda bir hazineye ödendi.",
           "ergoAdvantage": "Token kilidi açımı yok, içeriden dump yok. Arz tahmin edilebilir ve adildir."
         },
         {
           "title": "Teşvik Uyumu",
-          "content": "VC destekli projeler, yatırımcılara getiri sağlamalıdır. Bu çoğunlukla teknoloji yerine token fiyatını önceliklendirmek, pazara aceleyle çıkmak veya orijinal vizyondan sapma anlamına gelir. Ergo",
+          "content": "VC destekli projeler yatırımcılara getiri sağlamak zorundadır. Bu çoğu zaman token fiyatını teknolojinin önüne koymak, pazara aceleyle çıkmak veya ilk vizyondan sapmak demektir. Ergo'nun paydaşları yalnızca kullanıcılar ve madencilerdir.",
           "ergoAdvantage": "Yatırımcı getirileri değil, teknoloji ve kullanıcılara odaklanan geliştirme."
         },
         {
           "title": "Yönetişim Gerçeği",
-          "content": "Buna karşın",
+          "content": "\"Merkeziyetsiz yönetişim\" iddialarına rağmen VC zincirleri genellikle büyük miktarda token tutan vakıflarca denetlenir. Ergo'nun yönetişimi topluluk mutabakatından ve madenci sinyallerinden doğar.",
           "ergoAdvantage": "Karar almada tiyatro değil, gerçek merkeziyetsizlik."
         }
       ],
       "faq": [
         {
-          "question": "VC finansmanının sorunu nedir?",
+          "question": "VC destekli blokzincirlerin sorunu nedir?",
           "answer": "VC finansmanı yanlış hizalanmış teşvikler yaratır: projeler yatırımcı getirileri sağlamak zorundadır, bu da kullanıcılar yerine büyük paydaşlar tarafından kontrol edilen token dump'larına, aceleci geliştirmeye ve yönetişime yol açar."
         },
         {
           "question": "Ergo, VC'ler olmadan nasıl finanse ediliyor?",
-          "answer": "Ergo'nun blok ödüllerinin bir kısmıyla finanse edilen bir hazinesi vardır (Zcash'e benzer)"
+          "answer": "Ergo Foundation toplam arzın %4,43'ünü aldı; bir sözleşme bu payı ilk 2,5 yılda serbest bıraktı. Bu ödemeler sona erdi ve hiçbir yatırımcının ayrılmış payı yok."
         },
         {
           "question": "Adil lansman neden önemli?",
           "answer": "Adil lansman, herkesin birinci günden itibaren eşit koşullarda rekabet ettiği anlamına gelir. Hiçbir içerideki kişi tokenları sizden daha ucuza almadı. Bu, gerçek merkeziyetsizlik ve hizalanmış topluluk teşvikleri yaratır."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "PoW (Autolykos v2, GPU dostu)",
+          "competitor": "PoS ve DPoS türleri"
+        },
+        {
+          "feature": "Lansman ve dağıtım",
+          "ergo": "Adil lansman: ICO, ön madencilik ve risk sermayesi yok",
+          "competitor": "%40–60 içeridekiler ve risk sermayesi"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir UTXO)",
+          "competitor": "Hesap modeli (çeşitli)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript ve Sigma protokolleri",
+          "competitor": "Genellikle EVM uyumlu"
+        },
+        {
+          "feature": "L1'de gizlilik",
+          "ergo": "Programlanabilir gizlilik (Sigma protokolleri)",
+          "competitor": "Genellikle yok"
+        },
+        {
+          "feature": "Depolama kirası",
+          "ergo": "Hareketsiz kutulardan ücret (4 yıl sonra)",
+          "competitor": "Genellikle yok"
+        },
+        {
+          "feature": "MEV'e karşı direnç",
+          "ergo": "Tasarımda gözetilir (eUTXO ve yerel sıralama)",
+          "competitor": "Genellikle yüksek MEV"
+        },
+        {
+          "feature": "Ücretler ve kesinlik",
+          "ergo": "Ücret ~0,01 $; ~2 dk bloklar; olasılıksal PoW kesinliği",
+          "competitor": "Değişken; başta çoğu zaman sübvansiyonlu"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez, ~1 MB kanıt)",
+          "competitor": "Genellikle güvene dayalı"
+        },
+        {
+          "feature": "Sansüre karşı direnç",
+          "ergo": "Güçlü (PoW, baskı yapılacak doğrulayıcı yok)",
+          "competitor": "Zayıf (doğrulayıcılar çoğu zaman merkezi)"
+        },
+        {
+          "feature": "Yerel varlıklar",
+          "ergo": "L1'de yerel token'lar (sarmalayıcı sözleşme yok)",
+          "competitor": "Genellikle ERC-20 tarzı"
+        }
       ]
     },
     "kaspa": {
       "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025: Akıllı Sözleşmeler, Sürdürülebilirlik ve PoW Karşılaştırması",
+      "seoTitle": "Ergo vs Kaspa: Akıllı Sözleşmeler, Sürdürülebilirlik ve PoW Karşılaştırması",
       "seoDescription": "Ergo vs Kaspa karşılaştırması: eUTXO akıllı sözleşmeleri vs saf ödemeler, depolama kirası vs kira yok, gizlilik özellikleri ve uzun vadeli sürdürülebilirlik.",
       "summary": {
         "headline": "Akıllı Sözleşmeli PoW vs Hız Odaklı PoW",
-        "subheadline": "Her ikisi de adil lansmanla başlayan PoW zincirleridir, ancak Ergo Kaspa'nın yoksun olduğu akıllı sözleşmeler, gizlilik ve sürdürülebilirlik özelliklerini ekler.",
+        "subheadline": "İkisi de adil biçimde başlatılmış PoW zincirleridir. Ergo akıllı sözleşmelere, yerel gizliliğe ve depolama kirasına; Kaspa ise blockDAG ile hızlı onaya öncelik verir. Farklı kullanımlar için farklı dengeler.",
         "points": [
           {
             "title": "Akıllı Sözleşmeler",
@@ -702,24 +1055,24 @@
         },
         {
           "title": "Madencilik Erişilebilirliği",
-          "content": "Ergo",
+          "content": "Ergo'nun Autolykos algoritması yoğun bellek kullanır ve ASIC'lere dirençlidir; madencilik GPU sahiplerine açık kalır. Kaspa'nın kHeavyHash algoritması için ASIC'ler geliştirildi; bu, madenciliği merkezileştirebilir.",
           "ergoAdvantage": "GPU madenciliği geçerliliğini korur, merkeziyetsizliği teşvik eder."
         },
         {
           "title": "Uzun Vadeli Sürdürülebilirlik",
-          "content": "Her iki zincir de eninde sonunda blok ödüllerini tüketecek. Ergo",
+          "content": "İki zincirin de blok ödülleri bir gün bitecek. Ergo'nun depolama kirası, kullanılmayan UTXO'lardan madencilere ek gelir sağlar. Kaspa ise tamamen işlem ücretlerine dayanmak zorundadır.",
           "ergoAdvantage": "Depolama kirası, sürdürülebilir güvenlik bütçesini güvence altına alır."
         },
         {
           "title": "Hız vs Güvenlik Uzlaşması",
-          "content": "Kaspa",
+          "content": "Kaspa'nın BlockDAG'i yaklaşık 1 saniyelik bloklara ulaşır ama karmaşık bir mutabakat gerektirir. Ergo'nun yaklaşık 2 dakikalık blokları daha basittir ve güvenliği kanıtlanmıştır; NiPoPoWs da hızlı doğrulama sağlar.",
           "ergoAdvantage": "Hafif istemci desteğiyle daha basit, savaşta test edilmiş tasarım."
         }
       ],
       "faq": [
         {
           "question": "Kaspa, Ergo'dan daha hızlı mı?",
-          "answer": "Kaspa'nın daha hızlı blok süreleri vardır (~1 saniye vs ~2 dakika), ancak Ergo"
+          "answer": "Kaspa'nın blok süreleri daha kısadır (yaklaşık 1 saniyeye karşı 2 dakika), ancak Ergo'nun NiPoPoWs'u hızlı doğrulama sağlar. DeFi'de Ergo'nun eUTXO modeli atomik takasları destekler; nihai mutabakat ise yine PoW onaylarını izler."
         },
         {
           "question": "Kaspa'nın akıllı sözleşmeleri var mı?",
@@ -731,17 +1084,64 @@
         },
         {
           "question": "Hangisinin uzun vadeli ekonomisi daha iyi?",
-          "answer": "Ergo"
+          "answer": "Ergo'nun depolama kirası, emisyondan sonra madencilere ek bir gelir yolu sunar. Kaspa ise emisyondan sonra başlıca işlem ücretlerine dayanır; yani iki model de gerçek kullanıma ve ücret piyasasına bağlıdır."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "Autolykos PoW (ASIC'e dirençli)",
+          "competitor": "kHeavyHash PoW (ASIC'e uygun)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "Tam destek (ErgoScript)",
+          "competitor": "Yok (planlanıyor)"
+        },
+        {
+          "feature": "Blok süresi",
+          "ergo": "~2 dakika",
+          "competitor": "~1 saniye"
+        },
+        {
+          "feature": "Gizlilik",
+          "ergo": "Sigma protokolleri, ErgoMixer",
+          "competitor": "Yok"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO (programlanabilir)",
+          "competitor": "UTXO (basit)"
+        },
+        {
+          "feature": "Uzun vadeli güvenlik",
+          "ergo": "Depolama kirası ve ücretler",
+          "competitor": "Yalnızca ücretler"
+        },
+        {
+          "feature": "Hafif istemciler",
+          "ergo": "NiPoPoW (güven gerektirmez)",
+          "competitor": "SPV (güvene dayalı)"
+        },
+        {
+          "feature": "Adil lansman",
+          "ergo": "Evet (ön madencilik yok)",
+          "competitor": "Evet (ön madencilik yok)"
+        },
+        {
+          "feature": "DeFi ekosistemi",
+          "ergo": "Var (SigmaUSD, oracle havuzları)",
+          "competitor": "Yok"
         }
       ]
     },
     "ravencoin": {
       "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025: Akıllı Sözleşmeler, Gizlilik ve Token Özellikleri Karşılaştırması",
+      "seoTitle": "Ergo vs Ravencoin: Akıllı Sözleşmeler, Gizlilik ve Token Özellikleri Karşılaştırması",
       "seoDescription": "Ergo vs Ravencoin karşılaştırması: eUTXO akıllı sözleşmeleri vs varlık odaklı betik, gizlilik özellikleri, DeFi yetenekleri ve sürdürülebilirlik.",
       "summary": {
         "headline": "Tam DeFi Platformu vs Varlık Odaklı Zincir",
-        "subheadline": "Her ikisi de PoW üzerinde yerel tokenları etkinleştirir, ancak Ergo Ravencoin'in yapamadığı akıllı sözleşmeler, gizlilik ve DeFi özelliklerini ekler",
+        "subheadline": "İkisi de PoW üzerinde yerleşik tokenlere olanak tanır. Ravencoin varlık ihracı ve transferine odaklanır; Ergo ise aynı PoW + UTXO temeli üzerine ErgoScript ile programlanabilir akıllı sözleşmeler, yerleşik gizlilik ve bir DeFi altyapısı ekler.",
         "points": [
           {
             "title": "Akıllı Sözleşmeler",
@@ -764,7 +1164,7 @@
       "sections": [
         {
           "title": "Akıllı Sözleşme Gücü",
-          "content": "Ravencoin, sınırlı betikle özellikle varlık ihracı için tasarlanmıştır. Ergo",
+          "content": "Ravencoin, sınırlı betik desteğiyle özellikle varlık ihracı için tasarlandı. ErgoScript ise karmaşık DeFi'yi mümkün kılar: DEX'ler, stabil coinler, borç verme protokolleri ve daha fazlası. Token transferinden fazlasına ihtiyacınız varsa seçim Ergo'dur.",
           "ergoAdvantage": "Basit varlık transferlerine karşı tam DeFi yetenekleri."
         },
         {
@@ -779,7 +1179,7 @@
         },
         {
           "title": "Uzun Vadeli Sürdürülebilirlik",
-          "content": "Her ikisi de emisyon sonrası zorlukla karşılaşır. Ergo",
+          "content": "İkisi de emisyon sonrası dönemin sorunuyla karşı karşıyadır. Ergo'nun depolama kirası, işlem ücretlerinin ötesinde protokol düzeyinde bir madenci geliri ekler. Ravencoin emisyondan sonra işlem ücretlerine dayanır; uzun vadeli güvenliği sürekli ücret talebine bağlıdır.",
           "ergoAdvantage": "Depolama kirası uzun vadeli güvenlik bütçesini güvence altına alır."
         }
       ],
@@ -794,21 +1194,68 @@
         },
         {
           "question": "Ravencoin DeFi yapabilir mi?",
-          "answer": "Hayır. Ravencoin"
+          "answer": "Hayır. Ravencoin'in betikleri varlık işlemleriyle sınırlıdır. DEX, stabil coin veya borç verme için Ergo'nun akıllı sözleşmelerine ihtiyacınız vardır."
         },
         {
           "question": "Hangisinin daha büyük topluluğu var?",
           "answer": "Ravencoin daha uzun süredir var ve daha büyük piyasa değerine sahip. Ergo'nun DeFi ve araçlar inşa eden daha teknik olarak aktif bir topluluğu mevcut."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "Autolykos PoW",
+          "competitor": "KAWPOW PoW"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "Tam (ErgoScript)",
+          "competitor": "Sınırlı (varlık betikleri)"
+        },
+        {
+          "feature": "Token'lar",
+          "ergo": "Genel amaç ve token'lar",
+          "competitor": "Varlık çıkarma odaklı"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "Etkin ekosistem",
+          "competitor": "Yok"
+        },
+        {
+          "feature": "Gizlilik",
+          "ergo": "Sigma protokolleri, ErgoMixer",
+          "competitor": "Yok"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO",
+          "competitor": "UTXO ve varlık katmanı"
+        },
+        {
+          "feature": "Uzun vadeli güvenlik",
+          "ergo": "Depolama kirası",
+          "competitor": "Yalnızca ücretler"
+        },
+        {
+          "feature": "Adil lansman",
+          "ergo": "Evet",
+          "competitor": "Evet"
+        },
+        {
+          "feature": "Mesajlaşma",
+          "ergo": "Sözleşmeler üzerinden",
+          "competitor": "Yerleşik mesajlaşma"
+        }
       ]
     },
     "litecoin": {
       "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025: Akıllı Sözleşmeler, Gizlilik ve Özellikler Karşılaştırması",
+      "seoTitle": "Ergo vs Litecoin: Akıllı Sözleşmeler, Gizlilik ve Özellikler Karşılaştırması",
       "seoDescription": "Ergo vs Litecoin karşılaştırması: eUTXO akıllı sözleşmeleri vs basit ödemeler, Sigma Protokolleri vs MWEB gizliliği ve DeFi yetenekleri.",
       "summary": {
         "headline": "Modern Akıllı Sözleşmeli PoW vs Klasik Ödeme Coini",
-        "subheadline": "Litecoin, Bitcoin'e dijital gümüştür",
+        "subheadline": "Litecoin, Bitcoin'in altınına karşılık dijital gümüştür. Ergo ise eksiksiz DeFi yeteneklerine sahip programlanabilir paradır.",
         "points": [
           {
             "title": "Akıllı Sözleşmeler",
@@ -831,12 +1278,12 @@
       "sections": [
         {
           "title": "Amaç ve Vizyon",
-          "content": "Litecoin,",
+          "content": "Litecoin, \"Bitcoin'in altınına karşılık gümüş\" olarak doğdu: ödemeler için daha hızlı ve hafif bir Bitcoin. Ergo ise akıllı sözleşmeler, gizlilik ve sürdürülebilirlik temel özellik olacak şekilde sıfırdan geliştirildi. Farklı vizyonlar, farklı yetenekler.",
           "ergoAdvantage": "Birinci günden itibaren DeFi ve programlanabilir para için inşa edildi."
         },
         {
           "title": "Akıllı Sözleşme Yetenekleri",
-          "content": "Litecoin'in Bitcoin benzeri betikleri vardır — temel çok imzalı işlemler için kullanışlı ancak DeFi için uygun değil. Ergo",
+          "content": "Litecoin'in betik sistemi Bitcoin'inkine benzer: basit çoklu imza için yararlı, DeFi için yetersizdir. ErgoScript; DEX'leri, stabil coinleri, borç vermeyi ve karmaşık finansal uygulamaları mümkün kılar.",
           "ergoAdvantage": "Yalnızca ödeme işlevine karşı tam DeFi yetenekleri."
         },
         {
@@ -846,40 +1293,87 @@
         },
         {
           "title": "Madencilik Merkeziyetsizliği",
-          "content": "Litecoin madenciliği ASIC'ler tarafından domine edilir ve hash gücünü yoğunlaştırır. Ergo",
+          "content": "Litecoin madenciliğine hash gücünü yoğunlaştıran ASIC'ler hâkimdir. Ergo'nun Autolykos algoritması GPU dostu kalır ve madenciliği bireylere açık tutar.",
           "ergoAdvantage": "Daha merkeziyetsiz madencilik katılımı."
         }
       ],
       "faq": [
         {
           "question": "Litecoin, Ergo'dan daha hızlı mı?",
-          "answer": "Hafifçe — 2,5 dakika vs 2 dakika bloklar. Ancak DeFi için Ergo"
+          "answer": "Biraz: 2,5 dakikalık bloklara karşı 2 dakika. Ancak DeFi'de Ergo'nun atomik takasları bir işlemin ya tümüyle gerçekleşmesini ya da hiç gerçekleşmemesini sağlar. Yararlılığı tek başına hız belirlemez."
         },
         {
           "question": "Hangisinin daha iyi gizliliği var?",
-          "answer": "Farklı yaklaşımlar. Litecoin MWEB (MimbleWimble) kullanır, Ergo Sigma Protokolleri kullanır. Ergo"
+          "answer": "Farklı yaklaşımlar. Litecoin MWEB (MimbleWimble), Ergo ise Sigma Protokollerini kullanır. Ergo'nun yaklaşımı akıllı sözleşmelerle daha iyi bütünleşir."
         },
         {
           "question": "Litecoin üzerinde DeFi yapabilir miyim?",
-          "answer": "Hayır. Litecoin"
+          "answer": "Hayır. Litecoin'in betik sistemi fazla sınırlıdır. DEX, stabil coin veya borç verme için Ergo'nun akıllı sözleşmelerine ihtiyacınız vardır."
         },
         {
           "question": "Hangisi daha merkeziyetsiz?",
           "answer": "Ergo, ASIC'e dirençli madencilik sayesinde. Litecoin madenciliği ASIC çiftlikleri tarafından domine edilirken Ergo GPU ile madencilik yapılabilir olmaya devam eder."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "Autolykos PoW (ASIC'e dirençli)",
+          "competitor": "Scrypt PoW (ASIC ağırlıklı)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "Tam (ErgoScript)",
+          "competitor": "Sınırlı (Bitcoin gibi)"
+        },
+        {
+          "feature": "Gizlilik",
+          "ergo": "Sigma protokolleri, ErgoMixer",
+          "competitor": "MWEB (isteğe bağlı)"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "Etkin ekosistem",
+          "competitor": "Yok"
+        },
+        {
+          "feature": "Blok süresi",
+          "ergo": "~2 dakika",
+          "competitor": "~2,5 dakika"
+        },
+        {
+          "feature": "Durum modeli",
+          "ergo": "eUTXO",
+          "competitor": "UTXO"
+        },
+        {
+          "feature": "Uzun vadeli güvenlik",
+          "ergo": "Depolama kirası",
+          "competitor": "Yalnızca ücretler"
+        },
+        {
+          "feature": "Benimsenme",
+          "ergo": "Büyüyor",
+          "competitor": "Yerleşik"
+        },
+        {
+          "feature": "Adil lansman",
+          "ergo": "Evet",
+          "competitor": "Evet (erken madencilik)"
+        }
       ]
     },
     "avalanche": {
       "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025: Adil Lansman PoW vs VC Destekli PoS Karşılaştırması",
+      "seoTitle": "Ergo vs Avalanche: Adil Lansman PoW vs VC Destekli PoS Karşılaştırması",
       "seoDescription": "Ergo vs Avalanche karşılaştırması: adil lansman vs VC finansmanı, ASIC'e dirençli PoW vs PoS, eUTXO vs hesap modeli ve gerçek merkeziyetsizlik.",
       "summary": {
         "headline": "Tabandan Gelen PoW vs VC Destekli PoS",
-        "subheadline": "Avalanche, içeriden tahsisatlarla VC'lerden 290 milyon dolar+ topladı. Ergo'nun sıfır ön madenciliği, sıfır VC parası vardı — sadece 1. bloktan itibaren adil madencilik.",
+        "subheadline": "Avalanche, içeridekilere pay ayırarak VC'lerden 290 milyon dolardan fazla topladı. Ergo'da ön madencilik ve VC parası yoktu: 1. bloktan itibaren herkes madencilik yapabildi.",
         "points": [
           {
             "title": "Token Dağıtımı",
-            "description": "Ergo: %100 madencilik yapıldı, ön madencilik yok. Avalanche: %50'si içeridekilere/ekibe/vakfa"
+            "description": "Ergo: %95,57 madencilere, %4,43 hazineye. Avalanche: yaklaşık %50 ekibe, vakfa ve yatırımcılara"
           },
           {
             "title": "Konsensüs",
@@ -891,54 +1385,106 @@
           },
           {
             "title": "MEV Koruması",
-            "description": "Ergo: tasarım gereği ön çalışma yok. Avalanche: MEV çıkarımı mümkün"
+            "description": "Ergo: tasarımı gereği daha az front-running alanı. Avalanche: MEV elde etmek mümkün"
           }
         ]
       },
       "sections": [
         {
           "title": "Token Dağıtımı ve Adillik",
-          "content": "Avalanche, Andreessen Horowitz, Polychain ve Three Arrows Capital dahil VC'lerden 290 milyon dolar+ toplayarak birden fazla finansman turu gerçekleştirdi. Tokenların yaklaşık %50'si ekibe, vakfa ve yatırımcılara gitti. Ergo'nun sıfır ön madenciliği, sıfır ICO'su vardı — her ERG PoW aracılığıyla madencilik yapıldı ve içeriden avantaj güvence altına alındı.",
+          "content": "Avalanche, Andreessen Horowitz, Polychain ve Three Arrows Capital dahil VC'lerden 290 milyon dolar+ toplayarak birden fazla finansman turu gerçekleştirdi. Tokenların yaklaşık %50'si ekibe, vakfa ve yatırımcılara gitti. Ergo'da ICO da ön madencilik de olmadı. ERG blok blok çıkarılır: %95,57'si madencilere gider, %4,43'ü ise ilk 2,5 yılda bir hazineye ödendi.",
           "ergoAdvantage": "VC etkisi veya içeriden tahsisat olmadan gerçek adil lansman."
         },
         {
           "title": "Konsensüs ve Sansüre Direnç",
-          "content": "Avalanche, doğrulayıcıların 2000 AVAX (50.000$+ değerinde) stake etmesi gereken Proof-of-Stake kullanır. Bu, katılım engelleri yaratır ve doğrulayıcılar tanımlanabilir, bu da onları düzenleyici baskı için hedef yapar. Ergo",
+          "content": "Avalanche, doğrulayıcıların 2.000 AVAX (50.000 doların üzerinde) kilitlemesini gerektiren Proof-of-Stake kullanır. Bu, giriş engeli yaratır; kimliği belirlenebilen doğrulayıcılar da düzenleyici baskının hedefi olur. Ergo'nun PoW'u, GPU'su olan herkesin anonim olarak madencilik yapmasına izin verir.",
           "ergoAdvantage": "Konsensüse izinsiz, anonim katılım."
         },
         {
           "title": "MEV ve Ön Çalışma",
-          "content": "Avalanche",
-          "ergoAdvantage": "MEV çıkarımı olmaması, kullanıcılar için daha adil ticaret anlamına gelir."
+          "content": "Avalanche'ın hesap modeli ve hızlı kesinliği MEV çıkarımını mümkün kılar: doğrulayıcılar ve botlar, kâr için kullanıcı işlemlerinin önüne geçebilir. Ergo'nun eUTXO modelinde işlem girdileri ve çıktıları açıkça belirtildiği için yaygın frontrunning kalıpları zorlaşır.",
+          "ergoAdvantage": "Güçlü MEV direnci, kullanıcılar için daha adil alım satım demektir."
         },
         {
           "title": "Akıllı Sözleşme Modeli",
-          "content": "Avalanche, bilinen sorunları (yeniden giriş, MEV) olan ancak geliştiricilere tanıdık gelen Solidity ile EVM kullanır. Ergo",
+          "content": "Avalanche, Solidity ile EVM kullanır: geliştiricilere tanıdıktır ama bilinen sorunları vardır (yeniden giriş, MEV). eUTXO üzerindeki ErgoScript farklıdır, ancak kendine özgü avantajlar sunar: belirlenimci yürütme, paralel işleme ve yapısı gereği protokol düzeyinde yeniden girişin olmaması.",
           "ergoAdvantage": "Daha güvenli akıllı sözleşme yürütme modeli."
         }
       ],
       "faq": [
         {
           "question": "Avalanche, Ergo'dan daha hızlı mı?",
-          "answer": "Evet, Avalanche'ın ~1 saniyelik sonuçlanması vs Ergo"
+          "answer": "Evet, Avalanche'ta kesinlik yaklaşık 1 saniye, Ergo'da yaklaşık 10 dakikadır. Ancak bu hızın bedeli vardır: PoS merkezileşmesi, MEV'e açıklık ve daha zayıf sansür direnci."
         },
         {
           "question": "VC finansmanı neden önemli?",
-          "answer": "VC destekli zincirlerin tokenları ucuza alan ve geliştirme üzerinde etkisi olabilecek içeridekileri vardır. Bu, yanlış hizalanmış teşvikler yaratır. Ergo"
+          "answer": "VC destekli zincirlerde, tokenleri ucuza almış ve geliştirmeyi etkileyebilecek içeriden kişiler vardır. Bu, teşviklerin uyumsuzlaşmasına yol açar. Ergo'nun adil lansmanı sayesinde kimsenin ayrıcalıklı erişimi yoktur."
         },
         {
           "question": "Her ikisinde de aynı uygulamaları inşa edebilir miyim?",
-          "answer": "Benzer uygulamalar, farklı yaklaşımlar. Avalanche Solidity/EVM, Ergo ErgoScript/eUTXO kullanır. Ergo"
+          "answer": "Benzer uygulamalar, farklı yaklaşımlar. Avalanche Solidity/EVM, Ergo ise ErgoScript/eUTXO kullanır. Ergo'nun modeli yaygın MEV kalıplarını büyük ölçüde azaltır ve EVM zincirlerini etkileyen protokol düzeyindeki yeniden giriş sınıfını ortadan kaldırır."
         },
         {
           "question": "Hangisi daha merkeziyetsiz?",
           "answer": "Ergo. Herkes anonim olarak GPU ile madencilik yapabilir. Avalanche, 50.000$+ stake gerektirirken doğrulayıcılar tanımlanabilir ve düzenleme için hedef yapılabilir."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "Autolykos PoW",
+          "competitor": "Avalanche PoS"
+        },
+        {
+          "feature": "Token dağıtımı",
+          "ergo": "%95,57 madencilere, %4,43 hazineye",
+          "competitor": "~%50 içeridekilere"
+        },
+        {
+          "feature": "Risk sermayesi",
+          "ergo": "Yok",
+          "competitor": "290 milyon $'dan fazla toplandı"
+        },
+        {
+          "feature": "Doğrulayıcı gereksinimleri",
+          "ergo": "GPU (herhangi biri)",
+          "competitor": "2000 AVAX (~$50K)"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "Solidity (EVM)"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "Çok dirençli",
+          "competitor": "Var"
+        },
+        {
+          "feature": "Gizlilik",
+          "ergo": "Sigma protokolleri",
+          "competitor": "Yerleşik yok"
+        },
+        {
+          "feature": "TPS (iddia edilen)",
+          "ergo": "~47 (L2 ile ölçekleme)",
+          "competitor": "4500+"
+        },
+        {
+          "feature": "Kesinlik",
+          "ergo": "~10 dk (olasılıksal)",
+          "competitor": "~1 saniye"
+        },
+        {
+          "feature": "Merkeziyetsizlik",
+          "ergo": "Binlerce madenci",
+          "competitor": "~1200 doğrulayıcı"
+        }
       ]
     },
     "algorand": {
       "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025: Merkezi Olmayan PoW vs Kurumsal PoS Karşılaştırması",
+      "seoTitle": "Ergo vs Algorand: Merkezi Olmayan PoW vs Kurumsal PoS Karşılaştırması",
       "seoDescription": "Ergo vs Algorand karşılaştırması: tabandan gelen PoW vs MIT destekli PoS, adil lansman vs vakıf kontrolü ve gerçek merkeziyetsizlik vs kurumsal blok zinciri.",
       "summary": {
         "headline": "Kriptoanarşist PoW vs Kurumsal PoS",
@@ -950,7 +1496,7 @@
           },
           {
             "title": "Token Dağıtımı",
-            "description": "Ergo: %100 madencilik yapıldı. Algorand: vakıf milyarlarca ALGO'yu kontrol eder"
+            "description": "Ergo: %95,57 madencilere, %4,43 hazineye. Algorand: vakıf milyarlarca ALGO'yu kontrol eder"
           },
           {
             "title": "Konsensüs",
@@ -958,29 +1504,29 @@
           },
           {
             "title": "Felsefe",
-            "description": "Ergo: kriptoanarşist, gizlilik odaklı. Algorand: kurumsal, uyum dostu"
+            "description": "Ergo: cypherpunk, gizlilik odaklı. Algorand: şirketlere ve kurumlara yönelik"
           }
         ]
       },
       "sections": [
         {
           "title": "Merkezileşme Endişeleri",
-          "content": "Algorand",
+          "content": "Algorand ağı, blokların yayılması için vakfın işlettiği aktarım düğümlerine dayanır. Herkes katılım düğümü çalıştırabilir, ancak aktarım altyapısı merkezîdir. Vakıf ayrıca milyarlarca ALGO tokenini denetler ve ekosistem üzerinde büyük etkiye sahiptir. Ergo'da böyle merkezî denetim noktaları yoktur.",
           "ergoAdvantage": "Vakıf kontrollü altyapı olmadan tamamen merkeziyetsiz."
         },
         {
           "title": "Token Dağıtımı",
-          "content": "Algorand",
+          "content": "Algorand'ın token ekonomisi vakıf rezervlerini, ekosistem fonlarını ve denetimli dağıtım takvimlerini içerir; hepsi merkezî bir kuruluşça yönetilir. Ergo'da arz, ön madencilik ve yatırımcı payı olmadan madencilikle dolaşıma girer; %4,43'lük hazine blok ödüllerinden finanse edilmiştir.",
           "ergoAdvantage": "Arzı kontrol eden merkezi bir varlık olmadan adil dağıtım."
         },
         {
           "title": "Felsefi Yaklaşım",
-          "content": "Algorand, MIT'den akademik destek ve uyum dostu özelliklerle kurumsal benimseme için kendini konumlandırmaktadır. Ergo, kriptoanarşist değerleri benimser: gizlilik, sansüre direnç ve finansal egemenlik. Farklı hedef kitleler, farklı tasarım kararları.",
+          "content": "Algorand, kurumlara yönelik özellikler ve MIT'nin akademik desteğiyle kurumsal kullanımı hedefler. Ergo ise cypherpunk değerlerini benimser: gizlilik, sansüre direnç ve finansal egemenlik. Farklı hedef kitleler, farklı tasarım kararları.",
           "ergoAdvantage": "Kurumsal uyum için değil, bireysel özgürlük için inşa edildi."
         },
         {
           "title": "Akıllı Sözleşme Yetenekleri",
-          "content": "Algorand, TEAL (İşlem Yürütme Onay Dili) ve PyTeal kullanır. Ergo ErgoScript kullanır. Her ikisi de yetenekli ancak farklı. Ergo",
+          "content": "Algorand TEAL (Transaction Execution Approval Language) ve PyTeal, Ergo ise ErgoScript kullanır. İkisi de yeteneklidir ama farklıdır. Ergo'nun eUTXO modeli DeFi için kendine özgü avantajlar sunar: yeniden giriş yok, belirlenimci yürütme, paralel işleme.",
           "ergoAdvantage": "eUTXO modeli finansal uygulamalar için daha güvenli."
         }
       ],
@@ -991,7 +1537,7 @@
         },
         {
           "question": "Hangisi daha hızlı?",
-          "answer": "Algorand'ın ~4 saniyelik sonuçlanması vs Ergo"
+          "answer": "Algorand'da kesinlik yaklaşık 4 saniye, Ergo'da yaklaşık 10 dakikadır. Ancak Algorand bunu, farklı güvenlik varsayımlarına dayanan merkezî aktarım düğümleri ve PoS ile başarır."
         },
         {
           "question": "Her ikisi de DeFi yapabilir mi?",
@@ -999,11 +1545,63 @@
         },
         {
           "question": "Gizlilik için hangisi daha iyi?",
-          "answer": "Ergo. Sigma Protokolleri, L1'de sıfır bilgi kanıtlarını etkinleştirir. Algorand'ın yerel gizlilik özellikleri yoktur ve uyum dostu olacak şekilde tasarlanmıştır."
+          "answer": "Ergo. Sigma Protokolleri L1'de sıfır bilgi kanıtlarını mümkün kılar. Algorand'ın karşılaştırılabilir bir yerel gizlilik katmanı yoktur; şirketlere ve kurumlara yöneliktir."
         },
         {
           "question": "Algorand yerine neden Ergo tercih edilmeli?",
           "answer": "Hız ve kurumsal benimseme yerine gerçek merkeziyetsizliği, gizliliği, adil dağıtımı ve kriptoanarşist ilkeleri değerlendiriyorsanız Ergo bu değerlerle daha uyumludur."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Mutabakat",
+          "ergo": "Autolykos PoW",
+          "competitor": "Pure PoS"
+        },
+        {
+          "feature": "Token dağıtımı",
+          "ergo": "%95,57 madencilere, %4,43 hazineye",
+          "competitor": "Vakıf denetiminde"
+        },
+        {
+          "feature": "Yönetişim",
+          "ergo": "Topluluk",
+          "competitor": "Vakıf öncülüğünde"
+        },
+        {
+          "feature": "Aktarma node'ları",
+          "ergo": "Gerekmez",
+          "competitor": "Vakıf işletir"
+        },
+        {
+          "feature": "Akıllı sözleşmeler",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "TEAL/PyTeal"
+        },
+        {
+          "feature": "Gizlilik",
+          "ergo": "Sigma protokolleri",
+          "competitor": "Yerleşik yok"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "Tasarımı gereği dirençli",
+          "competitor": "Rastgelelik sayesinde sınırlı"
+        },
+        {
+          "feature": "TPS",
+          "ergo": "~47 (L2 ile ölçekleme)",
+          "competitor": "~1000"
+        },
+        {
+          "feature": "Kesinlik",
+          "ergo": "~10 dk",
+          "competitor": "~4 saniye"
+        },
+        {
+          "feature": "Felsefe",
+          "ergo": "Cypherpunk",
+          "competitor": "Kurumsal"
         }
       ]
     }

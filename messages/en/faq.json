@@ -2,8 +2,6 @@
   "faq": {
     "title": "Frequently Asked Questions",
     "subtitle": "Find answers to common questions about Ergo blockchain, technology, and ecosystem.",
-    "searchPlaceholder": "Search questions...",
-    "noResults": "No questions found matching your search.",
     "categories": {
       "all": "All Questions",
       "basics": "Basics",
@@ -11,78 +9,6 @@
       "gettingStarted": "Getting Started",
       "ecosystem": "Ecosystem",
       "community": "Community"
-    },
-    "questions": {
-      "basics": {
-        "whatIsErgo": {
-          "q": "What is Ergo?",
-          "a": "Ergo is a next-generation smart contract platform that prioritizes economic freedom through decentralized, censorship-resistant, and secure financial contracts."
-        },
-        "howDifferent": {
-          "q": "How is Ergo different from other blockchains?",
-          "a": "Ergo combines proven cryptographic features with innovative approaches like eUTXO model, storage rent, and Sigma protocols for enhanced security and sustainability."
-        },
-        "ergToken": {
-          "q": "What is ERG token?",
-          "a": "ERG is Ergo's native cryptocurrency used for transaction fees, smart contract execution, and storage rent. It has a fixed supply cap of 97.7 million tokens."
-        }
-      },
-      "technologyFaq": {
-        "eUTXO": {
-          "q": "What is the eUTXO model?",
-          "a": "Extended UTXO (eUTXO) combines Bitcoin's UTXO security with Ethereum's smart contract expressiveness, enabling more predictable and secure dApps."
-        },
-        "autolykos": {
-          "q": "What is Autolykos consensus?",
-          "a": "Autolykos v2 is Ergo's ASIC-resistant Proof-of-Work algorithm designed to be memory-hard and promote decentralized mining."
-        },
-        "sigmaProtocols": {
-          "q": "What are Sigma protocols?",
-          "a": "Sigma protocols enable powerful cryptographic proofs for privacy and complex smart contracts without revealing sensitive information."
-        }
-      },
-      "gettingStarted": {
-        "getErg": {
-          "q": "How do I get ERG tokens?",
-          "a": "You can buy ERG on exchanges like KuCoin, Gate.io, or CoinEx, or earn them through mining or participating in the ecosystem."
-        },
-        "wallet": {
-          "q": "Which wallet should I use?",
-          "a": "Popular options include Nautilus (browser extension), official mobile wallets, or hardware wallets like Ledger for maximum security."
-        },
-        "startMining": {
-          "q": "How do I start mining ERG?",
-          "a": "You can mine ERG using GPU miners. Check our mining guide for pool recommendations and setup instructions."
-        }
-      },
-      "ecosystem": {
-        "dApps": {
-          "q": "What dApps are available on Ergo?",
-          "a": "Ergo has DeFi protocols like SigmaUSD, historical DEX references such as Spectrum, NFT platforms, and various tools. Explore the ecosystem page and verify each project's current status before using it."
-        },
-        "defi": {
-          "q": "What DeFi options are available?",
-          "a": "Ergo offers algorithmic stablecoins (SigmaUSD), decentralized exchanges, lending protocols, and yield farming opportunities."
-        },
-        "nfts": {
-          "q": "Does Ergo support NFTs?",
-          "a": "Yes! Ergo has a vibrant NFT ecosystem with marketplaces, creation tools, and unique features like royalty enforcement."
-        }
-      },
-      "community": {
-        "getHelp": {
-          "q": "Where can I get help?",
-          "a": "Join our Discord, Telegram, or visit the Ergo Forum. The community is welcoming and always ready to help newcomers."
-        },
-        "contribute": {
-          "q": "How can I contribute to Ergo?",
-          "a": "You can contribute through development, documentation, community support, content creation, or applying for ecosystem grants."
-        },
-        "stayUpdated": {
-          "q": "How do I stay updated with Ergo news?",
-          "a": "Follow @ergoplatformorg on Twitter, join our Discord/Telegram, subscribe to the newsletter, or check the official blog."
-        }
-      }
     }
   },
   "faqPage": {
@@ -112,10 +38,6 @@
       "wallets": "Wallets",
       "mining": "Mining"
     },
-    "levels": {
-      "beginner": "beginner",
-      "technical": "technical"
-    },
     "noResults": {
       "title": "No questions found",
       "subtitle": "Try a different search or category"
@@ -138,30 +60,7 @@
     "cta": {
       "title": "Stay updated",
       "description": "Get new FAQs, guides, and important network updates delivered to your inbox."
-    },
-    "seo": {
-      "title": "Ergo FAQ — Answers to 50+ Common Questions | Ergo",
-      "description": "50+ answered questions about Ergo blockchain. Wallets, mining, DeFi, privacy, eUTXO, ErgoScript — find what you need in seconds.",
-      "ogTitle": "Ergo FAQ — Answers to 50+ Common Questions",
-      "ogDescription": "50+ answered questions about Ergo blockchain. Wallets, mining, DeFi, privacy — find what you need in seconds.",
-      "twitterTitle": "Ergo FAQ — Answers to 50+ Common Questions",
-      "twitterDescription": "50+ answered questions about Ergo. Wallets, mining, DeFi, privacy — find answers in seconds."
-    },
-    "schema": {
-      "breadcrumbs": {
-        "faq": "FAQ"
-      }
     }
-  },
-  "learnFaq": {
-    "title": "Learn FAQ",
-    "description": "Frequently asked questions about learning Ergo",
-    "subtitle": "Common questions and detailed answers"
-  },
-  "startFaq": {
-    "title": "Getting Started FAQ",
-    "description": "Essential questions for newcomers to Ergo",
-    "subtitle": "Your first steps with Ergo blockchain"
   },
   "faqData": {
     "beginner-what-is-ergo": {
@@ -173,24 +72,24 @@
       "answer": "No, Ergo is a decentralized, open-source protocol. The Ergo Foundation is a non-profit community body that supports development but does not control the network."
     },
     "beginner-fair-launch": {
-      "question": "What does a ",
+      "question": "What does a \"fair launch\" mean?",
       "answer": "Ergo had no Initial Coin Offering (ICO) or pre-mined tokens for founders. This ensures a more equitable distribution, as everyone had an equal opportunity to acquire ERG through mining from day one."
     },
     "beginner-ergo-vs-btc-eth": {
       "question": "How is Ergo different from Bitcoin or Ethereum?",
-      "answer": "vs. Bitcoin: Ergo supports advanced smart contracts, not just currency. \\n vs. Ethereum: Ergo uses the eUTXO model for enhanced security and predictable fees, and remains Proof-of-Work."
+      "answer": "vs. Bitcoin: Ergo supports advanced smart contracts, not just currency.\nvs. Ethereum: Ergo uses the eUTXO model for enhanced security and predictable fees, and remains Proof-of-Work."
     },
     "beginner-eutxo": {
       "question": "What is eUTXO?",
-      "answer": "The Extended UTXO model attaches data and logic directly to "
+      "answer": "The Extended UTXO model attaches data and logic directly to \"boxes\" of money. This enhances smart contract security, fee predictability, and allows for better scalability compared to the account model."
     },
     "beginner-ergoscript": {
       "question": "What is ErgoScript?",
-      "answer": "ErgoScript is the powerful and secure programming language for writing smart contracts on Ergo. You do not need to know code to use Ergo; it"
+      "answer": "ErgoScript is the powerful and secure programming language for writing smart contracts on Ergo. You do not need to know code to use Ergo; it's a tool for developers."
     },
     "beginner-sigma-protocols": {
       "question": "What are Sigma Protocols?",
-      "answer": "These are advanced zero-knowledge proofs built into Ergo"
+      "answer": "These are advanced zero-knowledge proofs built into Ergo's core, enabling privacy features like ErgoMixer, complex multi-party contracts, and secure multi-signature schemes."
     },
     "beginner-erg-use": {
       "question": "What is the ERG coin used for?",
@@ -206,7 +105,7 @@
     },
     "beginner-dapps": {
       "question": "What kinds of dApps are on Ergo?",
-      "answer": "Ergo"
+      "answer": "Ergo's ecosystem includes DeFi projects (SigmaUSD and DuckPools, which is in testing), privacy tools (ErgoMixer), NFT marketplaces (SkyHarbor), cross-chain bridges (Rosen) and an emerging agent-economy stack (Accord Protocol, ChainCash — both testnet/prototype). ErgoDocs documents the history of ErgoDEX and Spectrum. The former ergodex.io domain now points to Crux Finance. Always verify current project status before committing funds."
     },
     "beginner-ergomixer": {
       "question": "What is ErgoMixer?",
@@ -217,12 +116,12 @@
       "answer": "Ergo is decentralized and community-driven. Protocol changes are discussed and formalized through Ergo Improvement Proposals (EIPs), with miners signaling support."
     },
     "beginner-contribute": {
-      "question": "How can I contribute if I",
+      "question": "How can I contribute if I'm not a developer?",
       "answer": "You can help with community support, content creation (articles, videos), translation, testing dApps, or simply spreading awareness about Ergo."
     },
     "tech-what-is-ergo": {
       "question": "What is Ergo?",
-      "answer": "Ergo is a programmable blockchain protocol engineered for the development of decentralized applications (dApps), with a pronounced emphasis on creating an efficient, secure, and accessible environment for implementing financial contracts. Launched in 2019, the platform distinctively merges the security advantages of Bitcoin"
+      "answer": "Ergo is a programmable blockchain protocol engineered for the development of decentralized applications (dApps), with a pronounced emphasis on creating an efficient, secure, and accessible environment for implementing financial contracts. Launched in 2019, the platform distinctively merges the security advantages of Bitcoin's Unspent Transaction Output (UTXO) model with sophisticated cryptographic features and a potent smart contract language known as ErgoScript."
     },
     "tech-ergo-vision": {
       "question": "What is the main goal or vision of Ergo?",
@@ -234,27 +133,27 @@
     },
     "tech-ergo-manifesto": {
       "question": "What is the Ergo Manifesto and its key ideas on privacy?",
-      "answer": "The Ergo Manifesto, authored by co-founder Alex Chepurnoy, articulates that financial privacy is a fundamental human right. Key ideas include: privacy as a tool for survival and protection against authoritarian control, defense against financial asset seizure, recognition that regulation stability isn"
+      "answer": "The Ergo Manifesto, authored by co-founder Alex Chepurnoy, articulates that financial privacy is a fundamental human right. Key ideas include: privacy as a tool for survival and protection against authoritarian control, defense against financial asset seizure, recognition that regulation stability isn't guaranteed, and advocacy for non-custodial, decentralized privacy mechanisms through tools like ErgoMixer and Sigma protocols."
     },
     "tech-why-named-ergo": {
-      "question": "Why is it named ",
-      "answer": "The name "
+      "question": "Why is it named \"Ergo\"?",
+      "answer": "The name \"Ergo\" has multifaceted meanings: In Latin, \"ergo\" means \"therefore\" or \"consequently,\" reflecting logical consistency and efficient operation. In Greek, \"ἔργον\" (ergon) means \"work,\" acknowledging the Proof-of-Work consensus mechanism. It also evokes ergonomics, emphasizing user-friendly design. The ticker ERG connects to \"erg,\" a unit of work/energy in physics."
     },
     "tech-ergo-launch": {
       "question": "When was Ergo launched? Was there an ICO?",
-      "answer": "Ergo\\"
+      "answer": "Ergo's mainnet launched on July 1st, 2019, with initial concepts starting in 2016. Significantly, Ergo had NO ICO, pre-mine, or private sales - it was a \"fair launch\" where ERG tokens were primarily obtainable through mining. The Ergo Foundation was allocated 4.43% of the total supply, released over the first 2.5 years for ecosystem development."
     },
     "tech-consensus-mechanism": {
       "question": "What consensus mechanism does Ergo use?",
-      "answer": "Ergo employs a Proof-of-Work (PoW) consensus mechanism using the Autolykos algorithm. PoW was chosen for its "
+      "answer": "Ergo employs a Proof-of-Work (PoW) consensus mechanism using the Autolykos algorithm. PoW was chosen for its \"truly fair start\" for token distribution, \"highest degree of decentralisation,\" being \"widely studied\" and well-understood, providing \"very high-security guarantees,\" and being \"friendly to light clients.\""
     },
     "tech-autolykos-algorithm": {
       "question": "What is Autolykos and how is it different?",
-      "answer": "Autolykos is Ergo"
+      "answer": "Autolykos is Ergo's bespoke PoW algorithm. Version 1 was \"pool-resistant\" with non-outsourceable puzzles. Version 2 (current) allows mining pools but maintains ASIC resistance and GPU-friendliness. It's memory-hard (initially ~2GB, growing over time), energy-efficient compared to SHA-256, and based on the k-sum problem. It requires GPUs with at least 8GB VRAM."
     },
     "tech-eutxo-model": {
-      "question": "What is the eUTXO model and how does it differ from Bitcoin",
-      "answer": "The Extended UTXO (eUTXO) model builds on Bitcoin\\"
+      "question": "What is the eUTXO model and how does it differ from Bitcoin's UTXO or Ethereum's account model?",
+      "answer": "The Extended UTXO (eUTXO) model builds on Bitcoin's UTXO system but adds rich data and logic capabilities. Unlike Bitcoin's limited scripts or Ethereum's mutable account balances, eUTXO uses \"boxes\" that can contain values, complex scripts, and arbitrary data in \"registers.\" This enables sophisticated smart contracts while maintaining UTXO benefits like parallel processing and predictable costs."
     },
     "tech-eutxo-advantages": {
       "question": "What are the advantages of eUTXO for Ergo?",
@@ -262,27 +161,27 @@
     },
     "tech-smart-contracts-ergo": {
       "question": "What are smart contracts on Ergo?",
-      "answer": "Smart contracts on Ergo are self-executing code that automatically enforce predefined terms. Every "
+      "answer": "Smart contracts on Ergo are self-executing code that automatically enforce predefined terms. Every \"coin\" (UTXO/box) is protected by an ErgoScript program specifying spending conditions. This \"contractual money\" paradigm means logic is tied directly to digital assets, enabling complex financial instruments like asset-backed tokens, derivatives, escrow services, and decentralized microcredit."
     },
     "tech-ergoscript-features": {
       "question": "What is ErgoScript and what are its key features?",
-      "answer": "ErgoScript is Ergo"
+      "answer": "ErgoScript is Ergo's smart contract language based on Scala. Key features: Security and Expressiveness for complex financial contracts, Safety by Design (intentionally not Turing-complete by default to prevent vulnerabilities), deep integration with Sigma Protocols for zero-knowledge proofs, Contextual Awareness (access to transaction and block data), and Functional Programming paradigm for more verifiable code."
     },
     "tech-ergoscript-vs-solidity": {
       "question": "How does ErgoScript compare to Solidity?",
       "answer": "ErgoScript (Ergo/eUTXO) vs Solidity (Ethereum/Account): ErgoScript emphasizes security and expressiveness with built-in cryptographic primitives, while Solidity focuses on ease of use. ErgoScript is Scala-based and functional, Solidity is JavaScript-like. ErgoScript offers more predictable costs and native privacy features, while Solidity has a larger ecosystem and more development tools currently available."
     },
     "tech-boxes-ergoscript": {
-      "question": "What are ",
-      "answer": "Boxes are Ergo"
+      "question": "What are \"boxes\" in ErgoScript?",
+      "answer": "Boxes are Ergo's enhanced UTXOs. Each box holds: a value (ERG or tokens), a guarding script (spending conditions), and data registers (R0-R9) for arbitrary data storage. This allows boxes to carry state and participate in complex dApp logic. Smart contracts read data from input boxes and create new output boxes with updated data, forming the basis of state transitions."
     },
     "tech-sigma-protocols": {
       "question": "What are Sigma Protocols and how do they enhance privacy?",
-      "answer": "Sigma Protocols are efficient, composable zero-knowledge proofs that allow proving knowledge of secrets without revealing them. They enable: multi-signature wallets, ring signatures (for anonymity), threshold signatures, atomic swaps, and power ErgoMixer. They"
+      "answer": "Sigma Protocols are efficient, composable zero-knowledge proofs that allow proving knowledge of secrets without revealing them. They enable: multi-signature wallets, ring signatures (for anonymity), threshold signatures, atomic swaps, and power ErgoMixer. They're deeply integrated into ErgoScript, making powerful cryptographic tools directly accessible to developers."
     },
     "tech-zero-knowledge-proofs": {
       "question": "Does Ergo offer Zero-Knowledge Proofs?",
-      "answer": "Yes, Ergo provides robust support for discrete log-based zero-knowledge proofs through Sigma Protocols. These are actively used for privacy-preserving features, complex authentication schemes, and applications like ErgoMixer. ErgoScript is described as being "
+      "answer": "Yes, Ergo provides robust support for discrete log-based zero-knowledge proofs through Sigma Protocols. These are actively used for privacy-preserving features, complex authentication schemes, and applications like ErgoMixer. ErgoScript is described as being \"based on Σ-protocols,\" meaning ZKP capabilities are woven into the fabric of smart contract execution."
     },
     "tech-ergomixer": {
       "question": "What is ErgoMixer and how does it work?",
@@ -293,8 +192,8 @@
       "answer": "Privacy on Ergo is optional, not mandatory. This allows flexibility for diverse use cases - some applications need transparency (like charities), while others require privacy. Optional privacy enables rich smart contract functionality, broader adoption, regulatory navigation, and user autonomy. Users can choose privacy tools like ErgoMixer when needed."
     },
     "tech-storage-rent": {
-      "question": "What is ",
-      "answer": "Storage rent is a fee levied on UTXOs inactive for 4+ years (approximately 0.14 ERG per typical box every 4 years). It exists to: prevent blockchain bloat by recycling "
+      "question": "What is \"storage rent\" and why does it exist?",
+      "answer": "Storage rent is a fee levied on UTXOs inactive for 4+ years (approximately 0.14 ERG per typical box every 4 years). It exists to: prevent blockchain bloat by recycling \"dust\" and lost coins, provide long-term miner compensation beyond block rewards, and maintain network efficiency. Users can avoid it by simply moving funds before the 4-year period, resetting the timer."
     },
     "tech-long-term-survivability": {
       "question": "How does Ergo aim for long-term survivability and self-amendability?",
@@ -305,28 +204,28 @@
       "answer": "Non-Interactive Proofs of Proof-of-Work (NIPoPoWs) allow efficient verification of blockchain events without downloading the full chain. Ergo uses them for: ultra-light clients (mobile wallets), trustless cross-chain bridges, and efficient sidechains. They enable logarithmic-size proofs instead of linear, making verification much faster and lighter."
     },
     "tech-tokenomics": {
-      "question": "What is Ergo",
-      "answer": "ERG has a fixed supply cap of ~97.7 million coins. Emission started at 75 ERG/block, decreasing over time. No ICO or pre-mine occurred. The Ergo Foundation receives 4.43% of total supply over the emission period. Storage rent provides sustainable long-term miner rewards after emission ends."
+      "question": "What is Ergo's tokenomics?",
+      "answer": "ERG has a fixed supply cap of ~97.7 million coins. Emission started at 75 ERG/block, decreasing over time. No ICO or pre-mine occurred. The Ergo Foundation received 4.43% of the total supply over the first 2.5 years. Storage rent provides sustainable long-term miner rewards after emission ends."
     },
     "tech-sigmausd": {
       "question": "What is SigmaUSD?",
-      "answer": "SigmaUSD is Ergo"
+      "answer": "SigmaUSD is Ergo's algorithmic stablecoin pegged to USD. It uses the AgeUSD protocol with ERG as collateral. SigmaRSV tokens absorb volatility. The system maintains over-collateralization without relying on external oracles for liquidations, making it more decentralized than many alternatives."
     },
     "tech-oracle-pools": {
       "question": "What are Oracle Pools?",
-      "answer": "Oracle Pools are Ergo"
+      "answer": "Oracle Pools are Ergo's decentralized oracle solution. Multiple data providers post data on-chain, and the system aggregates them to produce reliable price feeds. They're consumed by DeFi protocols on Ergo such as SigmaUSD. The design minimizes single points of failure and manipulation risks."
     },
     "tech-spectrum-dex": {
-      "question": "What is Spectrum DEX?",
-      "answer": "Spectrum (formerly ErgoDEX) is a historical decentralized exchange reference on Ergo using AMM pools. The team published a sunset notice and froze contracts in February 2024, so treat it as a design/reference example rather than an active venue for new swaps or liquidity. Ergo's eUTXO model still provides useful DEX design properties such as atomic settlement and reduced common MEV patterns."
+      "question": "What was Spectrum Finance?",
+      "answer": "Spectrum Finance (formerly ErgoDEX) was an eUTXO AMM and order-book DEX on Ergo and Cardano. ErgoDocs describes remaining infrastructure and reports limited evidence of ongoing development. The former ergodex.io domain now points to Crux Finance. The protocol design remains useful as a study of eUTXO AMM mechanics. For active DEX usage on Ergo today, check the ecosystem registry for current operational status before committing funds."
     },
     "tech-rosen-bridge": {
       "question": "What is Rosen Bridge?",
-      "answer": "Rosen Bridge is a trustless cross-chain bridge connecting Ergo to other blockchains (Cardano, Bitcoin, Ethereum). It uses a federated model with watchers and guards to ensure security. NIPoPoWs enable efficient verification of cross-chain transactions."
+      "answer": "Rosen Bridge connects Ergo with other blockchains such as Cardano, Bitcoin and Ethereum. Watchers report transfers, and a federated group of guards confirms them with multisignatures. The bridge is safe while the majority of its guards is honest."
     },
     "tech-mining-requirements": {
       "question": "What hardware do I need to mine Ergo?",
-      "answer": "Ergo mining requires a GPU with at least 4GB VRAM (6GB+ recommended). Popular choices include NVIDIA RTX 3060 Ti, RTX 3070, or AMD RX 6600 XT. The Autolykos algorithm is memory-hard and ASIC-resistant, keeping mining accessible to regular GPU owners."
+      "answer": "Ergo mining requires a GPU with at least 8GB VRAM (10GB+ recommended, because the dataset grows with block height). Popular choices include NVIDIA RTX 3060 Ti, RTX 3070, or AMD RX 6600 XT. The Autolykos algorithm is memory-hard and ASIC-resistant, keeping mining accessible to regular GPU owners."
     },
     "tech-mining-pools": {
       "question": "Which mining pools support Ergo?",

@@ -2,8 +2,6 @@
   "faq": {
     "title": "常見問題",
     "subtitle": "找到關於 Ergo 區塊鏈、技術和生態系統常見問題的答案。",
-    "searchPlaceholder": "搜尋問題...",
-    "noResults": "找不到符合您搜尋的問題。",
     "categories": {
       "all": "所有問題",
       "basics": "基礎知識",
@@ -11,78 +9,6 @@
       "gettingStarted": "入門指南",
       "ecosystem": "生態系統",
       "community": "社群"
-    },
-    "questions": {
-      "basics": {
-        "whatIsErgo": {
-          "q": "什麼是 Ergo？",
-          "a": "Ergo 是新一代智能合約平台，透過去中心化、抗審查且安全的金融合約，優先考慮經濟自由。"
-        },
-        "howDifferent": {
-          "q": "Ergo 與其他區塊鏈有何不同？",
-          "a": "Ergo 將經過驗證的密碼學功能與 eUTXO 模型、儲存租金和 Sigma 協議等創新方法相結合，提供增強的安全性和可持續性。"
-        },
-        "ergToken": {
-          "q": "什麼是 ERG 代幣？",
-          "a": "ERG 是 Ergo 的原生加密貨幣，用於交易費用、智能合約執行和儲存租金。其固定供應上限為 9770 萬枚代幣。"
-        }
-      },
-      "technologyFaq": {
-        "eUTXO": {
-          "q": "什麼是 eUTXO 模型？",
-          "a": "擴展 UTXO（eUTXO）將比特幣的 UTXO 安全性與以太坊的智能合約表現力相結合，實現更可預測且安全的 dApp。"
-        },
-        "autolykos": {
-          "q": "什麼是 Autolykos 共識？",
-          "a": "Autolykos v2 是 Ergo 的抗 ASIC 工作量證明演算法，設計為記憶體硬性，以促進去中心化挖礦。"
-        },
-        "sigmaProtocols": {
-          "q": "什麼是 Sigma 協議？",
-          "a": "Sigma 協議能夠在不透露敏感資訊的情況下，為隱私和複雜智能合約提供強大的密碼學證明。"
-        }
-      },
-      "gettingStarted": {
-        "getErg": {
-          "q": "如何獲取 ERG 代幣？",
-          "a": "您可以在 KuCoin、Gate.io 或 CoinEx 等交易所購買 ERG，或透過挖礦或參與生態系統獲得。"
-        },
-        "wallet": {
-          "q": "我應該使用哪個錢包？",
-          "a": "常用選擇包括 Nautilus（瀏覽器擴充功能）、官方行動錢包，或 Ledger 等硬體錢包以獲得最高安全性。"
-        },
-        "startMining": {
-          "q": "如何開始挖掘 ERG？",
-          "a": "您可以使用 GPU 礦機挖掘 ERG。查看我們的挖礦指南，獲取礦池推薦和設置說明。"
-        }
-      },
-      "ecosystem": {
-        "dApps": {
-          "q": "Ergo 上有哪些 dApp？",
-          "a": "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Always verify each project current operational status before using real funds."
-        },
-        "defi": {
-          "q": "有哪些 DeFi 選項？",
-          "a": "Ergo 提供算法穩定幣（SigmaUSD）、去中心化交易所、借貸協議和收益農耕機會。"
-        },
-        "nfts": {
-          "q": "Ergo 支援 NFT 嗎？",
-          "a": "支援！Ergo 擁有充滿活力的 NFT 生態系統，包括市場、創作工具和版稅執行等獨特功能。"
-        }
-      },
-      "community": {
-        "getHelp": {
-          "q": "在哪裡可以獲得幫助？",
-          "a": "加入我們的 Discord、Telegram 或訪問 Ergo 論壇。社群非常友好，隨時準備幫助新手。"
-        },
-        "contribute": {
-          "q": "如何為 Ergo 做出貢獻？",
-          "a": "您可以透過開發、文件編寫、社群支援、內容創作或申請生態系統資助來做出貢獻。"
-        },
-        "stayUpdated": {
-          "q": "如何保持對 Ergo 新聞的關注？",
-          "a": "在 Twitter 上追蹤 @ergoplatformorg，加入我們的 Discord/Telegram，訂閱電子報，或查看官方部落格。"
-        }
-      }
     }
   },
   "faqPage": {
@@ -112,10 +38,6 @@
       "wallets": "錢包",
       "mining": "挖礦"
     },
-    "levels": {
-      "beginner": "初學者",
-      "technical": "技術"
-    },
     "noResults": {
       "title": "找不到問題",
       "subtitle": "請嘗試不同的搜尋或類別"
@@ -138,30 +60,7 @@
     "cta": {
       "title": "保持更新",
       "description": "將新的常見問題、指南和重要的網路更新直接發送到您的收件匣。"
-    },
-    "seo": {
-      "title": "Ergo 常見問題 — 50+ 常見問題解答 | Ergo",
-      "description": "50+ 個關於 Ergo 區塊鏈的已回答問題。錢包、挖礦、DeFi、隱私、eUTXO、ErgoScript——幾秒鐘內找到您需要的內容。",
-      "ogTitle": "Ergo 常見問題 — 50+ 常見問題解答",
-      "ogDescription": "50+ 個關於 Ergo 區塊鏈的已回答問題。錢包、挖礦、DeFi、隱私——幾秒鐘內找到您需要的內容。",
-      "twitterTitle": "Ergo 常見問題 — 50+ 常見問題解答",
-      "twitterDescription": "50+ 個關於 Ergo 的問題。錢包、挖礦、DeFi、隱私——幾秒鐘內找到答案。"
-    },
-    "schema": {
-      "breadcrumbs": {
-        "faq": "常見問題"
-      }
     }
-  },
-  "learnFaq": {
-    "title": "學習常見問題",
-    "description": "關於學習 Ergo 的常見問題",
-    "subtitle": "常見問題和詳細答案"
-  },
-  "startFaq": {
-    "title": "入門常見問題",
-    "description": "Ergo 新手的重要問題",
-    "subtitle": "您在 Ergo 區塊鏈上的第一步"
   },
   "faqData": {
     "beginner-what-is-ergo": {
@@ -206,7 +105,7 @@
     },
     "beginner-dapps": {
       "question": "Ergo 上有哪些類型的 dApp？",
-      "answer": "Ergo 擁有多種 dApp，包括 Spectrum Finance（DEX）、SigmaUSD（穩定幣）、ErgoMixer（隱私工具）、NFT 市場以及遊戲應用。"
+      "answer": "Ergo 生態包括 DeFi 項目（SigmaUSD 和仍在測試的 DuckPools）、隱私工具（ErgoMixer）、NFT 市場（SkyHarbor）、跨鏈橋（Rosen），以及正在形成的代理經濟技術堆疊（Accord Protocol 和 ChainCash，均為測試網原型）。ErgoDocs 記錄了 ErgoDEX 和 Spectrum 的歷史。原網域 ergodex.io 現在指向 Crux Finance。投入資金之前，請務必查證項目的最新狀態。"
     },
     "beginner-ergomixer": {
       "question": "什麼是 ErgoMixer？",
@@ -242,7 +141,7 @@
     },
     "tech-ergo-launch": {
       "question": "Ergo 是何時啟動的？有 ICO 嗎？",
-      "answer": "Ergo 於 2019 年 7 月 1 日啟動，沒有 ICO 或預挖。這確保了公平發行，礦工從第一天起就有機會獲得 ERG。"
+      "answer": "Ergo 主網於 2019 年 7 月 1 日啟動，最初的構想可追溯到 2016 年。Ergo 沒有 ICO、預挖或私募：這是一次「公平發行」，ERG 主要透過挖礦獲得。Ergo Foundation 獲得總供應量的 4.43%，在最初 2.5 年內撥付，用於發展生態系。"
     },
     "tech-consensus-mechanism": {
       "question": "Ergo 使用什麼共識機制？",
@@ -306,7 +205,7 @@
     },
     "tech-tokenomics": {
       "question": "Ergo 的代幣經濟學是什麼？",
-      "answer": "ERG 的固定供應上限約為 9770 萬枚。發行從每塊 75 ERG 開始，隨時間遞減。沒有 ICO 或預挖。Ergo 基金會在發行期間獲得總供應量的 4.43%。發行結束後，儲存租金為礦工提供可持續的長期獎勵。"
+      "answer": "ERG 的固定供應上限約為 9770 萬枚。發行從每塊 75 ERG 開始，隨時間遞減。沒有 ICO 或預挖。Ergo Foundation 在最初 2.5 年獲得總供應量的 4.43%。發行結束後，儲存租金為礦工提供可持續的長期獎勵。"
     },
     "tech-sigmausd": {
       "question": "什麼是 SigmaUSD？",
@@ -317,16 +216,16 @@
       "answer": "Oracle 池是 Ergo 的去中心化資料饋送系統，為智能合約提供鏈外資料（如價格）。多個獨立的 Oracle 運算子提交資料，共識機制過濾異常值並發布聚合結果。它們是協議原生的，任何合約都可以使用，無需特殊許可。"
     },
     "tech-spectrum-dex": {
-      "question": "什麼是 Spectrum DEX？",
-      "answer": "Spectrum (formerly ErgoDEX) is a historical decentralized exchange reference on Ergo using AMM pools. The team published a sunset notice and froze contracts in February 2024, so treat it as a design/reference example rather than an active venue for new swaps or liquidity. Ergo eUTXO still provides useful DEX design properties such as atomic settlement and reduced common MEV patterns."
+      "question": "Spectrum Finance 曾是什麼？",
+      "answer": "Spectrum Finance（前身為 ErgoDEX）是在 Ergo 和 Cardano 上運行的 eUTXO DEX，提供 AMM 和訂單簿。ErgoDocs 介紹了仍然存在的基礎設施，並指出持續開發的跡象有限。原網域 ergodex.io 現在指向 Crux Finance。該協議的設計仍可用於學習 eUTXO 上的 AMM 機制。如需在 Ergo 上使用仍在營運的 DEX，請先在生態目錄中查證其目前狀態，再投入資金。"
     },
     "tech-rosen-bridge": {
       "question": "什麼是 Rosen Bridge？",
-      "answer": "Rosen Bridge 是連接 Ergo 和其他區塊鏈（Cardano、Bitcoin、Ethereum）的無需信任的跨鏈橋。它使用帶有觀察者和守衛的聯合模型來確保安全。NIPoPoWs 實現跨鏈交易的高效驗證。"
+      "answer": "Rosen Bridge 把 Ergo 與 Cardano、Bitcoin、Ethereum 等區塊鏈連接起來。觀察者回報轉帳，由一個聯盟式的守衛小組以多重簽名確認。只要多數守衛保持誠實，跨鏈橋就是安全的。"
     },
     "tech-mining-requirements": {
       "question": "挖掘 Ergo 需要什麼硬體？",
-      "answer": "Ergo 挖礦需要至少 4GB VRAM（推薦 6GB+）的 GPU。熱門選擇包括 NVIDIA RTX 3060 Ti、RTX 3070 或 AMD RX 6600 XT。Autolykos 演算法是記憶體硬性且抗 ASIC，使普通 GPU 礦工能夠繼續參與。"
+      "answer": "挖 Ergo 需要至少 8GB VRAM 的 GPU（建議 10GB 以上，因為資料集會隨區塊高度增長）。常見的選擇有 NVIDIA RTX 3060 Ti、RTX 3070 或 AMD RX 6600 XT。Autolykos 演算法需要大量記憶體且抗 ASIC，讓一般 GPU 使用者也能參與挖礦。"
     },
     "tech-mining-pools": {
       "question": "哪些礦池支持 Ergo？",

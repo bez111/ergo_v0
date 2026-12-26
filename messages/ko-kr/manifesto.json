@@ -1,44 +1,4 @@
 {
-  "manifesto": {
-    "title": "선언문",
-    "content": {
-      "paragraph1": "감시와 통제가 증가하는 세상에서, 우리는 금융 자유와 프라이버시를 위해 싸웁니다.",
-      "paragraph2": "Ergo는 원래 암호화폐 혁명을 이끈 핵심 원칙인 일반인에게 권한을 부여하는 개방적이고 무허가적이며 안전한 시스템 위에 구축되었습니다.",
-      "paragraph3": "우리는 권력의 중앙화를 거부합니다. 감시 국가를 거부합니다. 금융 시스템의 기업 포획을 거부합니다.",
-      "paragraph4": "Ergo는 계약적 화폐를 통해 금융 거래를 보호하는 도구를 제공합니다 — 프로그래밍 가능하고, 사적이며, 막을 수 없는.",
-      "conclusion": "이것은 단순한 기술이 아닙니다. 이것은 저항입니다."
-    }
-  },
-  "corePillars": {
-    "title": "핵심 기둥",
-    "subtitle": "Ergo는 검증된 원칙과 최첨단 암호화를 결합합니다",
-    "pillars": {
-      "security": {
-        "title": "보안 (POW)",
-        "description": "ASIC 저항 Autolykos v2 PoW는 강력한 탈중앙화, 공정한 채굴 및 모든 사람을 위한 장기 보안을 보장합니다."
-      },
-      "programmability": {
-        "title": "프로그래밍 가능성 (eUTXO + ERGOSCRIPT)",
-        "description": "ErgoScript와 고급 eUTXO 모델로 구동되는 공식적으로 검증 가능하고 표현력 있으며 안전한 컨트랙트."
-      },
-      "sustainability": {
-        "title": "지속 가능성 (스토리지 렌트)",
-        "description": "스토리지 렌트와 예측 가능한 비용으로 장기적인 네트워크 건강을 유지하고 블록체인 비대화를 방지합니다."
-      },
-      "privacy": {
-        "title": "프라이버시",
-        "description": "Sigma 프로토콜을 사용한 프로토콜 수준의 프라이버시 — 기밀 dApp 및 거래를 가능하게 합니다."
-      },
-      "oraclePools": {
-        "title": "오라클 풀",
-        "description": "최초의 진정으로 탈중앙화된 오라클 풀 — 내장된 인센티브를 갖춘 신뢰할 수 있고 무허가적인 오프체인 데이터 접근."
-      },
-      "devFriendly": {
-        "title": "개발자 친화적",
-        "description": "세계적 수준의 문서, 개방형 도구 및 활발하고 협력적인 커뮤니티가 Ergo에서 구축하는 것을 쉽고 혁신적으로 만듭니다."
-      }
-    }
-  },
   "whyErgo": {
     "title": "왜 ERGO인가?",
     "subtitle": "에이전트가 신원, 사전 자금, 허가 없이 거래할 수 있도록 설계된 체인",
@@ -56,7 +16,7 @@
       "sustainable": {
         "title": "가스 부트스트랩 제로",
         "subtitle": "Babel Fees",
-        "description": "에이전트는 ERG뿐만 아니라 모든 토큰으로 수수료를 지불할 수 있습니다. 시작하고 노트를 전달하면 즉시 거래가 가능합니다. 사전 자금 조달된 지갑이 필요 없습니다."
+        "description": "에이전트는 항상 ERG를 미리 준비하는 대신, 지원되는 토큰을 ERG로 바꿔 수수료를 낼 수 있습니다. 에이전트를 시작하고 Note를 건네면 첫 단계가 간단해집니다."
       }
     },
     "additionalFeatures": {
@@ -78,6 +38,22 @@
     },
     "titleStart": "왜",
     "titleHighlight": "Ergo",
-    "titleEnd": "?"
+    "titleEnd": "?",
+    "thesis": "같은 생각을 넓힌 것입니다. Ergo를 DeFi, 프라이버시, 건전한 화폐를 위한 PoW/eUTXO 체인으로 만드는 특성은 자율 작업을 위한 믿을 만한 기반이 되기도 합니다. 예측 가능한 비용, 스크립트 수준의 조건, 네이티브 토큰, 중립적인 정산이 그것입니다.",
+    "soundMoney": "건전한 화폐",
+    "sources": {
+      "eutxo": "eUTXO 문서",
+      "whitepaper": "Ergo 백서",
+      "architecture": "아키텍처",
+      "accord": "Accord Protocol 저장소",
+      "babel": "Babel Fees 소개",
+      "pattern": "패턴 참고 자료",
+      "node": "Ergo 노드 소스 코드",
+      "security": "감사 및 공개 자료"
+    },
+    "caveats": {
+      "prototypes": "참조 구현(ChainCash, Accord SDK)은 오픈소스 시제품이며 아직 감사를 받지 않았습니다.",
+      "thirdParty": "제3자 dApp, 브리지, 지갑에는 자체 통제 기능이 있을 수 있으니 프로젝트마다 확인하세요."
+    }
   }
 }

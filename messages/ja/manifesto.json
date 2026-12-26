@@ -1,44 +1,4 @@
 {
-  "manifesto": {
-    "title": "マニフェスト",
-    "content": {
-      "paragraph1": "監視と管理が強まる世界において、私たちは金融の自由とプライバシーを守り抜く。",
-      "paragraph2": "Ergoは、元の暗号革命を牽引したコア原則——オープンで許可不要、安全なシステムが普通の人々を力づける——の上に構築されている。",
-      "paragraph3": "私たちは権力の中央集権化を拒否する。監視国家を拒否する。金融システムの企業支配を拒否する。",
-      "paragraph4": "Ergoは、人々が金融のやり取りを保護するためのツールを提供する——プログラマブルで、プライベートで、止められない契約通貨として。",
-      "conclusion": "これは単なるテクノロジーではない。これは抵抗だ。"
-    }
-  },
-  "corePillars": {
-    "title": "コアピラー",
-    "subtitle": "Ergoは実証済みの原則と最先端の暗号技術を組み合わせる",
-    "pillars": {
-      "security": {
-        "title": "セキュリティ（PoW）",
-        "description": "ASIC耐性のAutolykos v2 PoWが強固な分散化、公平なマイニング、そして全員のための長期的なセキュリティを保証する。"
-      },
-      "programmability": {
-        "title": "プログラマビリティ（eUTXO + ErgoScript）",
-        "description": "形式検証可能で表現力豊か、かつ安全なコントラクト——ErgoScriptと高度なeUTXOモデルによって実現。"
-      },
-      "sustainability": {
-        "title": "持続可能性（ストレージレント）",
-        "description": "ストレージレントと予測可能なコストがネットワークの長期的な健全性を維持し、ブロックチェーンの肥大化を防ぐ。"
-      },
-      "privacy": {
-        "title": "プライバシー",
-        "description": "Sigma protocolsを使ったプロトコルレベルのプライバシー——機密dAppsとトランザクションを実現する。"
-      },
-      "oraclePools": {
-        "title": "オラクルプール",
-        "description": "初の真に分散化されたオラクルプール——内蔵インセンティブを持つ信頼性の高い、許可不要のオフチェーンデータアクセス。"
-      },
-      "devFriendly": {
-        "title": "開発者フレンドリー",
-        "description": "世界クラスのドキュメント、オープンなツール、そして活気あるコラボレーティブなコミュニティがErgo上でのビルドを容易かつ革新的にする。"
-      }
-    }
-  },
   "whyErgo": {
     "title": "なぜErgoか?",
     "subtitle": "エージェントがアイデンティティ、事前資金、許可なしにトランザクションを行えるよう設計されたチェーン",
@@ -56,7 +16,7 @@
       "sustainable": {
         "title": "ゼロ・ガス・ブートストラップ",
         "subtitle": "Babel Fees",
-        "description": "エージェントはERGだけでなく、任意のトークンで手数料を支払える。起動してノートを渡せば、即座にトランザクションが可能。事前資金ウォレットは不要。"
+        "description": "エージェントは、常にERGを用意しておく代わりに、対応するトークンをERGに交換して手数料を支払えます。起動してNoteを渡せば、最初の一歩が軽くなります。"
       }
     },
     "additionalFeatures": {
@@ -78,6 +38,22 @@
     },
     "titleStart": "なぜ",
     "titleHighlight": "Ergo",
-    "titleEnd": "？"
+    "titleEnd": "？",
+    "thesis": "これは同じ考えの延長です。ErgoをDeFi、プライバシー、健全なお金のためのPoW/eUTXOチェーンにしている性質は、自律的な仕事の確かな土台にもなります。予測できるコスト、スクリプトによる条件、ネイティブトークン、中立な決済です。",
+    "soundMoney": "健全なお金",
+    "sources": {
+      "eutxo": "eUTXOのドキュメント",
+      "whitepaper": "Ergoホワイトペーパー",
+      "architecture": "アーキテクチャ",
+      "accord": "Accord Protocolのリポジトリ",
+      "babel": "Babel Feesについて",
+      "pattern": "パターンの解説",
+      "node": "Ergoノードのソースコード",
+      "security": "監査と開示"
+    },
+    "caveats": {
+      "prototypes": "参照実装（ChainCash、Accord SDK）はオープンソースの試作品で、まだ監査を受けていません。",
+      "thirdParty": "第三者のdApp、ブリッジ、ウォレットには独自の管理機能がある場合があります。プロジェクトごとに確認してください。"
+    }
   }
 }

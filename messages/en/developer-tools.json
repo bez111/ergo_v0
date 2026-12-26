@@ -101,7 +101,7 @@
       "toolResponse": "tool response",
       "copied": "Copied",
       "copy": "Copy",
-      "developerServicesErgo": "Developer Services | Ergo",
+      "developerServicesErgo": "Developer Services",
       "aLiveDeveloperWorkbenchForErgoTestnetFaucet": "A live developer workbench for Ergo: testnet faucet surface, address inspector, box and transaction lookup, Sage receipt verification, Blake2b hashing, MCP status, and machine-readable service index.",
       "ergoDeveloperServices": "Ergo Developer Services",
       "fastHelpersForBuildersFaucetInspectorsReceiptVerifier": "Fast helpers for builders: faucet, inspectors, receipt verifier, hashing, MCP, and live service status.",
@@ -552,7 +552,7 @@
       }
     },
     "ergoConnect": {
-      "ergoConnectWalletBoundaryErgo": "ErgoConnect Wallet Boundary | Ergo",
+      "ergoConnectWalletBoundaryErgo": "ErgoConnect Wallet Boundary",
       "aTrustConnectStyleCAIPNativeWalletBoundarySpec": "A TrustConnect-style, CAIP-native wallet boundary spec for Ergo autonomous-work flows: wallet connection, ErgoAuth proof, ErgoPay handoff, policy checks, reduced transactions, receipts, and audit-gated mainnet posture.",
       "ergoConnectWalletBoundary": "ErgoConnect Wallet Boundary",
       "connectWalletsDelegateSafelySignOnlyPolicyApproved": "Connect wallets, delegate safely, sign only policy-approved intents, and attach each agent action to a verifiable receipt.",
@@ -694,7 +694,7 @@
       "specStatus": "Spec bootstrap testnet"
     },
     "registry": {
-      "agentServiceRegistryErgo": "Agent Service Registry | Ergo",
+      "agentServiceRegistryErgo": "Agent Service Registry",
       "bootstrapRegistryForErgoAutonomousWorkServicesCapabilities": "Bootstrap registry for Ergo autonomous-work services: capabilities, pricing, accepted Notes, predicate requirements, receipt schemas, MCP/OpenAPI endpoints, evidence, and mainnet boundaries.",
       "ergoAgentServiceRegistry": "Ergo Agent Service Registry",
       "machineReadableServiceRegistryForTheErgoAgent": "Machine-readable service registry for the Ergo Agent Economy testnet proof surface.",
@@ -811,7 +811,7 @@
       "quickstart": "Quickstart"
     },
     "payments": {
-      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Autonomous Work Clearing & Agent Payment Architecture | Ergo",
+      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Autonomous Work Clearing & Agent Payment Architecture",
       "technicalReferenceForAutonomousWorkClearingAndAgent": "Technical reference for autonomous work clearing and agent payments on Ergo: Reserve, Note, Tracker, Acceptance Predicate, Fleet SDK examples, receipts, and audit-gated settlement boundaries.",
       "autonomousWorkClearingAgentPaymentsOnErgo": "Autonomous Work Clearing & Agent Payments on Ergo",
       "reserveNoteTrackerPredicateFourPrimitivesForBuilding": "Reserve · Note · Tracker · Predicate — four primitives for building verifiable agent-to-agent settlement receipts. With Fleet SDK examples.",
@@ -887,7 +887,7 @@
       "ergoAgentEconomyProofExplorer": "Ergo Agent Economy Proof Explorer",
       "machineReadableProofExplorerForErgoTestnetAgent": "Machine-readable proof explorer for Ergo testnet agent economy receipts, conformance evidence, MCP health, widget package state, and audit gate status.",
       "publicAPIProbesAndReceiptBundleInspection": "public API probes and receipt bundle inspection",
-      "agentEconomyProofExplorerErgo": "Agent Economy Proof Explorer | Ergo",
+      "agentEconomyProofExplorerErgo": "Agent Economy Proof Explorer",
       "aPublicProofExplorerForErgoSTestnet": "A public proof explorer for Ergo's testnet agent economy: Sage receipt bundles, Accord conformance evidence, MCP health, Sage widget, and the audit-gated mainnet path.",
       "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Inspect the live proof surface: testnet payments, historical Accord evidence, MCP, widget package, and mainnet gate state.",
       "ergoAgentEconomyProofExplorerText": "Ergo Agent Economy proof explorer",

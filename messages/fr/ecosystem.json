@@ -4,9 +4,7 @@
     "subtitle": "Découvrez l'écosystème Ergo",
     "description": "Explorez l'écosystème Ergo en pleine croissance",
     "sections": {
-      "dapps": "Applications décentralisées",
-      "tools": "Outils pour développeurs",
-      "services": "Services et infrastructure"
+      "tools": "Outils pour développeurs"
     },
     "grants": {
       "hero": {
@@ -14,9 +12,7 @@
         "description": "Financement pour les développeurs, chercheurs et innovateurs qui construisent l'avenir de la finance décentralisée sur Ergo"
       },
       "subscribe": {
-        "placeholder": "Entrez votre e-mail pour les mises à jour",
-        "button": "M'avertir",
-        "success": "Merci ! Nous vous informerons lors du lancement du programme de subventions."
+        "button": "M'avertir"
       },
       "features": {
         "title": "À quoi s'attendre",
@@ -25,23 +21,19 @@
         "items": [
           {
             "title": "Soutien aux développeurs",
-            "description": "Financement pour des dApps innovantes, des outils et des projets d'infrastructure",
-            "icon": "Zap"
+            "description": "Financement pour des dApps innovantes, des outils et des projets d'infrastructure"
           },
           {
             "title": "Financement de la recherche",
-            "description": "Soutien à la recherche académique et aux améliorations du protocole",
-            "icon": "Target"
+            "description": "Soutien à la recherche académique et aux améliorations du protocole"
           },
           {
             "title": "Projets communautaires",
-            "description": "Subventions pour les initiatives communautaires et le contenu éducatif",
-            "icon": "Users"
+            "description": "Subventions pour les initiatives communautaires et le contenu éducatif"
           },
           {
             "title": "Subventions à l'innovation",
-            "description": "Financement spécial pour les idées révolutionnaires et les projets expérimentaux",
-            "icon": "Lightbulb"
+            "description": "Financement spécial pour les idées révolutionnaires et les projets expérimentaux"
           }
         ]
       },
@@ -57,113 +49,37 @@
     "grantsPage": {
       "seo": {
         "title": "Programme de subventions Ergo | Financement pour les projets blockchain",
-        "description": "Obtenez un financement pour votre projet Ergo. Subventions pour les développeurs, chercheurs et bâtisseurs de communauté. Construisez des outils, de l'infrastructure et des applications sur la blockchain Ergo.",
-        "keywords": "subventions ergo, financement blockchain, subventions développeurs, subventions crypto, financement de projet, subventions open source",
-        "ogTitle": "Subventions Ergo - Financez votre innovation blockchain",
-        "ogDescription": "Postulez à des subventions pour construire sur Ergo. Soutien aux développeurs, chercheurs et initiatives communautaires.",
-        "ogAlt": "Programme de subventions Ergo",
-        "twitterTitle": "Programme de subventions Ergo | Obtenez un financement",
-        "twitterDescription": "Financement pour les développeurs qui construisent sur Ergo. Postulez aux subventions et restez informé."
+        "description": "Obtenez un financement pour votre projet Ergo. Subventions pour les développeurs, chercheurs et bâtisseurs de communauté. Construisez des outils, de l'infrastructure et des applications sur la blockchain Ergo."
       },
       "schema": {
         "financialService": {
-          "name": "Programme de subventions Ergo",
-          "description": "Programme de financement pour les projets construisant sur la blockchain Ergo",
-          "audienceType": "Développeurs, Chercheurs, Bâtisseurs de communauté"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Qui peut postuler aux subventions Ergo ?",
-              "answer": "Les développeurs, chercheurs, bâtisseurs de communauté et organisations travaillant sur des projets bénéficiant à l'écosystème Ergo peuvent postuler aux subventions."
-            },
-            {
-              "question": "Quels types de projets sont financés ?",
-              "answer": "Les protocoles DeFi, les outils pour développeurs, l'infrastructure, le contenu éducatif, les initiatives communautaires et les projets de recherche qui font avancer la technologie Ergo."
-            },
-            {
-              "question": "Quel est le montant du financement disponible ?",
-              "answer": "Les montants des subventions varient en fonction de la portée et de l'impact du projet, allant de petites subventions communautaires à des financements importants pour les projets d'infrastructure centrale."
-            }
-          ]
+          "description": "Programme de financement pour les projets construisant sur la blockchain Ergo"
         }
       }
     },
     "mapPage": {
       "seo": {
         "title": "Carte de l'écosystème Ergo | Répertoire interactif DeFi et dApp",
-        "description": "Explorez visuellement l'écosystème Ergo complet. Carte interactive des protocoles DeFi, des plateformes NFT, des portefeuilles, de l'infrastructure et des outils pour développeurs.",
-        "keywords": "écosystème ergo, carte defi, répertoire dapp, écosystème blockchain, projets ergo, carte interactive, écosystème crypto",
-        "ogTitle": "Carte interactive de l'écosystème Ergo | 50+ projets",
-        "ogDescription": "Exploration visuelle des projets Ergo : DeFi, NFT, portefeuilles et infrastructure.",
-        "ogAlt": "Carte interactive de l'écosystème Ergo",
-        "twitterTitle": "Carte de l'écosystème Ergo | Explorateur visuel de projets",
-        "twitterDescription": "Visualisation interactive des projets Ergo. Explorez DeFi, NFT et l'infrastructure."
+        "description": "Explorez visuellement l'écosystème Ergo complet. Carte interactive des protocoles DeFi, des plateformes NFT, des portefeuilles, de l'infrastructure et des outils pour développeurs."
       },
       "schema": {
         "webApp": {
-          "name": "Carte interactive de l'écosystème Ergo",
           "description": "Explorateur visuel des projets et applications de la blockchain Ergo"
         },
         "dataset": {
-          "name": "Ensemble de données des projets de l'écosystème Ergo",
           "description": "Ensemble de données complet des projets construisant sur la blockchain Ergo"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Qu'est-ce que la carte de l'écosystème Ergo ?",
-              "answer": "Une visualisation interactive montrant les projets actifs, les protocoles et les applications construits sur la blockchain Ergo, organisés par catégorie."
-            },
-            {
-              "question": "Combien de projets sont dans l'écosystème Ergo ?",
-              "answer": "L'écosystème Ergo comprend plus de 50 projets actifs dans les domaines DeFi, NFT, portefeuilles, infrastructure, outils pour développeurs et initiatives communautaires."
-            },
-            {
-              "question": "Comment ajouter mon projet à la carte ?",
-              "answer": "Soumettez votre projet via le formulaire de soumission de l'écosystème ou contactez la Fondation Ergo pour être inclus dans la carte de l'écosystème."
-            },
-            {
-              "question": "La carte de l'écosystème est-elle mise à jour régulièrement ?",
-              "answer": "Oui. La carte de l'écosystème est mise à jour régulièrement pour inclure de nouveaux projets et supprimer les projets inactifs."
-            }
-          ]
         }
       }
     },
     "ecosystemPage": {
       "schema": {
-        "breadcrumbs": {
-          "ecosystem": "Écosystème"
-        },
         "collection": {
-          "name": "Écosystème Ergo",
           "description": "Répertoire complet des dApps, portefeuilles et outils construits sur la blockchain Ergo"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Qu'est-ce que l'écosystème Ergo ?",
-              "answer": "L'écosystème Ergo comprend des protocoles DeFi, des places de marché NFT, des outils pour développeurs, des portefeuilles et des projets communautaires construits sur la blockchain Ergo."
-            },
-            {
-              "question": "Quels projets DeFi sont sur Ergo ?",
-              "answer": "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Always verify each project current operational status before using real funds."
-            },
-            {
-              "question": "Quels portefeuilles prennent en charge Ergo ?",
-              "answer": "Les portefeuilles Ergo populaires incluent Nautilus, Satergo, SAFEW et Ergo Mobile Wallet."
-            },
-            {
-              "question": "Existe-t-il des places de marché NFT sur Ergo ?",
-              "answer": "Oui. Ergo dispose de places de marché NFT comme SkyHarbor pour créer et échanger des NFT avec des frais réduits."
-            }
-          ]
         }
       }
     },
     "seo": {
-      "title": "Écosystème - Projets Ergo Blockchain | Ergo Platform",
+      "title": "Écosystème - Projets Ergo Blockchain",
       "description": "Découvrez le florissant écosystème Ergo : protocoles DeFi, places de marché NFT, outils et applications.",
       "keywords": "écosystème Ergo, DeFi, NFT, dApps, projets blockchain",
       "ogTitle": "Écosystème Ergo - Projets et applications blockchain",
@@ -195,15 +111,6 @@
         "description": "Plateformes sociales et communautés"
       }
     },
-    "stats": {
-      "projects": "Projets actifs",
-      "activeProjects": "Projets actifs",
-      "categories": "Catégories",
-      "status": "Projets en ligne",
-      "developers": "Développeurs",
-      "tvl": "Valeur totale verrouillée",
-      "users": "Utilisateurs actifs"
-    },
     "filters": {
       "all": "Tous",
       "defi": "DeFi",
@@ -221,74 +128,20 @@
       "resultsCount": "{count} projets"
     },
     "featuredProjects": {
-      "title": "Projets en vedette",
-      "badge": "EN VEDETTE"
+      "title": "Projets en vedette"
     },
     "featured": {
-      "title": "Projets en vedette",
-      "viewAll": "Voir tous les projets"
+      "title": "Projets en vedette"
     },
     "cta": {
       "title": "Construire sur Ergo",
-      "description": "Rejoignez l'écosystème et construisez l'avenir de la blockchain",
-      "startBuilding": "Commencer à construire",
-      "viewGrants": "Voir les subventions"
-    },
-    "mining": {
-      "no_pools_match_your_criteria": "Aucun pool ne correspond à vos critères",
-      "new_to_mining": "Nouveau dans le minage ?",
-      "best_for": "Idéal pour",
-      "ready_to_start_mining": "Prêt à commencer le minage ?",
-      "pplns_minpayout": "PPLNS\",\n      minPayout:",
-      "auto_exchange_mobile_app_api_access_ssl_tls": "Auto-exchange\", \"Mobile app\", \"API access\", \"SSL/TLS",
-      "auto_exchange_mobile_app": "Auto-exchange\", \"Mobile App",
-      "telegram_bot_email_alerts_ddos_protection": "Telegram bot\", \"Email alerts\", \"DDoS protection",
-      "telegram_bot_email_alerts": "Telegram Bot\", \"Email Alerts\",",
-      "eu_us_asia_ru": "EU\", \"US\", \"Asia\", \"RU",
-      "prop_minpayout": "PROP\",\n      minPayout:",
-      "ssl_support_worker_stats_profit": "SSL support\", \"Worker stats\", \"Profit calculator\", \"Discord bot",
-      "low_fee_discord_bot_profit_calc": "Low Fee\", \"Discord Bot\", \"Profit Calc",
-      "solo_mining_telegram_bot_mev_rewards_low_latency": "Solo mining\", \"Telegram bot\", \"MEV rewards\", \"Low latency",
-      "solo_mining_mev_rewards_low_fee": "Solo Mining\", \"MEV Rewards\", \"Low Fee",
-      "pps_minpayout": "PPS+\",\n      minPayout:",
-      "mobile_app_multi_coin_instant": "Mobile app\", \"Multi-coin\", \"Instant payments\", \"Chinese support",
-      "multi_coin_instant_pay_mobile_app": "Multi-coin\", \"Instant Pay\", \"Mobile App",
-      "mining_os_instant_payouts_profit": "Mining OS\", \"Instant payouts\", \"Profit switching\", \"Dashboard",
-      "mining_os_profit_switch_dashboard": "Mining OS\", \"Profit Switch\", \"Dashboard",
-      "api_access_multi_lang_mobile_app": "API Access\", \"Multi-lang\", \"Mobile App",
-      "eu_us_asia_au": "EU\", \"US\", \"Asia\", \"AU",
-      "best_for_mixed_rigs_download": "Idéal pour les rigs mixtes\",\n      download: \"https://github.com/NebuTech/NBMiner/releases",
-      "best_for_nvidia_cards_download": "Idéal pour les cartes NVIDIA\",\n      download: \"https://github.com/trexminer/T-Rex/releases",
-      "best_for_amd_cards_download": "Idéal pour les cartes AMD\",\n      download: \"https://github.com/todxx/teamredminer/releases",
-      "advanced_users_download_https_github": "Utilisateurs avancés\",\n      download: \"https://github.com/Lolliedieb/lolMiner-releases/releases",
-      "mining_pools_directory": "RÉPERTOIRE DES POOLS DE MINAGE",
-      "smaller_pools_for_better_decentralization": "Pools plus petits pour une meilleure décentralisation",
-      "ergo_mining_software_options": "Options de logiciels de minage Ergo",
-      "for_beginners": "Pour les débutants",
-      "all_pools": "Tous les pools",
-      "fair_launch_asic_resistant_truly": "Lancement équitable, résistant aux ASIC, véritablement décentralisé. Trouvez des pools, des logiciels et des ressources.",
-      "i_m_new_start_here": "Je suis nouveau — commencer ici",
-      "browse_pools_directory": "Parcourir le répertoire des pools",
-      "start_with_nbminer_mixed_rigs": "Commencez avec NBMiner (rigs mixtes) ou T-Rex (NVIDIA uniquement) pour une configuration plus facile.",
-      "how_to_choose_a_pool": "Comment choisir un pool ?",
-      "beginners_choose_pools_with_good": "Débutants : choisissez des pools avec un bon support. Avancés : optimisez les frais et l'emplacement des serveurs.",
-      "minimum_requirements": "Exigences minimales ?",
-      "depends_on_hashrate_and_electricity_cost": "Dépend du hashrate et du coût de l'électricité.",
-      "view_all_faqs": "Voir toutes les FAQ",
-      "join_thousands_of_miners_securing": "Rejoignez des milliers de mineurs qui sécurisent le réseau Ergo. Équitable, décentralisé et rentable."
+      "description": "Rejoignez l'écosystème et construisez l'avenir de la blockchain"
     },
     "map": {
       "title": "Carte de l'écosystème Ergo",
-      "subtitle": "Répertoire interactif DeFi et dApp",
       "description": "Explorez visuellement l'écosystème Ergo complet. Carte interactive des protocoles DeFi, des plateformes NFT, des portefeuilles, de l'infrastructure et des outils pour développeurs. Découvrez plus de 50 projets actifs.",
-      "lastUpdated": "Dernière mise à jour",
-      "buttons": {
-        "exploreProjects": "Explorer les projets",
-        "visitSigmaverse": "Visiter Sigmaverse"
-      },
       "features": {
         "title": "Fonctionnalités de l'écosystème",
-        "subtitle": "Découvrez ce qui rend l'écosystème Ergo unique",
         "interactive": {
           "title": "Visualisation interactive",
           "description": "Explorez les projets via une interface visuelle intuitive"
@@ -303,12 +156,7 @@
         }
       },
       "cta": {
-        "title": "Prêt à explorer ?",
-        "subtitle": "Plongez dans l'écosystème Ergo en pleine croissance et découvrez des projets innovants",
-        "buttons": {
-          "exploreEcosystem": "Explorer l'écosystème",
-          "visitSigmaverse": "Visiter Sigmaverse"
-        }
+        "title": "Prêt à explorer ?"
       },
       "seo": {
         "title": "Carte de l'écosystème Ergo | Répertoire interactif DeFi et dApp",
@@ -317,36 +165,11 @@
         "ogDescription": "Exploration visuelle de tous les projets Ergo. DeFi, NFT, portefeuilles, infrastructure cartographiés.",
         "twitterTitle": "Carte de l'écosystème Ergo | Explorateur visuel de projets",
         "twitterDescription": "Visualisation interactive de plus de 50 projets Ergo. Explorez DeFi, NFT, infrastructure."
-      },
-      "jump_to": "Aller à :",
-      "filter_by_category": "Filtrer par catégorie :",
-      "defi_infrastructure_oracles_privacy_nft": "DEFI\",\n  \"INFRASTRUCTURE\",\n  \"ORACLES\",\n  \"PRIVACY\",\n  \"NFT\",\n  \"WALLETS\",\n  \"DAO\",\n  \"TOOLS",
-      "suggest_a_project": "Suggérer un projet",
-      "no_projects_found": "Aucun projet trouvé",
-      "ergo_ecosystem_interactive_map": "Carte interactive de l'écosystème Ergo",
-      "datadownload_encodingformat_application_json_contenturl": "DataDownload\",\n      encodingFormat: \"application/json\",\n      contentUrl: \"https://ergoblockchain.org/api/ecosystem",
-      "ergo_ecosystem_map_interactive_defi_dapp_directory": "Carte de l'écosystème Ergo | Répertoire interactif DeFi et dApp",
-      "interactive_ergo_ecosystem_map_50_projects": "Carte interactive de l'écosystème Ergo | 50+ projets",
-      "ergo_ecosystem_map_visual_project_explorer": "Carte de l'écosystème Ergo | Explorateur visuel de projets",
-      "interactive_visualization_of_50_ergo": "Visualisation interactive de plus de 50 projets Ergo. Explorez DeFi, NFT, infrastructure.",
-      "visual_explorer_for_ergo_blockchain": "Explorateur visuel des projets et applications de la blockchain Ergo"
+      }
     },
     "projectPage": {
       "breadcrumbs": {
         "ecosystem": "Écosystème"
-      },
-      "defaultFaq": {
-        "whatIs": {
-          "q": "Qu'est-ce que {name} ?"
-        },
-        "features": {
-          "q": "Quelles fonctionnalités offre {name} ?",
-          "a": "{name} offre : {features}."
-        },
-        "technologies": {
-          "q": "Quelles technologies Ergo utilise {name} ?",
-          "a": "{name} est construit avec {technologies}."
-        }
       },
       "buttons": {
         "visitProject": "Visiter le projet",
@@ -360,7 +183,8 @@
         "operational": "Opérationnel",
         "testing": "En test",
         "prototype": "Prototype",
-        "notOperating": "Non opérationnel"
+        "notOperating": "Non opérationnel",
+        "sunset": "Fermé"
       },
       "sections": {
         "keyFeatures": "Fonctionnalités clés",
@@ -368,64 +192,72 @@
         "relatedArticles": "Articles connexes",
         "viewAll": "Voir tout",
         "faq": "Questions fréquemment posées",
-        "relatedProjects": "Projets {category} connexes",
-        "minRead": "{time} min de lecture"
+        "relatedProjects": "Projets {category} connexes"
       },
       "cta": {
         "title": "Explorer d'autres dApps",
-        "description": "Découvrez l'écosystème Ergo complet avec DeFi, portefeuilles, outils et bien plus.",
-        "primaryButton": "Voir tous les projets",
-        "secondaryButton": "Commencer à construire"
-      }
+        "description": "Découvrez l'écosystème Ergo complet avec DeFi, portefeuilles, outils et bien plus."
+      },
+      "verification": {
+        "title": "Vérification et risque",
+        "verified": "Vérifié",
+        "source": "Source",
+        "result": "Résultat",
+        "audit": "Audit",
+        "funds": "Fonds exposés",
+        "sources": {
+          "site": "Site web",
+          "github": "GitHub",
+          "team": "Équipe",
+          "explorer": "Explorateur",
+          "sunset-notice": "Avis de fermeture",
+          "unknown": "Non vérifié"
+        },
+        "results": {
+          "ok": "OK",
+          "redirect": "Redirection suivie",
+          "not-checked": "Non vérifié"
+        },
+        "audits": {
+          "audited": "Audité",
+          "partial-audit": "Partiellement audité",
+          "not-audited": "Non audité",
+          "unknown": "Inconnu"
+        },
+        "fundsYes": "Oui : vérifiez avant de déposer",
+        "fundsNo": "Non : information seulement"
+      },
+      "seoTitle": "{name} | {category} sur la blockchain Ergo"
     },
     "infographicPage": {
-      "breadcrumbs": {
-        "infographics": "Infographies"
-      },
-      "meta": {
-        "minRead": "{time} min de lecture"
-      },
-      "image": {
-        "clickToEnlarge": "Cliquer pour agrandir",
-        "fullSize": "Taille réelle"
-      },
       "share": {
-        "title": "Partager cette infographie",
-        "subtitle": "aidez d'autres personnes à découvrir Ergo",
-        "telegram": "Telegram",
-        "pinterest": "Pinterest",
-        "download": "Télécharger",
-        "copyLink": "Copier le lien",
-        "copied": "Copié !"
-      },
-      "sections": {
-        "about": "À propos de cette infographie",
-        "systemsCompared": "Systèmes comparés",
-        "keyPoints": "Points clés",
-        "howToRead": "Comment lire cette infographie",
-        "relatedTopics": "Sujets connexes"
+        "title": "Partager cette infographie"
       },
       "cta": {
         "title": "Explorer d'autres infographies Ergo",
-        "description": "Découvrez des guides visuels sur la PoW d'Ergo, les smart contracts eUTXO, le storage rent, la confidentialité et bien plus.",
-        "button": "Parcourir toutes les infographies"
+        "description": "Découvrez des guides visuels sur la PoW d'Ergo, les smart contracts eUTXO, le storage rent, la confidentialité et bien plus."
       }
+    },
+    "faq": {
+      "items": [
+        {
+          "question": "Qu’est-ce que l’écosystème Ergo ?",
+          "answer": "C’est tout ce qui est construit sur la blockchain Ergo : protocoles DeFi, places de marché NFT, outils pour développeurs, portefeuilles et projets de la communauté."
+        },
+        {
+          "question": "Quels projets DeFi existent sur Ergo ?",
+          "answer": "Les plus connus sont le stablecoin SigmaUSD, les protocoles de prêt et les pools d’oracles. ErgoDEX et Spectrum font partie de l’histoire des plateformes d’échange sur Ergo. Vérifiez l’état actuel d’un projet avant d’y engager de vrais fonds."
+        },
+        {
+          "question": "Quels portefeuilles prennent en charge Ergo ?",
+          "answer": "Les plus utilisés sont Nautilus et SAFEW (navigateur), Satergo (ordinateur) et Ergo Wallet (mobile)."
+        },
+        {
+          "question": "Y a-t-il des places de marché NFT sur Ergo ?",
+          "answer": "Oui. Des places de marché comme SkyHarbor permettent de créer et d’échanger des NFT sur Ergo. Vérifiez que la place de marché fonctionne encore avant d’y mettre quelque chose en vente."
+        }
+      ]
     }
-  },
-  "ecosystemGrants": {
-    "title": "Subventions de l'écosystème",
-    "description": "Opportunités de financement pour le développement de l'écosystème Ergo",
-    "subtitle": "Construisez l'avenir de la blockchain avec le soutien de la communauté"
-  },
-  "ecosystemMap": {
-    "title": "Carte de l'écosystème",
-    "description": "Visualisation interactive de l'écosystème Ergo",
-    "subtitle": "Explorez les projets, outils et services"
-  },
-  "ecosystemMining": {
-    "title": "Minage de l'écosystème",
-    "description": "Pools de minage, outils et ressources pour les mineurs Ergo",
-    "subtitle": "Tout ce dont vous avez besoin pour commencer à miner ERG"
   },
   "ecosystemData": {
     "spectrum-finance": {
@@ -454,7 +286,7 @@
     "sigmausd": {
       "name": "SigmaUSD",
       "description": "Le premier stablecoin basé sur eUTXO, implémentant le protocole AgeUSD. Il est indexé sur le dollar américain et adossé à ERG avec un ratio de réserve flottant (400 %–800 %).",
-      "longDescription": "SigmaUSD est un stablecoin algorithmique révolutionnaire qui a été le pionnier du protocole AgeUSD sur la blockchain Ergo. En tant que premier stablecoin construit sur le modèle UTXO étendu, il démontre comment la finance décentralisée peut atteindre la stabilité des prix sans s'appuyer sur des réserves centralisées ou des tiers de confiance.\n\nLe protocole maintient son ancrage au dollar grâce à un mécanisme à double jeton unique : SigmaUSD (le stablecoin) et SigRSV (le jeton de réserve). Les utilisateurs créent des SigmaUSD en déposant ERG comme garantie, tandis que les fournisseurs de réserves créent des SigRSV pour absorber la volatilité des prix. Le système maintient un ratio de réserve flottant entre 400 % et 800 %, assurant une sur-collateralisation robuste même en période de stress du marché.\n\nCe qui distingue SigmaUSD des autres stablecoins est sa conception entièrement décentralisée sans risque de liquidation pour les utilisateurs individuels. Les données de prix proviennent des Oracle Pools sans confiance d'Ergo, éliminant la dépendance aux oracles centralisés. L'ensemble du protocole fonctionne sur des smart contracts vérifiés on-chain, avec des ratios de réserve transparents visibles par tous. Cela fait de SigmaUSD une unité de compte stable idéale pour l'écosystème DeFi Ergo, permettant un stockage de valeur et des transactions prévisibles sans risque de contrepartie.",
+      "longDescription": "SigmaUSD est un stablecoin algorithmique qui a inauguré le protocole AgeUSD sur la blockchain Ergo. Parmi les premiers stablecoins fondés sur le modèle UTXO étendu, il montre comment la finance décentralisée peut viser la stabilité des prix sans dépendre de réserves centralisées ni de tiers de confiance.\n\nLe protocole maintient son ancrage au dollar grâce à deux tokens : SigmaUSD (le stablecoin) et SigRSV (le jeton de réserve). Les utilisateurs émettent du SigmaUSD en déposant des ERG en garantie, tandis que les fournisseurs de réserve émettent du SigRSV pour absorber la volatilité. Le ratio de réserve flotte entre 400 % et 800 % et vise un surcollatéral solide, même en période de tension.\n\nCe qui distingue SigmaUSD des autres stablecoins, c’est sa conception sans dépositaire et sans liquidation individuelle. Les prix viennent des pools d’oracles d’Ergo, ce qui réduit la dépendance aux oracles centralisés. Le protocole fonctionne avec des smart contracts vérifiables on-chain, et chacun peut consulter le ratio de réserve. SigmaUSD est ainsi une unité de compte stable et utile pour l’écosystème DeFi d’Ergo, mais il faut tenir compte des risques de protocole, de liquidité, d’oracle et de marché.",
       "features": [
         "Stablecoin algorithmique",
         "Adossé à ERG",
@@ -479,21 +311,21 @@
     "rosen-bridge": {
       "name": "Rosen Bridge",
       "description": "Un protocole open source pour les transferts d'actifs cross-chain entre Ergo et d'autres blockchains comme Cardano, Bitcoin Runes et Dogecoin.",
-      "longDescription": "Rosen Bridge est un protocole cross-chain décentralisé qui permet des transferts d'actifs sans confiance entre Ergo et plusieurs réseaux blockchain, notamment Cardano, Bitcoin, Dogecoin et Ethereum. Construit sur des techniques cryptographiques de pointe comme les NiPoPoWs (Non-Interactive Proofs of Proof-of-Work), Rosen Bridge élimine le besoin de dépositaires centralisés ou de multisigs fédérés.\n\nLe bridge fonctionne via un réseau de Watchers indépendants qui surveillent les transactions sur les chaînes connectées. Ces Watchers utilisent des preuves cryptographiques pour vérifier les transferts cross-chain sans nécessiter de confiance envers une seule partie. Le modèle de sécurité du protocole est conçu pour rester robuste même si la majorité des Watchers est compromise, grâce aux incitations économiques et aux garanties cryptographiques intégrées dans les smart contracts.\n\nRosen Bridge prend en charge les actifs enveloppés dans les deux sens, permettant aux utilisateurs d'apporter Bitcoin, ADA et d'autres tokens dans l'écosystème DeFi d'Ergo, tout en permettant à ERG et aux tokens natifs Ergo d'être utilisés sur d'autres chaînes. L'architecture open source du bridge signifie que n'importe qui peut faire tourner un nœud Watcher, contribuant à la sécurité du réseau et gagnant des frais. Cette approche décentralisée de l'interopérabilité cross-chain positionne Rosen Bridge comme une infrastructure critique pour l'avenir multi-chaîne du DeFi.",
+      "longDescription": "Rosen Bridge est un protocole open source qui transfère des actifs entre Ergo et d’autres blockchains, dont Cardano, Bitcoin, Dogecoin et Ethereum. Son consensus fonctionne sur Ergo, si bien que les réseaux reliés n’ont presque pas besoin de leurs propres smart contracts.\n\nDeux groupes font fonctionner le pont. Les observateurs suivent les réseaux reliés et signalent les dépôts à Ergo. Chacun peut devenir observateur en bloquant une garantie, et les signalements exacts rapportent une part des frais. Les gardiens forment un groupe fédéré qui admet lui-même ses nouveaux membres. Ils vérifient les signalements, s’accordent sur le versement et le signent ensemble. Personne ne peut déplacer seul les fonds, et un gardien fautif perd sa garantie, mais le pont dépend de l’honnêteté de leur majorité.\n\nLes actifs enveloppés circulent dans les deux sens : Bitcoin, ADA et d’autres tokens peuvent servir dans la DeFi d’Ergo, et l’ERG et les tokens d’Ergo sur d’autres réseaux. Comme pour tout pont, les fonds sont exposés à un risque : vérifiez l’état et les frais actuels, et commencez par un petit montant.",
       "features": [
         "Transferts cross-chain",
         "Support multi-blockchain",
         "Watchers décentralisés",
-        "Bridge sans confiance"
+        "Les gardiens signent ensemble"
       ],
       "faq": [
         {
           "question": "Qu'est-ce que Rosen Bridge ?",
-          "answer": "Rosen Bridge est un protocole décentralisé pour transférer des actifs entre Ergo et d'autres blockchains comme Cardano, Bitcoin et Ethereum sans s'appuyer sur des dépositaires centralisés."
+          "answer": "Rosen Bridge est un protocole open source pour transférer des actifs entre Ergo et d’autres blockchains comme Cardano, Bitcoin et Ethereum. Un groupe fédéré de gardiens signe les transferts ensemble : il n’y a donc pas de dépositaire unique."
         },
         {
           "question": "Comment fonctionne Rosen Bridge ?",
-          "answer": "Rosen Bridge utilise un réseau de Watchers qui vérifient cryptographiquement les transactions cross-chain. La technologie NiPoPoWs permet une vérification sans confiance sans nécessiter de données blockchain complètes."
+          "answer": "Les observateurs signalent à Ergo les dépôts sur les réseaux reliés. Les gardiens vérifient ces signalements, s’accordent sur le versement et le signent par multisignature ou par signature à seuil."
         },
         {
           "question": "Quelles blockchains Rosen Bridge prend-il en charge ?",
@@ -504,7 +336,7 @@
     "ergomixer": {
       "name": "ErgoMixer",
       "description": "Le premier mixer non-interactif et non-custodial de l'industrie crypto. Il permet aux utilisateurs d'envoyer des tokens en privé en utilisant des Sigma-protocols pour une confidentialité renforcée.",
-      "longDescription": "ErgoMixer est un outil de confidentialité pionnier qui a introduit le premier mixer de tokens non-interactif et non-custodial au monde. Contrairement aux mixers traditionnels qui nécessitent une participation coordonnée ou des opérateurs de confiance, ErgoMixer exploite les Sigma Protocols pour permettre une obfuscation de transaction entièrement sans confiance.\n\nLe mixer fonctionne en regroupant les transactions des utilisateurs d'une manière qui rompt le lien on-chain entre les adresses de l'expéditeur et du destinataire. Les utilisateurs déposent des tokens dans des contrats de mixage, et après un nombre configurable de tours de mixage, retirent vers de nouvelles adresses. L'ensemble du processus est sécurisé par des preuves à divulgation nulle de connaissance construites sur les Sigma Protocols, ce qui signifie que ni les opérateurs du mixer ni les observateurs de la blockchain ne peuvent tracer la connexion entre les dépôts et les retraits.\n\nErgoMixer prend en charge non seulement ERG mais aussi les tokens natifs émis sur la blockchain Ergo, en faisant une solution de confidentialité complète pour l'ensemble de l'écosystème. La conception non-interactive signifie que les utilisateurs n'ont pas besoin d'être en ligne simultanément avec d'autres participants. Cela représente une avancée significative par rapport aux implémentations de mixage précédentes et démontre la puissance des primitives cryptographiques d'Ergo pour la création d'applications de confidentialité pratiques qui respectent la souveraineté des utilisateurs.",
+      "longDescription": "ErgoMixer est un mixeur open source et sans dépositaire pour l’ERG et les tokens d’Ergo. Il utilise le protocole ZeroJoin, qui n’a pas besoin de coordinateur et permet de mixer sans être en ligne en même temps.\n\nVos coins entrent dans un contrat de mixage et passent par plusieurs tours avec ceux d’autres utilisateurs. Des signatures de cercle, fondées sur les protocoles Sigma, cachent lequel des coins d’un tour est le vôtre. Après le dernier tour, vous les retirez vers une nouvelle adresse, et le lien direct sur la blockchain est rompu. Le programme fonctionne sur votre propre appareil, et vos clés y restent.\n\nLe mixage a des limites. Les montants et les types de tokens restent visibles, le résultat dépend du nombre de personnes qui mixent le même montant, et des habitudes comme les retraits rapides ou la réutilisation d’adresses peuvent vous trahir. Prévoyez assez de tours, attendez entre les étapes, et vérifiez les règles de votre pays et des services que vous utilisez avant d’envoyer des coins mixés.",
       "features": [
         "Mixage non-custodial",
         "Confidentialité des tokens",
@@ -518,7 +350,7 @@
         },
         {
           "question": "ErgoMixer est-il sûr à utiliser ?",
-          "answer": "Oui, ErgoMixer est non-custodial, ce qui signifie que vous contrôlez toujours vos fonds. Le processus de mixage utilise des preuves cryptographiques qui garantissent mathématiquement la confidentialité sans faire confiance à un tiers."
+          "answer": "ErgoMixer fonctionne sans dépositaire : seules vos clés permettent de dépenser vos coins. La cryptographie cache lequel des coins mixés est le vôtre, mais la confidentialité n’est jamais absolue : elle dépend du nombre de personnes qui mixent et de la façon dont vous dépensez ensuite les coins. Certains services n’acceptent pas les coins mixés."
         },
         {
           "question": "Quels tokens puis-je mixer ?",
@@ -555,7 +387,7 @@
     "duckpools": {
       "name": "DuckPools",
       "description": "Une plateforme de prêt collatéralisé avec des pools de prêt algorithmiques. Les utilisateurs fournissent ERG ou des actifs natifs pour gagner des revenus ou emprunter des actifs contre une garantie ERG.",
-      "longDescription": "DuckPools est un protocole de prêt décentralisé apportant les mécanismes de prêt traditionnels à la blockchain Ergo. La plateforme permet aux utilisateurs de déposer ERG et d'autres actifs natifs dans des pools de prêt algorithmiques pour générer du rendement, tandis que les emprunteurs peuvent accéder à la liquidité en fournissant des positions sur-collatéralisées.\n\nLe protocole utilise les Oracle Pools d'Ergo pour des flux de prix précis et à confiance minimale, garantissant que les ratios de garantie et les seuils de liquidation restent équitables et transparents. Les taux d'intérêt s'ajustent algorithmiquement en fonction de l'utilisation du pool, équilibrant l'offre et la demande sans intervention manuelle. Toute la logique de prêt s'exécute via des smart contracts ErgoScript audités, fournissant des résultats déterministes et éliminant la possibilité d'attaques de réentrance communes dans les systèmes basés sur les comptes.\n\nDuckPools démontre comment le modèle eUTXO peut prendre en charge des primitives DeFi complexes avec des garanties de sécurité renforcées. Chaque prêt est représenté comme un UTXO discret avec un état explicite, rendant les positions faciles à auditer et à vérifier. La plateforme prend en charge plusieurs types de garanties et est conçue pour s'intégrer avec d'autres protocoles DeFi Ergo, permettant des stratégies de rendement composables dans tout l'écosystème.",
+      "longDescription": "DuckPools est un protocole de prêt décentralisé qui apporte les mécanismes classiques du crédit à la blockchain Ergo. Les utilisateurs déposent des ERG et d’autres actifs natifs dans des pools de prêt algorithmiques pour obtenir un rendement, et les emprunteurs accèdent à des liquidités en apportant une garantie supérieure au prêt.\n\nLe protocole s’appuie sur les pools d’oracles d’Ergo pour obtenir des prix avec un minimum de confiance, ce qui aide à garder transparents les ratios de garantie et les seuils de liquidation. Les taux d’intérêt s’ajustent automatiquement selon l’utilisation du pool et équilibrent l’offre et la demande sans intervention manuelle. La logique s’exécute dans des smart contracts ErgoScript : les résultats sont déterministes et la surface de réentrance, courante dans les systèmes fondés sur des comptes, est réduite.\n\nDuckPools montre comment le modèle eUTXO peut porter des briques DeFi complexes avec un état explicite. Chaque prêt est un UTXO distinct, ce qui rend les positions plus faciles à examiner et à vérifier. La plateforme accepte plusieurs types de garanties et est conçue pour s’intégrer à d’autres protocoles DeFi d’Ergo. Les protocoles de prêt restent néanmoins des logiciels DeFi où vos fonds sont exposés à un risque.",
       "features": [
         "Pools de prêt",
         "Prêts collatéralisés",
@@ -925,6 +757,22 @@
     "emailCapture": {
       "title": "Restez connecté avec les mises à jour de l'écosystème",
       "description": "Soyez informé des nouvelles dApps, des mises à jour de protocoles et des développements de l'écosystème"
+    },
+    "liquidityNotice": {
+      "title": "La liquidité de l'écosystème DeFi d'Ergo est encore faible.",
+      "text": "« Opérationnel » signifie que l'application est accessible, pas que son marché est profond. Vérifiez la liquidité, les spreads et le volume sur 24 heures avant d'échanger ou d'apporter de la liquidité."
+    },
+    "lastChecked": "État vérifié le {date}",
+    "agentBanner": {
+      "title": "Vous créez une dApp pour les agents ?",
+      "text": "La pile d’Ergo pour l’économie des agents (Notes, réserves, prédicats d’acceptation) est ouverte à tous. Voyez les démos de référence sur le réseau de test.",
+      "cta": "Démos du réseau de test"
+    },
+    "check": {
+      "down": "Site injoignable lors de la dernière vérification",
+      "gone": "Page introuvable (404)",
+      "script": "Nécessite JavaScript",
+      "sunset": "Avis de fermeture publié"
     }
   },
   "mapClient": {
@@ -933,7 +781,7 @@
       "subtitle": "Carte visuelle des projets, outils et équipes Ergo. Explorez les clusters, filtrez par catégorie et découvrez ce qui se construit.",
       "projects": "projets",
       "categories": "catégories",
-      "trending": "tendances"
+      "trending": "en vedette"
     },
     "buttons": {
       "browseEcosystem": "Parcourir l'écosystème",
@@ -941,7 +789,7 @@
     },
     "controls": {
       "searchPlaceholder": "Rechercher des projets...",
-      "trendingLabel": "Tendances"
+      "trendingLabel": "En vedette"
     },
     "navigation": {
       "jumpTo": "Aller à :",
@@ -950,23 +798,8 @@
     },
     "map": {
       "noProjectsFound": "Aucun projet trouvé",
-      "open": "Ouvrir",
-      "close": "Fermer"
+      "open": "Ouvrir"
     },
-    "legend": "Légende :",
-    "categories": {
-      "DEFI": "DEFI",
-      "INFRASTRUCTURE": "INFRASTRUCTURE",
-      "ORACLES": "ORACLES",
-      "PRIVACY": "PRIVACY",
-      "NFT": "NFT",
-      "WALLETS": "WALLETS",
-      "DAO": "DAO",
-      "TOOLS": "TOOLS"
-    },
-    "download": {
-      "png": "PNG",
-      "svg": "SVG"
-    }
+    "legend": "Légende :"
   }
 }

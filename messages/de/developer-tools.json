@@ -101,7 +101,7 @@
       "toolResponse": "Antwort des Werkzeugs",
       "copied": "Kopiert",
       "copy": "Kopieren",
-      "developerServicesErgo": "Dienste für Entwickler | Ergo",
+      "developerServicesErgo": "Dienste für Entwickler",
       "aLiveDeveloperWorkbenchForErgoTestnetFaucet": "Ergo-Werkzeuge für Entwickler: Testnetz-Faucet, Adressprüfung, Suche nach Boxen und Transaktionen, Sage-Belegprüfung, Blake2b-Hashes, MCP-Status und maschinenlesbares Dienstverzeichnis.",
       "ergoDeveloperServices": "Ergo-Dienste für Entwickler",
       "fastHelpersForBuildersFaucetInspectorsReceiptVerifier": "Werkzeuge für Entwickler: Faucet, Analyse von Adressen und Transaktionen, Belegprüfung, Hashes, MCP und aktueller Dienststatus.",
@@ -552,7 +552,7 @@
       }
     },
     "ergoConnect": {
-      "ergoConnectWalletBoundaryErgo": "ErgoConnect-Wallet-Schnittstelle | Ergo",
+      "ergoConnectWalletBoundaryErgo": "ErgoConnect-Wallet-Schnittstelle",
       "aTrustConnectStyleCAIPNativeWalletBoundarySpec": "CAIP-basierte Wallet-Spezifikation nach dem Vorbild von TrustConnect für autonome Abläufe auf Ergo: Wallet-Verbindung, ErgoAuth-Nachweis, ErgoPay-Übergabe, Richtlinienprüfung, reduzierte Transaktionen, Belege und auditabhängige Hauptnetzfreigabe.",
       "ergoConnectWalletBoundary": "Wallet-Schnittstelle von ErgoConnect",
       "connectWalletsDelegateSafelySignOnlyPolicyApproved": "Wallets verbinden, Aufgaben sicher delegieren, nur freigegebene Zahlungsabsichten signieren und jede Agentenaktion mit einem prüfbaren Beleg verknüpfen.",
@@ -694,7 +694,7 @@
       "specStatus": "Erste Testnetz-Spezifikation"
     },
     "registry": {
-      "agentServiceRegistryErgo": "Verzeichnis der Agentendienste | Ergo",
+      "agentServiceRegistryErgo": "Verzeichnis der Agentendienste",
       "bootstrapRegistryForErgoAutonomousWorkServicesCapabilities": "Verzeichnis für autonome Dienste auf Ergo: Fähigkeiten, Preise, akzeptierte Notes, Prädikatanforderungen, Belegschemas, MCP- und OpenAPI-Endpunkte, Nachweise und Grenzen für das Hauptnetz.",
       "ergoAgentServiceRegistry": "Ergo-Verzeichnis der Agentendienste",
       "machineReadableServiceRegistryForTheErgoAgent": "Maschinenlesbares Dienstverzeichnis mit Nachweisen zur Agentenökonomie im Ergo-Testnetz.",
@@ -811,7 +811,7 @@
       "quickstart": "Schnellstart"
     },
     "payments": {
-      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Abwicklung autonomer Arbeit und Architektur von Agentenzahlungen | Ergo",
+      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Abwicklung autonomer Arbeit und Architektur von Agentenzahlungen",
       "technicalReferenceForAutonomousWorkClearingAndAgent": "Technische Referenz für autonome Arbeit und Agentenzahlungen auf Ergo: Reserve, Note, Tracker, Acceptance Predicate, Fleet-SDK-Beispiele, Belege und auditabhängige Freigaben für die Abwicklung.",
       "autonomousWorkClearingAgentPaymentsOnErgo": "Abwicklung autonomer Arbeit und Agentenzahlungen auf Ergo",
       "reserveNoteTrackerPredicateFourPrimitivesForBuilding": "Reserve, Note, Tracker und Predicate: vier Bausteine für überprüfbare Abwicklungsbelege zwischen Agenten. Mit Beispielen für das Fleet SDK.",
@@ -887,7 +887,7 @@
       "ergoAgentEconomyProofExplorer": "Nachweis-Explorer für die Ergo-Agentenökonomie",
       "machineReadableProofExplorerForErgoTestnetAgent": "Maschinenlesbare Übersicht zu Belegen der Ergo-Agentenökonomie im Testnetz, Konformitätsnachweisen, MCP-Verfügbarkeit, Widget-Paket und Audit-Freigabe.",
       "publicAPIProbesAndReceiptBundleInspection": "Prüfung öffentlicher API-Endpunkte und Untersuchung der Belegpakete",
-      "agentEconomyProofExplorerErgo": "Nachweis-Explorer für die Agentenökonomie | Ergo",
+      "agentEconomyProofExplorerErgo": "Nachweis-Explorer für die Agentenökonomie",
       "aPublicProofExplorerForErgoSTestnet": "Öffentlicher Nachweis-Explorer für die Ergo-Agentenökonomie im Testnetz: Sage-Belegpakete, Accord-Konformitätsnachweise, MCP-Verfügbarkeit, Sage-Widget und Voraussetzungen für die Hauptnetzfreigabe.",
       "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Aktuelle Testnetzzahlungen, historische Accord-Nachweise, MCP-Status, Widget-Paket und Hauptnetzfreigabe prüfen.",
       "ergoAgentEconomyProofExplorerText": "Ergo-Nachweis-Explorer für die Agentenökonomie",

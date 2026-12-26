@@ -79,26 +79,6 @@ export interface DevPattern {
   updatedDate?: string;
 }
 
-export const categoryLabels: Record<PatternCategory, string> = {
-  'token-mechanics': 'Token Mechanics',
-  'time-locks-access': 'Time Locks & Access Control',
-  'multisig-governance': 'Multisig & Governance',
-  'defi-primitives': 'DeFi Primitives',
-  'oracle-integration': 'Oracle Integration',
-  'ergo-native': 'Ergo-Native Features',
-  'privacy-sigma': 'Privacy & Sigma Protocols'
-};
-
-export const categoryDescriptions: Record<PatternCategory, string> = {
-  'token-mechanics': 'Create, manage, and control token supply on Ergo',
-  'time-locks-access': 'Time-based locks and conditional spending patterns',
-  'multisig-governance': 'Multi-party authorization and DAO structures',
-  'defi-primitives': 'Building blocks for decentralized finance',
-  'oracle-integration': 'Connect smart contracts to real-world data',
-  'ergo-native': 'Patterns unique to Ergo: Babel fees, storage rent, eUTXO state machines',
-  'privacy-sigma': 'Sigma Protocol patterns for optional privacy'
-};
-
 export const devPatterns: DevPattern[] = [
   // ============================================
   // 1. TOKEN MECHANICS
@@ -333,7 +313,7 @@ const unsignedTx = new TransactionBuilder(currentHeight)
     feeConsiderations: "Standard transaction fee. Consider IPFS pinning costs for content storage.",
 
     implementations: [
-      { project: "SkyHarbor", description: "NFT marketplace", url: "https://skyharbor.io" },
+      { project: "SkyHarbor", description: "NFT marketplace", url: "https://www.skyharbor.io" },
       { project: "ErgoAuctions", description: "NFT auction house", url: "https://ergoauctions.org" }
     ],
 
@@ -744,7 +724,7 @@ const canMint = (stateBox: Box, amount: bigint): boolean => {
       "Whistleblower protection",
       "Multi-authority access control",
       "Recovery mechanisms with timeout",
-      "Confidential transactions",
+      "Actions by a group without showing who signed",
       "Privacy-preserving authentication"
     ],
 
@@ -766,7 +746,7 @@ const canMint = (stateBox: Box, amount: bigint): boolean => {
     feeConsiderations: "OR proofs are slightly larger than single proofs. Expect ~1.5x standard fees.",
 
     implementations: [
-      { project: "ErgoMixer", description: "Non-interactive mixing using Sigma protocols", url: "https://ergomixer.com" }
+      { project: "ErgoMixer", description: "Non-interactive mixing using Sigma protocols", url: "https://github.com/ergoMixer/ergoMixBack/releases" }
     ],
 
     publishDate: "2025-01-15"
@@ -2446,7 +2426,7 @@ async function fulfillBabelBox(opp: BabelOpportunity): Promise<string> {
     feeConsiderations: "Users pay in tokens at a premium over ERG. Arbitrageurs profit from the spread. No protocol-level changes needed.",
 
     implementations: [
-      { project: "Nautilus Wallet", description: "Babel fee support in wallet", url: "https://nautilus.io" }
+      { project: "Nautilus Wallet", description: "Babel fee support in wallet", url: "https://github.com/nautls/nautilus-wallet" }
     ],
 
     publishDate: "2025-01-15"
@@ -3140,7 +3120,7 @@ async function settleAuction(auction: Auction): Promise<string> {
 
     implementations: [
       { project: "ErgoAuctions", description: "NFT auction house", url: "https://ergoauctions.org" },
-      { project: "SkyHarbor", description: "NFT marketplace with auctions", url: "https://skyharbor.io" }
+      { project: "SkyHarbor", description: "NFT marketplace with auctions", url: "https://www.skyharbor.io" }
     ],
 
     publishDate: "2025-01-15"
@@ -3372,7 +3352,7 @@ async function spendOneTimeBox(
     feeConsiderations: "Standard transaction fees. Scanning requires indexing or full node access.",
 
     implementations: [
-      { project: "ErgoMixer", description: "Privacy-focused wallet features", url: "https://ergomixer.com" }
+      { project: "ErgoMixer", description: "Privacy-focused wallet features", url: "https://github.com/ergoMixer/ergoMixBack/releases" }
     ],
 
     publishDate: "2025-01-15"
@@ -3384,23 +3364,6 @@ export function getPatternBySlug(slug: string): DevPattern | undefined {
   return devPatterns.find(p => p.slug === slug);
 }
 
-export function getPatternsByCategory(category: PatternCategory): DevPattern[] {
-  return devPatterns.filter(p => p.category === category);
-}
-
-export function getPatternsByDifficulty(difficulty: PatternDifficulty): DevPattern[] {
-  return devPatterns.filter(p => p.difficulty === difficulty);
-}
-
 export function getAllCategories(): PatternCategory[] {
   return [...new Set(devPatterns.map(p => p.category))];
-}
-
-export function searchPatterns(query: string): DevPattern[] {
-  const lowerQuery = query.toLowerCase();
-  return devPatterns.filter(p =>
-    p.title.toLowerCase().includes(lowerQuery) ||
-    p.shortDescription.toLowerCase().includes(lowerQuery) ||
-    p.keywords.some(k => k.toLowerCase().includes(lowerQuery))
-  );
 }

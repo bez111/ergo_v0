@@ -1,44 +1,4 @@
 {
-  "manifesto": {
-    "title": "宣言",
-    "content": {
-      "paragraph1": "在一個監控與管控日益加劇的世界中，我們捍衛金融自由與隱私。",
-      "paragraph2": "Ergo 建立在推動原始加密革命的核心原則之上：開放、無需許可、安全的系統，賦予普通人力量。",
-      "paragraph3": "我們拒絕權力的集中化。我們拒絕監控國家。我們拒絕企業對我們金融體系的掌控。",
-      "paragraph4": "Ergo 為人們提供工具，透過契約貨幣——可程式化、私密且不可阻擋——來保護他們的金融互動。",
-      "conclusion": "這不僅僅是技術。這是抵抗。"
-    }
-  },
-  "corePillars": {
-    "title": "核心支柱",
-    "subtitle": "Ergo 將經過驗證的原則與尖端密碼學相結合",
-    "pillars": {
-      "security": {
-        "title": "安全性（PoW）",
-        "description": "抗 ASIC 的 Autolykos v2 PoW 確保強健的去中心化、公平挖礦，以及對所有人的長期安全保障。"
-      },
-      "programmability": {
-        "title": "可程式性（eUTXO + ERGOSCRIPT）",
-        "description": "可正式驗證、富有表現力且安全的合約——由 ErgoScript 和先進的 eUTXO 模型驅動。"
-      },
-      "sustainability": {
-        "title": "可持續性（儲存租金）",
-        "description": "儲存租金和可預測的成本維持長期網路健康，並防止區塊鏈膨脹。"
-      },
-      "privacy": {
-        "title": "隱私",
-        "description": "使用 Sigma 協議的協議層隱私——啟用保密的 dApp 和交易。"
-      },
-      "oraclePools": {
-        "title": "Oracle 池",
-        "description": "首個真正去中心化的 Oracle 池——可靠、無需許可的鏈外資料存取，並內建激勵機制。"
-      },
-      "devFriendly": {
-        "title": "開發者友好",
-        "description": "世界級文件、開放工具和充滿活力的協作社群，讓在 Ergo 上構建變得輕鬆且富有創新性。"
-      }
-    }
-  },
   "whyErgo": {
     "title": "為什麼選 ERGO?",
     "subtitle": "為智能體設計的鏈:無需身分、無需預存資金、無需許可",
@@ -56,7 +16,7 @@
       "sustainable": {
         "title": "零 Gas 啟動",
         "subtitle": "Babel Fees",
-        "description": "代理可用任意代幣支付費用——不僅限於 ERG。啟動後交付一張 Note，即可立即交易。無需預先注資的錢包。"
+        "description": "代理人可以用受支援的代幣兌換成 ERG 來支付手續費，而不必總是預先準備 ERG。啟動代理人，交給它一張 Note，起步就更簡單。"
       }
     },
     "additionalFeatures": {
@@ -78,6 +38,22 @@
     },
     "titleStart": "為什麼選擇",
     "titleHighlight": "Ergo",
-    "titleEnd": "？"
+    "titleEnd": "？",
+    "thesis": "這是同一個理念的延伸。讓 Ergo 成為 DeFi、隱私與健全貨幣之 PoW/eUTXO 鏈的特性，也使它成為自主工作的可靠基礎：可預測的成本、腳本層級的條件、原生代幣與中立的結算。",
+    "soundMoney": "健全貨幣",
+    "sources": {
+      "eutxo": "eUTXO 文件",
+      "whitepaper": "Ergo 白皮書",
+      "architecture": "架構",
+      "accord": "Accord Protocol 程式庫",
+      "babel": "關於 Babel Fees",
+      "pattern": "模式說明",
+      "node": "Ergo 節點原始碼",
+      "security": "稽核與揭露"
+    },
+    "caveats": {
+      "prototypes": "參考實作（ChainCash、Accord SDK）是開源原型，尚未經過稽核。",
+      "thirdParty": "第三方 dApp、跨鏈橋與錢包可能有自己的控制機制，請逐一查證各個專案。"
+    }
   }
 }

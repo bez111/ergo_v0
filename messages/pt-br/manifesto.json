@@ -1,44 +1,4 @@
 {
-  "manifesto": {
-    "title": "MANIFESTO",
-    "content": {
-      "paragraph1": "Em um mundo de vigilância e controle crescentes, defendemos a liberdade financeira e a privacidade.",
-      "paragraph2": "Ergo é construído sobre os princípios fundamentais que impulsionaram a revolução cripto original: sistemas abertos, sem permissão e seguros que empoderam as pessoas comuns.",
-      "paragraph3": "Rejeitamos a centralização do poder. Rejeitamos o estado de vigilância. Rejeitamos a captura corporativa dos nossos sistemas financeiros.",
-      "paragraph4": "Ergo fornece as ferramentas para que as pessoas protejam suas interações financeiras por meio de dinheiro contratual — programável, privado e imparável.",
-      "conclusion": "Isso não é apenas tecnologia. É resistência."
-    }
-  },
-  "corePillars": {
-    "title": "PILARES FUNDAMENTAIS",
-    "subtitle": "Ergo combina princípios comprovados com criptografia de ponta",
-    "pillars": {
-      "security": {
-        "title": "SEGURANÇA (POW)",
-        "description": "O PoW Autolykos v2 resistente a ASICs garante descentralização robusta, mineração justa e segurança de longo prazo para todos."
-      },
-      "programmability": {
-        "title": "PROGRAMABILIDADE (eUTXO + ERGOSCRIPT)",
-        "description": "Contratos formalmente verificáveis, expressivos e seguros — alimentados pelo ErgoScript e pelo modelo eUTXO avançado."
-      },
-      "sustainability": {
-        "title": "SUSTENTABILIDADE (STORAGE RENT)",
-        "description": "O storage rent e os custos previsíveis mantêm a saúde da rede a longo prazo e previnem o inchaço da blockchain."
-      },
-      "privacy": {
-        "title": "PRIVACIDADE",
-        "description": "Privacidade no nível de protocolo usando protocolos Sigma — habilitando dApps e transações confidenciais."
-      },
-      "oraclePools": {
-        "title": "ORACLE POOLS",
-        "description": "Os primeiros oracle pools verdadeiramente descentralizados — acesso confiável e sem permissão a dados off-chain com incentivos integrados."
-      },
-      "devFriendly": {
-        "title": "AMIGÁVEL AO DESENVOLVEDOR",
-        "description": "Documentação de classe mundial, ferramentas abertas e uma comunidade vibrante e colaborativa tornam o desenvolvimento no Ergo fácil e inovador."
-      }
-    }
-  },
   "whyErgo": {
     "title": "POR QUE ERGO?",
     "subtitle": "Uma chain projetada para agentes transacionarem sem identidade, pré-financiamento ou permissão",
@@ -56,7 +16,7 @@
       "sustainable": {
         "title": "ZERO PRÉ-FINANCIAMENTO DE GAS",
         "subtitle": "Babel Fees",
-        "description": "Agentes pagam taxas em qualquer token — não apenas ERG. Inicie, entregue uma Note e ele transaciona imediatamente. Nenhuma carteira pré-financiada necessária."
+        "description": "Os agentes podem pagar taxas com tokens aceitos, convertidos em ERG, em vez de sempre manter ERG de antemão. Inicie o agente, entregue uma Note e simplifique o primeiro passo."
       }
     },
     "additionalFeatures": {
@@ -78,6 +38,22 @@
     },
     "titleStart": "Por que",
     "titleHighlight": "Ergo",
-    "titleEnd": "?"
+    "titleEnd": "?",
+    "thesis": "É a mesma tese, ampliada. As propriedades que fazem da Ergo uma rede PoW/eUTXO para DeFi, privacidade e dinheiro sólido também a tornam uma base confiável para o trabalho autônomo: custos previsíveis, condições no script, tokens nativos e liquidação neutra.",
+    "soundMoney": "Dinheiro sólido",
+    "sources": {
+      "eutxo": "Documentação do eUTXO",
+      "whitepaper": "Whitepaper da Ergo",
+      "architecture": "Arquitetura",
+      "accord": "Repositório do Accord Protocol",
+      "babel": "Sobre as Babel Fees",
+      "pattern": "Referência do padrão",
+      "node": "Código-fonte do nó da Ergo",
+      "security": "Auditorias e divulgações"
+    },
+    "caveats": {
+      "prototypes": "As implementações de referência (ChainCash, SDKs do Accord) são protótipos de código aberto, ainda sem auditoria.",
+      "thirdParty": "dApps, pontes e carteiras de terceiros podem ter controles próprios: verifique cada projeto."
+    }
   }
 }

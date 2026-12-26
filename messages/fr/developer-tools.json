@@ -101,7 +101,7 @@
       "toolResponse": "réponse de l’outil",
       "copied": "Copié",
       "copy": "Copier",
-      "developerServicesErgo": "Services pour développeurs | Ergo",
+      "developerServicesErgo": "Services pour développeurs",
       "aLiveDeveloperWorkbenchForErgoTestnetFaucet": "Un atelier de développement Ergo connecté aux services en direct : robinet du réseau de test, inspection d’adresses, recherche de boîtes et de transactions, vérification des reçus Sage, hachage Blake2b, état de MCP et index des services lisible par machine.",
       "ergoDeveloperServices": "Services Ergo pour développeurs",
       "fastHelpersForBuildersFaucetInspectorsReceiptVerifier": "Des outils rapides pour les développeurs : robinet, inspecteurs, vérification de reçus, hachage, MCP et état des services en direct.",
@@ -552,7 +552,7 @@
       }
     },
     "ergoConnect": {
-      "ergoConnectWalletBoundaryErgo": "Périmètre du portefeuille ErgoConnect | Ergo",
+      "ergoConnectWalletBoundaryErgo": "Périmètre du portefeuille ErgoConnect",
       "aTrustConnectStyleCAIPNativeWalletBoundarySpec": "Spécification du périmètre du portefeuille selon le modèle TrustConnect et les normes CAIP pour les parcours de travail autonome sur Ergo : connexion au portefeuille, preuve ErgoAuth, relais ErgoPay, contrôles de politique, transactions réduites, reçus et accès au réseau principal conditionné à un audit.",
       "ergoConnectWalletBoundary": "Périmètre du portefeuille ErgoConnect",
       "connectWalletsDelegateSafelySignOnlyPolicyApproved": "Connectez les portefeuilles, déléguez en toute sécurité, signez uniquement les intentions autorisées par la politique et associez chaque action d’agent à un reçu vérifiable.",
@@ -694,7 +694,7 @@
       "specStatus": "Spécification de démarrage sur le réseau de test"
     },
     "registry": {
-      "agentServiceRegistryErgo": "Registre des services d’agents | Ergo",
+      "agentServiceRegistryErgo": "Registre des services d’agents",
       "bootstrapRegistryForErgoAutonomousWorkServicesCapabilities": "Registre de démarrage des services de travail autonome sur Ergo : capacités, tarifs, Notes acceptées, exigences relatives aux prédicats, schémas de reçus, points d’accès MCP/OpenAPI, preuves et limites d’usage du réseau principal.",
       "ergoAgentServiceRegistry": "Registre Ergo des services d’agents",
       "machineReadableServiceRegistryForTheErgoAgent": "Registre de services lisible par machine pour les ressources de preuve de l’économie des agents sur le réseau de test Ergo.",
@@ -811,7 +811,7 @@
       "quickstart": "Démarrage rapide"
     },
     "payments": {
-      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Compensation du travail autonome et architecture des paiements d’agents | Ergo",
+      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Compensation du travail autonome et architecture des paiements d’agents",
       "technicalReferenceForAutonomousWorkClearingAndAgent": "Référence technique sur la compensation du travail autonome et les paiements d’agents sur Ergo : Reserve, Note, Tracker, Acceptance Predicate, exemples Fleet SDK, reçus et limites de règlement conditionnées à un audit.",
       "autonomousWorkClearingAgentPaymentsOnErgo": "Compensation du travail autonome et paiements d’agents sur Ergo",
       "reserveNoteTrackerPredicateFourPrimitivesForBuilding": "Reserve · Note · Tracker · Predicate : quatre primitives pour construire des reçus vérifiables de règlement entre agents. Avec des exemples Fleet SDK.",
@@ -887,7 +887,7 @@
       "ergoAgentEconomyProofExplorer": "Explorateur de preuves de l’économie des agents Ergo",
       "machineReadableProofExplorerForErgoTestnetAgent": "Explorateur de preuves lisibles par machine : reçus de l’économie des agents sur le réseau de test Ergo, preuves de conformité, état de MCP, état du paquet du widget et conditions d’audit.",
       "publicAPIProbesAndReceiptBundleInspection": "vérifications de l’API publique et examen des dossiers de reçu",
-      "agentEconomyProofExplorerErgo": "Explorateur de preuves de l’économie des agents | Ergo",
+      "agentEconomyProofExplorerErgo": "Explorateur de preuves de l’économie des agents",
       "aPublicProofExplorerForErgoSTestnet": "Un explorateur public de preuves pour l’économie des agents sur le réseau de test Ergo : dossiers de reçu Sage, preuves de conformité Accord, état de MCP, widget Sage et passage au réseau principal conditionné à un audit.",
       "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Examinez les preuves disponibles en direct : paiements sur le réseau de test, preuves historiques Accord, MCP, paquet du widget et état de l’accès au réseau principal.",
       "ergoAgentEconomyProofExplorerText": "Explorateur de preuves de l’économie des agents Ergo",

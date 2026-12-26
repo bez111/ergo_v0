@@ -4,7 +4,7 @@
       "badge": "工作演示",
       "title": "真实可运行的流程，",
       "titleHighlight": "而非模型图。",
-      "description": "三个可组合的流程，均在 Ergo 测试网上运行。每个示例包含合约逻辑、Fleet SDK 代码以及完整的复现步骤。",
+      "description": "智能体支付只是第一步。这个演示进一步展示可编程信用：在 Ergo 测试网上使用有额度限制的 Notes、策略限制、工作验证和结算收据。",
       "ctaTestnet": "获取测试网 ERG",
       "ctaArchitecture": "架构说明"
     },
@@ -18,7 +18,7 @@
     },
     "demoItems": {
       "apiCall": {
-        "statusLabel": "测试网上线",
+        "statusLabel": "测试网参考流程",
         "title": "Agent 购买 API 调用",
         "tagline": "一次调用。一个证明。无需持久账户。",
         "description": "自主 Agent 创建一张票据，发送给 API 提供商。提供商在链上验证接受条件并返回响应。无需 API 密钥、账单账户或 Stripe。",
@@ -37,18 +37,18 @@
         }
       },
       "credit": {
-        "statusLabel": "测试网上线",
-        "title": "Agent 信用支付",
-        "tagline": "储备已部署。票据已发行。追踪器持续监控。",
-        "description": "部署一个带抵押品的储备合约。票据按信用额度上限发行。Agent 随时间消费票据，追踪器监控总使用量。当达到阈值时，储备自动结算。",
+        "statusLabel": "测试网参考流程",
+        "title": "智能体向子智能体发放信用",
+        "tagline": "储备已部署。有额度限制的票据已发行。追踪器监控中。",
+        "description": "父智能体创建受策略约束的预算，而不交出私钥。票据以储备为担保发行，由子智能体使用，按任务规则验证，且只在明确的结算条件下兑付。",
         "flow": [
           "储备合约以 10 ERG 抵押 + 100 ERG 信用额度部署",
-          "基于储备发行票据（不超过额度）",
-          "Agent 将票据转给提供商作为支付",
+          "以储备为担保发行有额度限制的票据（达到上限为止）",
+          "子智能体把票据作为附任务条件的信用转给服务提供方",
           "追踪器在链上更新累计余额",
-          "余额达到阈值时自动结算"
+          "只有满足验证规则后才会兑付"
         ],
-        "why": "信用是经济效率的基础。这里无需银行即可实现——仅凭合约和密码学证明。",
+        "why": "可验证的流程让付款值得信赖。可编程信用让智能体在最终结算前就能协调未来的工作。",
         "links": {
           "chaincashPaper": "ChainCash 论文",
           "architecture": "架构说明",
@@ -56,7 +56,7 @@
         }
       },
       "community": {
-        "statusLabel": "已规划 — 日期待定",
+        "statusLabel": "规划中的参考流程",
         "title": "社区储备 + 追踪器",
         "tagline": "本地市场。算力合作社。Agent 网络。",
         "description": "一组参与者将 ERG 汇入共享储备。社区票据按比例发行。接受条件定义成员规则。成员可随时从储备中赎回票据换取 ERG。",
@@ -122,7 +122,7 @@
       "badge": "测试网沙盒",
       "title": "生成你的第一笔 Agent 支付",
       "description": "粘贴你的 Ergo 测试网地址，我们将获取你的实时 UTxO 并生成一个预填了真实数据的 Fleet SDK 脚本，可直接运行。",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5...（测试网地址）",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr...（测试网地址）",
       "generate": "生成",
       "fetching": "获取中…",
       "needTestnetErg": "需要测试网 ERG？",
@@ -144,7 +144,7 @@
       "errorNetwork": "无法连接测试网 API。请检查你的网络连接。"
     },
     "lookup": {
-      "badge": "主网实时查询",
+      "badge": "主网数据",
       "title": "地址余额查询",
       "description": "实时从区块链查询任意 Ergo 地址余额。真实数据，真实网络。",
       "placeholder": "9hHDQb26AjnJ...（粘贴任意 Ergo 地址）",
@@ -159,6 +159,30 @@
     "cta": {
       "title": "你的使用场景不符合以上示例？",
       "description": "告诉我们你在构建什么，我们将帮你找到合适的流程或设计一个新的方案。"
+    },
+    "tracks": {
+      "starter": "克隆入门仓库",
+      "eyebrow": "Accord 演示",
+      "title": "付款、工具、API 与信用",
+      "description": "这些页面说明您可以自行执行的流程。先从模拟模式开始，只有在源代码和收据可以重现时，才会加入测试网模式。",
+      "items": {
+        "x402": {
+          "title": "x402 Accord 网关",
+          "body": "一个 402 请求、一份 Accord 协议和一组收据。"
+        },
+        "mcp": {
+          "title": "付费 MCP 工具",
+          "body": "智能体按照政策调用付费工具，并取得收据。"
+        },
+        "api": {
+          "title": "智能体为 API 付款",
+          "body": "不只检查付款，也检查工作成果的付费 API 调用。"
+        },
+        "credit": {
+          "title": "智能体信用 Note",
+          "body": "在结算前提供给子智能体的有限信用。"
+        }
+      }
     }
   }
 }

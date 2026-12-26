@@ -101,7 +101,7 @@
       "toolResponse": "ツールの応答",
       "copied": "コピーしました",
       "copy": "コピー",
-      "developerServicesErgo": "開発者向けサービス | Ergo",
+      "developerServicesErgo": "開発者向けサービス",
       "aLiveDeveloperWorkbenchForErgoTestnetFaucet": "Ergo の開発ツール。テストネット用フォーセット、アドレス検査、ボックス・トランザクション検索、Sage 領収証の検証、Blake2b ハッシュ計算、MCP の稼働状況、機械可読なサービス一覧を利用できます。",
       "ergoDeveloperServices": "Ergo 開発者向けサービス",
       "fastHelpersForBuildersFaucetInspectorsReceiptVerifier": "フォーセット、各種検査、領収証の検証、ハッシュ計算、MCP、サービスの稼働状況をまとめて確認できます。",
@@ -552,7 +552,7 @@
       }
     },
     "ergoConnect": {
-      "ergoConnectWalletBoundaryErgo": "ErgoConnect のウォレット権限境界 | Ergo",
+      "ergoConnectWalletBoundaryErgo": "ErgoConnect のウォレット権限境界",
       "aTrustConnectStyleCAIPNativeWalletBoundarySpec": "Ergo の自律タスク向けに、TrustConnect に倣い CAIP に準拠してウォレットの権限境界を定める仕様。接続、ErgoAuth 証明、ErgoPay への引き渡し、ポリシー検証、縮約済み取引、領収証、監査後のメインネット開放を扱います。",
       "ergoConnectWalletBoundary": "ErgoConnect のウォレット権限境界",
       "connectWalletsDelegateSafelySignOnlyPolicyApproved": "ウォレットを接続して権限を安全に委任し、ポリシーが承認した支払い意図だけに署名します。エージェントの各操作には検証可能な領収証を添付します。",
@@ -694,7 +694,7 @@
       "specStatus": "初期仕様・テストネット"
     },
     "registry": {
-      "agentServiceRegistryErgo": "エージェントサービスレジストリ | Ergo",
+      "agentServiceRegistryErgo": "エージェントサービスレジストリ",
       "bootstrapRegistryForErgoAutonomousWorkServicesCapabilities": "Ergo 自律タスクサービスの初期レジストリ。機能、料金、受け付ける Note、述語要件、領収証スキーマ、MCP/OpenAPI エンドポイント、根拠資料、メインネットでの制限を掲載しています。",
       "ergoAgentServiceRegistry": "Ergo エージェントサービスレジストリ",
       "machineReadableServiceRegistryForTheErgoAgent": "Ergo Agent Economy のテストネット上の証明を扱う、機械可読なサービスレジストリです。",
@@ -811,7 +811,7 @@
       "quickstart": "クイックスタート"
     },
     "payments": {
-      "autonomousWorkClearingAgentPaymentArchitectureErgo": "自律タスクの清算とエージェント決済の設計 | Ergo",
+      "autonomousWorkClearingAgentPaymentArchitectureErgo": "自律タスクの清算とエージェント決済の設計",
       "technicalReferenceForAutonomousWorkClearingAndAgent": "Ergo における自律タスクの清算とエージェント決済の技術資料。Reserve、Note、Tracker、Acceptance Predicate、Fleet SDK の実装例、領収証、監査を条件とする決済範囲を扱います。",
       "autonomousWorkClearingAgentPaymentsOnErgo": "Ergo の自律タスク清算とエージェント決済",
       "reserveNoteTrackerPredicateFourPrimitivesForBuilding": "Reserve・Note・Tracker・Predicate の4要素で、エージェント間の検証可能な決済領収証を構築します。Fleet SDK の実装例を掲載しています。",
@@ -887,7 +887,7 @@
       "ergoAgentEconomyProofExplorer": "Ergo エージェントエコノミー証明エクスプローラー",
       "machineReadableProofExplorerForErgoTestnetAgent": "Ergo テストネット上のエージェント決済領収証、適合性の証拠、MCP の稼働状況、ウィジェットパッケージの状態、監査の進捗を機械可読な形式で公開します。",
       "publicAPIProbesAndReceiptBundleInspection": "公開 API の照会と領収証一式の検査",
-      "agentEconomyProofExplorerErgo": "エージェントエコノミー証明エクスプローラー | Ergo",
+      "agentEconomyProofExplorerErgo": "エージェントエコノミー証明エクスプローラー",
       "aPublicProofExplorerForErgoSTestnet": "Ergo テストネットのエージェントエコノミー向け公開証明エクスプローラー。Sage の領収証一式、Accord の適合性証拠、MCP の稼働状況、Sage ウィジェット、監査を条件とするメインネット開放を確認できます。",
       "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "テストネット決済、過去の Accord 証拠、MCP、ウィジェットパッケージ、メインネットの開放状態を確認できます。",
       "ergoAgentEconomyProofExplorerText": "Ergo エージェントエコノミー証明エクスプローラー",

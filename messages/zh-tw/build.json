@@ -4,10 +4,10 @@
       "tag": "技術架構",
       "titleStart": "代理支付堆疊：",
       "titleHighlight": "參考架構",
-      "description": "四個鏈上原語。三個可組合流程。從單一API呼叫到完整的社區貨幣，在Ergo上建構代理對代理支付所需的一切。",
+      "description": "面向測試網開發者的參考架構：Accord 協議、驗證收據、結算收據、錢包策略，以及 Note/Reserve 式的可程式化信用模式。請把它當作設計地圖，而不是可直接用於主網的藍圖。",
       "ctaChainCash": "ChainCash儲存庫",
       "ctaCodeExamples": "程式碼範例",
-      "ctaLiveDemos": "即時演示"
+      "ctaLiveDemos": "測試網演示"
     },
     "breadcrumbs": {
       "agentEconomy": "代理經濟",
@@ -35,7 +35,7 @@
           "不記名工具——無需身份",
           "點對點可轉移",
           "可對Reserve合約贖回",
-          "以任何代幣計價"
+          "以受支援的資產計價"
         ]
       },
       "tracker": {
@@ -64,7 +64,7 @@
     "flows": {
       "sectionLabel": "範例流程",
       "heading": "三個可組合流程",
-      "seeLiveDemo": "查看即時演示",
+      "seeLiveDemo": "查看測試網演示",
       "apiCall": {
         "title": "流程A：代理購買API呼叫",
         "description": "一次呼叫。一個證明。無需持久帳戶。",
@@ -88,24 +88,24 @@
         ]
       },
       "credit": {
-        "title": "流程B：代理以信用支付",
-        "description": "部署Reserve。發行Note。Tracker監控。",
+        "title": "流程B：代理向子代理發放信用",
+        "description": "準備金已部署。有額度限制的票據已發行。追蹤器監控中。",
         "steps": [
           {
             "label": "部署Reserve",
             "detail": "將ERG鎖定在帶信用限額的Reserve合約中"
           },
           {
-            "label": "發行Note",
-            "detail": "在信用限額內對Reserve建立Note"
+            "label": "發行有額度限制的Note",
+            "detail": "在信用限額內以Reserve為擔保建立可兌付的Note"
           },
           {
-            "label": "代理使用Note",
-            "detail": "Note轉移給提供者，Tracker更新"
+            "label": "子代理使用Note",
+            "detail": "Note只在策略範圍內轉給服務提供者"
           },
           {
-            "label": "自動結算",
-            "detail": "達到閾值時，Reserve結算未清Note"
+            "label": "經驗證的結算",
+            "detail": "Reserve只依明確的兌付規則結清未兌付的Note"
           }
         ]
       },
@@ -138,10 +138,10 @@
       "recommended": "推薦",
       "docs": "文件",
       "fleetSdk": {
-        "desc": "在瀏覽器或Node.js中建構交易。代理支付的最佳起點。"
+        "desc": "在瀏覽器或 Node.js 中建構交易。這是開始結算自主工作的最佳起點。"
       },
       "sigmaRust": {
-        "desc": "高效能簽名和序列化。適合生產環境的代理基礎設施。"
+        "desc": "為進階整合提供高效能的簽名和序列化。處理真實資金前，請採用經稽核的託管方式和策略控管。"
       },
       "appKit": {
         "desc": "用於後端服務、機器人和伺服器端代理的全功能SDK。"
@@ -151,10 +151,10 @@
       }
     },
     "status": {
-      "sectionLabel": "目前狀態",
+      "sectionLabel": "狀態",
       "heading": "堆疊狀態",
-      "description": "五個層級已上線。兩個是開放問題。加入GitHub上的討論——這些是代理貨幣中最有趣的未解決問題。",
-      "legendLive": "在mainnet / testnet上運行",
+      "description": "Ergo 主網提供基礎結算層。除非某個實作已通過稽核並明確標示為可用於正式環境，否則 Accord、ChainCash/Basis 和 Note/Reserve/Tracker 參考流程都以測試網為先。",
+      "legendLive": "可用的基礎工具",
       "legendSoon": "即將推出",
       "legendOpen": "開放研究問題",
       "live": "運行中",
@@ -164,7 +164,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "ChainCash伺服器（Note + Reserve）",
+      "chainCash": "ChainCash 原型（票據 + 儲備）",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "agent-economy-starter儲存庫",
       "identityLayer": "代理身份層"
@@ -180,12 +180,12 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "用任何代幣支付手續費——對代理至關重要"
+        "desc": "在有 Babel 盒子或兌換路徑時，以受支援的代幣支付手續費，這對代理人的使用體驗很重要"
       }
     },
     "cta": {
       "title": "正在建構代理？與我們聯繫。",
-      "description": "預約設計會議、獲取程式碼審查或加入建構者名單。我們將在24小時內回覆。"
+      "description": "預約設計討論、取得程式碼審查，或加入開發者名單。我們會回覆具體的下一步。"
     }
   },
   "quickstartPage": {
@@ -220,8 +220,8 @@
     "nextCard1Title": "代理支付架構",
     "nextCard1Desc": "Reserve、Note、Tracker、Acceptance Predicate——完整的技術參考",
     "nextCard2Title": "7步驟Playbook",
-    "nextCard2Desc": "從環境設定到mainnet部署——完整的建構者指南",
-    "nextCard3Title": "即時演示",
+    "nextCard2Desc": "從環境設定到測試網演示，再到以稽核為前提的發布規劃",
+    "nextCard3Title": "測試網演示",
     "nextCard3Desc": "在Ergo testnet上查看運行中的代理支付流程，開源",
     "nextCard4Title": "GitHub: Accord Protocol",
     "nextCard4Desc": "開源範例：基本支付、Note IOU、Acceptance Predicate",

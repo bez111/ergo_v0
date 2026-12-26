@@ -285,15 +285,15 @@ export const technologyTopics: TechnologyTopic[] = [
   {
     slug: "adaptive-emission",
     title: "Adaptive Emission",
-    description: "Dynamic monetary policy that can be adjusted through community governance for long-term economic stability",
-    shortDescription: "Community-governed monetary policy",
+    description: "A fixed supply of ERG, rewards spread until about 2045, and network parameters that miners change by vote",
+    shortDescription: "Fixed supply, parameters set by vote",
     category: "economics",
     status: "live",
     icon: CircleDollarSign,
     details: [
-      { icon: CircleDollarSign, title: "Parameter Tuning", description: "Adjust emission and economic parameters over time" },
-      { icon: TrendingUp, title: "Economic Flexibility", description: "Respond to changing market conditions" },
-      { icon: Users, title: "Community Input", description: "Governance-driven monetary policy decisions" },
+      { icon: CircleDollarSign, title: "Votes on parameters", description: "Miners adjust network parameters in small steps" },
+      { icon: TrendingUp, title: "Longer rewards", description: "EIP-27 spread the emission until about 2045" },
+      { icon: Users, title: "Soft forks", description: "New rules need 90% of the votes" },
     ],
     keywords: ["adaptive emission", "tokenomics", "monetary policy", "governance", "emission schedule"],
     relatedTopics: ["storage-rent", "secure-pow"],
@@ -326,24 +326,12 @@ export function getTechnologyBySlug(slug: string): TechnologyTopic | undefined {
   return technologyTopics.find(t => t.slug === slug)
 }
 
-export function getTechnologyByCategory(category: TechnologyCategory): TechnologyTopic[] {
-  return technologyTopics.filter(t => t.category === category)
-}
-
 export function getRelatedTechnologies(slug: string): TechnologyTopic[] {
   const topic = getTechnologyBySlug(slug)
   if (!topic) return []
   return topic.relatedTopics
     .map(s => getTechnologyBySlug(s))
     .filter((t): t is TechnologyTopic => t !== undefined)
-}
-
-export function getLiveTechnologies(): TechnologyTopic[] {
-  return technologyTopics.filter(t => t.status === "live")
-}
-
-export function getResearchTechnologies(): TechnologyTopic[] {
-  return technologyTopics.filter(t => t.status === "research")
 }
 
 // Category labels for UI

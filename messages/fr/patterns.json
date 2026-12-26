@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "Patterns ErgoScript — Modèles de contrats intelligents pour Ergo | ergo.org",
-      "description": "18 patterns éprouvés de contrats intelligents ErgoScript. Mécaniques de tokens, verrouillages temporels, multisig, primitives DeFi, intégration d'oracles. Copiez, adaptez et déployez."
+      "title": "Patterns ErgoScript — Modèles de contrats intelligents pour Ergo",
+      "description": "18 modèles de smart contracts ErgoScript avec indicateur de maturité : tokens, verrous temporels, multisig, briques DeFi, intégration d’oracles. Copiez, adaptez et vérifiez le statut avant toute mise en ligne sur le mainnet.",
+      "keywords": "modèles ErgoScript, contrats intelligents Ergo, exemples ErgoScript, modèles eUTXO, développeur Ergo, modèles blockchain, modèles DeFi, contrats intelligents à copier-coller"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "Patterns",
-      "subtitle": "Patterns éprouvés de contrats intelligents pour Ergo. Copiez, adaptez et déployez. Des mécaniques de tokens aux primitives DeFi."
+      "subtitle": "Modèles de smart contracts pour Ergo avec indicateur de maturité. Copiez, adaptez et vérifiez le statut de chaque modèle avant de l’utiliser en production."
     },
     "search": {
       "placeholder": "Rechercher des patterns (ex. : 'swap', 'multisig', 'oracle')...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "Patterns de développement"
     },
+    "resources": "Ressources",
+    "relatedPatterns": "Modèles connexes",
+    "difficulty": {
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé",
+      "expert": "Expert"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "Explorer les guides",
+      "builderResources": "Ressources développeur",
+      "heading": "Quelle est la",
+      "headingAccent": "suite ?",
+      "browseAllPatterns": "Voir tous les patterns",
+      "browsePatternsSubtitle": "18 patterns disponibles",
+      "explorePlaybooksSubtitle": "Guides pas à pas",
+      "builderResourcesSubtitle": "Boîte à outils complète"
+    },
+    "emailCapture": {
+      "title": "Améliorez vos compétences ErgoScript",
+      "description": "Recevez des notifications sur les nouveaux patterns, tutoriels et ressources développeur."
+    },
     "hero": {
       "viewCode": "Voir le code"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "Considérations de frais",
       "relatedPatterns": "Patterns associés"
     },
-    "copyCode": "Copier le code",
-    "whatsNext": {
-      "heading": "Quelle est la",
-      "headingAccent": "suite ?",
-      "browseAllPatterns": "Voir tous les patterns",
-      "browsePatternsSubtitle": "18 patterns disponibles",
-      "explorePlaybooks": "Explorer les guides",
-      "explorePlaybooksSubtitle": "Guides pas à pas",
-      "builderResources": "Ressources développeur",
-      "builderResourcesSubtitle": "Boîte à outils complète"
-    },
-    "emailCapture": {
-      "title": "Améliorez vos compétences ErgoScript",
-      "description": "Recevez des notifications sur les nouveaux patterns, tutoriels et ressources développeur."
-    }
+    "copyCode": "Copier le code"
   }
 }

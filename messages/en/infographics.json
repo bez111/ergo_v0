@@ -1,40 +1,9 @@
 {
-  "infographicDetail": {
-    "seo": {
-      "titleSuffix": "Ergo Infographics",
-      "notFound": {
-        "title": "Infographic Not Found",
-        "description": "The requested infographic could not be found."
-      }
-    },
-    "backToInfographics": "Back to Infographics",
-    "published": "Published",
-    "minRead": "min read",
-    "tags": "Tags",
-    "exploreMore": {
-      "title": "Explore More Ergo Infographics",
-      "description": "Discover visual guides to Ergo's PoW, eUTXO smart contracts, storage rent, privacy and more.",
-      "button": "Browse All Infographics"
-    }
-  },
   "infographicsPage": {
     "seo": {
       "title": "Ergo Blockchain Infographics — Visual Guides to PoW, DeFi, Storage Rent & Privacy",
       "description": "Discover visual explainers of Ergo: PoW consensus, eUTXO smart contracts, storage rent, Sigma privacy, NiPoPoWs and more. Save, share, and reuse with attribution.",
       "keywords": "Ergo infographics, blockchain visual guides, Ergo PoW explained, eUTXO diagrams, storage rent visualization, Sigma protocols infographic, NiPoPoWs explained, Ergo vs VC chains, Autolykos mining, ErgoScript tutorial, oracle pools diagram, blockchain education, visual learning, Ergo ecosystem"
-    },
-    "schema": {
-      "collection": {
-        "name": "Ergo Blockchain Infographics",
-        "description": "Visual guides to Ergo's PoW, eUTXO smart contracts, storage rent, privacy and global settlement. Save, share, and reuse them with attribution to ergoblockchain.org."
-      },
-      "breadcrumbs": {
-        "infographics": "Infographics"
-      },
-      "itemList": {
-        "name": "Ergo Blockchain Infographics Collection",
-        "description": "Visual guides to Ergo's PoW, eUTXO smart contracts, storage rent, privacy and global settlement."
-      }
     },
     "breadcrumbs": {
       "infographics": "Infographics"
@@ -49,7 +18,6 @@
     },
     "filters": {
       "searchPlaceholder": "Search infographics (e.g. 'storage rent', 'NiPoPoWs', 'VC chains')",
-      "filters": "Filters",
       "sortNewest": "Newest",
       "sortPopular": "Most popular",
       "sortAZ": "A-Z"
@@ -65,7 +33,6 @@
       "next": "Next"
     },
     "card": {
-      "new": "New",
       "visualGuide": "Visual guide"
     },
     "shareMenu": {
@@ -76,15 +43,13 @@
       "shareOn": "Share on",
       "copyLink": "Copy link",
       "linkCopied": "Link copied",
-      "linkCopiedToast": "Thanks for spreading Ergo.",
       "downloadTitle": "Download",
       "downloadDescription": "Choose the best format for reusing this infographic across social, blogs and decks.",
       "pngStandard": "PNG - Standard (1920x1080)",
       "pngStandardDesc": "Landscape PNG for desktop and social feeds",
       "embedCode": "Embed code (HTML)",
       "embedCodeDesc": "Copy HTML snippet to embed this infographic",
-      "embedCopied": "Embed code copied to your clipboard.",
-      "close": "Close"
+      "embedCopied": "Embed code copied to your clipboard."
     },
     "howToUse": {
       "title": "How to use these infographics",
@@ -109,7 +74,7 @@
         "title": "Common Questions",
         "items": [
           {
-            "href": "/questions/what-is-ergo",
+            "href": "/questions/what-is-ergo-blockchain",
             "text": "What is Ergo blockchain?"
           },
           {

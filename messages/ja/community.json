@@ -1,130 +1,25 @@
 {
   "community": {
     "hero": {
-      "title": "ERGOコミュニティ",
-      "description": "分散型金融の未来を構築している情熱的な開発者、研究者、愛好家とつながろう。Ergoの進化を形作るあなたの声が重要です。"
+      "title": "ERGOコミュニティ"
     },
     "platforms": {
       "title": "コミュニケーションハブ",
-      "labels": {
-        "members": "メンバー",
-        "activity": "アクティビティ"
-      },
       "discord": {
         "name": "Discord",
-        "description": "リアルタイムの議論、AMAセッション、技術サポート",
-        "members": "15K+",
-        "activity": "24/7",
-        "buttonText": "Discordに参加する",
-        "features": {
-          "liveChat": "ライブチャット",
-          "voiceChannels": "音声チャンネル",
-          "developerSupport": "開発者サポート",
-          "communityEvents": "コミュニティイベント"
-        }
+        "buttonText": "Discordに参加する"
       },
       "telegram": {
-        "name": "Telegram",
-        "description": "クイックアップデート、お知らせ、グローバルコミュニティ",
-        "members": "12K+",
-        "activity": "アクティブ",
-        "buttonText": "Telegramに参加する",
-        "features": {
-          "instantUpdates": "即時アップデート",
-          "mobileFirst": "モバイルファースト",
-          "globalReach": "グローバルリーチ",
-          "newsAlerts": "ニュース＆アラート"
-        }
+        "name": "Telegram"
       },
       "reddit": {
-        "name": "Reddit",
-        "description": "深い議論、ミーム、コミュニティコンテンツ",
-        "members": "8K+",
-        "activity": "毎日",
-        "buttonText": "r/ergonautsを訪問する",
-        "features": {
-          "longFormPosts": "長文投稿",
-          "communityVoting": "コミュニティ投票",
-          "memesContent": "ミーム＆コンテンツ",
-          "discussions": "議論"
-        }
+        "name": "Reddit"
       },
       "forum": {
-        "name": "ErgoForum",
-        "description": "技術的な議論、EIP、ガバナンス",
-        "members": "3K+",
-        "activity": "毎週",
-        "buttonText": "フォーラムを訪問する",
-        "features": {
-          "technicalDeepDives": "技術的な深掘り",
-          "governance": "ガバナンス",
-          "eipDiscussions": "EIP議論",
-          "research": "研究"
-        }
-      }
-    },
-    "contributions": {
-      "title": "コントリビューションマトリクス",
-      "description": "すべてのコントリビューションがErgoエコシステムを強化します。インパクトを与えるためのあなたのパスを見つけよう。",
-      "types": {
-        "development": {
-          "title": "開発",
-          "description": "dApps、ツール、インフラストラクチャを構築する",
-          "tasks": {
-            "smartContracts": "スマートコントラクト",
-            "frontendApps": "フロントエンドアプリ",
-            "toolsLibraries": "ツール＆ライブラリ"
-          }
-        },
-        "content": {
-          "title": "コンテンツ制作",
-          "description": "記事、動画、チュートリアル、ドキュメント",
-          "tasks": {
-            "technicalWriting": "技術ライティング",
-            "videoContent": "動画コンテンツ",
-            "tutorials": "チュートリアル"
-          }
-        },
-        "support": {
-          "title": "コミュニティサポート",
-          "description": "新参者を助け、質問に答える",
-          "tasks": {
-            "userSupport": "ユーザーサポート",
-            "onboarding": "オンボーディング",
-            "mentoring": "メンタリング"
-          }
-        },
-        "governance": {
-          "title": "ガバナンス",
-          "description": "プロトコルの決定に参加する",
-          "tasks": {
-            "eipReviews": "EIPレビュー",
-            "voting": "投票",
-            "proposals": "提案"
-          }
-        },
-        "infrastructure": {
-          "title": "インフラストラクチャ",
-          "description": "ノードの運用、マイニング、ネットワークサポート",
-          "tasks": {
-            "nodeOperation": "ノード運用",
-            "mining": "マイニング",
-            "networkSecurity": "ネットワークセキュリティ"
-          }
-        },
-        "research": {
-          "title": "研究",
-          "description": "プロトコル研究と改善",
-          "tasks": {
-            "academicResearch": "学術研究",
-            "protocolAnalysis": "プロトコル分析",
-            "innovation": "イノベーション"
-          }
-        }
+        "name": "ErgoForum"
       }
     },
     "guidelines": {
-      "title": "コミュニティプロトコル",
       "encouraged": {
         "title": "奨励される行動",
         "items": {
@@ -145,12 +40,6 @@
           "violatingRules": "プラットフォーム固有のルール違反"
         }
       }
-    },
-    "cta": {
-      "title": "つながる準備はできてる？",
-      "description": "DeFiの未来を構築している数千人の開発者、研究者、愛好家に参加しよう",
-      "joinDiscord": "Discordに参加する",
-      "exploreMore": "もっと探索する"
     }
   },
   "communityClient": {
@@ -160,7 +49,6 @@
       "subtitle": "分散型金融の未来を構築している情熱的な開発者、研究者、愛好家とつながろう。Ergoの進化を形作るあなたの声が重要です。"
     },
     "platforms": {
-      "sectionTitle": "コミュニケーションハブ",
       "followers": "フォロワー",
       "updates": "アップデート"
     },
@@ -184,36 +72,7 @@
       "clickForGuide": "詳細ガイドはここをクリック"
     },
     "guidelines": {
-      "sectionTitle": "コミュニティプロトコル",
-      "positive": {
-        "title": "奨励される行動",
-        "items": [
-          "敬意を持った建設的な議論",
-          "新参者を助け、知識を共有する",
-          "プロジェクトとドキュメントにコントリビュートする",
-          "建設的なフィードバックを提供する",
-          "コミュニティガイドラインに従う"
-        ]
-      },
-      "negative": {
-        "title": "禁止される行動",
-        "items": [
-          "スパム、フラッディング、スレッド外のコンテンツ",
-          "誤情報やFUDの拡散",
-          "個人攻撃やハラスメント",
-          "過度な自己宣伝",
-          "プラットフォーム固有のルール違反"
-        ]
-      }
-    },
-    "cta": {
-      "title": "つながった",
-      "titleHighlight": "まま",
-      "subtitle": "最新のアップデート、お知らせ、コミュニティのハイライトをメールでお届けします",
-      "emailPlaceholder": "メールアドレスを入力してください",
-      "subscribe": "購読する",
-      "thankYou": "購読ありがとうございます！",
-      "confirmationMessage": "Ergoコミュニティのアップデートをお届けします。"
+      "sectionTitle": "コミュニティプロトコル"
     }
   }
 }

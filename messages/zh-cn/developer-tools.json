@@ -101,7 +101,7 @@
       "toolResponse": "工具响应",
       "copied": "已复制",
       "copy": "复制",
-      "developerServicesErgo": "开发者服务 | Ergo",
+      "developerServicesErgo": "开发者服务",
       "aLiveDeveloperWorkbenchForErgoTestnetFaucet": "Ergo 在线开发工作台提供测试网水龙头、地址检查、盒子与交易查询、Sage 收据验证、Blake2b 哈希计算、MCP 状态及机器可读的服务目录。",
       "ergoDeveloperServices": "Ergo 开发者服务",
       "fastHelpersForBuildersFaucetInspectorsReceiptVerifier": "面向开发者的快捷工具：水龙头、检查工具、收据验证、哈希计算、MCP 和实时服务状态。",
@@ -552,7 +552,7 @@
       }
     },
     "ergoConnect": {
-      "ergoConnectWalletBoundaryErgo": "ErgoConnect 钱包权限边界 | Ergo",
+      "ergoConnectWalletBoundaryErgo": "ErgoConnect 钱包权限边界",
       "aTrustConnectStyleCAIPNativeWalletBoundarySpec": "Ergo 自主工作流程的钱包边界规范，采用 TrustConnect 风格并基于 CAIP：钱包连接、ErgoAuth 证明、ErgoPay 交接、策略检查、规约交易、收据以及须经审计的主网准入条件。",
       "ergoConnectWalletBoundary": "ErgoConnect 钱包权限边界",
       "connectWalletsDelegateSafelySignOnlyPolicyApproved": "连接钱包，安全委派操作，仅为策略批准的意图签名，并将每次智能体操作关联到可验证的收据。",
@@ -694,7 +694,7 @@
       "specStatus": "测试网初始规范"
     },
     "registry": {
-      "agentServiceRegistryErgo": "智能体服务注册表 | Ergo",
+      "agentServiceRegistryErgo": "智能体服务注册表",
       "bootstrapRegistryForErgoAutonomousWorkServicesCapabilities": "Ergo 自主工作服务的初始注册表，列出能力、定价、接受的 Note、谓词要求、收据模式、MCP/OpenAPI 端点、证据和主网使用边界。",
       "ergoAgentServiceRegistry": "Ergo 智能体服务注册表",
       "machineReadableServiceRegistryForTheErgoAgent": "机器可读的服务注册表，用于核查 Ergo 测试网智能体经济的实际运行情况。",
@@ -811,7 +811,7 @@
       "quickstart": "快速入门"
     },
     "payments": {
-      "autonomousWorkClearingAgentPaymentArchitectureErgo": "自主工作清算与智能体支付架构 | Ergo",
+      "autonomousWorkClearingAgentPaymentArchitectureErgo": "自主工作清算与智能体支付架构",
       "technicalReferenceForAutonomousWorkClearingAndAgent": "Ergo 自主工作清算与智能体支付技术参考：Reserve、Note、Tracker、Acceptance Predicate、Fleet SDK 示例、收据，以及需经审计方可开放的结算范围。",
       "autonomousWorkClearingAgentPaymentsOnErgo": "Ergo 自主工作清算与智能体支付",
       "reserveNoteTrackerPredicateFourPrimitivesForBuilding": "Reserve、Note、Tracker 和 Predicate 是四种基础构件，用于生成可验证的智能体间结算收据。附 Fleet SDK 示例。",
@@ -887,7 +887,7 @@
       "ergoAgentEconomyProofExplorer": "Ergo 智能体经济证明浏览器",
       "machineReadableProofExplorerForErgoTestnetAgent": "机器可读的 Ergo 测试网智能体经济证明浏览器，涵盖收据、合规性证据、MCP 健康状况、组件包状态与审计准入状态。",
       "publicAPIProbesAndReceiptBundleInspection": "公共 API 探测与收据包检查",
-      "agentEconomyProofExplorerErgo": "智能体经济证明浏览器 | Ergo",
+      "agentEconomyProofExplorerErgo": "智能体经济证明浏览器",
       "aPublicProofExplorerForErgoSTestnet": "Ergo 测试网智能体经济的公共证明浏览器，涵盖 Sage 收据包、Accord 合规性证据、MCP 健康状况、Sage 组件和须经审计的主网上线路径。",
       "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "检查在线证明：测试网支付、历史 Accord 证据、MCP、组件包和主网准入状态。",
       "ergoAgentEconomyProofExplorerText": "Ergo 智能体经济证明浏览器",

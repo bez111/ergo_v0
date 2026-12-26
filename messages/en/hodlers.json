@@ -11,7 +11,7 @@
       "hodlers": "For Hodlers"
     },
     "seo": {
-      "title": "Hold ERG — Sound Money with No Pre-mine | Ergo",
+      "title": "Hold ERG — Sound Money with No Pre-mine",
       "description": "Why hold ERG? Fixed supply (97.7M), fair launch, no VC control. Bitcoin security + smart contracts + optional privacy. Wallets, tokenomics & more.",
       "keywords": [
         "hold ERG",
@@ -30,21 +30,12 @@
       "networkHashrate": {
         "label": "Network Hashrate"
       },
-      "activeAddresses": {
-        "label": "Active Addresses"
-      },
-      "defiTvl": {
-        "label": "DeFi TVL"
-      },
       "ergSupply": {
         "label": "ERG Supply",
         "trend": "{remaining}M left"
       },
       "avgBlockTime": {
         "label": "Avg Block Time"
-      },
-      "activeNodes": {
-        "label": "Active Nodes"
       }
     },
     "heroComparisons": [
@@ -55,7 +46,7 @@
       },
       {
         "title": "Fair Launch",
-        "ergo": "0% pre-mine. 0% VC allocation. 100% fair distribution.",
+        "ergo": "0% pre-mine. 0% VC allocation. 4.43% treasury, paid out in the first 2.5 years.",
         "others": "BTC: Fair / ETH: 70M premined"
       },
       {
@@ -89,7 +80,6 @@
     "comparison": {
       "title": "How ERG Compares",
       "headers": {
-        "criterion": "Criterion",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "monero": "Monero",
@@ -192,11 +182,8 @@
             "text": "No premine"
           }
         }
-      ]
-    },
-    "liveMetrics": {
-      "title": "Live Network Health",
-      "subtitle": "Live on-chain data (updated in real time)"
+      ],
+      "note": "If you like BTC for security, ETH for programmability, XMR for privacy — Ergo combines these properties in a single, fair-launch PoW chain."
     },
     "useCasesSection": {
       "title": "What can I actually DO with Ergo?",
@@ -241,7 +228,9 @@
       "interestedInMining": {
         "title": "Interested in mining?",
         "description": "Earn ERG by securing the network with your GPU"
-      }
+      },
+      "text": "Ready to get started? Pick what interests you most",
+      "mining": "Explore mining"
     },
     "faq": {
       "title": "Holders FAQ",
@@ -249,18 +238,6 @@
         "0": {
           "question": "What makes ERG different from Bitcoin?",
           "answer": "ERG extends Bitcoin's security model with smart contracts, optional privacy, and storage rent for long-term sustainability. Same PoW security, more functionality."
-        },
-        "1": {
-          "question": "Is ERG a good long-term investment?",
-          "answer": "ERG has strong fundamentals: fixed supply, fair launch, real utility through DeFi. Always DYOR and never invest more than you can afford to lose."
-        },
-        "2": {
-          "question": "How do I store ERG safely?",
-          "answer": "Use Nautilus wallet for convenience or Ledger hardware wallet for maximum security. Never share your seed phrase."
-        },
-        "3": {
-          "question": "Can I earn yield on my ERG?",
-          "answer": "Yes, but verify current protocol status first. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, ErgoPad is not currently operating, and DeFi positions remain funds-at-risk software."
         },
         "4": {
           "question": "Is Ergo a security or commodity?",
@@ -272,7 +249,7 @@
         },
         "6": {
           "question": "What happens when mining rewards end?",
-          "answer": "Ergo has an 8-year emission schedule ending around 2027. After that, miners are incentivized by transaction fees and a storage rent mechanism that recycles lost coins. This creates sustainable long-term security without inflation."
+          "answer": "Emission was first planned to end around 2027. A soft fork in 2022, EIP-27, spread the rewards until about 2045 without raising the supply. After that, miners earn transaction fees and storage rent, so no tail inflation is needed."
         },
         "7": {
           "question": "Where can I buy and store ERG?",
@@ -283,73 +260,54 @@
           "answer": "Ergo privacy is optional and can support selective-disclosure workflows. Actual legal compliance depends on jurisdiction, implementation, and the surrounding service provider."
         }
       }
-    }
-  },
-  "holdersData": {
-    "mining-access": {
-      "title": "Mining Access"
     },
-    "fair-launch": {
-      "title": "Fair Launch"
+    "path": {
+      "eyebrow": "Freedom seeker path",
+      "title": "Keep control after the first click.",
+      "text": "A practical route for people who want self-custody, optional privacy, and access without banks or gatekeepers.",
+      "wallet": {
+        "label": "Choose a wallet",
+        "text": "Start with self-custody before moving funds or trying apps."
+      },
+      "privacy": {
+        "label": "Learn privacy",
+        "text": "Understand optional privacy tools, tradeoffs, and safety basics."
+      },
+      "erg": {
+        "label": "Get ERG",
+        "text": "Find practical ways to access ERG and use the network."
+      },
+      "compare": {
+        "label": "Compare models",
+        "text": "See why fair launch, PoW, and eUTXO matter for financial freedom."
+      }
     },
-    "long-term-security": {
-      "title": "Long-term Security"
+    "special": {
+      "title": "What makes Ergo special?",
+      "text": "Four core principles that set Ergo apart from other blockchains"
     },
-    "sound-money": {
-      "title": "Sound Money",
-      "description": "97.7M max supply. No inflation. No VCs dumping on you. Proof-of-Work security proven since 2019."
+    "actions": {
+      "nautilus": "Download Nautilus Wallet",
+      "hardware": "Hardware wallet guide",
+      "rosen": "Open Rosen Bridge",
+      "defi": "Explore the DeFi ecosystem",
+      "privacy": "Privacy tutorial",
+      "mixer": "ErgoMixer guide",
+      "mining": "Start mining guide",
+      "node": "Run a node"
     },
-    "smart-contracts": {
-      "title": "Smart Contracts",
-      "description": "DeFi, DEXs, stablecoins that actually work. Programmable money with Bitcoin-level security."
+    "related": {
+      "title": "Learn more",
+      "text": "Ergo’s sound money principles and tokenomics"
     },
-    "programmable-privacy": {
-      "title": "Programmable Privacy",
-      "description": "Hide what you want. Show what you need. Optional privacy without trusted setup or backdoors."
+    "newsletter": {
+      "title": "Stay updated on Ergo",
+      "text": "News, updates and educational content about the Ergo blockchain, delivered to your inbox"
     },
-    "fair-accessible": {
-      "title": "Fair & Accessible",
-      "description": "Zero pre-mine. Zero VC allocation. Zero corporate control. 100% community-driven since day one."
-    },
-    "store-value": {
-      "title": "Store Value Long-term",
-      "description": "Cold storage wallets with hardware support"
-    },
-    "use-defi": {
-      "title": "Use DeFi Protocols",
-      "description": "Cross-chain bridge for Ergo, Cardano, and other blockchains"
-    },
-    "private-transactions": {
-      "title": "Send Private Transactions",
-      "description": "Optional privacy for sensitive transfers"
-    },
-    "support-network": {
-      "title": "Support the Network",
-      "description": "Mining, running nodes, community participation"
-    },
-    "security-commodity": {
-      "question": "Is Ergo a security or commodity?",
-      "answer": "Ergo launched fairly in 2019 with no premine, no ICO, and no VC funding. Like Bitcoin, it"
-    },
-    "different-from-bitcoin": {
-      "question": "How is Ergo different from Bitcoin?",
-      "answer": "Ergo shares Bitcoin"
-    },
-    "who-controls": {
-      "question": "Who controls the Ergo project?",
-      "answer": "No single entity controls Ergo. It"
-    },
-    "mining-rewards-end": {
-      "question": "What happens when mining rewards end?",
-      "answer": "Ergo has an 8-year emission schedule ending around 2027. After that, miners are incentivized by transaction fees and a <a href=\\"
-    },
-    "buy-store": {
-      "question": "Where can I buy and store ERG?",
-      "answer": "ERG is available on major exchanges like <a href=\\"
-    },
-    "privacy-legal": {
-      "question": "Is Ergo",
-      "answer": "Ergo"
+    "snapshot": {
+      "title": "Network snapshot",
+      "note": "Checked by hand, not a live feed.",
+      "verified": "Verified {date} against {source}."
     }
   }
 }

@@ -2,7 +2,7 @@
   "compare": {
     "page": {
       "seo": {
-        "title": "ErgoとBitcoin、Ethereum、Cardanoの比較 — 総合比較 | Ergo",
+        "title": "ErgoとBitcoin、Ethereum、Cardanoの比較 — 総合比較",
         "description": "ErgoをBitcoin、Ethereum、Cardano、Moneroなどと比較。コンセンサス、スマートコントラクト、プライバシー、トークノミクスの並列分析。",
         "keywords": "ergo 比較, ergo vs bitcoin, ergo vs ethereum, ブロックチェーン比較, ergo vs cardano, ergo vs monero, 暗号通貨比較, 最良ブロックチェーン2025"
       },
@@ -70,63 +70,27 @@
       "securityFirst": "セキュリティ最優先",
       "securityFirstDesc": "ErgoのeUTXOモデルはアカウントベースのチェーンに影響する脆弱性の全クラスを排除します。",
       "fairLaunch": "フェアローンチ",
-      "fairLaunchDesc": "ICOなし、プレマインなし、VC割り当てなし。すべてのERGはBitcoinのようにマイニングを通じて獲得されます。",
+      "fairLaunchDesc": "ICOなし、プレマインなし、投資家への割り当てなし：95.57%はマイナーへ、4.43%はトレジャリーへ。",
       "programmablePrivacy": "プログラマブルプライバシー",
       "programmablePrivacyDesc": "Sigma Protocolsは信頼されたセットアップなしにゼロ知識証明を可能にし、コアプロトコルに組み込まれています。",
       "readyToBuild": "Ergoで構築する準備はできていますか？",
       "readyToBuildDesc": "分散型金融の未来を創るビルダーのコミュニティに参加しよう。",
       "startBuilding": "構築を始める",
       "exploreEcosystem": "エコシステムを探索する"
-    },
-    "detail": {
-      "seo": {
-        "notFound": {
-          "title": "比較が見つかりません",
-          "description": "リクエストされた比較が見つかりませんでした。"
-        },
-        "imageAltTemplate": "Ergo vs {name} 比較"
-      },
-      "allComparisons": "すべての比較",
-      "featureComparison": "機能比較",
-      "deepDive": "詳細分析",
-      "ergoAdvantage": "Ergoの優位性",
-      "relatedInfographics": "関連インフォグラフィック",
-      "faq": "よくある質問",
-      "moreComparisons": "もっと比較",
-      "readyToExperience": "Ergoを体験する準備はできていますか？",
-      "readyToExperienceDesc": "分散化、セキュリティ、金融の自由を選んだ数千人のユーザーに参加しよう。",
-      "getWallet": "ウォレットを入手する",
-      "startBuilding": "構築を始める",
-      "lastUpdated": "最終更新日"
-    },
-    "features": {
-      "consensus": "コンセンサス",
-      "stateModel": "状態モデル",
-      "smartContracts": "スマートコントラクト",
-      "privacy": "プライバシー",
-      "sustainability": "持続可能性",
-      "lightClients": "ライトクライアント",
-      "miningAlgorithm": "マイニングアルゴリズム",
-      "blockTime": "ブロック時間",
-      "launchModel": "ローンチモデル",
-      "networkEffect": "ネットワーク効果"
     }
   },
   "comparePageClient": {
-    "breadcrumbTitle": "Ergo vs {name}",
     "heroVs": "vs",
     "heroTitle": "Ergo vs",
     "sections": {
       "featureComparison": "機能",
       "featureComparisonHighlight": "比較",
-      "feature": "機能",
       "advantageNote": "はそのカテゴリーでの優位性を示します。最終更新日：",
       "deepDive": "詳細",
       "deepDiveHighlight": "分析",
       "ergoAdvantage": "Ergoの優位性",
       "relatedArticles": "関連",
       "relatedArticlesHighlight": "記事",
-      "minRead": "分で読める",
       "relatedInfographics": "関連",
       "relatedInfographicsHighlight": "インフォグラフィック",
       "faq": "よくある",
@@ -141,81 +105,14 @@
       "startBuilding": "構築を始める"
     }
   },
-  "comparisonsData": {
-    "bitcoin": {
-      "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025: スマートコントラクト、プライバシー、持続可能性の比較",
-      "seoDescription": "ErgoとBitcoinの完全比較：eUTXOスマートコントラクト vs シンプルUTXO、Sigma Protocolsプライバシー、ストレージレント持続可能性、NiPoPoWsライトクライアント。"
-    },
-    "ethereum": {
-      "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025: eUTXO vs アカウントモデル、PoW vs PoS 比較",
-      "seoDescription": "ErgoとEthereumの完全比較：eUTXO vs アカウントモデル、予測可能な手数料、再入攻撃なし、PoWセキュリティ、Sigma Protocolsによるネイティブプライバシー。"
-    },
-    "cardano": {
-      "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025: 異なる哲学を持つeUTXOの兄弟",
-      "seoDescription": "ErgoとCardanoの比較：両方ともeUTXOを使用するが、ErgoはPoWコンセンサス、ストレージレント、フェアローンチ、ネイティブSigma Protocolsプライバシーを持つ。"
-    },
-    "monero": {
-      "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025: プライバシーアプローチの比較",
-      "seoDescription": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
-    },
-    "zcash": {
-      "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025: Sigma Protocols vs zk-SNARKsプライバシー",
-      "seoDescription": "ErgoとZcashの比較：Sigma Protocols vs zk-SNARKs、信頼されたセットアップなし、スマートコントラクト、フェアローンチ vs ファウンダー報酬。"
-    },
-    "solana": {
-      "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025: 分散化 vs スピードのトレードオフ",
-      "seoDescription": "ErgoとSolanaの比較：PoW vs PoS、分散化 vs TPS、フェアローンチ vs VCファンディング、持続可能性アプローチ。"
-    },
-    "cbdc": {
-      "name": "CBDCs",
-      "seoTitle": "Ergo vs CBDC 2025: 分散型マネー vs 中央銀行デジタル通貨",
-      "seoDescription": "Ergoブロックチェーンと中央銀行デジタル通貨の比較：プライバシー、検閲耐性、プログラマブルマネー、金融の自由。"
-    },
-    "vc-chains": {
-      "name": "VCファンドチェーン",
-      "seoTitle": "Ergo vs VCファンドブロックチェーン 2025: フェアローンチ vs インサイダー配分",
-      "seoDescription": "ErgoのフェアローンチとVCファンドブロックチェーンの比較：トークン配布、ガバナンス、インセンティブの整合、長期的持続可能性。"
-    },
-    "kaspa": {
-      "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025: スマートコントラクト、持続可能性、PoWの比較",
-      "seoDescription": "Ergo vs Kaspa比較：eUTXOスマートコントラクト vs 純粋決済、ストレージレント vs レントなし、プライバシー機能、長期的持続可能性。"
-    },
-    "ravencoin": {
-      "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025: スマートコントラクト、プライバシー、トークン機能の比較",
-      "seoDescription": "Ergo vs Ravencoin比較：eUTXOスマートコントラクト vs アセット重視スクリプティング、プライバシー機能、DeFi能力、持続可能性。"
-    },
-    "litecoin": {
-      "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025: スマートコントラクト、プライバシー、機能の比較",
-      "seoDescription": "Ergo vs Litecoin比較：eUTXOスマートコントラクト vs シンプル決済、Sigma Protocols vs MWEBプライバシー、DeFi能力。"
-    },
-    "avalanche": {
-      "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025: フェアローンチPoW vs VCファンドPoSの比較",
-      "seoDescription": "Ergo vs Avalanche比較：フェアローンチ vs VCファンディング、ASIC耐性PoW vs PoS、eUTXO vs アカウントモデル、真の分散化。"
-    },
-    "algorand": {
-      "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025: 分散型PoW vs 企業型PoSの比較",
-      "seoDescription": "Ergo vs Algorand比較：草の根PoW vs MITバックPoS、フェアローンチ vs 財団管理、真の分散化 vs 企業型ブロックチェーン。"
-    }
-  },
   "comparisonItems": {
     "bitcoin": {
       "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025: スマートコントラクト、プライバシー、持続可能性の比較",
+      "seoTitle": "Ergo vs Bitcoin: スマートコントラクト、プライバシー、持続可能性の比較",
       "seoDescription": "ErgoとBitcoinの完全比較：eUTXOスマートコントラクト vs シンプルUTXO、Sigma Protocolsプライバシー、ストレージレント持続可能性、NiPoPoWsライトクライアント。",
       "summary": {
-        "headline": "Bitcoin",
-        "subheadline": "ErgoはBitcoinを拡張し",
+        "headline": "Bitcoinのセキュリティモデルとスマートコントラクトの力",
+        "subheadline": "Ergoは、実績あるBitcoinのUTXOの安全性に、プログラム可能なスマートコントラクト、ネイティブなプライバシー、長期的な持続可能性を加えています。",
         "points": [
           {
             "title": "プログラマブルeUTXO",
@@ -227,7 +124,7 @@
           },
           {
             "title": "長期的持続可能性",
-            "description": "Storage rent ensures miner revenue beyond block rewards, solving Bitcoin"
+            "description": "ストレージレントは休眠UTXOから手数料を回収し、ブロック報酬以外の収入をマイナーにもたらします。長期的なセキュリティ予算の課題に対処するものですが、結果は普及と手数料市場に左右されます。"
           },
           {
             "title": "トラストレスライトクライアント",
@@ -238,28 +135,28 @@
       "sections": [
         {
           "title": "スマートコントラクト機能",
-          "content": "Bitcoin",
+          "content": "BitcoinのScript言語は、意図的に単純な支出条件に限定されています。単純さが安全性をもたらす一方で、複雑なDeFiアプリケーションは実現できません。ErgoScriptは一定の制限内でチューリング完全な強力な言語で、UTXOモデルの安全性を保ちながら高度なスマートコントラクトを可能にします。",
           "ergoAdvantage": "フルDeFi機能：DEX、レンディングプロトコル、ステーブルコイン、DAO、その他すべてUTXOベースのL1上で。"
         },
         {
           "title": "プライバシーアーキテクチャ",
-          "content": "Bitcoin transactions are pseudonymous but fully transparent on-chain. Privacy requires external tools like CoinJoin or L2 solutions. Ergo has Sigma Protocols built into the core protocol, enabling zero-knowledge proofs natively without trusted setup.",
+          "content": "Bitcoinのトランザクションは仮名性がありますが、オンチェーンでは完全に公開されています。プライバシーにはCoinJoinのような外部ツールやL2が必要です。ErgoはSigmaプロトコルをコアプロトコルに組み込んでおり、トラステッドセットアップなしでゼロ知識証明をネイティブに使えます。",
           "ergoAdvantage": "選択的開示によるオプションのプライバシー — 必要なことを証明しながらすべてを明かさずに済む。"
         },
         {
           "title": "長期セキュリティ予算",
-          "content": "Bitcoin",
-          "ergoAdvantage": "Protocol-level solution to the security budget problem that Bitcoin hasn"
+          "content": "Bitcoinのブロック報酬は4年ごとに半減し、最終的には取引手数料だけに依存します。そのため、マイナーの長期的なインセンティブには疑問が残ります。Ergoのストレージレントは休眠UTXOから手数料を回収し、発行報酬と取引手数料に加えて、プロトコルレベルの収入をマイナーにもたらします。",
+          "ergoAdvantage": "長期的なセキュリティ予算の課題に対処するプロトコルレベルの仕組み(ストレージレント)です。長期的な結果は、普及、手数料市場、マイナーの行動に左右されます。"
         }
       ],
       "faq": [
         {
           "question": "ErgoはBitcoinとどう違いますか？",
-          "answer": "While sharing Bitcoin"
+          "answer": "ErgoはBitcoinとUTXOモデルおよびPoWコンセンサスを共有しつつ、ErgoScriptによるプログラム可能なスマートコントラクト、Sigmaプロトコルによるネイティブなプライバシー、長期的な持続可能性のためのストレージレント、トラストレスな軽量クライアントのためのNiPoPoWsを備えています。"
         },
         {
           "question": "ErgoはBitcoinよりプライベートですか？",
-          "answer": "Yes. Ergo has native Sigma Protocols enabling zero-knowledge proofs at L1, while Bitcoin requires external tools or L2 solutions for privacy. Ergo"
+          "answer": "はい。ErgoにはL1でゼロ知識証明を可能にするSigmaプロトコルが組み込まれていますが、Bitcoinでプライバシーを得るには外部ツールやL2ソリューションが必要です。Ergoのプライバシーは任意で、選択的開示にも対応しています。"
         },
         {
           "question": "ErgoはBitcoinのすべてができますか？",
@@ -269,23 +166,80 @@
           "question": "ErgoはBitcoinのフォークですか？",
           "answer": "いいえ。Ergoは独自のコードベースでゼロから構築されましたが、Bitcoinと哲学的に一致しています：フェアローンチ、PoWコンセンサス、UTXOモデル、サイファーパンクの価値。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "PoW（Autolykos v2、GPU 向け）",
+          "competitor": "PoW（SHA-256、ASIC が中心）"
+        },
+        {
+          "feature": "ローンチと分配",
+          "ergo": "フェアローンチ：ICO、プレマイン、VC なし",
+          "competitor": "フェアローンチ：ICO、プレマインなし"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能な UTXO）",
+          "competitor": "UTXO（限定的なスクリプト）"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript とシグマプロトコル",
+          "competitor": "Bitcoin Script（非常に限定的）"
+        },
+        {
+          "feature": "L1 のプライバシー",
+          "ergo": "プログラム可能なプライバシー（シグマプロトコル）",
+          "competitor": "L1 にはなし（仮名）"
+        },
+        {
+          "feature": "ストレージレント",
+          "ergo": "動きのないボックスへの手数料（4 年後から）",
+          "competitor": "なし（状態が増え続ける）"
+        },
+        {
+          "feature": "MEV への耐性",
+          "ergo": "設計で考慮（eUTXO とローカルな順序付け）",
+          "competitor": "MEV は少ない（単純な取引）"
+        },
+        {
+          "feature": "手数料とファイナリティ",
+          "ergo": "手数料は約 0.01 ドル、ブロックは約 2 分、確率的な PoW 決済",
+          "competitor": "手数料は変動、ブロックは約 10 分、6 承認"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス、証明は約 1 MB）",
+          "competitor": "SPV（信頼が必要）"
+        },
+        {
+          "feature": "検閲耐性",
+          "ergo": "強い（PoW、圧力をかけられるバリデーターがいない）",
+          "competitor": "強い（PoW、大きなネットワーク）"
+        },
+        {
+          "feature": "ネイティブ資産",
+          "ergo": "L1 のネイティブトークン（ラッパー不要）",
+          "competitor": "限定的（Ordinals、Runes）"
+        }
       ]
     },
     "ethereum": {
       "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025: eUTXO vs アカウントモデル、PoW vs PoS 比較",
-      "seoDescription": "ErgoとEthereumの完全比較：eUTXO vs アカウントモデル、予測可能な手数料、再入攻撃なし、PoWセキュリティ、Sigma Protocolsによるネイティブプライバシー。",
+      "seoTitle": "Ergo vs Ethereum: eUTXO vs アカウントモデル、PoW vs PoS 比較",
+      "seoDescription": "Ergo と Ethereum の総合比較：eUTXO とアカウントモデル、予測しやすい手数料、構造上リエントランシーが起きないプロトコル、PoW の安全性、シグマプロトコルによるネイティブなプライバシー。",
       "summary": {
-        "headline": "予測可能で、安全で、真に分散化されている",
-        "subheadline": "ErgoはEthereumレベルのプログラマビリティを、セキュリティの落とし穴、予測不可能な手数料、中央集権化リスクなしで提供します。",
+        "headline": "予測可能・安全・分散型",
+        "subheadline": "Ergo は Ethereum 級のプログラマビリティを、異なるバランスで提供します。決定論的な手数料、構造上起きないリエントランシー、PoW のセキュリティモデルです。どのチェーンが合うかは、何を優先するかによります。",
         "points": [
           {
-            "title": "再入攻撃なし",
-            "description": "eUTXOモデルはEthereumを悩ます脆弱性のクラス全体を排除する"
+            "title": "構造上リエントランシーが起きない",
+            "description": "eUTXOモデルは、アカウント型の仮想マシンがアプリケーションコードで防御しなければならないリエントランシーの脆弱性そのものをなくします。"
           },
           {
             "title": "予測可能な手数料",
-            "description": "ErgoのeUTXOモデルは、アカウントベースのチェーンで一般的なフロントランニングやサンドイッチ型パターンを減らし、実行をより予測しやすくします。ただし、アプリケーション設計、mempoolポリシー、オフチェーンの注文フローは引き続き重要です。"
+            "description": "EVM型のガス価格オークションがなく、手数料は安定して予測可能。MEVの余地も小さい"
           },
           {
             "title": "真の分散化",
@@ -300,24 +254,24 @@
       "sections": [
         {
           "title": "セキュリティモデル",
-          "content": "Ethereum",
+          "content": "グローバルな可変状態を持つEthereumのアカウントモデルは、リエントランシー攻撃やフラッシュローンの悪用などの脆弱性により、数十億ドル規模の損失を招いてきました。ErgoのeUTXOモデルは設計上これらの攻撃を不可能にします。各UTXOはアトミックに消費され、操作できる共有状態が存在しません。",
           "ergoAdvantage": "DAOハックなし、再入攻撃不可能。慎重なコーディングではなく、設計によるセキュリティ。"
         },
         {
           "title": "手数料の経済学",
-          "content": "Ethereum",
+          "content": "Ethereumのガスオークションは、特にネットワーク混雑時に手数料を予測しにくくします。MEVの抽出(サンドイッチ攻撃、フロントランニング)もユーザーの負担になります。Ergoの手数料モデルは予測可能で、ローカルなトランザクション順序付けによるMEVを考慮した設計が抽出の機会を減らします。",
           "ergoAdvantage": "取引前に手数料を把握。ガス急騰やMEV税のサプライズなし。"
         },
         {
           "title": "コンセンサスと分散化",
-          "content": "Ethereum",
+          "content": "EthereumのPoSへの移行は、大口ステーカーに権力を集中させ、新たな検閲の経路(バリデーターによるOFAC準拠)を生みました。GPUに適したAutolykosを用いるErgoのPoWは、マイニングの門戸を広く保ち、より強い検閲耐性を維持します。",
           "ergoAdvantage": "コンセンサスへの真のパーミッションレス参加。最低ステーク不要、バリデーターカルテルなし。"
         }
       ],
       "faq": [
         {
           "question": "ErgoがEthereumより優れている点は何ですか？",
-          "answer": "ErgoのeUTXOモデルは、アカウントベースのチェーンで一般的なフロントランニングやサンドイッチ型パターンを減らし、実行をより予測しやすくします。ただし、アプリケーション設計、mempoolポリシー、オフチェーンの注文フローは引き続き重要です。"
+          "answer": "Ergoには、予測可能な手数料、強いMEV耐性、プロトコルレベルのリエントランシーがない設計、Sigmaプロトコルによるネイティブなプライバシー、PoWによる分散性、ラッパーコントラクト不要のネイティブトークンがあります。"
         },
         {
           "question": "ErgoでEthereumのdAppを実行できますか？",
@@ -329,13 +283,70 @@
         },
         {
           "question": "ErgoはEthereumより速いですか？",
-          "answer": "Ergo has ~2 minute blocks vs Ethereum"
+          "answer": "ブロック時間はErgoが約2分、Ethereumが約12秒です。ただしErgoのUTXOモデルは並列検証が可能で、今後のサブブロック技術により承認時間は大幅に短縮されます。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "PoW（Autolykos v2、GPU 向け）",
+          "competitor": "PoS (Beacon/Gasper)"
+        },
+        {
+          "feature": "ローンチと分配",
+          "ergo": "フェアローンチ：ICO、プレマイン、VC なし",
+          "competitor": "ICO とプレマイン"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能な UTXO）",
+          "competitor": "アカウントモデル（共有状態）"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript とシグマプロトコル",
+          "competitor": "Solidity/Vyper（EVM、チューリング完全）"
+        },
+        {
+          "feature": "L1 のプライバシー",
+          "ergo": "プログラム可能なプライバシー（シグマプロトコル）",
+          "competitor": "L1 にはなし（アカウントは公開）"
+        },
+        {
+          "feature": "ストレージレント",
+          "ergo": "動きのないボックスへの手数料（4 年後から）",
+          "competitor": "なし（状態が増え続ける）"
+        },
+        {
+          "feature": "MEV への耐性",
+          "ergo": "設計で考慮（eUTXO とローカルな順序付け）",
+          "competitor": "MEV が多い（サンドイッチ攻撃、フロントランニング）"
+        },
+        {
+          "feature": "手数料とファイナリティ",
+          "ergo": "手数料は約 0.01 ドル、ブロックは約 2 分、確率的な PoW 決済",
+          "competitor": "L1 手数料が高い、スロットは約 12 秒、ファイナリティは約 15 分"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス、証明は約 1 MB）",
+          "competitor": "ライト同期（信頼できるノードが必要）"
+        },
+        {
+          "feature": "検閲耐性",
+          "ergo": "強い（PoW、圧力をかけられるバリデーターがいない）",
+          "competitor": "やや弱い（OFAC に従うバリデーター）"
+        },
+        {
+          "feature": "ネイティブ資産",
+          "ergo": "L1 のネイティブトークン（ラッパー不要）",
+          "competitor": "ERC-20/721 コントラクト（ラッパー）"
         }
       ]
     },
     "cardano": {
       "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025: 異なる哲学を持つeUTXOの兄弟",
+      "seoTitle": "Ergo vs Cardano: 異なる哲学を持つeUTXOの兄弟",
       "seoDescription": "ErgoとCardanoの比較：両方ともeUTXOを使用するが、ErgoはPoWコンセンサス、ストレージレント、フェアローンチ、ネイティブSigma Protocolsプライバシーを持つ。",
       "summary": {
         "headline": "異なるDNAを持つeUTXOの兄弟",
@@ -347,7 +358,7 @@
           },
           {
             "title": "フェアローンチ",
-            "description": "No ICO, no premine, no VC allocation - Ergo"
+            "description": "ICOなし、プレマインなし、投資家への割り当てなし：95.57%はマイナーへ、4.43%はトレジャリーへ"
           },
           {
             "title": "ストレージレント",
@@ -355,24 +366,24 @@
           },
           {
             "title": "ネイティブプライバシー",
-            "description": "Sigma Protocols built-in vs Cardano"
+            "description": "Sigmaプロトコルを標準搭載。Cardanoはサイドチェーン「Midnight」を計画中"
           }
         ]
       },
       "sections": [
         {
           "title": "コンセンサス哲学",
-          "content": "Cardano chose Proof-of-Stake for energy efficiency and scalability. Ergo chose Proof-of-Work for censorship resistance, fair distribution, and proven security. Both are valid choices with different tradeoffs.",
+          "content": "Cardanoはエネルギー効率とスケーラビリティのためにプルーフ・オブ・ステークを選びました。Ergoは検閲耐性、公平な分配、実績のある安全性のためにプルーフ・オブ・ワークを選びました。どちらも妥当な選択で、トレードオフが異なります。",
           "ergoAdvantage": "PoWは最低ステーク要件や委任なしで誰でもコンセンサスに参加できることを意味する。"
         },
         {
           "title": "トークン配布",
-          "content": "Cardano had an ICO and foundation allocation. Ergo had no ICO, no premine, and no VC investors. All ERG is earned through mining, similar to Bitcoin",
+          "content": "CardanoにはICOと財団への割り当てがありました。ErgoにはICOもプレマインもVC投資家もありません。ERGはブロックごとに発行されます。95.57%はマイナーに渡り、4.43%は最初の2年半でトレジャリーに支払われました。",
           "ergoAdvantage": "インサイダーの優位性なし。初日から皆が平等な条件で競争する。"
         },
         {
           "title": "プライバシーアプローチ",
-          "content": "Cardano is developing Midnight as a separate privacy sidechain. Ergo has Sigma Protocols built into the base layer, enabling privacy features on the main chain without additional infrastructure.",
+          "content": "Cardanoは、プライバシー用のサイドチェーンMidnightを別に開発しています。ErgoはSigmaプロトコルをベースレイヤーに組み込んでおり、追加のインフラなしにメインチェーンでプライバシー機能を使えます。",
           "ergoAdvantage": "プライバシーは別チェーンの後付けではなく、第一級の機能。"
         }
       ],
@@ -383,29 +394,86 @@
         },
         {
           "question": "ErgoはCardanoと関係がありますか？",
-          "answer": "Yes, historically. Alex Chepurnoy (Ergo"
+          "answer": "はい、歴史的なつながりがあります。Ergoの創設者Alex Chepurnoyは、Cardanoの開発会社IOHKの中核開発者でした。両プロジェクトは学術的な厳密さを共有していますが、設計上の選択は異なります。"
         },
         {
           "question": "DeFiにはErgoとCardanoのどちらが良いですか？",
-          "answer": "Both support DeFi on eUTXO. Ergo has pioneering references such as ErgoDEX/Spectrum and SigmaUSD, while Cardano has a larger live DeFi ecosystem. The better choice depends on whether you value Ergo PoW/fair-launch design and smaller experimental surface or Cardano larger liquidity and app count."
+          "answer": "どちらも eUTXO 上の DeFi に対応しています。Ergo には ErgoDEX や SigmaUSD といった先駆的な実装があり、Cardano はエコシステムが大きい分プロジェクトも多くあります。PoW とストレージレントにより、Ergo の安全性と持続性は異なる性質を持ちます。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "PoW（Autolykos v2、GPU 向け）",
+          "competitor": "PoS (Ouroboros)"
+        },
+        {
+          "feature": "ローンチと分配",
+          "ergo": "フェアローンチ：ICO、プレマイン、VC なし",
+          "competitor": "ICO と財団への割り当て"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能な UTXO）",
+          "competitor": "eUTXO (Plutus)"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript とシグマプロトコル",
+          "competitor": "Plutus/Aiken (eUTXO)"
+        },
+        {
+          "feature": "L1 のプライバシー",
+          "ergo": "プログラム可能なプライバシー（シグマプロトコル）",
+          "competitor": "L1 にはなし（サイドチェーン Midnight を計画中）"
+        },
+        {
+          "feature": "ストレージレント",
+          "ergo": "動きのないボックスへの手数料（4 年後から）",
+          "competitor": "なし"
+        },
+        {
+          "feature": "MEV への耐性",
+          "ergo": "設計で考慮（eUTXO とローカルな順序付け）",
+          "competitor": "MEV は少なめ（eUTXO の効果）"
+        },
+        {
+          "feature": "手数料とファイナリティ",
+          "ergo": "手数料は約 0.01 ドル、ブロックは約 2 分、確率的な PoW 決済",
+          "competitor": "手数料は低い、ブロックは約 20 秒"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス、証明は約 1 MB）",
+          "competitor": "Mithril（別の方式）"
+        },
+        {
+          "feature": "検閲耐性",
+          "ergo": "強い（PoW、圧力をかけられるバリデーターがいない）",
+          "competitor": "中程度（PoS、ステークプール）"
+        },
+        {
+          "feature": "ネイティブ資産",
+          "ergo": "L1 のネイティブトークン（ラッパー不要）",
+          "competitor": "ネイティブ資産（Ergo に近い）"
         }
       ]
     },
     "monero": {
       "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025: プライバシーアプローチの比較",
-      "seoDescription": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。",
+      "seoTitle": "Ergo vs Monero: プライバシーアプローチの比較",
+      "seoDescription": "ErgoとMoneroのプライバシーを比較:Sigmaプロトコルとリング署名、任意と必須のプライバシー、スマートコントラクト、規制面の考慮点。",
       "summary": {
         "headline": "プライバシー：必須 vs プログラマブル",
         "subheadline": "Moneroはデフォルトでプライバシーを強制する。Ergoは選択的開示によるプログラマブルプライバシーを提供する。",
         "points": [
           {
             "title": "プログラマブルプライバシー",
-            "description": "Ergo"
+            "description": "ErgoのSigmaプロトコルは選択的開示に対応。すべてを明かさず、必要なことだけを証明できます"
           },
           {
             "title": "スマートコントラクト",
-            "description": "Full DeFi capabilities that Monero"
+            "description": "Moneroのプライバシーモデルでは対応できない本格的なDeFi機能"
           },
           {
             "title": "規制上の柔軟性",
@@ -420,24 +488,24 @@
       "sections": [
         {
           "title": "プライバシー哲学",
-          "content": "Monero believes privacy should be mandatory and universal - every transaction is private. Ergo believes privacy should be programmable - users choose their privacy level and can prove specific properties without revealing everything.",
+          "content": "Moneroは、プライバシーは必須で誰にでも適用されるべきだと考え、すべてのトランザクションを非公開にします。Ergoは、プライバシーはプログラム可能であるべきだと考えます。ユーザーはプライバシーの度合いを選び、すべてを明かさずに特定の性質だけを証明できます。",
           "ergoAdvantage": "選択的開示により、完全な透明性なしに税務コンプライアンス証明、年齢確認、信用審査などのユースケースが可能になる。"
         },
         {
           "title": "スマートコントラクト機能",
-          "content": "Monero",
+          "content": "Moneroのプライバシーモデル(リング署名、ステルスアドレス)は、複雑なスマートコントラクトと両立しません。ErgoのSigmaプロトコルはeUTXOモデルの中で機能し、プライベートなDeFiアプリケーションを可能にします。",
           "ergoAdvantage": "プライベートDEX、レンディングプロトコル、ステーブルコインはErgoでは可能だがMoneroでは不可能。"
         },
         {
           "title": "規制環境",
-          "content": "Monero has been delisted from many exchanges due to regulatory pressure on mandatory privacy coins. Ergo",
+          "content": "プライバシーが必須のコインに対する規制圧力により、Moneroは多くの取引所で上場廃止になりました。Ergoの任意のプライバシーモデルはより柔軟で、必要なときには強力なプライバシーを確保できます。",
           "ergoAdvantage": "必要な人のためのプライバシー機能を維持しながら、より良い取引所アクセシビリティ。"
         }
       ],
       "faq": [
         {
           "question": "ErgoはMoneroのようなプライバシーコインですか？",
-          "answer": "Ergo has strong privacy capabilities via Sigma Protocols, but privacy is optional rather than mandatory. This gives users choice and enables smart contracts that Monero can"
+          "answer": "ErgoはSigmaプロトコルによる強力なプライバシー機能を備えていますが、必須ではなく任意です。ユーザーに選択肢があり、Moneroでは対応できないスマートコントラクトも可能になります。"
         },
         {
           "question": "ErgoとMoneroのどちらがよりプライベートですか？",
@@ -447,27 +515,84 @@
           "question": "Ergoはプライベートトランザクションに使用できますか？",
           "answer": "はい。ErgoMixerとSigma Protocolsはプライベートトランザクションを可能にします。違いは、Ergoユーザーはプライバシー機能をいつ使用するかを選択できる点で、強制されません。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "PoW（Autolykos v2、GPU 向け）",
+          "competitor": "PoW（RandomX、CPU 向け）"
+        },
+        {
+          "feature": "ローンチと分配",
+          "ergo": "フェアローンチ：ICO、プレマイン、VC なし",
+          "competitor": "フェアローンチ：プレマインなし"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能な UTXO）",
+          "competitor": "UTXO（リング署名）"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript とシグマプロトコル",
+          "competitor": "なし（プライバシー重視）"
+        },
+        {
+          "feature": "L1 のプライバシー",
+          "ergo": "プログラム可能なプライバシー（シグマプロトコル）",
+          "competitor": "標準でプライバシーを保護（リング署名）"
+        },
+        {
+          "feature": "ストレージレント",
+          "ergo": "動きのないボックスへの手数料（4 年後から）",
+          "competitor": "なし"
+        },
+        {
+          "feature": "MEV への耐性",
+          "ergo": "設計で考慮（eUTXO とローカルな順序付け）",
+          "competitor": "MEV は少ない（DeFi なし）"
+        },
+        {
+          "feature": "手数料とファイナリティ",
+          "ergo": "手数料は約 0.01 ドル、ブロックは約 2 分、確率的な PoW 決済",
+          "competitor": "手数料は低い、ブロックは約 2 分"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス、証明は約 1 MB）",
+          "competitor": "リモートノード（信頼が必要）"
+        },
+        {
+          "feature": "検閲耐性",
+          "ergo": "強い（PoW、圧力をかけられるバリデーターがいない）",
+          "competitor": "強い（PoW とプライバシー）"
+        },
+        {
+          "feature": "ネイティブ資産",
+          "ergo": "L1 のネイティブトークン（ラッパー不要）",
+          "competitor": "なし（XMR のみ）"
+        }
       ]
     },
     "zcash": {
       "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025: Sigma Protocols vs zk-SNARKsプライバシー",
+      "seoTitle": "Ergo vs Zcash: Sigma Protocols vs zk-SNARKsプライバシー",
       "seoDescription": "ErgoとZcashの比較：Sigma Protocols vs zk-SNARKs、信頼されたセットアップなし、スマートコントラクト、フェアローンチ vs ファウンダー報酬。",
       "summary": {
         "headline": "信頼されたセットアップなしのゼロ知識",
-        "subheadline": "どちらもZKプルーフを可能にしますが、Ergoは",
+        "subheadline": "どちらもZK証明が可能ですが、ErgoのSigmaプロトコルはトラステッドセットアップを必要としません。",
         "points": [
           {
             "title": "信頼されたセットアップなし",
-            "description": "Sigma Protocols don"
+            "description": "Sigmaプロトコルは、侵害されるおそれのあるトラステッドセットアップの儀式を必要としません"
           },
           {
             "title": "スマートコントラクト",
-            "description": "Full DeFi capabilities vs Zcash"
+            "description": "Zcashの限られたプログラマビリティに対し、本格的なDeFi機能"
           },
           {
             "title": "フェアローンチ",
-            "description": "ファウンダー報酬や開発税なし — すべてのコインはマイニングで獲得"
+            "description": "ICOなし、プレマインなし、投資家への割り当てなし：95.57%はマイナーへ、4.43%はトレジャリーへ"
           },
           {
             "title": "コンポーザブルプライバシー",
@@ -478,29 +603,86 @@
       "sections": [
         {
           "title": "信頼されたセットアップの懸念",
-          "content": "Zcash",
+          "content": "Zcashのzk-SNARKsにはトラステッドセットアップの儀式が必要でした。参加者の誰かが秘密を保持していれば、コインを無制限に作成できてしまいます。Zcashは複数回の儀式を実施しましたが、リスクは残ります。ErgoのSigmaプロトコルにトラステッドセットアップは不要です。",
           "ergoAdvantage": "セレモニーの信頼前提なしの数学的セキュリティ。"
         },
         {
           "title": "トークノミクス",
-          "content": "Zcash had a 20% ",
+          "content": "Zcashでは最初の4年間、ブロック報酬の20%が創業者と投資家に渡り、その後は開発基金に渡りました。ErgoにはICOもプレマインもありませんでした。ERGはブロックごとに発行されます。95.57%はマイナーに渡り、4.43%は最初の2年半でトレジャリーに支払われました。",
           "ergoAdvantage": "インサイダーの優位性なしの整合されたインセンティブ。"
         }
       ],
       "faq": [
         {
-          "question": "How is Ergo",
-          "answer": "Ergo uses Sigma Protocols (no trusted setup needed), while Zcash uses zk-SNARKs (required trusted setup). Ergo also has full smart contracts while Zcash is limited to transfers."
+          "question": "ErgoのプライバシーはZcashとどう違いますか?",
+          "answer": "ErgoはSigmaプロトコルを使い、トラステッドセットアップは不要です。Zcashはzk-SNARKsを使い、かつてはトラステッドセットアップが必要でした。またErgoは本格的なスマートコントラクトに対応していますが、Zcashは送金に限られます。"
         },
         {
           "question": "どちらがより優れたプライバシー技術を持っていますか？",
-          "answer": "Both are cryptographically sound. zk-SNARKs produce smaller proofs but require trusted setup. Sigma Protocols have no setup risk but larger proofs. Ergo"
+          "answer": "どちらも暗号学的に健全です。zk-SNARKsは証明が小さい一方、トラステッドセットアップが必要です。Sigmaプロトコルにセットアップのリスクはありませんが、証明は大きくなります。Ergoの強みはスマートコントラクトとの統合です。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "PoW（Autolykos v2、GPU 向け）",
+          "competitor": "PoW (Equihash, ASIC)"
+        },
+        {
+          "feature": "ローンチと分配",
+          "ergo": "フェアローンチ：ICO、プレマイン、VC なし",
+          "competitor": "20% が創業者の報酬"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能な UTXO）",
+          "competitor": "UTXO とシールドプール"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript とシグマプロトコル",
+          "competitor": "限定的なスクリプト"
+        },
+        {
+          "feature": "L1 のプライバシー",
+          "ergo": "プログラム可能なプライバシー（シグマプロトコル）",
+          "competitor": "任意のシールドプール"
+        },
+        {
+          "feature": "ストレージレント",
+          "ergo": "動きのないボックスへの手数料（4 年後から）",
+          "competitor": "なし"
+        },
+        {
+          "feature": "MEV への耐性",
+          "ergo": "設計で考慮（eUTXO とローカルな順序付け）",
+          "competitor": "MEV は少ない（DeFi が少ない）"
+        },
+        {
+          "feature": "手数料とファイナリティ",
+          "ergo": "手数料は約 0.01 ドル、ブロックは約 2 分、確率的な PoW 決済",
+          "competitor": "手数料は低い、ブロックは約 75 秒"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス、証明は約 1 MB）",
+          "competitor": "ライトウォレット（信頼が必要）"
+        },
+        {
+          "feature": "検閲耐性",
+          "ergo": "強い（PoW、圧力をかけられるバリデーターがいない）",
+          "competitor": "中程度（PoW だが小さめのネットワーク）"
+        },
+        {
+          "feature": "ネイティブ資産",
+          "ergo": "L1 のネイティブトークン（ラッパー不要）",
+          "competitor": "なし（ZEC のみ）"
         }
       ]
     },
     "solana": {
       "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025: 分散化 vs スピードのトレードオフ",
+      "seoTitle": "Ergo vs Solana: 分散化 vs スピードのトレードオフ",
       "seoDescription": "ErgoとSolanaの比較：PoW vs PoS、分散化 vs TPS、フェアローンチ vs VCファンディング、持続可能性アプローチ。",
       "summary": {
         "headline": "スピードパフォーマンスより分散化",
@@ -516,7 +698,7 @@
           },
           {
             "title": "ネットワーク安定性",
-            "description": "No outages vs Solana"
+            "description": "ネットワーク停止が多いSolanaに対し、停止なし"
           },
           {
             "title": "持続可能なセキュリティ",
@@ -527,34 +709,91 @@
       "sections": [
         {
           "title": "分散化の現実",
-          "content": "Solana",
+          "content": "Solanaの高いスループットには高価なハードウェア(5万ドル以上)が必要で、バリデーターは資金力のある組織に限られます。ErgoのGPUマイニングなら、一般的なハードウェアを持つ誰もがコンセンサスに参加できます。",
           "ergoAdvantage": "真の分散化は、十分な資金を持つバリデーターだけでなく誰でもノードを実行しマイニングできることを意味する。"
         },
         {
           "title": "トークン配布",
-          "content": "Solana had significant VC funding and insider allocation. Nearly 50% of tokens went to insiders before public availability. Ergo had no ICO, no premine, no VC - all tokens are mined.",
+          "content": "Solanaは多額のVC資金を調達し、内部者への割り当てを行いました。一般公開前に、トークンの約50%が内部者に渡りました。ErgoにはICOもプレマインもVCもありません。ERGはブロックごとに発行されます。95.57%はマイナーに渡り、4.43%は最初の2年半でトレジャリーに支払われました。",
           "ergoAdvantage": "インサイダーの優位性なし。初日から公平な競争。"
         },
         {
           "title": "ネットワーク信頼性",
-          "content": "Solana has experienced multiple extended outages, sometimes lasting 24+ hours. Ergo has maintained consistent uptime since launch, demonstrating the reliability of PoW consensus.",
+          "content": "Solanaは長時間の停止を何度も経験しており、24時間以上続いたこともあります。Ergoは開始以来安定して稼働しており、PoWコンセンサスの信頼性を示しています。",
           "ergoAdvantage": "実験的な高速アーキテクチャではなく、実証済みの信頼性。"
         }
       ],
       "faq": [
         {
           "question": "ErgoはなぜSolanaより遅いのですか？",
-          "answer": "Ergo prioritizes security and decentralization over raw speed. Solana"
+          "answer": "Ergoは単純な速度よりも安全性と分散性を優先します。Solanaの速度には、バリデーターへの高額な要件、ネットワーク停止、中央集権化の懸念という代償があります。"
         },
         {
           "question": "SolanaはErgoより分散化されていますか？",
-          "answer": "No. Solana"
+          "answer": "いいえ。Solanaの高いハードウェア要件は、バリデーターを資金力のある組織に集中させます。ErgoのGPUマイニングはより幅広い参加を可能にします。真の分散化は、バリデーターの数ではなく参加のしやすさで決まります。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "PoW（Autolykos v2、GPU 向け）",
+          "competitor": "PoS と Proof of History"
+        },
+        {
+          "feature": "ローンチと分配",
+          "ergo": "フェアローンチ：ICO、プレマイン、VC なし",
+          "competitor": "VC 出資、関係者への割り当てが大きい"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能な UTXO）",
+          "competitor": "アカウントモデル（並列の Sealevel）"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript とシグマプロトコル",
+          "competitor": "Rust/C (SVM)"
+        },
+        {
+          "feature": "L1 のプライバシー",
+          "ergo": "プログラム可能なプライバシー（シグマプロトコル）",
+          "competitor": "L1 にはなし"
+        },
+        {
+          "feature": "ストレージレント",
+          "ergo": "動きのないボックスへの手数料（4 年後から）",
+          "competitor": "アカウントのレント（別のモデル）"
+        },
+        {
+          "feature": "MEV への耐性",
+          "ergo": "設計で考慮（eUTXO とローカルな順序付け）",
+          "competitor": "MEV が多い（優先手数料、Jito）"
+        },
+        {
+          "feature": "手数料とファイナリティ",
+          "ergo": "手数料は約 0.01 ドル、ブロックは約 2 分、確率的な PoW 決済",
+          "competitor": "手数料は非常に低い、1 秒未満、速いファイナリティ"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス、証明は約 1 MB）",
+          "competitor": "信頼できる RPC が必要"
+        },
+        {
+          "feature": "検閲耐性",
+          "ergo": "強い（PoW、圧力をかけられるバリデーターがいない）",
+          "competitor": "やや弱い（バリデーターの集中）"
+        },
+        {
+          "feature": "ネイティブ資産",
+          "ergo": "L1 のネイティブトークン（ラッパー不要）",
+          "competitor": "SPL トークン（プログラムによる）"
         }
       ]
     },
     "cbdc": {
       "name": "CBDCs",
-      "seoTitle": "Ergo vs CBDC 2025: 分散型マネー vs 中央銀行デジタル通貨",
+      "seoTitle": "Ergo vs CBDC: 分散型マネー vs 中央銀行デジタル通貨",
       "seoDescription": "Ergoブロックチェーンと中央銀行デジタル通貨の比較：プライバシー、検閲耐性、プログラマブルマネー、金融の自由。",
       "summary": {
         "headline": "主のいないマネー vs プログラマブルコントロール",
@@ -570,7 +809,7 @@
           },
           {
             "title": "有効期限なし",
-            "description": "Your money doesn"
+            "description": "プログラム可能な有効期限に対し、期限切れのないお金"
           },
           {
             "title": "セルフカストディ",
@@ -581,24 +820,24 @@
       "sections": [
         {
           "title": "監視 vs プライバシー",
-          "content": "CBDCs give central banks complete visibility into every transaction. They can track, analyze, and profile all spending. Ergo",
+          "content": "CBDCは、中央銀行にすべての取引を完全に見せるものです。あらゆる支出の追跡、分析、プロファイリングが可能になります。ErgoのSigmaプロトコルはプライバシーを可能にし、開示はユーザーが選んだときだけ選択的に行われます。",
           "ergoAdvantage": "金融プライバシーは人権。Ergoはそれを守る；CBDCはそれを排除する。"
         },
         {
           "title": "プログラマブルコントロール",
-          "content": "CBDCs can be programmed with spending restrictions, expiration dates, geographic limits, and approved merchant lists. Your money becomes a tool of control. Ergo",
+          "content": "CBDCには、支出制限、有効期限、地理的制限、承認済み加盟店リストをプログラムできます。あなたのお金が管理の道具になります。Ergoのプログラマビリティは、当局ではなくユーザーのためのものです。",
           "ergoAdvantage": "ユーザーを制限するのではなく、エンパワーするスマートコントラクト。"
         },
         {
           "title": "金融主権",
-          "content": "With CBDCs, your money exists at the pleasure of the central bank. It can be frozen, seized, or devalued at will. Ergo enables true self-custody where only you control your funds.",
+          "content": "CBDCでは、あなたのお金は中央銀行の意向次第です。いつでも凍結、没収、切り下げの対象になり得ます。Ergoでは、資金を動かせるのはあなただけという本当の自己管理ができます。",
           "ergoAdvantage": "鍵がなければコインもない。Ergoはあなたの鍵、あなたのコインを保証する。"
         }
       ],
       "faq": [
         {
           "question": "CBDCをなぜ気にする必要があるのですか？",
-          "answer": "CBDCs give governments unprecedented control over money: surveillance of all transactions, ability to freeze accounts, programmable restrictions, and potential negative interest rates. They"
+          "answer": "CBDCは、政府にお金に対する前例のない支配力を与えます。全取引の監視、口座の凍結、プログラム可能な制限、マイナス金利の可能性です。金融の自由とは正反対のものです。"
         },
         {
           "question": "ErgoはどのようにCBDCスタイルのコントロールから保護しますか？",
@@ -608,19 +847,76 @@
           "question": "ErgoとCBDCは共存できますか？",
           "answer": "はい、しかし正反対の目的を果たします。CBDCはコントロールのツールであり、Ergoは自由のツールです。CBDCが展開されるにつれて、Ergoのような代替手段は金融的自律性を保持するためにより重要になります。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "PoW（Autolykos v2、GPU 向け）",
+          "competitor": "中央集権（許可制）"
+        },
+        {
+          "feature": "ローンチと分配",
+          "ergo": "フェアローンチ：ICO、プレマイン、VC なし",
+          "competitor": "100% 中央銀行の管理下"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能な UTXO）",
+          "competitor": "アカウント（中央の台帳）"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript とシグマプロトコル",
+          "competitor": "プログラム可能な制限"
+        },
+        {
+          "feature": "L1 のプライバシー",
+          "ergo": "プログラム可能なプライバシー（シグマプロトコル）",
+          "competitor": "完全な監視"
+        },
+        {
+          "feature": "ストレージレント",
+          "ergo": "動きのないボックスへの手数料（4 年後から）",
+          "competitor": "該当なし（中央集権）"
+        },
+        {
+          "feature": "MEV への耐性",
+          "ergo": "設計で考慮（eUTXO とローカルな順序付け）",
+          "competitor": "該当なし（開かれた市場がない）"
+        },
+        {
+          "feature": "手数料とファイナリティ",
+          "ergo": "手数料は約 0.01 ドル、ブロックは約 2 分、確率的な PoW 決済",
+          "competitor": "手数料なし（ただし完全に管理される）"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス、証明は約 1 MB）",
+          "competitor": "該当なし（中央集権）"
+        },
+        {
+          "feature": "検閲耐性",
+          "ergo": "強い（PoW、圧力をかけられるバリデーターがいない）",
+          "competitor": "なし（すべて検閲できる）"
+        },
+        {
+          "feature": "ネイティブ資産",
+          "ergo": "L1 のネイティブトークン（ラッパー不要）",
+          "competitor": "単一通貨のみ"
+        }
       ]
     },
     "vc-chains": {
       "name": "VCファンドチェーン",
-      "seoTitle": "Ergo vs VCファンドブロックチェーン 2025: フェアローンチ vs インサイダー配分",
-      "seoDescription": "Compare Ergo",
+      "seoTitle": "Ergo vs VCファンドブロックチェーン: フェアローンチ vs インサイダー配分",
+      "seoDescription": "Ergoのフェアローンチを、VC出資のブロックチェーンと比較します。トークン分配、ガバナンス、インセンティブの整合性、長期的な持続可能性。",
       "summary": {
         "headline": "投資家のためではなく、ユーザーのために構築",
         "subheadline": "VCチェーンは投資家リターンを最適化する。Ergoはユーザーのエンパワーメントを最適化する。",
         "points": [
           {
             "title": "公平な配布",
-            "description": "すべてのERGはマイニングされる — インサイダー配分なし、ICOなし、プレマインなし"
+            "description": "ICOなし、プレマインなし、投資家への割り当てなし：95.57%はマイナーへ、4.43%はトレジャリーへ"
           },
           {
             "title": "インセンティブの整合",
@@ -639,42 +935,99 @@
       "sections": [
         {
           "title": "トークン配布",
-          "content": "Typical VC chains allocate 40-60% of tokens to insiders: founders, team, advisors, and VCs. These tokens unlock over time, creating constant sell pressure. Ergo has zero insider allocation - all ERG is mined through PoW.",
+          "content": "典型的なVCチェーンは、トークンの40〜60%を創業者、チーム、アドバイザー、VCといった内部者に割り当てます。これらのトークンは時間とともにロック解除され、継続的な売り圧力を生みます。Ergoには投資家への割り当てがありません。ERGはブロックごとに発行されます。95.57%はマイナーに渡り、4.43%は最初の2年半でトレジャリーに支払われました。",
           "ergoAdvantage": "トークンアンロックなし、インサイダーダンプなし。供給は予測可能で公平。"
         },
         {
           "title": "インセンティブの整合",
-          "content": "VC-funded projects must deliver returns to investors. This often means prioritizing token price over technology, rushing to market, or pivoting away from original vision. Ergo",
+          "content": "VC出資のプロジェクトは、投資家に利益を還元しなければなりません。そのため、技術よりトークン価格を優先したり、市場投入を急いだり、当初のビジョンから離れたりしがちです。Ergoのステークホルダーはユーザーとマイナーだけです。",
           "ergoAdvantage": "投資家リターンではなく、技術とユーザーに焦点を当てた開発。"
         },
         {
           "title": "ガバナンスの現実",
-          "content": "Despite ",
+          "content": "「分散型ガバナンス」をうたっていても、VCチェーンは大量のトークンを保有する財団に支配されているのが一般的です。Ergoのガバナンスは、コミュニティの合意とマイナーのシグナリングから生まれます。",
           "ergoAdvantage": "パフォーマンスではなく、意思決定における真の分散化。"
         }
       ],
       "faq": [
         {
-          "question": "What",
+          "question": "VC出資のブロックチェーンの問題点は何ですか?",
           "answer": "VCファンディングはインセンティブの不整合を生み出します：プロジェクトは投資家リターンを提供しなければならず、トークンダンプ、急いだ開発、ユーザーではなく大きなステークホルダーによって管理されるガバナンスにつながります。"
         },
         {
           "question": "ErgoはVCなしでどのように資金調達しているのですか？",
-          "answer": "Ergo has a treasury funded by a portion of block rewards (similar to Zcash"
+          "answer": "Ergo Foundationは総供給量の4.43%を受け取りました。コントラクトが最初の2年半で払い出したもので、支払いはすでに終わっています。取り分を確保している投資家はいません。"
         },
         {
           "question": "フェアローンチはなぜ重要なのですか？",
           "answer": "フェアローンチは、初日から誰もが平等な条件で競争することを意味します。インサイダーはあなたより安くトークンを手に入れませんでした。これにより真の分散化と整合されたコミュニティのインセンティブが生まれます。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "PoW（Autolykos v2、GPU 向け）",
+          "competitor": "PoS や DPoS の派生"
+        },
+        {
+          "feature": "ローンチと分配",
+          "ergo": "フェアローンチ：ICO、プレマイン、VC なし",
+          "competitor": "40～60% が関係者と VC"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能な UTXO）",
+          "competitor": "アカウントモデル（各種）"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript とシグマプロトコル",
+          "competitor": "多くは EVM 互換"
+        },
+        {
+          "feature": "L1 のプライバシー",
+          "ergo": "プログラム可能なプライバシー（シグマプロトコル）",
+          "competitor": "多くはなし"
+        },
+        {
+          "feature": "ストレージレント",
+          "ergo": "動きのないボックスへの手数料（4 年後から）",
+          "competitor": "多くはなし"
+        },
+        {
+          "feature": "MEV への耐性",
+          "ergo": "設計で考慮（eUTXO とローカルな順序付け）",
+          "competitor": "多くは MEV が多い"
+        },
+        {
+          "feature": "手数料とファイナリティ",
+          "ergo": "手数料は約 0.01 ドル、ブロックは約 2 分、確率的な PoW 決済",
+          "competitor": "変動、初期は補助されることが多い"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス、証明は約 1 MB）",
+          "competitor": "多くは信頼が必要"
+        },
+        {
+          "feature": "検閲耐性",
+          "ergo": "強い（PoW、圧力をかけられるバリデーターがいない）",
+          "competitor": "弱い（バリデーターが集中しがち）"
+        },
+        {
+          "feature": "ネイティブ資産",
+          "ergo": "L1 のネイティブトークン（ラッパー不要）",
+          "competitor": "多くは ERC-20 形式"
+        }
       ]
     },
     "kaspa": {
       "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025: スマートコントラクト、持続可能性、PoWの比較",
+      "seoTitle": "Ergo vs Kaspa: スマートコントラクト、持続可能性、PoWの比較",
       "seoDescription": "Ergo vs Kaspa比較：eUTXOスマートコントラクト vs 純粋決済、ストレージレント vs レントなし、プライバシー機能、長期的持続可能性。",
       "summary": {
         "headline": "スマートコントラクトPoW vs スピード重視PoW",
-        "subheadline": "両方ともフェアローンチのPoWチェーンだが、ErgoはKaspaが持たないスマートコントラクト、プライバシー、持続可能性機能を追加する。",
+        "subheadline": "どちらも公平に開始された PoW チェーンです。Ergo はスマートコントラクト、ネイティブなプライバシー、ストレージレントを、Kaspa は blockDAG による高速な承認を重視します。用途が違えば、最適なバランスも違います。",
         "points": [
           {
             "title": "スマートコントラクト",
@@ -697,29 +1050,29 @@
       "sections": [
         {
           "title": "スマートコントラクト機能",
-          "content": "Ergo launched with full smart contract support via ErgoScript, enabling DEXs, stablecoins, lending, and complex DeFi. Kaspa launched as a pure payment chain with smart contracts on the roadmap but not yet implemented.",
+          "content": "ErgoはErgoScriptによる本格的なスマートコントラクトを備えて始まり、DEX、ステーブルコイン、レンディングなどの複雑なDeFiを実現しています。Kaspaは純粋な決済チェーンとして始まり、スマートコントラクトはロードマップにあるものの、まだ実装されていません。",
           "ergoAdvantage": "約束された将来の機能ではなく、今日動作するDeFiエコシステム。"
         },
         {
           "title": "マイニングアクセシビリティ",
-          "content": "Ergo",
+          "content": "ErgoのAutolykosはメモリハードでASIC耐性があり、GPU所有者がマイニングに参加できます。KaspaのkHeavyHashにはASICが開発されており、マイニングが集中する可能性があります。",
           "ergoAdvantage": "GPUマイニングは引き続き実行可能であり、分散化を促進する。"
         },
         {
           "title": "長期的持続可能性",
-          "content": "Both chains will eventually run out of block rewards. Ergo",
+          "content": "どちらのチェーンも、いずれブロック報酬が尽きます。Ergoのストレージレントは、未使用のUTXOからマイナーに追加収入をもたらします。Kaspaは取引手数料だけに頼ることになります。",
           "ergoAdvantage": "ストレージレントは持続可能なセキュリティ予算を確保する。"
         },
         {
           "title": "スピード vs セキュリティのトレードオフ",
-          "content": "Kaspa",
+          "content": "KaspaのBlockDAGは約1秒のブロックを実現しますが、複雑なコンセンサスが必要です。Ergoの約2分のブロックはより単純で安全性が実証されており、NiPoPoWsが高速な検証を可能にします。",
           "ergoAdvantage": "ライトクライアントサポートを持つシンプルで実証済みの設計。"
         }
       ],
       "faq": [
         {
           "question": "KaspaはErgoより速いですか？",
-          "answer": "Kaspa has faster block times (~1 sec vs ~2 min), but Ergo"
+          "answer": "ブロック時間はKaspaの方が短い(約1秒対約2分)ものの、ErgoのNiPoPoWsは高速な検証を可能にします。DeFiでは、ErgoのeUTXOモデルがアトミックスワップに対応し、最終的な決済は引き続きPoWの承認に従います。"
         },
         {
           "question": "Kaspaにはスマートコントラクトがありますか？",
@@ -731,17 +1084,64 @@
         },
         {
           "question": "長期的な経済性はどちらが良いですか？",
-          "answer": "Ergo"
+          "answer": "Ergoのストレージレントは、新規発行が終わった後もマイナーに追加の収入源を提供します。Kaspaは発行終了後、主に取引手数料に依存します。つまりどちらのモデルも、実際の利用と手数料市場の動向に左右されます。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "Autolykos PoW（ASIC に強い）",
+          "competitor": "kHeavyHash PoW（ASIC 向け）"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "完全に対応（ErgoScript）",
+          "competitor": "なし（計画中）"
+        },
+        {
+          "feature": "ブロック時間",
+          "ergo": "約 2 分",
+          "competitor": "約 1 秒"
+        },
+        {
+          "feature": "プライバシー",
+          "ergo": "シグマプロトコル、ErgoMixer",
+          "competitor": "なし"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO（プログラム可能）",
+          "competitor": "UTXO（単純）"
+        },
+        {
+          "feature": "長期的なセキュリティ",
+          "ergo": "ストレージレントと手数料",
+          "competitor": "手数料のみ"
+        },
+        {
+          "feature": "ライトクライアント",
+          "ergo": "NiPoPoW（トラストレス）",
+          "competitor": "SPV（信頼が必要）"
+        },
+        {
+          "feature": "フェアローンチ",
+          "ergo": "はい（プレマインなし）",
+          "competitor": "はい（プレマインなし）"
+        },
+        {
+          "feature": "DeFi エコシステム",
+          "ergo": "あり（SigmaUSD、オラクルプール）",
+          "competitor": "なし"
         }
       ]
     },
     "ravencoin": {
       "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025: スマートコントラクト、プライバシー、トークン機能の比較",
+      "seoTitle": "Ergo vs Ravencoin: スマートコントラクト、プライバシー、トークン機能の比較",
       "seoDescription": "Ergo vs Ravencoin比較：eUTXOスマートコントラクト vs アセット重視スクリプティング、プライバシー機能、DeFi能力、持続可能性。",
       "summary": {
         "headline": "フルDeFiプラットフォーム vs アセット重視チェーン",
-        "subheadline": "どちらもPoW上でネイティブトークンを可能にしますが、ErgoはRavencoinにはないスマートコントラクト、プライバシー、DeFiを追加します",
+        "subheadline": "どちらもPoW上でネイティブトークンを利用できます。Ravencoinは資産の発行と移転に特化し、Ergoは同じPoW + UTXOの基盤の上に、ErgoScriptによるプログラム可能なスマートコントラクト、ネイティブなプライバシー、DeFiスタックを加えています。",
         "points": [
           {
             "title": "スマートコントラクト",
@@ -764,22 +1164,22 @@
       "sections": [
         {
           "title": "スマートコントラクトの力",
-          "content": "Ravencoin was designed specifically for asset issuance with limited scripting. Ergo",
+          "content": "Ravencoinは、限られたスクリプト機能で資産を発行するために設計されました。ErgoScriptは、DEX、ステーブルコイン、レンディングなどの複雑なDeFiを可能にします。トークンの送金以上のことが必要なら、Ergoが適しています。",
           "ergoAdvantage": "シンプルなアセット転送ではなく、フルDeFi機能。"
         },
         {
           "title": "トークン機能",
-          "content": "Both support native tokens without smart contracts. Ravencoin has unique features like messaging and restricted assets. Ergo tokens can participate in complex DeFi protocols and smart contracts.",
+          "content": "どちらもスマートコントラクトなしでネイティブトークンに対応しています。Ravencoinにはメッセージ機能や制限付きアセットといった独自の機能があります。Ergoのトークンは複雑なDeFiプロトコルやスマートコントラクトで利用できます。",
           "ergoAdvantage": "トークンは転送だけでなく、DeFiで使用できる。"
         },
         {
           "title": "プライバシー機能",
-          "content": "Ravencoin has no privacy features. Ergo provides Sigma Protocols for zero-knowledge proofs and ErgoMixer for transaction mixing, enabling private transfers when needed.",
+          "content": "Ravencoinにはプライバシー機能がありません。Ergoはゼロ知識証明のためのSigmaプロトコルと、コインを混ぜるErgoMixerを備えており、必要なときに送金を追跡しにくくできます。",
           "ergoAdvantage": "機密トランザクションのためのオプションプライバシー。"
         },
         {
           "title": "長期的な実行可能性",
-          "content": "Both face the post-emission challenge. Ergo",
+          "content": "どちらも発行終了後の課題に直面します。Ergoのストレージレントは、取引手数料に加えてプロトコルレベルの収入をマイナーにもたらします。Ravencoinは発行終了後に取引手数料へ依存するため、長期的な安全性は手数料需要の持続にかかっています。",
           "ergoAdvantage": "ストレージレントは長期的なセキュリティ予算を確保する。"
         }
       ],
@@ -794,21 +1194,68 @@
         },
         {
           "question": "RavencoinはDeFiができますか？",
-          "answer": "No. Ravencoin"
+          "answer": "いいえ。Ravencoinのスクリプトは資産の操作に限られます。DEX、ステーブルコイン、レンディングにはErgoのスマートコントラクトが必要です。"
         },
         {
           "question": "どちらが大きなコミュニティを持っていますか？",
           "answer": "Ravencoinはより長い歴史と大きな時価総額を持ちます。ErgoはDeFiとツールを構築するより技術的にアクティブなコミュニティを持ちます。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "Autolykos PoW",
+          "competitor": "KAWPOW PoW"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "完全（ErgoScript）",
+          "competitor": "限定的（資産スクリプト）"
+        },
+        {
+          "feature": "トークン",
+          "ergo": "汎用とトークン",
+          "competitor": "資産の発行が中心"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "活動中のエコシステム",
+          "competitor": "なし"
+        },
+        {
+          "feature": "プライバシー",
+          "ergo": "シグマプロトコル、ErgoMixer",
+          "competitor": "なし"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO",
+          "competitor": "UTXO と資産レイヤー"
+        },
+        {
+          "feature": "長期的なセキュリティ",
+          "ergo": "ストレージレント",
+          "competitor": "手数料のみ"
+        },
+        {
+          "feature": "フェアローンチ",
+          "ergo": "はい",
+          "competitor": "はい"
+        },
+        {
+          "feature": "メッセージ",
+          "ergo": "コントラクト経由",
+          "competitor": "標準のメッセージ機能"
+        }
       ]
     },
     "litecoin": {
       "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025: スマートコントラクト、プライバシー、機能の比較",
+      "seoTitle": "Ergo vs Litecoin: スマートコントラクト、プライバシー、機能の比較",
       "seoDescription": "Ergo vs Litecoin比較：eUTXOスマートコントラクト vs シンプル決済、Sigma Protocols vs MWEBプライバシー、DeFi能力。",
       "summary": {
         "headline": "モダンなスマートコントラクトPoW vs クラシックな決済コイン",
-        "subheadline": "LitecoinはBitcoinに対するデジタルシルバーであり",
+        "subheadline": "LitecoinはBitcoinの金に対するデジタルシルバー。Ergoは本格的なDeFi機能を備えたプログラム可能なお金です。",
         "points": [
           {
             "title": "スマートコントラクト",
@@ -831,55 +1278,102 @@
       "sections": [
         {
           "title": "目的とビジョン",
-          "content": "Litecoin was created as ",
+          "content": "Litecoinは「Bitcoinの金に対する銀」、つまり決済向けのより速く軽いBitcoinとして生まれました。Ergoは、スマートコントラクト、プライバシー、持続可能性を中核機能としてゼロから構築されました。ビジョンが違えば、できることも違います。",
           "ergoAdvantage": "初日からDeFiとプログラマブルマネーのために構築された。"
         },
         {
           "title": "スマートコントラクト機能",
-          "content": "Litecoin has Bitcoin-like scripting - useful for basic multi-sig but not DeFi. Ergo",
+          "content": "LitecoinのスクリプトはBitcoinに似ており、基本的なマルチシグには便利ですがDeFiには向きません。ErgoScriptは、DEX、ステーブルコイン、レンディング、複雑な金融アプリケーションを可能にします。",
           "ergoAdvantage": "決済のみの機能ではなく、フルDeFi機能。"
         },
         {
           "title": "プライバシー機能",
-          "content": "Litecoin added MWEB (MimbleWimble Extension Blocks) for optional privacy. Ergo uses Sigma Protocols enabling zero-knowledge proofs. Both offer opt-in privacy with different technical approaches.",
+          "content": "Litecoinは任意のプライバシー機能としてMWEB（MimbleWimble Extension Blocks）を追加しました。Ergoはゼロ知識証明を可能にするSigmaプロトコルを使います。どちらも任意で使えるプライバシーですが、技術的な手法が異なります。",
           "ergoAdvantage": "Sigma Protocolsはスマートコントラクトプライバシーにより柔軟。"
         },
         {
           "title": "マイニングの分散化",
-          "content": "Litecoin mining is dominated by ASICs, concentrating hash power. Ergo",
+          "content": "LitecoinのマイニングはASICが支配的で、ハッシュパワーが集中しています。ErgoのAutolykosはGPUに適しており、個人でもマイニングに参加できます。",
           "ergoAdvantage": "より分散化されたマイニング参加。"
         }
       ],
       "faq": [
         {
           "question": "LitecoinはErgoより速いですか？",
-          "answer": "Slightly - 2.5 min vs 2 min blocks. But for DeFi, Ergo"
+          "answer": "わずかに。ブロック時間は2.5分対2分です。ただしDeFiでは、Ergoのアトミックスワップにより、取引は全体が成立するか、まったく成立しないかのどちらかになります。有用性は速度だけでは決まりません。"
         },
         {
           "question": "どちらがより良いプライバシーを持っていますか？",
-          "answer": "Different approaches. Litecoin uses MWEB (MimbleWimble), Ergo uses Sigma Protocols. Ergo"
+          "answer": "アプローチが異なります。LitecoinはMWEB(MimbleWimble)、ErgoはSigmaプロトコルを使います。Ergoの方式はスマートコントラクトとより良く統合されます。"
         },
         {
           "question": "LitecoinでDeFiはできますか？",
-          "answer": "No. Litecoin"
+          "answer": "いいえ。Litecoinのスクリプトは制限が大きすぎます。DEX、ステーブルコイン、レンディングにはErgoのスマートコントラクトが必要です。"
         },
         {
           "question": "どちらがより分散化されていますか？",
           "answer": "Ergo、ASIC耐性マイニングのため。LitecoinマイニングはASICファームが支配しており、ErgoはGPUマイニング可能を維持しています。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "Autolykos PoW（ASIC に強い）",
+          "competitor": "Scrypt PoW（ASIC が中心）"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "完全（ErgoScript）",
+          "competitor": "限定的（Bitcoin と同様）"
+        },
+        {
+          "feature": "プライバシー",
+          "ergo": "シグマプロトコル、ErgoMixer",
+          "competitor": "MWEB（任意）"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "活動中のエコシステム",
+          "competitor": "なし"
+        },
+        {
+          "feature": "ブロック時間",
+          "ergo": "約 2 分",
+          "competitor": "約 2.5 分"
+        },
+        {
+          "feature": "状態モデル",
+          "ergo": "eUTXO",
+          "competitor": "UTXO"
+        },
+        {
+          "feature": "長期的なセキュリティ",
+          "ergo": "ストレージレント",
+          "competitor": "手数料のみ"
+        },
+        {
+          "feature": "普及",
+          "ergo": "成長中",
+          "competitor": "定着"
+        },
+        {
+          "feature": "フェアローンチ",
+          "ergo": "はい",
+          "competitor": "はい（初期のマイニング）"
+        }
       ]
     },
     "avalanche": {
       "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025: フェアローンチPoW vs VCファンドPoSの比較",
+      "seoTitle": "Ergo vs Avalanche: フェアローンチPoW vs VCファンドPoSの比較",
       "seoDescription": "Ergo vs Avalanche比較：フェアローンチ vs VCファンディング、ASIC耐性PoW vs PoS、eUTXO vs アカウントモデル、真の分散化。",
       "summary": {
         "headline": "草の根PoW vs VCバックPoS",
-        "subheadline": "Avalancheはインサイダー配分でVCから2.9億ドル以上を調達した。Ergoはプレマインゼロ、VCマネーゼロ — ブロック1からの公平なマイニングのみ。",
+        "subheadline": "Avalancheは内部者への割り当てとともに、VCから2.9億ドル以上を調達しました。ErgoにはプレマインもVC資金もなく、ブロック1から誰でもマイニングできました。",
         "points": [
           {
             "title": "トークン配布",
-            "description": "Ergo: 100%マイニング、プレマインなし。Avalanche: 50%がインサイダー/チーム/財団へ"
+            "description": "Ergo: 95.57%はマイナー、4.43%はトレジャリー。Avalanche: 約50%がチーム、財団、投資家へ"
           },
           {
             "title": "コンセンサス",
@@ -891,54 +1385,106 @@
           },
           {
             "title": "MEV保護",
-            "description": "ErgoのeUTXOモデルは、アカウントベースのチェーンで一般的なフロントランニングやサンドイッチ型パターンを減らし、実行をより予測しやすくします。ただし、アプリケーション設計、mempoolポリシー、オフチェーンの注文フローは引き続き重要です。"
+            "description": "Ergo:設計によりフロントランニングの余地を縮小。Avalanche:MEVの抽出が可能"
           }
         ]
       },
       "sections": [
         {
           "title": "トークン配布と公平性",
-          "content": "Avalanche conducted multiple funding rounds, raising over $290M from VCs including Andreessen Horowitz, Polychain, and Three Arrows Capital. Approximately 50% of tokens went to team, foundation, and investors. Ergo had zero pre-mine, zero ICO - every ERG was mined through PoW, ensuring no insider advantage.",
+          "content": "Avalancheは複数回の資金調達を行い、Andreessen Horowitz、Polychain、Three Arrows CapitalなどのVCから2.9億ドル以上を集めました。トークンの約50%がチーム、財団、投資家に渡りました。ErgoにはICOもプレマインもありませんでした。ERGはブロックごとに発行されます。95.57%はマイナーに渡り、4.43%は最初の2年半でトレジャリーに支払われました。",
           "ergoAdvantage": "インサイダー配分やVC影響なしの真のフェアローンチ。"
         },
         {
           "title": "コンセンサスと検閲耐性",
-          "content": "Avalanche uses Proof-of-Stake where validators must stake 2000 AVAX (worth $50,000+). This creates barriers to entry and validators are identifiable, making them targets for regulatory pressure. Ergo",
+          "content": "AvalancheはProof-of-Stakeを採用し、バリデーターは2,000 AVAX(5万ドル以上)をステークする必要があります。これが参入障壁となり、特定可能なバリデーターは規制圧力の標的になります。ErgoのPoWなら、GPUがあれば誰でも匿名でマイニングできます。",
           "ergoAdvantage": "コンセンサスへのパーミッションレスで匿名の参加。"
         },
         {
           "title": "MEVとフロントランニング",
-          "content": "Avalanche",
-          "ergoAdvantage": "ErgoのeUTXOモデルは、アカウントベースのチェーンで一般的なフロントランニングやサンドイッチ型パターンを減らし、実行をより予測しやすくします。ただし、アプリケーション設計、mempoolポリシー、オフチェーンの注文フローは引き続き重要です。"
+          "content": "Avalancheのアカウントモデルと高速なファイナリティはMEVの抽出を可能にします。バリデーターやボットは、利益のためにユーザーの取引に先回りできます。ErgoのeUTXOモデルでは取引の入力と出力が明示されるため、一般的なフロントランニングが難しくなります。",
+          "ergoAdvantage": "強いMEV耐性により、ユーザーにとってより公平な取引になります。"
         },
         {
           "title": "スマートコントラクトモデル",
-          "content": "Avalanche uses the EVM with Solidity - familiar to developers but with known issues (reentrancy, MEV). Ergo",
+          "content": "AvalancheはSolidityとEVMを使います。開発者にはなじみがありますが、既知の問題(リエントランシー、MEV)もあります。eUTXO上のErgoScriptは異なりますが、決定論的な実行、並列処理、そして構造上プロトコルレベルのリエントランシーが起きないという独自の利点があります。",
           "ergoAdvantage": "より安全なスマートコントラクト実行モデル。"
         }
       ],
       "faq": [
         {
           "question": "AvalancheはErgoより速いですか？",
-          "answer": "Yes, Avalanche has ~1 second finality vs Ergo"
+          "answer": "はい、ファイナリティはAvalancheが約1秒、Ergoが約10分です。ただしこの速度には、PoSの中央集権化、MEVへの脆弱性、検閲耐性の低下という代償があります。"
         },
         {
           "question": "VCファンディングはなぜ重要なのですか？",
-          "answer": "VCバックチェーンには安くトークンを受け取り開発に影響を持つ可能性があるインサイダーがいます。これにより不整合なインセンティブが生まれます。Ergo"
+          "answer": "VCが支援するチェーンには、トークンを安く受け取り、開発に影響を及ぼしうる内部関係者がいます。これはインセンティブのずれを生みます。Ergoはフェアローンチなので、特権的な立場の人はいません。"
         },
         {
           "question": "両方で同じアプリを構築できますか？",
-          "answer": "Similar apps, different approaches. Avalanche uses Solidity/EVM, Ergo uses ErgoScript/eUTXO. Ergo"
+          "answer": "アプリは似ていても、アプローチが違います。AvalancheはSolidity/EVM、ErgoはErgoScript/eUTXOを使います。Ergoのモデルは一般的なMEVのパターンを大きく減らし、EVMチェーンに影響するプロトコルレベルのリエントランシーを排除します。"
         },
         {
           "question": "どちらがより分散化されていますか？",
           "answer": "Ergoです。ErgoはPoWとフェアローンチに基づき、誰でもGPUで参加でき、プレマインやICO、バリデータのステーキング要件がありません。Avalancheは高速ですが、PoSバリデータ要件と識別可能なバリデータ構造があります。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "Autolykos PoW",
+          "competitor": "Avalanche PoS"
+        },
+        {
+          "feature": "トークンの分配",
+          "ergo": "95.57%はマイナー、4.43%はトレジャリー",
+          "competitor": "約 50% が関係者"
+        },
+        {
+          "feature": "VC の出資",
+          "ergo": "なし",
+          "competitor": "2 億 9,000 万ドル以上を調達"
+        },
+        {
+          "feature": "バリデーターの要件",
+          "ergo": "GPU（種類を問わない）",
+          "competitor": "2000 AVAX (~$50K)"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "Solidity (EVM)"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "強い耐性",
+          "competitor": "あり"
+        },
+        {
+          "feature": "プライバシー",
+          "ergo": "シグマプロトコル",
+          "competitor": "標準機能なし"
+        },
+        {
+          "feature": "TPS（公称）",
+          "ergo": "約 47（L2 で拡張）",
+          "competitor": "4500+"
+        },
+        {
+          "feature": "ファイナリティ",
+          "ergo": "約 10 分（確率的）",
+          "competitor": "約 1 秒"
+        },
+        {
+          "feature": "分散性",
+          "ergo": "数千のマイナー",
+          "competitor": "約 1200 のバリデーター"
+        }
       ]
     },
     "algorand": {
       "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025: 分散型PoW vs 企業型PoSの比較",
+      "seoTitle": "Ergo vs Algorand: 分散型PoW vs 企業型PoSの比較",
       "seoDescription": "Ergo vs Algorand比較：草の根PoW vs MITバックPoS、フェアローンチ vs 財団管理、真の分散化 vs 企業型ブロックチェーン。",
       "summary": {
         "headline": "サイファーパンクPoW vs 企業型PoS",
@@ -950,7 +1496,7 @@
           },
           {
             "title": "トークン配布",
-            "description": "Ergo: 100%マイニング。Algorand: 財団が何十億ものALGOをコントロール"
+            "description": "Ergo: 95.57%はマイナー、4.43%はトレジャリー。Algorand: 財団が何十億ものALGOをコントロール"
           },
           {
             "title": "コンセンサス",
@@ -958,29 +1504,29 @@
           },
           {
             "title": "哲学",
-            "description": "Ergo: サイファーパンク、プライバシー、検閲耐性、金融主権を重視。Algorand: エンタープライズ採用と財団主導のエコシステムを重視。"
+            "description": "Ergo：サイファーパンク、プライバシー重視。Algorand：企業・機関向け"
           }
         ]
       },
       "sections": [
         {
           "title": "中央集権化の懸念",
-          "content": "Algorand",
+          "content": "Algorandのネットワークは、ブロックの伝播を財団が運営するリレーノードに頼っています。参加ノードは誰でも実行できますが、リレーのインフラは中央集権的です。財団は数十億のALGOトークンも管理し、エコシステムに大きな影響力を持ちます。Ergoにはこのような中央の管理点はありません。",
           "ergoAdvantage": "財団管理のインフラなしで完全に分散化。"
         },
         {
           "title": "トークン配布",
-          "content": "Algorand",
+          "content": "Algorandのトークノミクスには、財団の準備金、エコシステム基金、管理されたリリーススケジュールが含まれ、すべて中央の組織が管理しています。Ergoの供給はマイニングによって流通し、プレマインも投資家への割り当てもありません。4.43%のトレジャリーはブロック報酬から賄われました。",
           "ergoAdvantage": "供給をコントロールする中央エンティティなしの公平な配布。"
         },
         {
           "title": "哲学的アプローチ",
-          "content": "Algorand positions itself for enterprise adoption with compliance-friendly features and academic backing from MIT. Ergo embraces cypherpunk values: privacy, censorship resistance, and financial sovereignty. Different target audiences, different design decisions.",
+          "content": "Algorand は、機関向けの機能と MIT の学術的な後ろ盾により、企業での採用を目指しています。Ergo はサイファーパンクの価値観であるプライバシー、検閲耐性、金融主権を重んじます。対象とする利用者が違えば、設計の判断も違います。",
           "ergoAdvantage": "企業コンプライアンスではなく、個人の自由のために構築。"
         },
         {
           "title": "スマートコントラクト機能",
-          "content": "Algorand uses TEAL (Transaction Execution Approval Language) and PyTeal. Ergo uses ErgoScript. Both are capable but different. Ergo",
+          "content": "AlgorandはTEAL(Transaction Execution Approval Language)とPyTeal、ErgoはErgoScriptを使います。どちらも有能ですが、性質が異なります。ErgoのeUTXOモデルには、リエントランシーがない、実行が決定論的、並列処理が可能という、DeFiに独自の利点があります。",
           "ergoAdvantage": "eUTXOモデルは金融アプリケーションにより安全。"
         }
       ],
@@ -991,7 +1537,7 @@
         },
         {
           "question": "どちらが速いですか？",
-          "answer": "Algorand has ~4 second finality vs Ergo"
+          "answer": "ファイナリティはAlgorandが約4秒、Ergoが約10分です。ただしAlgorandは、前提となるセキュリティの仮定が異なる中央集権的なリレーノードとPoSによってこれを実現しています。"
         },
         {
           "question": "両方ともDeFiができますか？",
@@ -999,11 +1545,63 @@
         },
         {
           "question": "プライバシーにはどちらが優れていますか？",
-          "answer": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
+          "answer": "Ergoです。Sigmaプロトコルにより、L1でゼロ知識証明が可能です。Algorandには同等のネイティブなプライバシー機能がなく、企業や機関での利用を重視しています。"
         },
         {
           "question": "AlgorandよりErgoを選ぶ理由は何ですか？",
           "answer": "スピードやエンタープライズ採用より真の分散化、プライバシー、公平な配布、サイファーパンク原則を重視するなら、Ergoはそれらの価値により合致しています。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "コンセンサス",
+          "ergo": "Autolykos PoW",
+          "competitor": "Pure PoS"
+        },
+        {
+          "feature": "トークンの分配",
+          "ergo": "95.57%はマイナー、4.43%はトレジャリー",
+          "competitor": "財団が管理"
+        },
+        {
+          "feature": "ガバナンス",
+          "ergo": "コミュニティ",
+          "competitor": "財団が主導"
+        },
+        {
+          "feature": "リレーノード",
+          "ergo": "不要",
+          "competitor": "財団が運営"
+        },
+        {
+          "feature": "スマートコントラクト",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "TEAL/PyTeal"
+        },
+        {
+          "feature": "プライバシー",
+          "ergo": "シグマプロトコル",
+          "competitor": "標準機能なし"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "設計上の耐性",
+          "competitor": "ランダム性により限定的"
+        },
+        {
+          "feature": "TPS",
+          "ergo": "約 47（L2 で拡張）",
+          "competitor": "~1000"
+        },
+        {
+          "feature": "ファイナリティ",
+          "ergo": "約 10 分",
+          "competitor": "約 4 秒"
+        },
+        {
+          "feature": "理念",
+          "ergo": "サイファーパンク",
+          "competitor": "企業向け"
         }
       ]
     }

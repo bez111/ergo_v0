@@ -4,7 +4,7 @@
       "badge": "Demos funcionales",
       "title": "Flujos funcionales,",
       "titleHighlight": "no maquetas.",
-      "description": "Tres flujos componibles, todos ejecutándose en Ergo testnet. Cada uno incluye la lógica del contrato, código Fleet SDK y los pasos exactos para reproducirlo.",
+      "description": "Los pagos entre agentes son el primer paso. La demo llega hasta el crédito programable: Notes con límite, políticas, verificación del trabajo y recibos de liquidación en la testnet de Ergo.",
       "ctaTestnet": "Obtener testnet ERG",
       "ctaArchitecture": "Arquitectura"
     },
@@ -18,7 +18,7 @@
     },
     "demoItems": {
       "apiCall": {
-        "statusLabel": "Activo en testnet",
+        "statusLabel": "Flujo de referencia en testnet",
         "title": "Agente compra llamada API",
         "tagline": "Una llamada. Una prueba. Sin cuenta permanente.",
         "description": "Un agente autónomo crea una nota y la envía a un proveedor de API. El proveedor valida el predicado de aceptación en cadena y entrega la respuesta. Sin claves API, sin cuentas de facturación, sin Stripe.",
@@ -37,18 +37,18 @@
         }
       },
       "credit": {
-        "statusLabel": "Activo en testnet",
-        "title": "Agente paga a crédito",
-        "tagline": "Reserva desplegada. Notas emitidas. Rastreador monitoreando.",
-        "description": "Se despliega una reserva con colateral. Se emiten notas hasta un límite de crédito. Un agente gasta notas con el tiempo. El rastreador monitorea el uso total. Cuando se alcanza el umbral, la reserva se liquida automáticamente.",
+        "statusLabel": "Flujo de referencia en testnet",
+        "title": "Un agente concede crédito a un subagente",
+        "tagline": "Reserva desplegada. Notes con límite emitidas. El tracker supervisa.",
+        "description": "Un agente principal crea un presupuesto sujeto a reglas sin entregar una clave privada. Las Notes se emiten contra una reserva, las gasta un subagente, las reglas de la tarea las verifican y solo se canjean bajo condiciones de liquidación explícitas.",
         "flow": [
           "Contrato de reserva desplegado con 10 ERG + 100 ERG límite de crédito",
-          "Notas emitidas contra la reserva (hasta el límite)",
-          "El agente transfiere notas a proveedores como pago",
+          "Notes con límite emitidas contra la reserva",
+          "El subagente transfiere Notes a los proveedores como crédito condicionado a la tarea",
           "El rastreador actualiza el saldo acumulado en cadena",
-          "Liquidación automática cuando se alcanza el umbral"
+          "El canje solo ocurre cuando se cumplen las reglas de verificación"
         ],
-        "why": "El crédito es fundamental para la eficiencia económica. Esto lo implementa sin un banco — solo contratos y pruebas criptográficas.",
+        "why": "Los flujos verificables hacen fiables los pagos. El crédito programable permite a los agentes coordinar trabajo futuro antes de la liquidación final.",
         "links": {
           "chaincashPaper": "Artículo ChainCash",
           "architecture": "Arquitectura",
@@ -56,7 +56,7 @@
         }
       },
       "community": {
-        "statusLabel": "Planificado — fecha por definir",
+        "statusLabel": "Flujo de referencia planificado",
         "title": "Reserva comunitaria + rastreador",
         "tagline": "Un mercado local. Una cooperativa de cómputo. Una red de agentes.",
         "description": "Un grupo de participantes agrupa ERG en una reserva compartida. Las notas comunitarias se emiten proporcionalmente. Los predicados de aceptación definen las reglas de membresía. Los miembros pueden canjear notas por ERG en cualquier momento.",
@@ -115,14 +115,14 @@
       },
       "accord": {
         "title": "Accord Protocol",
-        "desc": "Repository, SDKs, demos, and issues"
+        "desc": "Repositorio, SDK, demos e incidencias"
       }
     },
     "playground": {
       "badge": "Entorno de pruebas testnet",
       "title": "Genera tu primer pago de agente",
       "description": "Pega tu dirección de Ergo testnet. Obtenemos tus UTxO en vivo y generamos un script Fleet SDK precargado con tus datos reales.",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5... (dirección testnet)",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr... (dirección testnet)",
       "generate": "Generar",
       "fetching": "Obteniendo…",
       "needTestnetErg": "¿Necesitas testnet ERG?",
@@ -144,7 +144,7 @@
       "errorNetwork": "No se pudo conectar con la API de testnet. Verifica tu conexión de red."
     },
     "lookup": {
-      "badge": "Activo en mainnet",
+      "badge": "Datos de mainnet",
       "title": "Consulta de saldo por dirección",
       "description": "Consulta el saldo de cualquier dirección Ergo en vivo desde la blockchain. Datos reales, red real.",
       "placeholder": "9hHDQb26AjnJ...  (pega cualquier dirección Ergo)",
@@ -159,6 +159,30 @@
     "cta": {
       "title": "¿Tu caso de uso no encaja?",
       "description": "Cuéntanos qué estás construyendo. Encontraremos el flujo adecuado o te ayudaremos a diseñar uno nuevo."
+    },
+    "tracks": {
+      "starter": "Clonar el repositorio inicial",
+      "eyebrow": "Demos de Accord",
+      "title": "Pagos, herramientas, API y crédito",
+      "description": "Estas páginas describen flujos que puedes ejecutar tú mismo. Empiezan en modo simulado. El modo testnet llega solo cuando se pueden reproducir el código y los recibos.",
+      "items": {
+        "x402": {
+          "title": "Pasarela x402 Accord",
+          "body": "Un desafío 402, un acuerdo Accord y un conjunto de recibos."
+        },
+        "mcp": {
+          "title": "Herramienta MCP de pago",
+          "body": "Un agente llama a una herramienta de pago, con una política y recibos."
+        },
+        "api": {
+          "title": "Un agente paga por una API",
+          "body": "Una llamada de pago a una API que comprueba también el trabajo, no solo el pago."
+        },
+        "credit": {
+          "title": "Note de crédito para agentes",
+          "body": "Crédito limitado para un subagente antes de la liquidación."
+        }
+      }
     }
   }
 }

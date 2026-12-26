@@ -122,7 +122,7 @@
       "badge": "Testnet playground",
       "title": "Generate your first agent payment",
       "description": "Paste your Ergo testnet address. We fetch your live UTxOs and generate a ready-to-run Fleet SDK script — pre-filled with your actual data.",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5... (testnet address)",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr... (testnet address)",
       "generate": "Generate",
       "fetching": "Fetching…",
       "needTestnetErg": "Need testnet ERG?",
@@ -159,6 +159,30 @@
     "cta": {
       "title": "Your use case doesn't fit?",
       "description": "Tell us what you're building. We'll find the right flow or help design a new one."
+    },
+    "tracks": {
+      "starter": "Clone the starter repository",
+      "eyebrow": "Accord demo tracks",
+      "title": "Payments, tools, APIs and credit",
+      "description": "These pages describe flows that you can run yourself. They start in mock mode. Testnet mode follows only when the sources and receipts can be reproduced.",
+      "items": {
+        "x402": {
+          "title": "x402 Accord gateway",
+          "body": "A 402 challenge, an Accord agreement and a bundle of receipts."
+        },
+        "mcp": {
+          "title": "Paid MCP tool",
+          "body": "An agent calls a paid tool, with a policy and receipts."
+        },
+        "api": {
+          "title": "Agent pays for an API",
+          "body": "A paid API call that also checks the work, not only the payment."
+        },
+        "credit": {
+          "title": "Agent credit Note",
+          "body": "Limited credit for a sub-agent before settlement."
+        }
+      }
     }
   }
 }

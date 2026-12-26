@@ -52,7 +52,6 @@
           "AppKit",
           "sigma-rust"
         ],
-        "proficiencyLevel": "Principiante",
         "technicalAudience": "Sviluppatori, Ingegneri, Founder tecnici",
         "about": [
           {
@@ -110,8 +109,8 @@
     },
     "hero": {
       "badge": "Hub Sviluppatori",
-      "title": "Costruisci DeFi che non si rompe",
-      "subtitle": "Sicurezza livello Bitcoin incontra gli smart contract. Nessun attacco reentrancy. Nessuno stato nascosto. Costi prevedibili. Privacy integrata.",
+      "title": "Costruisci per gli agenti. Costruisci per la libertà.",
+      "subtitle": "Ricevute, smart contract deterministici, politica del portafoglio e avvio senza acquistare gas. Gli strumenti per regolare il lavoro autonomo.",
       "buttons": {
         "startLearning": "Inizia a Imparare",
         "browsePatterns": "Sfoglia Pattern",
@@ -124,7 +123,7 @@
       "items": [
         {
           "title": "Modello eUTXO: Nessuna Sorpresa",
-          "description": "Nessun attacco reentrancy. Nessuno sfruttamento MEV. Nessuno stato globale nascosto. Conosci esattamente cosa costerà il tuo contratto prima dell'esecuzione."
+          "description": "Nessuna rientranza a livello di protocollo per costruzione. Resistente al MEV per progetto. Nessuno stato globale nascosto. Sai esattamente quanto costerà il tuo contratto prima di eseguirlo."
         },
         {
           "title": "Sigma Protocol: Privacy Senza Dottorato",
@@ -136,7 +135,7 @@
         },
         {
           "title": "Lancio Equo: Nessuna Stronzata Corporativa",
-          "description": "Zero premine VC. Zero tassa foundation. Costruisci su una chain dove la comunità possiede davvero la rete."
+          "description": "Nessun premine per i fondi e nessuna tassa permanente per una fondazione. Costruisci su una chain la cui rete appartiene davvero alla comunità."
         }
       ]
     },
@@ -147,17 +146,14 @@
       "readFullDocs": "Leggi la documentazione completa di Fleet SDK",
       "steps": [
         {
-          "step": 1,
           "title": "Installa Fleet SDK",
           "description": "Aggiungi Fleet SDK al tuo progetto JavaScript/TypeScript"
         },
         {
-          "step": 2,
           "title": "Connettiti a Ergo",
           "description": "Inizializza la connessione alla rete Ergo"
         },
         {
-          "step": 3,
           "title": "Costruisci una Transazione",
           "description": "Crea la tua prima transazione Ergo"
         }
@@ -196,7 +192,7 @@
         },
         {
           "slug": "nipopows",
-          "title": "NIPoPoW",
+          "title": "NIPoPoWs",
           "description": "Client leggeri e bridge"
         },
         {
@@ -212,7 +208,7 @@
         {
           "slug": "babel-fees",
           "title": "Babel Fee",
-          "description": "Paga fee con qualsiasi token"
+          "description": "Commissioni in token supportati"
         },
         {
           "slug": "subblocks",
@@ -240,8 +236,7 @@
         {
           "name": "Fleet SDK",
           "language": "TypeScript / JavaScript",
-          "description": "SDK più popolare per app web e progetti Node.js",
-          "recommended": true
+          "description": "SDK più popolare per app web e progetti Node.js"
         },
         {
           "name": "AppKit",
@@ -345,8 +340,6 @@
       "snapshotTitle": "Stato della rete",
       "recorded": "Dati del",
       "title": "Salute della Rete",
-      "titleHighlight": "in Diretta",
-      "subtitle": "Layer base stabile = smart contract affidabili",
       "metrics": {
         "hashrate": "Hashrate",
         "txDay": "TX/Giorno",
@@ -390,7 +383,7 @@
         },
         {
           "question": "Cosa distingue Ergo per gli sviluppatori?",
-          "answer": "Ergo offre: modello eUTXO (nessun attacco reentrancy, costi prevedibili), Sigma Protocol (primitive privacy integrate), NiPoPoW (client leggeri) e fee prevedibili ~$0.01. Gli smart contract sono più sicuri by design."
+          "answer": "Ergo offre il modello eUTXO (nessuna rientranza a livello di protocollo per costruzione, costi prevedibili), i protocolli Sigma (privacy integrata), i NiPoPoWs (light client) e commissioni prevedibili di circa 0,01 $. Gli smart contract sono più sicuri per progetto."
         },
         {
           "question": "Dove posso trovare esempi di codice ErgoScript?",
@@ -437,14 +430,7 @@
   },
   "docs": {
     "title": "Documentazione",
-    "subtitle": "Documentazione tecnica e guide",
-    "description": "Documentazione completa per sviluppatori e utenti.",
-    "sections": {
-      "gettingStarted": "Per Iniziare",
-      "apiReference": "Riferimento API",
-      "tutorials": "Tutorial",
-      "examples": "Esempi"
-    }
+    "subtitle": "Documentazione tecnica e guide"
   },
   "docsMenu": {
     "introduction": {
@@ -463,252 +449,15 @@
     },
     "ecosystem": {
       "title": "Ecosistema",
-      "subtitle": "Scopri l'ecosistema Ergo",
-      "description": "Esplora il crescente ecosistema Ergo",
       "infrastructure": "Infrastruttura",
       "applications": "Applicazioni",
       "financial": "Finanziario",
       "nfts": "NFT",
-      "seo": {
-        "title": "Ecosistema Ergo — dApp, portafogli, strumenti, DeFi",
-        "description": "Esplora l'ecosistema Ergo: app decentralizzate, portafogli, strumenti privacy, protocolli DeFi, SDK e infrastruttura.",
-        "keywords": "ecosistema Ergo, DeFi, NFT, dApp, progetti blockchain",
-        "ogTitle": "Ecosistema Ergo",
-        "ogDescription": "Directory di dApp, portafogli, infrastruttura e strumenti Ergo."
-      },
-      "filters": {
-        "all": "Tutto",
-        "defi": "DeFi",
-        "privacy": "Privacy",
-        "infrastructure": "Infrastruttura",
-        "nft": "NFT",
-        "gaming": "Gaming",
-        "wallets": "Portafogli",
-        "tools": "Strumenti",
-        "dao": "DAO",
-        "oracles": "Oracle",
-        "stable": "Stablecoin"
-      },
-      "search": {
-        "placeholder": "Cerca progetti...",
-        "resultsCount": "{count} progetti"
-      },
-      "projects": {
-        "rosenBridge": {
-          "title": "Rosen Bridge",
-          "subtitle": "Collegare l'Ecosistema Ergo",
-          "description": "Trasferisci asset senza soluzione di continuità tra Ergo e altre principali blockchain come Bitcoin, Ethereum, Cardano e BSC con Rosen Bridge. Il nostro sistema sicuro Watcher & Guard sblocca liquidità cross-chain e nuove possibilità DeFi.",
-          "stats": {
-            "crossChain": {
-              "label": "Cross-Chain",
-              "value": "BTC, ETH, ADA, BSC e altro"
-            },
-            "secureBridge": {
-              "label": "Bridge Sicuro",
-              "value": "Modello Watcher & Guard"
-            },
-            "unlockLiquidity": {
-              "label": "Sblocca Liquidità",
-              "value": "Accedi a Nuovi Mercati"
-            }
-          },
-          "cta": "VISITA ROSEN BRIDGE"
-        },
-        "ergoMixer": {
-          "title": "ErgoMixer",
-          "subtitle": "Protocollo Privacy Non-Custodiale",
-          "description": "Mixa i tuoi ERG e token in modo privato usando prove a conoscenza zero. ErgoMixer è il primo mixer non-interattivo e non-custodiale nel settore crypto.",
-          "stats": {
-            "mixedVolume": {
-              "label": "Volume Mixato",
-              "value": "10.000+ ERG"
-            },
-            "privacyScore": {
-              "label": "Punteggio Privacy",
-              "value": "99.9%"
-            },
-            "transactions": {
-              "label": "Transazioni",
-              "value": "5.000+"
-            }
-          },
-          "cta": "SCOPRI LA PRIVACY SU ERGO"
-        },
-        "sigmaUSD": {
-          "title": "SigmaUSD",
-          "subtitle": "Protocollo Stablecoin Algoritmico",
-          "description": "SigmaUSD è un protocollo stablecoin algoritmico garantito da crypto costruito su Ergo. Fornisce un modo decentralizzato per creare valore stabile senza affidarsi ai sistemi bancari tradizionali o riserve centralizzate.",
-          "stats": {
-            "stabilityScore": {
-              "label": "Punteggio Stabilità",
-              "value": "99.8%"
-            },
-            "totalSupply": {
-              "label": "Offerta Totale",
-              "value": "$2.5M+"
-            },
-            "collateralRatio": {
-              "label": "Rapporto Collaterale",
-              "value": "400-800%"
-            }
-          },
-          "cta": "ESPLORA SIGMAUSD"
-        },
-        "gaming": {
-          "title": "Ecosistema Gaming Ergo",
-          "subtitle": "Piattaforma di Gaming Blockchain",
-          "description": "Sperimenta il futuro del gaming con vera proprietà degli asset, meccaniche play-to-earn e tornei decentralizzati. Alimentato dall'infrastruttura blockchain efficiente e sicura di Ergo.",
-          "stats": {
-            "activeGames": {
-              "label": "Giochi Attivi",
-              "value": "12+"
-            },
-            "players": {
-              "label": "Giocatori",
-              "value": "5.000+"
-            },
-            "rewardsPaid": {
-              "label": "Premi Pagati",
-              "value": "$50K+"
-            }
-          },
-          "cta": "INIZIA A GIOCARE SU ERGO"
-        }
-      },
       "privacy": "Privacy",
       "ai": "IA",
       "daos": "DAO",
       "tooling": "Strumenti",
-      "standards": "Standard",
-      "projectPage": {
-        "breadcrumbs": {
-          "ecosystem": "Ecosistema"
-        },
-        "buttons": {
-          "visitProject": "Visita il progetto",
-          "github": "GitHub",
-          "twitter": "Twitter",
-          "docs": "Docs",
-          "community": "Comunità",
-          "backToEcosystem": "Torna all'Ecosistema"
-        },
-        "status": {
-          "operational": "Operativo",
-          "testing": "In test",
-          "prototype": "Prototipo",
-          "notOperating": "Non operativo"
-        },
-        "sections": {
-          "keyFeatures": "Funzionalità Chiave",
-          "builtWith": "Costruito con la Tecnologia Ergo",
-          "relatedArticles": "Articoli Correlati",
-          "viewAll": "Vedi tutti",
-          "faq": "Domande Frequenti",
-          "relatedProjects": "Progetti {category} Correlati",
-          "minRead": "{time} min di lettura"
-        },
-        "cta": {
-          "title": "Esplora Altre dApp",
-          "description": "Scopri l'ecosistema Ergo completo con DeFi, portafogli, strumenti e altro.",
-          "primaryButton": "Vedi Tutti i Progetti",
-          "secondaryButton": "Inizia a Costruire"
-        }
-      },
-      "grants": {
-        "title": "Programma Grant Ergo",
-        "subtitle": "Finanziamenti per Progetti Blockchain",
-        "description": "Ottieni finanziamenti per il tuo progetto Ergo. Grant per sviluppatori, ricercatori e builder della comunità. Costruisci DeFi, infrastruttura, strumenti e applicazioni sulla blockchain Ergo.",
-        "lastUpdated": "Ultimo aggiornamento",
-        "buttons": {
-          "applyNow": "Candidati Ora",
-          "viewProjects": "Vedi Progetti"
-        },
-        "features": {
-          "title": "Cosa Finanziamo",
-          "subtitle": "Supportiamo l'innovazione e lo sviluppo nell'ecosistema Ergo",
-          "funding": {
-            "title": "Supporto agli Sviluppatori",
-            "description": "Finanziamenti per dApp, strumenti e progetti infrastrutturali innovativi"
-          },
-          "research": {
-            "title": "Finanziamento alla Ricerca",
-            "description": "Supporto per la ricerca accademica e i miglioramenti al protocollo"
-          },
-          "community": {
-            "title": "Progetti Comunitari",
-            "description": "Grant per iniziative guidate dalla comunità e contenuti educativi"
-          },
-          "innovation": {
-            "title": "Grant per l'Innovazione",
-            "description": "Finanziamenti speciali per idee innovative e progetti sperimentali"
-          }
-        },
-        "cta": {
-          "title": "Pronto a Costruire su Ergo?",
-          "subtitle": "Inizia a preparare la proposta del tuo progetto e unisciti alla nostra comunità per restare aggiornato",
-          "buttons": {
-            "applyGrant": "Candidati per un Grant",
-            "joinCommunity": "Unisciti alla Comunità"
-          }
-        },
-        "seo": {
-          "title": "Programma Grant Ergo | Finanziamenti per Progetti Blockchain",
-          "description": "Ottieni finanziamenti per il tuo progetto Ergo. Grant per sviluppatori, ricercatori e builder della comunità. Costruisci DeFi, infrastruttura, strumenti e applicazioni sulla blockchain Ergo.",
-          "ogTitle": "Grant Ergo - Finanzia la Tua Innovazione Blockchain",
-          "ogDescription": "Candidati per grant per costruire su Ergo. Supporto per sviluppatori, ricercatori e iniziative comunitarie.",
-          "twitterTitle": "Programma Grant Ergo | Ottieni Finanziamenti",
-          "twitterDescription": "Finanziamenti per sviluppatori che costruiscono su Ergo. Candidati per grant oggi."
-        },
-        "whatToExpect": "Cosa Aspettarsi",
-        "grantsFeatures": "Caratteristiche del Programma Grant",
-        "supportingInnovation": "Supporto all'innovazione e allo sviluppo nell'ecosistema Ergo"
-      },
-      "infographicPage": {
-        "breadcrumbs": {
-          "infographics": "Infografiche"
-        },
-        "meta": {
-          "minRead": "{time} min di lettura"
-        },
-        "image": {
-          "clickToEnlarge": "Clicca per Ingrandire",
-          "fullSize": "Dimensione Intera"
-        },
-        "share": {
-          "title": "Condividi questa infografica",
-          "subtitle": "aiuta altri a scoprire Ergo",
-          "telegram": "Telegram",
-          "pinterest": "Pinterest",
-          "download": "Scarica",
-          "copyLink": "Copia link",
-          "copied": "Copiato!"
-        },
-        "sections": {
-          "about": "Su questa Infografica",
-          "systemsCompared": "Sistemi Confrontati",
-          "keyPoints": "Punti Chiave",
-          "howToRead": "Come Leggere questa Infografica",
-          "relatedTopics": "Argomenti Correlati"
-        },
-        "cta": {
-          "title": "Esplora Altre Infografiche Ergo",
-          "description": "Scopri guide visive al PoW, smart contract eUTXO, storage rent, privacy e altro di Ergo.",
-          "button": "Sfoglia Tutte le Infografiche"
-        }
-      },
-      "map": {
-        "title": "Mappa dell'Ecosistema Ergo",
-        "subtitle": "Directory Interattiva DeFi e dApp",
-        "description": "Esplora visivamente l'ecosistema Ergo completo. Mappa interattiva di protocolli DeFi, piattaforme NFT, portafogli, infrastruttura e strumenti per sviluppatori. Scopri 50+ progetti attivi.",
-        "seo": {
-          "title": "Mappa dell'Ecosistema Ergo | Directory Interattiva DeFi e dApp",
-          "description": "Esplora visivamente l'ecosistema Ergo completo. Mappa interattiva di protocolli DeFi, piattaforme NFT, portafogli, infrastruttura e strumenti per sviluppatori. Scopri 50+ progetti attivi.",
-          "ogTitle": "Mappa Interattiva dell'Ecosistema Ergo | 50+ Progetti",
-          "ogDescription": "Esplorazione visiva di tutti i progetti Ergo. DeFi, NFT, portafogli, infrastruttura mappati.",
-          "twitterTitle": "Mappa dell'Ecosistema Ergo | Esploratore Visivo",
-          "twitterDescription": "Visualizzazione interattiva di 50+ progetti Ergo. Esplora DeFi, NFT, infrastruttura."
-        }
-      }
+      "standards": "Standard"
     },
     "developers": {
       "title": "Sviluppatori",
@@ -732,289 +481,9 @@
       "hardware": "Hardware",
       "software": "Software",
       "troubleshooting": "Risoluzione Problemi"
-    },
-    "features": {
-      "ergoscript": {
-        "title": "ErgoScript",
-        "description": "Linguaggio sicuro e dichiarativo per la moneta programmabile",
-        "details": {
-          "verification": {
-            "title": "Verifica Formale",
-            "description": "Comportamento del contratto matematicamente dimostrabile"
-          },
-          "privacy": {
-            "title": "Privacy Integrata",
-            "description": "Prove a conoscenza zero e transazioni confidenziali"
-          },
-          "safety": {
-            "title": "Type Safety",
-            "description": "Garanzie a tempo di compilazione che prevengono errori runtime"
-          }
-        }
-      },
-      "autolykos": {
-        "title": "Autolykos",
-        "description": "Algoritmo Proof-of-Work resistente agli ASIC",
-        "details": {
-          "efficiency": {
-            "title": "Efficiente Energeticamente",
-            "description": "Più efficiente degli algoritmi PoW tradizionali"
-          },
-          "solo": {
-            "title": "Amichevole per il Mining Solo",
-            "description": "Progettato per i miner individuali, non solo per le pool"
-          },
-          "asic": {
-            "title": "Resistente agli ASIC",
-            "description": "Algoritmo memory-hard che previene il dominio degli ASIC"
-          }
-        }
-      },
-      "eutxo": {
-        "title": "UTXO Esteso",
-        "description": "Smart contract paralleli con sicurezza simile a Bitcoin",
-        "details": {
-          "parallel": {
-            "title": "Esecuzione Parallela",
-            "description": "Più contratti si eseguono simultaneamente senza conflitti"
-          },
-          "composability": {
-            "title": "Componibilità",
-            "description": "I contratti possono essere combinati come mattoncini Lego"
-          },
-          "security": {
-            "title": "Sicurezza",
-            "description": "Elimina attacchi reentrancy e problemi di stato globale"
-          }
-        }
-      },
-      "storageRent": {
-        "title": "Storage Rent",
-        "description": "Economia blockchain sostenibile",
-        "details": {
-          "sustainable": {
-            "title": "Crescita Sostenibile",
-            "description": "Previene una crescita illimitata della blockchain"
-          },
-          "rewards": {
-            "title": "Ricompense Perpetue",
-            "description": "I miner guadagnano fee anche dopo la fine dell'emissione"
-          },
-          "prevention": {
-            "title": "Prevenzione del Bloat",
-            "description": "Pulizia automatica dei fondi abbandonati"
-          }
-        }
-      },
-      "sigmaProtocols": {
-        "title": "Sigma Protocol",
-        "description": "Primitive crittografiche avanzate",
-        "details": {
-          "optionalPrivacy": {
-            "title": "Privacy Opzionale",
-            "description": "Scegli tra transazioni trasparenti e private"
-          },
-          "advancedSecurity": {
-            "title": "Sicurezza Avanzata",
-            "description": "Prove a conoscenza zero e firme threshold"
-          },
-          "developerFriendly": {
-            "title": "Amichevole per Sviluppatori",
-            "description": "Strumenti crittografici integrati per le dApp"
-          }
-        }
-      },
-      "nipopows": {
-        "title": "NIPoPoW",
-        "description": "Prove Non-Interactive di Proof-of-Work",
-        "details": {
-          "instantMobileSync": {
-            "title": "Sincronizzazione Mobile Istantanea",
-            "description": "I client leggeri si sincronizzano in secondi, non ore"
-          },
-          "trustlessBridges": {
-            "title": "Bridge Senza Fiducia",
-            "description": "Bridge cross-chain senza terze parti di fiducia"
-          },
-          "cryptographicSecurity": {
-            "title": "Sicurezza Crittografica",
-            "description": "Garanzie di sicurezza matematicamente dimostrate"
-          }
-        }
-      },
-      "subblocks": {
-        "title": "Subblock",
-        "description": "Conferme sub-secondo con sicurezza L1",
-        "details": {
-          "subSecondConfirmations": {
-            "title": "Conferme Sub-Secondo",
-            "description": "I pagamenti si confermano in millisecondi"
-          },
-          "layer1Security": {
-            "title": "Sicurezza Layer 1",
-            "description": "Stessa sicurezza della blockchain principale"
-          },
-          "seamlessIntegration": {
-            "title": "Integrazione Senza Interruzioni",
-            "description": "Funziona con l'infrastruttura Ergo esistente"
-          }
-        }
-      },
-      "nativeTokens": {
-        "title": "Token Nativi",
-        "description": "Asset digitali di prima classe",
-        "details": {
-          "oneClickCreation": {
-            "title": "Creazione con Un Click",
-            "description": "Emetti token in una singola transazione"
-          },
-          "defiReady": {
-            "title": "Pronto per DeFi",
-            "description": "Compatibilità nativa con tutti i protocolli DeFi"
-          },
-          "trueNativeAssets": {
-            "title": "Veri Asset Nativi",
-            "description": "Sicurezza a livello di protocollo, non basata su contratti"
-          }
-        }
-      },
-      "oraclePools": {
-        "title": "Oracle Pool",
-        "description": "Feed dati decentralizzati",
-        "details": {
-          "reliablePriceFeeds": {
-            "title": "Feed Prezzi Affidabili",
-            "description": "Dati di prezzo accurati e a prova di manomissione"
-          },
-          "universalCompatibility": {
-            "title": "Compatibilità Universale",
-            "description": "Funziona con qualsiasi smart contract"
-          },
-          "fullyDecentralized": {
-            "title": "Completamente Decentralizzato",
-            "description": "Nessun singolo punto di guasto o controllo"
-          }
-        }
-      },
-      "velvetForks": {
-        "title": "Velvet Fork",
-        "description": "Aggiornamenti fluidi del protocollo",
-        "details": {
-          "backwardCompatible": {
-            "title": "Retrocompatibile",
-            "description": "I contratti esistenti continuano a funzionare"
-          },
-          "futureProof": {
-            "title": "A Prova di Futuro",
-            "description": "Abilita l'adozione graduale di nuove funzionalità"
-          },
-          "gradualAdoption": {
-            "title": "Adozione Graduale",
-            "description": "Le modifiche si attivano nel tempo, non istantaneamente"
-          }
-        }
-      },
-      "adaptiveEmission": {
-        "title": "Emissione Adattiva",
-        "description": "Politica monetaria flessibile",
-        "details": {
-          "parameterTuning": {
-            "title": "Regolazione dei Parametri",
-            "description": "La comunità può regolare i parametri di emissione"
-          },
-          "economicFlexibility": {
-            "title": "Flessibilità Economica",
-            "description": "Risponde ai mutevoli condizioni economiche"
-          },
-          "communityInput": {
-            "title": "Contributo della Comunità",
-            "description": "Governance democratica della politica monetaria"
-          }
-        }
-      }
-    },
-    "map": {
-      "title": "Mappa dell'Architettura Tecnologica",
-      "subtitle": "Visualizzazione interattiva di come le tecnologie di Ergo lavorano insieme",
-      "seo": {
-        "title": "Mappa Tecnologica Ergo | Visualizzazione Interattiva dell'Architettura Blockchain",
-        "description": "Esplora l'ecosistema tecnologico di Ergo attraverso una mappa interattiva. Vedi come ErgoScript, Autolykos, eUTXO, Sigma Protocol e altri componenti si connettono per creare una potente piattaforma blockchain.",
-        "keywords": "mappa tecnologica ergo, architettura blockchain, visualizzazione interattiva, connessioni ergoscript, ecosistema tecnologico, componenti blockchain",
-        "ogTitle": "Mappa Tecnologica Ergo - Panoramica Interattiva dell'Architettura",
-        "ogDescription": "Visualizza come le tecnologie avanzate di Ergo si connettono e interagiscono nella nostra mappa tecnologica completa.",
-        "ogAlt": "Mappa dell'Architettura Tecnologica Ergo",
-        "twitterTitle": "Esplora la Mappa Tecnologica di Ergo",
-        "twitterDescription": "Visualizzazione interattiva dell'architettura blockchain di Ergo e delle connessioni tra componenti."
-      },
-      "categories": {
-        "all": "Tutte le Tecnologie",
-        "core": "Tecnologie Core",
-        "consensus": "Consenso",
-        "features": "Funzionalità",
-        "infrastructure": "Infrastruttura"
-      },
-      "legend": {
-        "title": "Legenda",
-        "core": "Tecnologie Core",
-        "consensus": "Meccanismo di Consenso",
-        "features": "Funzionalità Avanzate",
-        "infrastructure": "Layer Infrastruttura",
-        "directConnection": "Integrazione Diretta",
-        "relation": "Tecnologia Correlata"
-      },
-      "details": {
-        "keyFeatures": "Funzionalità Chiave",
-        "connections": "Tecnologie Connesse",
-        "learnMore": "Scopri di Più",
-        "close": "Chiudi"
-      }
     }
   },
   "docsResources": {},
-  "playground": {
-    "title": "Playground Live",
-    "interactive": "Interattivo",
-    "reset": "Reimposta",
-    "component": "Componente",
-    "codeEditor": "Editor Codice",
-    "livePreview": "Anteprima Live",
-    "properties": {
-      "variant": "Variante",
-      "size": "Dimensione",
-      "disabled": "Disabilitato",
-      "loading": "Caricamento",
-      "hoverable": "Con hover",
-      "bordered": "Con bordo"
-    },
-    "templates": {
-      "primaryButton": "Pulsante Primario",
-      "featureCard": "Scheda Funzionalità",
-      "statusBadge": "Badge Stato"
-    },
-    "editCode": "Modifica il codice per vedere l'anteprima live",
-    "errorRendering": "Errore nel rendering del componente",
-    "codeEmpty": "Il codice non può essere vuoto",
-    "enable": "Abilita",
-    "poweredBy": "Alimentato da Ergo UI Kit",
-    "components": {
-      "button": "Pulsante",
-      "card": "Scheda",
-      "badge": "Badge",
-      "grid": "Griglia"
-    },
-    "variants": {
-      "default": "Predefinito",
-      "outline": "Contorno",
-      "ghost": "Ghost",
-      "destructive": "Distruttivo"
-    },
-    "sizes": {
-      "sm": "Piccolo",
-      "default": "Predefinito",
-      "lg": "Grande",
-      "icon": "Icona"
-    }
-  },
   "resources": {
     "ergoscript": {
       "title": "Serie Tutorial ErgoScript",
@@ -1034,8 +503,5 @@
       "difficulty": "Avanzato",
       "duration": "Variabile"
     }
-  },
-  "sections": {
-    "learningResources": "Risorse di Apprendimento"
   }
 }

@@ -9,7 +9,8 @@
       "max": "of {supply} maximum",
       "age": "Network age",
       "days": "{days} days",
-      "since": "since launch"
+      "since": "since launch",
+      "openDashboard": "Open the Ergo Watch dashboard with live network metrics"
     },
     "portal": {
       "headline": "Where autonomous work gets paid, proven, and settled.",
@@ -28,24 +29,7 @@
       "unavailable": "Status unavailable"
     },
     "title": "Ergo",
-    "subtitle": "Autonomous agents need more than payments. They need programmable credit, task-conditioned acceptance, verifiable receipts, wallet policy, and neutral settlement. Ergo provides the PoW/eUTXO clearing layer and public proof surface for that economy.",
-    "description": "Where autonomous work gets paid, proven, and settled.",
-    "message1": "Autonomous Work Clearing",
-    "message2": "Intent to Receipt to Settlement",
-    "message3": "Public Receipt Surface",
-    "message4": "Audit-Gated Agent Clearing",
-    "exploreErgo": "Read mainnet gate",
-    "chooseYourPath": "Choose Your Path",
-    "startHere": "Inspect live proof",
-    "aria": {
-      "keyFeatures": "Key features of Ergo blockchain"
-    },
-    "features": {
-      "securePow": "Secure PoW",
-      "smartContracts": "Smart Contracts",
-      "privacy": "Privacy",
-      "eutxoModel": "eUTXO Model"
-    }
+    "description": "Where autonomous work gets paid, proven, and settled."
   },
   "buildForScale": {
     "titlePrefix": "Engineered for",
@@ -114,6 +98,14 @@
         "description": "No VCs, no pre-mine, no corporate control. Built by the community, for the community since 2019.",
         "cta": "Join us"
       }
+    },
+    "steps": {
+      "getErg": "Get ERG",
+      "miningGuide": "Mining guide",
+      "miningMetrics": "Mining metrics",
+      "emission": "Emission",
+      "agentMetrics": "Agent metrics",
+      "manifesto": "Manifesto"
     }
   },
   "poweredByErgoHome": {
@@ -182,523 +174,6 @@
       }
     }
   },
-  "valueProposition": {
-    "title": "Why Agents Choose",
-    "titleHighlight": "Ergo?",
-    "subtitle": "A PoW/eUTXO stack where programmable credit, acceptance predicates, wallet policy, receipts, and settlement can be modeled as inspectable economic obligations.",
-    "items": [
-      {
-        "icon": "Zap",
-        "title": "Deterministic by Design",
-        "description": "The eUTXO model helps agents reason about cost and state before submitting. Transactions execute against explicit boxes and predicates, with no hidden global state.",
-        "benefit": "Agents never overpay or fail unexpectedly",
-        "stat": "Zero failed-gas transactions"
-      },
-      {
-        "icon": "Shield",
-        "title": "Payment IS the Contract",
-        "description": "ErgoScript embeds acceptance conditions directly in payments. No escrow service, no oracle, no trusted server. The payment itself encodes what must be true for redemption.",
-        "benefit": "Trustless task verification on-chain",
-        "stat": "Acceptance predicates built-in"
-      },
-      {
-        "icon": "Coins",
-        "title": "Zero Gas Bootstrapping",
-        "description": "Babel Fees let agents cover transaction fees through supported token-to-ERG paths. Spin up a new agent, hand it a Note, and reduce the native-gas bootstrapping step.",
-        "benefit": "Ephemeral agents work out of the box",
-        "stat": "Supported token fee paths"
-      },
-      {
-        "icon": "Eye",
-        "title": "No Kill Switch",
-        "description": "Proof-of-Work consensus with no foundation multisig, no validator cartel, no emergency pause. No committee can freeze agent funds or halt the network. Unstoppable by design.",
-        "benefit": "Agents operate without permission",
-        "stat": "No governance kill switch"
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "What the Community Says",
-    "subtitle": "Hear from developers, miners, and users building on Ergo",
-    "items": [
-      {
-        "quote": "Ergo represents the future of decentralized finance - combining Bitcoin's security with Ethereum's programmability, plus unique innovations like storage rent and built-in privacy.",
-        "author": "Alex Chepurnoy",
-        "role": "Core Developer & Co-founder",
-        "avatar": "AC",
-        "social": {
-          "icon": "Github",
-          "handle": "@kushti"
-        }
-      },
-      {
-        "quote": "The eUTXO model is a breakthrough that solves many of the scalability and security issues we see in other blockchains. Ergo's approach to smart contracts is elegant and powerful.",
-        "author": "Kushti Research",
-        "role": "Blockchain Researcher",
-        "avatar": "KR",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@kushti_ru"
-        }
-      },
-      {
-        "quote": "As a miner, I love that Ergo remains committed to fair, ASIC-resistant mining. The Autolykos algorithm ensures true decentralization without the energy waste of other PoW chains.",
-        "author": "Mining Pool Operator",
-        "role": "Community Validator",
-        "avatar": "MP",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@ergo_mining"
-        }
-      },
-      {
-        "quote": "Ergo's oracle pools are the missing piece of the DeFi puzzle. Finally, we have truly decentralized, reliable data feeds that don't depend on centralized providers.",
-        "author": "DeFi Builder",
-        "role": "dApp Developer",
-        "avatar": "DB",
-        "social": {
-          "icon": "Github",
-          "handle": "@defi_builder"
-        }
-      },
-      {
-        "quote": "The privacy features in Ergo are game-changing. Sigma protocols provide mathematical guarantees for confidentiality while maintaining the transparency needed for verification.",
-        "author": "Privacy Advocate",
-        "role": "Security Researcher",
-        "avatar": "PA",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@privacy_advocate"
-        }
-      },
-      {
-        "quote": "Ergo's commitment to academic rigor and peer-reviewed research sets it apart. Every feature is built on solid theoretical foundations, not just hype.",
-        "author": "Academic Researcher",
-        "role": "Computer Science Professor",
-        "avatar": "AR",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@academic_research"
-        }
-      }
-    ]
-  },
-  "socialProof": {
-    "title": "Trusted by the Community",
-    "stats": [
-      {
-        "icon": "Users",
-        "value": "Active",
-        "label": "Community",
-        "description": "Developers, miners, and users worldwide"
-      },
-      {
-        "icon": "TrendingUp",
-        "value": "Growing",
-        "label": "Ecosystem",
-        "description": "Expanding ecosystem value"
-      },
-      {
-        "icon": "Activity",
-        "value": "99.9%",
-        "label": "Uptime",
-        "description": "Network reliability since launch"
-      },
-      {
-        "icon": "DollarSign",
-        "value": "Secure",
-        "label": "DeFi",
-        "description": "Proven smart contract security"
-      }
-    ],
-    "trustedBy": [
-      "Coinbase",
-      "KuCoin",
-      "Gate.io",
-      "MEXC",
-      "Changelly",
-      "ChangeNOW"
-    ]
-  },
-  "featureComparison": {
-    "title": "How Ergo Compares",
-    "subtitle": "See how Ergo stacks up against other blockchains",
-    "features": [
-      {
-        "name": "Consensus",
-        "ergo": "Proof-of-Work (ASIC-resistant)",
-        "bitcoin": "Proof-of-Work (ASIC-dominated)",
-        "ethereum": "Proof-of-Stake"
-      },
-      {
-        "name": "Smart Contracts",
-        "ergo": "eUTXO with ErgoScript",
-        "bitcoin": "Very Limited",
-        "ethereum": "Account-based with Solidity"
-      },
-      {
-        "name": "Privacy",
-        "ergo": "Built-in Sigma Protocols",
-        "bitcoin": "Transparent (needs mixers)",
-        "ethereum": "Transparent"
-      },
-      {
-        "name": "Sustainability",
-        "ergo": "Storage Rent mechanism",
-        "bitcoin": "Fees only (long-term)",
-        "ethereum": "Token burning"
-      },
-      {
-        "name": "Light Clients",
-        "ergo": "NIPoPoWs (cryptographic proofs)",
-        "bitcoin": "SPV (less secure)",
-        "ethereum": "Requires trusted nodes"
-      }
-    ]
-  },
-  "ecosystemSection": {
-    "title": "Ecosystem",
-    "subtitle": "Discover the growing ecosystem of projects and applications built on Ergo.",
-    "projects": [
-      {
-        "name": "Spectrum Finance",
-        "description": "Historical Ergo DEX reference; sunset notice published in 2024",
-        "category": "DeFi",
-        "url": "/ecosystem/spectrum"
-      },
-      {
-        "name": "SigmaUSD",
-        "description": "Algorithmic stablecoin protocol",
-        "category": "Stablecoin",
-        "url": "/ecosystem/sigmausd"
-      },
-      {
-        "name": "Rosen Bridge",
-        "description": "Cross-chain bridge for Ergo and other networks",
-        "category": "Infrastructure",
-        "url": "/ecosystem/rosen-bridge"
-      },
-      {
-        "name": "ErgoMixer",
-        "description": "Non-custodial mixing service for privacy",
-        "category": "Privacy",
-        "url": "/ecosystem/ergomixer"
-      }
-    ],
-    "viewAll": "View All Projects"
-  },
-  "communitySection": {
-    "title": "Community",
-    "subtitle": "Join the Ergo community and be part of building the future of blockchain.",
-    "links": [
-      {
-        "name": "Discord",
-        "description": "Join our community chat",
-        "icon": "Discord",
-        "url": "https://discord.gg/ergo"
-      },
-      {
-        "name": "Twitter",
-        "description": "Follow for updates",
-        "icon": "Twitter",
-        "url": "https://x.com/BuildOnErgo"
-      },
-      {
-        "name": "Forum",
-        "description": "Discuss and propose ideas",
-        "icon": "MessageSquare",
-        "url": "https://ergoforum.org"
-      },
-      {
-        "name": "GitHub",
-        "description": "Contribute to the code",
-        "icon": "Github",
-        "url": "https://github.com/ergoplatform"
-      }
-    ],
-    "joinCommunity": "Join the Community",
-    "readyToContribute": "Ready to contribute?",
-    "readyToContributeDesc": "Ergo is an open platform where anyone can contribute. Join us in building the future of blockchain.",
-    "getInvolved": "Get Involved"
-  },
-  "finalCta": {
-    "title": "Join the Ergo Builders List",
-    "description": "Weekly builder updates: guides, patterns, tools. No spam.",
-    "social": {
-      "followTitle": "Follow for daily updates",
-      "twitterAria": "Follow us on Twitter",
-      "telegramAria": "Join our Telegram",
-      "discordAria": "Join our Discord"
-    },
-    "alreadyOnList": {
-      "title": "You're on the list ✓",
-      "subtitle": "Thanks for being part of the Ergo builders community!"
-    },
-    "errors": {
-      "invalidEmail": "Please enter a valid email address",
-      "subscriptionFailed": "Subscription failed. Please try again.",
-      "network": "Network error. Please try again."
-    },
-    "form": {
-      "placeholder": "your@email.com",
-      "emailLabel": "Email address",
-      "ariaLabel": "Newsletter subscription form",
-      "submitLabel": "Subscribe",
-      "subscribingLabel": "Subscribing..."
-    },
-    "subscribed": {
-      "label": "✓ Subscribed",
-      "description": "Welcome to the Ergo builders community!"
-    }
-  },
-  "audiencePaths": {
-    "title": "GET STARTED WITH ERGO",
-    "subtitle": "Choose your path and start your journey in the Ergo ecosystem",
-    "audiences": {
-      "developers": {
-        "title": "For Developers",
-        "description": "Build advanced DeFi applications and dApps with ErgoScript",
-        "cta": "Start Developing",
-        "links": {
-          "documentation": "Documentation",
-          "technology": "Technology",
-          "useCases": "Use Cases"
-        }
-      },
-      "miners": {
-        "title": "For Miners",
-        "description": "Join the ASIC-resistant Autolykos mining network",
-        "cta": "Start Mining",
-        "links": {
-          "miningDocs": "Mining Docs",
-          "miningPools": "Mining Pools",
-          "calculator": "Profitability Calculator"
-        }
-      },
-      "users": {
-        "title": "For Users",
-        "description": "Explore the ecosystem and start using Ergo",
-        "cta": "Get Wallet",
-        "links": {
-          "wallets": "Wallets",
-          "ecosystem": "Ecosystem",
-          "buyErg": "Buy ERG"
-        }
-      },
-      "investors": {
-        "title": "For Investors",
-        "description": "Learn about investment opportunities in the Ergo ecosystem",
-        "cta": "Learn About Investing",
-        "links": {
-          "whatIsErgo": "What is Ergo",
-          "projects": "Projects",
-          "community": "Community"
-        }
-      },
-      "agents": {
-        "title": "For Agent Builders",
-        "description": "Build autonomous agents with on-chain payments, programmable credit, and trustless settlement",
-        "cta": "Explore Agent Stack",
-        "links": {
-          "agentEconomy": "Agent Economy",
-          "paymentStack": "Payment Stack",
-          "sdkDocs": "SDK & Docs"
-        }
-      }
-    }
-  },
-  "blogSection": {
-    "title": "LATEST FROM THE ERGO BLOG",
-    "subtitle": "Stay updated with the latest news, technical insights, and community updates from the Ergo ecosystem",
-    "viewAllPosts": "View All Posts"
-  },
-  "subscribeSection": {
-    "title": "STAY IN THE LOOP",
-    "subtitle": "Get Ergo releases, grants, dev calls, and top articles delivered weekly",
-    "socialLinks": {
-      "discord": "Discord",
-      "twitter": "Twitter",
-      "telegram": "Telegram"
-    },
-    "privacyNotice": "We respect your privacy. Your email is only used for Ergo updates and will never be shared with third parties. You can unsubscribe at any time with one click."
-  },
-  "ecosystemShowcase": {
-    "title": "Decentralize Everything",
-    "exploreEcosystem": "EXPLORE ECOSYSTEM",
-    "categories": {
-      "defi": "DEFI",
-      "privacy": "PRIVACY",
-      "stable": "STABLE ASSETS",
-      "gaming": "GAMING"
-    },
-    "projects": {
-      "rosenBridge": {
-        "title": "Rosen Bridge",
-        "subtitle": "Connecting Ergo's Ecosystem",
-        "description": "Seamlessly transfer assets between Ergo and other leading blockchains like Bitcoin, Ethereum, Cardano, and BSC with Rosen Bridge. Our secure Watcher & Guard system unlocks cross-chain liquidity and new DeFi possibilities.",
-        "cta": "VISIT ROSEN BRIDGE",
-        "stats": {
-          "crossChain": {
-            "label": "Cross-Chain",
-            "value": "BTC, ETH, ADA, BSC & more"
-          },
-          "secureBridge": {
-            "label": "Secure Bridge",
-            "value": "Watcher & Guard Model"
-          },
-          "unlockLiquidity": {
-            "label": "Unlock Liquidity",
-            "value": "Access New Markets"
-          }
-        }
-      },
-      "ergoMixer": {
-        "title": "ErgoMixer",
-        "subtitle": "Non-Custodial Privacy Protocol",
-        "description": "Ergo privacy is optional and can support selective-disclosure workflows. Actual legal compliance depends on jurisdiction, implementation, and the surrounding service provider.",
-        "cta": "LEARN ABOUT PRIVACY ON ERGO",
-        "stats": {
-          "mixedVolume": {
-            "label": "Mixed Volume",
-            "value": "$3.7M"
-          },
-          "privacyScore": {
-            "label": "Privacy Score",
-            "value": "99.9%"
-          },
-          "transactions": {
-            "label": "Transactions",
-            "value": "25K+"
-          }
-        }
-      },
-      "sigmaUSD": {
-        "title": "SigmaUSD",
-        "subtitle": "Algorithmic Stablecoin Protocol",
-        "description": "SigmaUSD is a crypto-backed algorithmic stablecoin protocol built on Ergo. It provides a decentralized way to create stable value without relying on traditional banking systems or centralized reserves.",
-        "cta": "EXPLORE SIGMAUSD",
-        "stats": {
-          "stabilityScore": {
-            "label": "Stability Score",
-            "value": "99.2%"
-          },
-          "totalSupply": {
-            "label": "Total Supply",
-            "value": "$2.1M"
-          },
-          "collateralRatio": {
-            "label": "Collateral Ratio",
-            "value": "400%"
-          }
-        }
-      },
-      "gaming": {
-        "title": "Ergo Gaming Ecosystem",
-        "subtitle": "Blockchain Gaming Platform",
-        "description": "Experience the future of gaming with true asset ownership, play-to-earn mechanics, and decentralized tournaments. Powered by Ergo's efficient and secure blockchain infrastructure.",
-        "cta": "START GAMING ON ERGO",
-        "stats": {
-          "activeGames": {
-            "label": "Active Games",
-            "value": "12"
-          },
-          "players": {
-            "label": "Players",
-            "value": "5K+"
-          },
-          "gameAssets": {
-            "label": "Game Assets",
-            "value": "10K+"
-          },
-          "rewardsPaid": {
-            "label": "Rewards Paid",
-            "value": "$250K"
-          }
-        }
-      }
-    }
-  },
-  "ctaSection": {
-    "title": "Ready to Build the Future?",
-    "subtitle": "Join the Ergo ecosystem and be part of the decentralized revolution",
-    "actions": {
-      "getStarted": {
-        "title": "Get Started",
-        "description": "Set up wallet & buy ERG",
-        "label": "START NOW"
-      },
-      "developers": {
-        "title": "For Developers",
-        "description": "Build on Ergo",
-        "label": "START BUILDING"
-      },
-      "miners": {
-        "title": "For Miners",
-        "description": "Secure the network",
-        "label": "START MINING"
-      }
-    }
-  },
-  "whatMakesDifferent": {
-    "title": "WHAT MAKES ERGO DIFFERENT",
-    "subtitle": "Ergo combines proven cryptographic techniques with innovative blockchain design to create a sustainable, secure, and truly decentralized platform",
-    "features": {
-      "fairLaunch": {
-        "title": "FAIR LAUNCH & PROOF-OF-WORK",
-        "description": "Launched with no ICO or premine, secured by Autolykos v2 - an ASIC-resistant and energy-efficient Proof-of-Work algorithm ensuring fair distribution and robust security from day one."
-      },
-      "eutxoErgoscript": {
-        "title": "eUTXO & ERGOSCRIPT FOR ADVANCED DEFI",
-        "description": "The extended UTXO model combined with our powerful language, ErgoScript, enables highly secure, predictable, and expressive financial applications, pushing the boundaries of DeFi."
-      },
-      "storageRent": {
-        "title": "STORAGE RENT FOR LONG-TERM SUSTAINABILITY",
-        "description": "A novel mechanism ensuring network health and predictable operational costs by recycling fees from unused data (\"dust\") back to miners, preventing bloat and keeping the chain efficient."
-      },
-      "researchDriven": {
-        "title": "RESEARCH-DRIVEN INNOVATION",
-        "description": "Built on peer-reviewed academic research and first principles, Ergo fosters robust, groundbreaking solutions designed for real-world longevity."
-      },
-      "privacy": {
-        "title": "ROBUST OPTIONAL PRIVACY (Σ-PROTOCOLS)",
-        "description": "Ergo offers flexible privacy features powered by Sigma protocols, enabling secure multi-signatures, ring signatures, and zero-knowledge proofs for tailored confidentiality options in transactions."
-      },
-      "communityLed": {
-        "title": "COMMUNITY-LED DEVELOPMENT",
-        "description": "A truly decentralized, open-source project where development is led by passionate community members and developers worldwide, ensuring the protocol remains free from centralized control."
-      }
-    }
-  },
-  "quickActions": {
-    "title": "GET STARTED WITH ERGO",
-    "subtitle": "Choose your path to explore the Ergo ecosystem",
-    "actions": {
-      "getWallet": {
-        "title": "GET WALLET",
-        "description": "Set up your Ergo wallet"
-      },
-      "buyErg": {
-        "title": "BUY ERG",
-        "description": "Purchase Ergo tokens"
-      },
-      "tryDapp": {
-        "title": "TRY A DAPP",
-        "description": "Explore decentralized apps"
-      },
-      "mineErg": {
-        "title": "MINE ERG",
-        "description": "Secure the network"
-      },
-      "agentStack": {
-        "title": "AGENT STACK",
-        "description": "Build autonomous work receipts"
-      },
-      "joinCommunity": {
-        "title": "JOIN COMMUNITY",
-        "description": "Connect with Ergo users"
-      }
-    }
-  },
   "blogSectionHome": {
     "titleStart": "Latest",
     "titleMiddle": "from the",
@@ -712,6 +187,71 @@
     "badge": "Agent Economy",
     "heading": "Built for the",
     "headingHighlight": "agent economy",
-    "body": "Autonomous agents need more than payments. Ergo combines programmable credit, acceptance predicates, and verifiable reserves at the protocol level."
+    "body": "Autonomous agents need more than payments. Ergo combines programmable credit, acceptance predicates, and verifiable reserves at the protocol level.",
+    "pillars": {
+      "notes": {
+        "text": "Programmable IOUs. Issue, transfer, and redeem bearer instruments — without a bank."
+      },
+      "rules": {
+        "title": "Trust rules",
+        "text": "ErgoScript acceptance predicates: “accept payment only if the task hash matches and the deadline hasn’t passed.”"
+      },
+      "money": {
+        "title": "Community money",
+        "text": "Deploy a reserve and issue a community currency in one transaction. Native protocol support."
+      }
+    }
+  },
+  "clearingHome": {
+    "badge": "Autonomous work clearing",
+    "title": "Payments move value. Clearing resolves obligations.",
+    "text": "Agent economies do not end at payment. They need terms, bounded credit, work verification, receipt memory, and public settlement without a central counterparty.",
+    "openProofs": "Open proof explorer",
+    "checkGate": "Check the trust gate",
+    "loopText": "This is the economic loop: what was requested, what constrained it, how it was verified, and where it settled.",
+    "steps": {
+      "intent": {
+        "name": "Intent",
+        "text": "The user, wallet, or agent states the job."
+      },
+      "work": {
+        "name": "Work",
+        "text": "A provider, tool, API, or sub-agent performs it."
+      },
+      "credit": {
+        "name": "Credit",
+        "text": "Bounded Notes coordinate value before final settlement."
+      },
+      "predicate": {
+        "name": "Predicate",
+        "text": "ErgoScript defines the acceptance rule."
+      },
+      "receipt": {
+        "name": "Receipt",
+        "text": "Agreement, verification, and settlement stay inspectable."
+      },
+      "settlement": {
+        "name": "Settlement",
+        "text": "The obligation closes on a neutral PoW ledger."
+      }
+    },
+    "pathLabel": "Developer path",
+    "pathText": "Build the first verifiable agent receipt while keeping the mainnet boundary explicit."
+  },
+  "receiptHome": {
+    "badge": "Archived testnet receipt",
+    "title": "Trace a Sage payment on Ergo testnet.",
+    "text": "Inspect the amount, Note, settlement transaction and three historical Accord hashes. The original question stays private.",
+    "payment": "Payment",
+    "block": "Block",
+    "date": "Settlement date",
+    "archive": "Accord archive",
+    "archiveValue": "Three artifact hashes",
+    "open": "Open receipt",
+    "gate": "Mainnet gate",
+    "id": "Receipt ID",
+    "status": "Settled on testnet",
+    "proofs": "Proof explorer",
+    "proofsText": "Verify this receipt beside conformance, MCP, widget, and the mainnet gate."
   }
 }

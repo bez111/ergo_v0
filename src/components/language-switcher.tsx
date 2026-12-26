@@ -37,7 +37,7 @@ export default function LanguageSwitcher() {
           event.currentTarget.querySelector('summary')?.focus()
         }
       }}>
-      <summary role="button" aria-label={`${t('switchLanguage')} (${current.name})`} title={t('switchLanguage')}
+      <summary role="button" aria-label={`${t('switchLanguage')}: ${current.hreflang}, ${current.name}`} title={t('switchLanguage')}
         className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 rounded-md border border-primary/20 px-1.5 font-mono text-xs text-white hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-orange-400 min-[360px]:gap-1.5 min-[360px]:px-2 sm:px-3 sm:text-sm [&::-webkit-details-marker]:hidden">
         <Globe aria-hidden="true" className="hidden size-3.5 shrink-0 min-[320px]:block sm:size-4" />
         <span className="uppercase 2xl:hidden">{current.hreflang}</span>

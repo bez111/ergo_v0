@@ -101,7 +101,7 @@
       "toolResponse": "risposta dello strumento",
       "copied": "Copiato",
       "copy": "Copia",
-      "developerServicesErgo": "Servizi per sviluppatori | Ergo",
+      "developerServicesErgo": "Servizi per sviluppatori",
       "aLiveDeveloperWorkbenchForErgoTestnetFaucet": "Un ambiente di sviluppo Ergo con servizi in tempo reale: faucet della rete di test, ispezione degli indirizzi, ricerca di box e transazioni, verifica delle ricevute Sage, hashing Blake2b, stato di MCP e indice dei servizi leggibile dalle macchine.",
       "ergoDeveloperServices": "Servizi Ergo per sviluppatori",
       "fastHelpersForBuildersFaucetInspectorsReceiptVerifier": "Strumenti rapidi per sviluppatori: faucet, strumenti di ispezione, verifica delle ricevute, hashing, MCP e stato dei servizi in tempo reale.",
@@ -552,7 +552,7 @@
       }
     },
     "ergoConnect": {
-      "ergoConnectWalletBoundaryErgo": "Perimetro del portafoglio ErgoConnect | Ergo",
+      "ergoConnectWalletBoundaryErgo": "Perimetro del portafoglio ErgoConnect",
       "aTrustConnectStyleCAIPNativeWalletBoundarySpec": "Specifica del perimetro del portafoglio ispirata a TrustConnect e basata su CAIP per il lavoro autonomo su Ergo: connessione del portafoglio, prova ErgoAuth, passaggio a ErgoPay, controlli delle politiche, transazioni ridotte, ricevute e accesso alla rete principale subordinato all’audit.",
       "ergoConnectWalletBoundary": "Perimetro del portafoglio ErgoConnect",
       "connectWalletsDelegateSafelySignOnlyPolicyApproved": "Collega i portafogli, delega in sicurezza, firma solo gli intenti autorizzati dalla politica e associa ogni azione dell’agente a una ricevuta verificabile.",
@@ -694,7 +694,7 @@
       "specStatus": "Specifica iniziale per la rete di test"
     },
     "registry": {
-      "agentServiceRegistryErgo": "Registro dei servizi degli agenti | Ergo",
+      "agentServiceRegistryErgo": "Registro dei servizi degli agenti",
       "bootstrapRegistryForErgoAutonomousWorkServicesCapabilities": "Registro iniziale dei servizi di lavoro autonomo su Ergo: capacità, prezzi, Note accettate, requisiti dei predicati, schemi delle ricevute, endpoint MCP/OpenAPI, prove e limiti della rete principale.",
       "ergoAgentServiceRegistry": "Registro Ergo dei servizi degli agenti",
       "machineReadableServiceRegistryForTheErgoAgent": "Registro di servizi leggibile dalle macchine per le risorse di prova dell’economia degli agenti sulla rete di test Ergo.",
@@ -811,7 +811,7 @@
       "quickstart": "Guida rapida"
     },
     "payments": {
-      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Compensazione del lavoro autonomo e architettura dei pagamenti degli agenti | Ergo",
+      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Compensazione del lavoro autonomo e architettura dei pagamenti degli agenti",
       "technicalReferenceForAutonomousWorkClearingAndAgent": "Riferimento tecnico per la compensazione del lavoro autonomo e i pagamenti degli agenti su Ergo: Reserve, Note, Tracker, Acceptance Predicate, esempi Fleet SDK, ricevute e limiti di regolamento subordinati a un audit.",
       "autonomousWorkClearingAgentPaymentsOnErgo": "Compensazione del lavoro autonomo e pagamenti degli agenti su Ergo",
       "reserveNoteTrackerPredicateFourPrimitivesForBuilding": "Reserve · Note · Tracker · Predicate: quattro primitive per costruire ricevute verificabili del regolamento tra agenti. Con esempi Fleet SDK.",
@@ -887,7 +887,7 @@
       "ergoAgentEconomyProofExplorer": "Esploratore delle prove dell’economia degli agenti Ergo",
       "machineReadableProofExplorerForErgoTestnetAgent": "Esploratore delle prove leggibili dalle macchine: ricevute dell’economia degli agenti sulla rete di test Ergo, prove di conformità, stato di MCP, stato del pacchetto del widget e condizioni dell’audit.",
       "publicAPIProbesAndReceiptBundleInspection": "controlli dell’API pubblica e ispezione dei fascicoli delle ricevute",
-      "agentEconomyProofExplorerErgo": "Esploratore delle prove dell’economia degli agenti | Ergo",
+      "agentEconomyProofExplorerErgo": "Esploratore delle prove dell’economia degli agenti",
       "aPublicProofExplorerForErgoSTestnet": "Un esploratore pubblico delle prove per l’economia degli agenti sulla rete di test Ergo: fascicoli delle ricevute Sage, prove di conformità ad Accord, stato di MCP, widget Sage e accesso alla rete principale subordinato all’audit.",
       "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Esamina le prove in tempo reale: pagamenti sulla rete di test, prove storiche Accord, MCP, pacchetto del widget e stato dell’accesso alla rete principale.",
       "ergoAgentEconomyProofExplorerText": "Esploratore delle prove dell’economia degli agenti Ergo",

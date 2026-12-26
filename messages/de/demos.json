@@ -4,7 +4,7 @@
       "badge": "Funktionierende Demos",
       "title": "Funktionierende Abläufe,",
       "titleHighlight": "keine Mockups.",
-      "description": "Drei kombinierbare Abläufe, alle auf dem Ergo testnet laufend. Jeder enthält die Vertragslogik, Fleet SDK-Code und die genauen Schritte zur Reproduktion.",
+      "description": "Agentenzahlungen sind der erste Schritt. Die Demo geht weiter bis zu programmierbarem Kredit: begrenzte Notes, Richtlinien-Limits, Arbeitsprüfung und Abrechnungsbelege im Ergo-Testnet.",
       "ctaTestnet": "testnet ERG erhalten",
       "ctaArchitecture": "Architektur"
     },
@@ -18,7 +18,7 @@
     },
     "demoItems": {
       "apiCall": {
-        "statusLabel": "Live auf testnet",
+        "statusLabel": "Referenzablauf im Testnet",
         "title": "Agent kauft API-Aufruf",
         "tagline": "Ein Aufruf. Ein Beweis. Kein dauerhaftes Konto.",
         "description": "Ein autonomer Agent erstellt eine Note und sendet sie an einen API-Anbieter. Der Anbieter validiert das Akzeptanzprädikat on-chain und liefert die Antwort. Keine API-Schlüssel, keine Abrechnungskonten, kein Stripe.",
@@ -37,18 +37,18 @@
         }
       },
       "credit": {
-        "statusLabel": "Live auf testnet",
-        "title": "Agent zahlt auf Kredit",
-        "tagline": "Reserve bereitgestellt. Noten ausgegeben. Tracker überwacht.",
-        "description": "Eine Reserve wird mit Sicherheiten bereitgestellt. Noten werden bis zu einem Kreditlimit ausgegeben. Ein Agent gibt Noten über Zeit aus. Der Tracker überwacht die Gesamtnutzung. Bei Erreichen des Schwellenwerts erfolgt automatische Abrechnung.",
+        "statusLabel": "Referenzablauf im Testnet",
+        "title": "Agent gibt einem Sub-Agenten Kredit",
+        "tagline": "Reserve bereitgestellt. Begrenzte Notes ausgegeben. Tracker überwacht.",
+        "description": "Ein übergeordneter Agent legt ein Budget mit Regeln an, ohne einen privaten Schlüssel weiterzugeben. Notes werden gegen eine Reserve ausgegeben, von einem Sub-Agenten verwendet, nach den Aufgabenregeln geprüft und nur unter ausdrücklichen Abrechnungsbedingungen eingelöst.",
         "flow": [
           "Reserve-Vertrag bereitgestellt mit 10 ERG + 100 ERG Kreditlimit",
-          "Noten gegen Reserve ausgegeben (bis zum Limit)",
-          "Agent überträgt Noten als Zahlung an Anbieter",
+          "Begrenzte Notes gegen Reserve ausgegeben (bis zum Limit)",
+          "Sub-Agent überträgt Notes als an die Aufgabe gebundenen Kredit an Anbieter",
           "Tracker aktualisiert kumulativen Saldo on-chain",
-          "Automatische Abrechnung bei Erreichen des Schwellenwerts"
+          "Einlösung erst, wenn die Prüfregeln erfüllt sind"
         ],
-        "why": "Kredit ist grundlegend für wirtschaftliche Effizienz. Dies implementiert es ohne Bank — nur Verträge und kryptografische Beweise.",
+        "why": "Überprüfbare Abläufe machen Zahlungen vertrauenswürdig. Mit programmierbarem Kredit können Agenten künftige Arbeit vor der endgültigen Abrechnung koordinieren.",
         "links": {
           "chaincashPaper": "ChainCash-Paper",
           "architecture": "Architektur",
@@ -56,7 +56,7 @@
         }
       },
       "community": {
-        "statusLabel": "Geplant — Datum offen",
+        "statusLabel": "Geplanter Referenzablauf",
         "title": "Community-Reserve + Tracker",
         "tagline": "Ein lokaler Marktplatz. Eine Rechenkooperative. Ein Agentennetzwerk.",
         "description": "Eine Gruppe von Teilnehmern bündelt ERG in einer gemeinsamen Reserve. Community-Noten werden proportional ausgegeben. Akzeptanzprädikate definieren Mitgliedschaftsregeln. Mitglieder können Noten jederzeit gegen ERG einlösen.",
@@ -115,14 +115,14 @@
       },
       "accord": {
         "title": "Accord Protocol",
-        "desc": "Repository, SDKs, demos, and issues"
+        "desc": "Repository, SDKs, Demos und Issues"
       }
     },
     "playground": {
       "badge": "testnet-Spielplatz",
       "title": "Erstelle deine erste Agentenzahlung",
       "description": "Füge deine Ergo testnet-Adresse ein. Wir rufen deine Live-UTxOs ab und generieren ein Fleet SDK-Skript — vorausgefüllt mit deinen echten Daten.",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5... (testnet-Adresse)",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr... (testnet-Adresse)",
       "generate": "Generieren",
       "fetching": "Wird abgerufen…",
       "needTestnetErg": "testnet ERG benötigt?",
@@ -144,7 +144,7 @@
       "errorNetwork": "testnet API nicht erreichbar. Prüfe deine Netzwerkverbindung."
     },
     "lookup": {
-      "badge": "Live auf mainnet",
+      "badge": "Mainnet-Daten",
       "title": "Adresssaldo-Abfrage",
       "description": "Frage den Saldo jeder Ergo-Adresse live von der Blockchain ab. Echte Daten, echtes Netzwerk.",
       "placeholder": "9hHDQb26AjnJ...  (beliebige Ergo-Adresse einfügen)",
@@ -159,6 +159,30 @@
     "cta": {
       "title": "Dein Anwendungsfall passt nicht?",
       "description": "Sag uns, was du baust. Wir finden den richtigen Ablauf oder helfen dir, einen neuen zu entwerfen."
+    },
+    "tracks": {
+      "starter": "Starter-Repository klonen",
+      "eyebrow": "Accord-Demos",
+      "title": "Zahlungen, Werkzeuge, APIs und Kredit",
+      "description": "Diese Seiten beschreiben Abläufe, die Sie selbst ausführen können. Sie beginnen im Mock-Modus. Der Testnet-Modus folgt erst, wenn sich Quellcode und Belege reproduzieren lassen.",
+      "items": {
+        "x402": {
+          "title": "x402-Accord-Gateway",
+          "body": "Eine 402-Anfrage, eine Accord-Vereinbarung und ein Paket von Belegen."
+        },
+        "mcp": {
+          "title": "Kostenpflichtiges MCP-Werkzeug",
+          "body": "Ein Agent ruft ein kostenpflichtiges Werkzeug auf, mit Richtlinie und Belegen."
+        },
+        "api": {
+          "title": "Agent bezahlt eine API",
+          "body": "Ein bezahlter API-Aufruf, der auch die Arbeit prüft und nicht nur die Zahlung."
+        },
+        "credit": {
+          "title": "Kredit-Note für Agenten",
+          "body": "Begrenzter Kredit für einen Sub-Agenten vor der Abrechnung."
+        }
+      }
     }
   }
 }

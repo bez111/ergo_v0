@@ -11,7 +11,7 @@
       "hodlers": "ホルダー向け"
     },
     "seo": {
-      "title": "ERGを保有する — プレマインなしの健全なお金 | Ergo",
+      "title": "ERGを保有する — プレマインなしの健全なお金",
       "description": "なぜERGを保有するのか？固定供給量（97.7M）、フェアローンチ、VC支配なし。Bitcoinセキュリティ＋スマートコントラクト＋オプションのプライバシー。ウォレット、トークノミクスなど。",
       "keywords": [
         "ERGを保有",
@@ -30,21 +30,12 @@
       "networkHashrate": {
         "label": "ネットワークハッシュレート"
       },
-      "activeAddresses": {
-        "label": "アクティブアドレス"
-      },
-      "defiTvl": {
-        "label": "DeFi TVL"
-      },
       "ergSupply": {
         "label": "ERG供給量",
         "trend": "残り{remaining}M"
       },
       "avgBlockTime": {
         "label": "平均ブロック時間"
-      },
-      "activeNodes": {
-        "label": "アクティブノード"
       }
     },
     "heroComparisons": [
@@ -55,7 +46,7 @@
       },
       {
         "title": "フェアローンチ",
-        "ergo": "プレマイン0%。VC割り当て0%。100%公平な分配。",
+        "ergo": "プレマイン0%。VCへの割り当て0%。トレジャリー4.43%は最初の2年半で支払い済み。",
         "others": "BTC：フェア / ETH：7,000万プレマイン"
       },
       {
@@ -89,7 +80,6 @@
     "comparison": {
       "title": "ERGの比較",
       "headers": {
-        "criterion": "基準",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "monero": "Monero",
@@ -192,11 +182,8 @@
             "text": "プレマインなし"
           }
         }
-      ]
-    },
-    "liveMetrics": {
-      "title": "ライブネットワークの健全性",
-      "subtitle": "ライブのオンチェーンデータ（リアルタイム更新）"
+      ],
+      "note": "安全性ならBTC、プログラム性ならETH、プライバシーならXMRが好きという方へ。Ergoはこれらの性質を、フェアローンチの1つのPoWチェーンにまとめています。"
     },
     "useCasesSection": {
       "title": "Ergoで実際に何ができますか？",
@@ -241,7 +228,9 @@
       "interestedInMining": {
         "title": "マイニングに興味がありますか？",
         "description": "GPUでネットワークを守りながらERGを獲得する"
-      }
+      },
+      "text": "始める準備はできましたか？ 気になるものを選んでください",
+      "mining": "マイニングを見る"
     },
     "faq": {
       "title": "ホルダー向けFAQ",
@@ -249,18 +238,6 @@
         "0": {
           "question": "ERGがBitcoinと異なる点は何ですか？",
           "answer": "ERGはBitcoinのセキュリティモデルをスマートコントラクト、オプションのプライバシー、長期持続可能性のためのストレージレントで拡張しています。同じPoWセキュリティ、より多くの機能。"
-        },
-        "1": {
-          "question": "ERGは長期投資として良いですか？",
-          "answer": "ERGには強固なファンダメンタルズがあります：固定供給量、フェアローンチ、DeFiを通じた実用性。常にDYORを行い、失っても構わない金額以上は投資しないでください。"
-        },
-        "2": {
-          "question": "ERGを安全に保管するにはどうすればいいですか？",
-          "answer": "利便性のためにNautilusウォレットを使うか、最大のセキュリティのためにLedgerハードウェアウォレットを使ってください。シードフレーズは絶対に共有しないでください。"
-        },
-        "3": {
-          "question": "ERGでイールドを獲得できますか？",
-          "answer": "Yes, but verify current protocol status first. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, ErgoPad is not currently operating, and DeFi positions remain funds-at-risk software."
         },
         "4": {
           "question": "Ergoは有価証券ですか、それとも商品ですか？",
@@ -272,7 +249,7 @@
         },
         "6": {
           "question": "マイニング報酬が終了した後はどうなりますか？",
-          "answer": "Ergoは2027年頃に終了する8年間の排出スケジュールを持っています。その後、マイナーはトランザクション手数料と失われたコインをリサイクルするストレージレントメカニズムによってインセンティブを得ます。これによりインフレなしの持続可能な長期セキュリティが実現します。"
+          "answer": "当初、発行は 2027 年ごろに終わる予定でした。2022 年のソフトフォーク EIP-27 が、供給量を増やさずに報酬を 2045 年ごろまで分散しました。その後、マイナーはトランザクション手数料とストレージレントを受け取るため、永続的なインフレは必要ありません。"
         },
         "7": {
           "question": "ERGはどこで購入して保管できますか？",
@@ -283,73 +260,54 @@
           "answer": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
         }
       }
-    }
-  },
-  "holdersData": {
-    "mining-access": {
-      "title": "マイニングアクセス"
     },
-    "fair-launch": {
-      "title": "フェアローンチ"
+    "path": {
+      "eyebrow": "自由への道",
+      "title": "最初のクリックの後も、管理は自分の手に。",
+      "text": "自分で鍵を管理し、必要に応じてプライバシーを選び、銀行や仲介者なしで利用したい人のための実践的な道筋です。",
+      "wallet": {
+        "label": "ウォレットを選ぶ",
+        "text": "資金を動かしたりアプリを試したりする前に、まず自己管理から始めましょう。"
+      },
+      "privacy": {
+        "label": "プライバシーを知る",
+        "text": "任意で使えるプライバシーツールと、その限界、安全の基本を理解します。"
+      },
+      "erg": {
+        "label": "ERGを入手する",
+        "text": "ERGを手に入れてネットワークを使うための実践的な方法です。"
+      },
+      "compare": {
+        "label": "モデルを比べる",
+        "text": "フェアローンチ、PoW、eUTXOが経済的な自由にとって大切な理由です。"
+      }
     },
-    "long-term-security": {
-      "title": "長期セキュリティ"
+    "special": {
+      "title": "Ergoは何が特別なのか",
+      "text": "Ergoを他のブロックチェーンと分ける4つの原則"
     },
-    "sound-money": {
-      "title": "健全なお金",
-      "description": "最大供給量97.7M。インフレなし。VCのダンピングなし。2019年以来実証済みのプルーフ・オブ・ワークセキュリティ。"
+    "actions": {
+      "nautilus": "Nautilus Walletをダウンロード",
+      "hardware": "ハードウェアウォレットのガイド",
+      "rosen": "Rosen Bridgeを開く",
+      "defi": "DeFiエコシステムを見る",
+      "privacy": "プライバシーのチュートリアル",
+      "mixer": "ErgoMixerのガイド",
+      "mining": "マイニングの始め方",
+      "node": "ノードを実行"
     },
-    "smart-contracts": {
-      "title": "スマートコントラクト",
-      "description": "実際に機能するDeFi、DEX、ステーブルコイン。Bitcoinレベルのセキュリティを持つプログラマブルマネー。"
+    "related": {
+      "title": "詳しく見る",
+      "text": "Ergoの健全なお金の原則とトークノミクス"
     },
-    "programmable-privacy": {
-      "title": "プログラマブルプライバシー",
-      "description": "隠したいものは隠す。見せる必要があるものは見せる。信頼されたセットアップやバックドアなしのオプションプライバシー。"
+    "newsletter": {
+      "title": "Ergoの最新情報を受け取る",
+      "text": "Ergoブロックチェーンのニュース、更新情報、学習コンテンツをメールでお届けします"
     },
-    "fair-accessible": {
-      "title": "公平でアクセス可能",
-      "description": "プレマインゼロ。VC割り当てゼロ。企業支配ゼロ。初日から100%コミュニティ主導。"
-    },
-    "store-value": {
-      "title": "長期的な価値の保存",
-      "description": "ハードウェアサポート付きのコールドストレージウォレット"
-    },
-    "use-defi": {
-      "title": "DeFiプロトコルの使用",
-      "description": "Ergo、Cardano、他のブロックチェーン向けのクロスチェーンブリッジ"
-    },
-    "private-transactions": {
-      "title": "プライベートなトランザクションを送る",
-      "description": "機密転送のためのオプションプライバシー"
-    },
-    "support-network": {
-      "title": "ネットワークをサポートする",
-      "description": "マイニング、ノード運用、コミュニティ参加"
-    },
-    "security-commodity": {
-      "question": "Ergoは有価証券ですか、それとも商品ですか？",
-      "answer": "Ergoは2019年にプレマインなし、ICOなし、VC資金なしでフェアにローンチされました。Bitcoinのように分散型でコミュニティ主導のプロジェクトです。"
-    },
-    "different-from-bitcoin": {
-      "question": "ErgoがBitcoinと異なる点は何ですか？",
-      "answer": "Ergoはスマートコントラクト、オプションのプライバシー、長期持続可能性のためのストレージレントでBitcoinのセキュリティモデルを共有・拡張しています。"
-    },
-    "who-controls": {
-      "question": "Ergoプロジェクトを管理しているのは誰ですか？",
-      "answer": "Ergoを単独でコントロールする主体はいません。Ergo Foundation、コア開発者、コミュニティコントリビューターによって維持されています。"
-    },
-    "mining-rewards-end": {
-      "question": "マイニング報酬が終了した後はどうなりますか？",
-      "answer": "Ergoは2027年頃に終了する8年間の排出スケジュールを持っています。その後、マイナーはトランザクション手数料とストレージレントメカニズムによってインセンティブを得ます。"
-    },
-    "buy-store": {
-      "question": "ERGはどこで購入して保管できますか？",
-      "answer": "ERGはKuCoin、Gate.io、CoinExのような主要取引所で入手できます。保管にはNautilus Walletまたはハードウェアウォレットを使用してください。"
-    },
-    "privacy-legal": {
-      "question": "Ergoのプライバシー機能を使うのは合法ですか？",
-      "answer": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
+    "snapshot": {
+      "title": "ネットワークの状況",
+      "note": "手作業で確認した値で、ライブデータではありません。",
+      "verified": "{date}に{source}で確認しました。"
     }
   }
 }

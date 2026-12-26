@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "Паттерны ErgoScript — Шаблоны смарт-контрактов для Ergo | ergo.org",
-      "description": "18 проверенных паттернов смарт-контрактов ErgoScript. Механики токенов, временные блокировки, мультисиг, примитивы DeFi, интеграция оракулов. Копируй, адаптируй, деплой."
+      "title": "Паттерны ErgoScript — Шаблоны смарт-контрактов для Ergo",
+      "description": "18 паттернов смарт-контрактов ErgoScript с отметками зрелости: токены, временные блокировки, мультиподпись, элементы DeFi, оракулы. Копируйте, адаптируйте и проверяйте статус перед запуском в основной сети.",
+      "keywords": "шаблоны ergoscript, смарт контракты ergo, примеры ergoscript, eUTXO шаблоны, разработчик ergo, DeFi шаблоны"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "Паттерны",
-      "subtitle": "Проверенные паттерны смарт-контрактов для Ergo. Копируй, адаптируй, деплой. От механик токенов до примитивов DeFi."
+      "subtitle": "Паттерны смарт-контрактов для Ergo с отметками зрелости. Копируйте, адаптируйте и проверяйте статус каждого, прежде чем использовать в рабочем продукте."
     },
     "search": {
       "placeholder": "Поиск паттернов (напр., 'swap', 'multisig', 'oracle')...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "Паттерны разработки"
     },
+    "resources": "Ресурсы",
+    "relatedPatterns": "Связанные шаблоны",
+    "difficulty": {
+      "beginner": "Начальный",
+      "intermediate": "Средний",
+      "advanced": "Продвинутый",
+      "expert": "Экспертный"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "Плейбуки",
+      "builderResources": "Материалы для разработчиков",
+      "heading": "Что",
+      "headingAccent": "дальше?",
+      "browseAllPatterns": "Все шаблоны",
+      "browsePatternsSubtitle": "18 шаблонов",
+      "explorePlaybooksSubtitle": "Пошаговые руководства",
+      "builderResourcesSubtitle": "Полный набор инструментов"
+    },
+    "emailCapture": {
+      "title": "Прокачайте навыки ErgoScript",
+      "description": "Получайте уведомления о новых паттернах, туториалах и ресурсах для разработчиков."
+    },
     "hero": {
       "viewCode": "Смотреть код"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "Вопросы комиссий",
       "relatedPatterns": "Связанные паттерны"
     },
-    "copyCode": "Копировать код",
-    "whatsNext": {
-      "heading": "Что",
-      "headingAccent": "дальше?",
-      "browseAllPatterns": "Все паттерны",
-      "browsePatternsSubtitle": "18 паттернов доступно",
-      "explorePlaybooks": "Руководства",
-      "explorePlaybooksSubtitle": "Пошаговые инструкции",
-      "builderResources": "Ресурсы разработчика",
-      "builderResourcesSubtitle": "Полный набор инструментов"
-    },
-    "emailCapture": {
-      "title": "Прокачайте навыки ErgoScript",
-      "description": "Получайте уведомления о новых паттернах, туториалах и ресурсах для разработчиков."
-    }
+    "copyCode": "Копировать код"
   }
 }

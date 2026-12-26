@@ -2,7 +2,7 @@ import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { isDocsPath } from './i18n/docs-path';
-import { docsPathHeader, routing } from './i18n/routing';
+import { routing } from './i18n/routing';
 import docsAliases from './config/legacy-docs-redirects.json';
 import routeAliases from './config/legacy-route-redirects.json';
 import resourceAliases from './config/legacy-resource-paths.json';
@@ -16,11 +16,7 @@ const internalLocaleRewriteHeader = 'X-ERGO-INTERNAL-LOCALE-REWRITE';
 const agentHubHosts = new Set([
   'agents.ergoblockchain.org',
 ]);
-const localePrefixes = new Set([
-  'en', 'ru', 'zh-cn', 'zh-tw',
-  'tr', 'ko-kr', 'es', 'pt-br',
-  'ja', 'de', 'fr', 'it',
-]);
+const localePrefixes = new Set<string>(routing.locales);
 const legacyRouteRedirects = new Map(Object.entries(routeAliases).map(([path, destination]) => [encodeURI(path), destination]));
 
 export function proxy(request: NextRequest) {
@@ -37,12 +33,6 @@ export function proxy(request: NextRequest) {
     }
     return NextResponse.next();
   }
-  if (isDocsPath(routePath)) {
-    // All rendering branches forward request.headers. Set this from the URL on
-    // each pass, including the internal /en rewrite, before next-intl sees it.
-    request.headers.set(docsPathHeader, routePath);
-  }
-
   if (request.headers.get(internalLocaleRewriteHeader) === '1') {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set(localeHeaderName, routing.defaultLocale);

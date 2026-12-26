@@ -11,7 +11,7 @@
       "hodlers": "Hodler'lar için"
     },
     "seo": {
-      "title": "ERG Tut — Ön Madenciliksiz Sağlam Para | Ergo",
+      "title": "ERG Tut — Ön Madenciliksiz Sağlam Para",
       "description": "Neden ERG tutmalısınız? Sabit arz (97.7M), adil başlangıç, VC kontrolü yok. Bitcoin güvenliği + akıllı sözleşmeler + isteğe bağlı gizlilik. Cüzdanlar, tokenomik ve daha fazlası.",
       "keywords": [
         "ERG tut",
@@ -30,21 +30,12 @@
       "networkHashrate": {
         "label": "Ağ Hash Gücü"
       },
-      "activeAddresses": {
-        "label": "Aktif Adresler"
-      },
-      "defiTvl": {
-        "label": "DeFi TVL"
-      },
       "ergSupply": {
         "label": "ERG Arzı",
         "trend": "{remaining}M kaldı"
       },
       "avgBlockTime": {
         "label": "Ortalama Blok Süresi"
-      },
-      "activeNodes": {
-        "label": "Aktif Düğümler"
       }
     },
     "heroComparisons": [
@@ -55,7 +46,7 @@
       },
       {
         "title": "Adil Başlangıç",
-        "ergo": "%0 ön madencilik. %0 VC tahsisi. %100 adil dağıtım.",
+        "ergo": "%0 ön madencilik. %0 VC payı. %4,43 hazine, ilk 2,5 yılda ödendi.",
         "others": "BTC: Adil / ETH: 70M ön madencilik"
       },
       {
@@ -89,7 +80,6 @@
     "comparison": {
       "title": "ERG Nasıl Karşılaştırılır",
       "headers": {
-        "criterion": "Kriter",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "monero": "Monero",
@@ -192,11 +182,8 @@
             "text": "Ön madencilik yok"
           }
         }
-      ]
-    },
-    "liveMetrics": {
-      "title": "Canlı Ağ Sağlığı",
-      "subtitle": "Canlı zincir içi veriler (gerçek zamanlı güncellenir)"
+      ],
+      "note": "BTC’yi güvenliği, ETH’yi programlanabilirliği, XMR’yi gizliliği için seviyorsanız: Ergo bu özellikleri adil başlatılmış tek bir PoW zincirinde birleştirir."
     },
     "useCasesSection": {
       "title": "Ergo ile gerçekte ne YAPABİLİRİM?",
@@ -241,7 +228,9 @@
       "interestedInMining": {
         "title": "Madenciliğe ilgi duyuyor musunuz?",
         "description": "GPU'nuzla ağı güvence altına alarak ERG kazanın"
-      }
+      },
+      "text": "Başlamaya hazır mısınız? En çok ilginizi çekeni seçin",
+      "mining": "Madenciliği keşfet"
     },
     "faq": {
       "title": "Hodler'lar için SSS",
@@ -249,18 +238,6 @@
         "0": {
           "question": "ERG'yi Bitcoin'den farklı kılan nedir?",
           "answer": "ERG, Bitcoin'in güvenlik modelini akıllı sözleşmeler, isteğe bağlı gizlilik ve uzun vadeli sürdürülebilirlik için depolama kirası ile genişletir. Aynı PoW güvenliği, daha fazla işlevsellik."
-        },
-        "1": {
-          "question": "ERG iyi bir uzun vadeli yatırım mı?",
-          "answer": "ERG güçlü temellere sahiptir: sabit arz, adil başlangıç, DeFi aracılığıyla gerçek fayda. Her zaman DYOR yapın ve kaybetmeyi göze aldığınızdan fazlasını yatırmayın."
-        },
-        "2": {
-          "question": "ERG'yi nasıl güvenli şekilde saklayabilirim?",
-          "answer": "Kolaylık için Nautilus cüzdanını veya maksimum güvenlik için Ledger donanım cüzdanını kullanın. Tohum ifadenizi asla paylaşmayın."
-        },
-        "3": {
-          "question": "ERG'mden getiri kazanabilir miyim?",
-          "answer": "Yes, but verify current protocol status first. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, ErgoPad is not currently operating, and DeFi positions remain funds-at-risk software."
         },
         "4": {
           "question": "Ergo bir menkul kıymet mi yoksa emtia mı?",
@@ -272,7 +249,7 @@
         },
         "6": {
           "question": "Madencilik ödülleri sona erdiğinde ne olur?",
-          "answer": "Ergo, 2027 yılı civarında sona erecek 8 yıllık bir emisyon takvimine sahiptir. Bundan sonra madenciler, işlem ücretleri ve kaybolan paraları geri dönüştüren bir depolama kirası mekanizmasıyla teşvik edilir. Bu, enflasyon olmadan sürdürülebilir uzun vadeli güvenlik oluşturur."
+          "answer": "Emisyonun başta 2027 civarında bitmesi planlanmıştı. 2022'de EIP-27 adlı soft fork, arzı artırmadan ödülleri 2045 civarına kadar yaydı. Sonrasında madenciler işlem ücretleri ve depolama kirası kazanır; yani sürekli enflasyon gerekmez."
         },
         "7": {
           "question": "ERG'yi nereden satın alabilir ve saklayabilirim?",
@@ -280,76 +257,57 @@
         },
         "8": {
           "question": "Ergo'nun gizlilik özelliklerini kullanmak yasal mı?",
-          "answer": "Ergo'nun gizlilik özellikleri isteğe bağlıdır ve iş gizliliği ve kişisel finansal gizlilik gibi meşru kullanım durumları için tasarlanmıştır. Her zaman yerel mevzuatınızı kontrol edin. Teknolojinin kendisi diğer gizlilik koruyan kripto paralara benzerdir ve kurumlar için uyumluluk araçları mevcuttur."
+          "answer": "Ergo'da gizlilik isteğe bağlıdır ve seçici ifşayı destekler. Yasal uyumluluk; yargı bölgesine, uygulamaya ve hizmet sağlayıcıya bağlıdır."
         }
       }
-    }
-  },
-  "holdersData": {
-    "mining-access": {
-      "title": "Madencilik Erişimi"
     },
-    "fair-launch": {
-      "title": "Adil Başlangıç"
+    "path": {
+      "eyebrow": "Özgürlük yolu",
+      "title": "İlk tıklamadan sonra da kontrol sizde kalsın.",
+      "text": "Kendi anahtarlarını tutmak, isteğe bağlı gizlilik ve bankasız, aracısız erişim isteyenler için pratik bir yol.",
+      "wallet": {
+        "label": "Cüzdan seçin",
+        "text": "Para taşımadan veya uygulama denemeden önce kendi anahtarlarınızı tutarak başlayın."
+      },
+      "privacy": {
+        "label": "Gizliliği öğrenin",
+        "text": "İsteğe bağlı gizlilik araçları, sınırları ve temel güvenlik."
+      },
+      "erg": {
+        "label": "ERG edinin",
+        "text": "ERG edinmenin ve ağı kullanmanın pratik yolları."
+      },
+      "compare": {
+        "label": "Modelleri karşılaştırın",
+        "text": "Adil başlangıç, PoW ve eUTXO’nun finansal özgürlük için neden önemli olduğu."
+      }
     },
-    "long-term-security": {
-      "title": "Uzun Vadeli Güvenlik"
+    "special": {
+      "title": "Ergo’yu özel kılan nedir?",
+      "text": "Ergo’yu diğer blok zincirlerden ayıran dört temel ilke"
     },
-    "sound-money": {
-      "title": "Sağlam Para",
-      "description": "97.7M maksimum arz. Enflasyon yok. VC'ler sizi çiğnemiyor. 2019'dan bu yana kanıtlanmış Proof-of-Work güvenliği."
+    "actions": {
+      "nautilus": "Nautilus Wallet’ı indir",
+      "hardware": "Donanım cüzdanı rehberi",
+      "rosen": "Rosen Bridge’i aç",
+      "defi": "DeFi ekosistemini keşfet",
+      "privacy": "Gizlilik eğitimi",
+      "mixer": "ErgoMixer rehberi",
+      "mining": "Madenciliğe başlama rehberi",
+      "node": "Düğüm çalıştır"
     },
-    "smart-contracts": {
-      "title": "Akıllı Sözleşmeler",
-      "description": "Gerçekten çalışan DeFi, DEX'ler, stablecoin'ler. Bitcoin düzeyinde güvenlikle programlanabilir para."
+    "related": {
+      "title": "Daha fazla bilgi",
+      "text": "Ergo’nun sağlam para ilkeleri ve token ekonomisi"
     },
-    "programmable-privacy": {
-      "title": "Programlanabilir Gizlilik",
-      "description": "İstediğinizi gizleyin. Gerekeni gösterin. Güvenilir kurulum veya arka kapı olmadan isteğe bağlı gizlilik."
+    "newsletter": {
+      "title": "Ergo haberlerini takip edin",
+      "text": "Ergo blok zinciriyle ilgili haberler, güncellemeler ve eğitim içerikleri e-posta kutunuzda"
     },
-    "fair-accessible": {
-      "title": "Adil ve Erişilebilir",
-      "description": "Sıfır ön madencilik. Sıfır VC tahsisi. Sıfır kurumsal kontrol. İlk günden itibaren %100 topluluk odaklı."
-    },
-    "store-value": {
-      "title": "Uzun Vadeli Değer Saklama",
-      "description": "Donanım destekli soğuk depolama cüzdanları"
-    },
-    "use-defi": {
-      "title": "DeFi Protokollerini Kullanma",
-      "description": "Ergo, Cardano ve diğer blok zincirleri için zincirler arası köprü"
-    },
-    "private-transactions": {
-      "title": "Gizli İşlem Gönderme",
-      "description": "Hassas transferler için isteğe bağlı gizlilik"
-    },
-    "support-network": {
-      "title": "Ağı Destekleme",
-      "description": "Madencilik, düğüm çalıştırma, topluluk katılımı"
-    },
-    "security-commodity": {
-      "question": "Ergo bir menkul kıymet mi yoksa emtia mı?",
-      "answer": "Ergo, 2019'da ön madencilik, ICO veya risk sermayesi finansmanı olmaksızın adil bir şekilde başlatıldı. Bitcoin gibi, bu"
-    },
-    "different-from-bitcoin": {
-      "question": "Ergo Bitcoin'den nasıl farklıdır?",
-      "answer": "Ergo, Bitcoin'in"
-    },
-    "who-controls": {
-      "question": "Ergo projesini kim kontrol eder?",
-      "answer": "Hiçbir tek varlık Ergo'yu kontrol etmez. O"
-    },
-    "mining-rewards-end": {
-      "question": "Madencilik ödülleri sona erdiğinde ne olur?",
-      "answer": "Ergo has an 8-year emission schedule ending around 2027. After that, miners are incentivized by transaction fees and a <a href=\\"
-    },
-    "buy-store": {
-      "question": "ERG'yi nereden satın alabilir ve saklayabilirim?",
-      "answer": "ERG is available on major exchanges like <a href=\\"
-    },
-    "privacy-legal": {
-      "question": "Ergo yasal mı?",
-      "answer": "Ergo"
+    "snapshot": {
+      "title": "Ağın durumu",
+      "note": "Elle doğrulandı, canlı veri değildir.",
+      "verified": "{date} tarihinde {source} ile doğrulandı."
     }
   }
 }

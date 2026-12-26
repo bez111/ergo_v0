@@ -11,30 +11,24 @@
       "hodlers": "持有者专区"
     },
     "seo": {
-      "title": "持有 ERG — 无预挖的健全货币 | Ergo",
+      "title": "持有 ERG — 无预挖的健全货币",
       "description": "为什么持有 ERG？固定总量（97.7M）、公平启动、无 VC 控制。PoW 安全性 + 智能合约 + 可选隐私。钱包、代币经济等。",
       "keywords": [
-        "hold ERG",
+        "持有 ERG",
         "Ergo",
-        "sound money",
+        "健全货币",
         "fair launch",
         "no pre-mine",
         "store of value",
         "financial sovereignty",
         "ERG tokenomics",
-        "financial sovereignty",
-        "ERG tokenomics"
+        "金融主权",
+        "ERG 代币经济学"
       ]
     },
     "metrics": {
       "networkHashrate": {
         "label": "网络哈希率"
-      },
-      "activeAddresses": {
-        "label": "活跃地址"
-      },
-      "defiTvl": {
-        "label": "DeFi TVL"
       },
       "ergSupply": {
         "label": "ERG 供应量",
@@ -42,9 +36,6 @@
       },
       "avgBlockTime": {
         "label": "平均出块时间"
-      },
-      "activeNodes": {
-        "label": "活跃节点"
       }
     },
     "heroComparisons": [
@@ -55,7 +46,7 @@
       },
       {
         "title": "公平启动",
-        "ergo": "0% 预挖。0% VC 分配。100% 公平分发。",
+        "ergo": "0% 预挖。0% 创投配额。4.43% 国库，已于最初 2.5 年拨付。",
         "others": "BTC：公平 / ETH：7000 万预挖"
       },
       {
@@ -89,7 +80,6 @@
     "comparison": {
       "title": "ERG 横向对比",
       "headers": {
-        "criterion": "对比项",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "monero": "Monero",
@@ -192,11 +182,8 @@
             "text": "无预挖"
           }
         }
-      ]
-    },
-    "liveMetrics": {
-      "title": "实时网络健康状况",
-      "subtitle": "链上实时数据（实时更新）"
+      ],
+      "note": "如果您喜欢 BTC 的安全性、ETH 的可编程性、XMR 的隐私：Ergo 把这些特性结合在一条公平启动的 PoW 链上。"
     },
     "useCasesSection": {
       "title": "我实际上能用 Ergo 做什么？",
@@ -241,7 +228,9 @@
       "interestedInMining": {
         "title": "对挖矿感兴趣？",
         "description": "用你的 GPU 为网络提供安全保障并赚取 ERG"
-      }
+      },
+      "text": "准备好开始了吗？选择您最感兴趣的内容",
+      "mining": "探索挖矿"
     },
     "faq": {
       "title": "持有者常见问题",
@@ -249,18 +238,6 @@
         "0": {
           "question": "ERG 与 Bitcoin 有何不同？",
           "answer": "ERG 在 Bitcoin 安全模型基础上扩展了智能合约、可选隐私和用于长期可持续性的存储租金机制。相同的 PoW 安全性，更多功能。"
-        },
-        "1": {
-          "question": "ERG 是好的长期投资吗？",
-          "answer": "ERG 具有强劲基本面：固定供应、公平启动、通过 DeFi 实现真实效用。请务必自行研究（DYOR），切勿投入超出承受能力的资金。"
-        },
-        "2": {
-          "question": "如何安全存储 ERG？",
-          "answer": "日常使用推荐 Nautilus 钱包，最高安全性推荐 Ledger 硬件钱包。切勿泄露你的助记词。"
-        },
-        "3": {
-          "question": "我能用 ERG 获得收益吗？",
-          "answer": "Yes, but verify current protocol status first. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, ErgoPad is not currently operating, and DeFi positions remain funds-at-risk software."
         },
         "4": {
           "question": "Ergo 属于证券还是商品？",
@@ -272,7 +249,7 @@
         },
         "6": {
           "question": "挖矿奖励结束后会发生什么？",
-          "answer": "Ergo 有一个约在 2027 年结束的 8 年释放计划。之后，矿工将通过交易手续费和回收遗失代币的存储租金机制获得激励。这在不产生通货膨胀的前提下创造了可持续的长期安全性。"
+          "answer": "最初预计发行在 2027 年左右结束。2022 年的软分叉 EIP-27 在不增加供应量的情况下，把奖励分散到 2045 年左右。之后矿工赚取交易手续费和存储租金，因此不需要永久通膨。"
         },
         "7": {
           "question": "在哪里可以购买和存储 ERG？",
@@ -280,76 +257,57 @@
         },
         "8": {
           "question": "使用 Ergo 的隐私功能合法吗？",
-          "answer": "Ergo 的隐私是可选的，并可支持选择性披露工作流。实际法律合规取决于司法辖区、具体实现，以及协议周边的服务提供者。"
+          "answer": "Ergo 的隐私是可选的，并支持选择性披露。实际的法律合规性取决于司法管辖区、实现方式以及相关服务提供商。"
         }
       }
-    }
-  },
-  "holdersData": {
-    "mining-access": {
-      "title": "挖矿门槛"
     },
-    "fair-launch": {
-      "title": "公平启动"
+    "path": {
+      "eyebrow": "通往自由的路径",
+      "title": "第一次点击之后，控制权仍在您手中。",
+      "text": "一条实用的路径，适合想自行保管密钥、可选择隐私，并且不靠银行或中介就能使用的人。",
+      "wallet": {
+        "label": "选择钱包",
+        "text": "在转移资金或试用应用程序之前，先从自行保管开始。"
+      },
+      "privacy": {
+        "label": "了解隐私",
+        "text": "认识可选的隐私工具、它们的取舍与基本安全知识。"
+      },
+      "erg": {
+        "label": "获取 ERG",
+        "text": "取得 ERG 并使用网络的实用方法。"
+      },
+      "compare": {
+        "label": "比较各种模式",
+        "text": "了解公平启动、PoW 与 eUTXO 为何对财务自由很重要。"
+      }
     },
-    "long-term-security": {
-      "title": "长期安全性"
+    "special": {
+      "title": "Ergo 有什么特别之处？",
+      "text": "让 Ergo 有别于其他区块链的四项原则"
     },
-    "sound-money": {
-      "title": "健全货币",
-      "description": "9770 万枚最大供应量。无通货膨胀。无 VC 抛售。自 2019 年起久经考验的工作量证明安全性。"
+    "actions": {
+      "nautilus": "下载 Nautilus Wallet",
+      "hardware": "硬件钱包指南",
+      "rosen": "打开 Rosen Bridge",
+      "defi": "探索 DeFi 生态系统",
+      "privacy": "隐私教程",
+      "mixer": "ErgoMixer 指南",
+      "mining": "挖矿入门指南",
+      "node": "运行节点"
     },
-    "smart-contracts": {
-      "title": "智能合约",
-      "description": "真正可用的 DeFi、DEX、稳定币。具备 Bitcoin 级安全性的可编程货币。"
+    "related": {
+      "title": "了解更多",
+      "text": "Ergo 的健全货币原则与代币经济"
     },
-    "programmable-privacy": {
-      "title": "可编程隐私",
-      "description": "隐藏你想隐藏的，展示你需要展示的。无需可信设置或后门的可选隐私保护。"
+    "newsletter": {
+      "title": "掌握 Ergo 最新消息",
+      "text": "Ergo 区块链的新闻、更新和学习内容，直接发送到您的邮箱"
     },
-    "fair-accessible": {
-      "title": "公平且普惠",
-      "description": "零预挖。零 VC 分配。零企业控制。自第一天起 100% 社区驱动。"
-    },
-    "store-value": {
-      "title": "长期价值储存",
-      "description": "支持硬件钱包的冷存储方案"
-    },
-    "use-defi": {
-      "title": "使用 DeFi 协议",
-      "description": "连接 Ergo、Cardano 及其他区块链的跨链桥"
-    },
-    "private-transactions": {
-      "title": "发送私密交易",
-      "description": "敏感转账的可选隐私保护"
-    },
-    "support-network": {
-      "title": "支持网络",
-      "description": "挖矿、运行节点、参与社区"
-    },
-    "security-commodity": {
-      "question": "Ergo 属于证券还是商品？",
-      "answer": "Ergo 于 2019 年公平启动，无预挖、无 ICO、无 VC 融资。与 Bitcoin 类似，它"
-    },
-    "different-from-bitcoin": {
-      "question": "Ergo 与 Bitcoin 有何不同？",
-      "answer": "Ergo 与 Bitcoin 共享"
-    },
-    "who-controls": {
-      "question": "谁控制 Ergo 项目？",
-      "answer": "没有任何单一实体控制 Ergo。它"
-    },
-    "mining-rewards-end": {
-      "question": "挖矿奖励结束后会发生什么？",
-      "answer": "Ergo 有一个约在 2027 年结束的 8 年释放计划。之后，矿工将通过交易手续费和回收遗失代币的 <a href=\\"
-    },
-    "buy-store": {
-      "question": "在哪里可以购买和存储 ERG？",
-      "answer": "ERG 可在 <a href=\\"
-    },
-    "privacy-legal": {
-      "question": "使用 Ergo 的隐私功能合法吗？",
-      "answer": "Ergo"
+    "snapshot": {
+      "title": "网络现状",
+      "note": "由人工核对，并非实时数据。",
+      "verified": "已于 {date} 根据 {source} 核对。"
     }
   }
 }

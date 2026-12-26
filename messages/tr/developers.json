@@ -52,7 +52,6 @@
           "AppKit",
           "sigma-rust"
         ],
-        "proficiencyLevel": "Başlangıç",
         "technicalAudience": "Geliştiriciler, Mühendisler, Teknik Kurucular",
         "about": [
           {
@@ -110,8 +109,8 @@
     },
     "hero": {
       "badge": "Geliştirici Merkezi",
-      "title": "Bozulmayan DeFi İnşa Edin",
-      "subtitle": "Bitcoin düzeyinde güvenlik akıllı sözleşmelerle buluşuyor. Yeniden giriş saldırısı yok. Gizli durum yok. Tahmin edilebilir maliyetler. Yerleşik gizlilik.",
+      "title": "Ajanlar için geliştirin. Özgürlük için geliştirin.",
+      "subtitle": "Makbuzlar, belirlenimci akıllı sözleşmeler, cüzdan politikası ve gas satın almadan başlangıç. Otonom işin mutabakatı için gereken araçlar.",
       "buttons": {
         "startLearning": "Öğrenmeye Başla",
         "browsePatterns": "Kalıplara Göz At",
@@ -124,7 +123,7 @@
       "items": [
         {
           "title": "eUTXO Modeli: Sürpriz Yok",
-          "description": "Yeniden giriş saldırısı yok. MEV sömürüsü yok. Gizli küresel durum yok. Yürütmeden önce sözleşmenizin tam olarak ne kadara mal olacağını bilin."
+          "description": "Yapısı gereği protokol düzeyinde yeniden giriş yok. Tasarımı gereği MEV'e dirençli. Gizli küresel durum yok. Sözleşmenizin maliyetini çalıştırmadan önce tam olarak bilirsiniz."
         },
         {
           "title": "Sigma Protokolleri: Doktora Olmadan Gizlilik",
@@ -136,7 +135,7 @@
         },
         {
           "title": "Adil Lansman: Kurumsal Saçmalık Yok",
-          "description": "Sıfır VC ön madenciliği. Sıfır vakıf vergisi. Topluluğun ağa gerçekten sahip olduğu bir zincir üzerinde inşa edin."
+          "description": "VC'ler için ön madencilik yok, sürekli bir vakıf kesintisi yok. Ağın gerçekten topluluğa ait olduğu bir zincirde geliştirin."
         }
       ]
     },
@@ -147,17 +146,14 @@
       "readFullDocs": "Fleet SDK belgelerinin tamamını okuyun",
       "steps": [
         {
-          "step": 1,
           "title": "Fleet SDK'yı Yükleyin",
           "description": "JavaScript/TypeScript projenize Fleet SDK ekleyin"
         },
         {
-          "step": 2,
           "title": "Ergo'ya Bağlanın",
           "description": "Ergo ağına bağlantıyı başlatın"
         },
         {
-          "step": 3,
           "title": "İşlem Oluşturun",
           "description": "İlk Ergo işleminizi oluşturun"
         }
@@ -212,7 +208,7 @@
         {
           "slug": "babel-fees",
           "title": "Babel ücretleri",
-          "description": "Herhangi bir token ile ücret ödeyin"
+          "description": "Desteklenen token’larla ücret"
         },
         {
           "slug": "subblocks",
@@ -240,8 +236,7 @@
         {
           "name": "Fleet SDK",
           "language": "TypeScript / JavaScript",
-          "description": "Web uygulamaları ve Node.js projeleri için en popüler SDK",
-          "recommended": true
+          "description": "Web uygulamaları ve Node.js projeleri için en popüler SDK"
         },
         {
           "name": "AppKit",
@@ -345,8 +340,6 @@
       "snapshotTitle": "Ağın anlık görüntüsü",
       "recorded": "Veri tarihi",
       "title": "Canlı Ağ",
-      "titleHighlight": "Sağlığı",
-      "subtitle": "Kararlı temel katman = güvenilir akıllı sözleşmeler",
       "metrics": {
         "hashrate": "Hash Gücü",
         "txDay": "İşlem/Gün",
@@ -390,7 +383,7 @@
         },
         {
           "question": "Geliştiriciler için Ergo'yu farklı kılan nedir?",
-          "answer": "Ergo şunları sunar: eUTXO modeli (yeniden giriş saldırısı yok, tahmin edilebilir maliyetler), Sigma Protokolleri (yerleşik gizlilik ilkelleri), NiPoPoWs (hafif istemciler) ve tahmin edilebilir ~0,01$ ücretler. Akıllı sözleşmeler tasarım gereği daha güvenlidir."
+          "answer": "Ergo şunları sunar: eUTXO modeli (yapısı gereği protokol düzeyinde yeniden giriş yok, öngörülebilir maliyet), Sigma Protokolleri (yerleşik gizlilik), NiPoPoWs (hafif istemciler) ve yaklaşık 0,01 $ öngörülebilir ücretler. Akıllı sözleşmeler tasarımı gereği daha güvenlidir."
         },
         {
           "question": "ErgoScript kod örneklerini nerede bulabilirim?",
@@ -437,14 +430,7 @@
   },
   "docs": {
     "title": "Belgeler",
-    "subtitle": "Teknik belgeler ve rehberler",
-    "description": "Geliştiriciler ve kullanıcılar için kapsamlı belgeler.",
-    "sections": {
-      "gettingStarted": "Başlarken",
-      "apiReference": "API Başvurusu",
-      "tutorials": "Öğreticiler",
-      "examples": "Örnekler"
-    }
+    "subtitle": "Teknik belgeler ve rehberler"
   },
   "docsMenu": {
     "introduction": {
@@ -463,252 +449,15 @@
     },
     "ecosystem": {
       "title": "Ekosistem",
-      "subtitle": "Ergo ekosistemini keşfedin",
-      "description": "Büyüyen Ergo ekosistemini keşfedin",
       "infrastructure": "Altyapı",
       "applications": "Uygulamalar",
       "financial": "Finansal",
       "nfts": "NFT'ler",
-      "seo": {
-        "title": "Ergo Ekosistemi — dApp'ler, cüzdanlar, araçlar, DeFi",
-        "description": "Ergo ekosistemini keşfedin: merkezi olmayan uygulamalar, cüzdanlar, gizlilik araçları, DeFi protokolleri, SDK'lar ve altyapı.",
-        "keywords": "Ergo ekosistemi, DeFi, NFT'ler, dApp'ler, blok zinciri projeleri",
-        "ogTitle": "Ergo Ekosistemi",
-        "ogDescription": "Ergo dApp'leri, cüzdanlar, altyapı ve araçlar dizini."
-      },
-      "filters": {
-        "all": "Tümü",
-        "defi": "DeFi",
-        "privacy": "Gizlilik",
-        "infrastructure": "Altyapı",
-        "nft": "NFT'ler",
-        "gaming": "Oyunlar",
-        "wallets": "Cüzdanlar",
-        "tools": "Araçlar",
-        "dao": "DAO'lar",
-        "oracles": "Oracle'lar",
-        "stable": "Stabil"
-      },
-      "search": {
-        "placeholder": "Projeleri ara...",
-        "resultsCount": "{count} proje"
-      },
-      "projects": {
-        "rosenBridge": {
-          "title": "Rosen Bridge",
-          "subtitle": "Ergo Ekosistemini Bağlamak",
-          "description": "Rosen Bridge ile Ergo ve Bitcoin, Ethereum, Cardano ve BSC gibi diğer önde gelen blok zincirleri arasında varlıkları sorunsuzca aktarın. Güvenli İzleyici ve Koruma sistemimiz zincirler arası likiditeyi ve yeni DeFi olanaklarını açar.",
-          "stats": {
-            "crossChain": {
-              "label": "Zincirler Arası",
-              "value": "BTC, ETH, ADA, BSC ve daha fazlası"
-            },
-            "secureBridge": {
-              "label": "Güvenli Köprü",
-              "value": "İzleyici ve Koruma Modeli"
-            },
-            "unlockLiquidity": {
-              "label": "Likiditeyi Aç",
-              "value": "Yeni Pazarlara Erişin"
-            }
-          },
-          "cta": "ROSEN BRIDGE'İ ZİYARET ET"
-        },
-        "ergoMixer": {
-          "title": "ErgoMixer",
-          "subtitle": "Emanetsiz Gizlilik Protokolü",
-          "description": "Sıfır bilgi kanıtları kullanarak ERG ve tokenlerinizi gizlice karıştırın. ErgoMixer, kripto alanındaki ilk etkileşimsiz, emanetsiz karıştırıcıdır.",
-          "stats": {
-            "mixedVolume": {
-              "label": "Karıştırılan Hacim",
-              "value": "10.000+ ERG"
-            },
-            "privacyScore": {
-              "label": "Gizlilik Puanı",
-              "value": "%99,9"
-            },
-            "transactions": {
-              "label": "İşlemler",
-              "value": "5.000+"
-            }
-          },
-          "cta": "ERGO'DA GİZLİLİK HAKKINDA DAHA FAZLA BİLGİ ALIN"
-        },
-        "sigmaUSD": {
-          "title": "SigmaUSD",
-          "subtitle": "Algoritmik Stablecoin Protokolü",
-          "description": "SigmaUSD, Ergo üzerinde inşa edilmiş kripto destekli algoritmik bir stablecoin protokolüdür. Geleneksel bankacılık sistemlerine veya merkezi rezervlere güvenmeden sabit değer oluşturmanın merkezi olmayan bir yolunu sağlar.",
-          "stats": {
-            "stabilityScore": {
-              "label": "Kararlılık Puanı",
-              "value": "%99,8"
-            },
-            "totalSupply": {
-              "label": "Toplam Arz",
-              "value": "2,5M$+"
-            },
-            "collateralRatio": {
-              "label": "Teminat Oranı",
-              "value": "%400-800"
-            }
-          },
-          "cta": "SIGMAUSD'Yİ KEŞFET"
-        },
-        "gaming": {
-          "title": "Ergo Oyun Ekosistemi",
-          "subtitle": "Blok Zinciri Oyun Platformu",
-          "description": "Gerçek varlık sahipliği, oyna-kazan mekaniği ve merkezi olmayan turnuvalarla oyunculuğun geleceğini deneyimleyin. Ergo'nun verimli ve güvenli blok zinciri altyapısıyla desteklenmektedir.",
-          "stats": {
-            "activeGames": {
-              "label": "Aktif Oyunlar",
-              "value": "12+"
-            },
-            "players": {
-              "label": "Oyuncular",
-              "value": "5.000+"
-            },
-            "rewardsPaid": {
-              "label": "Ödenen Ödüller",
-              "value": "50.000$+"
-            }
-          },
-          "cta": "ERGO'DA OYUNLARA BAŞLA"
-        }
-      },
       "privacy": "Gizlilik",
       "ai": "Yapay Zeka",
       "daos": "DAO'lar",
       "tooling": "Araçlar",
-      "standards": "Standartlar",
-      "projectPage": {
-        "breadcrumbs": {
-          "ecosystem": "Ekosistem"
-        },
-        "buttons": {
-          "visitProject": "Projeyi ziyaret et",
-          "github": "GitHub",
-          "twitter": "Twitter",
-          "docs": "Belgeler",
-          "community": "Topluluk",
-          "backToEcosystem": "Ekosisteme Dön"
-        },
-        "status": {
-          "operational": "Çalışıyor",
-          "testing": "Test Ediliyor",
-          "prototype": "Prototip",
-          "notOperating": "Çalışmıyor"
-        },
-        "sections": {
-          "keyFeatures": "Temel Özellikler",
-          "builtWith": "Ergo Teknolojisiyle İnşa Edildi",
-          "relatedArticles": "İlgili Makaleler",
-          "viewAll": "Tümünü görüntüle",
-          "faq": "Sık Sorulan Sorular",
-          "relatedProjects": "İlgili {category} Projeleri",
-          "minRead": "{time} dk okuma"
-        },
-        "cta": {
-          "title": "Daha Fazla dApp Keşfet",
-          "description": "DeFi, cüzdanlar, araçlar ve daha fazlasıyla tam Ergo ekosistemini keşfedin.",
-          "primaryButton": "Tüm Projeleri Görüntüle",
-          "secondaryButton": "İnşa Etmeye Başla"
-        }
-      },
-      "grants": {
-        "title": "Ergo Hibeler Programı",
-        "subtitle": "Blok Zinciri Projeleri için Finansman",
-        "description": "Ergo projeniz için finansman alın. Geliştiriciler, araştırmacılar ve topluluk inşacıları için hibeler. Ergo blok zinciri üzerinde DeFi, altyapı, araçlar ve uygulamalar oluşturun.",
-        "lastUpdated": "Son güncelleme",
-        "buttons": {
-          "applyNow": "Hemen Başvurun",
-          "viewProjects": "Projeleri Görüntüle"
-        },
-        "features": {
-          "title": "Ne Finanse Ediyoruz",
-          "subtitle": "Ergo ekosisteminde inovasyonu ve gelişimi destekleme",
-          "funding": {
-            "title": "Geliştirici Desteği",
-            "description": "Yenilikçi dApp'ler, araçlar ve altyapı projeleri için finansman"
-          },
-          "research": {
-            "title": "Araştırma Finansmanı",
-            "description": "Akademik araştırma ve protokol iyileştirmeleri için destek"
-          },
-          "community": {
-            "title": "Topluluk Projeleri",
-            "description": "Topluluk tarafından yürütülen girişimler ve eğitim içerikleri için hibeler"
-          },
-          "innovation": {
-            "title": "İnovasyon Hibeleri",
-            "description": "Çığır açıcı fikirler ve deneysel projeler için özel finansman"
-          }
-        },
-        "cta": {
-          "title": "Ergo'da İnşa Etmeye Hazır mısınız?",
-          "subtitle": "Proje teklifinizi hazırlamaya başlayın ve güncel kalmak için topluluğumuza katılın",
-          "buttons": {
-            "applyGrant": "Hibe Başvurusu Yap",
-            "joinCommunity": "Topluluğa Katıl"
-          }
-        },
-        "seo": {
-          "title": "Ergo Hibeler Programı | Blok Zinciri Projeleri için Finansman",
-          "description": "Ergo projeniz için finansman alın. Geliştiriciler, araştırmacılar ve topluluk inşacıları için hibeler. Ergo blok zinciri üzerinde DeFi, altyapı, araçlar ve uygulamalar oluşturun.",
-          "ogTitle": "Ergo Hibeleri - Blok Zinciri İnovasyonunuzu Finanse Edin",
-          "ogDescription": "Ergo üzerinde inşa etmek için hibelere başvurun. Geliştiriciler, araştırmacılar ve topluluk girişimleri için destek.",
-          "twitterTitle": "Ergo Hibeler Programı | Finansman Alın",
-          "twitterDescription": "Ergo üzerinde inşa eden geliştiriciler için finansman. Bugün hibeler için başvurun."
-        },
-        "whatToExpect": "Ne Beklenmeli",
-        "grantsFeatures": "Hibeler Programı Özellikleri",
-        "supportingInnovation": "Ergo ekosisteminde inovasyonu ve gelişimi destekleme"
-      },
-      "infographicPage": {
-        "breadcrumbs": {
-          "infographics": "İnfografikler"
-        },
-        "meta": {
-          "minRead": "{time} dk okuma"
-        },
-        "image": {
-          "clickToEnlarge": "Büyütmek için tıklayın",
-          "fullSize": "Tam Boyut"
-        },
-        "share": {
-          "title": "Bu infografiği paylaş",
-          "subtitle": "başkalarının Ergo'yu keşfetmesine yardım et",
-          "telegram": "Telegram",
-          "pinterest": "Pinterest",
-          "download": "İndir",
-          "copyLink": "Bağlantıyı kopyala",
-          "copied": "Kopyalandı!"
-        },
-        "sections": {
-          "about": "Bu İnfografik Hakkında",
-          "systemsCompared": "Karşılaştırılan Sistemler",
-          "keyPoints": "Temel Noktalar",
-          "howToRead": "Bu İnfografik Nasıl Okunur",
-          "relatedTopics": "İlgili Konular"
-        },
-        "cta": {
-          "title": "Daha Fazla Ergo İnfografiği Keşfet",
-          "description": "Ergo'nun PoW, eUTXO akıllı sözleşmeler, depolama kirası, gizlilik ve daha fazlasına yönelik görsel rehberleri keşfedin.",
-          "button": "Tüm İnfografiklere Göz At"
-        }
-      },
-      "map": {
-        "title": "Ergo Ekosistem Haritası",
-        "subtitle": "Etkileşimli DeFi ve dApp Dizini",
-        "description": "Eksiksiz Ergo ekosistemini görsel olarak keşfedin. DeFi protokolleri, NFT platformları, cüzdanlar, altyapı ve geliştirici araçlarının etkileşimli haritası. 50'den fazla aktif projeyi keşfedin.",
-        "seo": {
-          "title": "Ergo Ekosistem Haritası | Etkileşimli DeFi ve dApp Dizini",
-          "description": "Eksiksiz Ergo ekosistemini görsel olarak keşfedin. DeFi protokolleri, NFT platformları, cüzdanlar, altyapı ve geliştirici araçlarının etkileşimli haritası. 50'den fazla aktif projeyi keşfedin.",
-          "ogTitle": "Etkileşimli Ergo Ekosistem Haritası | 50'den Fazla Proje",
-          "ogDescription": "Tüm Ergo projelerinin görsel keşfi. DeFi, NFT'ler, cüzdanlar, altyapı haritalandı.",
-          "twitterTitle": "Ergo Ekosistem Haritası | Görsel Proje Gezgini",
-          "twitterDescription": "50'den fazla Ergo projesinin etkileşimli görselleştirmesi. DeFi, NFT'ler, altyapıyı keşfedin."
-        }
-      }
+      "standards": "Standartlar"
     },
     "developers": {
       "title": "Geliştiriciler",
@@ -732,289 +481,9 @@
       "hardware": "Donanım",
       "software": "Yazılım",
       "troubleshooting": "Sorun Giderme"
-    },
-    "features": {
-      "ergoscript": {
-        "title": "ErgoScript",
-        "description": "Programlanabilir para için güvenli, bildirimsel dil",
-        "details": {
-          "verification": {
-            "title": "Resmi Doğrulama",
-            "description": "Matematiksel olarak kanıtlanabilir sözleşme davranışı"
-          },
-          "privacy": {
-            "title": "Yerleşik Gizlilik",
-            "description": "Sıfır bilgi kanıtları ve gizli işlemler"
-          },
-          "safety": {
-            "title": "Tür Güvenliği",
-            "description": "Derleme zamanı garantileri çalışma zamanı hatalarını önler"
-          }
-        }
-      },
-      "autolykos": {
-        "title": "Autolykos",
-        "description": "ASIC'e dirençli Proof-of-Work algoritması",
-        "details": {
-          "efficiency": {
-            "title": "Enerji Verimli",
-            "description": "Geleneksel PoW algoritmalarından daha verimli"
-          },
-          "solo": {
-            "title": "Solo Madenciliğe Uygun",
-            "description": "Yalnızca havuzlar için değil, bireysel madenciler için tasarlandı"
-          },
-          "asic": {
-            "title": "ASIC Dirençli",
-            "description": "Bellek-yoğun algoritma ASIC hakimiyetini önler"
-          }
-        }
-      },
-      "eutxo": {
-        "title": "Genişletilmiş UTXO",
-        "description": "Bitcoin benzeri güvenlikle paralel akıllı sözleşmeler",
-        "details": {
-          "parallel": {
-            "title": "Paralel Yürütme",
-            "description": "Birden fazla sözleşme çakışma olmadan eş zamanlı olarak yürütülür"
-          },
-          "composability": {
-            "title": "Birleştirilebilirlik",
-            "description": "Sözleşmeler Lego blokları gibi birleştirilebilir"
-          },
-          "security": {
-            "title": "Güvenlik",
-            "description": "Yeniden giriş saldırılarını ve küresel durum sorunlarını ortadan kaldırır"
-          }
-        }
-      },
-      "storageRent": {
-        "title": "Depolama Kirası",
-        "description": "Sürdürülebilir blok zinciri ekonomisi",
-        "details": {
-          "sustainable": {
-            "title": "Sürdürülebilir Büyüme",
-            "description": "Sınırsız blok zinciri büyümesini önler"
-          },
-          "rewards": {
-            "title": "Kalıcı Ödüller",
-            "description": "Madenciler emisyon sona erdikten sonra bile ücret kazanır"
-          },
-          "prevention": {
-            "title": "Şişkinlik Önleme",
-            "description": "Terk edilmiş fonların otomatik temizlenmesi"
-          }
-        }
-      },
-      "sigmaProtocols": {
-        "title": "Sigma Protokolleri",
-        "description": "Gelişmiş kriptografik ilkeller",
-        "details": {
-          "optionalPrivacy": {
-            "title": "İsteğe Bağlı Gizlilik",
-            "description": "Şeffaf ve gizli işlemler arasında seçim yapın"
-          },
-          "advancedSecurity": {
-            "title": "Gelişmiş Güvenlik",
-            "description": "Sıfır bilgi kanıtları ve eşik imzaları"
-          },
-          "developerFriendly": {
-            "title": "Geliştirici Dostu",
-            "description": "dApp'ler için yerleşik kriptografik araçlar"
-          }
-        }
-      },
-      "nipopows": {
-        "title": "NIPoPoWs",
-        "description": "Proof-of-Work'ün Etkileşimsiz Kanıtları",
-        "details": {
-          "instantMobileSync": {
-            "title": "Anında Mobil Senkronizasyon",
-            "description": "Hafif istemciler saatler değil saniyeler içinde senkronize olur"
-          },
-          "trustlessBridges": {
-            "title": "Güvensiz Köprüler",
-            "description": "Güvenilir üçüncü taraflar olmadan zincirler arası köprüler"
-          },
-          "cryptographicSecurity": {
-            "title": "Kriptografik Güvenlik",
-            "description": "Matematiksel olarak kanıtlanmış güvenlik garantileri"
-          }
-        }
-      },
-      "subblocks": {
-        "title": "Alt Bloklar",
-        "description": "L1 güvenliğiyle saniyenin altında onaylar",
-        "details": {
-          "subSecondConfirmations": {
-            "title": "Saniyenin Altında Onaylar",
-            "description": "Ödemeler milisaniyeler içinde onaylanır"
-          },
-          "layer1Security": {
-            "title": "Katman 1 Güvenliği",
-            "description": "Ana blok zinciriyle aynı güvenlik"
-          },
-          "seamlessIntegration": {
-            "title": "Sorunsuz Entegrasyon",
-            "description": "Mevcut Ergo altyapısıyla çalışır"
-          }
-        }
-      },
-      "nativeTokens": {
-        "title": "Yerel Tokenler",
-        "description": "Birinci sınıf dijital varlıklar",
-        "details": {
-          "oneClickCreation": {
-            "title": "Tek Tıkla Oluşturma",
-            "description": "Tek bir işlemde token ihraç edin"
-          },
-          "defiReady": {
-            "title": "DeFi Hazır",
-            "description": "Tüm DeFi protokolleriyle yerel uyumluluk"
-          },
-          "trueNativeAssets": {
-            "title": "Gerçek Yerel Varlıklar",
-            "description": "Sözleşme tabanlı değil, protokol düzeyinde güvenlik"
-          }
-        }
-      },
-      "oraclePools": {
-        "title": "Oracle Pools",
-        "description": "Merkezi olmayan veri beslemeleri",
-        "details": {
-          "reliablePriceFeeds": {
-            "title": "Güvenilir Fiyat Beslemeleri",
-            "description": "Doğru, kurcalanamaz fiyat verileri"
-          },
-          "universalCompatibility": {
-            "title": "Evrensel Uyumluluk",
-            "description": "Herhangi bir akıllı sözleşmeyle çalışır"
-          },
-          "fullyDecentralized": {
-            "title": "Tamamen Merkezi Olmayan",
-            "description": "Tek hata veya kontrol noktası yok"
-          }
-        }
-      },
-      "velvetForks": {
-        "title": "Kadife Çatallar",
-        "description": "Sorunsuz protokol yükseltmeleri",
-        "details": {
-          "backwardCompatible": {
-            "title": "Geriye Dönük Uyumluluk",
-            "description": "Mevcut sözleşmeler çalışmaya devam eder"
-          },
-          "futureProof": {
-            "title": "Geleceğe Hazır",
-            "description": "Yeni özelliklerin kademeli benimsenmesini sağlar"
-          },
-          "gradualAdoption": {
-            "title": "Kademeli Benimseme",
-            "description": "Değişiklikler anında değil zaman içinde etkinleşir"
-          }
-        }
-      },
-      "adaptiveEmission": {
-        "title": "Uyarlamalı Emisyon",
-        "description": "Esnek para politikası",
-        "details": {
-          "parameterTuning": {
-            "title": "Parametre Ayarı",
-            "description": "Topluluk emisyon parametrelerini ayarlayabilir"
-          },
-          "economicFlexibility": {
-            "title": "Ekonomik Esneklik",
-            "description": "Değişen ekonomik koşullara yanıt verin"
-          },
-          "communityInput": {
-            "title": "Topluluk Katkısı",
-            "description": "Para politikasının demokratik yönetişimi"
-          }
-        }
-      }
-    },
-    "map": {
-      "title": "Teknoloji Mimarisi Haritası",
-      "subtitle": "Ergo teknolojilerinin birlikte nasıl çalıştığının etkileşimli görselleştirmesi",
-      "seo": {
-        "title": "Ergo Teknoloji Haritası | Etkileşimli Blok Zinciri Mimarisi Görselleştirmesi",
-        "description": "Ergo'nun teknoloji ekosistemini etkileşimli bir harita aracılığıyla keşfedin. ErgoScript, Autolykos, eUTXO, Sigma Protokolleri ve diğer bileşenlerin güçlü bir blok zinciri platformu oluşturmak için nasıl bağlandığını görün.",
-        "keywords": "ergo teknoloji haritası, blok zinciri mimarisi, etkileşimli görselleştirme, ergoscript bağlantıları, teknoloji ekosistemi, blok zinciri bileşenleri",
-        "ogTitle": "Ergo Teknoloji Haritası - Etkileşimli Mimari Genel Bakış",
-        "ogDescription": "Ergo'nun gelişmiş teknolojilerinin kapsamlı teknoloji haritamızda nasıl bağlandığını ve etkileşime girdiğini görselleştirin.",
-        "ogAlt": "Ergo Teknoloji Mimarisi Haritası",
-        "twitterTitle": "Ergo Teknoloji Haritasını Keşfedin",
-        "twitterDescription": "Ergo'nun blok zinciri mimarisi ve bileşen bağlantılarının etkileşimli görselleştirmesi."
-      },
-      "categories": {
-        "all": "Tüm Teknolojiler",
-        "core": "Temel Teknolojiler",
-        "consensus": "Konsensüs",
-        "features": "Özellikler",
-        "infrastructure": "Altyapı"
-      },
-      "legend": {
-        "title": "Gösterge",
-        "core": "Temel Teknolojiler",
-        "consensus": "Konsensüs Mekanizması",
-        "features": "Gelişmiş Özellikler",
-        "infrastructure": "Altyapı Katmanı",
-        "directConnection": "Doğrudan Entegrasyon",
-        "relation": "İlgili Teknoloji"
-      },
-      "details": {
-        "keyFeatures": "Temel Özellikler",
-        "connections": "Bağlı Teknolojiler",
-        "learnMore": "Daha Fazla Bilgi",
-        "close": "Kapat"
-      }
     }
   },
   "docsResources": {},
-  "playground": {
-    "title": "Canlı Deneme Alanı",
-    "interactive": "Etkileşimli",
-    "reset": "Sıfırla",
-    "component": "Bileşen",
-    "codeEditor": "Kod Düzenleyici",
-    "livePreview": "Canlı Önizleme",
-    "properties": {
-      "variant": "Varyant",
-      "size": "Boyut",
-      "disabled": "Devre Dışı",
-      "loading": "Yükleniyor",
-      "hoverable": "Üzerine Gelebilir",
-      "bordered": "Kenarlıklı"
-    },
-    "templates": {
-      "primaryButton": "Birincil Düğme",
-      "featureCard": "Özellik Kartı",
-      "statusBadge": "Durum Rozeti"
-    },
-    "editCode": "Canlı önizlemeyi görmek için kodu düzenleyin",
-    "errorRendering": "Bileşen oluşturma hatası",
-    "codeEmpty": "Kod boş olamaz",
-    "enable": "Etkinleştir",
-    "poweredBy": "Ergo UI Kit tarafından desteklenmektedir",
-    "components": {
-      "button": "Düğme",
-      "card": "Kart",
-      "badge": "Rozet",
-      "grid": "Izgara"
-    },
-    "variants": {
-      "default": "Varsayılan",
-      "outline": "Çerçeveli",
-      "ghost": "Hayalet",
-      "destructive": "Yıkıcı"
-    },
-    "sizes": {
-      "sm": "Küçük",
-      "default": "Varsayılan",
-      "lg": "Büyük",
-      "icon": "Simge"
-    }
-  },
   "resources": {
     "ergoscript": {
       "title": "ErgoScript Öğretici Serisi",
@@ -1034,8 +503,5 @@
       "difficulty": "İleri",
       "duration": "Değişken"
     }
-  },
-  "sections": {
-    "learningResources": "Öğrenme Kaynakları"
   }
 }

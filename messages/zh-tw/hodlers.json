@@ -11,7 +11,7 @@
       "hodlers": "面向持幣者"
     },
     "seo": {
-      "title": "持有 ERG — 無預挖的健全貨幣 | Ergo",
+      "title": "持有 ERG — 無預挖的健全貨幣",
       "description": "為何持有 ERG？固定供應（9770萬），公平發行，無創投控制。Bitcoin 安全性 + 智能合約 + 可選隱私。錢包、代幣經濟學等。",
       "keywords": [
         "持有 ERG",
@@ -30,21 +30,12 @@
       "networkHashrate": {
         "label": "網路算力"
       },
-      "activeAddresses": {
-        "label": "活躍地址"
-      },
-      "defiTvl": {
-        "label": "DeFi TVL"
-      },
       "ergSupply": {
         "label": "ERG 供應量",
         "trend": "剩餘 {remaining}M"
       },
       "avgBlockTime": {
         "label": "平均出塊時間"
-      },
-      "activeNodes": {
-        "label": "活躍節點"
       }
     },
     "heroComparisons": [
@@ -55,7 +46,7 @@
       },
       {
         "title": "公平發行",
-        "ergo": "0% 預挖。0% 創投分配。100% 公平分配。",
+        "ergo": "0% 預挖。0% 創投配額。4.43% 國庫，已於最初 2.5 年撥付。",
         "others": "BTC：公平 / ETH：7000萬預挖"
       },
       {
@@ -89,7 +80,6 @@
     "comparison": {
       "title": "ERG 如何比較",
       "headers": {
-        "criterion": "標準",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "monero": "Monero",
@@ -192,11 +182,8 @@
             "text": "無預挖"
           }
         }
-      ]
-    },
-    "liveMetrics": {
-      "title": "即時網路健康狀況",
-      "subtitle": "即時鏈上資料（即時更新）"
+      ],
+      "note": "如果您喜歡 BTC 的安全性、ETH 的可程式性、XMR 的隱私：Ergo 把這些特性結合在一條公平啟動的 PoW 鏈上。"
     },
     "useCasesSection": {
       "title": "我實際上可以用 Ergo 做什麼？",
@@ -241,7 +228,9 @@
       "interestedInMining": {
         "title": "對挖礦感興趣？",
         "description": "用您的 GPU 保護網路，賺取 ERG"
-      }
+      },
+      "text": "準備好開始了嗎？選擇您最感興趣的項目",
+      "mining": "探索挖礦"
     },
     "faq": {
       "title": "持幣者常見問題",
@@ -249,18 +238,6 @@
         "0": {
           "question": "ERG 與 Bitcoin 有何不同？",
           "answer": "ERG 在 Bitcoin 的安全模型基礎上增加了智能合約、可選隱私和儲存租金，以實現長期可持續性。相同的 PoW 安全性，更多功能。"
-        },
-        "1": {
-          "question": "ERG 是好的長期投資嗎？",
-          "answer": "ERG 擁有強健的基本面：固定供應、公平發行、通過 DeFi 實現真實效用。請始終做自己的研究（DYOR），絕不投入超過您能承受損失的資金。"
-        },
-        "2": {
-          "question": "如何安全儲存 ERG？",
-          "answer": "使用 Nautilus 錢包方便存取，或使用 Ledger 硬體錢包實現最高安全性。絕不要分享您的助記詞。"
-        },
-        "3": {
-          "question": "我可以用我的 ERG 賺取收益嗎？",
-          "answer": "Yes, but verify current protocol status first. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, ErgoPad is not currently operating, and DeFi positions remain funds-at-risk software."
         },
         "4": {
           "question": "Ergo 是證券還是商品？",
@@ -272,7 +249,7 @@
         },
         "6": {
           "question": "挖礦獎勵結束後會發生什麼？",
-          "answer": "Ergo 有一個大約在 2027 年結束的 8 年發行時間表。之後，礦工通過交易費用和回收遺失幣的儲存租金機制獲得激勵。這在不通貨膨脹的情況下創造了可持續的長期安全性。"
+          "answer": "最初預計發行在 2027 年左右結束。2022 年的軟分叉 EIP-27 在不增加供應量的情況下，把獎勵分散到 2045 年左右。之後礦工賺取交易手續費和儲存租金，因此不需要永久通膨。"
         },
         "7": {
           "question": "在哪裡可以購買和儲存 ERG？",
@@ -280,76 +257,57 @@
         },
         "8": {
           "question": "Ergo 的隱私功能合法使用嗎？",
-          "answer": "Ergo 的隱私功能是可選的，專為合法使用場景設計，例如商業保密和個人金融隱私。請始終查看您當地的法規。該技術本身與其他保護隱私的加密貨幣類似，並且機構可以使用合規工具。"
+          "answer": "Ergo 的隱私是可選的，並支援選擇性揭露。實際的法律合規性取決於司法管轄區、實作方式和相關服務提供者。"
         }
       }
-    }
-  },
-  "holdersData": {
-    "mining-access": {
-      "title": "挖礦存取"
     },
-    "fair-launch": {
-      "title": "公平發行"
+    "path": {
+      "eyebrow": "通往自由的路徑",
+      "title": "第一次點擊之後，控制權仍在您手中。",
+      "text": "一條實用的路徑，適合想自行保管金鑰、可選擇隱私，並且不靠銀行或中間人就能使用的人。",
+      "wallet": {
+        "label": "選擇錢包",
+        "text": "在轉移資金或試用應用程式之前，先從自行保管開始。"
+      },
+      "privacy": {
+        "label": "了解隱私",
+        "text": "認識可選用的隱私工具、它們的取捨與基本安全知識。"
+      },
+      "erg": {
+        "label": "獲取 ERG",
+        "text": "取得 ERG 並使用網路的實用方法。"
+      },
+      "compare": {
+        "label": "比較各種模式",
+        "text": "了解公平啟動、PoW 與 eUTXO 為何對財務自由很重要。"
+      }
     },
-    "long-term-security": {
-      "title": "長期安全性"
+    "special": {
+      "title": "Ergo 有什麼特別之處？",
+      "text": "讓 Ergo 有別於其他區塊鏈的四項原則"
     },
-    "sound-money": {
-      "title": "健全貨幣",
-      "description": "最大供應量 9770 萬。無通貨膨脹。沒有創投拋售。自 2019 年以來經過驗證的工作量證明安全性。"
+    "actions": {
+      "nautilus": "下載 Nautilus Wallet",
+      "hardware": "硬體錢包指南",
+      "rosen": "開啟 Rosen Bridge",
+      "defi": "探索 DeFi 生態系統",
+      "privacy": "隱私教學",
+      "mixer": "ErgoMixer 指南",
+      "mining": "挖礦入門指南",
+      "node": "運行節點"
     },
-    "smart-contracts": {
-      "title": "智能合約",
-      "description": "真正有效的 DeFi、DEX、穩定幣。具有 Bitcoin 級別安全性的可程式化貨幣。"
+    "related": {
+      "title": "了解更多",
+      "text": "Ergo 的健全貨幣原則與代幣經濟"
     },
-    "programmable-privacy": {
-      "title": "可程式化隱私",
-      "description": "隱藏您想要隱藏的。顯示您需要顯示的。無需信任設置或後門的可選隱私。"
+    "newsletter": {
+      "title": "掌握 Ergo 最新消息",
+      "text": "Ergo 區塊鏈的新聞、更新與學習內容，直接寄到您的信箱"
     },
-    "fair-accessible": {
-      "title": "公平且易於存取",
-      "description": "零預挖。零創投分配。零企業控制。自第一天起 100% 由社群驅動。"
-    },
-    "store-value": {
-      "title": "長期儲存價值",
-      "description": "支援硬體的冷儲存錢包"
-    },
-    "use-defi": {
-      "title": "使用 DeFi 協議",
-      "description": "Ergo、Cardano 和其他區塊鏈的跨鏈橋"
-    },
-    "private-transactions": {
-      "title": "發送私密交易",
-      "description": "敏感轉帳的可選隱私"
-    },
-    "support-network": {
-      "title": "支持網路",
-      "description": "挖礦、運行節點、社群參與"
-    },
-    "security-commodity": {
-      "question": "Ergo 是證券還是商品？",
-      "answer": "Ergo 於 2019 年公平發行，沒有預挖、ICO 和創投資金。與 Bitcoin 一樣，它是一個去中心化的社群驅動項目。"
-    },
-    "different-from-bitcoin": {
-      "question": "ERG 與 Bitcoin 有何不同？",
-      "answer": "Ergo 共享 Bitcoin 的安全模型，並增加了智能合約、可選隱私和儲存租金以實現長期可持續性。"
-    },
-    "who-controls": {
-      "question": "誰控制 Ergo 項目？",
-      "answer": "沒有任何單一實體控制 Ergo。它由 Ergo 基金會、核心開發者和社群貢獻者維護。"
-    },
-    "mining-rewards-end": {
-      "question": "挖礦獎勵結束後會發生什麼？",
-      "answer": "Ergo 有一個大約在 2027 年結束的 8 年發行時間表。之後，礦工通過交易費用和儲存租金機制獲得激勵。"
-    },
-    "buy-store": {
-      "question": "在哪裡可以購買和儲存 ERG？",
-      "answer": "ERG 可在 KuCoin、Gate.io 和 CoinEx 等主要交易所購買。對於儲存，請使用 Nautilus Wallet 或硬體錢包。"
-    },
-    "privacy-legal": {
-      "question": "Ergo 的隱私功能合法嗎？",
-      "answer": "Ergo 的隱私功能是可選的，專為合法使用場景設計。請始終查看您當地的法規。"
+    "snapshot": {
+      "title": "網路現況",
+      "note": "由人工查核，並非即時資料。",
+      "verified": "已於 {date} 依據 {source} 查核。"
     }
   }
 }

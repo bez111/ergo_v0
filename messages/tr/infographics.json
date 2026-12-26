@@ -1,40 +1,9 @@
 {
-  "infographicDetail": {
-    "seo": {
-      "titleSuffix": "Ergo İnfografikleri",
-      "notFound": {
-        "title": "İnfografik Bulunamadı",
-        "description": "İstenen infografik bulunamadı."
-      }
-    },
-    "backToInfographics": "İnfografiklere Geri Dön",
-    "published": "Yayımlandı",
-    "minRead": "dk okuma",
-    "tags": "Etiketler",
-    "exploreMore": {
-      "title": "Daha Fazla Ergo İnfografiği Keşfedin",
-      "description": "Ergo'nun PoW'u, eUTXO akıllı sözleşmeleri, depolama kirası, gizlilik ve daha fazlası için görsel kılavuzları keşfedin.",
-      "button": "Tüm İnfografiklere Gözat"
-    }
-  },
   "infographicsPage": {
     "seo": {
       "title": "Ergo Blockchain İnfografikleri — PoW, DeFi, Depolama Kirası ve Gizlilik için Görsel Kılavuzlar",
       "description": "Ergo'nun görsel açıklayıcılarını keşfedin: PoW konsensüsü, eUTXO akıllı sözleşmeleri, depolama kirası, Sigma gizliliği, NiPoPoWs ve daha fazlası. Kaydedin, paylaşın ve atıfla yeniden kullanın.",
       "keywords": "Ergo infografikleri, blok zinciri görsel kılavuzları, Ergo PoW açıklaması, eUTXO diyagramları, depolama kirası görselleştirme, Sigma protokolleri infografik, NiPoPoWs açıklaması, Ergo vs VC zincirleri, Autolykos madenciliği, ErgoScript öğreticisi, oracle havuzları diyagramı, blok zinciri eğitimi, görsel öğrenme, Ergo ekosistemi"
-    },
-    "schema": {
-      "collection": {
-        "name": "Ergo Blockchain İnfografikleri",
-        "description": "Ergo'nun PoW'u, eUTXO akıllı sözleşmeleri, depolama kirası, gizlilik ve küresel uzlaşma için görsel kılavuzlar. ergoblockchain.org'a atıfla kaydedin, paylaşın ve yeniden kullanın."
-      },
-      "breadcrumbs": {
-        "infographics": "İnfografikler"
-      },
-      "itemList": {
-        "name": "Ergo Blockchain İnfografikleri Koleksiyonu",
-        "description": "Ergo'nun PoW'u, eUTXO akıllı sözleşmeleri, depolama kirası, gizlilik ve küresel uzlaşma için görsel kılavuzlar."
-      }
     },
     "breadcrumbs": {
       "infographics": "İnfografikler"
@@ -49,7 +18,6 @@
     },
     "filters": {
       "searchPlaceholder": "İnfografiklerde ara (örn. 'depolama kirası', 'NiPoPoWs', 'VC zincirleri')",
-      "filters": "Filtreler",
       "sortNewest": "En Yeni",
       "sortPopular": "En Popüler",
       "sortAZ": "A-Z"
@@ -65,7 +33,6 @@
       "next": "Sonraki"
     },
     "card": {
-      "new": "Yeni",
       "visualGuide": "Görsel kılavuz"
     },
     "shareMenu": {
@@ -76,15 +43,13 @@
       "shareOn": "Paylaş:",
       "copyLink": "Bağlantıyı kopyala",
       "linkCopied": "Bağlantı kopyalandı",
-      "linkCopiedToast": "Ergo'yu yaydığınız için teşekkürler.",
       "downloadTitle": "İndir",
       "downloadDescription": "Bu infografiği sosyal medya, bloglar ve sunumlarda yeniden kullanmak için en iyi formatı seçin.",
       "pngStandard": "PNG - Standart (1920x1080)",
       "pngStandardDesc": "Masaüstü ve sosyal akışlar için yatay PNG",
       "embedCode": "Gömme kodu (HTML)",
       "embedCodeDesc": "Bu infografiği gömmek için HTML kod parçacığını kopyalayın",
-      "embedCopied": "Gömme kodu panonuza kopyalandı.",
-      "close": "Kapat"
+      "embedCopied": "Gömme kodu panonuza kopyalandı."
     },
     "howToUse": {
       "title": "Bu infografikleri nasıl kullanabilirsiniz",
@@ -109,7 +74,7 @@
         "title": "Sık Sorulan Sorular",
         "items": [
           {
-            "href": "/questions/what-is-ergo",
+            "href": "/questions/what-is-ergo-blockchain",
             "text": "Ergo blok zinciri nedir?"
           },
           {

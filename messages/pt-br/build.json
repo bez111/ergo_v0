@@ -4,10 +4,10 @@
       "tag": "Arquitetura Técnica",
       "titleStart": "Stack de Pagamento de Agentes: ",
       "titleHighlight": "Arquitetura de Referência",
-      "description": "Quatro primitivas on-chain. Três fluxos combináveis. Tudo que você precisa para construir pagamentos agente-a-agente no Ergo — de uma única chamada API até uma moeda comunitária completa.",
+      "description": "Arquitetura de referência para quem constrói em testnet: acordos Accord, comprovantes de verificação e de liquidação, política da carteira e crédito programável no estilo Note/Reserve. Use como mapa de design, não como projeto pronto para a mainnet.",
       "ctaChainCash": "Repositório ChainCash",
       "ctaCodeExamples": "Exemplos de código",
-      "ctaLiveDemos": "Demos ao vivo"
+      "ctaLiveDemos": "Demos em testnet"
     },
     "breadcrumbs": {
       "agentEconomy": "Economia de Agentes",
@@ -35,7 +35,7 @@
           "Instrumento ao portador — sem identidade necessária",
           "Transferível ponto a ponto",
           "Resgatável contra contrato de Reserve",
-          "Denominação em qualquer token"
+          "Denominação em ativos aceitos"
         ]
       },
       "tracker": {
@@ -64,7 +64,7 @@
     "flows": {
       "sectionLabel": "Fluxos de Exemplo",
       "heading": "Três fluxos combináveis",
-      "seeLiveDemo": "Ver demo ao vivo",
+      "seeLiveDemo": "Ver a demo em testnet",
       "apiCall": {
         "title": "Fluxo A: Agente compra chamada API",
         "description": "Uma chamada. Uma prova. Sem conta persistente.",
@@ -88,24 +88,24 @@
         ]
       },
       "credit": {
-        "title": "Fluxo B: Agente paga a crédito",
-        "description": "Reserve implantada. Notes emitidos. Tracker monitora.",
+        "title": "Fluxo B: Agente concede crédito a um subagente",
+        "description": "Reserva implantada. Notes com limite emitidas. O tracker monitora.",
         "steps": [
           {
             "label": "Implantar Reserve",
             "detail": "Bloquear ERG no contrato Reserve com limite de crédito"
           },
           {
-            "label": "Emitir Notes",
-            "detail": "Criar Notes contra Reserve até o limite de crédito"
+            "label": "Emitir Notes com limite",
+            "detail": "Criar Notes resgatáveis contra a Reserve até o limite de crédito"
           },
           {
-            "label": "Agente gasta Notes",
-            "detail": "Notes transferidos para provedores, Tracker atualizado"
+            "label": "O subagente gasta as Notes",
+            "detail": "As Notes só são transferidas aos fornecedores dentro da política"
           },
           {
-            "label": "Auto-liquidação",
-            "detail": "Ao atingir o limite, Reserve liquida Notes pendentes"
+            "label": "Liquidação verificada",
+            "detail": "A Reserve liquida as Notes pendentes somente sob regras de resgate explícitas"
           }
         ]
       },
@@ -138,10 +138,10 @@
       "recommended": "recomendado",
       "docs": "Documentação",
       "fleetSdk": {
-        "desc": "Construa transações no seu navegador ou Node.js. Melhor ponto de partida para pagamentos de agentes."
+        "desc": "Crie transações no navegador ou no Node.js. O melhor ponto de partida para liquidar trabalho autônomo."
       },
       "sigmaRust": {
-        "desc": "Assinatura e serialização de alto desempenho. Ideal para infraestrutura de agentes em produção."
+        "desc": "Assinatura e serialização de alto desempenho para integrações avançadas. Use custódia auditada e controles de política antes de lidar com fundos reais."
       },
       "appKit": {
         "desc": "SDK completo para serviços backend, bots e agentes do lado do servidor."
@@ -151,10 +151,10 @@
       }
     },
     "status": {
-      "sectionLabel": "Estado atual",
+      "sectionLabel": "Status",
       "heading": "Status do stack",
-      "description": "Cinco camadas estão ativas. Duas são problemas abertos. Junte-se à conversa no GitHub — estes são os problemas não resolvidos mais interessantes em dinheiro de agentes.",
-      "legendLive": "Ativo no mainnet / testnet",
+      "description": "A mainnet da Ergo fornece a camada base de liquidação. Accord, ChainCash/Basis e os fluxos de referência Note/Reserve/Tracker passam primeiro pela testnet, a menos que uma implementação específica seja auditada e marcada explicitamente como pronta para produção.",
+      "legendLive": "Ferramentas básicas disponíveis",
       "legendSoon": "Em breve",
       "legendOpen": "Problema de pesquisa aberto",
       "live": "ativo",
@@ -164,7 +164,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "Servidor ChainCash (Note + Reserve)",
+      "chainCash": "Protótipo ChainCash (Notes e reservas)",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "Repositório agent-economy-starter",
       "identityLayer": "Camada de identidade de agentes"
@@ -180,12 +180,12 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "Pague taxas em qualquer token — essencial para agentes"
+        "desc": "Taxas em tokens aceitos quando existe uma box Babel ou um caminho de conversão: essencial para os agentes"
       }
     },
     "cta": {
       "title": "Construindo agentes? Fale conosco.",
-      "description": "Agende uma sessão de design, obtenha revisão de código ou junte-se à lista de construtores. Responderemos em até 24 horas."
+      "description": "Agende uma sessão de design, peça uma revisão de código ou entre na lista de desenvolvedores. Responderemos com um próximo passo concreto."
     }
   },
   "quickstartPage": {
@@ -220,8 +220,8 @@
     "nextCard1Title": "Arquitetura de Pagamentos de Agentes",
     "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — a referência técnica completa",
     "nextCard2Title": "Playbook de 7 Passos",
-    "nextCard2Desc": "Da configuração do ambiente ao deployment no mainnet — um guia completo para construtores",
-    "nextCard3Title": "Demos ao Vivo",
+    "nextCard2Desc": "Da configuração do ambiente às demos em testnet e ao planejamento de um lançamento com auditoria",
+    "nextCard3Title": "Demos em testnet",
     "nextCard3Desc": "Veja fluxos de pagamento de agentes funcionando no Ergo testnet, código aberto",
     "nextCard4Title": "GitHub: Accord Protocol",
     "nextCard4Desc": "Exemplos código aberto: pagamento básico, Note IOU, Acceptance Predicate",

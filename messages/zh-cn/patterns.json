@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "ErgoScript 模式 — Ergo 智能合约模板 | ergo.org",
-      "description": "18 个经过实战验证的 ErgoScript 智能合约模式。代币机制、时间锁、多签、DeFi 原语、预言机集成。复制、调整、部署。"
+      "title": "ErgoScript 模式 — Ergo 智能合约模板",
+      "description": "18 种带成熟度标记的 ErgoScript 智能合约模式：代币机制、时间锁、多重签名、DeFi 组件、预言机集成。复制、调整，并在部署到主网前确认状态。",
+      "keywords": "ErgoScript 模式, Ergo 智能合约, ErgoScript 示例, eUTXO 模式, Ergo 开发者, 区块链模式, DeFi 模式, 复制粘贴智能合约"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "模式库",
-      "subtitle": "经过实战验证的 Ergo 智能合约模式。复制、调整、部署。从代币机制到 DeFi 原语，一应俱全。"
+      "subtitle": "带成熟度标记的 Ergo 智能合约模式。复制、调整，并在生产环境使用前确认每个模式的状态。"
     },
     "search": {
       "placeholder": "搜索模式（例如：'swap'、'multisig'、'oracle'）...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "开发模式"
     },
+    "resources": "资源",
+    "relatedPatterns": "相关模式",
+    "difficulty": {
+      "beginner": "初学者",
+      "intermediate": "中间值",
+      "advanced": "高级版",
+      "expert": "专家"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "探索实战手册",
+      "builderResources": "构建者资源",
+      "heading": "下一步",
+      "headingAccent": "怎么做？",
+      "browseAllPatterns": "浏览全部模式",
+      "browsePatternsSubtitle": "共 18 个模式",
+      "explorePlaybooksSubtitle": "分步操作指南",
+      "builderResourcesSubtitle": "完整开发工具集"
+    },
+    "emailCapture": {
+      "title": "提升你的 ErgoScript 技能",
+      "description": "获取新模式、教程和开发者资源的最新通知。"
+    },
     "hero": {
       "viewCode": "查看代码"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "手续费说明",
       "relatedPatterns": "相关模式"
     },
-    "copyCode": "复制代码",
-    "whatsNext": {
-      "heading": "下一步",
-      "headingAccent": "怎么做？",
-      "browseAllPatterns": "浏览全部模式",
-      "browsePatternsSubtitle": "共 18 个模式",
-      "explorePlaybooks": "探索实战手册",
-      "explorePlaybooksSubtitle": "分步操作指南",
-      "builderResources": "构建者资源",
-      "builderResourcesSubtitle": "完整开发工具集"
-    },
-    "emailCapture": {
-      "title": "提升你的 ErgoScript 技能",
-      "description": "获取新模式、教程和开发者资源的最新通知。"
-    }
+    "copyCode": "复制代码"
   }
 }

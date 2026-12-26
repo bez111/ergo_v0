@@ -1,40 +1,9 @@
 {
-  "infographicDetail": {
-    "seo": {
-      "titleSuffix": "Ergoインフォグラフィック",
-      "notFound": {
-        "title": "インフォグラフィックが見つかりません",
-        "description": "リクエストされたインフォグラフィックが見つかりませんでした。"
-      }
-    },
-    "backToInfographics": "インフォグラフィック一覧に戻る",
-    "published": "公開日",
-    "minRead": "分で読める",
-    "tags": "タグ",
-    "exploreMore": {
-      "title": "Ergoインフォグラフィックをもっと見る",
-      "description": "ErgoのPoW、eUTXOスマートコントラクト、ストレージレント、プライバシーなどのビジュアルガイドを探索しよう。",
-      "button": "全インフォグラフィックを見る"
-    }
-  },
   "infographicsPage": {
     "seo": {
       "title": "Ergoブロックチェーンインフォグラフィック — PoW、DeFi、ストレージレント＆プライバシーのビジュアルガイド",
       "description": "Ergoのビジュアル解説を探索：PoWコンセンサス、eUTXOスマートコントラクト、ストレージレント、Sigma プライバシー、NiPoPoWsなど。帰属表示付きで保存・共有・再利用できます。",
       "keywords": "Ergoインフォグラフィック, ブロックチェーンビジュアルガイド, ErgoのPoW解説, eUTXO図解, ストレージレント可視化, Sigma protocolsインフォグラフィック, NiPoPoWs解説, Ergo対VCチェーン, Autolykosマイニング, ErgoScriptチュートリアル, オラクルプール図解, ブロックチェーン教育, ビジュアル学習, Ergoエコシステム"
-    },
-    "schema": {
-      "collection": {
-        "name": "Ergoブロックチェーンインフォグラフィック",
-        "description": "ErgoのPoW、eUTXOスマートコントラクト、ストレージレント、プライバシー、グローバル決済のビジュアルガイド。ergoblockchain.orgへの帰属表示付きで保存・共有・再利用できます。"
-      },
-      "breadcrumbs": {
-        "infographics": "インフォグラフィック"
-      },
-      "itemList": {
-        "name": "Ergoブロックチェーンインフォグラフィックコレクション",
-        "description": "ErgoのPoW、eUTXOスマートコントラクト、ストレージレント、プライバシー、グローバル決済のビジュアルガイド。"
-      }
     },
     "breadcrumbs": {
       "infographics": "インフォグラフィック"
@@ -49,7 +18,6 @@
     },
     "filters": {
       "searchPlaceholder": "インフォグラフィックを検索（例：「ストレージレント」「NiPoPoWs」「VCチェーン」）",
-      "filters": "フィルター",
       "sortNewest": "最新",
       "sortPopular": "人気順",
       "sortAZ": "A-Z順"
@@ -65,7 +33,6 @@
       "next": "次へ"
     },
     "card": {
-      "new": "新着",
       "visualGuide": "ビジュアルガイド"
     },
     "shareMenu": {
@@ -76,15 +43,13 @@
       "shareOn": "シェアする",
       "copyLink": "リンクをコピー",
       "linkCopied": "リンクをコピーしました",
-      "linkCopiedToast": "Ergoを広めてくれてありがとう。",
       "downloadTitle": "ダウンロード",
       "downloadDescription": "ソーシャル、ブログ、スライドでこのインフォグラフィックを再利用するための最適なフォーマットを選んでください。",
       "pngStandard": "PNG - 標準（1920x1080）",
       "pngStandardDesc": "デスクトップとソーシャルフィード用の横長PNG",
       "embedCode": "埋め込みコード（HTML）",
       "embedCodeDesc": "HTMLスニペットをコピーしてこのインフォグラフィックを埋め込む",
-      "embedCopied": "埋め込みコードをクリップボードにコピーしました。",
-      "close": "閉じる"
+      "embedCopied": "埋め込みコードをクリップボードにコピーしました。"
     },
     "howToUse": {
       "title": "このインフォグラフィックの使い方",
@@ -109,7 +74,7 @@
         "title": "よくある質問",
         "items": [
           {
-            "href": "/questions/what-is-ergo",
+            "href": "/questions/what-is-ergo-blockchain",
             "text": "Ergoブロックチェーンとは何ですか？"
           },
           {

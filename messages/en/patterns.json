@@ -2,7 +2,8 @@
   "patternsPage": {
     "seo": {
       "title": "ErgoScript Patterns — Smart Contract Templates for Ergo",
-      "description": "18 ErgoScript smart contract patterns with maturity badges. Token mechanics, time-locks, multisig, DeFi primitives, oracle integration. Copy, adapt, and check the status before shipping to mainnet."
+      "description": "18 ErgoScript smart contract patterns with maturity badges. Token mechanics, time-locks, multisig, DeFi primitives, oracle integration. Copy, adapt, and check the status before shipping to mainnet.",
+      "keywords": "ErgoScript patterns, Ergo smart contracts, ErgoScript examples, eUTXO patterns, Ergo developer, blockchain patterns, DeFi patterns, copy paste smart contracts"
     },
     "hero": {
       "titlePart1": "ErgoScript",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "Dev Patterns"
     },
+    "resources": "Resources",
+    "relatedPatterns": "Related Patterns",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "expert": "Expert"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "Explore Playbooks",
+      "builderResources": "Builder Resources",
+      "heading": "What's",
+      "headingAccent": "Next?",
+      "browseAllPatterns": "Browse All Patterns",
+      "browsePatternsSubtitle": "18 patterns available",
+      "explorePlaybooksSubtitle": "Step-by-step guides",
+      "builderResourcesSubtitle": "Full dev toolkit"
+    },
+    "emailCapture": {
+      "title": "Level Up Your ErgoScript Skills",
+      "description": "Get notified about new patterns, tutorials, and developer resources."
+    },
     "hero": {
       "viewCode": "View Code"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "Fee Considerations",
       "relatedPatterns": "Related Patterns"
     },
-    "copyCode": "Copy code",
-    "whatsNext": {
-      "heading": "What's",
-      "headingAccent": "Next?",
-      "browseAllPatterns": "Browse All Patterns",
-      "browsePatternsSubtitle": "18 patterns available",
-      "explorePlaybooks": "Explore Playbooks",
-      "explorePlaybooksSubtitle": "Step-by-step guides",
-      "builderResources": "Builder Resources",
-      "builderResourcesSubtitle": "Full dev toolkit"
-    },
-    "emailCapture": {
-      "title": "Level Up Your ErgoScript Skills",
-      "description": "Get notified about new patterns, tutorials, and developer resources."
-    }
+    "copyCode": "Copy code"
   }
 }

@@ -1,17 +1,10 @@
 {
   "wallet": {
     "title": "지갑",
-    "subtitle": "ERG를 안전하게 보관하세요",
     "description": "Ergo를 위한 안전한 지갑",
-    "download": "다운로드",
-    "webWallet": "웹 지갑",
-    "mobileWallet": "모바일 지갑",
-    "desktopWallet": "데스크톱 지갑",
-    "hardwareWallet": "하드웨어 지갑",
     "seo": {
-      "title": "지갑 - 안전한 ERG 보관 | Ergo 플랫폼",
+      "title": "지갑 - 안전한 ERG 보관",
       "description": "안전한 ERG 보관 및 거래를 위한 최고의 Ergo 지갑을 찾으세요.",
-      "keywords": "Ergo 지갑, ERG 보관, Nautilus, SAFEW, 모바일 지갑",
       "ogTitle": "Ergo 지갑 - 안전한 ERG 보관",
       "ogDescription": "안전한 ERG 보관 및 거래를 위한 최고의 Ergo 지갑을 찾으세요.",
       "twitterTitle": "Ergo 지갑 - 안전한 ERG 보관",
@@ -19,55 +12,27 @@
     },
     "types": {
       "mobile": {
-        "title": "모바일 지갑",
         "description": "iOS 및 Android용 지갑"
       },
       "desktop": {
-        "title": "데스크톱 지갑",
         "description": "Windows, Mac, Linux용 지갑"
       },
       "hardware": {
-        "title": "하드웨어 지갑",
         "description": "콜드 스토리지 솔루션"
       },
       "web": {
-        "title": "웹 지갑",
         "description": "브라우저 기반 지갑"
       }
     },
-    "features": {
-      "security": "보안",
-      "usability": "사용 편의성",
-      "features": "기능",
-      "platforms": "플랫폼"
-    },
     "recommended": {
-      "title": "추천 지갑",
       "description": "다양한 사용 사례를 위한 최고의 선택"
     },
-    "security_first": "보안 우선",
-    "desktop_mobile_mobile_browser_extension_browser": "Desktop\",\n  mobile: \"Mobile\",\n  \"browser-extension\": \"Browser",
-    "hardware_paper_paper_node_node": "Hardware\",\n  paper: \"paper\",\n  node: \"node",
-    "chrome_firefox_android_ios": "Chrome\", \"Firefox\", \"Android\", \"iOS",
-    "windows_macos_linux": "Windows\", \"macOS\", \"Linux",
-    "full_node_integration_enhanced_privacy": "풀 노드 통합\", \"향상된 프라이버시\", \"오프라인 볼트\", \"토큰 관리",
-    "desktop_isofficial_true_isrecommended_true": "Desktop\",\n    isOfficial: true,\n    isRecommended: true,\n    websiteUrl: \"https://satergo.com/",
-    "ergomixer_privacy_quick_setup_no_download_required": "ErgoMixer 프라이버시\", \"빠른 설정\", \"다운로드 불필요",
-    "browser_websiteurl_https_safew_org": "Browser\",\n    websiteUrl: \"https://safew.org/",
-    "multi_signature_mobile_first_user_friendly": "다중 서명\", \"모바일 우선\", \"사용자 친화적",
-    "cold_storage_physical_confirmation_recovery_phrase": "콜드 스토리지\", \"물리적 확인\", \"복구 문구",
-    "hardware_websiteurl_https_www_ledger_com": "Hardware\",\n    websiteUrl: \"https://www.ledger.com/",
-    "cold_storage_no_internet_required_printable_keys": "콜드 스토리지\", \"인터넷 불필요\", \"출력 가능한 키",
-    "full_node_integration_cli_api_access_cold_storage": "풀 노드 통합\", \"CLI/API 접근\", \"콜드 스토리지",
-    "offline_key_generation_and_storage": "최대 보안을 위한 오프라인 키 생성 및 저장.",
-    "offer_price": "Offer',\n            price:",
-    "aggregaterating_ratingvalue": "AggregateRating',\n            ratingValue:",
     "schema": {
       "name": "Ergo 지갑",
       "description": "Ergo 블록체인을 위한 안전한 지갑 모음",
       "wallets": {
         "nautilus": {
-          "name": "Nautilus 지갑",
+          "name": "Nautilus Wallet",
           "description": "dApp 연결성이 있는 Ergo용 기능 풍부한 브라우저 확장 지갑"
         },
         "satergo": {
@@ -99,35 +64,19 @@
           "answer": "Nautilus는 마켓플레이스 통합 (예: SkyHarbor) 덕분에 Ergo NFT에 인기 있는 선택입니다. SAFEW도 고급 토큰 뷰어로 NFT를 지원합니다."
         }
       ]
-    },
-    "ui": {
-      "features": "기능",
-      "visitWebsite": "웹사이트 방문",
-      "download": "다운로드",
-      "securityTitle": "보안 우선",
-      "securityNote": "최대 보안을 위해 항상 공식 소스에서 지갑을 다운로드하고 체크섬을 확인하세요.",
-      "platforms": "플랫폼",
-      "users": "사용자",
-      "rating": "평점",
-      "recommended": "추천",
-      "official": "공식",
-      "allWallets": "모든 지갑",
-      "filterBy": "필터 기준:",
-      "searchWallets": "지갑 검색...",
-      "noWalletsFound": "기준에 맞는 지갑이 없습니다."
     }
   },
   "walletClient": {
     "hero": {
       "title": "Ergo",
       "titleHighlight": "지갑",
-      "subtitle": "프로덕션 준비가 된 지갑으로 ERG를 안전하게 보관하세요",
+      "subtitle": "검증된 비수탁형 지갑으로 ERG를 안전하게 보관하세요",
       "description": "브라우저 확장에서 하드웨어 장치까지 - 보안 요구에 맞는 완벽한 지갑을 선택하세요. 모든 지갑은 비수탁형으로 자금을 완전히 통제할 수 있습니다."
     },
     "quickStart": {
       "title": "빠른 시작",
       "nautilus": {
-        "name": "Nautilus 지갑",
+        "name": "Nautilus Wallet",
         "subtitle": "브라우저 - 가장 인기"
       },
       "satergo": {
@@ -151,11 +100,10 @@
     },
     "allWallets": {
       "title": "모든 지갑",
-      "subtitle": "ERG를 저장하는 안전한 옵션"
+      "subtitle": "ERG를 보관하는 안전한 방법 {count, plural, other {#가지}}"
     },
     "labels": {
       "recommended": "추천",
-      "loading": "지갑 불러오는 중...",
       "download": "다운로드",
       "visit": "방문",
       "securityLevels": {
@@ -168,7 +116,15 @@
         "cold": "콜드",
         "hybrid": "하이브리드"
       },
-      "verified": "확인일"
+      "verified": "확인일",
+      "categories": {
+        "browser": "브라우저",
+        "desktop": "데스크톱",
+        "mobile": "모바일",
+        "hardware": "하드웨어",
+        "paper": "종이"
+      },
+      "phishingWarning": "설치하거나 연결하기 전에 웹 주소를 확인하세요. 가짜 지갑 페이지가 흔합니다."
     },
     "whatsNext": {
       "title": "다음",
@@ -191,129 +147,33 @@
     },
     "wallets": {
       "nautilus": {
-        "name": "Nautilus 지갑",
-        "description": "dApp 연결성 및 고급 DeFi 기능을 갖춘 기능 풍부한 브라우저 확장 지갑",
-        "features": [
-          "dApp 통합",
-          "하드웨어 지갑 지원",
-          "다중 서명",
-          "토큰 관리",
-          "DeFi 준비됨"
-        ]
+        "name": "Nautilus Wallet",
+        "description": "dApp 연결성 및 고급 DeFi 기능을 갖춘 기능 풍부한 브라우저 확장 지갑"
       },
       "satergo": {
         "name": "Satergo 지갑",
-        "description": "풀 노드 통합 및 고급 프라이버시 기능을 갖춘 데스크톱 지갑",
-        "features": [
-          "풀 노드",
-          "ErgoMixer 통합",
-          "고급 프라이버시",
-          "다중 계정",
-          "콜드 스토리지"
-        ]
+        "description": "풀 노드 통합 및 고급 프라이버시 기능을 갖춘 데스크톱 지갑"
       },
       "ergo-wallet-android": {
         "name": "Ergo 지갑 (Android)",
-        "description": "QR 스캔 및 간단한 인터페이스를 갖춘 Android용 공식 모바일 지갑",
-        "features": [
-          "QR 스캔",
-          "간단한 인터페이스",
-          "백업 및 복원",
-          "다국어",
-          "오프라인 서명"
-        ]
+        "description": "QR 스캔 및 간단한 인터페이스를 갖춘 Android용 공식 모바일 지갑"
       },
       "ergo-wallet-ios": {
         "name": "Ergo 지갑 (iOS)",
-        "description": "직관적인 디자인과 안전한 저장을 갖춘 iOS용 공식 모바일 지갑",
-        "features": [
-          "Touch ID",
-          "Face ID",
-          "iCloud 백업",
-          "간단한 인터페이스",
-          "보안 엔클레이브"
-        ]
+        "description": "직관적인 디자인과 안전한 저장을 갖춘 iOS용 공식 모바일 지갑"
       },
       "safew": {
         "name": "SAFEW",
-        "description": "필수 기능을 갖춘 경량 데스크톱 지갑 - Simple And Fast Ergo Wallet",
-        "features": [
-          "경량",
-          "빠른 동기화",
-          "다중 계정",
-          "토큰 지원",
-          "간단한 UI"
-        ]
+        "description": "필수 기능을 갖춘 경량 데스크톱 지갑 - Simple And Fast Ergo Wallet"
       },
       "ledger": {
         "name": "Ledger 하드웨어 지갑",
-        "description": "최대 보안을 위한 Ergo 지원 콜드 스토리지 솔루션",
-        "features": [
-          "콜드 스토리지",
-          "하드웨어 보안",
-          "PIN 보호",
-          "복구 문구",
-          "오프라인 서명"
-        ]
+        "description": "최대 보안을 위한 Ergo 지원 콜드 스토리지 솔루션"
       },
       "ergo-paper-wallet": {
         "name": "Ergo 종이 지갑",
-        "description": "ERG의 콜드 스토리지를 위한 안전한 종이 지갑 생성",
-        "features": [
-          "오프라인 생성",
-          "콜드 스토리지",
-          "등록 없음",
-          "오픈 소스",
-          "최대 보안"
-        ]
+        "description": "ERG의 콜드 스토리지를 위한 안전한 종이 지갑 생성"
       }
-    },
-    "categories": {
-      "Desktop": "데스크톱",
-      "Mobile": "모바일",
-      "Browser": "브라우저",
-      "Hardware": "하드웨어",
-      "Paper": "종이"
-    },
-    "securityLevels": {
-      "High": "높음",
-      "Very High": "매우 높음",
-      "Maximum": "최대"
-    },
-    "walletTypes": {
-      "Hot": "핫",
-      "Cold": "콜드",
-      "Hybrid": "하이브리드"
-    }
-  },
-  "walletsData": {
-    "nautilus": {
-      "description": "dApp 연결성 및 고급 DeFi 기능을 갖춘 기능 풍부한 브라우저 확장 지갑",
-      "name": "Nautilus 지갑"
-    },
-    "satergo": {
-      "description": "풀 노드 통합 및 고급 프라이버시 기능을 갖춘 데스크톱 지갑",
-      "name": "Satergo 지갑"
-    },
-    "ergo-wallet-android": {
-      "description": "QR 스캔 및 간단한 인터페이스를 갖춘 Android용 공식 모바일 지갑",
-      "name": "Ergo 지갑 (Android)"
-    },
-    "ergo-wallet-ios": {
-      "description": "직관적인 디자인과 안전한 저장을 갖춘 iOS용 공식 모바일 지갑",
-      "name": "Ergo 지갑 (iOS)"
-    },
-    "safew": {
-      "description": "필수 기능을 갖춘 경량 데스크톱 지갑 - Simple And Fast Ergo Wallet",
-      "name": "SAFEW"
-    },
-    "ledger": {
-      "description": "최대 보안을 위한 Ergo 지원 콜드 스토리지 솔루션",
-      "name": "Ledger 하드웨어 지갑"
-    },
-    "ergo-paper-wallet": {
-      "description": "ERG의 콜드 스토리지를 위한 안전한 종이 지갑 생성",
-      "name": "Ergo 종이 지갑"
     }
   }
 }

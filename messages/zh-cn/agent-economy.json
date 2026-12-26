@@ -7,32 +7,31 @@
       "titleHighlight": "自主",
       "titleEnd": "经济智能体的基础层。",
       "description": "自主智能体需要的不仅仅是支付功能。它们需要信用、可编程接受规则和可验证的结算——且无需中心化对手方。Ergo 是为数不多在协议层面具备实现这一切所需原语的结算层之一。",
-      "ctaArchitecture": "查看架构",
       "ctaDemos": "浏览演示",
       "liveHub": "实时状态中心",
       "openLiveHub": "打开实时状态中心"
     },
     "problem": {
       "sectionLabel": "问题所在",
-      "heading": "为何现有支付轨道",
-      "headingMuted": "无法服务智能体"
+      "heading": "商家结账系统解决的是商业交易。",
+      "headingMuted": "自主工作的结算需要另一层。"
     },
     "stripeProblemItems": [
       {
         "title": "无持久身份",
-        "body": "智能体随时启动消失。Stripe 要求 KYC、账单账户和静态商户 ID——这些对于短暂存在的自主进程而言根本无法适用。"
+        "body": "商业支付系统以长期存在的买家、商家、账户、争议和合规为基础。自主工作则可能由权限有限的临时进程完成。"
       },
       {
         "title": "仅支持一次性支付",
-        "body": "智能体需要信用机制：先发行，后兑换。Stripe 没有可编程的 IOU 层。每次微调用都需要往返支付处理器。"
+        "body": "自主服务常常需要有额度限制的信用：现在发行、之后兑付、按策略到期。这是结算的基本组件，而不只是一次结账。"
       },
       {
         "title": "无可编程接受条件",
-        "body": "你无法告诉 Stripe\"仅当智能体完成任务 X 并持有凭证 Y 时才接受付款\"。逻辑存在于支付层之外——天生脆弱。"
+        "body": "为工作设计的系统，必须把条件写在债权本身：只有任务哈希、验证者收据、期限和策略都相符时才接受。否则付款与验证就会脱节。"
       },
       {
         "title": "毫秒级经济模型失效",
-        "body": "通过 Stripe 发起一笔 $0.001 的 API 调用，手续费本身就超过了调用价值。这套基础设施根本不是为任何规模的机器间微支付而建的。"
+        "body": "小额的机器调用需要确定的成本和可保存的收据。面向人类的结账系统可以与之并存，但无法取代可编程的结算层。"
       }
     ],
     "creditUnlock": {
@@ -64,7 +63,7 @@
     "whyErgoItems": [
       {
         "title": "eUTXO：可验证的原子性",
-        "body": "每笔交易都是确定性的。智能体在提交前即可知晓确切结果。无重入漏洞，无隐藏全局状态，无 MEV 意外。",
+        "body": "交易以明确的输入和输出为准，具有确定性。智能体可以在提交前判断结果，没有协议层重入，也较少暴露于账户模型常见的 MEV 手法。",
         "href": "/technology/eutxo-model"
       },
       {
@@ -74,7 +73,7 @@
       },
       {
         "title": "Babel Fees：智能体无需持有 ERG",
-        "body": "智能体可用任意代币支付交易手续费。无需为每个新智能体实例预先充值 ERG 钱包——对于短暂计算任务至关重要。",
+        "body": "智能体可以用可兑换成 ERG 的受支持代币支付手续费，因此不必为每个新智能体预先存入 ERG，这对短暂的计算任务很重要。",
         "href": "/technology/babel-fees"
       },
       {
@@ -89,15 +88,15 @@
       },
       {
         "title": "原生代币：社区货币",
-        "body": "一笔交易即可发行社区货币。票据、追踪器和储备代币均为协议层原生支持——无需自定义 ERC-20 风格的合约。",
+        "body": "无需 ERC-20 式的部署流程，即可发行原生代币并设计 Note/Reserve 式的支付模式。具体的智能体支付合约在通过审计前，仍是测试网上的原型。",
         "href": "/technology/native-tokens"
       }
     ],
     "stack": {
       "sectionLabel": "技术栈",
       "heading": "智能体经济技术栈",
-      "description": "结算层与 Babel Fees 今天已在 Ergo 主网上线。Reserve / Note / Tracker / Acceptance Predicate 原语已可作为 ErgoScript 合约使用；标准参考实现 ChainCash 是开源原型，尚未经过审计。声誉与持久身份仍是开放研究问题——也是最值得开发者探索的方向。",
-      "legendLive": "已在 Ergo 主网上线",
+      "description": "Ergo 主网提供基础结算层和 Babel Fees 式的费用抽象。除非某个部署已通过审计并明确标示为可用于生产环境，否则 Accord、ChainCash/Basis 和 Note/Reserve/Tracker 参考实现都是测试网原型。",
+      "legendLive": "Ergo 基础能力",
       "legendOpen": "开放研究问题",
       "linkArchitecture": "技术架构 →",
       "linkGithub": "GitHub 仓库",
@@ -132,7 +131,7 @@
         "label": "信任规则层",
         "sublabel": "ErgoScript 谓词",
         "status": "live",
-        "description": "接受逻辑——\"当且仅当……时接受此票据\"——完全链上执行"
+        "description": "接受逻辑——“只在这些规则下接受此票据”——完全链上执行"
       },
       {
         "label": "声誉层",
@@ -149,7 +148,7 @@
     ],
     "useCases": {
       "sectionLabel": "可以构建什么",
-      "heading": "三种可组合的流程。两种已在测试网上线,一种即将推出。",
+      "heading": "三种可组合的流程。两种为测试网参考流程，一种即将推出。",
       "linkDemos": "查看所有含代码的演示"
     },
     "useCaseItems": [
@@ -172,7 +171,7 @@
     "bml": {
       "tag": "BetterMoneyLabs",
       "heading": "我们正在构建参考技术栈。",
-      "description": "票据、信用、追踪器、储备、接受谓词——以及智能体间支付的示范平台。如果你正在这一领域构建，我们期待与你交流。",
+      "description": "票据、信用、追踪器、储备、接受谓词——以及智能体间结算收据的示范平台。如果你正在这一领域开发，我们期待与你交流。",
       "ctaArchitecture": "技术架构",
       "ctaTalk": "联系我们"
     },

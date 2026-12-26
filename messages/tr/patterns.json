@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "ErgoScript Kalıpları — Ergo için Akıllı Sözleşme Şablonları | ergo.org",
-      "description": "18 kanıtlanmış ErgoScript akıllı sözleşme kalıbı. Token mekanikleri, zaman kilitleri, multisig, DeFi temelleri, oracle entegrasyonu. Kopyala, uyarla ve dağıt."
+      "title": "ErgoScript Kalıpları — Ergo için Akıllı Sözleşme Şablonları",
+      "description": "Olgunluk etiketli 18 ErgoScript akıllı sözleşme kalıbı: token mekaniği, zaman kilitleri, çoklu imza, DeFi bileşenleri, oracle entegrasyonu. Kopyalayın, uyarlayın ve ana ağa çıkmadan önce durumunu kontrol edin.",
+      "keywords": "ErgoScript kalıpları, Ergo akıllı sözleşmeler, ErgoScript örnekleri, eUTXO kalıpları, Ergo geliştirici, blok zinciri kalıpları, DeFi kalıpları, kopyala yapıştır akıllı sözleşmeler"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "Kalıpları",
-      "subtitle": "Ergo için kanıtlanmış akıllı sözleşme kalıpları. Kopyala, uyarla ve dağıt. Token mekaniklerinden DeFi temellerine."
+      "subtitle": "Olgunluk etiketli Ergo akıllı sözleşme kalıpları. Kopyalayın, uyarlayın ve üretimde kullanmadan önce her kalıbın durumunu kontrol edin."
     },
     "search": {
       "placeholder": "Kalıp ara (ör. 'swap', 'multisig', 'oracle')...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "Geliştirme Kalıpları"
     },
+    "resources": "Kaynaklar",
+    "relatedPatterns": "İlgili Kalıplar",
+    "difficulty": {
+      "beginner": "Başlangıç",
+      "intermediate": "Orta",
+      "advanced": "İleri",
+      "expert": "Uzman"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "Rehberleri Keşfet",
+      "builderResources": "Geliştirici Kaynakları",
+      "heading": "Sırada",
+      "headingAccent": "ne var?",
+      "browseAllPatterns": "Tüm Kalıpları Gör",
+      "browsePatternsSubtitle": "18 kalıp mevcut",
+      "explorePlaybooksSubtitle": "Adım adım rehberler",
+      "builderResourcesSubtitle": "Tam geliştirme araç seti"
+    },
+    "emailCapture": {
+      "title": "ErgoScript Becerilerinizi Geliştirin",
+      "description": "Yeni kalıplar, öğretici içerikler ve geliştirici kaynakları hakkında bildirim alın."
+    },
     "hero": {
       "viewCode": "Kodu Görüntüle"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "Ücret Hususları",
       "relatedPatterns": "İlgili Kalıplar"
     },
-    "copyCode": "Kodu kopyala",
-    "whatsNext": {
-      "heading": "Sırada",
-      "headingAccent": "ne var?",
-      "browseAllPatterns": "Tüm Kalıpları Gör",
-      "browsePatternsSubtitle": "18 kalıp mevcut",
-      "explorePlaybooks": "Rehberleri Keşfet",
-      "explorePlaybooksSubtitle": "Adım adım rehberler",
-      "builderResources": "Geliştirici Kaynakları",
-      "builderResourcesSubtitle": "Tam geliştirme araç seti"
-    },
-    "emailCapture": {
-      "title": "ErgoScript Becerilerinizi Geliştirin",
-      "description": "Yeni kalıplar, öğretici içerikler ve geliştirici kaynakları hakkında bildirim alın."
-    }
+    "copyCode": "Kodu kopyala"
   }
 }

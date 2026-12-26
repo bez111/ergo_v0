@@ -1,40 +1,9 @@
 {
-  "infographicDetail": {
-    "seo": {
-      "titleSuffix": "Ergo Infografiken",
-      "notFound": {
-        "title": "Infografik nicht gefunden",
-        "description": "Die angeforderte Infografik konnte nicht gefunden werden."
-      }
-    },
-    "backToInfographics": "Zurück zu Infografiken",
-    "published": "Veröffentlicht",
-    "minRead": "Min. Lesezeit",
-    "tags": "Tags",
-    "exploreMore": {
-      "title": "Weitere Ergo-Infografiken erkunden",
-      "description": "Entdecken Sie visuelle Anleitungen zu Ergos PoW, eUTXO-Smart-Contracts, Speichermiete, Datenschutz und mehr.",
-      "button": "Alle Infografiken durchsuchen"
-    }
-  },
   "infographicsPage": {
     "seo": {
       "title": "Ergo Blockchain Infografiken — Visuelle Anleitungen zu PoW, DeFi, Speichermiete & Datenschutz",
       "description": "Entdecken Sie visuelle Erklärungen zu Ergo: PoW-Konsens, eUTXO-Smart-Contracts, Speichermiete, Sigma-Datenschutz, NiPoPoWs und mehr. Speichern, teilen und weiterverwenden mit Quellenangabe.",
       "keywords": "Ergo Infografiken, visuelle Blockchain-Anleitungen, Ergo PoW erklärt, eUTXO-Diagramme, Speichermiete-Visualisierung, Sigma Protocols Infografik, NiPoPoWs erklärt, Ergo vs. VC-Chains, Autolykos-Mining, ErgoScript-Tutorial, Oracle-Pools-Diagramm, Blockchain-Bildung, visuelles Lernen, Ergo-Ökosystem"
-    },
-    "schema": {
-      "collection": {
-        "name": "Ergo Blockchain Infografiken",
-        "description": "Visuelle Anleitungen zu Ergos PoW, eUTXO-Smart-Contracts, Speichermiete, Datenschutz und globalem Settlement. Speichern, teilen und wiederverwenden mit Quellenangabe zu ergoblockchain.org."
-      },
-      "breadcrumbs": {
-        "infographics": "Infografiken"
-      },
-      "itemList": {
-        "name": "Ergo Blockchain Infografiken-Sammlung",
-        "description": "Visuelle Anleitungen zu Ergos PoW, eUTXO-Smart-Contracts, Speichermiete, Datenschutz und globalem Settlement."
-      }
     },
     "breadcrumbs": {
       "infographics": "Infografiken"
@@ -49,7 +18,6 @@
     },
     "filters": {
       "searchPlaceholder": "Infografiken suchen (z.B. 'Speichermiete', 'NiPoPoWs', 'VC-Chains')",
-      "filters": "Filter",
       "sortNewest": "Neueste",
       "sortPopular": "Beliebteste",
       "sortAZ": "A-Z"
@@ -65,7 +33,6 @@
       "next": "Weiter"
     },
     "card": {
-      "new": "Neu",
       "visualGuide": "Visueller Leitfaden"
     },
     "shareMenu": {
@@ -76,15 +43,13 @@
       "shareOn": "Teilen auf",
       "copyLink": "Link kopieren",
       "linkCopied": "Link kopiert",
-      "linkCopiedToast": "Danke fürs Verbreiten von Ergo.",
       "downloadTitle": "Herunterladen",
       "downloadDescription": "Wählen Sie das beste Format zur Wiederverwendung dieser Infografik in sozialen Medien, Blogs und Präsentationen.",
       "pngStandard": "PNG – Standard (1920x1080)",
       "pngStandardDesc": "Querformat-PNG für Desktop und soziale Feeds",
       "embedCode": "Einbettungscode (HTML)",
       "embedCodeDesc": "HTML-Snippet kopieren, um diese Infografik einzubetten",
-      "embedCopied": "Einbettungscode in die Zwischenablage kopiert.",
-      "close": "Schließen"
+      "embedCopied": "Einbettungscode in die Zwischenablage kopiert."
     },
     "howToUse": {
       "title": "So verwenden Sie diese Infografiken",
@@ -109,7 +74,7 @@
         "title": "Häufige Fragen",
         "items": [
           {
-            "href": "/questions/what-is-ergo",
+            "href": "/questions/what-is-ergo-blockchain",
             "text": "Was ist die Ergo-Blockchain?"
           },
           {

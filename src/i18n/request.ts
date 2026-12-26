@@ -1,17 +1,10 @@
 import { getRequestConfig } from 'next-intl/server';
+import { locales, type Locale } from './locales';
 
-// Supported locales
-// English is default (no prefix), Russian enabled
-export const locales = [
-  'en', 'ru', 'zh-cn', 'zh-tw',
-  'tr', 'ko-kr', 'es', 'pt-br',
-  'ja', 'de', 'fr', 'it'
-] as const;
+export { locales, type Locale };
 
 // Локали с префиксами (все кроме английского)
 export const localesWithPrefix = locales.filter(locale => locale !== 'en');
-
-export type Locale = typeof locales[number];
 
 // No active RTL locale is enabled yet. Keep this empty until the locale is
 // also added to `locales`, routing, messages, sitemap, and SEO metadata.
@@ -37,20 +30,17 @@ export const localeConfig = {
 async function loadMessages(locale: string): Promise<Record<string, unknown>> {
   const files = [
     'agent-economy', 'build', 'common', 'demos', 'home', 'blog', 'community', 'compare', 'content-hubs',
-    'developer-tools', 'developers', 'ecosystem', 'ecosystem-projects', 'events', 'faq', 'hodlers', 'infographics',
-    'learn', 'manifesto', 'miners', 'misc', 'newsletter', 'patterns', 'seo', 'start',
+    'developer-tools', 'developers', 'ecosystem', 'ecosystem-projects', 'faq', 'hodlers', 'infographics',
+    'learn', 'manifesto', 'miners', 'patterns', 'seo', 'start',
     'technology', 'use', 'wallet'
   ];
   
   const modules = await Promise.all(
-    files.map(file => 
-      import(`../../messages/${locale}/${file}.json`)
-        .then(m => m.default || m)
-        .catch(() => ({}))
-    )
+    files.map(async file => (await import(`../../messages/${locale}/${file}.json`)).default)
   );
   
-  return modules.reduce((acc, mod) => ({ ...acc, ...mod }), {});
+  // Every top-level key lives in one file, so nothing gets overwritten here.
+  return Object.assign({}, ...modules);
 }
 
 export default getRequestConfig(async ({ requestLocale }) => {

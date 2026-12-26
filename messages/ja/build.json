@@ -4,10 +4,10 @@
       "tag": "技術アーキテクチャ",
       "titleStart": "エージェント決済スタック：",
       "titleHighlight": "リファレンスアーキテクチャ",
-      "description": "4つのオンチェーンプリミティブ。3つの組み合わせ可能なフロー。単一のAPI呼び出しから完全なコミュニティ通貨まで、Ergo上でエージェント間決済を構築するために必要なすべて。",
+      "description": "テストネットで開発する人のためのリファレンスアーキテクチャ：Accord の合意、検証領収証、決済領収証、ウォレットポリシー、Note/Reserve 型のプログラマブルなクレジット。メインネット用の完成図ではなく、設計の地図としてお使いください。",
       "ctaChainCash": "ChainCashリポジトリ",
       "ctaCodeExamples": "コード例",
-      "ctaLiveDemos": "ライブデモ"
+      "ctaLiveDemos": "テストネットのデモ"
     },
     "breadcrumbs": {
       "agentEconomy": "エージェントエコノミー",
@@ -35,7 +35,7 @@
           "無記名証書 — 本人確認不要",
           "ピアツーピアで転送可能",
           "Reserveコントラクトに対して償還可能",
-          "任意のトークンで額面設定"
+          "対応する資産での額面設定"
         ]
       },
       "tracker": {
@@ -64,7 +64,7 @@
     "flows": {
       "sectionLabel": "サンプルフロー",
       "heading": "3つの組み合わせ可能なフロー",
-      "seeLiveDemo": "ライブデモを見る",
+      "seeLiveDemo": "テストネットのデモを見る",
       "apiCall": {
         "title": "フローA：エージェントがAPI呼び出しを購入",
         "description": "1回の呼び出し。1つの証明。永続アカウント不要。",
@@ -88,24 +88,24 @@
         ]
       },
       "credit": {
-        "title": "フローB：エージェントが信用で支払い",
-        "description": "Reserveをデプロイ。Noteを発行。Trackerが監視。",
+        "title": "フローB：エージェントがサブエージェントにクレジットを発行",
+        "description": "リザーブ展開済み。上限付き Notes 発行済み。トラッカーが監視中。",
         "steps": [
           {
             "label": "Reserveをデプロイ",
             "detail": "信用限度額付きでERGをReserveコントラクトにロック"
           },
           {
-            "label": "Noteを発行",
-            "detail": "信用限度額までReserveに対してNoteを作成"
+            "label": "上限付きNoteを発行",
+            "detail": "信用限度額までReserveを裏付けに償還可能なNoteを作成"
           },
           {
-            "label": "エージェントがNoteを使用",
-            "detail": "Noteがプロバイダーに転送され、Trackerが更新"
+            "label": "サブエージェントがNoteを使用",
+            "detail": "Noteはポリシーの範囲内でのみ提供者に渡される"
           },
           {
-            "label": "自動決済",
-            "detail": "閾値に達すると、Reserveが未決済Noteを精算"
+            "label": "検証済みの決済",
+            "detail": "Reserveは明示された償還ルールに従う場合だけ未償還のNoteを決済"
           }
         ]
       },
@@ -138,10 +138,10 @@
       "recommended": "推奨",
       "docs": "ドキュメント",
       "fleetSdk": {
-        "desc": "ブラウザまたはNode.jsでトランザクションを構築。エージェント決済の最適な出発点。"
+        "desc": "ブラウザや Node.js でトランザクションを構築できます。自律的な仕事の決済を始めるのに最適です。"
       },
       "sigmaRust": {
-        "desc": "高性能な署名とシリアライゼーション。本番エージェントインフラに最適。"
+        "desc": "高度な統合のための高速な署名とシリアライズ。実際の資金を扱う前に、監査済みの保管方法とポリシー管理を導入してください。"
       },
       "appKit": {
         "desc": "バックエンドサービス、ボット、サーバーサイドエージェント向けのフル機能SDK。"
@@ -151,10 +151,10 @@
       }
     },
     "status": {
-      "sectionLabel": "稼働状況",
+      "sectionLabel": "ステータス",
       "heading": "スタックステータス",
-      "description": "5つのレイヤーが稼働中。2つは未解決の問題。GitHubで議論に参加してください — エージェントマネーにおける最も興味深い未解決問題です。",
-      "legendLive": "mainnet / testnetで稼働中",
+      "description": "Ergo メインネットは基盤となる決済レイヤーを提供します。Accord、ChainCash/Basis、Note/Reserve/Tracker のリファレンスフローは、個別の実装が監査を受け、本番対応と明記されない限り、まずテストネットで動かします。",
+      "legendLive": "利用できる基本ツール",
       "legendSoon": "近日公開",
       "legendOpen": "未解決の研究課題",
       "live": "稼働中",
@@ -164,7 +164,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "ChainCashサーバー（Note + Reserve）",
+      "chainCash": "ChainCash プロトタイプ（Notes + リザーブ）",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "agent-economy-starterリポジトリ",
       "identityLayer": "エージェントIDレイヤー"
@@ -180,12 +180,12 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "任意のトークンで手数料を支払い — エージェントに不可欠"
+        "desc": "Babelボックスや交換経路がある場合に、対応トークンで手数料を支払えます。エージェントの使いやすさに重要です"
       }
     },
     "cta": {
       "title": "エージェントを構築中ですか？ご相談ください。",
-      "description": "デザインセッションの予約、コードレビュー、またはビルダーリストへの参加。24時間以内に返信します。"
+      "description": "設計セッションの予約、コードレビューの依頼、ビルダーリストへの登録ができます。具体的な次の一歩をご連絡します。"
     }
   },
   "quickstartPage": {
@@ -220,8 +220,8 @@
     "nextCard1Title": "エージェント決済アーキテクチャ",
     "nextCard1Desc": "Reserve、Note、Tracker、Acceptance Predicate — 完全な技術リファレンス",
     "nextCard2Title": "7ステップPlaybook",
-    "nextCard2Desc": "環境構築からmainnetデプロイまで — 完全なビルダーガイド",
-    "nextCard3Title": "ライブデモ",
+    "nextCard2Desc": "環境構築からテストネットのデモ、監査を前提としたリリース計画まで",
+    "nextCard3Title": "テストネットのデモ",
     "nextCard3Desc": "Ergo testnetで動作するエージェント決済フローを確認、オープンソース",
     "nextCard4Title": "GitHub: Accord Protocol",
     "nextCard4Desc": "オープンソース例：基本決済、Note IOU、Acceptance Predicate",

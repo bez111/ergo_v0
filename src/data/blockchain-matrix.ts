@@ -92,7 +92,7 @@ export const chains: Record<ChainId, ChainInfo> = {
 };
 
 // The master comparison matrix - single source of truth
-export const blockchainMatrix: MatrixFeature[] = [
+const blockchainMatrix: MatrixFeature[] = [
   {
     id: 'consensus',
     name: 'Consensus',
@@ -279,25 +279,4 @@ export function getComparisonMatrix(chainId: ChainId): { feature: string; ergo: 
     competitor: feature.values[chainId]?.value || 'N/A',
     ergoAdvantage: feature.values.ergo.isAdvantage === true && feature.values[chainId]?.isAdvantage !== true,
   }));
-}
-
-// Helper function to get chain info
-export function getChainInfo(chainId: ChainId): ChainInfo | undefined {
-  return chains[chainId];
-}
-
-// Get all features where Ergo has an advantage over a specific chain
-export function getErgoAdvantages(chainId: ChainId): MatrixFeature[] {
-  return blockchainMatrix.filter(feature => 
-    feature.values.ergo.isAdvantage === true && 
-    feature.values[chainId]?.isAdvantage !== true
-  );
-}
-
-// Get features where the competitor has an advantage
-export function getCompetitorAdvantages(chainId: ChainId): MatrixFeature[] {
-  return blockchainMatrix.filter(feature => 
-    feature.values[chainId]?.isAdvantage === true &&
-    feature.values.ergo.isAdvantage !== true
-  );
 }

@@ -1,44 +1,4 @@
 {
-  "manifesto": {
-    "title": "MANIFESTO",
-    "content": {
-      "paragraph1": "Artan gözetim ve kontrolün hâkim olduğu bir dünyada, finansal özgürlük ve gizlilik için ayaktayız.",
-      "paragraph2": "Ergo, orijinal kripto devrimini besleyen temel ilkeler üzerine inşa edilmiştir: sıradan insanları güçlendiren açık, izinsiz ve güvenli sistemler.",
-      "paragraph3": "Güç merkezileşmesini reddediyoruz. Gözetim devletini reddediyoruz. Finansal sistemlerimizin kurumsal ele geçirilmesini reddediyoruz.",
-      "paragraph4": "Ergo, insanlara sözleşmeli para — programlanabilir, özel ve durdurulamaz — aracılığıyla finansal etkileşimlerini güvence altına alma araçlarını sunar.",
-      "conclusion": "Bu sadece teknoloji değil. Bu bir direniştir."
-    }
-  },
-  "corePillars": {
-    "title": "TEMEL DİREKLER",
-    "subtitle": "Ergo, kanıtlanmış ilkeleri son teknoloji kriptografiyle birleştirir",
-    "pillars": {
-      "security": {
-        "title": "GÜVENLİK (POW)",
-        "description": "ASIC dirençli Autolykos v2 PoW, herkes için güçlü merkeziyetsizleşme, adil madencilik ve uzun vadeli güvenlik sağlar."
-      },
-      "programmability": {
-        "title": "PROGRAMLANABİLİRLİK (eUTXO + ERGOSCRIPT)",
-        "description": "ErgoScript ve gelişmiş eUTXO modeli tarafından desteklenen, biçimsel olarak doğrulanabilir, ifade zengin ve güvenli sözleşmeler."
-      },
-      "sustainability": {
-        "title": "SÜRDÜRÜLEBİLİRLİK (DEPOLAMA KİRASI)",
-        "description": "Depolama kirası ve öngörülebilir maliyetler, uzun vadeli ağ sağlığını korur ve blok zinciri şişmesini önler."
-      },
-      "privacy": {
-        "title": "GİZLİLİK",
-        "description": "Sigma protokollerini kullanan protokol düzeyinde gizlilik — gizli dApp'ler ve işlemler sağlar."
-      },
-      "oraclePools": {
-        "title": "ORACLE HAVUZLARI",
-        "description": "İlk gerçek anlamda merkeziyetsiz oracle havuzları — yerleşik teşviklerle güvenilir, izinsiz zincir dışı veri erişimi."
-      },
-      "devFriendly": {
-        "title": "GELİŞTİRİCİ DOSTU",
-        "description": "Dünya standartlarında belgeler, açık araçlar ve canlı, işbirlikçi bir topluluk, Ergo üzerinde geliştirmeyi kolay ve yenilikçi kılar."
-      }
-    }
-  },
   "whyErgo": {
     "title": "NEDEN ERGO?",
     "subtitle": "Ajanların kimlik, ön finansman veya izin olmadan işlem yapması için tasarlanmış bir zincir",
@@ -56,7 +16,7 @@
       "sustainable": {
         "title": "SIFIR GAS ÖN FİNANSMANI",
         "subtitle": "Babel Fees",
-        "description": "Ajanlar ücretleri yalnızca ERG ile değil, herhangi bir token ile öder. Başlatın, bir Note verin, anında işlem yapar. Önceden finanse edilmiş cüzdan gerekmez."
+        "description": "Ajanlar her zaman önceden ERG bulundurmak yerine, ERG’ye çevrilen desteklenen token’larla ücret ödeyebilir. Ajanı başlatın, bir Note verin; ilk adım kolaylaşır."
       }
     },
     "additionalFeatures": {
@@ -78,6 +38,22 @@
     },
     "titleStart": "Neden",
     "titleHighlight": "Ergo",
-    "titleEnd": "?"
+    "titleEnd": "?",
+    "thesis": "Bu, aynı tezin devamı. Ergo’yu DeFi, gizlilik ve sağlam para için bir PoW/eUTXO zinciri yapan özellikler, onu otonom işler için de güvenilir bir temel yapar: öngörülebilir maliyetler, betikteki koşullar, yerel token’lar ve tarafsız uzlaşma.",
+    "soundMoney": "Sağlam para",
+    "sources": {
+      "eutxo": "eUTXO belgeleri",
+      "whitepaper": "Ergo teknik raporu",
+      "architecture": "Mimari",
+      "accord": "Accord Protocol deposu",
+      "babel": "Babel Fees hakkında",
+      "pattern": "Desen başvurusu",
+      "node": "Ergo düğümünün kaynak kodu",
+      "security": "Denetimler ve açıklamalar"
+    },
+    "caveats": {
+      "prototypes": "Referans uygulamalar (ChainCash, Accord SDK’ları) açık kaynaklı prototiplerdir ve henüz denetlenmemiştir.",
+      "thirdParty": "Üçüncü taraf dApp’lerin, köprülerin ve cüzdanların kendi denetimleri olabilir: her projeyi ayrıca kontrol edin."
+    }
   }
 }

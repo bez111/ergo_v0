@@ -4,7 +4,7 @@
       "badge": "Démos fonctionnelles",
       "title": "Des flux fonctionnels,",
       "titleHighlight": "pas des maquettes.",
-      "description": "Trois flux composables, tous en cours d'exécution sur Ergo testnet. Chacun inclut la logique du contrat, le code Fleet SDK et les étapes exactes pour le reproduire.",
+      "description": "Les paiements entre agents sont la première étape. La démo va jusqu’au crédit programmable : Notes plafonnées, limites de politique, vérification du travail et reçus de règlement sur le testnet d’Ergo.",
       "ctaTestnet": "Obtenir des testnet ERG",
       "ctaArchitecture": "Architecture"
     },
@@ -18,7 +18,7 @@
     },
     "demoItems": {
       "apiCall": {
-        "statusLabel": "Actif sur testnet",
+        "statusLabel": "Flux de référence sur testnet",
         "title": "L'agent achète un appel API",
         "tagline": "Un appel. Une preuve. Pas de compte permanent.",
         "description": "Un agent autonome crée une note et l'envoie à un fournisseur d'API. Le fournisseur valide le prédicat d'acceptation on-chain et délivre la réponse. Pas de clés API, pas de comptes de facturation, pas de Stripe.",
@@ -37,18 +37,18 @@
         }
       },
       "credit": {
-        "statusLabel": "Actif sur testnet",
-        "title": "L'agent paie à crédit",
-        "tagline": "Réserve déployée. Notes émises. Tracker en surveillance.",
-        "description": "Une réserve est déployée avec un collatéral. Des notes sont émises jusqu'à une limite de crédit. Un agent dépense des notes au fil du temps. Le tracker surveille l'utilisation totale. Lorsque le seuil est atteint, la réserve se liquide automatiquement.",
+        "statusLabel": "Flux de référence sur testnet",
+        "title": "Un agent accorde un crédit à un sous-agent",
+        "tagline": "Réserve déployée. Notes plafonnées émises. Le tracker surveille.",
+        "description": "Un agent principal crée un budget encadré par des règles, sans transmettre de clé privée. Les Notes sont émises contre une réserve, dépensées par un sous-agent, vérifiées selon les règles de la tâche et remboursées uniquement sous des conditions de règlement explicites.",
         "flow": [
           "Contrat de réserve déployé avec 10 ERG + 100 ERG de limite de crédit",
-          "Notes émises contre la réserve (jusqu'à la limite)",
-          "L'agent transfère des notes aux fournisseurs comme paiement",
+          "Notes plafonnées émises contre la réserve",
+          "Le sous-agent transfère des Notes aux prestataires comme crédit conditionné à la tâche",
           "Le tracker met à jour le solde cumulé on-chain",
-          "Liquidation automatique lorsque le seuil est atteint"
+          "Le remboursement n’a lieu qu’une fois les règles de vérification respectées"
         ],
-        "why": "Le crédit est fondamental pour l'efficacité économique. Ceci l'implémente sans banque — juste des contrats et des preuves cryptographiques.",
+        "why": "Des processus vérifiables rendent le paiement digne de confiance. Le crédit programmable permet aux agents de coordonner un travail futur avant le règlement final.",
         "links": {
           "chaincashPaper": "Article ChainCash",
           "architecture": "Architecture",
@@ -56,7 +56,7 @@
         }
       },
       "community": {
-        "statusLabel": "Planifié — date à confirmer",
+        "statusLabel": "Flux de référence prévu",
         "title": "Réserve communautaire + tracker",
         "tagline": "Un marché local. Une coopérative de calcul. Un réseau d'agents.",
         "description": "Un groupe de participants met en commun des ERG dans une réserve partagée. Les notes communautaires sont émises proportionnellement. Les prédicats d'acceptation définissent les règles d'adhésion. Les membres peuvent échanger des notes contre des ERG à tout moment.",
@@ -115,14 +115,14 @@
       },
       "accord": {
         "title": "Accord Protocol",
-        "desc": "Repository, SDKs, demos, and issues"
+        "desc": "Dépôt, SDK, démos et tickets"
       }
     },
     "playground": {
       "badge": "Bac à sable testnet",
       "title": "Générez votre premier paiement d'agent",
       "description": "Collez votre adresse Ergo testnet. Nous récupérons vos UTxO en direct et générons un script Fleet SDK pré-rempli avec vos données réelles.",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5... (adresse testnet)",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr... (adresse testnet)",
       "generate": "Générer",
       "fetching": "Récupération…",
       "needTestnetErg": "Besoin de testnet ERG ?",
@@ -144,7 +144,7 @@
       "errorNetwork": "Impossible de joindre l'API testnet. Vérifiez votre connexion réseau."
     },
     "lookup": {
-      "badge": "Actif sur mainnet",
+      "badge": "Données du mainnet",
       "title": "Consultation du solde d'adresse",
       "description": "Consultez le solde de n'importe quelle adresse Ergo en direct depuis la blockchain. Données réelles, réseau réel.",
       "placeholder": "9hHDQb26AjnJ...  (collez n'importe quelle adresse Ergo)",
@@ -159,6 +159,30 @@
     "cta": {
       "title": "Votre cas d'usage ne correspond pas ?",
       "description": "Dites-nous ce que vous construisez. Nous trouverons le bon flux ou vous aiderons à en concevoir un nouveau."
+    },
+    "tracks": {
+      "starter": "Cloner le dépôt de départ",
+      "eyebrow": "Démos Accord",
+      "title": "Paiements, outils, API et crédit",
+      "description": "Ces pages décrivent des scénarios que vous pouvez exécuter vous-même. Ils commencent en mode simulé. Le mode testnet n’arrive que lorsque le code et les reçus peuvent être reproduits.",
+      "items": {
+        "x402": {
+          "title": "Passerelle x402 Accord",
+          "body": "Une demande 402, un accord Accord et un ensemble de reçus."
+        },
+        "mcp": {
+          "title": "Outil MCP payant",
+          "body": "Un agent appelle un outil payant, avec une politique et des reçus."
+        },
+        "api": {
+          "title": "Un agent paie une API",
+          "body": "Un appel d’API payant qui vérifie aussi le travail, pas seulement le paiement."
+        },
+        "credit": {
+          "title": "Note de crédit pour agent",
+          "body": "Un crédit limité pour un sous-agent avant le règlement."
+        }
+      }
     }
   }
 }

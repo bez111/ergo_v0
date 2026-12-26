@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "ErgoScript 패턴 — Ergo 스마트 계약 템플릿 | ergo.org",
-      "description": "18개의 검증된 ErgoScript 스마트 계약 패턴. 토큰 메커니즘, 타임락, 멀티시그, DeFi 프리미티브, 오라클 통합. 복사, 수정, 배포."
+      "title": "ErgoScript 패턴 — Ergo 스마트 계약 템플릿",
+      "description": "성숙도 배지가 붙은 ErgoScript 스마트 컨트랙트 패턴 18종. 토큰, 타임락, 멀티시그, DeFi 요소, 오라클 연동. 복사해 수정하고, 메인넷에 올리기 전에 상태를 확인하세요.",
+      "keywords": "ErgoScript 패턴, Ergo 스마트 컨트랙트, ErgoScript 예제, eUTXO 패턴, Ergo 개발자, 블록체인 패턴, DeFi 패턴, 복사 붙여넣기 스마트 컨트랙트"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "패턴",
-      "subtitle": "Ergo를 위한 검증된 스마트 계약 패턴. 복사, 수정, 배포. 토큰 메커니즘에서 DeFi 프리미티브까지."
+      "subtitle": "성숙도 배지가 붙은 Ergo 스마트 컨트랙트 패턴. 복사해 수정하고, 프로덕션에 쓰기 전에 각 패턴의 상태를 확인하세요."
     },
     "search": {
       "placeholder": "패턴 검색 (예: 'swap', 'multisig', 'oracle')...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "개발 패턴"
     },
+    "resources": "자료",
+    "relatedPatterns": "관련 패턴",
+    "difficulty": {
+      "beginner": "초급",
+      "intermediate": "중급",
+      "advanced": "고급",
+      "expert": "전문가"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "플레이북 탐색",
+      "builderResources": "빌더 리소스",
+      "heading": "다음은",
+      "headingAccent": "무엇인가요?",
+      "browseAllPatterns": "모든 패턴 보기",
+      "browsePatternsSubtitle": "18개 패턴 이용 가능",
+      "explorePlaybooksSubtitle": "단계별 가이드",
+      "builderResourcesSubtitle": "전체 개발 도구"
+    },
+    "emailCapture": {
+      "title": "ErgoScript 실력을 향상시키세요",
+      "description": "새로운 패턴, 튜토리얼, 개발자 리소스 알림을 받으세요."
+    },
     "hero": {
       "viewCode": "코드 보기"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "수수료 고려사항",
       "relatedPatterns": "관련 패턴"
     },
-    "copyCode": "코드 복사",
-    "whatsNext": {
-      "heading": "다음은",
-      "headingAccent": "무엇인가요?",
-      "browseAllPatterns": "모든 패턴 보기",
-      "browsePatternsSubtitle": "18개 패턴 이용 가능",
-      "explorePlaybooks": "플레이북 탐색",
-      "explorePlaybooksSubtitle": "단계별 가이드",
-      "builderResources": "빌더 리소스",
-      "builderResourcesSubtitle": "전체 개발 도구"
-    },
-    "emailCapture": {
-      "title": "ErgoScript 실력을 향상시키세요",
-      "description": "새로운 패턴, 튜토리얼, 개발자 리소스 알림을 받으세요."
-    }
+    "copyCode": "코드 복사"
   }
 }

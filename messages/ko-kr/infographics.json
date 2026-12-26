@@ -1,40 +1,9 @@
 {
-  "infographicDetail": {
-    "seo": {
-      "titleSuffix": "Ergo 인포그래픽",
-      "notFound": {
-        "title": "인포그래픽을 찾을 수 없습니다",
-        "description": "요청한 인포그래픽을 찾을 수 없습니다."
-      }
-    },
-    "backToInfographics": "인포그래픽으로 돌아가기",
-    "published": "게시됨",
-    "minRead": "분 읽기",
-    "tags": "태그",
-    "exploreMore": {
-      "title": "더 많은 Ergo 인포그래픽 탐색",
-      "description": "Ergo의 PoW, eUTXO 스마트 컨트랙트, 스토리지 렌트, 프라이버시 등에 관한 시각적 가이드를 발견하세요.",
-      "button": "모든 인포그래픽 보기"
-    }
-  },
   "infographicsPage": {
     "seo": {
       "title": "Ergo 블록체인 인포그래픽 — PoW, DeFi, 스토리지 렌트 & 프라이버시 시각적 가이드",
       "description": "Ergo의 시각적 설명을 발견하세요: PoW 합의, eUTXO 스마트 컨트랙트, 스토리지 렌트, Sigma 프라이버시, NiPoPoWs 등. 저장, 공유하고 출처 표시하여 재사용하세요.",
       "keywords": "Ergo 인포그래픽, 블록체인 시각적 가이드, Ergo PoW 설명, eUTXO 다이어그램, 스토리지 렌트 시각화, Sigma 프로토콜 인포그래픽, NiPoPoWs 설명, Ergo vs VC 체인, Autolykos 채굴, ErgoScript 튜토리얼, 오라클 풀 다이어그램, 블록체인 교육, 시각적 학습, Ergo 에코시스템"
-    },
-    "schema": {
-      "collection": {
-        "name": "Ergo 블록체인 인포그래픽",
-        "description": "Ergo의 PoW, eUTXO 스마트 컨트랙트, 스토리지 렌트, 프라이버시 및 글로벌 결제에 관한 시각적 가이드. ergoblockchain.org에 출처 표시하여 저장, 공유 및 재사용하세요."
-      },
-      "breadcrumbs": {
-        "infographics": "인포그래픽"
-      },
-      "itemList": {
-        "name": "Ergo 블록체인 인포그래픽 컬렉션",
-        "description": "Ergo의 PoW, eUTXO 스마트 컨트랙트, 스토리지 렌트, 프라이버시 및 글로벌 결제에 관한 시각적 가이드."
-      }
     },
     "breadcrumbs": {
       "infographics": "인포그래픽"
@@ -49,7 +18,6 @@
     },
     "filters": {
       "searchPlaceholder": "인포그래픽 검색 (예: '스토리지 렌트', 'NiPoPoWs', 'VC 체인')",
-      "filters": "필터",
       "sortNewest": "최신순",
       "sortPopular": "인기순",
       "sortAZ": "가나다순"
@@ -65,7 +33,6 @@
       "next": "다음"
     },
     "card": {
-      "new": "새로운",
       "visualGuide": "시각적 가이드"
     },
     "shareMenu": {
@@ -76,15 +43,13 @@
       "shareOn": "공유 위치",
       "copyLink": "링크 복사",
       "linkCopied": "링크 복사됨",
-      "linkCopiedToast": "Ergo를 퍼뜨려 주셔서 감사합니다.",
       "downloadTitle": "다운로드",
       "downloadDescription": "소셜, 블로그 및 데크에서 이 인포그래픽을 재사용하기 위한 최적의 형식을 선택하세요.",
       "pngStandard": "PNG - 표준 (1920x1080)",
       "pngStandardDesc": "데스크톱 및 소셜 피드용 가로 PNG",
       "embedCode": "임베드 코드 (HTML)",
       "embedCodeDesc": "이 인포그래픽을 삽입하는 HTML 스니펫 복사",
-      "embedCopied": "임베드 코드가 클립보드에 복사되었습니다.",
-      "close": "닫기"
+      "embedCopied": "임베드 코드가 클립보드에 복사되었습니다."
     },
     "howToUse": {
       "title": "이 인포그래픽 사용 방법",
@@ -109,7 +74,7 @@
         "title": "자주 묻는 질문",
         "items": [
           {
-            "href": "/questions/what-is-ergo",
+            "href": "/questions/what-is-ergo-blockchain",
             "text": "Ergo 블록체인이란 무엇인가요?"
           },
           {

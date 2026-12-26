@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "ErgoScript Muster — Smart-Contract-Vorlagen für Ergo | ergo.org",
-      "description": "18 bewährte ErgoScript-Smart-Contract-Muster. Token-Mechaniken, Zeitsperren, Multisig, DeFi-Primitive, Oracle-Integration. Kopieren, anpassen und deployen."
+      "title": "ErgoScript Muster — Smart-Contract-Vorlagen für Ergo",
+      "description": "18 Smart-Contract-Muster für ErgoScript mit Reifegrad-Kennzeichnung: Token-Mechanik, Zeitsperren, Multisig, DeFi-Bausteine, Orakel-Anbindung. Kopieren, anpassen und vor dem Einsatz im Mainnet den Status prüfen.",
+      "keywords": "ErgoScript Muster, Ergo Smart Contracts, ErgoScript Beispiele, eUTXO Muster, Ergo Entwickler, Blockchain Muster, DeFi Muster, kopierfertige Smart Contracts"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "Muster",
-      "subtitle": "Bewährte Smart-Contract-Muster für Ergo. Kopieren, anpassen und deployen. Von Token-Mechaniken bis DeFi-Primitive."
+      "subtitle": "Smart-Contract-Muster für Ergo mit Reifegrad-Kennzeichnung. Kopieren, anpassen und den Status jedes Musters prüfen, bevor Sie sich in der Produktion darauf verlassen."
     },
     "search": {
       "placeholder": "Muster suchen (z.B. 'swap', 'multisig', 'oracle')...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "Entwicklungsmuster"
     },
+    "resources": "Ressourcen",
+    "relatedPatterns": "Verwandte Muster",
+    "difficulty": {
+      "beginner": "Anfänger",
+      "intermediate": "Mittelstufe",
+      "advanced": "Fortgeschritten",
+      "expert": "Experte"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "Leitfäden erkunden",
+      "builderResources": "Builder-Ressourcen",
+      "heading": "Was kommt",
+      "headingAccent": "als Nächstes?",
+      "browseAllPatterns": "Alle Muster ansehen",
+      "browsePatternsSubtitle": "18 Muster verfügbar",
+      "explorePlaybooksSubtitle": "Schritt-für-Schritt-Anleitungen",
+      "builderResourcesSubtitle": "Vollständiges Dev-Toolkit"
+    },
+    "emailCapture": {
+      "title": "Verbessere deine ErgoScript-Fähigkeiten",
+      "description": "Erhalte Benachrichtigungen über neue Muster, Tutorials und Entwickler-Ressourcen."
+    },
     "hero": {
       "viewCode": "Code ansehen"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "Gebührenhinweise",
       "relatedPatterns": "Verwandte Muster"
     },
-    "copyCode": "Code kopieren",
-    "whatsNext": {
-      "heading": "Was kommt",
-      "headingAccent": "als Nächstes?",
-      "browseAllPatterns": "Alle Muster ansehen",
-      "browsePatternsSubtitle": "18 Muster verfügbar",
-      "explorePlaybooks": "Leitfäden erkunden",
-      "explorePlaybooksSubtitle": "Schritt-für-Schritt-Anleitungen",
-      "builderResources": "Builder-Ressourcen",
-      "builderResourcesSubtitle": "Vollständiges Dev-Toolkit"
-    },
-    "emailCapture": {
-      "title": "Verbessere deine ErgoScript-Fähigkeiten",
-      "description": "Erhalte Benachrichtigungen über neue Muster, Tutorials und Entwickler-Ressourcen."
-    }
+    "copyCode": "Code kopieren"
   }
 }

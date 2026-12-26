@@ -1,18 +1,15 @@
 {
   "minersPage": {
+    "seo": {
+      "title": "Ergo（ERG）挖礦：適合 GPU、抗 ASIC",
+      "description": "如何用 GPU 開始 Ergo 挖礦：抗 ASIC 的 Autolykos 演算法、硬體與軟體、活躍礦池、設定步驟和收益計算器。"
+    },
     "hero": {
-      "title": "使用 GPU 挖礦。永久獲利。保持盈利。",
-      "subtitle": "抗 ASIC 演算法。公平獎勵。儲存租金確保礦工在發行結束後仍能獲得報酬。",
+      "title": "用 GPU 挖 ERG。",
+      "subtitle": "抗 ASIC 演算法。公平獎勵。發行結束後，儲存租金仍會為礦工帶來收入。收益取決於難度、ERG 價格和電費；購買硬體前請先用計算器試算。",
       "cta": "開始挖掘 Ergo",
       "checkProfitability": "查看收益性",
       "whyMine": "為什麼挖掘 Ergo 而非其他幣種？"
-    },
-    "stats": {
-      "networkHashrate": "網路算力",
-      "blockReward": "區塊獎勵",
-      "blockTime": "出塊時間",
-      "activeMiners": "活躍礦工",
-      "miningPools": "礦池"
     },
     "breadcrumbs": {
       "home": "首頁",
@@ -47,19 +44,19 @@
     },
     "coreValues": {
       "asicResistant": {
-        "title": "抗 ASIC",
-        "description": "僅限 GPU 挖礦。無 ASIC。沒有工業農場擠壓您。您的遊戲顯卡保持競爭力。",
-        "highlight": "公平競爭環境"
+        "title": "設計上抗 ASIC",
+        "description": "Autolykos v2 需要大量記憶體，設計目標是讓 GPU 使用者持續能夠參與挖礦。收益仍取決於硬體、電費、ERG 價格、難度和礦池費用；購買硬體前請用最新的計算器確認。",
+        "highlight": "適合 GPU"
       },
       "fairLaunch": {
         "title": "公平發行",
-        "description": "零預挖。零開發者稅。零創投分配。自第一天起每枚 ERG 均公平挖出。",
+        "description": "沒有預挖，也沒有創投配額。4.43% 的國庫已在最初 2.5 年撥付完畢；如今區塊獎勵歸礦工所有。",
         "highlight": "無內部人拋售"
       },
       "realUseCases": {
-        "title": "真實使用場景",
-        "description": "DeFi、DEX、隱私功能創造實際需求。不只是炒作——真實效用驅動價值。",
-        "highlight": "可持續的需求"
+        "title": "活躍的生態系統",
+        "description": "DeFi、DEX、隱私功能和智能體經濟帶來了超越純粹投機的鏈上活動。需求和價格仍受整體市場狀況影響。",
+        "highlight": "鏈上活動"
       },
       "storageRent": {
         "title": "儲存租金",
@@ -87,18 +84,29 @@
       "gpuPresets": "熱門 GPU 預設：",
       "readyToStart": "準備好開始挖礦了嗎？",
       "poolFee": "礦池費用（%）",
-      "monthlyProfit": "每月利潤",
-      "yearlyProfit": "每年利潤"
+      "perDay": "≈ 每天 {amount} USD",
+      "days": "{count, plural, other {# 天}}",
+      "months": "≈ {count} 個月",
+      "notProfitable": "無法獲利",
+      "guide": "依照我們的逐步指南，用您的 GPU 開始挖 ERG"
     },
     "pools": {
-      "title": "礦池",
-      "titleHighlight": "目錄",
-      "titleSuffix": "Directory",
+      "title": "Ergo",
+      "titleHighlight": "礦池",
+      "titleSuffix": "目錄",
       "hashrate": "算力",
       "miners": "礦工",
       "minPayout": "最低支付",
       "payment": "支付方式",
-      "noPoolsFound": "找不到符合您條件的礦池"
+      "noPoolsFound": "找不到符合您條件的礦池",
+      "subtitle": "依手續費、功能與所在位置選擇礦池",
+      "all": "所有礦池",
+      "beginner": "適合新手",
+      "lowFee": "手續費最低",
+      "decentralized": "去中心化",
+      "fee": "手續費 {fee}",
+      "volatile": "算力與礦工人數變化很快，開始挖礦前請先查看礦池自己的頁面。",
+      "visit": "前往礦池"
     },
     "software": {
       "title": "挖礦",
@@ -145,77 +153,8 @@
           "fee": "1%",
           "recommended": "進階用戶"
         }
-      ]
-    },
-    "miningPools": {
-      "items": [
-        {
-          "name": "GetBlok",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "自動兌換",
-            "行動應用",
-            "API 存取"
-          ]
-        },
-        {
-          "name": "2Miners",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.1 ERG",
-          "features": [
-            "全天候支援",
-            "Telegram 機器人",
-            "電子郵件提醒"
-          ]
-        },
-        {
-          "name": "HeroMiners",
-          "fee": "0.9%",
-          "paymentSystem": "PROP",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "SSL 支援",
-            "礦工統計",
-            "Discord 機器人"
-          ]
-        },
-        {
-          "name": "WoolyPooly",
-          "fee": "0.9%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "獨立挖礦",
-            "Telegram 機器人",
-            "MEV 獎勵"
-          ]
-        },
-        {
-          "name": "F2Pool",
-          "fee": "2%",
-          "paymentSystem": "PPS+",
-          "minPayout": "1 ERG",
-          "features": [
-            "行動應用",
-            "多幣種",
-            "即時支付"
-          ]
-        },
-        {
-          "name": "Nanopool",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "1 ERG",
-          "features": [
-            "電子郵件通知",
-            "API",
-            "多語言"
-          ]
-        }
-      ]
+      ],
+      "subtitle": "選擇適合您 GPU 的挖礦軟體"
     },
     "miningSteps": {
       "items": [
@@ -224,8 +163,8 @@
           "title": "檢查您的硬體",
           "description": "驗證 GPU 相容性和電源要求，以獲得最佳挖礦性能。",
           "details": [
-            "NVIDIA GTX 1060 6GB+ 或 AMD RX 580 8GB+",
-            "最低需要 4GB VRAM",
+            "NVIDIA RTX 3060 12GB+ 或 AMD RX 580 8GB+",
+            "最低需要 8GB VRAM",
             "穩定電源（推薦 80+ Gold）",
             "足夠的冷卻和通風"
           ],
@@ -267,10 +206,14 @@
           ],
           "duration": "持續進行"
         }
-      ]
+      ],
+      "title": "如何開始挖 Ergo：逐步說明",
+      "subtitle": "從您的 GPU 到第一批 ERG 的清楚路徑。",
+      "step": "步驟 {number}",
+      "openGuide": "開啟挖礦指南"
     },
     "comparison": {
-      "title": "ERG 挖礦如何比較",
+      "title": "為什麼選擇 Ergo，而不是 BTC、ETH 或 XMR？",
       "headers": {
         "criterion": "標準",
         "bitcoin": "Bitcoin",
@@ -375,7 +318,10 @@
             "text": "GPU 顯卡可行"
           }
         }
-      ]
+      ],
+      "subtitle": "Ergo 的設計讓 GPU 礦工能真正參與保護一個有用的網路，而不只是追逐短暫的漲勢。",
+      "tableTitle": "挖礦比較：Ergo、BTC、ETH 與 XMR",
+      "footnote": "此比較著重於 GPU 礦工的可及性、永續性與長期前景。"
     },
     "tools": {
       "openTool": "開啟工具",
@@ -397,250 +343,98 @@
           "name": "儲存租金經濟學",
           "description": "儲存租金如何確保礦工的長期激勵。"
         }
-      ]
+      ],
+      "title": "挖礦計算器與工具"
     },
     "joinNetwork": {
       "title": "加入",
       "titleHighlight": "網路",
       "startMining": {
         "title": "立即開始挖礦",
-        "subtitle": "完整指南"
+        "subtitle": "完整指南",
+        "text": "附工具與最佳化訣竅的逐步設定指南"
       },
       "joinChat": {
         "title": "加入礦工聊天",
-        "subtitle": "社群支援"
+        "subtitle": "社群支援",
+        "text": "與經驗豐富的礦工交流，並即時獲得協助"
       },
       "learnEconomics": {
         "title": "了解經濟學",
-        "subtitle": "長期可行性"
+        "subtitle": "長期可行性",
+        "text": "了解 Ergo 永續的挖礦經濟與儲存租金"
       },
       "holdLongTerm": {
         "title": "想要長期持有？",
-        "description": "了解 ERG 作為價值儲存和投資"
-      }
+        "description": "了解 ERG 作為價值儲存和投資",
+        "cta": "面向持幣者"
+      },
+      "subtitle": "準備好開始挖礦了嗎？選擇下一步"
     },
     "faq": {
       "title": "挖礦常見問題",
       "questions": {
         "0": {
-          "question": "挖掘 ERG 需要什麼硬體？",
-          "answer": "任何擁有 4GB+ VRAM 的現代 GPU 都可以高效挖掘 ERG。AMD 和 NVIDIA 顯卡都能很好地工作。熱門選擇包括 RTX 3070、RTX 4070 和 RX 6800。"
-        },
-        "1": {
-          "question": "應該使用哪種挖礦軟體？",
-          "answer": "lolMiner 和 T-Rex 是 ERG 挖礦最受歡迎的選擇。兩者都是免費的（有開發者費用），支持 Windows 和 Linux。"
-        },
-        "2": {
-          "question": "當前區塊獎勵是多少？",
-          "answer": "當前區塊獎勵是動態調整的。查看上面的網路統計以獲取最新獎勵金額。"
-        },
-        "3": {
-          "question": "獨立挖礦有利可圖嗎？",
-          "answer": "對於大多數礦工，礦池挖礦更為穩定。獨立挖礦需要足夠的算力才能定期找到區塊。"
+          "question": "挖掘 ERG 需要什麼硬體？"
         },
         "4": {
-          "question": "Ergo 挖礦仍然有利可圖嗎？",
-          "answer": "收益性取決於您的電費、硬體效率和當前網路難度。使用挖礦計算器估算收益。許多礦工發現 Ergo 相比主要幣種競爭較少，因此有利可圖。"
+          "question": "Ergo 挖礦仍然有利可圖嗎？"
         },
         "5": {
-          "question": "ASIC 會進入 Ergo 嗎？",
-          "answer": "Ergo 使用 Autolykos 演算法，專門設計為通過記憶體硬計算抗 ASIC。如果 ASIC 威脅去中心化，演算法可以更新。社群致力於保持挖礦對 GPU 礦工可及。"
+          "question": "ASIC 會進入 Ergo 嗎？"
         },
         "6": {
-          "question": "Ergo 開發團隊有多穩定？",
-          "answer": "Ergo 擁有一個強大、活躍的開發團隊，由經驗豐富的密碼學家和區塊鏈研究人員領導。該項目是開源的，有定期更新和清晰的路線圖。查看 GitHub 活動並加入 Discord 查看活躍社群。"
+          "question": "Ergo 開發團隊有多穩定？"
         },
         "7": {
-          "question": "儲存租金如何影響礦工？",
-          "answer": "儲存租金是一種獨特的機制，為礦工提供區塊獎勵之外的收入。當發行結束時，礦工將繼續從休眠盒子收取的儲存租金中獲得收益。這確保了長期的網路安全性和礦工盈利能力。"
+          "question": "儲存租金如何影響礦工？"
         }
       }
-    }
-  },
-  "mining": {
-    "title": "挖掘 Ergo（ERG）",
-    "description": "了解如何使用 Autolykos 工作量證明演算法挖掘 ERG",
-    "subDescription": "透過我們的完整指南立即開始挖掘 ERG。設置、收益計算器和礦池推薦。",
-    "seo": {
-      "title": "挖掘 ERG - 完整 Ergo 挖礦指南 | Autolykos PoW",
-      "description": "挖掘 Ergo（ERG）加密貨幣的完整指南。了解 Autolykos 演算法、挖礦設置、收益性和最佳礦池。",
-      "keywords": "挖掘 ERG, Ergo 挖礦, Autolykos, 工作量證明, 礦池, GPU 挖礦, 挖礦收益",
-      "openGraph": {
-        "title": "挖掘 ERG - 完整指南",
-        "description": "透過我們的全面指南開始挖掘 Ergo 加密貨幣",
-        "imageAlt": "Ergo 挖礦指南"
+    },
+    "path": {
+      "eyebrow": "礦工路徑",
+      "title": "把對硬體的好奇心化為對網路的參與。",
+      "text": "給礦工的簡短路徑：設定方法、網路狀況、發行量資料，以及礦池與單人挖礦的詳細文件。",
+      "start": {
+        "label": "開始挖礦",
+        "text": "硬體、軟體、礦池與首次設定，都在本頁的指南中。"
       },
-      "twitter": {
-        "title": "挖掘 ERG - 完整指南",
-        "description": "了解如何挖掘 Ergo（ERG）加密貨幣"
+      "data": {
+        "label": "查看挖礦資料",
+        "text": "算力、難度、出塊時間、獎勵與資料來源狀態。"
+      },
+      "emission": {
+        "label": "查看發行量",
+        "text": "了解流通供應量、目前的區塊獎勵與遞減情況。"
+      },
+      "docs": {
+        "label": "閱讀文件",
+        "text": "礦池、單人挖礦、節點與疑難排解的詳細指南。"
       }
     },
-    "cta": {
-      "calculator": "挖礦計算器"
+    "snapshot": {
+      "title": "網路現況",
+      "note": "由人工查核，並非即時資料。",
+      "verified": "已於 {date} 依據 {source} 查核。",
+      "hint": "獎勵取決於算力與難度。購買硬體前，請務必先查看區塊瀏覽器。",
+      "explorer": "在瀏覽器中查看"
     },
-    "networkStats": {
-      "title": "網路統計",
-      "hashrate": "算力",
-      "blockTime": "出塊時間",
-      "reward": "區塊獎勵",
-      "miners": "活躍礦工"
+    "related": {
+      "title": "探索挖礦",
+      "text": "深入了解 Ergo 的挖礦技術與資源"
     },
-    "tabs": {
-      "overview": "概覽",
-      "setup": "設置指南",
-      "pools": "礦池",
-      "profitability": "收益性",
-      "gettingStarted": "入門",
-      "hardware": "硬體",
-      "calculator": "計算器",
-      "help": "幫助"
+    "newsletter": {
+      "title": "掌握挖礦最新消息",
+      "text": "挖礦指南、獲利更新與技術進展，直接寄到您的信箱"
     },
-    "stats": {
-      "hashrate": "210 TH/s",
-      "blockTime": "2 分鐘",
-      "reward": "1.2 ERG",
-      "miners": "12,847"
-    },
-    "seoSchema": {
-      "name": "如何挖掘 Ergo（ERG）",
-      "description": "使用 GPU 挖掘 Ergo 加密貨幣的完整指南",
-      "supply": {
-        "gpu": "顯示卡（GPU）",
-        "software": "挖礦軟體",
-        "wallet": "Ergo 錢包"
-      },
-      "tool": {
-        "miner": "挖礦軟體",
-        "pool": "礦池"
-      },
-      "steps": {
-        "compatibility": {
-          "name": "檢查 GPU 相容性",
-          "text": "確保您的 GPU 至少有 4GB 記憶體"
-        },
-        "download": {
-          "name": "下載挖礦軟體",
-          "text": "獲取相容的礦機，如 NBMiner 或 TeamRedMiner"
-        },
-        "pool": {
-          "name": "選擇礦池",
-          "text": "選擇具有良好算力和低費用的礦池"
-        },
-        "configure": {
-          "name": "配置礦機",
-          "text": "在礦機配置中設置礦池地址和錢包"
-        },
-        "start": {
-          "name": "開始挖礦",
-          "text": "運行礦機並監控您的算力"
-        }
-      },
-      "calculator": {
-        "name": "Ergo 挖礦計算器",
-        "description": "計算您潛在的挖礦利潤"
-      }
-    },
-    "faq": {
-      "profitability": {
-        "question": "挖掘 ERG 有利可圖嗎？",
-        "answer": "收益性取決於電費、硬體效率和 ERG 價格。使用我們的計算器進行估算。"
-      },
-      "bestGpu": {
-        "question": "挖掘 ERG 的最佳 GPU 是什麼？",
-        "answer": "AMD RX 6800 XT 和 NVIDIA RTX 3070 在 Autolykos 挖礦中提供出色的效率。"
-      },
-      "whichPool": {
-        "question": "應該使用哪個礦池？",
-        "answer": "熱門礦池包括 HeroMiners、2Miners 和 WoolyPooly。根據費用和位置進行選擇。"
-      },
-      "earnings": {
-        "question": "我可以賺多少？",
-        "answer": "收益根據算力、網路難度和 ERG 價格而變化。查看我們的計算器進行估算。"
-      }
-    }
-  },
-  "minersData": {
-    "asic-resistant": {
-      "title": "抗 ASIC",
-      "description": "僅限 GPU 挖礦。無 ASIC。沒有工業農場擠壓您。您的遊戲顯卡保持競爭力。"
-    },
-    "fair-launch": {
-      "title": "公平發行",
-      "description": "零預挖。零開發者稅。零創投分配。自第一天起每枚 ERG 均公平挖出。"
-    },
-    "real-use-cases": {
-      "title": "真實使用場景",
-      "description": "DeFi、DEX、隱私功能創造實際需求。不只是炒作——真實效用驅動價值。"
-    },
-    "long-term-economics": {
-      "title": "長期經濟學",
-      "description": "儲存租金讓礦工永遠獲得報酬。當發行結束時，您仍然能賺到錢。為數十年而建，不是拉盤出貨。"
-    },
-    "getblok": {
-      "name": "GetBlok"
-    },
-    "2miners": {
-      "name": "2Miners"
-    },
-    "herominers": {
-      "name": "HeroMiners"
-    },
-    "woolypooly": {
-      "name": "WoolyPooly"
-    },
-    "f2pool": {
-      "name": "F2Pool"
-    },
-    "nanopool": {
-      "name": "Nanopool"
-    },
-    "nbminer": {
-      "name": "NBMiner"
-    },
-    "trex": {
-      "name": "T-Rex"
-    },
-    "teamredminer": {
-      "name": "TeamRedMiner"
-    },
-    "lolminer": {
-      "name": "lolMiner"
-    },
-    "calculator": {
-      "description": "根據您的硬體和電費計算潛在收益。",
-      "name": "挖礦收益計算器"
-    },
-    "guide": {
-      "description": "面向初學者和高級礦工的完整設置指南。",
-      "name": "官方挖礦指南"
-    },
-    "autolykos": {
-      "description": "了解 Ergo 的抗 ASIC 工作量證明演算法。",
-      "name": "Autolykos 演算法"
-    },
-    "storage-rent": {
-      "question": "儲存租金如何影響礦工？",
-      "answer": "儲存租金創造了一種可持續的費用機制，長期惠及礦工。未使用的 UTXO 隨時間支付租金，作為區塊發行之外的額外獎勵支付給礦工。這確保了發行時程結束後礦工的激勵繼續存在。"
-    },
-    "profitable": {
-      "question": "Ergo 挖礦仍然有利可圖嗎？",
-      "answer": "收益性取決於您的電費、硬體效率和當前網路難度。使用挖礦計算器估算收益。"
-    },
-    "asics": {
-      "question": "ASIC 會進入 Ergo 嗎？",
-      "answer": "Ergo 使用 Autolykos 演算法，專門設計為通過記憶體硬計算抗 ASIC。如果 ASIC 威脅去中心化，演算法可以更新。社群致力於保持挖礦對 GPU 礦工可及。"
-    },
-    "team": {
-      "question": "Ergo 開發團隊有多穩定？",
-      "answer": "Ergo 擁有一個強大、活躍的開發團隊，由經驗豐富的密碼學家和區塊鏈研究人員領導。該項目是開源的，有定期更新和清晰的路線圖。"
-    },
-    "pools": {
-      "question": "哪些礦池支持 Ergo？",
-      "answer": "熱門的 Ergo 礦池包括 Herominers、Woolypooly、2Miners、Nanopool 和 F2Pool。每個礦池有不同的費用結構和支付方式。對於較大規模的操作，獨立挖礦也是可行的。"
-    },
-    "hardware": {
-      "question": "挖掘 ERG 需要什麼硬體？",
-      "answer": "您需要至少 4GB VRAM 的 GPU。NVIDIA GTX 1060 6GB 或 AMD RX 580 8GB 是好的起點。更強大的顯卡，如 RTX 3070+ 或 RX 6700 XT+ 將更有利可圖。"
+    "answers": {
+      "hardware": "您需要至少 8 GB 顯示記憶體的 GPU。NVIDIA RTX 3060 12GB 或 AMD RX 580 8GB 是不錯的起點；RTX 3070、RX 6700 XT 與更新的顯示卡速度更快。建議與最佳化訣竅請見上方的<a>硬體指南</a>。",
+      "profit": "這取決於電價、硬體效率、ERG 價格、網路難度、礦池手續費與稅金，而且每天都在變動。購買硬體前，請先用 <a>minerstat</a> 或 <b>WhatToMine</b> 等外部計算器查證。以某些顯示卡與電價來說，挖礦會虧損。",
+      "asic": "Ergo 使用 Autolykos 演算法，以需要大量記憶體的計算來抵抗 ASIC。如果 ASIC 威脅到去中心化，可以更新演算法；社群也希望挖礦繼續向 GPU 開放。進一步了解 <a>Ergo 的 PoW 設計</a>。",
+      "team": "Ergo 是由經驗豐富的密碼學家與區塊鏈研究人員發起的開源專案。您可以自行追蹤開發進度：查看 <a>GitHub 上的活動</a>，並加入 <b>Discord</b>。",
+      "rent": "長期未使用的盒子會逐漸支付租金，這些租金會在區塊獎勵之外歸礦工所有。因此在發行結束後，礦工仍有誘因。進一步了解<a>儲存租金</a>。",
+      "poolsQuestion": "哪些礦池支援 Ergo？",
+      "pools": "知名的礦池包括 HeroMiners、WoolyPooly、2Miners、Nanopool 與 F2Pool。它們的手續費與支付方式各不相同。規模較大的礦場也可以單人挖礦。詳情請見上方的<a>礦池比較</a>。"
     }
   }
 }

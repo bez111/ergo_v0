@@ -224,7 +224,7 @@ export const playbooks: Playbook[] = [
         description: "Install Nautilus or SAFEW wallet. Write down your seed phrase offline. Never share it with anyone.",
         duration: "30 minutes",
         resources: [
-          { type: 'tool', title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: 'tool', title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
           { type: 'doc', title: "Wallet Security Guide", href: "/wallet" },
         ]
       },
@@ -242,7 +242,7 @@ export const playbooks: Playbook[] = [
         description: "Use privacy tools to reduce transaction linkability. Understand the limits, threat model, and legal context before relying on them.",
         duration: "1-2 hours",
         resources: [
-          { type: 'tool', title: "ErgoMixer", href: "https://ergomixer.com" },
+          { type: 'tool', title: "ErgoMixer", href: "https://github.com/ergoMixer/ergoMixBack/releases" },
           { type: 'doc', title: "Mixing Guide", href: "/use/privacy" },
         ]
       },
@@ -323,7 +323,7 @@ export const playbooks: Playbook[] = [
     steps: [
       {
         title: "Check Hardware Compatibility",
-        description: "Verify your GPU meets minimum requirements (4GB+ VRAM). AMD and NVIDIA cards both work.",
+        description: "Verify your GPU meets minimum requirements (8GB+ VRAM). AMD and NVIDIA cards both work.",
         duration: "15 minutes",
         resources: [
           { type: 'doc', title: "Hardware Requirements", href: "/docs/miners/Miner-Tooling" },
@@ -409,7 +409,7 @@ export const playbooks: Playbook[] = [
     difficulty: "beginner",
     timeToComplete: "1-2 hours",
     
-    heroDescription: "Ergo had no ICO, no premine, no VC allocation. 100% of ERG enters circulation through mining. This removes a major insider-allocation overhang and supports a more neutral base layer.",
+    heroDescription: "Ergo had no ICO, no premine, no VC allocation. 95.57% of ERG goes to miners, and 4.43% went to a treasury over the first 2.5 years. This removes a major insider-allocation overhang and supports a more neutral base layer.",
     
     problemStatement: "Most modern blockchains launch with massive insider allocations. VCs dump on retail. Founders control governance. 'Decentralization' becomes marketing theater.",
     solution: "Ergo's fair launch means no premine, no VC allocation, and no token-controlled foundation majority at launch. Long-term governance still depends on open participation by miners, users, builders, and the wider community.",
@@ -640,7 +640,7 @@ export const playbooks: Playbook[] = [
     ],
     
     primaryCTA: {
-      label: "Learn More",
+      label: "How Storage Rent Works",
       href: "/technology/storage-rent",
     },
     secondaryCTA: {
@@ -688,7 +688,7 @@ export const playbooks: Playbook[] = [
       },
       {
         title: "Explore Bridge Architecture",
-        description: "See how Rosen Bridge uses NiPoPoWs for trust-minimized cross-chain transfers.",
+        description: "See how Rosen Bridge confirms cross-chain transfers today, with watchers and guards.",
         duration: "1 hour",
         resources: [
           { type: 'link', title: "Rosen Bridge", href: "https://rosen.tech" },
@@ -783,10 +783,10 @@ export const playbooks: Playbook[] = [
     steps: [
       {
         title: "Install Nautilus Wallet",
-        description: "Go to nautilus.io and install the browser extension. Nautilus is the most popular Ergo wallet with full dApp support.",
+        description: "Install the Nautilus extension from the Chrome Web Store or Firefox Add-ons, not from a search ad or a look-alike site. Nautilus is the most popular Ergo wallet with full dApp support.",
         duration: "2 minutes",
         resources: [
-          { type: 'link', title: "Nautilus Official Site", href: "https://nautilus.io" },
+          { type: 'link', title: "Nautilus in the Chrome Web Store", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
           { type: 'glossary', title: "What is a Wallet?", href: "/learn/glossary/wallet" },
         ]
       },
@@ -827,7 +827,7 @@ export const playbooks: Playbook[] = [
     
     primaryCTA: {
       label: "Install Nautilus",
-      href: "https://nautilus.io",
+      href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai",
     },
     secondaryCTA: {
       label: "Learn More About Ergo",
@@ -1089,7 +1089,7 @@ export const playbooks: Playbook[] = [
         description: "Configure Nautilus or other wallets to use your local node. Enjoy instant transaction verification and maximum privacy.",
         duration: "10 min",
         resources: [
-          { type: "tool", title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: "tool", title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
         ],
       },
       {
@@ -1171,7 +1171,7 @@ export const playbooks: Playbook[] = [
         description: "Connect Nautilus wallet to the SigmaUSD interface. Ensure you have ERG for minting and transaction fees.",
         duration: "5 min",
         resources: [
-          { type: "tool", title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: "tool", title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
         ],
       },
       {
@@ -1241,16 +1241,16 @@ export const playbooks: Playbook[] = [
     difficulty: "intermediate",
     timeToComplete: "15-30 minutes",
     
-    heroDescription: "Rosen Bridge connects Ergo to other blockchains through a decentralized network of watchers. Move your assets between chains without trusting a central custodian.",
+    heroDescription: "Rosen Bridge connects Ergo to other blockchains. Watchers report transfers and a federated group of guards signs them together, so there is no single custodian.",
     
     problemStatement: "Moving assets between blockchains traditionally requires centralized exchanges or custodial bridges. These create single points of failure and require trust.",
     
-    solution: "Rosen Bridge uses a decentralized network of watchers who collectively verify cross-chain transfers. No single entity controls your funds during the bridging process.",
+    solution: "Rosen Bridge splits the work: independent watchers report transfers, and a group of guards checks and signs them together. No single party controls your funds, but the bridge relies on the majority of guards being honest.",
     
     steps: [
       {
         title: "Understand Rosen Bridge",
-        description: "Rosen uses a network of independent watchers who monitor both chains. Transfers require consensus among watchers, making it trust-minimized.",
+        description: "Independent watchers monitor the chains and report transfers. A federated group of guards checks the reports and signs the payouts together. Read about the risks before you bridge a large amount.",
         duration: "5 min",
         resources: [
           { type: "doc", title: "Rosen Bridge Docs", href: "https://docs.rosen.tech" },
@@ -1269,7 +1269,7 @@ export const playbooks: Playbook[] = [
         description: "Connect your wallet on the source chain. For Ergo, use Nautilus. For other chains, use compatible wallets like MetaMask or Nami.",
         duration: "5 min",
         resources: [
-          { type: "tool", title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: "tool", title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
         ],
       },
       {
@@ -1282,7 +1282,7 @@ export const playbooks: Playbook[] = [
       },
       {
         title: "Wait for Confirmations",
-        description: "Watchers need to observe and verify your transaction. This typically takes 10-30 minutes depending on the chains involved.",
+        description: "Watchers report your transaction and guards confirm it. This typically takes 10-30 minutes depending on the chains involved.",
         duration: "10-30 min",
       },
       {
@@ -1446,7 +1446,7 @@ export const playbooks: Playbook[] = [
         description: "Each signer generates a keypair and shares their public key. Use secure channels and verify key ownership.",
         duration: "30 min",
         resources: [
-          { type: "tool", title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: "tool", title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
         ],
       },
       {
@@ -1652,14 +1652,6 @@ export function getPlaybookBySlug(slug: string): Playbook | undefined {
 
 export function getAllPlaybookSlugs(): string[] {
   return playbooks.map(p => p.slug);
-}
-
-export function getPlaybooksByCluster(cluster: Playbook['cluster']): Playbook[] {
-  return playbooks.filter(p => p.cluster === cluster);
-}
-
-export function getPlaybooksByDifficulty(difficulty: Playbook['difficulty']): Playbook[] {
-  return playbooks.filter(p => p.difficulty === difficulty);
 }
 
 // Cluster metadata

@@ -1,13 +1,7 @@
 {
   "technology": {
     "title": "Technology",
-    "subtitle": "Advanced blockchain technology for the future of finance",
     "description": "Explore Ergo's innovative blockchain technology",
-    "sections": {
-      "useCases": "Use Cases",
-      "architecture": "Architecture",
-      "resources": "Resources"
-    },
     "hub": {
       "hero": {
         "title": "ERGO TECHNOLOGY",
@@ -135,70 +129,6 @@
           "icon": "ArrowRight"
         }
       ],
-      "faqs": [
-        {
-          "id": "what-is-eutxo",
-          "question": "What makes Ergo's eUTXO model superior to account-based blockchains?",
-          "answer": "eUTXO splits the blockchain state into independent \"boxes\" (outputs), enabling parallel smart contracts without a global state and reducing reentrancy risks. DApps become composable: complex logic can be built from simple outputs.",
-          "tag": "eUTXO",
-          "link": "/technology/eutxo-model"
-        },
-        {
-          "id": "what-is-ergoscript",
-          "question": "How does ErgoScript prevent smart contract vulnerabilities?",
-          "answer": "It's Ergo's contract language for \"money with logic\": formally verifiable code, strict typing, and built-in cryptographic primitives. Contracts are auditable and predictable - design avoids global mutable state and typical reentrancy patterns.",
-          "tag": "ErgoScript",
-          "link": "/technology/ergoscript"
-        },
-        {
-          "id": "autolykos-mining",
-          "question": "Why is Autolykos considered decentralized and energy-efficient?",
-          "answer": "Memory-hard and ASIC-resistant - fair for ordinary miners. Rewards favor solo mining and reduce pool dependence, keeping the network secure with moderate energy use.",
-          "tag": "PoW",
-          "link": "/technology/secure-pow"
-        },
-        {
-          "id": "storage-rent",
-          "question": "How does Storage Rent solve blockchain sustainability?",
-          "answer": "Unspent coins after ~4 years start paying \"rent\" - this is state recycling: prevents unlimited blockchain growth and ensures miners earn revenue even after emissions end.",
-          "tag": "Storage",
-          "link": "/technology/storage-rent"
-        },
-        {
-          "id": "sigma-protocols",
-          "question": "What privacy features does Ergo offer natively?",
-          "answer": "Sigma protocols provide native zero-knowledge proofs, ring signatures, multisig/threshold schemes, and private payments without external hacks. This simplifies building confidential dApps.",
-          "tag": "Privacy",
-          "link": "/technology/privacy-features"
-        },
-        {
-          "id": "nipopows",
-          "question": "How do NIPoPoWs enable instant mobile wallet sync?",
-          "answer": "\"Tiny\" blockchain proofs that allow light clients, instant mobile sync, and trustless cross-chain bridges without full nodes.",
-          "tag": "Light clients",
-          "link": "/technology/nipopows"
-        },
-        {
-          "id": "oracle-pools",
-          "question": "Why are Ergo's Oracle Pools more secure than Chainlink?",
-          "answer": "Protocol-native, composable data feeds without a central operator - no single point of bribery or failure. Can be plugged into any contract.",
-          "tag": "Oracles",
-          "link": "/technology/oracle-pools"
-        },
-        {
-          "id": "subblocks",
-          "question": "How do Subblocks provide faster provisional transaction feedback?",
-          "answer": "Splitting blocks into input blocks and ordering blocks speeds up payment and dApp feedback without trusted sequencers. Layer-1 security still follows ordering-block consensus and the Matrix implementation is in devnet/test rollout.",
-          "tag": "Scaling"
-        },
-        {
-          "id": "tokens-nfts",
-          "question": "How to create tokens and NFTs on Ergo without smart contracts?",
-          "answer": "Yes - issuance is native at the protocol layer, in a single transaction. True native assets are instantly composable with dApps.",
-          "tag": "Tokens & NFTs",
-          "link": "/technology/native-tokens"
-        }
-      ],
       "faqTitle": "Frequently Asked Questions",
       "whatsNext": {
         "title": "What's Next?",
@@ -217,6 +147,11 @@
       "finalCta": {
         "title": "Deep Dive into Ergo Technology",
         "description": "Get the latest technical insights, protocol updates, and development guides delivered to your inbox"
+      },
+      "agentStrip": {
+        "title": "These parts power the agent economy",
+        "description": "eUTXO, ErgoScript and Babel Fees are the base for settling autonomous work, Notes, receipts and acceptance predicates on Ergo.",
+        "link": "Agent economy"
       }
     },
     "seo": {
@@ -232,44 +167,6 @@
     "schema": {
       "headline": "Ergo Blockchain Technology Stack",
       "description": "Comprehensive overview of Ergo's technological innovations including eUTXO, ErgoScript, and Sigma protocols",
-      "about": {
-        "eutxo": {
-          "name": "eUTXO Model",
-          "description": "Extended UTXO model enabling parallel execution"
-        },
-        "ergoscript": {
-          "name": "ErgoScript",
-          "description": "Secure, declarative language for programmable money"
-        },
-        "sigma": {
-          "name": "Sigma Protocols",
-          "description": "Native zero-knowledge proofs and privacy features"
-        },
-        "autolykos": {
-          "name": "Autolykos",
-          "description": "Memory-hard Proof of Work algorithm"
-        },
-        "storageRent": {
-          "name": "Storage Rent",
-          "description": "Sustainable blockchain state management"
-        },
-        "nipopows": {
-          "name": "NIPoPoWs",
-          "description": "Non-Interactive Proofs of Proof-of-Work"
-        }
-      },
-      "breadcrumbs": {
-        "home": "Home",
-        "technology": "Technology"
-      },
-      "itemList": {
-        "name": "Ergo Blockchain Technology Features",
-        "description": "Comprehensive list of Ergo blockchain technology features including eUTXO, ErgoScript, Autolykos PoW, and more."
-      },
-      "speakable": {
-        "headline": "Ergo Technology Stack",
-        "summary": "Ergo uses eUTXO model for parallel execution, ErgoScript for secure contracts, and Sigma protocols for privacy"
-      },
       "faq": {
         "0": {
           "question": "How is eUTXO on Ergo different from the account model?",
@@ -310,186 +207,11 @@
       }
     },
     "hero": {
-      "title": "Next-Generation Blockchain Technology",
       "subtitle": "Built for the Future of Finance",
-      "description": "Ergo combines proven concepts with innovative solutions to create the most advanced smart contract platform",
-      "cta": {
-        "explore": "Explore Features",
-        "documentation": "View Documentation"
-      }
+      "description": "Ergo combines proven concepts with innovative solutions to create the most advanced smart contract platform"
     },
     "features": {
-      "eutxo": {
-        "title": "Extended UTXO Model",
-        "description": "Advanced smart contract capabilities with the security of Bitcoin's UTXO model",
-        "details": {
-          "parallel": {
-            "title": "Parallel Execution",
-            "description": "Smart contracts run independently without global state conflicts."
-          },
-          "composability": {
-            "title": "Composability",
-            "description": "Build complex DeFi applications from simple, reusable components."
-          },
-          "security": {
-            "title": "Bitcoin-Level Security",
-            "description": "Inherits UTXO's battle-tested double-spend protection."
-          }
-        }
-      },
       "ergoscript": {
-        "title": "ErgoScript",
-        "subtitle": "Secure Smart Contract Language",
-        "description": "Powerful smart contract language designed for security and flexibility. Features built-in Sigma protocols for zero-knowledge proofs and formal verification support for bulletproof contracts.",
-        "details": {
-          "verification": {
-            "title": "Formal Verification",
-            "description": "Mathematically provable contract behavior"
-          },
-          "privacy": {
-            "title": "Built-in Privacy",
-            "description": "Zero-knowledge proofs and confidential transactions"
-          },
-          "safety": {
-            "title": "Type Safety",
-            "description": "Compile-time guarantees prevent runtime errors"
-          }
-        },
-        "lastUpdated": "Last updated",
-        "tabs": {
-          "overview": "Overview",
-          "examples": "Code Examples",
-          "technical": "Technical Details",
-          "useCases": "Use Cases"
-        },
-        "keyFeatures": {
-          "title": "Key Features",
-          "functional": {
-            "title": "Functional Programming",
-            "description": "Based on Scala with immutable data structures"
-          },
-          "secure": {
-            "title": "Secure by Design",
-            "description": "Prevents reentrancy and common vulnerabilities"
-          },
-          "verifiable": {
-            "title": "Formally Verifiable",
-            "description": "Mathematical proofs for contract correctness"
-          }
-        },
-        "features": {
-          "security": {
-            "title": "Security First",
-            "description": "Built-in protection against common smart contract vulnerabilities",
-            "benefits": [
-              "No protocol-level reentrancy by construction (application bugs still possible)",
-              "Formal verification support",
-              "Type safety guarantees"
-            ]
-          },
-          "expressiveness": {
-            "title": "Highly Expressive",
-            "description": "Rich language features for complex financial contracts",
-            "benefits": [
-              "Sigma protocols integration",
-              "Advanced cryptographic primitives",
-              "Multi-stage protocols support"
-            ]
-          },
-          "efficiency": {
-            "title": "Efficient Execution",
-            "description": "Optimized for performance and cost-effectiveness",
-            "benefits": [
-              "Predictable execution costs",
-              "Parallel transaction processing"
-            ]
-          },
-          "cryptography": {
-            "title": "Native Cryptography",
-            "description": "Built-in support for advanced cryptographic operations",
-            "benefits": [
-              "Zero-knowledge proofs",
-              "Ring signatures",
-              "Multi-signatures"
-            ]
-          },
-          "composability": {
-            "title": "Composable Design",
-            "description": "Build complex protocols from simple components",
-            "benefits": [
-              "Modular contract architecture",
-              "Reusable code patterns"
-            ]
-          },
-          "verification": {
-            "title": "Formal Verification",
-            "description": "Mathematical proofs for contract correctness",
-            "benefits": [
-              "Compile-time verification",
-              "Runtime safety checks"
-            ]
-          }
-        },
-        "examples": {
-          "timelock": {
-            "title": "Time-locked Contract",
-            "description": "Simple time-based spending condition"
-          },
-          "multisig": {
-            "title": "Multi-Signature Wallet",
-            "description": "Require multiple signatures for spending"
-          },
-          "oracle": {
-            "title": "Oracle Data Usage",
-            "description": "Access external data in smart contracts"
-          }
-        },
-        "technical": {
-          "title": "Technical Details",
-          "language": {
-            "aspect": "Language Foundation",
-            "detail": "Based on Scala with functional programming paradigms and strong type system"
-          },
-          "model": {
-            "aspect": "Execution Model",
-            "detail": "Runs on eUTXO model enabling parallel execution and local state management"
-          },
-          "cryptography": {
-            "aspect": "Cryptographic Features",
-            "detail": "Native Sigma protocols for zero-knowledge proofs and advanced signatures"
-          },
-          "verification": {
-            "aspect": "Verification System",
-            "detail": "Compile-time and runtime verification ensuring contract safety and correctness"
-          },
-          "compiler": {
-            "title": "Compilation Process",
-            "description": "ErgoScript compiles to Sigma bytecode for efficient execution"
-          }
-        },
-        "useCases": {
-          "examples": "Examples",
-          "defi": {
-            "title": "DeFi Protocols",
-            "description": "Build decentralized exchanges, lending platforms, and stablecoins",
-            "examples": "DEX, Lending, Stablecoins, Yield Farming"
-          },
-          "oracles": {
-            "title": "Oracle Integration",
-            "description": "Access external data feeds for price information and events",
-            "examples": "Price feeds, Weather data, Sports results, IoT sensors"
-          },
-          "privacy": {
-            "title": "Privacy Applications",
-            "description": "Implement confidential transactions and zero-knowledge proofs",
-            "examples": "Mixers, Ring signatures, Stealth addresses, ZK proofs"
-          },
-          "tokens": {
-            "title": "Token Management",
-            "description": "Create and manage custom tokens and NFTs",
-            "examples": "Token issuance, NFT creation, Royalty systems, Governance tokens"
-          }
-        },
         "faq": {
           "0": {
             "question": "What makes ErgoScript different from Solidity?",
@@ -506,119 +228,22 @@
           "3": {
             "question": "How do I get started with ErgoScript development?",
             "answer": "Start with our documentation, set up the development environment, and follow our step-by-step tutorials. Join Discord for community support."
-          },
-          "title": "Frequently Asked Questions"
-        },
-        "buttons": {
-          "learnErgoScript": "Learn ErgoScript",
-          "viewCode": "View Source Code"
-        },
-        "cta": {
-          "title": "Ready to Build Secure Smart Contracts?",
-          "subtitle": "Start learning ErgoScript and build the future of DeFi",
-          "buttons": {
-            "startLearning": "Start Learning",
-            "browseExamples": "Browse Examples"
-          }
-        }
-      },
-      "autolykos": {
-        "title": "Autolykos PoW",
-        "description": "ASIC-resistant, memory-hard proof of work algorithm",
-        "details": {
-          "efficiency": {
-            "title": "Energy Efficient",
-            "description": "Memory-hard algorithm reduces power consumption compared to traditional PoW."
-          },
-          "solo": {
-            "title": "Solo Mining Friendly",
-            "description": "Low barrier to entry enables individual miners to participate profitably."
-          },
-          "asic": {
-            "title": "ASIC Resistant",
-            "description": "Optimized for consumer GPUs to prevent mining centralization."
-          }
-        }
-      },
-      "storageRent": {
-        "title": "Storage Rent",
-        "description": "Economic model ensuring blockchain sustainability",
-        "details": {
-          "sustainable": {
-            "title": "Sustainable Blockchain",
-            "description": "Automatic cleanup of unused data keeps the blockchain lean and efficient."
-          },
-          "rewards": {
-            "title": "Perpetual Mining",
-            "description": "Storage fees provide permanent income for miners beyond emission schedule."
-          },
-          "prevention": {
-            "title": "Bloat Prevention",
-            "description": "Economic incentives to clean up dust and unused boxes."
-          }
-        }
-      },
-      "nipopows": {
-        "title": "NIPoPoWs",
-        "description": "Non-Interactive Proofs of Proof-of-Work enable ultra-light clients and trustless cross-chain communication. Sync mobile wallets in seconds, not hours.",
-        "details": {
-          "instantMobileSync": {
-            "title": "Instant Mobile Sync",
-            "description": "Full security with minimal data - sync in seconds on any device."
-          },
-          "trustlessBridges": {
-            "title": "Trustless Bridges",
-            "description": "Connect to other blockchains without centralized validators."
-          },
-          "cryptographicSecurity": {
-            "title": "Cryptographic Security",
-            "description": "Mathematical proofs ensure full node-level security for light clients."
-          }
-        }
-      },
-      "oracle": {
-        "title": "Oracle Pools",
-        "description": "Decentralized oracle pools provide reliable external data to smart contracts. Multiple data providers ensure accuracy and prevent manipulation.",
-        "details": {
-          "decentralized": {
-            "title": "Decentralized Data",
-            "description": "Multiple independent oracles prevent single points of failure."
-          },
-          "reliable": {
-            "title": "High Reliability",
-            "description": "Consensus mechanisms ensure accurate data feeds."
-          },
-          "incentivized": {
-            "title": "Economic Incentives",
-            "description": "Rewards for honest reporting and penalties for manipulation."
           }
         }
       },
       "oraclePools": {
-        "title": "Oracle Pools",
-        "subtitle": "Decentralized data feeds for smart contracts",
-        "description": "Truly decentralized oracle pools providing reliable off-chain data access with built-in incentives.",
-        "buttons": {
-          "exploreOracles": "Explore Oracles",
-          "readDocs": "Read Documentation",
-          "joinNetwork": "Join Network",
-          "viewLivePools": "View Live Pools"
-        },
         "quickStart": {
           "title": "Quick Start",
           "steps": [
             {
-              "number": "01",
               "title": "Explore Live Pools",
               "description": "View active oracle pools and price feeds"
             },
             {
-              "number": "02",
               "title": "Read Documentation",
               "description": "Learn how to integrate oracle data"
             },
             {
-              "number": "03",
               "title": "Join Network",
               "description": "Connect with oracle operators"
             }
@@ -631,33 +256,26 @@
         "features": [
           {
             "title": "Reliable Price Feeds",
-            "description": "Consensus-based data aggregation ensures accurate, manipulation-resistant prices",
-            "icon": "TrendingUp"
+            "description": "Consensus-based data aggregation ensures accurate, manipulation-resistant prices"
           },
           {
             "title": "Universal Compatibility",
-            "description": "Any smart contract can access oracle data without special integrations",
-            "icon": "Globe"
+            "description": "Any smart contract can access oracle data without special integrations"
           },
           {
-            "title": "Fully Decentralized",
-            "description": "No central authority or single point of failure in the data pipeline",
-            "icon": "Users"
+            "description": "No central authority or single point of failure in the data pipeline"
           },
           {
             "title": "Economic Security",
-            "description": "Stake-based incentives ensure honest data provision",
-            "icon": "Shield"
+            "description": "Stake-based incentives ensure honest data provision"
           },
           {
             "title": "Consensus Mechanism",
-            "description": "Outlier detection and averaging for robust data quality",
-            "icon": "CheckCircle"
+            "description": "Outlier detection and averaging for robust data quality"
           },
           {
             "title": "Low Latency Updates",
-            "description": "Frequent updates ensure data freshness for DeFi applications",
-            "icon": "Activity"
+            "description": "Frequent updates ensure data freshness for DeFi applications"
           }
         ],
         "technicalSection": {
@@ -696,38 +314,24 @@
             "providers": "Providers",
             "updateFreq": "Update Freq",
             "deviation": "Deviation"
-          },
-          "statusLive": "Live",
-          "statusTesting": "Testing"
+          }
         },
         "oraclePools": [
           {
             "name": "ERG/USD",
-            "status": "Live",
-            "providers": 14,
-            "updateFreq": "5 min",
-            "deviation": "0.5%"
+            "updateFreq": "5 min"
           },
           {
             "name": "ADA/USD",
-            "status": "Live",
-            "providers": 12,
-            "updateFreq": "5 min",
-            "deviation": "0.5%"
+            "updateFreq": "5 min"
           },
           {
             "name": "BTC/USD",
-            "status": "Live",
-            "providers": 10,
-            "updateFreq": "10 min",
-            "deviation": "1%"
+            "updateFreq": "10 min"
           },
           {
             "name": "Gold/USD",
-            "status": "Testing",
-            "providers": 8,
-            "updateFreq": "30 min",
-            "deviation": "0.25%"
+            "updateFreq": "30 min"
           }
         ],
         "implementation": {
@@ -759,18 +363,15 @@
         "useCases": [
           {
             "title": "SigmaUSD Stablecoin",
-            "description": "Algorithmic stablecoin using ERG/USD price feed for collateral calculations",
-            "icon": "DollarSign"
+            "description": "Algorithmic stablecoin using ERG/USD price feed for collateral calculations"
           },
           {
             "title": "Historical DEX designs",
-            "description": "DEX and lending designs can use price feeds for limit orders, liquidations, and risk checks",
-            "icon": "BarChart3"
+            "description": "DEX and lending designs can use price feeds for limit orders, liquidations, and risk checks"
           },
           {
             "title": "Lending Protocols",
-            "description": "Collateralized lending using oracle prices for liquidation thresholds",
-            "icon": "Shield"
+            "description": "Collateralized lending using oracle prices for liquidation thresholds"
           }
         ],
         "faqSection": {
@@ -792,7 +393,7 @@
           },
           {
             "question": "Can any smart contract use oracle data?",
-            "answer": "Yes, any Ergo smart contract can access oracle data by reading from oracle pool boxes. No special permissions or integrations are required - it's a built-in protocol feature."
+            "answer": "Yes, any Ergo smart contract can access oracle data by reading from oracle pool boxes. No special permissions or integrations are required: it's a built-in protocol feature."
           },
           {
             "question": "How do I become an oracle operator?",
@@ -805,174 +406,27 @@
         }
       },
       "adaptiveEmission": {
-        "title": "Adaptive Emission",
-        "subtitle": "Consensus-driven tuning of economic parameters",
-        "description": "Community input and miner voting enable flexible economic policy without hard forks.",
-        "details": {
-          "parameterTuning": {
-            "title": "Parameter Tuning",
-            "description": "Community can adjust emission parameters"
-          },
-          "economicFlexibility": {
-            "title": "Economic Flexibility",
-            "description": "Respond to changing economic conditions"
-          },
-          "communityInput": {
-            "title": "Community Input",
-            "description": "Democratic governance of monetary policy"
-          }
-        },
-        "lastUpdated": "Last updated",
-        "keyMetrics": {
-          "title": "Key Metrics",
-          "currentStatus": {
-            "name": "Current Status",
-            "value": "Active",
-            "description": "Community governance enabled"
-          }
-        },
-        "features": {
-          "title": "Key Features",
-          "subtitle": "Flexible economic policy through community consensus and miner voting",
-          "parameterTuning": {
-            "title": "Parameter Tuning",
-            "description": "Economic variables can be adjusted based on network conditions"
-          }
-        },
-        "buttons": {
-          "viewProposal": "View EIP-27 Proposal",
-          "joinDiscussion": "Join Discussion"
-        },
         "faq": {
           "0": {
             "question": "How does adaptive emission work?",
             "answer": "Adaptive emission allows the network to adjust economic parameters through miner voting. When proposals reach 90% miner support over 1024 epochs, changes are gradually implemented to maintain network stability."
           }
-        },
-        "cta": {
-          "title": "Ready to Participate in Governance?",
-          "subtitle": "Join the community and help shape Ergo's economic future through adaptive governance.",
-          "buttons": {
-            "joinDiscussion": "Join Community",
-            "readMore": "Learn Governance"
-          }
-        }
-      },
-      "sigmaProtocols": {
-        "title": "Sigma Protocols",
-        "description": "Built-in zero-knowledge proofs enable privacy-preserving transactions and advanced cryptographic features without third-party solutions or complex setups.",
-        "details": {
-          "optionalPrivacy": {
-            "title": "Optional Privacy",
-            "description": "Choose between transparent or confidential transactions as needed."
-          },
-          "advancedSecurity": {
-            "title": "Advanced Security",
-            "description": "Multi-signature wallets, threshold signatures, and secure voting systems."
-          },
-          "developerFriendly": {
-            "title": "Developer Friendly",
-            "description": "Simple APIs to add privacy features to any application."
-          }
-        }
-      },
-      "subblocks": {
-        "title": "Subblocks (In Development)",
-        "description": "Layer 1 scaling work in the Matrix devnet/test stream, designed to provide faster provisional inclusion feedback without sacrificing decentralization or security.",
-        "details": {
-          "subSecondConfirmations": {
-            "title": "Fast Provisional Feedback",
-            "description": "Near-instant transaction inclusion feedback while ordering blocks preserve final settlement."
-          },
-          "layer1Security": {
-            "title": "Layer 1 Security",
-            "description": "Full blockchain security without trusted intermediaries."
-          },
-          "seamlessIntegration": {
-            "title": "Seamless Integration",
-            "description": "Works with existing infrastructure - no bridges or sidechains needed."
-          }
         }
       },
       "nativeTokens": {
         "title": "Native Tokens & NFTs",
-        "subtitle": "First-Class Assets",
-        "description": "Create and trade tokens and NFTs directly at the protocol level",
-        "details": {
-          "oneClickCreation": {
-            "title": "One-Click Creation",
-            "description": "Issue tokens in a single transaction"
-          },
-          "defiReady": {
-            "title": "DeFi Ready",
-            "description": "Native compatibility with all DeFi protocols"
-          },
-          "trueNativeAssets": {
-            "title": "True Native Assets",
-            "description": "Protocol-level security, not contract-based"
-          }
-        },
-        "lastUpdated": "Last updated",
-        "buttons": {
-          "exploreNftEcosystem": "Explore NFT Ecosystem",
-          "tokenApiDocs": "Token API Docs"
-        },
-        "navigation": {
-          "keyFeatures": "Key features",
-          "assetTypes": "Asset types",
-          "useCases": "Use cases",
-          "faq": "FAQ"
-        },
         "keyMetrics": {
           "tokenCreation": {
             "name": "Token Creation",
-            "value": "1 TX",
             "description": "Single transaction creation"
           },
           "creationCost": {
             "name": "Creation Cost",
-            "value": "~$0.01",
-            "description": "Minimal fees in ERG"
+            "description": "Usual network fee"
           },
-          "protocolSecurity": {
-            "name": "Protocol Security",
-            "value": "100%",
-            "description": "First-class assets"
-          },
-          "tokenTypes": {
-            "name": "Token Types",
-            "value": "∞",
-            "description": "Unlimited possibilities"
-          }
-        },
-        "whyNativeAssets": {
-          "title": "Why Native Assets?",
-          "subtitle": "Unlike other blockchains that require complex smart contracts, Ergo treats custom tokens as first-class citizens"
-        },
-        "features": {
-          "oneClick": {
-            "title": "One-Click Creation",
-            "description": "Issue tokens, stablecoins, or NFTs in a single transaction without smart contracts"
-          },
-          "trueNative": {
-            "title": "True Native Assets",
-            "description": "First-class tokens with protocol-level security guarantees, not contract-based"
-          },
-          "defiReady": {
-            "title": "DeFi Ready",
-            "description": "Native integration with all Ergo applications and protocols"
-          },
-          "costEffective": {
-            "title": "Cost Effective",
-            "description": "Minimal fees for token creation and transfers - just simple, secure, native assets"
-          },
-          "richMetadata": {
-            "title": "Rich Metadata",
-            "description": "Support for complex metadata including images, descriptions, and custom properties"
-          },
-          "universalCompatibility": {
-            "title": "Universal Compatibility",
-            "description": "Any smart contract can access oracle data without special integrations"
+          "standard": {
+            "name": "Token Standard",
+            "description": "Name, description and decimals"
           }
         },
         "assetTypes": {
@@ -1051,24 +505,7 @@
           }
         },
         "useCases": {
-          "title": "Use Cases",
-          "subtitle": "Real-world applications of native tokens",
-          "defiTokens": {
-            "title": "DeFi Tokens",
-            "description": "Create governance tokens, utility tokens, and reward tokens for DeFi protocols"
-          },
-          "nftCollections": {
-            "title": "NFT Collections",
-            "description": "Build unique digital art, collectibles, and gaming assets"
-          },
-          "stablecoins": {
-            "title": "Stablecoins",
-            "description": "Issue algorithmic or collateralized stablecoins with oracle integration"
-          },
-          "gamingAssets": {
-            "title": "Gaming Assets",
-            "description": "Create in-game currencies, items, and character tokens"
-          }
+          "title": "Use Cases"
         },
         "faq": {
           "0": {
@@ -1090,119 +527,23 @@
           "4": {
             "question": "How do I create a stablecoin using native tokens?",
             "answer": "You can create stablecoins by combining native tokens with oracle data feeds. The AgeUSD stablecoin is an example of this approach, using oracle pools to maintain price stability."
-          },
-          "title": "Frequently Asked Questions",
-          "subtitle": "Common questions about native tokens and their implementation"
-        },
-        "cta": {
-          "title": "Start Creating Native Assets",
-          "subtitle": "Join thousands of creators who have already issued tokens and NFTs on Ergo's native asset layer"
-        }
-      },
-      "velvetForks": {
-        "title": "Velvet Forks",
-        "description": "Optional, backward-compatible extensions (velvet). New features can coexist with non-upgraded nodes; security depends on the specific proposal.",
-        "details": {
-          "backwardCompatible": {
-            "title": "Backward Compatible",
-            "description": "No forced upgrades, no chain wars."
-          },
-          "futureProof": {
-            "title": "Future Proof",
-            "description": "Adopt innovations at your own pace."
-          },
-          "gradualAdoption": {
-            "title": "Gradual Adoption",
-            "description": "Evolutionary, not revolutionary changes."
           }
         }
       }
-    },
-    "innovations": {
-      "title": "Key Innovations",
-      "items": {
-        "utxo": {
-          "title": "Extended UTXO",
-          "description": "Combines Bitcoin's security with Ethereum's expressiveness"
-        },
-        "sigma": {
-          "title": "Sigma Protocols",
-          "description": "Built-in zero-knowledge proofs for privacy and authentication"
-        },
-        "contracts": {
-          "title": "Multi-Stage Contracts",
-          "description": "Complex smart contracts that evolve through predefined stages"
-        },
-        "emission": {
-          "title": "Adaptive Emission",
-          "description": "Smooth emission curve designed for long-term stability"
-        }
-      }
-    },
-    "comparison": {
-      "title": "How Ergo Compares",
-      "description": "See how Ergo's technology stacks up against other platforms",
-      "features": {
-        "model": "Consensus Model",
-        "contracts": "Smart Contracts",
-        "privacy": "Privacy Features",
-        "scalability": "Scalability",
-        "sustainability": "Sustainability"
-      }
-    },
-    "roadmap": {
-      "title": "Technology Roadmap",
-      "description": "Ongoing developments and future improvements",
-      "phases": {
-        "current": "Current Focus",
-        "next": "Next Phase",
-        "future": "Future Vision"
-      }
-    },
-    "cta": {
-      "title": "Ready to Build?",
-      "description": "Start developing on the most advanced blockchain platform",
-      "documentation": "View Documentation",
-      "github": "Explore GitHub"
     },
     "nativeTokens": {
       "title": "Native Tokens & NFTs",
       "subtitle": "Create and trade tokens and NFTs directly at the protocol level",
       "description": "No smart contracts needed - just simple, secure, and cost-effective native assets. Issue tokens, stablecoins, or NFTs in a single transaction with protocol-level security guarantees.",
-      "lastUpdated": "Last updated",
       "seo": {
-        "title": "Native Tokens & NFTs on Ergo | First-Class Digital Assets",
-        "description": "Create tokens and NFTs directly at the protocol level on Ergo. No smart contracts needed - just simple, secure, and cost-effective native assets with protocol-level security.",
-        "keywords": "Native tokens, NFTs, Ergo blockchain, token creation, digital assets, protocol-level tokens, cost-effective tokens, secure tokens"
+        "title": "Native Tokens & NFTs on Ergo | First-Class Digital Assets"
       },
       "buttons": {
         "exploreNFTs": "Explore NFT Ecosystem",
-        "tokenAPI": "Token API Docs",
-        "readDocumentation": "Read Documentation",
-        "learnAgeUSD": "Learn About AgeUSD"
+        "tokenAPI": "Token API Docs"
       },
       "keyMetrics": {
-        "title": "Key Metrics",
-        "tokenCreation": {
-          "name": "Token Creation",
-          "value": "1 TX",
-          "description": "Single transaction creation"
-        },
-        "creationCost": {
-          "name": "Creation Cost",
-          "value": "~$0.01",
-          "description": "Minimal fees in ERG"
-        },
-        "protocolSecurity": {
-          "name": "Protocol Security",
-          "value": "100%",
-          "description": "First-class assets"
-        },
-        "tokenTypes": {
-          "name": "Token Types",
-          "value": "∞",
-          "description": "Unlimited possibilities"
-        }
+        "title": "Key Metrics"
       },
       "features": {
         "title": "Why Native Assets?",
@@ -1221,7 +562,7 @@
         },
         "costEffective": {
           "title": "Cost Effective",
-          "description": "Minimal fees for token creation and transfers - just simple, secure, native assets"
+          "description": "Minimal fees for token creation and transfers: simple, secure, native assets"
         },
         "richMetadata": {
           "title": "Rich Metadata",
@@ -1229,81 +570,33 @@
         },
         "universalCompatibility": {
           "title": "Universal Compatibility",
-          "description": "Any smart contract can access oracle data without special integrations"
+          "description": "Wallets, explorers and contracts handle every token the same way"
         }
       },
       "assetTypes": {
         "title": "Asset Types",
-        "subtitle": "Create any type of digital asset with native protocol support",
-        "tabs": {
-          "tokens": "Fungible Tokens",
-          "nfts": "NFTs",
-          "hybrid": "Hybrid Assets"
-        },
         "fungibleTokens": {
           "standard": {
-            "title": "Standard Tokens",
-            "description": "Create any type of fungible token with customizable properties:",
-            "features": [
-              "Fixed or variable supply",
-              "Decimal precision control",
-              "Metadata and descriptions",
-              "Burn and mint capabilities"
-            ]
+            "title": "Standard Tokens"
           },
           "stablecoins": {
-            "title": "Stablecoins",
-            "description": "Build algorithmic or collateralized stablecoins:",
-            "features": [
-              "Oracle price feeds integration",
-              "Collateral management",
-              "Redemption mechanisms",
-              "Governance tokens"
-            ]
+            "title": "Stablecoins"
           }
         },
         "nfts": {
           "artCollectibles": {
-            "title": "Art & Collectibles",
-            "description": "Create unique digital assets with rich metadata:",
-            "features": [
-              "IPFS image storage",
-              "Royalty mechanisms",
-              "Collection support",
-              "Custom attributes"
-            ]
+            "title": "Art & Collectibles"
           },
           "gamingAssets": {
-            "title": "Gaming Assets",
-            "description": "Build gaming tokens and collectibles:",
-            "features": [
-              "Character tokens",
-              "In-game items",
-              "Rarity systems",
-              "Cross-game compatibility"
-            ]
+            "title": "Gaming Assets"
           }
         },
         "hybrid": {
           "semiFungible": {
-            "title": "Semi-Fungible Tokens",
-            "description": "Create tokens with both fungible and non-fungible properties:",
-            "features": [
-              "Batch NFTs",
-              "Fractional ownership",
-              "Dynamic metadata",
-              "Conditional transfers"
-            ]
+            "title": "Semi-Fungible Tokens"
           },
           "programmable": {
-            "title": "Programmable Assets",
-            "description": "Combine native tokens with smart contracts:",
-            "features": [
-              "Conditional logic",
-              "Time-based features",
-              "Multi-signature support",
-              "Oracle integration"
-            ]
+            "title": "Programmable Assets"
           }
         }
       },
@@ -1330,35 +623,18 @@
       "codeExample": {
         "title": "Simple Token Creation",
         "subtitle": "Create tokens with just a few lines of code",
-        "description": "No smart contract deployment, no complex setup - just simple, native token creation.",
-        "code": "// Token creation parameters\nval tokenName = \"MyToken\"\nval tokenDescription = \"My awesome token on Ergo\"\nval tokenDecimals = 2\nval tokenAmount = 1000000L\n\n// Create token in a single transaction\nval token = Minting.issueToken(\n  ergoClient = client,\n  tokenName = tokenName,\n  tokenDescription = tokenDescription,\n  tokenAmount = tokenAmount,\n  tokenDecimals = tokenDecimals,\n  mintingAddress = address,\n  txFee = Parameters.MinFee\n)\n\n// Token is now live on the blockchain!\nprintln(s\"Token ID: ${token.getId}\")\nprintln(s\"Token created in TX: ${token.creationTx}\")"
+        "description": "No smart contract deployment, no complex setup: just simple, native token creation."
       },
       "ecosystem": {
         "title": "Token Ecosystem",
-        "subtitle": "A thriving ecosystem of tools and platforms for native tokens",
         "marketplaces": {
-          "title": "Marketplaces",
-          "items": [
-            "SkyHarbor - NFT marketplace",
-            "Spectrum - Token DEX",
-            "ErgoAuctionHouse - Auction platform"
-          ]
+          "title": "Marketplaces"
         },
         "creationTools": {
-          "title": "Creation Tools",
-          "items": [
-            "ErgoMixer - Privacy tokens",
-            "Ergo Token Minter - Simple UI",
-            "Blitz TCG - Gaming tokens"
-          ]
+          "title": "Creation Tools"
         },
         "infrastructure": {
-          "title": "Infrastructure",
-          "items": [
-            "Token API - REST endpoints",
-            "Explorer - Token tracking",
-            "Wallets - Native support"
-          ]
+          "title": "Infrastructure"
         }
       },
       "faq": {
@@ -1371,7 +647,7 @@
           },
           {
             "question": "What's the cost to create a native token?",
-            "answer": "Creating a native token costs approximately $0.01 in ERG fees, which is significantly cheaper than deploying smart contracts on other blockchains. The cost is just the standard transaction fee."
+            "answer": "You only pay the network fee, usually 0.0011 ERG. The new token also needs a box to live in, and the box keeps at least 0.001 ERG that stays yours. No contract has to be deployed."
           },
           {
             "question": "Can I create NFTs with rich metadata?",
@@ -1383,33 +659,23 @@
           },
           {
             "question": "How do I create a stablecoin using native tokens?",
-            "answer": "You can create stablecoins by combining native tokens with oracle data feeds. The AgeUSD stablecoin is an example of this approach, using oracle pools to maintain price stability."
+            "answer": "You can create stablecoins by combining native tokens with oracle data feeds. SigmaUSD, which follows the AgeUSD design, works this way: it uses an oracle pool for the price and ERG as the reserve."
           }
         ]
       },
       "cta": {
-        "title": "Start Creating Native Assets",
-        "subtitle": "Join thousands of creators who have already issued tokens and NFTs on Ergo's native asset layer"
+        "title": "Start Creating Native Assets"
       }
     },
     "storageRent": {
       "title": "Storage Rent",
-      "subtitle": "What is Storage Rent?",
       "description": "Ergo's storage rent system ensures long-term network health by preventing blockchain bloat and creating a predictable cost for data storage.",
       "seo": {
-        "title": "Storage Rent on Ergo",
-        "description": "Predictable on-chain state budgeting for decades-long sustainability.",
-        "keywords": "Storage Rent, Ergo blockchain, blockchain sustainability, UTXO cleanup, network health, predictable costs"
+        "title": "Storage Rent on Ergo"
       },
       "buttons": {
         "learnMore": "Learn More",
         "viewDetails": "View Details"
-      },
-      "navigation": {
-        "what": "What",
-        "how": "How",
-        "costs": "Costs",
-        "faq": "FAQ"
       },
       "corePrinciples": {
         "title": "Core Principles",
@@ -1428,25 +694,20 @@
       },
       "problemSection": {
         "title": "The Problem",
-        "description": "Traditional blockchains face critical sustainability challenges that threaten their long-term viability",
-        "exampleMetric": "Example metric",
-        "disclaimer": "Illustrative figure; see docs for current parameters."
+        "description": "Traditional blockchains face critical sustainability challenges that threaten their long-term viability"
       },
       "problems": {
         "bloat": {
           "title": "Blockchain Bloat",
-          "description": "Traditional blockchains accumulate unused data over time, leading to inefficiency and higher costs.",
-          "stats": "2TB+ wasted space"
+          "description": "Traditional blockchains accumulate unused data over time, leading to inefficiency and higher costs."
         },
         "forgottenWallets": {
           "title": "Forgotten Wallets",
-          "description": "Lost private keys mean funds are stuck forever, reducing the effective money supply.",
-          "stats": "4M+ lost coins"
+          "description": "Lost private keys mean funds are stuck forever, reducing the effective money supply."
         },
         "networkStagnation": {
           "title": "Network Stagnation",
-          "description": "Accumulated dust and inactive data slow down the network and increase storage requirements.",
-          "stats": "50% slower sync"
+          "description": "Accumulated dust and inactive data slow down the network and increase storage requirements."
         }
       },
       "estimator": {
@@ -1558,53 +819,38 @@
         }
       },
       "cta": {
-        "title": "The Future is Sustainable",
-        "description": "Storage Rent keeps Ergo efficient, fair, and ready for the decades ahead. No bloat, no dead coins, no stale data — just a healthy, sustainable blockchain economy.",
-        "buttons": {
-          "startBuilding": "Start Building on Ergo",
-          "technicalDocs": "Technical Documentation"
-        }
+        "title": "The Future is Sustainable"
       },
       "howTo": {
         "title": "How to avoid storage rent",
-        "description": "Actions to minimize rent accrual on Ergo.",
         "steps": {
           "moveFunds": {
-            "title": "Move funds periodically",
-            "description": "Any spend resets the 4‑year timer."
+            "title": "Move funds periodically"
           },
           "consolidateDust": {
-            "title": "Consolidate dust",
-            "description": "Merge small UTXOs into larger boxes."
+            "title": "Consolidate dust"
           },
           "planTopUps": {
-            "title": "Plan top‑ups in apps",
-            "description": "Add maintenance/top‑up paths for contract boxes."
+            "title": "Plan top‑ups in apps"
           }
         }
       }
     },
     "eutxo": {
       "title": "eUTXO Model",
-      "subtitle": "Next-generation Unspent Transaction Output model for parallel smart contracts and composable DeFi",
       "whatIs": {
-        "title": "What is eUTXO?",
-        "description1": "The Extended Unspent Transaction Output (eUTXO) model is an evolution of Bitcoin's UTXO model, enhanced with smart contract capabilities while maintaining the security and simplicity of the original design.",
-        "description2": "Unlike account-based models (like Ethereum), eUTXO enables parallel transaction processing, eliminates double-spending at the protocol level, and provides a more predictable fee structure."
+        "title": "What is eUTXO?"
       },
       "keyBenefits": {
         "title": "Key Benefits",
         "parallelProcessing": {
-          "title": "Parallel Processing",
-          "description": "Multiple transactions can be processed simultaneously"
+          "title": "Parallel Processing"
         },
         "enhancedSecurity": {
-          "title": "Enhanced Security",
-          "description": "No global state means fewer attack vectors"
+          "title": "Enhanced Security"
         },
         "smartContractSupport": {
-          "title": "Smart Contract Support",
-          "description": "Full programmability with predictable execution"
+          "title": "Smart Contract Support"
         }
       },
       "faq": {
@@ -1627,40 +873,16 @@
         "title": "Frequently Asked Questions"
       },
       "learnMore": {
-        "title": "Learn More About eUTXO",
-        "readDocumentation": "Read Documentation",
-        "viewOnGitHub": "View on GitHub"
+        "title": "Learn More About eUTXO"
       },
-      "multiple_transactions_can_be_processed": "Multiple transactions can be processed simultaneously",
-      "no_global_state_means_fewer_attack_vectors": "No global state means fewer attack vectors",
-      "smart_contract_support": "Smart Contract Support",
-      "full_programmability_with_predictable_execution": "Full programmability with predictable execution",
-      "how_eutxo_works": "How eUTXO Works",
-      "value_amount_of_erg": "Value (amount of ERG)",
-      "guard_script_spending_conditions": "Guard script (spending conditions)",
-      "additional_data_for_smart_contracts": "Additional data (for smart contracts)",
-      "custom_tokens_and_nfts": "Custom tokens and NFTs",
-      "next_generation_unspent_transaction_output": "Next-generation Unspent Transaction Output model for parallel smart contracts and composable DeFi",
-      "what_is_eutxo": "What is eUTXO?",
-      "the_extended_unspent_transaction_output": "The Extended Unspent Transaction Output (eUTXO) model is an evolution of Bitcoin's UTXO model, enhanced with smart contract capabilities while maintaining the security and simplicity of the original design.",
-      "unlike_account_based_models_like": "Unlike account-based models (like Ethereum), eUTXO enables parallel transaction processing, eliminates double-spending at the protocol level, and provides a more predictable fee structure.",
-      "in_the_eutxo_model_each": "In the eUTXO model, each transaction output can contain:",
-      "this_structure_allows_for_complex": "This structure allows for complex smart contracts while maintaining the security and predictability of the UTXO model. Each output is self-contained and can be processed independently, enabling true parallel execution.",
-      "frequently_asked_questions": "Frequently Asked Questions",
-      "learn_more_about_eutxo": "Learn More About eUTXO",
-      "view_on_github": "View on GitHub",
       "description": "The Extended UTXO model combines Bitcoin's security with smart contract programmability. Parallel execution, deterministic costs, no protocol-level reentrancy by construction (application bugs still possible)."
     },
     "nipopows": {
       "title": "NIPoPoWs",
       "fullTitle": "NIPoPoWs — Non-Interactive Proofs of Proof-of-Work",
-      "subtitle": "Non-Interactive Proofs of Proof-of-Work",
       "description": "Succinct proofs of chain work for trust-minimized verification",
-      "heroDescription": "Verify Ergo from mobile, browsers, or other chains using compact proofs instead of full sync.",
       "seo": {
-        "title": "NIPoPoWs - Non-Interactive Proofs of Proof-of-Work | Ergo",
-        "description": "Learn about NIPoPoWs on Ergo - compact cryptographic proofs enabling light clients, cross-chain bridges, and mobile verification without full blockchain sync.",
-        "keywords": "NIPoPoWs, Non-Interactive Proofs, Proof-of-Work, light clients, cross-chain, mobile verification, succinct proofs, Ergo blockchain"
+        "title": "NIPoPoWs - Non-Interactive Proofs of Proof-of-Work"
       },
       "buttons": {
         "learnMore": "Learn More",
@@ -1670,17 +892,14 @@
         "title": "Quick Start",
         "steps": [
           {
-            "step": 1,
             "title": "Event Occurs",
             "description": "A transaction or block appears on Ergo."
           },
           {
-            "step": 2,
             "title": "Proof Generation",
             "description": "A succinct proof is built from sampled headers."
           },
           {
-            "step": 3,
             "title": "Verification",
             "description": "Anyone verifies the proof quickly and trustlessly."
           }
@@ -1688,8 +907,6 @@
       },
       "whatSection": {
         "title": "What are NIPoPoWs?",
-        "description": "NIPoPoWs are cryptographic proofs that let you verify blockchain events without downloading the entire chain — ideal for mobile and cross-chain use.",
-        "proofSize": "Proof size and verification grow logarithmically with chain length via sampling of superblocks from headers.",
         "comparison": "Compared with classic SPV, NIPoPoWs give formal guarantees to compare competing chains by accumulated work without full state.",
         "notes": [
           "Requires observing a finality window for short reorgs",
@@ -1764,7 +981,6 @@
         },
         {
           "aspect": "Finality handling",
-          "traditional": "Implementation-specific",
           "nipopows": "Observe window; new proof can supersede"
         },
         {
@@ -1815,20 +1031,16 @@
       ],
       "features": [
         {
-          "title": "Interoperability",
-          "description": "Enables SPV/NIPoPoW-style protocols and trust-minimized cross-chain interactions."
+          "title": "Interoperability"
         },
         {
-          "title": "Light Clients",
-          "description": "Secure verification on mobile or web without downloading the full blockchain."
+          "title": "Light Clients"
         },
         {
-          "title": "Fast Verification",
-          "description": "Verify chain work in seconds using compact proofs instead of full syncs."
+          "title": "Fast Verification"
         },
         {
-          "title": "Trustless",
-          "description": "No trusted relays or validators; verification follows PoW assumptions."
+          "title": "Trustless"
         }
       ],
       "useCases": [
@@ -1868,21 +1080,12 @@
       "title": "Subblocks",
       "subtitle": "Layer 1 scaling work for faster provisional transaction feedback",
       "description": "Subblocks are being tested in the Matrix devnet/test stream to provide near-instant transaction inclusion feedback without sacrificing decentralization or security. Ordering blocks remain responsible for final settlement.",
-      "lastUpdated": "Last updated",
       "seo": {
-        "title": "Subblocks Technology | Fast Provisional Feedback on Ergo",
-        "description": "Learn about Subblocks on Ergo - Layer 1 scaling work for faster provisional transaction feedback while maintaining full blockchain security.",
-        "keywords": "Subblocks, Layer 1 scaling, provisional transaction feedback, Ergo blockchain, fast transactions, parallel processing"
+        "title": "Subblocks Technology | Fast Provisional Feedback on Ergo"
       },
       "buttons": {
         "learnMore": "Learn More",
         "technicalDetails": "Technical Details"
-      },
-      "navigation": {
-        "keyFeatures": "Key features",
-        "technicalDetails": "Technical details",
-        "useCases": "Use cases",
-        "faq": "FAQ"
       },
       "keyMetrics": {
         "title": "Key Metrics",
@@ -2008,158 +1211,31 @@
         }
       ],
       "cta": {
-        "title": "Follow Subblock Development",
-        "description": "Track the Matrix rollout and learn how faster provisional feedback fits Ergo's security model",
-        "buttons": {
-          "readTechnicalDetails": "Read Technical Details",
-          "exploreOtherTechnologies": "Explore Other Technologies"
-        }
-      }
-    },
-    "eutxoModel": {
-      "title": "eUTXO Model",
-      "subtitle": "How Ergo Differs from Account-Based Blockchains",
-      "description": "Ergo's eUTXO model fuses the security, parallelism, and simplicity of UTXO with the expressive power needed for complex smart contracts.",
-      "lastUpdated": "Last updated",
-      "buttons": {
-        "readDocumentation": "Read Documentation",
-        "readBlogPost": "Read Blog Post"
-      },
-      "navigation": {
-        "transactionFlow": "Transaction flow",
-        "keyDifferences": "Key differences",
-        "useCases": "Use cases",
-        "faq": "FAQ"
-      },
-      "boxStructure": {
-        "title": "eUTXO Box Structure"
-      },
-      "introduction": {
-        "title": "Introduction",
-        "description": "Every blockchain's heart is its ledger model: it defines how assets and data move. The two dominant models are UTXO (pioneered by Bitcoin) and account-based (popularized by Ethereum). Each has unique trade-offs.",
-        "details": "Ergo's eUTXO (extended UTXO) model fuses the security, parallelism, and simplicity of UTXO with the expressive power needed for complex smart contracts. Here's how it works, why it matters, and how it stands apart."
-      },
-      "comparison": {
-        "title": "eUTXO vs. Account Model — Key Differences",
-        "headers": {
-          "aspect": "Aspect",
-          "utxo": "eUTXO",
-          "account": "Account",
-          "advantage": "Advantage"
-        }
-      },
-      "transactionFlow": {
-        "title": "How eUTXO Transactions Work"
-      },
-      "useCases": {
-        "title": "eUTXO in Action — When It Shines",
-        "learnMore": "Learn More"
-      },
-      "faq": {
-        "title": "Frequently Asked Questions"
-      },
-      "cta": {
-        "title": "Ready to Build with eUTXO?",
-        "subtitle": "The eUTXO model is a quantum leap: it keeps UTXO's clarity, security, and scalability while unlocking true programmability.",
-        "buttons": {
-          "readDocumentation": "Read Documentation",
-          "viewOnGitHub": "View on GitHub"
-        }
-      },
-      "ergo_s_eutxo_model_fuses": "Ergo's eUTXO model fuses the security, parallelism, and simplicity of UTXO with the expressive power needed for complex smart contracts.",
-      "learn_more": "Learn More",
-      "use_cases": "Use cases",
-      "every_blockchain_s_heart_is": "Every blockchain's heart is its ledger model: it defines how assets and data move. The two dominant models are UTXO (pioneered by Bitcoin) and account-based (popularized by Ethereum). Each has unique trade-offs.",
-      "ergo_s_eutxo_extended_utxo": "Ergo's eUTXO (extended UTXO) model fuses the security, parallelism, and simplicity of UTXO with the expressive power needed for complex smart contracts. Here's how it works, why it matters, and how it stands apart.",
-      "blockchain_ledger_models_utxo_vs_account": "Blockchain Ledger Models: UTXO vs. Account",
-      "analogy_like_having_cash_bills": "Analogy: Like having cash bills/coins. Each transaction spends some bills, creates new ones.",
-      "simplicity_privacy_parallel_processing_easier": "Simplicity, privacy, parallel processing, easier audit trails.",
-      "not_naturally_suited_for_stateful_dapps": "Not naturally suited for stateful dApps.",
-      "global_state_each_account_has": "Global state: Each account has a balance and (for contracts) its own data storage.",
-      "potential_for_re_entrancy_bugs": "Potential for re-entrancy bugs, unpredictable gas, global state bloat.",
-      "how_eutxo_transactions_work": "How eUTXO Transactions Work",
-      "frequently_asked_questions": "Frequently Asked Questions",
-      "conclusion_the_future_is_eutxo": "Conclusion: The Future is eUTXO",
-      "state_management_utxo": "State Management\", utxo:",
-      "global_state_with_account_balances": "Global state with account balances and storage\", advantage: \"eUTXO",
-      "security_utxo_the_reentrancy_vulnerability": "Security\", utxo: \"The reentrancy vulnerability class common to account-based systems is absent in eUTXO; script execution cost is bounded (fees depend on mempool conditions)\", account: \"Re-entrancy class typical for account-based systems; gas costs can be unpredictable depending on network conditions\", advantage: \"eUTXO",
-      "parallelism_utxo_independent_boxes_enable": "Parallelism\", utxo: \"Independent boxes enable parallel processing\", account: \"State contention forces sequential processing\", advantage: \"eUTXO",
-      "global_state_makes_privacy_harder": "Global state makes privacy harder by default\", advantage: \"eUTXO",
-      "token_handling_utxo_tokens_are": "Token Handling\", utxo: \"Tokens are first-class citizens in boxes\", account:",
-      "spectrum_finance_sigmausd_duckpools": "Spectrum Finance\", \"SigmaUSD\", \"DuckPools",
-      "ergo_auction_house_skyharbor_unique_assets": "Ergo Auction House\", \"SkyHarbor\", \"Unique Assets",
-      "oracle_pools_governance_compliance_tools": "Oracle Pools\", \"Governance\", \"Compliance Tools",
-      "ergo_eutxo_explained_security_parallelism": "Ergo eUTXO explained: security, parallelism, programmability, and use cases.",
-      "on_this_page": "On this page",
-      "ergoscript_code_controlling_spending_conditions": "ErgoScript code controlling spending conditions",
-      "user_defined_r4_r9_r0_r3_are_protocol_reserved": "User-defined: R4–R9 (R0–R3 are protocol-reserved)",
-      "creation_height_boxid_derived_from_creating_tx": "Creation height, boxId (derived from creating tx)",
-      "consume_existing_boxes": "Consume existing boxes (",
-      "create_new_boxes_with_new_logic_or_data": "Create new boxes with new logic or data",
-      "each_input": "Each input",
-      "state_changes_by_consuming_and_recreating_boxes": "State changes by consuming and recreating boxes",
-      "defi_with_strong_guarantees": "DeFi with Strong Guarantees",
-      "dexs_algorithmic_stablecoins_trust_minimized": "DEXs, algorithmic stablecoins, trust-minimized lending",
-      "nfts_asset_registries": "NFTs & Asset Registries",
-      "each_nft_is_a_unique_box_no_global_ledger_needed": "Each NFT is a unique box, no global ledger needed",
-      "zero_knowledge_logic_baked_into_core_language": "Zero-knowledge logic baked into core language",
-      "extended_utxo_smart_contracts_blockchain": "Extended UTXO\",\n    \"smart contracts\",\n    \"blockchain technology\",\n    \"DeFi\",\n    \"parallel processing\",\n    \"re-entrancy protection\",\n    \"Ergo blockchain\",\n    \"UTXO model\",\n    \"cryptocurrency",
-      "discover_the_eutxo_model_a": "Discover the eUTXO model, a secure and scalable approach to smart contracts. Learn how Ergo",
-      "parallel_secure_smart_contracts_without": "Parallel, secure smart contracts without re-entrancy attacks. The future of DeFi.",
-      "eutxo_model_explained_parallel_smart": "eUTXO Model Explained | Parallel Smart Contracts Without Reentrancy",
-      "master_the_eutxo_model_powering_ergo": "Master the eUTXO model powering Ergo",
-      "eutxo_model_extended_utxo_for_smart_contracts": "eUTXO Model - Extended UTXO for Smart Contracts",
-      "eutxo_model_secure_smart_contracts": "eUTXO Model - Secure Smart Contracts",
-      "technical_guide_to_the_eutxo": "Technical guide to the eUTXO model and its advantages for DeFi",
-      "plain_english_guide_to_the": "Plain-English guide to the eUTXO model on Ergo: how it works, UTXO vs account-based, security, parallelism, and real use cases.",
-      "seo": {
-        "title": "eUTXO Model — UTXO vs Account | Ergo",
-        "description": "Plain-English guide to the eUTXO model on Ergo: how it works, UTXO vs account-based, security, parallelism, and real use cases.",
-        "ogTitle": "eUTXO Model - Extended UTXO for Smart Contracts",
-        "ogDescription": "Discover the eUTXO model, a secure and scalable approach to smart contracts. Learn how Ergo's innovation enables parallel processing and eliminates reentrancy attacks.",
-        "twitterTitle": "eUTXO Model Explained | Parallel Smart Contracts Without Reentrancy",
-        "twitterDescription": "Parallel, secure smart contracts without re-entrancy attacks. The future of DeFi."
+        "title": "Follow Subblock Development"
       }
     },
     "oraclePools": {
       "title": "Oracle Pools",
       "subtitle": "Decentralized Data Feeds",
       "description": "Secure, reliable price feeds for DeFi applications",
-      "lastUpdated": "Last updated",
       "buttons": {
-        "viewLivePools": "View Live Pools",
         "exploreOracles": "Explore Oracles",
-        "readDocs": "Read Documentation",
-        "joinNetwork": "Join Network"
+        "readDocs": "Read Documentation"
       },
       "keyMetrics": {
-        "title": "Key Metrics",
-        "activePools": {
-          "name": "Active Pools",
-          "description": "Live oracle data feeds",
-          "value": "15+"
-        }
+        "title": "Key Metrics"
       },
       "features": {
         "title": "Key Features",
-        "subtitle": "Reliable, permissionless off-chain data access with built-in incentives",
         "decentralized": {
-          "title": "Fully Decentralized",
-          "description": "No central authority controls the data flow or oracle operations"
+          "title": "Fully Decentralized"
         }
       },
       "cta": {
-        "title": "Ready to Use Oracle Pools?",
-        "subtitle": "Start building with reliable, decentralized data feeds",
-        "buttons": {
-          "exploreOracles": "Explore Oracles",
-          "viewLivePools": "View Live Pools"
-        }
+        "title": "Ready to Use Oracle Pools?"
       },
       "quickStart": {
-        "title": "Quick Start",
-        "exploreOracles": "Browse live oracle pools and data feeds",
-        "viewLivePools": "Access comprehensive oracle documentation"
+        "title": "Quick Start"
       },
       "featuresArray": [
         {
@@ -2171,52 +1247,41 @@
           "description": "Any smart contract can access oracle data without special integrations"
         },
         {
-          "title": "Fully Decentralized",
-          "description": "No central authority controls the data flow or oracle operations"
+          "title": "Fully Decentralized"
         },
         {
-          "title": "Economic Security",
-          "description": "Oracles are incentivized to provide accurate data through economic rewards and penalties"
+          "title": "Economic Security"
         },
         {
-          "title": "Consensus Mechanism",
-          "description": "Multiple oracles must agree before data is accepted, preventing single points of failure"
+          "title": "Consensus Mechanism"
         },
         {
-          "title": "Low Latency Updates",
-          "description": "Efficient update mechanisms ensure timely price feeds for time-sensitive applications"
+          "title": "Low Latency Updates"
         }
       ],
       "howItWorks": [
         {
-          "title": "Data Aggregation",
-          "description": "Multiple oracle nodes collect data from various sources"
+          "title": "Data Aggregation"
         },
         {
-          "title": "Update Triggers",
-          "description": "Smart contracts trigger updates when price deviations exceed thresholds"
+          "title": "Update Triggers"
         },
         {
-          "title": "Economic Security",
-          "description": "Oracles stake ERG tokens and face penalties for providing bad data"
+          "title": "Economic Security"
         },
         {
-          "title": "Attack Resistance",
-          "description": "Consensus requirements make manipulation economically unfeasible"
+          "title": "Attack Resistance"
         }
       ],
       "useCases": [
         {
-          "title": "SigmaUSD Stablecoin",
-          "description": "Algorithmic stablecoin using ERG/USD price feeds"
+          "title": "SigmaUSD Stablecoin"
         },
         {
-          "title": "Historical DEX designs",
-          "description": "DEX designs can consume real-time price data for order and risk logic"
+          "title": "Historical DEX designs"
         },
         {
-          "title": "Lending Protocols",
-          "description": "Collateral valuation for secure lending"
+          "title": "Lending Protocols"
         }
       ],
       "faq": {
@@ -2227,256 +1292,159 @@
       }
     },
     "ergoscriptOld": {
-      "ergoscript_secure_smart_contract_language": "ErgoScript - Secure Smart Contract Language",
-      "learn_ergoscript_smart_contract_language": "Learn ErgoScript smart contract language for Ergo blockchain",
-      "security_first": "Security First",
-      "ergoscript_s_key_advantages": "ErgoScript's Key Advantages",
-      "sigma_based_scala_like": "Sigma-based (Scala-like)",
-      "forth_like_stack_based": "Forth-like, stack-based",
-      "no_restricted_for_security": "No (restricted for security)",
-      "yes_with_gas_limits": "Yes (with gas limits)",
-      "no_highly_restricted": "No (highly restricted)",
-      "good_but_pitfalls_remain": "Good, but pitfalls remain",
-      "very_high_haskell_based": "Very high (Haskell-based)",
-      "simple_but_safe": "Simple but safe",
-      "very_high_rust_based": "Very high (Rust-based)",
-      "high_no_reentrancy_no_shared_state": "High (no reentrancy, no shared state)",
-      "complex_reentrancy_overflows": "Complex (reentrancy, overflows)",
-      "very_high_strong_types": "Very high (strong types)",
-      "very_high_minimal_features": "Very high (minimal features)",
-      "native_sigma_protocols": "Native Sigma Protocols",
-      "very_steep": "Very steep",
-      "simple_but_limited": "Simple but limited",
-      "variable_can_be_high": "Variable, can be high",
-      "predictable_moderate": "Predictable, moderate",
-      "copy_to_clipboard": "Copy to clipboard",
-      "the_class_of_reentrancy_vulnerabilities": "The class of reentrancy vulnerabilities common to account-based systems is absent in eUTXO",
-      "no_shared_global_state_eliminates": "No shared global state eliminates reentrancy vulnerability class",
-      "non_custodial_defi_protocols": "Non-custodial DeFi protocols",
-      "decentralized_oracle_networks": "Decentralized oracle networks",
-      "stablecoins_and_native_tokens": "Stablecoins and native tokens",
-      "privacy_tools_and_mixers_check": "Privacy tools and mixers (check legal status in your jurisdiction)",
-      "daos_governance_systems": "DAOs & governance systems",
-      "advanced_nft_contracts": "Advanced NFT contracts",
-      "spv_nipopow_based_protocols": "SPV/NIPoPoW-based protocols",
       "like_bitcoin_script_works_with": "Like Bitcoin Script, works with outputs, not accounts. Unlike BTC, scripts are much more powerful for DeFi, DAO, and complex contracts.",
-      "on_this_page": "On this page",
-      "deterministic_execution": "Deterministic Execution",
-      "computational_complexity_is_predictable_though": "Computational complexity is predictable, though network fees are market-driven",
-      "parallel_transaction_processing_with_batcher": "Parallel transaction processing with batcher patterns for high-contention scenarios",
-      "restricted_computation": "Restricted Computation",
-      "write_and_test_ergoscript_in_your_browser": "Write and test ErgoScript in your browser",
-      "comprehensive_guides_and_api_references": "Comprehensive guides and API references",
-      "get_help_from_experienced_developers": "Get help from experienced developers",
-      "first_class_cryptographic_primitives_for": "First-class cryptographic primitives for multi-party signatures",
-      "interactive_playground": "Interactive Playground",
-      "test_contracts_instantly_in_your": "Test contracts instantly in your browser without setup",
-      "rich_tooling_ecosystem": "Rich Tooling Ecosystem",
-      "sdks_for_java_javascript_python_and_more": "SDKs for Java, JavaScript, Python, and more",
-      "learn_from_production_ready_contract_templates": "Learn from reviewed contract examples and reusable templates",
       "eutxo_extended_bitcoin_model": "eUTXO – Extended Bitcoin Model",
       "no_shared_state_no_global_variables": "No Shared State, No Global Variables",
       "eliminates_the_reentrancy_vulnerability_class": "Eliminates the reentrancy vulnerability class; mitigates some MEV patterns, but does not fully prevent frontrunning.",
       "cryptography_first_design": "Cryptography-first Design",
       "sigma_protocols_and_zero_knowledge": "Sigma protocols and zero-knowledge proofs are native. No need for external libraries or complex implementations.",
       "predictable_execution_costs": "Predictable Execution Costs",
-      "script_execution_cost_is_statically": "Script execution cost is statically bounded; the final network fee is still market-driven (mempool conditions).",
-      "intentionally_limited_to_prevent_infinite": "Intentionally limited to prevent infinite loops and ensure all contracts terminate predictably.",
-      "declarative_scripting": "Declarative Scripting",
-      "express_what_you_want_to": "Express what you want to achieve rather than how to achieve it. More readable and less error-prone.",
-      "formal_methods_and_mathematical_proofs": "Formal methods and mathematical proofs ensure your contracts work exactly as intended.",
-      "mathematical_by_design_smart_contracts": "Mathematical-by-design smart contracts on an eUTXO ledger",
-      "built_from_the_ground_up": "Built from the ground up with security and mathematical precision as core principles.",
-      "designed_for_clarity_and_ease": "Designed for clarity and ease of use, making complex cryptographic operations accessible to all developers.",
-      "leverage_advanced_cryptography_for_privacy": "Leverage advanced cryptography for privacy-preserving and governance solutions.",
-      "start_your_ergoscript_journey_with": "Start your ErgoScript journey with interactive tutorials and comprehensive documentation.",
-      "essential_tools_and_sdks_for": "Essential tools and SDKs for building with ErgoScript in your preferred environment.",
-      "how_ergoscript_compares": "How ErgoScript Compares",
-      "ergoscript_s_design_philosophy_prioritizes": "ErgoScript's design philosophy prioritizes safety, predictability, and mathematical rigor.",
-      "ergoscript_vs_other_smart_contract_languages": "ErgoScript vs. Other Smart Contract Languages",
-      "see_how_ergoscript_s_mathematical": "See how ErgoScript's mathematical approach compares to traditional smart contracts",
-      "imperative_logic_with_loops_state": "Imperative logic with loops, state variables, and manual validation",
-      "frequently_asked_questions": "Frequently Asked Questions",
-      "ready_to_start_building": "Ready to Start Building?",
-      "explore_ergoscript_and_start_developing": "Explore ErgoScript and start developing secure smart contracts today.",
-      "try_playground": "Try Playground"
+      "script_execution_cost_is_statically": "Script execution cost is statically bounded; the final network fee is still market-driven (mempool conditions)."
     },
-    "ergo_technology_eutxo_ergoscript_autolykos": "Ergo Technology — eUTXO, ErgoScript, Autolykos | ergoblockchain.org",
-    "explore_ergo_s_technology_stack": "Explore Ergo’s technology stack: eUTXO, ErgoScript, Autolykos PoW, Storage Rent, Sigma Protocols, NIPoPoWs.",
     "adaptiveEmission": {
       "title": "Adaptive Emission",
-      "subtitle": "Flexible Monetary Policy",
-      "description": "Community-driven emission schedule adjustments",
-      "lastUpdated": "Last updated",
+      "description": "How new ERG is issued: a fixed supply of about 97.7 million, rewards until about 2045, and network parameters that miners can change by vote.",
       "hero": {
         "title": "Adaptive Emission",
-        "subtitle": "Flexible Monetary Policy Through Community Governance",
-        "description": "Ergo's adaptive emission system enables the community to adjust monetary policy parameters through consensus mechanisms and miner voting, ensuring the network can respond to changing economic conditions without hard forks."
+        "subtitle": "A fixed supply, and rules that miners can adjust by vote",
+        "description": "A contract controls how new ERG is issued, and the total never exceeds about 97.7 million. Miners vote on network parameters in the blocks they find. In 2022 a soft fork, EIP-27, spread the rewards over more years, until about 2045, without creating any extra coins."
       },
       "buttons": {
         "readDocs": "Read Documentation",
-        "readProposal": "Read Proposal",
-        "learnMore": "Learn More",
-        "joinGovernance": "Join Governance"
+        "readProposal": "Read Proposal"
       },
-      "features": {
-        "title": "Key Features",
-        "subtitle": "Democratic governance of monetary policy through community consensus and miner participation",
-        "parameterTuning": {
-          "title": "Parameter Tuning",
-          "description": "Fine-tune emission parameters based on network conditions"
-        },
-        "economicFlexibility": {
-          "title": "Economic Flexibility",
-          "description": "Adapt to changing economic conditions and requirements"
-        },
-        "communityInput": {
-          "title": "Community Input",
-          "description": "Stakeholder participation in monetary policy decisions"
-        },
-        "minerVoting": {
-          "title": "Miner Voting",
-          "description": "Miners participate in emission schedule governance"
-        },
-        "gradualChanges": {
-          "title": "Gradual Changes",
-          "description": "Smooth transitions prevent economic shocks"
-        },
-        "consensusDriven": {
-          "title": "Consensus Driven",
-          "description": "Changes require broad community agreement and miner consensus"
-        }
+      "links": {
+        "title": "Quick start",
+        "items": [
+          {
+            "title": "Governance guide",
+            "description": "How miners vote and what they can change"
+          },
+          {
+            "title": "EIP-27",
+            "description": "The proposal that spread the rewards over more years"
+          },
+          {
+            "title": "Forum",
+            "description": "Discuss proposals with the community"
+          }
+        ]
       },
-      "cta": {
-        "title": "Ready to Participate in Governance?",
-        "subtitle": "Join the community in shaping Ergo's monetary policy",
-        "buttons": {
-          "learnMore": "Learn More",
-          "joinGovernance": "Join Governance"
-        }
+      "schedule": {
+        "title": "How ERG is issued",
+        "items": [
+          {
+            "title": "Since 2019",
+            "text": "The first two years paid 75 ERG per block. After that, the scheduled reward falls by 3 ERG every three months."
+          },
+          {
+            "title": "Since 2022",
+            "text": "EIP-27 sets part of each reward aside in a contract. Miners receive these coins later, so rewards last until about 2045 instead of 2027."
+          },
+          {
+            "title": "After about 2045",
+            "text": "Miners earn transaction fees and storage rent. No more ERG is issued."
+          }
+        ]
+      },
+      "votes": {
+        "title": "What miners can vote on",
+        "subtitle": "Every change is recorded on chain, and the maximum supply is not open to a vote.",
+        "groups": [
+          {
+            "title": "Network load",
+            "items": [
+              "Maximum block size",
+              "Maximum computing cost of a block",
+              "Cost of inputs, outputs and token access"
+            ]
+          },
+          {
+            "title": "Economics",
+            "items": [
+              "Storage fee factor",
+              "Minimum value of a box"
+            ]
+          }
+        ]
+      },
+      "process": {
+        "title": "How a vote works",
+        "steps": [
+          {
+            "title": "Discussion",
+            "text": "Someone suggests a change, and the community discusses it on the forum and in the chats."
+          },
+          {
+            "title": "Vote on a parameter",
+            "text": "Miners put their vote in block headers. An epoch has 1,024 blocks, and a simple majority changes the parameter by one small step."
+          },
+          {
+            "title": "Soft fork",
+            "text": "New protocol rules need 90% of the votes over 32 epochs, and they take effect only after a waiting period."
+          }
+        ]
+      },
+      "history": {
+        "title": "Past decisions",
+        "items": [
+          {
+            "date": "EIP-27, 2022",
+            "title": "Emission retargeting",
+            "text": "Rewards last longer, and the total supply stays the same."
+          },
+          {
+            "date": "EIP-37, 2022",
+            "title": "Difficulty adjustment",
+            "text": "The mining difficulty follows changes in computing power more quickly."
+          }
+        ]
+      },
+      "rent": {
+        "title": "Storage rent",
+        "text": "Coins that have not moved for four years pay a small fee for the space they take up. The fee goes to miners and adds to their income when emission ends.",
+        "link": "How storage rent works"
       },
       "faq": {
-        "0": {
-          "question": "What is Adaptive Emission and how does it work?",
-          "answer": "Adaptive Emission allows the Ergo community to adjust emission parameters through consensus mechanisms and miner voting. This enables flexible monetary policy that can respond to changing economic conditions without requiring hard forks."
-        },
         "title": "Frequently Asked Questions",
         "questions": {
           "0": {
-            "question": "What is Adaptive Emission and how does it work?",
-            "answer": "Adaptive Emission allows the Ergo community to adjust emission parameters through consensus mechanisms and miner voting. This enables flexible monetary policy that can respond to changing economic conditions without requiring hard forks."
+            "question": "What does adaptive emission mean?",
+            "answer": "The supply of ERG is fixed, but the rules around it can change by consent. Miners vote on network parameters, and a soft fork can change how the rewards are spread over time, as EIP-27 did in 2022."
           },
           "1": {
-            "question": "Who can participate in emission governance?",
-            "answer": "Both miners and the broader Ergo community can participate in emission governance. Miners vote through their mining activities, while community members can participate through forum discussions and governance proposals."
+            "question": "Can miners create more ERG?",
+            "answer": "No. The emission contract limits the supply to about 97.7 million ERG. A soft fork can change when rewards are paid, not how many coins there are."
           },
           "2": {
-            "question": "What parameters can be adjusted through Adaptive Emission?",
-            "answer": "Adaptive Emission can adjust various monetary policy parameters including emission rates, block rewards, and other economic variables that affect the network's monetary supply and incentive structure."
+            "question": "Who takes part in the decisions?",
+            "answer": "Miners vote in the headers of the blocks they find, so their influence follows their mining power. Anyone can suggest and discuss a change, and those who run a node choose which software they use."
           },
           "3": {
-            "question": "How does this differ from traditional hard forks?",
-            "answer": "Unlike hard forks that require all nodes to upgrade, Adaptive Emission enables parameter changes through consensus mechanisms without breaking network compatibility, making governance more flexible and less disruptive."
+            "question": "How is this different from a hard fork?",
+            "answer": "Parameter votes and soft forks stay compatible with older nodes. A hard fork changes the rules in a way that older nodes reject, so everyone has to upgrade."
           }
         }
-      },
-      "featuresArray": [
-        {
-          "title": "Parameter Tuning",
-          "description": "Fine-tune emission parameters based on network conditions"
-        },
-        {
-          "title": "Economic Flexibility",
-          "description": "Adapt to changing economic conditions and requirements"
-        },
-        {
-          "title": "Community Input",
-          "description": "Stakeholder participation in monetary policy decisions"
-        },
-        {
-          "title": "Miner Voting",
-          "description": "Miners participate in emission schedule governance"
-        },
-        {
-          "title": "Gradual Changes",
-          "description": "Smooth transitions prevent economic shocks"
-        }
-      ]
-    },
-    "privacy": {
-      "built_in_privacy_technology_sigma": "Built-in privacy technology: Sigma protocols for zero-knowledge proofs, ErgoMixer for anonymous transactions, ring signatures, and confidential DeFi. No trusted setup required.",
-      "native_zero_knowledge_proofs_mixer": "Native zero-knowledge proofs, mixer protocols, and confidential assets built into Ergo blockchain.",
-      "optional_privacy_for_all_transactions": "Optional privacy for all transactions using Sigma protocols and ErgoMixer.",
-      "ergo_privacy_features_zero_knowledge": "Ergo Privacy Features | Zero-Knowledge Proofs & Confidential Transactions",
-      "ergo_privacy_technology_optional_confidentiality": "Ergo Privacy Technology | Optional Confidentiality for DeFi",
-      "ergo_privacy_features_zk_proofs": "Ergo Privacy Features | ZK Proofs Without Trusted Setup",
-      "privacy_by_choice_and_selective_disclosure": "Privacy by choice and selective disclosure",
-      "try_ergomixer": "Try ErgoMixer",
-      "what": "What",
-      "use_cases": "Use cases",
-      "limits_best_practices": "Limits & Best Practices",
-      "off_chain_network_behavior_analysis": "Off-chain network/behavior analysis can deanonymize users.",
-      "check_the_current_anonymity_set_size_before_mixing": "Check the current anonymity set size before mixing.",
-      "why_privacy_matters": "Why Privacy Matters",
-      "key_privacy_technologies": "Key Privacy Technologies",
-      "what_you_can_do_with_ergo_privacy": "What You Can Do with Ergo Privacy",
-      "frequently_asked_questions": "Frequently Asked Questions",
-      "privacy_by_design_security_by_default": "Privacy by Design, Security by Default",
-      "zero_knowledge_proofs_ring_signatures": "Zero-knowledge proofs\", \"Ring signatures\", \"Confidential assets\", \"Private smart contracts",
-      "non_custodial_mixing_on_chain": "Non-custodial mixing\",\n      \"On-chain privacy\",\n      \"Token mixing support\",\n      \"Configurable anonymity",
-      "hidden_token_amounts_private_smart": "Hidden token amounts\",\n      \"Private smart contracts\",\n      \"Confidential transactions\",\n      \"Selective disclosure",
-      "flexible_privacy_features_usable_in": "Flexible privacy features usable in dApps, DeFi, and NFTs\",\n  \"Open-source, peer-reviewed cryptography\",\n  \"Composable with other Ergo features\",\n  \"Built into the protocol, not added as afterthought\",\n  \"Mathematically proven security guarantees",
-      "confidential_collectibles": "Confidential collectibles",
-      "answer_text_ergo_offers_multiple": "Answer\",\n                text:\n                  \"Ergo offers multiple privacy features including Sigma protocols, ring signatures, zero-knowledge proofs, and confidential transactions. These technologies enable privacy-preserving transactions while maintaining security and compliance.",
-      "answer_text_sigma_protocols_are": "Answer\",\n                text:\n                  \"Sigma protocols are zero-knowledge proof systems that allow proving statements about secret values without revealing the values themselves. They enable privacy-preserving authentication and transaction validation.",
-      "answer_text_yes_ergo_s": "Answer\",\n                text:\n                  \"Ergo's privacy features are designed to support selective disclosure. Users can reveal transaction details when required while keeping other contexts confidential; actual compliance depends on jurisdiction and implementation.",
-      "ergo_bakes_privacy_into_the": "Ergo bakes privacy into the protocol: Sigma protocols, ring/threshold signatures, ErgoMixer, confidential assets and selective disclosure.",
-      "ergo_privacy_sigma_protocols_ring": "Ergo privacy,Sigma protocols,ring signatures,zero-knowledge proofs,ErgoMixer,confidential transactions",
-      "prepare_funds_text_split_funds": "Prepare funds\", text: \"Split funds and avoid address reuse.",
-      "run_mix_text_choose_round": "Run mix\", text: \"Choose round count/delay for larger anonymity set.",
-      "wait_spend_text_spend_after": "Wait & spend\", text: \"Spend after a delay; avoid direct linkability.",
-      "pseudonymous_addresses_utxo_model_benefits": "Pseudonymous addresses\", \"UTXO model benefits\", \"Basic transaction privacy",
-      "transaction_mixing_address_unlinkability_amount": "Transaction mixing\", \"Address unlinkability\", \"Amount obfuscation",
-      "enable_powerful_privacy_tools_like": "Enable powerful privacy tools like ring signatures and zero-knowledge proofs at the protocol level.",
-      "on_chain_non_custodial_mixing": "On-chain, non-custodial mixing for transaction privacy and anonymity.",
-      "issue_tokens_with_hidden_amounts": "Issue tokens with hidden amounts and rules for maximum privacy.",
-      "mix_your_erg_and_tokens": "Mix your ERG and tokens to achieve strong on-chain anonymity (within the current anonymity set)",
-      "build_defi_applications_with_private": "Build DeFi applications with private balances and logic",
-      "create_daos_and_voting_systems_with_secret_ballots": "Create DAOs and voting systems with secret ballots",
-      "nfts_with_hidden_metadata_or_ownership_information": "NFTs with hidden metadata or ownership information",
-      "high_level_steps_to_improve": "High-level steps to improve on-chain privacy using ErgoMixer with delays and larger anonymity sets.",
-      "standard_transactions_with_pseudonymous_addresses": "Standard transactions with pseudonymous addresses",
-      "using_ergomixer_for_transaction_mixing": "Using ErgoMixer for transaction mixing and unlinkability",
-      "sigma_protocols_with_zero_knowledge": "Sigma protocols with zero-knowledge proofs and ring signatures",
-      "skip_to_content": "Skip to content",
-      "ergo_recognizes_that_privacy_and": "Ergo recognizes that privacy and transparency can coexist. You should have the choice to keep your transactions private while still participating in a transparent, auditable blockchain ecosystem.",
-      "try_ergomixer_non_custodial_community_tool": "Try ErgoMixer (non-custodial community tool)",
-      "privacy_documentation": "Privacy Documentation"
+      }
     },
     "velvetForks": {
       "title": "Velvet Forks",
-      "subtitle": "Smooth Protocol Upgrades",
       "description": "Gradual protocol improvements without hard forks",
       "features": [
         {
-          "title": "Backward Compatible",
-          "description": "New features don't break existing functionality"
+          "title": "Backward Compatible"
         },
         {
-          "title": "Future Proof",
-          "description": "Protocol can evolve without contentious splits"
+          "title": "Future Proof"
         },
         {
-          "title": "Gradual Adoption",
-          "description": "Features activate when sufficient network support exists"
+          "title": "Gradual Adoption"
         },
         {
-          "title": "Consensus Preservation",
-          "description": "Maintains network unity during upgrades"
+          "title": "Consensus Preservation"
         },
         {
-          "title": "Security First",
-          "description": "Rigorous testing before feature activation"
+          "title": "Security First"
         }
       ]
     },
@@ -2484,11 +1452,9 @@
       "title": "Autolykos v2 — Secure, Memory-Hard Proof-of-Work",
       "seo": {
         "title": "Autolykos v2 — Secure, Memory-Hard Proof-of-Work",
-        "description": "Ergo uses Autolykos v2 — a memory-hard, GPU-friendly Proof-of-Work that keeps mining decentralized and accessible.",
-        "keywords": "Autolykos, ASIC-resistant, Proof-of-Work, PoW mining, GPU mining, decentralized mining, energy efficient, blockchain consensus, Ergo mining"
+        "description": "Ergo uses Autolykos v2 — a memory-hard, GPU-friendly Proof-of-Work that keeps mining decentralized and accessible."
       },
       "description": {
-        "intro": "Ergo is committed to fair, transparent, and sustainable decentralization. That's why we use Proof-of-Work (PoW), but with a modern twist: Autolykos v2.",
         "main": "Ergo uses Autolykos v2 — a memory-hard, GPU-friendly Proof-of-Work that keeps mining decentralized and accessible."
       },
       "buttons": {
@@ -2496,27 +1462,15 @@
         "readWhitepaper": "Read Whitepaper"
       },
       "networkStats": {
-        "title": "Live Network Statistics",
-        "note": "Example metrics. Updated: 2025-08-10 · Source: explorer · 24h avg",
         "hashrate": {
-          "label": "Network Hashrate",
-          "value": "15.2 TH/s",
-          "change": "+5.2%"
-        },
-        "miners": {
-          "label": "Active Miners",
-          "value": "12,847",
-          "change": "+2.1%"
+          "label": "Network Hashrate"
         },
         "blockTime": {
           "label": "Block Time",
-          "value": "2 min",
-          "change": "Stable"
+          "value": "2 min"
         },
         "difficulty": {
-          "label": "Difficulty",
-          "value": "1.2P",
-          "change": "+1.8%"
+          "label": "Difficulty"
         }
       },
       "whyPoW": {
@@ -2538,7 +1492,6 @@
       },
       "whatIsAutolykos": {
         "title": "What is Autolykos v2?",
-        "description": "Autolykos is Ergo's unique, ASIC-resistant mining algorithm designed to maintain network decentralization and security.",
         "learnMore": "Learn more about the",
         "eutxoLink": "eUTXO model",
         "and": "and how",
@@ -2579,14 +1532,6 @@
           "description": "GPU accessibility raises the bar for renting/buying majority hashpower."
         }
       },
-      "miningDecentralization": {
-        "title": "Mining Decentralization",
-        "description": "Distribution of mining power across the network (weekly refresh)",
-        "topPools": "Top 5 Pools",
-        "soloMiners": "Solo Miners",
-        "smallPools": "Small Pools",
-        "healthyNote": "Healthy distribution ensures no single entity can control the network. Top-5 < 50% — healthy concentration."
-      },
       "quickStart": {
         "title": "Quick Start: Mining Ergo",
         "description": "Five steps to begin — see the full guide for details.",
@@ -2604,8 +1549,6 @@
           "avoidLaptops": "Avoid running laptops 24/7 for mining."
         },
         "sampleCommand": "Sample command",
-        "copy": "Copy",
-        "copied": "Copied",
         "openGuide": "Open Mining Guide"
       },
       "exampleCommand": "./miner --algo autolykos2 --pool pool_url --wallet your_ergo_address --worker rig_name",
@@ -2637,138 +1580,135 @@
         }
       },
       "cta": {
-        "title": "Start Mining Ergo",
-        "description": "Join thousands of GPU miners securing Ergo — start in minutes.",
-        "buttons": {
-          "miningGuide": "Mining Guide",
-          "whitepaper": "Whitepaper"
-        },
-        "relatedText": "Related",
-        "storageRentLink": "Storage Rent",
-        "adaptiveEmissionLink": "Adaptive Emission & Governance"
+        "title": "Start Mining Ergo"
       },
       "howTo": {
         "title": "Start Mining Ergo",
-        "description": "Quick steps to begin mining Ergo with a GPU.",
-        "tools": {
-          "gpu": "GPU-enabled computer",
-          "minerSoftware": "Autolykos v2 miner software"
-        },
-        "supplies": {
-          "walletAddress": "Ergo wallet address",
-          "poolUrl": "Pool URL (optional)"
-        },
         "steps": {
           "installWallet": {
-            "title": "Install a wallet",
-            "description": "Set up a compatible Ergo wallet and secure your seed phrase."
+            "title": "Install a wallet"
           },
           "pickMiner": {
-            "title": "Pick miner software",
-            "description": "Choose supported miner software for Autolykos v2 and download from its official source."
+            "title": "Pick miner software"
           },
           "choosePool": {
-            "title": "Choose a pool or go solo",
-            "description": "Pools smooth rewards; solo mining has higher variance. Configure according to your preference."
+            "title": "Choose a pool or go solo"
           },
           "launchMiner": {
-            "title": "Launch with your address",
-            "description": "Run the miner with your wallet address and pool URL if applicable."
+            "title": "Launch with your address"
           },
           "testStability": {
-            "title": "Test stability & thermals",
-            "description": "Start at stock settings, monitor temperatures, and avoid aggressive memory overclocks on day one."
+            "title": "Test stability & thermals"
           }
         }
       }
     },
     "frequently_asked_questions": "Frequently Asked Questions",
-    "go_to_docs": "Go to Docs",
-    "extended_utxo_model_that_enables": "Extended UTXO model that enables parallel smart contract execution and composable DeFi applications. Eliminates reentrancy attacks while maintaining Bitcoin",
-    "full_blockchain_security_without_trusted": "Full blockchain security without trusted intermediaries.",
-    "adaptive_emission_governance": "Adaptive Emission & Governance",
-    "what_makes_ergo_s_eutxo": "What makes Ergo's eUTXO model superior to account-based blockchains?\",\n      tag: \"eUTXO",
-    "how_does_ergoscript_prevent_smart": "How does ErgoScript prevent smart contract vulnerabilities?\",\n      tag: \"ErgoScript",
-    "why_is_autolykos_considered_decentralized": "Why is Autolykos considered decentralized and energy-efficient?\",\n      tag: \"PoW",
-    "how_does_storage_rent_solve": "How does Storage Rent solve blockchain sustainability?\",\n      tag: \"Storage",
-    "what_privacy_features_does_ergo": "What privacy features does Ergo offer natively?\",\n      tag: \"Privacy",
-    "why_are_ergo_s_oracle": "Why are Ergo's Oracle Pools more secure than Chainlink?\",\n      tag: \"Oracles",
-    "how_do_subblocks_achieve_sub": "How do Subblocks provide faster provisional transaction feedback?\",\n      tag: \"Scaling",
-    "how_to_create_tokens_and": "How to create tokens and NFTs on Ergo without smart contracts?\",\n      tag: \"Tokens & NFTs",
-    "answer_text_typeof_f_a_string": "Answer\", text: typeof f.a === \"string",
-    "research_in_development": "Research/In development",
-    "decentralized_mixers_and_privacy_tools": "Decentralized mixers and privacy tools (check legal status)\",\n                              \"DAOs & governance systems",
-    "infrastructure_apps": "Infrastructure & Apps",
-    "smart_contracts_run_independently_without": "Smart contracts run independently without global state conflicts.",
-    "build_complex_defi_applications_from": "Build complex DeFi applications from simple, reusable components.",
-    "bitcoin_level_security": "Bitcoin-Level Security",
-    "mathematically_prove_your_smart_contracts": "Mathematically prove your smart contracts are secure and bug-free.",
-    "native_zero_knowledge_proofs_and": "Native zero-knowledge proofs and ring signatures for confidential transactions.",
-    "safe_by_design": "Safe by Design",
-    "prevents_common_vulnerabilities_like_reentrancy": "Prevents common vulnerabilities like reentrancy attacks and unexpected behaviors.",
-    "energy_efficient_asic_resistant_mining": "Energy-efficient, ASIC-resistant mining algorithm that democratizes network participation. Designed for GPU mining to keep the network decentralized and accessible to everyone.",
-    "memory_hard_algorithm_reduces_power": "Memory-hard algorithm reduces power consumption compared to traditional PoW.",
-    "low_barrier_to_entry_enables": "Low barrier to entry enables individual miners to participate profitably.",
-    "optimized_for_consumer_gpus_to": "Optimized for consumer GPUs to prevent mining centralization.",
-    "revolutionary_economic_model_that_prevents": "Revolutionary economic model that prevents blockchain bloat. Inactive coins pay minimal rent after 4 years, ensuring sustainable blockchain size and permanent miner rewards.",
-    "sustainable_blockchain": "Sustainable Blockchain",
-    "automatic_cleanup_of_unused_data": "Automatic cleanup of unused data keeps the blockchain lean and efficient.",
-    "miners_receive_rewards_forever_ensuring": "Miners receive rewards forever, ensuring long-term network security.",
-    "maintains_lightweight_blockchain_that_runs": "Maintains lightweight blockchain that runs on modest hardware.",
-    "built_in_zero_knowledge_proofs": "Built-in zero-knowledge proofs enable privacy-preserving transactions and advanced cryptographic features without third-party solutions or complex setups.",
-    "choose_between_transparent_or_confidential": "Choose between transparent or confidential transactions as needed.",
-    "simple_apis_to_add_privacy": "Simple APIs to add privacy features to any application.",
-    "full_security_with_minimal_data": "Full security with minimal data - sync in seconds on any device.",
-    "connect_to_other_blockchains_without": "Connect to other blockchains without centralized validators.",
-    "cryptographic_security": "Cryptographic Security",
-    "mathematical_proofs_ensure_full_node": "Mathematical proofs ensure full node-level security for light clients.",
-    "subblocks_in_development": "Subblocks (In Development)",
-    "sub_second_confirmations": "Fast Provisional Feedback",
-    "near_instant_transaction_finality_for": "Near-instant inclusion feedback for improved user experience.",
-    "works_with_existing_infrastructure_no": "Works with existing infrastructure - no bridges or sidechains needed.",
-    "create_and_trade_tokens_and": "Create and trade tokens and NFTs directly at the protocol level. No smart contracts needed - just simple, secure, and cost-effective native assets.",
-    "issue_tokens_stablecoins_or_nfts": "Issue tokens, stablecoins, or NFTs in a single transaction.",
-    "native_integration_with_all_ergo": "Native integration with all Ergo applications and protocols.",
-    "first_class_tokens_with_protocol": "First-class tokens with protocol-level security guarantees.",
-    "decentralized_price_feeds_and_data": "Decentralized price feeds and data oracles built into the protocol. No single point of failure, no centralized operators - just reliable, composable data for DeFi.",
-    "consensus_based_data_aggregation_ensures": "Consensus-based data aggregation ensures accurate, manipulation-resistant prices.",
-    "universal_compatibility": "Universal Compatibility",
-    "any_smart_contract_can_access": "Any smart contract can access oracle data without special integrations.",
-    "no_central_authority_or_single": "No central authority or single point of failure in the data pipeline.",
-    "no_forced_upgrades_no_chain_wars": "No forced upgrades, no chain wars.",
-    "adopt_innovations_at_your_own_pace": "Adopt innovations at your own pace.",
-    "evolutionary_not_revolutionary_changes": "Evolutionary, not revolutionary changes.",
-    "consensus_driven_tuning_of_economic": "Consensus-driven tuning of economic parameters (e.g., miner voting) with community input.",
-    "economic_variables_can_be_adjusted": "Economic variables can be adjusted.",
-    "adapt_to_changing_network_needs": "Adapt to changing network needs.",
-    "discussions_and_decisions_involve_the_community": "Discussions and decisions involve the community.",
-    "see_ecosystem_apps": "See Ecosystem Apps",
-    "sigma_protocols_provide_native_zero": "Sigma protocols provide native zero-knowledge proofs, ring signatures,",
-    "advanced_blockchain_infrastructure_for_scalable": "Advanced blockchain infrastructure for scalable DeFi, secure smart contracts, and true decentralization.",
-    "ergo_tech_stack_overview": "Ergo Tech Stack Overview",
-    "ready_to_explore_ergo_tech": "Ready to Explore Ergo Tech?",
-    "dive_deeper_into_the_docs": "Dive deeper into the docs or start building on the most advanced UTXO blockchain.",
-    "discover_ergo_s_advanced_blockchain": "Discover Ergo\\'s advanced blockchain technology: eUTXO model for parallel smart contracts, ErgoScript programming language, Sigma protocols for zero-knowledge proofs, and ASIC-resistant Autolykos mining.",
-    "ergoscript_smart_contracts_sigma_protocols": "ErgoScript smart contracts', 'Sigma protocols', 'Autolykos mining', 'blockchain technology', 'smart contract programming', 'NIPoPoWs', 'storage rent', 'proof of work', 'DeFi infrastructure",
-    "ergo_technology_overview": "Ergo Technology Overview",
-    "ergo_technology_next_generation_blockchain": "Ergo Technology - Next Generation Blockchain",
-    "answer_text_eutxo_splits_the": "Answer',\n          text: 'eUTXO splits the blockchain state into independent boxes (outputs), enabling parallel smart contracts without a global state and reducing reentrancy risks. DApps become composable: complex logic can be built from simple outputs.",
-    "answer_text_ergoscript_is_ergo": "Answer',\n          text: 'ErgoScript is Ergo\\",
-    "answer_text_autolykos_is_memory": "Answer',\n          text: 'Autolykos is memory-hard and ASIC-resistant, making it fair for ordinary miners. It rewards solo mining and reduces pool dependence, keeping the network secure with moderate energy use.",
-    "answer_text": "Answer',\n          text:",
-    "answer_text_nipopows_create_tiny": "Answer',\n          text: 'NIPoPoWs create tiny blockchain proofs that allow light clients, instant mobile sync, and trustless cross-chain bridges without full nodes.",
-    "ergo_blockchain_technology_eutxo_smart": "Ergo Blockchain Technology | eUTXO Smart Contracts & Sigma Protocols",
-    "ergo_technology_stack_building_the_future": "Ergo Technology Stack - Building the Future",
-    "advanced_blockchain_technology_eutxo_ergoscript": "Advanced blockchain technology: eUTXO, ErgoScript, privacy features, and sustainable PoW.",
-    "eutxo_model_ergoscript_sigma_protocols": "eUTXO model, ErgoScript, Sigma protocols, NIPoPoWs - cutting-edge blockchain tech.",
-    "comprehensive_overview_of_ergo": "Comprehensive overview of Ergo\\",
-    "extended_utxo_model_enabling_parallel_execution": "Extended UTXO model enabling parallel execution",
-    "secure_declarative_language_for_programmable_money": "Secure, declarative language for programmable money",
-    "native_zero_knowledge_proofs_and_privacy_features": "Native zero-knowledge proofs and privacy features",
-    "memory_hard_proof_of_work_algorithm": "Memory-hard Proof of Work algorithm",
-    "sustainable_blockchain_state_management": "Sustainable blockchain state management",
-    "non_interactive_proofs_of_proof_of_work": "Non-Interactive Proofs of Proof-of-Work",
-    "ergoscriptPageOld": {
+    "ergoscript": {
+      "title": "ErgoScript",
+      "subtitle": "Mathematical-by-design smart contracts on an eUTXO ledger",
+      "description": "No shared global state, first-class Sigma protocols, verifiable execution. Build secure applications that are predictable by design.",
+      "seo": {
+        "title": "ErgoScript Smart Contract Language | Zero-Knowledge Proofs & Formal Verification"
+      },
+      "hero": {
+        "title": "ErgoScript"
+      },
+      "quickStart": {
+        "title": "Quick Start",
+        "learnErgoScript": "Learn ErgoScript"
+      },
+      "keyFeatures": [
+        {
+          "title": "Security First"
+        },
+        {
+          "title": "Expressive Power"
+        },
+        {
+          "title": "Cost Efficient"
+        },
+        {
+          "title": "Composable"
+        },
+        {
+          "title": "Verifiable"
+        },
+        {
+          "title": "Cryptography Native"
+        }
+      ],
+      "tabs": {
+        "deepDive": "Deep Dive",
+        "useCases": "Use Cases",
+        "resources": "Resources"
+      },
+      "deepDive": {
+        "title": "Deep Dive into ErgoScript"
+      },
+      "codeExamples": {
+        "title": "Code Examples",
+        "timelock": {
+          "title": "Timelock Contract"
+        },
+        "multisig": {
+          "title": "Multi-Signature Wallet"
+        },
+        "oracle": {
+          "title": "Oracle Data Contract"
+        }
+      },
+      "useCases": [
+        {
+          "title": "DeFi Protocols"
+        },
+        {
+          "title": "Oracle Systems"
+        },
+        {
+          "title": "Privacy Applications"
+        },
+        {
+          "title": "Token Systems"
+        }
+      ],
+      "comparison": {
+        "title": "ErgoScript vs. Other Smart Contract Languages",
+        "codeComparison": {
+          "title": "Code Comparison: 2-of-3 Multisig",
+          "ergoscript": {
+            "title": "ErgoScript",
+            "code": "atLeast(2, Coll(proveDlog(A), proveDlog(B), proveDlog(C)))"
+          },
+          "solidity": {
+            "title": "Solidity"
+          }
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "items": [
+          {
+            "question": "How does ErgoScript prevent re-entrancy attacks?",
+            "answer": "The eUTXO model removes the class of re-entrancy found in account systems; each transaction consumes specific UTXOs and cannot be 're-entered'. There's no shared global state that can be manipulated during execution."
+          },
+          {
+            "question": "Is ErgoScript Turing-complete like Solidity?",
+            "answer": "ErgoScript is intentionally not Turing-complete within individual scripts (no loops or recursion) for safety and predictability. However, Turing-complete behaviors are possible through sequences of transactions that can self-reproduce and evolve."
+          },
+          {
+            "question": "What about throughput and scaling for high-demand applications?",
+            "answer": "The eUTXO model enables parallel transaction processing. For high-contention scenarios like DEXs, batcher/aggregator patterns can collect multiple orders and execute them in batches, effectively scaling throughput while maintaining the security guarantees."
+          },
+          {
+            "question": "Can I build complex DeFi applications with ErgoScript?",
+            "answer": "Yes. ErgoScript supports sophisticated financial instruments including DEXs, stablecoins, lending protocols, and advanced NFT contracts. The declarative model and native cryptographic primitives often make complex protocols simpler to implement and audit than on account-based systems."
+          }
+        ]
+      },
+      "cta": {
+        "title": "Start Building with ErgoScript"
+      },
       "features": [
         {
           "title": "Formal Verification Support",
@@ -2795,258 +1735,7 @@
           "description": "Non-Turing-complete within scripts for safety, yet sequences can express complex behaviors"
         }
       ],
-      "useCases": [
-        "Non-custodial DeFi protocols",
-        "Custom multi-signature wallets",
-        "Auctions and DAOs",
-        "Oracle systems",
-        "Privacy tools and mixers",
-        "Advanced NFT contracts"
-      ]
-    },
-    "ergoscript": {
-      "title": "ErgoScript",
-      "subtitle": "Mathematical-by-design smart contracts on an eUTXO ledger",
-      "description": "No shared global state, first-class Sigma protocols, verifiable execution. Build secure applications that are predictable by design.",
-      "lastUpdated": "Last updated",
-      "seo": {
-        "title": "ErgoScript Smart Contract Language | Zero-Knowledge Proofs & Formal Verification",
-        "description": "Learn ErgoScript programming for secure DeFi applications. Build unhackable smart contracts with built-in Sigma protocols, formal verification, and no reentrancy vulnerabilities.",
-        "keywords": "ErgoScript,smart contract language,eUTXO,formal verification,cryptography,DeFi,blockchain development,sigma protocols,blockchain programming,secure contracts,re-entrancy protection,Ergo blockchain,cryptocurrency development"
-      },
-      "hero": {
-        "title": "ErgoScript",
-        "subtitle": "Mathematical-by-design smart contracts on an eUTXO ledger",
-        "description": "No shared global state, first-class Sigma protocols, verifiable execution. Build secure applications that are predictable by design."
-      },
-      "quickStart": {
-        "title": "Quick Start",
-        "learnErgoScript": "Learn ErgoScript",
-        "viewCode": "View Code"
-      },
-      "keyFeatures": [
-        {
-          "title": "Security First",
-          "description": "No protocol-level reentrancy (by construction), predictable execution costs, formal verification support"
-        },
-        {
-          "title": "Expressive Power",
-          "description": "Rich type system, Sigma protocols, multi-stage contracts"
-        },
-        {
-          "title": "Cost Efficient",
-          "description": "Predictable fees, parallel execution, optimized for eUTXO"
-        },
-        {
-          "title": "Composable",
-          "description": "Modular design, reusable components, protocol interoperability"
-        },
-        {
-          "title": "Verifiable",
-          "description": "Mathematical proofs, formal verification, auditable logic"
-        },
-        {
-          "title": "Cryptography Native",
-          "description": "Built-in Sigma protocols, zero-knowledge proofs, advanced signatures"
-        }
-      ],
-      "tabs": {
-        "deepDive": "Deep Dive",
-        "useCases": "Use Cases",
-        "resources": "Resources"
-      },
-      "deepDive": {
-        "title": "Deep Dive into ErgoScript",
-        "description": "ErgoScript is designed to be a cryptocurrency with advanced contractual money capabilities."
-      },
-      "codeExamples": {
-        "title": "Code Examples",
-        "timelock": {
-          "title": "Timelock Contract",
-          "description": "Funds locked until specific block height",
-          "code": "{\n  val deadline = 500000 // Block height\n  val recipient = PK(\"9f4QF8AD1nQ3nJahQVkMj8hFSVVzVom77b52JU7EW71Zexg6N8v\")\n  \n  (HEIGHT > deadline) && recipient\n}"
-        },
-        "multisig": {
-          "title": "Multi-Signature Wallet",
-          "description": "Requires multiple signatures to spend funds",
-          "code": "{\n  val alice = PK(\"9f4QF8AD1nQ3nJahQVkMj8hFSVVzVom77b52JU7EW71Zexg6N8v\")\n  val bob = PK(\"9f5QF8AD1nQ3nJahQVkMj8hFSVVzVom77b52JU7EW71Zexg6N8v\")\n  val charlie = PK(\"9f6QF8AD1nQ3nJahQVkMj8hFSVVzVom77b52JU7EW71Zexg6N8v\")\n  \n  atLeast(2, Coll(alice, bob, charlie))\n}"
-        },
-        "oracle": {
-          "title": "Oracle Data Contract",
-          "description": "Uses external data for contract execution",
-          "code": "{\n  val oracleBox = CONTEXT.dataInputs(0)\n  val price = oracleBox.R4[Long].get\n  val threshold = 100000L // $1000 in cents\n  \n  price > threshold\n}"
-        }
-      },
-      "technicalDetails": [
-        {
-          "aspect": "Language Design",
-          "detail": "Based on Scala with functional programming principles"
-        },
-        {
-          "aspect": "Execution Model",
-          "detail": "eUTXO model with no shared global state"
-        },
-        {
-          "aspect": "Cryptographic Foundation",
-          "detail": "Built on Sigma protocols for zero-knowledge proofs"
-        },
-        {
-          "aspect": "Formal Verification",
-          "detail": "Mathematical proofs of contract correctness"
-        }
-      ],
-      "useCases": [
-        {
-          "title": "DeFi Protocols",
-          "description": "Build decentralized exchanges, lending platforms, and yield farming protocols",
-          "examples": [
-            "SigmaUSD stablecoin",
-            "Historical ErgoDEX/Spectrum references",
-            "Current DEX venues after status verification",
-            "DuckPools lending"
-          ]
-        },
-        {
-          "title": "Oracle Systems",
-          "description": "Create reliable data feeds for smart contracts",
-          "examples": [
-            "Price oracles",
-            "Weather data",
-            "Sports results",
-            "IoT sensors"
-          ]
-        },
-        {
-          "title": "Privacy Applications",
-          "description": "Implement privacy-preserving smart contracts",
-          "examples": [
-            "ErgoMixer",
-            "Ring signatures",
-            "Stealth addresses",
-            "Private voting"
-          ]
-        },
-        {
-          "title": "Token Systems",
-          "description": "Create and manage custom tokens and NFTs",
-          "examples": [
-            "NFT marketplaces",
-            "Gaming tokens",
-            "Loyalty programs",
-            "Governance tokens"
-          ]
-        }
-      ],
-      "comparison": {
-        "title": "ErgoScript vs. Other Smart Contract Languages",
-        "codeComparison": {
-          "title": "Code Comparison: 2-of-3 Multisig",
-          "ergoscript": {
-            "title": "ErgoScript",
-            "code": "atLeast(2, Coll(proveDlog(A), proveDlog(B), proveDlog(C)))",
-            "description": "Declarative logic with built-in cryptographic primitives"
-          },
-          "solidity": {
-            "title": "Solidity",
-            "code": "require(validSignatures >= 2, \"Need 2+ sigs\");\nfor (uint i = 0; i < signers.length; i++) {\n  if (verify(signers[i], signature[i])) {\n    validSignatures++;\n  }\n}",
-            "description": "Imperative logic with loops, state variables, and manual validation"
-          }
-        },
-        "table": {
-          "language": "Language",
-          "paradigm": "Paradigm",
-          "security": "Security",
-          "verification": "Verification",
-          "privacy": "Privacy",
-          "ergoscript": {
-            "paradigm": "Functional",
-            "security": "eUTXO + Formal",
-            "verification": "Built-in",
-            "privacy": "Sigma Protocols"
-          },
-          "solidity": {
-            "paradigm": "Imperative",
-            "security": "Account-based",
-            "verification": "External Tools",
-            "privacy": "Limited"
-          },
-          "plutus": {
-            "paradigm": "Functional",
-            "security": "eUTXO",
-            "verification": "Formal Methods",
-            "privacy": "Limited"
-          },
-          "move": {
-            "paradigm": "Resource-oriented",
-            "security": "Resource Safety",
-            "verification": "Move Prover",
-            "privacy": "None"
-          }
-        }
-      },
-      "faq": {
-        "title": "Frequently Asked Questions",
-        "items": [
-          {
-            "question": "How does ErgoScript prevent re-entrancy attacks?",
-            "answer": "The eUTXO model removes the class of re-entrancy found in account systems; each transaction consumes specific UTXOs and cannot be 're-entered'. There's no shared global state that can be manipulated during execution."
-          },
-          {
-            "question": "Is ErgoScript Turing-complete like Solidity?",
-            "answer": "ErgoScript is intentionally not Turing-complete within individual scripts (no loops or recursion) for safety and predictability. However, Turing-complete behaviors are possible through sequences of transactions that can self-reproduce and evolve."
-          },
-          {
-            "question": "What about throughput and scaling for high-demand applications?",
-            "answer": "The eUTXO model enables parallel transaction processing. For high-contention scenarios like DEXs, batcher/aggregator patterns can collect multiple orders and execute them in batches, effectively scaling throughput while maintaining the security guarantees."
-          },
-          {
-            "question": "Can I build complex DeFi applications with ErgoScript?",
-            "answer": "Yes. ErgoScript supports sophisticated financial instruments including DEXs, stablecoins, lending protocols, and advanced NFT contracts. The declarative model and native cryptographic primitives often make complex protocols simpler to implement and audit than on account-based systems."
-          }
-        ]
-      },
-      "cta": {
-        "title": "Start Building with ErgoScript",
-        "description": "Ready to build secure, verifiable smart contracts? Explore our resources and join the community.",
-        "buttons": {
-          "tryPlayground": "Try Playground",
-          "viewDocumentation": "View Documentation"
-        }
-      },
-      "features": [
-        {
-          "title": "Formal Verification Support",
-          "description": "Supports formal verification and auditability via declarative constraints and first-class crypto primitives",
-          "icon": "Shield"
-        },
-        {
-          "title": "eUTXO Security Model",
-          "description": "The class of reentrancy vulnerabilities common to account-based systems is absent in eUTXO",
-          "icon": "Lock"
-        },
-        {
-          "title": "Deterministic Execution",
-          "description": "Computational complexity is predictable, though network fees are market-driven",
-          "icon": "Zap"
-        },
-        {
-          "title": "Native Sigma Protocols",
-          "description": "First-class support for multi-signature, threshold, and ring-signature constructions",
-          "icon": "Code"
-        },
-        {
-          "title": "UTXO Concurrency",
-          "description": "Parallel transaction processing with batcher patterns for high-contention scenarios",
-          "icon": "CheckCircle"
-        },
-        {
-          "title": "Restricted Computation",
-          "description": "Non-Turing-complete within scripts for safety, yet sequences can express complex behaviors",
-          "icon": "Code"
-        }
-      ],
       "buttons": {
-        "learnErgoScript": "Learn ErgoScript",
         "tryPlayground": "Try Playground"
       },
       "quickStartSection": {
@@ -3054,30 +1743,21 @@
         "items": [
           {
             "title": "Try Online Playground",
-            "description": "Write and test ErgoScript in your browser",
-            "icon": "Terminal"
+            "description": "Write and test ErgoScript in your browser"
           },
           {
             "title": "Read Documentation",
-            "description": "Comprehensive guides and API references",
-            "icon": "BookOpen"
+            "description": "Comprehensive guides and API references"
           },
           {
             "title": "Join Community",
-            "description": "Get help from experienced developers",
-            "icon": "Users"
+            "description": "Get help from experienced developers"
           }
         ]
       },
       "sections": {
         "keyFeatures": "Key Features",
-        "howCompares": "How ErgoScript Compares",
-        "faq": "Frequently Asked Questions"
-      },
-      "tabsSection": {
-        "deepDive": "Deep Dive",
-        "useCases": "Use Cases",
-        "resources": "Resources"
+        "howCompares": "How ErgoScript Compares"
       },
       "securityCard": {
         "title": "Security First",
@@ -3085,18 +1765,15 @@
         "items": [
           {
             "title": "Formal Verification Support",
-            "description": "Declarative constraints enable external verification tools and auditing",
-            "icon": "Microscope"
+            "description": "Declarative constraints enable external verification tools and auditing"
           },
           {
             "title": "eUTXO Security Model",
-            "description": "No shared global state eliminates reentrancy vulnerability class",
-            "icon": "ShieldCheck"
+            "description": "No shared global state eliminates reentrancy vulnerability class"
           },
           {
             "title": "Native Sigma Protocols",
-            "description": "First-class cryptographic primitives for multi-party signatures",
-            "icon": "Zap"
+            "description": "First-class cryptographic primitives for multi-party signatures"
           }
         ]
       },
@@ -3106,18 +1783,15 @@
         "items": [
           {
             "title": "Interactive Playground",
-            "description": "Test contracts instantly in your browser without setup",
-            "icon": "FileText"
+            "description": "Test contracts instantly in your browser without setup"
           },
           {
             "title": "Rich Tooling Ecosystem",
-            "description": "SDKs for Java, JavaScript, Python, and more",
-            "icon": "KeyRound"
+            "description": "SDKs for Java, JavaScript, Python, and more"
           },
           {
             "title": "Extensive Examples",
-            "description": "Learn from reviewed contract examples and reusable templates",
-            "icon": "Puzzle"
+            "description": "Learn from reviewed contract examples and reusable templates"
           }
         ]
       },
@@ -3126,20 +1800,16 @@
         "description": "Build secure financial applications with predictable costs and formal verification.",
         "items": [
           {
-            "name": "Non-custodial DeFi protocols",
-            "icon": "Shield"
+            "name": "Non-custodial DeFi protocols"
           },
           {
-            "name": "Custom multi-signature wallets",
-            "icon": "KeyRound"
+            "name": "Custom multi-signature wallets"
           },
           {
-            "name": "Decentralized oracle networks",
-            "icon": "Eye"
+            "name": "Decentralized oracle networks"
           },
           {
-            "name": "Stablecoins and native tokens",
-            "icon": "Coins"
+            "name": "Stablecoins and native tokens"
           }
         ]
       },
@@ -3148,20 +1818,16 @@
         "description": "Leverage advanced cryptography for privacy-preserving and governance solutions.",
         "items": [
           {
-            "name": "Privacy tools and mixers (check legal status in your jurisdiction)",
-            "icon": "Eye"
+            "name": "Privacy tools and mixers (check legal status in your jurisdiction)"
           },
           {
-            "name": "DAOs & governance systems",
-            "icon": "Users"
+            "name": "DAOs & governance systems"
           },
           {
-            "name": "Advanced NFT contracts",
-            "icon": "Puzzle"
+            "name": "Advanced NFT contracts"
           },
           {
-            "name": "SPV/NIPoPoW-based protocols",
-            "icon": "ArrowLeftRight"
+            "name": "SPV/NIPoPoW-based protocols"
           }
         ]
       },
@@ -3170,20 +1836,16 @@
         "description": "Start your ErgoScript journey with interactive tutorials and comprehensive documentation.",
         "items": [
           {
-            "name": "ErgoScript Playground",
-            "external": true
+            "name": "ErgoScript Playground"
           },
           {
-            "name": "Official Documentation",
-            "external": true
+            "name": "Official Documentation"
           },
           {
-            "name": "Code Examples & Tutorials",
-            "external": false
+            "name": "Code Examples & Tutorials"
           },
           {
-            "name": "Playbooks",
-            "external": false
+            "name": "Playbooks"
           }
         ]
       },
@@ -3192,20 +1854,16 @@
         "description": "Essential tools and SDKs for building with ErgoScript in your preferred environment.",
         "items": [
           {
-            "name": "Appkit for JVM & Android",
-            "external": true
+            "name": "Appkit for JVM & Android"
           },
           {
-            "name": "ErgoScript Compiler",
-            "external": true
+            "name": "ErgoScript Compiler"
           },
           {
-            "name": "SDKs & APIs",
-            "external": false
+            "name": "SDKs & APIs"
           },
           {
-            "name": "Node.js Library",
-            "external": true
+            "name": "Node.js Library"
           }
         ]
       },
@@ -3214,24 +1872,16 @@
         "description": "Built from the ground up with security and mathematical precision as core principles.",
         "items": [
           {
-            "title": "eUTXO - Extended Bitcoin Model",
-            "description": "Like Bitcoin Script, works with outputs, not accounts. Unlike BTC, scripts are much more powerful for DeFi, DAO, and complex contracts.",
-            "icon": "Layers"
+            "title": "eUTXO - Extended Bitcoin Model"
           },
           {
-            "title": "No Shared State, No Global Variables",
-            "description": "Eliminates the reentrancy vulnerability class; mitigates some MEV patterns, but does not fully prevent frontrunning.",
-            "icon": "ShieldCheck"
+            "title": "No Shared State, No Global Variables"
           },
           {
-            "title": "Cryptography-first Design",
-            "description": "Sigma protocols and zero-knowledge proofs are native. No need for external libraries or complex implementations.",
-            "icon": "Lock"
+            "title": "Cryptography-first Design"
           },
           {
-            "title": "Predictable Execution Costs",
-            "description": "Script execution cost is statically bounded; the final network fee is still market-driven (mempool conditions).",
-            "icon": "Zap"
+            "title": "Predictable Execution Costs"
           }
         ]
       },
@@ -3241,23 +1891,19 @@
         "items": [
           {
             "title": "Restricted Computation",
-            "description": "Intentionally limited to prevent infinite loops and ensure all contracts terminate predictably.",
-            "icon": "Shield"
+            "description": "Intentionally limited to prevent infinite loops and ensure all contracts terminate predictably."
           },
           {
             "title": "Declarative Scripting",
-            "description": "Express what you want to achieve rather than how to achieve it. More readable and less error-prone.",
-            "icon": "FileText"
+            "description": "Express what you want to achieve rather than how to achieve it. More readable and less error-prone."
           },
           {
             "title": "Crypto Notepad",
-            "description": "Think of contracts as mathematical proofs rather than imperative programs. Safer and more verifiable.",
-            "icon": "Puzzle"
+            "description": "Think of contracts as mathematical proofs rather than imperative programs. Safer and more verifiable."
           },
           {
             "title": "Mathematical Verification",
-            "description": "Formal methods and mathematical proofs ensure your contracts work exactly as intended.",
-            "icon": "Microscope"
+            "description": "Formal methods and mathematical proofs ensure your contracts work exactly as intended."
           }
         ]
       },
@@ -3281,14 +1927,7 @@
           "formalVerification": "Formal Verification",
           "learningCurve": "Learning Curve",
           "transactionCosts": "Transaction Costs"
-        },
-        "legend": {
-          "ergoAdvantages": "ErgoScript advantages",
-          "strongFeatures": "Strong features",
-          "moderateCapabilities": "Moderate capabilities",
-          "limitations": "Limitations"
-        },
-        "caption": "Comprehensive comparison of smart contract languages including platform types, language bases, security features, and development characteristics."
+        }
       },
       "codeComparison": {
         "title": "Code Comparison: 2-of-3 Multisig",
@@ -3305,18 +1944,45 @@
       "breadcrumbs": {
         "technology": "Technology",
         "ergoscript": "ErgoScript"
+      },
+      "languageTable": {
+        "accountsEvm": "Accounts (EVM)",
+        "accountsOrObjects": "Accounts (Aptos), objects (Sui)",
+        "scalaLike": "Similar to Scala, built on Sigma protocols",
+        "jsLike": "Similar to JavaScript and C++",
+        "forthLike": "Stack-based, similar to Forth",
+        "rustLike": "Similar to Rust",
+        "noEveryScriptEnds": "No: every script ends",
+        "yesGas": "Yes, limited by gas",
+        "yesUnits": "Yes, limited by execution units",
+        "no": "No",
+        "staticTypes": "Static types",
+        "staticTypesHaskell": "Static types (Haskell)",
+        "noTypes": "No types",
+        "staticTypesResources": "Static types, assets as resources",
+        "noSharedState": "No shared state, so no reentrancy",
+        "sharedState": "Shared state: reentrancy must be prevented",
+        "fewFeatures": "Very few features to misuse",
+        "resourcesKept": "Resources cannot be copied or lost",
+        "sigmaBuiltIn": "Sigma protocols are part of the language",
+        "librariesPrecompiles": "Libraries and precompiles",
+        "chosenCurves": "Built-in functions for selected curves",
+        "signaturesHashes": "Signatures and hashes only",
+        "standardModules": "Modules of the standard library",
+        "stainless": "Stainless, for contracts written in Scala",
+        "smtChecker": "SMTChecker and external tools",
+        "agdaHaskell": "Agda and Haskell tools",
+        "miniscript": "Miniscript for common conditions",
+        "knownBeforeSigning": "Known before signing",
+        "gasPrice": "Depends on the gas price",
+        "blockSpace": "Depends on demand for block space"
       }
     },
     "privacyFeatures": {
       "title": "Privacy Features",
-      "subtitle": "Privacy by choice and selective disclosure",
       "description": "Financial freedom and privacy go hand in hand. Ergo bakes privacy features directly into its core — not as an afterthought.",
-      "lastUpdated": "Last updated",
-      "skipToContent": "Skip to content",
       "seo": {
         "title": "Ergo Privacy — Sigma Protocols, Mixer, Confidential Assets",
-        "description": "Ergo bakes privacy into the protocol: Sigma protocols, ring/threshold signatures, ErgoMixer, confidential assets and selective disclosure.",
-        "keywords": "Ergo privacy,Sigma protocols,ring signatures,zero-knowledge proofs,ErgoMixer,confidential transactions",
         "faq": {
           "whatFeatures": {
             "question": "What privacy features does Ergo offer?",
@@ -3336,57 +2002,29 @@
         "explorePrivacy": "Explore Privacy",
         "tryErgoMixer": "Try ErgoMixer"
       },
-      "navigation": {
-        "what": "What",
-        "technologies": "Technologies",
-        "useCases": "Use cases",
-        "faq": "FAQ"
-      },
       "privacyLevels": {
         "title": "Privacy Levels",
         "basic": {
           "title": "Basic Privacy",
-          "description": "Standard transactions with pseudonymous addresses",
-          "features": {
-            "pseudonymous": "Pseudonymous addresses",
-            "utxoBenefits": "UTXO model benefits",
-            "basicPrivacy": "Basic transaction privacy"
-          }
+          "description": "Standard transactions with pseudonymous addresses"
         },
         "enhanced": {
           "title": "Enhanced Privacy",
-          "description": "Using ErgoMixer for transaction mixing and unlinkability",
-          "features": {
-            "mixing": "Transaction mixing",
-            "unlinkability": "Address unlinkability",
-            "amountObfuscation": "Amount obfuscation"
-          }
+          "description": "Using ErgoMixer for transaction mixing and unlinkability"
         },
         "maximum": {
           "title": "Maximum Privacy",
-          "description": "Sigma protocols with zero-knowledge proofs and ring signatures",
-          "features": {
-            "zeroKnowledge": "Zero-knowledge proofs",
-            "ringSignatures": "Ring signatures",
-            "confidentialAssets": "Confidential assets",
-            "privateContracts": "Private smart contracts"
-          }
+          "description": "Sigma protocols with zero-knowledge proofs and ring signatures"
         }
       },
       "bestPractices": {
-        "title": "Limits & Best Practices",
-        "offChainAnalysis": "Off-chain network/behavior analysis can deanonymize users.",
-        "useDelays": "Use delays, avoid back-and-forth patterns, don't reuse addresses.",
-        "checkAnonymitySet": "Check the current anonymity set size before mixing."
+        "title": "Limits & Best Practices"
       },
       "whyPrivacyMatters": {
-        "title": "Why Privacy Matters",
-        "description1": "In an increasingly digital world, financial privacy is not about hiding wrongdoing — it's about protecting your fundamental rights. Privacy enables freedom of expression, protects against discrimination, and ensures that your financial activities remain your own business.",
-        "description2": "Ergo recognizes that privacy and transparency can coexist. You should have the choice to keep your transactions private while still participating in a transparent, auditable blockchain ecosystem."
+        "title": "Why Privacy Matters"
       },
       "technologiesSection": {
-        "title": "Key Privacy Technologies",
-        "docsLink": "docs"
+        "title": "Key Privacy Technologies"
       },
       "technologies": {
         "sigmaProtocols": {
@@ -3409,60 +2047,47 @@
             "configurableAnonymity": "Configurable anonymity"
           }
         },
-        "confidentialAssets": {
-          "title": "Confidential Assets",
-          "description": "Issue tokens with hidden amounts and rules for maximum privacy.",
+        "stealthAddresses": {
+          "title": "Stealth Addresses",
+          "description": "A new one-time address for every payment, so that payments to you cannot be linked to the address you publish.",
           "features": {
-            "hiddenAmounts": "Hidden token amounts",
-            "privateContracts": "Private smart contracts",
-            "confidentialTransactions": "Confidential transactions",
-            "selectiveDisclosure": "Selective disclosure"
+            "oneTime": "One-time addresses",
+            "standard": "EIP-41 standard",
+            "ergoMixer": "Supported in ErgoMixer",
+            "receiver": "Privacy for the receiver"
           }
         }
       },
-      "advantages": {
-        "noTrustedSetup": "No trusted setup needed — pure cryptographic security",
-        "flexibleFeatures": "Flexible privacy features usable in dApps, DeFi, and NFTs",
-        "openSource": "Open-source, peer-reviewed cryptography",
-        "composable": "Composable with other Ergo features",
-        "builtInProtocol": "Built into the protocol, not added as afterthought",
-        "mathematicalSecurity": "Mathematically proven security guarantees"
-      },
       "useCasesSection": {
-        "title": "What You Can Do with Ergo Privacy",
-        "guideLink": "guide"
+        "title": "What You Can Do with Ergo Privacy"
       },
       "useCases": {
         "privateTransactions": {
           "title": "Private Transactions",
-          "description": "Mix your ERG and tokens to achieve strong on-chain anonymity (within the current anonymity set)",
-          "example": "ErgoMixer"
+          "description": "Mix your ERG and tokens to achieve strong on-chain anonymity (within the current anonymity set)"
         },
-        "confidentialDefi": {
-          "title": "Confidential DeFi",
-          "description": "Build DeFi applications with private balances and logic",
-          "example": "Private DEX orders"
+        "groupAccess": {
+          "title": "Acting as a Group",
+          "description": "Let any member of a group act in a contract without showing which member signed"
         },
         "anonymousVoting": {
           "title": "Anonymous Voting",
-          "description": "Create DAOs and voting systems with secret ballots",
-          "example": "DAO governance"
+          "description": "Create DAOs and voting systems with secret ballots"
         },
         "privateNfts": {
           "title": "Private NFTs",
-          "description": "NFTs with hidden metadata or ownership information",
-          "example": "Confidential collectibles"
+          "description": "NFTs with hidden metadata or ownership information"
         }
       },
       "faq": {
         "title": "Frequently Asked Questions",
         "privacyLevel": {
           "question": "What level of privacy does Ergo offer? Is it just coin mixing?",
-          "answer": "Ergo offers multi-layered privacy, not just a single feature. At its core are Sigma protocols—powerful cryptography that allows data to be hidden. On top of this runs ErgoMixer (non-custodial community tool), the first non-interactive and trustless mixer in the eUTXO space. It helps break the link between your transactions, providing strong anonymity on-chain."
+          "answer": "There is more than one tool. Sigma protocols are part of the core protocol and let you prove something without revealing the secret behind it. ErgoMixer, a non-custodial community tool, uses them to break the link between your addresses. Stealth addresses protect the person who receives a payment. Amounts and token types stay visible on chain, and the strength of a mix depends on how many people take part."
         },
         "suspicious": {
           "question": "If I use privacy features, won't my transactions look suspicious?",
-          "answer": "On the contrary. Because privacy tools are a core part of the Ergo ecosystem, using them is the norm. When many people mix their coins, they create a large anonymity set where it's easy to blend in. On Ergo, protecting your financial data is standard practice, not a reason for suspicion."
+          "answer": "It can happen. A mix is visible on chain, and some exchanges and services ask about mixed coins or refuse them. Check the rules of a service before you send coins there, and keep records that show where your funds came from. Using privacy tools does not mean that you did anything wrong."
         },
         "criminals": {
           "question": "Doesn't this kind of privacy attract criminals?",
@@ -3470,32 +2095,23 @@
         },
         "auditProof": {
           "question": "What if I need to prove a transaction for taxes or an audit?",
-          "answer": "Ergo applies a 'privacy by choice' approach with selective disclosure. When needed, you can provide viewing keys for specific transactions to an auditor or regulator without revealing your entire financial history."
+          "answer": "You decide what to show. Ergo has no separate viewing keys, but you can point an auditor to the addresses and transactions that are yours and prove that you control them, without publishing the rest of your history. Keep records of your payments and mixes, because you may need them later."
         }
       },
       "cta": {
-        "title": "Privacy by Design, Security by Default",
-        "description": "Ergo's privacy features aren't just add-ons — they're fundamental to the platform's architecture. Experience true financial freedom with cryptographically proven privacy.",
-        "buttons": {
-          "tryErgoMixer": "Try ErgoMixer (non-custodial community tool)",
-          "privacyDocs": "Privacy Documentation"
-        }
+        "title": "Privacy by Design, Security by Default"
       },
       "howTo": {
         "title": "How to increase privacy with ErgoMixer",
-        "description": "High-level steps to improve on-chain privacy using ErgoMixer with delays and larger anonymity sets.",
         "steps": {
           "prepareFunds": {
-            "title": "Prepare funds",
-            "description": "Split funds and avoid address reuse."
+            "title": "Prepare funds"
           },
           "runMix": {
-            "title": "Run mix",
-            "description": "Choose round count/delay for larger anonymity set."
+            "title": "Run mix"
           },
           "waitAndSpend": {
-            "title": "Wait & spend",
-            "description": "Spend after a delay; avoid direct linkability."
+            "title": "Wait & spend"
           }
         }
       }
@@ -3692,19 +2308,8 @@
         "directConnection": "Direct Connection",
         "relation": "Related Technology"
       },
-      "tldr": {
-        "title": "Key Technologies at a Glance",
-        "eutxo": "Extended UTXO provides security + smart contract expressiveness",
-        "ergoscript": "Functional language with built-in cryptographic primitives",
-        "autolykos": "ASIC-resistant consensus ensuring decentralization",
-        "sigma": "Zero-knowledge proofs without trusted setup",
-        "storageRent": "Sustainable economics preventing blockchain bloat",
-        "nipopows": "Efficient light clients with cryptographic security",
-        "nativeTokens": "First-class multi-asset support at protocol level"
-      },
       "transactionLifecycle": {
         "title": "Transaction Lifecycle",
-        "subtitle": "How transactions flow through Ergo's architecture",
         "steps": {
           "creation": {
             "title": "Transaction Creation",
@@ -3730,7 +2335,6 @@
       },
       "dappPatterns": {
         "title": "Common dApp Patterns",
-        "subtitle": "Proven architectural patterns for Ergo applications",
         "dex": {
           "title": "DEX Order Pattern",
           "description": "Atomic swap execution using box chaining",
@@ -3857,10 +2461,8 @@
       },
       "furtherReading": {
         "title": "Further Reading",
-        "subtitle": "Dive deeper into Ergo's technology",
         "ergoscript": "ErgoScript Guide",
         "eutxo": "eUTXO Deep Dive",
-        "documentation": "Technical Documentation",
         "sourceCode": "Source Code",
         "descriptions": {
           "ergoscript": "Learn the smart contract language",
@@ -3872,103 +2474,10 @@
     }
   },
   "technologyPages": {
-    "securePow": {
-      "title": "Secure PoW",
-      "subtitle": "ASIC-resistant Autolykos v2 algorithm ensuring fair mining and network security",
-      "seo": {
-        "title": "Autolykos Mining Algorithm | ASIC-Resistant GPU Mining on Ergo",
-        "description": "Mine Ergo with GPUs using Autolykos v2 - the energy-efficient, ASIC-resistant algorithm. Start solo mining ERG profitably with consumer hardware. Complete mining guide included.",
-        "keywords": "autolykos, ergo mining, ASIC resistant, GPU mining, proof of work, secure mining algorithm"
-      },
-      "features": {
-        "0": {
-          "title": "ASIC-Resistant",
-          "description": "Memory-hard algorithm prevents ASIC dominance and keeps mining decentralized"
-        },
-        "1": {
-          "title": "Energy Efficient",
-          "description": "More efficient than Bitcoin's SHA-256 while maintaining security guarantees"
-        },
-        "2": {
-          "title": "Fair Mining",
-          "description": "GPU-friendly design ensures anyone can participate in network security"
-        }
-      },
-      "networkStats": {
-        "0": {
-          "label": "Network Hashrate",
-          "value": "12.5 TH/s",
-          "change": "+5.2%"
-        },
-        "1": {
-          "label": "Active Miners",
-          "value": "2,847",
-          "change": "+12.1%"
-        },
-        "2": {
-          "label": "Block Time",
-          "value": "2.0 min",
-          "change": "Stable"
-        },
-        "3": {
-          "label": "Difficulty",
-          "value": "1.2P",
-          "change": "+3.8%"
-        }
-      },
-      "benefitsTitle": "Why Autolykos Matters",
-      "benefits": {
-        "0": "Prevents mining centralization through ASIC resistance",
-        "1": "Reduces energy consumption compared to traditional PoW",
-        "2": "Enables profitable mining with consumer hardware",
-        "3": "Maintains network security through memory-hard puzzles",
-        "4": "Supports fair distribution of mining rewards",
-        "5": "Future-proofs against mining hardware monopolies"
-      },
-      "miningCommandTitle": "Start Mining",
-      "exampleCommand": "ergominer --pool stratum+tcp://pool.example.com:4444 --wallet YOUR_WALLET_ADDRESS",
-      "faqTitle": "Frequently Asked Questions",
-      "faq": {
-        "0": {
-          "question": "What is Autolykos?",
-          "answer": "Autolykos v2 is Ergo's memory-hard Proof-of-Work algorithm designed to be ASIC-resistant and GPU-friendly, keeping mining decentralized."
-        },
-        "1": {
-          "question": "Why is Autolykos ASIC-resistant?",
-          "answer": "Autolykos requires significant memory bandwidth making ASIC development economically unviable while remaining efficient on consumer GPUs."
-        },
-        "2": {
-          "question": "How energy efficient is Autolykos?",
-          "answer": "Autolykos is more energy-efficient than Bitcoin's SHA-256, requiring less electricity per hash while maintaining security."
-        },
-        "3": {
-          "question": "Can I mine Ergo with my GPU?",
-          "answer": "Yes! Autolykos is designed for GPU mining. Most modern GPUs can mine ERG profitably, making it accessible to home miners."
-        },
-        "4": {
-          "question": "How does Autolykos prevent centralization?",
-          "answer": "The memory-hard nature of Autolykos makes it expensive to develop specialized ASICs, keeping mining accessible to individual miners with consumer hardware."
-        },
-        "5": {
-          "question": "What hardware do I need to mine Ergo?",
-          "answer": "You need a modern GPU with at least 4GB VRAM. Popular choices include NVIDIA RTX series and AMD RX series graphics cards."
-        }
-      },
-      "ctaTitle": "Ready to Start Mining?",
-      "ctaButtons": {
-        "readGuide": "Mining Guide",
-        "viewCode": "View on GitHub"
-      }
-    },
     "eutxoModel": {
       "title": "eUTXO Model",
       "subtitle": "The foundation of Ergo's advanced smart contract capabilities",
       "description": "Extended UTXO combines Bitcoin's proven security model with powerful smart contract functionality via ErgoScript, enabling parallel execution and eliminating entire classes of vulnerabilities.",
-      "seo": {
-        "title": "eUTXO Model: Parallel Smart Contracts | Ergo",
-        "description": "Learn how Ergo's Extended UTXO model enables parallel execution, MEV resistance, and composable DeFi. No re-entrancy attacks by design.",
-        "keywords": "eUTXO, Extended UTXO, UTXO model, parallel execution, smart contracts, MEV resistance, composability, Ergo blockchain, DeFi security, box model"
-      },
       "buttons": {
         "learnMore": "Learn More",
         "viewCode": "View Code"
@@ -4104,19 +2613,12 @@
           "answer": "Each box has a guard script that defines its spending conditions. When spending a box, the script is executed with provided inputs. If it returns true, the box can be spent. This is simpler and more predictable than account-based execution."
         }
       },
-      "relatedTitle": "Continue Learning",
-      "relatedSubtitle": "Explore related Ergo technologies",
       "exampleLabel": "Example"
     },
     "velvetForks": {
       "title": "Velvet Forks",
       "subtitle": "Backward-compatible protocol upgrades",
       "description": "Enable protocol evolution without breaking changes or forced upgrades. Velvet forks allow gradual feature adoption while preserving ecosystem stability.",
-      "seo": {
-        "title": "Velvet Forks: Backward-Compatible Protocol Upgrades | Ergo",
-        "description": "Learn how Ergo enables protocol evolution without breaking changes through velvet forks. Gradual feature adoption while preserving ecosystem stability.",
-        "keywords": "velvet forks, protocol upgrades, backward compatibility, blockchain evolution, soft fork, hard fork"
-      },
       "buttons": {
         "readDocumentation": "Read Documentation",
         "exploreOther": "Explore Other Technologies"
@@ -4267,665 +2769,81 @@
         }
       },
       "relatedTitle": "Related Technologies"
-    },
-    "storageRent": {
-      "title": "Storage Rent",
-      "subtitle": "What is Storage Rent?",
-      "description": "Ergo's storage rent system ensures long-term network health by preventing blockchain bloat and creating a predictable cost for data storage.",
-      "seo": {
-        "title": "Storage Rent Explained | Sustainable Blockchain Economics on Ergo",
-        "description": "Revolutionary economic model solving blockchain bloat forever. Learn how Storage Rent ensures sustainable blockchain size, perpetual miner rewards, and efficient resource usage.",
-        "ogTitle": "Storage Rent | The Solution to Blockchain Sustainability",
-        "ogDescription": "How Ergo prevents blockchain bloat while ensuring perpetual network security through Storage Rent.",
-        "twitterTitle": "Storage Rent | Solving Blockchain Bloat Forever",
-        "twitterDescription": "Sustainable economics: automatic cleanup, perpetual miner rewards, efficient blockchain."
-      },
-      "problems": [
-        {
-          "title": "Blockchain Bloat",
-          "description": "Traditional blockchains grow indefinitely, making full node operation increasingly expensive",
-          "stats": "~500GB/year growth"
-        },
-        {
-          "title": "Lost Coins",
-          "description": "Millions in lost or forgotten coins create permanent blockchain overhead",
-          "stats": "~20% of supply"
-        },
-        {
-          "title": "Miner Revenue",
-          "description": "Block rewards decrease over time, threatening long-term security",
-          "stats": "-50% every 4 years"
-        }
-      ],
-      "benefits": [
-        "Prevents unlimited blockchain growth",
-        "Creates sustainable miner revenue",
-        "Protects network decentralization",
-        "Cleans up lost/forgotten coins",
-        "Makes costs predictable",
-        "Aligns incentives"
-      ],
-      "timeline": [
-        {
-          "year": "Box Created",
-          "status": "Active UTXO",
-          "description": "Normal operation, no rent accrual",
-          "details": "Any transaction resets the 4-year timer"
-        },
-        {
-          "year": "4 Years Later",
-          "status": "Rent begins accruing",
-          "description": "Small fee charged for continued storage",
-          "details": "~0.14 ERG per 4-year period"
-        },
-        {
-          "year": "Box Depleted",
-          "status": "Eligible for miner claim",
-          "description": "If rent isn't paid, remaining value goes to miners",
-          "details": "Funds return to active circulation"
-        }
-      ],
-      "schema": {
-        "techArticle": {
-          "headline": "Storage Rent: Sustainable Blockchain Economics",
-          "description": "How Storage Rent solves blockchain bloat and ensures long-term sustainability"
-        },
-        "faq": {
-          "what": {
-            "question": "What is Storage Rent?",
-            "answer": "Storage Rent is a mechanism where unused coins pay a minimal fee after 4 years of inactivity, preventing blockchain bloat and providing permanent miner rewards beyond emission."
-          },
-          "cost": {
-            "question": "How much does Storage Rent cost?",
-            "answer": "Storage Rent costs approximately 0.14 ERG per UTXO every 4 years. Active users never pay rent as any transaction resets the timer."
-          },
-          "importance": {
-            "question": "Why is Storage Rent important?",
-            "answer": "Storage Rent ensures blockchain sustainability by preventing unlimited growth, keeping the network lightweight, and providing perpetual security through miner rewards after emission ends."
-          }
-        }
-      }
-    },
-    "nativeTokens": {
-      "title": "Native Tokens & NFTs",
-      "subtitle": "Create and trade tokens and NFTs directly at the protocol level",
-      "description": "No smart contracts needed - just simple, secure, and cost-effective native assets. Issue tokens, stablecoins, or NFTs in a single transaction with protocol-level security guarantees.",
-      "details": "No smart contracts needed - just simple, secure, and cost-effective native assets. Issue tokens, stablecoins, or NFTs in a single transaction with protocol-level security guarantees.",
-      "lastUpdated": "Last updated",
-      "buttons": {
-        "exploreNftEcosystem": "Explore NFT Ecosystem",
-        "tokenApiDocs": "Token API Docs"
-      },
-      "navigation": {
-        "keyFeatures": "Key features",
-        "assetTypes": "Asset types",
-        "useCases": "Use cases",
-        "faq": "FAQ"
-      },
-      "keyMetrics": {
-        "title": "Key Metrics",
-        "tokenCreation": {
-          "name": "Token Creation",
-          "value": "1 TX",
-          "description": "Single transaction creation"
-        },
-        "creationCost": {
-          "name": "Creation Cost",
-          "value": "~$0.01",
-          "description": "Minimal fees in ERG"
-        },
-        "protocolSecurity": {
-          "name": "Protocol Security",
-          "value": "100%",
-          "description": "First-class assets"
-        },
-        "tokenTypes": {
-          "name": "Token Types",
-          "value": "∞",
-          "description": "Unlimited possibilities"
-        }
-      },
-      "whyNativeAssets": {
-        "title": "Why Native Assets?",
-        "subtitle": "Unlike other blockchains that require complex smart contracts, Ergo treats custom tokens as first-class citizens"
-      },
-      "featuresSection": {
-        "title": "Why Native Assets?",
-        "subtitle": "Unlike other blockchains that require complex smart contracts, Ergo treats custom tokens as first-class citizens"
-      },
-      "features": {
-        "0": {
-          "title": "Protocol-Level Support",
-          "description": "Native tokens are first-class citizens, as secure as ERG itself"
-        },
-        "1": {
-          "title": "No Smart Contracts",
-          "description": "Create tokens without complex code or contracts"
-        },
-        "2": {
-          "title": "Instant Creation",
-          "description": "Issue tokens in a single transaction"
-        },
-        "3": {
-          "title": "Low Cost",
-          "description": "Minimal fees for token creation and transfers"
-        },
-        "4": {
-          "title": "Rich Metadata",
-          "description": "Store token data directly on-chain"
-        },
-        "5": {
-          "title": "Cross-Chain Ready",
-          "description": "Built for multi-chain interoperability"
-        }
-      },
-      "assetTypes": {
-        "title": "Asset Types",
-        "subtitle": "Create any type of digital asset with native protocol support"
-      },
-      "tabs": {
-        "tokens": "Fungible Tokens",
-        "nfts": "NFTs",
-        "stablecoins": "Stablecoins"
-      },
-      "useCasesSection": {
-        "title": "Use Cases",
-        "subtitle": "Applications that benefit from native token creation"
-      },
-      "useCases": {
-        "0": {
-          "title": "Fungible Tokens",
-          "description": "Create custom currencies and utility tokens"
-        },
-        "1": {
-          "title": "NFT Collections",
-          "description": "Launch digital art and collectibles"
-        },
-        "2": {
-          "title": "Stablecoins",
-          "description": "Issue stable assets with protocol security"
-        },
-        "3": {
-          "title": "Asset Tokenization",
-          "description": "Tokenize real-world assets on-chain"
-        }
-      },
-      "codeExample": {
-        "title": "Simple Token Creation",
-        "subtitle": "Create tokens with just a few lines of code",
-        "code": "// Token creation parameters\nval tokenName = \"MyToken\"\nval tokenDescription = \"My awesome token on Ergo\"\nval tokenDecimals = 2\nval tokenAmount = 1000000L\n\n// Create token in a single transaction\nval token = Minting.issueToken(\n  ergoClient = client,\n  tokenName = tokenName,\n  tokenDescription = tokenDescription,\n  tokenAmount = tokenAmount,\n  tokenDecimals = tokenDecimals,\n  mintingAddress = address,\n  txFee = Parameters.MinFee\n)\n\n// Token is now live on the blockchain!\nprintln(s\"Token ID: ${token.getId}\")\nprintln(s\"Token created in TX: ${token.creationTx}\")",
-        "note": "No smart contract deployment, no complex setup - just simple, native token creation."
-      },
-      "ecosystem": {
-        "title": "Token Ecosystem",
-        "subtitle": "A thriving ecosystem of tools and platforms for native tokens",
-        "marketplaces": {
-          "title": "Marketplaces",
-          "skyHarbor": "SkyHarbor - NFT marketplace",
-          "spectrum": "Spectrum - Token DEX",
-          "auctionHouse": "ErgoAuctionHouse - Auction platform"
-        },
-        "creationTools": {
-          "title": "Creation Tools",
-          "ergoMixer": "ErgoMixer - Privacy tokens",
-          "tokenMinter": "Ergo Token Minter - Simple UI",
-          "blitzTcg": "Blitz TCG - Gaming tokens"
-        },
-        "infrastructure": {
-          "title": "Infrastructure",
-          "tokenApi": "Token API - REST endpoints",
-          "explorer": "Explorer - Token tracking",
-          "wallets": "Wallets - Native support"
-        }
-      },
-      "faq": {
-        "0": {
-          "question": "What are native tokens on Ergo?",
-          "answer": "Native tokens are first-class assets on Ergo that can be created and traded directly at the protocol level without smart contracts. They have the same security guarantees as ERG itself."
-        },
-        "1": {
-          "question": "How much does it cost to create a token?",
-          "answer": "Creating a token on Ergo costs approximately $0.01 in transaction fees. This is significantly cheaper than other blockchains that require smart contract deployment."
-        },
-        "2": {
-          "question": "Can I create NFTs on Ergo?",
-          "answer": "Yes, NFTs are created as native tokens with a supply of 1. They support rich metadata including images, descriptions, and custom properties stored on IPFS."
-        },
-        "3": {
-          "question": "Are native tokens compatible with DeFi?",
-          "answer": "Yes, native tokens have full DeFi compatibility and can be used in all Ergo applications and protocols without special integration requirements."
-        }
-      },
-      "cta": {
-        "title": "Start Creating Native Assets",
-        "subtitle": "Join thousands of creators who have already issued tokens and NFTs on Ergo's native asset layer",
-        "buttons": {
-          "readDocumentation": "Read Documentation",
-          "learnAboutAgeUsd": "Learn About AgeUSD"
-        }
-      },
-      "seo": {
-        "title": "Native Tokens & NFTs - First-Class Assets | Ergo Blockchain",
-        "description": "Create and trade tokens and NFTs directly at the protocol level. No smart contracts needed - just simple, secure, and cost-effective native assets on Ergo blockchain.",
-        "keywords": "native tokens, NFTs, blockchain assets, ergo tokens, token creation, non-fungible tokens, protocol-level assets, token issuance, ergo NFTs, digital assets",
-        "ogTitle": "Native Tokens & NFTs on Ergo - Protocol-Level Assets",
-        "ogDescription": "Issue tokens and NFTs in one transaction. First-class assets with protocol security, no smart contracts required.",
-        "twitterTitle": "Native Tokens & NFTs - First-Class Ergo Assets",
-        "twitterDescription": "Create tokens & NFTs at protocol level. One-click creation, ~$0.01 cost, protocol-level secure."
-      },
-      "useCasesTitle": "Use Cases",
-      "tabContent": {
-        "tokens": "Create fungible tokens for currencies, rewards, governance, and more. Each token inherits the full security of the Ergo protocol.",
-        "nfts": "Issue unique digital assets with rich metadata. Perfect for art, collectibles, and digital property rights.",
-        "stablecoins": "Build stable assets with protocol-level security. No complex smart contracts required."
-      },
-      "faqTitle": "Frequently Asked Questions",
-      "ctaTitle": "Ready to Create Tokens?",
-      "ctaButtons": {
-        "readGuide": "Read the Guide",
-        "viewCode": "View on GitHub"
-      },
-      "schema": {
-        "techArticle": {
-          "headline": "Native Tokens & NFTs: First-Class Assets on Ergo",
-          "description": "Comprehensive guide to creating and managing native tokens and NFTs on Ergo blockchain",
-          "steps": {
-            "name": "How to Create Native Tokens on Ergo",
-            "description": "Step-by-step guide to creating tokens on Ergo blockchain",
-            "defineParameters": {
-              "name": "Define Token Parameters",
-              "text": "Set token name, description, amount, and decimals"
-            },
-            "createTransaction": {
-              "name": "Create Transaction",
-              "text": "Build a minting transaction with token parameters"
-            },
-            "submitNetwork": {
-              "name": "Submit to Network",
-              "text": "Send the transaction to create your token instantly"
-            }
-          }
-        },
-        "faq": {
-          "whatAre": {
-            "question": "What are native tokens on Ergo?",
-            "answer": "Native tokens are first-class assets on Ergo that can be created and traded directly at the protocol level without smart contracts. They have the same security guarantees as ERG itself."
-          },
-          "cost": {
-            "question": "How much does it cost to create a token?",
-            "answer": "Creating a token on Ergo costs approximately $0.01 in transaction fees. This is significantly cheaper than other blockchains that require smart contract deployment."
-          },
-          "nfts": {
-            "question": "Can I create NFTs on Ergo?",
-            "answer": "Yes, NFTs are created as native tokens with a supply of 1. They support rich metadata including images, descriptions, and custom properties stored on IPFS."
-          },
-          "code": {
-            "question": "Do I need to code to create tokens?",
-            "answer": "No, you can create tokens using simple UI tools or with just a few lines of code. The process is as simple as sending a transaction with token parameters."
-          },
-          "defi": {
-            "question": "Are native tokens compatible with DeFi?",
-            "answer": "Yes, native tokens have full DeFi compatibility and can be used in all Ergo applications and protocols without special integration requirements."
-          }
-        }
-      }
-    }
-  },
-  "privacyFeatures": {
-    "title": "Privacy Features",
-    "subtitle": "Zero-knowledge proofs and confidential transactions",
-    "description": "Advanced cryptographic protocols for financial privacy on Ergo blockchain",
-    "technologies": {
-      "0": {
-        "title": "Sigma Protocols",
-        "description": "Zero-knowledge proof system enabling privacy without trusted setup",
-        "features": {
-          "0": "Non-interactive zero-knowledge proofs",
-          "1": "No trusted setup required",
-          "2": "Composable with other protocols",
-          "3": "Mathematically proven security"
-        }
-      },
-      "1": {
-        "title": "ErgoMixer",
-        "description": "Non-custodial mixing protocol for transaction privacy",
-        "features": {
-          "0": "Trustless mixing without coordinators",
-          "1": "Ring signatures for anonymity",
-          "2": "Configurable anonymity sets",
-          "3": "No interaction required"
-        }
-      },
-      "2": {
-        "title": "Stealth Addresses",
-        "description": "One-time addresses for enhanced receiver privacy",
-        "features": {
-          "0": "Unlinkable payment addresses",
-          "1": "Receiver privacy protection",
-          "2": "SPV wallet compatible",
-          "3": "No on-chain address reuse"
-        }
-      },
-      "3": {
-        "title": "Ring Signatures",
-        "description": "Sign transactions as member of a group without revealing identity",
-        "features": {
-          "0": "Signer ambiguity",
-          "1": "Deniable authentication",
-          "2": "Group-based privacy",
-          "3": "No trusted parties"
-        }
-      }
-    },
-    "benefits": {
-      "title": "Privacy Benefits",
-      "items": {
-        "0": "Financial sovereignty and autonomy",
-        "1": "Protection from surveillance",
-        "2": "Confidential business transactions",
-        "3": "Selective disclosure capabilities",
-        "4": "Regulatory compliance options",
-        "5": "Enhanced fungibility"
-      }
-    },
-    "useCases": {
-      "title": "Privacy Use Cases",
-      "items": {
-        "0": {
-          "title": "Confidential DeFi",
-          "description": "Private lending, trading, and yield farming"
-        },
-        "1": {
-          "title": "Business Payments",
-          "description": "Confidential corporate transactions"
-        },
-        "2": {
-          "title": "Personal Finance",
-          "description": "Private savings and investments"
-        },
-        "3": {
-          "title": "Whistleblowing",
-          "description": "Anonymous information sharing"
-        }
-      }
-    },
-    "faq": {
-      "title": "Privacy FAQ",
-      "items": {
-        "0": {
-          "question": "How does Ergo implement privacy?",
-          "answer": "Ergo uses Sigma protocols for zero-knowledge proofs, enabling optional privacy features like ErgoMixer, ring signatures, and confidential transactions without trusted setup."
-        },
-        "1": {
-          "question": "Is Ergo a privacy coin?",
-          "answer": "Ergo privacy is optional and can support selective-disclosure workflows. Actual legal compliance depends on jurisdiction, implementation, and the surrounding service provider."
-        },
-        "2": {
-          "question": "What is ErgoMixer?",
-          "answer": "ErgoMixer is a non-custodial, trustless mixing protocol that breaks transaction links using Sigma protocols, providing strong privacy without centralized operators."
-        },
-        "3": {
-          "question": "Are privacy features secure?",
-          "answer": "Yes, Ergo's privacy features are based on proven cryptographic protocols with mathematical security guarantees. No trusted setup is required."
-        }
-      }
-    },
-    "cta": {
-      "title": "Ready to Use Privacy Features?",
-      "subtitle": "Start using Ergo's privacy tools today",
-      "buttons": {
-        "tryErgoMixer": "Try ErgoMixer",
-        "readGuide": "Privacy Guide",
-        "viewCode": "View on GitHub"
-      }
     }
   },
   "babelFees": {
     "title": "Babel Fees - Supported Token Fee Paths",
     "description": "Learn about Babel Fees on Ergo blockchain - cover transaction fees through supported token-to-ERG paths",
-    "subDescription": "Babel Fees allow users to pay transaction fees with tokens other than ERG, improving user experience and token utility",
-    "seo": {
-      "title": "Babel Fees - Flexible Transaction Fee Payment | Ergo Platform",
-      "description": "Discover how Babel Fees on Ergo blockchain enable transaction fee abstraction through supported token-to-ERG paths. Learn about the benefits, implementation, and use cases.",
-      "keywords": "Babel Fees, Ergo blockchain, transaction fees, token payment, ERG alternative, flexible fees, DeFi Ergo",
-      "ogTitle": "Babel Fees - Supported Token Fee Paths | Ergo Technology",
-      "ogDescription": "Fee abstraction that lets users cover Ergo transaction fees through supported token-to-ERG paths.",
-      "ogAlt": "Ergo Babel Fees Technology",
-      "twitterTitle": "Babel Fees - Supported Token Fee Paths | Ergo",
-      "twitterDescription": "Learn how Babel Fees improve UX through supported token-to-ERG fee paths."
+    "hero": {
+      "subtitle": "Pay the transaction fee with a token",
+      "description": "Miners on Ergo are always paid in ERG. With Babel Fees, someone else provides that ERG and takes your token in exchange, inside the same transaction. So a wallet that holds only a stablecoin can still send it.",
+      "eip": "Read EIP-31"
     },
-    "schema": {
-      "techArticle": {
-        "headline": "Babel Fees: Supported Token Fee Paths",
-        "description": "Learn how Babel Fees let users cover Ergo transaction fees through supported token-to-ERG paths.",
-        "aboutName": "Babel Fees"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "What are Babel Fees?",
-            "answer": "Babel Fees allow users to cover Ergo transaction fees through supported token-to-ERG paths instead of manually pre-funding ERG for every transaction."
-          },
-          {
-            "question": "How do Babel Fees work?",
-            "answer": "Users offer tokens as payment, intermediaries detect these offers and pay the ERG fee to miners, receiving the offered tokens in return."
-          },
-          {
-            "question": "Which tokens can be used for fees?",
-            "answer": "A token can be used only when a Babel box or intermediary is willing to accept it and provide ERG fee coverage."
-          },
-          {
-            "question": "Are Babel Fees more expensive?",
-            "answer": "There may be a small premium due to intermediary services, but the convenience often outweighs the minimal additional cost."
-          }
-        ]
-      },
-      "howTo": {
-        "name": "How to Use Babel Fees",
-        "description": "Step-by-step guide to paying transaction fees through supported token paths using Babel Fees",
-        "steps": [
-          {
-            "name": "Choose a dApp",
-            "text": "Select a dApp that supports Babel Fees"
-          },
-          {
-            "name": "Select your token",
-            "text": "Choose the token you want to use to pay the fee"
-          },
-          {
-            "name": "Execute transaction",
-            "text": "Complete the transaction—intermediaries handle the ERG conversion"
-          }
-        ]
-      }
-    },
-    "cta": {
-      "howItWorks": "How It Works",
-      "eip": "View EIP-0019",
-      "calculator": "Fee Calculator",
-      "exploreWallets": "Explore Wallets",
-      "learnMore": "Learn More",
-      "readyToUse": "Ready to Use Babel Fees?",
-      "experienceFlexibility": "Experience the flexibility of supported token fee paths"
-    },
-    "feePaymentOptions": "Fee Payment Options",
-    "options": {
-      "erg": {
-        "name": "ERG (Native)",
-        "description": "Standard fee payment method"
-      },
-      "anyToken": {
-        "name": "Supported Token Path",
-        "description": "Pay with supported tokens"
-      },
-      "automaticExchange": {
-        "name": "Automatic Exchange",
-        "description": "Token to ERG conversion"
-      }
-    },
-    "whyFees": {
-      "title": "Why Transaction Fees Are Necessary",
-      "description": "Transaction fees are essential for maintaining network security and preventing spam attacks on the blockchain.",
-      "miners": "Miners",
-      "minersDescription": "Receive rewards for processing transactions",
-      "spam": "Spam Prevention",
-      "spamDescription": "Fees prevent network congestion from spam",
-      "network": "Network Security",
-      "networkDescription": "Ensures sustainable blockchain operation",
-      "standardPayment": "Standard Payment",
-      "standardPaymentDescription": "Typically, fees must be paid in ERG (native token)"
-    },
-    "whatAreBabelFees": {
-      "title": "What Are Babel Fees",
-      "whatAre": "What Are They?",
-      "whatAreDescription": "Babel Fees are a mechanism that lets users cover transaction fees through supported token-to-ERG paths instead of directly holding ERG for every fee.",
-      "whyCreated": "Why Created",
-      "uxImprovement": "UX Improvement",
-      "uxImprovementDescription": "Users don't need to hold ERG for transactions",
-      "tokenUtility": "Token Utility",
-      "tokenUtilityDescription": "Increases practical use of tokens",
-      "dAppAccessibility": "dApp Accessibility",
-      "dAppAccessibilityDescription": "Simplifies interaction with decentralized applications"
-    },
-    "howBabelFeesWork": {
-      "title": "How Babel Fees Work",
-      "description": "Babel Fees work through a system of intermediaries who accept tokens and pay fees in ERG.",
-      "processFlowTitle": "Transaction Process",
-      "userOffer": "User offers token",
-      "intermediaryDetect": "Intermediary detects",
-      "ergFeePaid": "Fee paid in ERG",
-      "userOfferTitle": "User Offer",
-      "userOfferDescription": "User specifies token and amount to pay fee",
-      "intermediaryRole": "Intermediary Role",
-      "intermediaryDetectDescription": "Detect Offer",
-      "intermediaryDetectDescription2": "Intermediary sees profitable exchange offer",
-      "intermediaryExecute": "Execute Transaction",
-      "intermediaryExecuteDescription": "Intermediary includes transaction in block",
-      "intermediaryPay": "Pay Fee",
-      "intermediaryPayDescription": "Intermediary pays ERG to miners, receives tokens",
-      "marketMechanism": "Market Mechanism",
-      "marketMechanismDescription": "Competition between intermediaries ensures fair exchange rates"
-    },
-    "benefits": {
-      "title": "Benefits of Babel Fees",
-      "forUsers": "For Users",
-      "convenience": "Convenience",
-      "reducedFriction": "Reduced Friction",
-      "forTokenIssuers": "For Token Issuers",
-      "increasedTokenUtility": "Increased Utility",
-      "improvedUX": "Improved UX",
-      "forEcosystem": "For Ecosystem",
-      "moreUserFriendly": "More User-Friendly",
-      "stimulation": "Activity Stimulation",
-      "userExperience": {
-        "title": "Better User Experience",
-        "description": "No need to hold ERG for transactions"
-      },
-      "tokenUtility": {
-        "title": "Increased Token Utility",
-        "description": "Use your tokens directly for fees"
-      },
-      "accessibility": {
-        "title": "Greater Accessibility",
-        "description": "Lower barrier to entry for new users"
-      },
-      "flexibility": {
-        "title": "Payment Flexibility",
-        "description": "Choose from multiple payment options"
-      }
-    },
-    "practicalConsiderations": {
-      "title": "Practical Considerations",
-      "walletSupport": "Wallet Support",
-      "walletSupportDescription": "Requires wallet integration",
-      "tokenAcceptance": "Token Acceptance",
-      "tokenAcceptanceDescription": "Not all tokens may be accepted",
-      "exchangeRates": "Exchange Rates",
-      "exchangeRatesDescription": "Determined by market forces",
-      "howToUse": "How to Use",
-      "howToUseDescription": "Choose a supporting wallet"
-    },
-    "currentStatus": {
-      "title": "Current Status",
-      "important": "Important",
-      "importantDescription": "Babel Fees are in development and implementation phase",
-      "keyQuestions": "Key Questions",
-      "widelyAdopted": "Will Babel Fees be widely adopted by the ecosystem?",
-      "activeMarkets": "Will active markets emerge for token-to-fee exchanges?",
-      "ongoingWork": "Ongoing work on standardization and implementation",
-      "checkUpdates": "Check updates in EIP-0019"
-    },
-    "comparison": {
-      "title": "Fee Payment Methods Comparison",
-      "ergFees": "ERG Fees",
-      "babelFees": "Babel Fees",
-      "alwaysAccepted": "Always Accepted",
-      "primaryMethod": "Primary Method",
-      "predictableStable": "Predictable & Stable",
-      "supportedAll": "Supported by All",
-      "offerFlexibility": "Offer Flexibility",
-      "availabilityDepends": "Availability Depends",
-      "requiresIntermediary": "Requires Intermediary",
-      "mayHaveVariableRates": "May Have Variable Rates"
-    },
-    "conclusion": {
-      "title": "Conclusion",
-      "description": "Babel Fees represent an innovative approach to transaction fee payment, making Ergo blockchain more accessible and user-friendly.",
-      "keepEye": "Keep an eye on this technology's development in the Ergo ecosystem!"
-    },
-    "howItWorks": {
-      "title": "How Babel Fees Work",
-      "description": "Babel Fees enable flexible fee payments through smart contracts",
-      "steps": {
-        "userInitiates": {
-          "title": "User Initiates Transaction",
-          "description": "Choose any supported token for fee payment"
+    "steps": {
+      "title": "How it works",
+      "items": [
+        {
+          "title": "A box with ERG",
+          "text": "Someone locks ERG in a Babel box and sets a price for one token."
         },
-        "smartContract": {
-          "title": "Smart Contract Processes",
-          "description": "Contract handles token conversion automatically"
+        {
+          "title": "Your wallet finds it",
+          "text": "The wallet or app looks for a Babel box that accepts your token at a fair price."
         },
-        "minerReceives": {
-          "title": "Miner Receives ERG",
-          "description": "Miners always receive fees in native ERG"
+        {
+          "title": "The exchange",
+          "text": "Your transaction puts tokens into the box and takes out ERG for the fee. The contract checks the price."
         },
-        "transactionComplete": {
-          "title": "Transaction Complete",
-          "description": "Transaction processed with alternative fee payment"
+        {
+          "title": "The miner is paid",
+          "text": "The miner receives ERG, as with any other transaction."
         }
-      }
+      ]
     },
-    "technicalDetails": {
-      "title": "Technical Implementation",
-      "description": "Babel Fees are implemented through Ergo's advanced smart contract capabilities",
-      "eip": "EIP-0019 Specification",
-      "smartContracts": "Smart Contract Architecture",
-      "tokenExchange": "Token Exchange Mechanism",
-      "minerIncentives": "Miner Incentive Structure"
+    "uses": {
+      "title": "When it helps",
+      "items": [
+        {
+          "title": "For users",
+          "text": "You do not have to buy ERG before your first transfer."
+        },
+        {
+          "title": "For apps",
+          "text": "Newcomers can start with the token they already hold."
+        },
+        {
+          "title": "For tokens",
+          "text": "A token becomes more useful when it can also cover fees."
+        }
+      ]
     },
-    "supportedWallets": {
-      "title": "Supported Wallets",
-      "description": "Wallets that support Babel Fees functionality"
+    "limits": {
+      "title": "What to keep in mind",
+      "items": [
+        "There must be a Babel box for your token with enough ERG in it.",
+        "Your wallet or app has to support Babel Fees. Check this first.",
+        "The owner of the box sets the price. Compare it with the market before you sign.",
+        "If no box fits, you still need a little ERG for the fee."
+      ]
     },
-    "faq": {
-      "title": "Frequently Asked Questions",
-      "whatAre": {
+    "faq": [
+      {
         "question": "What are Babel Fees?",
-        "answer": "Babel Fees allow you to pay transaction fees using any supported token instead of ERG."
+        "answer": "A way to cover the transaction fee with a token. The transaction exchanges some of the token for ERG and pays the miner in the same step."
       },
-      "howWork": {
-        "question": "How do Babel Fees work?",
-        "answer": "Smart contracts automatically convert your chosen token to ERG for fee payment."
+      {
+        "question": "Do I need ERG to use Babel Fees?",
+        "answer": "Not if a Babel box accepts your token. Otherwise you need a small amount of ERG, as with any transaction."
       },
-      "whichTokens": {
-        "question": "Which tokens are supported?",
-        "answer": "Any token can potentially support Babel Fees if liquidity providers enable it."
+      {
+        "question": "Which tokens can be used?",
+        "answer": "Any Ergo token can, but only if someone has set up a Babel box for it. This is more likely for tokens that are often traded."
       },
-      "costs": {
-        "question": "Are there additional costs?",
-        "answer": "There may be a small conversion fee, but it's often offset by convenience."
+      {
+        "question": "Who sets the exchange rate?",
+        "answer": "The owner of the Babel box does. Several boxes can compete for the same token, and your wallet can choose the best price."
       }
-    }
+    ]
   },
   "technologyTopicsData": {
     "eutxo-model": {
@@ -5130,21 +3048,21 @@
     },
     "adaptive-emission": {
       "title": "Adaptive Emission",
-      "description": "Dynamic monetary policy that can be adjusted through community governance for long-term economic stability",
-      "shortDescription": "Community-governed monetary policy",
+      "description": "A fixed supply of ERG, rewards spread until about 2045, and network parameters that miners change by vote",
+      "shortDescription": "Fixed supply, parameters set by vote",
       "keywords": "adaptive emission,tokenomics,monetary policy,governance,emission schedule",
       "details": [
         {
-          "title": "Parameter Tuning",
-          "description": "Adjust emission and economic parameters over time"
+          "title": "Votes on parameters",
+          "description": "Miners adjust network parameters in small steps"
         },
         {
-          "title": "Economic Flexibility",
-          "description": "Respond to changing market conditions"
+          "title": "Longer rewards",
+          "description": "EIP-27 spread the emission until about 2045"
         },
         {
-          "title": "Community Input",
-          "description": "Governance-driven monetary policy decisions"
+          "title": "Soft forks",
+          "description": "New rules need 90% of the votes"
         }
       ]
     },

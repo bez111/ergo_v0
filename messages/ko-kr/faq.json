@@ -2,8 +2,6 @@
   "faq": {
     "title": "자주 묻는 질문",
     "subtitle": "Ergo 블록체인, 기술 및 에코시스템에 관한 일반적인 질문에 대한 답변을 찾으세요.",
-    "searchPlaceholder": "질문 검색...",
-    "noResults": "검색에 맞는 질문을 찾을 수 없습니다.",
     "categories": {
       "all": "모든 질문",
       "basics": "기초",
@@ -11,78 +9,6 @@
       "gettingStarted": "시작하기",
       "ecosystem": "에코시스템",
       "community": "커뮤니티"
-    },
-    "questions": {
-      "basics": {
-        "whatIsErgo": {
-          "q": "Ergo란 무엇인가요?",
-          "a": "Ergo는 탈중앙화되고 검열에 저항하며 안전한 금융 컨트랙트를 통해 경제적 자유를 우선시하는 차세대 스마트 컨트랙트 플랫폼입니다."
-        },
-        "howDifferent": {
-          "q": "Ergo가 다른 블록체인과 다른 점은 무엇인가요?",
-          "a": "Ergo는 향상된 보안 및 지속 가능성을 위해 eUTXO 모델, 스토리지 렌트 및 Sigma 프로토콜과 같은 혁신적인 접근 방식과 검증된 암호화 기능을 결합합니다."
-        },
-        "ergToken": {
-          "q": "ERG 토큰이란 무엇인가요?",
-          "a": "ERG는 거래 수수료, 스마트 컨트랙트 실행 및 스토리지 렌트에 사용되는 Ergo의 기본 암호화폐입니다. 총 공급량은 9,770만 개로 고정되어 있습니다."
-        }
-      },
-      "technologyFaq": {
-        "eUTXO": {
-          "q": "eUTXO 모델이란 무엇인가요?",
-          "a": "확장된 UTXO (eUTXO)는 Bitcoin의 UTXO 보안과 Ethereum의 스마트 컨트랙트 표현력을 결합하여 더 예측 가능하고 안전한 dApp을 가능하게 합니다."
-        },
-        "autolykos": {
-          "q": "Autolykos 합의란 무엇인가요?",
-          "a": "Autolykos v2는 메모리 하드적이고 탈중앙화 채굴을 촉진하도록 설계된 Ergo의 ASIC 저항 작업 증명 알고리즘입니다."
-        },
-        "sigmaProtocols": {
-          "q": "Sigma 프로토콜이란 무엇인가요?",
-          "a": "Sigma 프로토콜은 민감한 정보를 드러내지 않고 프라이버시 및 복잡한 스마트 컨트랙트를 위한 강력한 암호화 증명을 가능하게 합니다."
-        }
-      },
-      "gettingStarted": {
-        "getErg": {
-          "q": "ERG 토큰은 어떻게 얻나요?",
-          "a": "KuCoin, Gate.io, CoinEx 등의 거래소에서 ERG를 구매하거나 채굴 또는 에코시스템 참여를 통해 얻을 수 있습니다."
-        },
-        "wallet": {
-          "q": "어떤 지갑을 사용해야 하나요?",
-          "a": "인기 있는 옵션으로는 Nautilus (브라우저 확장), 공식 모바일 지갑, 또는 최고의 보안을 위한 Ledger 같은 하드웨어 지갑이 있습니다."
-        },
-        "startMining": {
-          "q": "ERG 채굴을 어떻게 시작하나요?",
-          "a": "GPU 채굴기를 사용하여 ERG를 채굴할 수 있습니다. 풀 추천 및 설정 지침은 채굴 가이드를 확인하세요."
-        }
-      },
-      "ecosystem": {
-        "dApps": {
-          "q": "Ergo에서 사용할 수 있는 dApp은 무엇인가요?",
-          "a": "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Always verify each project current operational status before using real funds."
-        },
-        "defi": {
-          "q": "어떤 DeFi 옵션이 있나요?",
-          "a": "Ergo는 알고리즘 스테이블코인 (SigmaUSD), 탈중앙화 거래소, 대출 프로토콜 및 이자 농사 기회를 제공합니다."
-        },
-        "nfts": {
-          "q": "Ergo는 NFT를 지원하나요?",
-          "a": "네! Ergo에는 마켓플레이스, 제작 도구 및 로열티 시행과 같은 고유한 기능을 갖춘 활발한 NFT 에코시스템이 있습니다."
-        }
-      },
-      "community": {
-        "getHelp": {
-          "q": "도움을 받을 수 있는 곳은 어디인가요?",
-          "a": "Discord, Telegram에 참여하거나 Ergo 포럼을 방문하세요. 커뮤니티는 환영적이며 항상 신규 사용자를 도울 준비가 되어 있습니다."
-        },
-        "contribute": {
-          "q": "Ergo에 어떻게 기여할 수 있나요?",
-          "a": "개발, 문서, 커뮤니티 지원, 콘텐츠 제작 또는 에코시스템 그랜트 신청을 통해 기여할 수 있습니다."
-        },
-        "stayUpdated": {
-          "q": "Ergo 뉴스를 어떻게 최신 상태로 유지하나요?",
-          "a": "Twitter에서 @ergoplatformorg를 팔로우하고, Discord/Telegram에 참여하고, 뉴스레터를 구독하거나 공식 블로그를 확인하세요."
-        }
-      }
     }
   },
   "faqPage": {
@@ -112,10 +38,6 @@
       "wallets": "지갑",
       "mining": "채굴"
     },
-    "levels": {
-      "beginner": "초보자",
-      "technical": "기술적"
-    },
     "noResults": {
       "title": "질문을 찾을 수 없습니다",
       "subtitle": "다른 검색어나 카테고리를 시도해 보세요"
@@ -138,30 +60,7 @@
     "cta": {
       "title": "최신 정보 유지",
       "description": "새로운 FAQ, 가이드 및 중요한 네트워크 업데이트를 받은 편지함으로 받아보세요."
-    },
-    "seo": {
-      "title": "Ergo FAQ — 50개 이상의 일반적인 질문에 대한 답변 | Ergo",
-      "description": "Ergo 블록체인에 관한 50개 이상의 답변된 질문. 지갑, 채굴, DeFi, 프라이버시, eUTXO, ErgoScript — 몇 초 안에 필요한 것을 찾으세요.",
-      "ogTitle": "Ergo FAQ — 50개 이상의 일반적인 질문에 대한 답변",
-      "ogDescription": "Ergo 블록체인에 관한 50개 이상의 답변된 질문. 지갑, 채굴, DeFi, 프라이버시 — 몇 초 안에 찾으세요.",
-      "twitterTitle": "Ergo FAQ — 50개 이상의 일반적인 질문에 대한 답변",
-      "twitterDescription": "Ergo에 관한 50개 이상의 답변된 질문. 지갑, 채굴, DeFi, 프라이버시 — 몇 초 안에 답변 찾기."
-    },
-    "schema": {
-      "breadcrumbs": {
-        "faq": "FAQ"
-      }
     }
-  },
-  "learnFaq": {
-    "title": "학습 FAQ",
-    "description": "Ergo 학습에 관한 자주 묻는 질문",
-    "subtitle": "일반적인 질문 및 상세한 답변"
-  },
-  "startFaq": {
-    "title": "시작하기 FAQ",
-    "description": "Ergo 신규 사용자를 위한 필수 질문",
-    "subtitle": "Ergo 블록체인의 첫 번째 단계"
   },
   "faqData": {
     "beginner-what-is-ergo": {
@@ -178,7 +77,7 @@
     },
     "beginner-ergo-vs-btc-eth": {
       "question": "Ergo가 Bitcoin 또는 Ethereum과 다른 점은 무엇인가요?",
-      "answer": "vs. Bitcoin: Ergo는 단순한 통화가 아닌 고급 스마트 컨트랙트를 지원합니다. \\n vs. Ethereum: Ergo는 향상된 보안 및 예측 가능한 수수료를 위해 eUTXO 모델을 사용하며, 작업 증명을 유지합니다."
+      "answer": "vs. Bitcoin: Ergo는 단순한 통화가 아닌 고급 스마트 컨트랙트를 지원합니다.\nvs. Ethereum: Ergo는 향상된 보안 및 예측 가능한 수수료를 위해 eUTXO 모델을 사용하며, 작업 증명을 유지합니다."
     },
     "beginner-eutxo": {
       "question": "eUTXO란 무엇인가요?",
@@ -206,7 +105,7 @@
     },
     "beginner-dapps": {
       "question": "Ergo에서 어떤 종류의 dApp이 있나요?",
-      "answer": "Ergo에는 DeFi, NFT 마켓플레이스, 프라이버시 도구, 게임 및 더 많은 것이 있습니다."
+      "answer": "Ergo 생태계에는 DeFi 프로젝트(SigmaUSD와 테스트 중인 DuckPools), 프라이버시 도구(ErgoMixer), NFT 마켓플레이스(SkyHarbor), 크로스체인 브리지(Rosen), 그리고 새롭게 등장하는 에이전트 경제 스택(Accord Protocol과 ChainCash, 둘 다 테스트넷 프로토타입)이 있습니다. ErgoDEX와 Spectrum의 역사는 ErgoDocs에 정리되어 있습니다. 이전 도메인 ergodex.io는 이제 Crux Finance로 연결됩니다. 자금을 넣기 전에 항상 프로젝트의 현재 상태를 확인하세요."
     },
     "beginner-ergomixer": {
       "question": "ErgoMixer란 무엇인가요?",
@@ -242,7 +141,7 @@
     },
     "tech-ergo-launch": {
       "question": "Ergo는 언제 출시되었나요? ICO가 있었나요?",
-      "answer": "Ergo는 2019년에 출시되었으며 ICO나 사전 채굴 없이 공정하게 시작되었습니다."
+      "answer": "Ergo 메인넷은 2019년 7월 1일에 출시되었고, 첫 구상은 2016년으로 거슬러 올라갑니다. ICO도, 사전 채굴도, 비공개 판매도 없었으며 ERG는 주로 채굴로 얻는 '공정한 출시'였습니다. Ergo Foundation은 총 공급량의 4.43%를 받았고, 이는 생태계 개발을 위해 첫 2년 반 동안 지급되었습니다."
     },
     "tech-consensus-mechanism": {
       "question": "Ergo는 어떤 합의 메커니즘을 사용하나요?",
@@ -306,7 +205,7 @@
     },
     "tech-tokenomics": {
       "question": "Ergo의 토큰노믹스는 무엇인가요?",
-      "answer": "ERG는 약 9,770만 코인의 고정 공급 한도를 가집니다. 발행은 블록당 75 ERG에서 시작하여 시간이 지남에 따라 감소합니다. ICO나 사전 채굴이 없었습니다. Ergo 재단은 발행 기간 동안 총 공급량의 4.43%를 받습니다. 스토리지 렌트는 발행 종료 후 지속 가능한 장기 채굴자 보상을 제공합니다."
+      "answer": "ERG는 약 9,770만 코인의 고정 공급 한도를 가집니다. 발행은 블록당 75 ERG에서 시작하여 시간이 지남에 따라 감소합니다. ICO나 사전 채굴이 없었습니다. Ergo Foundation은 첫 2년 반 동안 총 공급량의 4.43%를 받았습니다. 스토리지 렌트는 발행 종료 후 지속 가능한 장기 채굴자 보상을 제공합니다."
     },
     "tech-sigmausd": {
       "question": "SigmaUSD란 무엇인가요?",
@@ -317,16 +216,16 @@
       "answer": "오라클 풀은 스마트 컨트랙트에 실제 세계 데이터를 제공하는 Ergo의 탈중앙화 데이터 피드 시스템입니다."
     },
     "tech-spectrum-dex": {
-      "question": "Spectrum DEX란 무엇인가요?",
-      "answer": "Spectrum (formerly ErgoDEX) is a historical decentralized exchange reference on Ergo using AMM pools. The team published a sunset notice and froze contracts in February 2024, so treat it as a design/reference example rather than an active venue for new swaps or liquidity. Ergo eUTXO still provides useful DEX design properties such as atomic settlement and reduced common MEV patterns."
+      "question": "Spectrum Finance는 무엇이었나요?",
+      "answer": "Spectrum Finance(이전 ErgoDEX)는 Ergo와 Cardano에서 AMM과 오더북을 제공하던 eUTXO DEX였습니다. ErgoDocs는 남아 있는 인프라를 설명하면서 개발이 계속된다는 증거는 많지 않다고 전합니다. 이전 도메인 ergodex.io는 이제 Crux Finance로 연결됩니다. 프로토콜 설계는 eUTXO에서 AMM이 작동하는 방식을 배우는 데 여전히 유용합니다. 지금 Ergo에서 운영 중인 DEX를 찾는다면 자금을 넣기 전에 생태계 목록에서 현재 상태를 확인하세요."
     },
     "tech-rosen-bridge": {
       "question": "Rosen Bridge란 무엇인가요?",
-      "answer": "Rosen Bridge는 Ergo를 다른 블록체인 (Cardano, Bitcoin, Ethereum)과 연결하는 신뢰 없는 크로스 체인 브리지입니다. 보안을 보장하기 위해 감시자와 가드가 있는 연합 모델을 사용합니다. NIPoPoWs는 크로스 체인 거래의 효율적인 검증을 가능하게 합니다."
+      "answer": "Rosen Bridge는 Ergo를 Cardano, Bitcoin, Ethereum 같은 다른 블록체인과 연결합니다. 와처가 전송을 보고하고, 연합 형태의 가드 그룹이 다중 서명으로 승인합니다. 가드의 과반수가 정직한 동안 브리지는 안전합니다."
     },
     "tech-mining-requirements": {
       "question": "Ergo를 채굴하려면 어떤 하드웨어가 필요한가요?",
-      "answer": "Ergo 채굴에는 최소 4GB VRAM (6GB+ 권장)의 GPU가 필요합니다. 인기 있는 선택으로는 NVIDIA RTX 3060 Ti, RTX 3070 또는 AMD RX 6600 XT가 있습니다. Autolykos 알고리즘은 메모리 하드적이고 ASIC 저항성이 있어 일반 GPU 소유자가 채굴할 수 있습니다."
+      "answer": "Ergo를 채굴하려면 VRAM이 8GB 이상인 GPU가 필요합니다(블록 높이에 따라 데이터셋이 커지므로 10GB 이상을 권장합니다). NVIDIA RTX 3060 Ti, RTX 3070, AMD RX 6600 XT가 인기 있는 선택입니다. Autolykos 알고리즘은 메모리 집약적이고 ASIC에 강해, 일반 GPU 소유자도 채굴에 참여할 수 있습니다."
     },
     "tech-mining-pools": {
       "question": "어떤 채굴 풀이 Ergo를 지원하나요?",

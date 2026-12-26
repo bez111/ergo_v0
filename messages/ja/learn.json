@@ -3,38 +3,6 @@
     "title": "学習",
     "subtitle": "すべての人のための教育リソース",
     "description": "Ergo blockchainの教育リソース",
-    "schema": "Ergo Blockchainを学ぶ - 教育リソース",
-    "seo": {
-      "title": "学習 - Ergo Blockchain教育 | Ergo Platform",
-      "description": "Ergo blockchainの技術、スマートコントラクト、開発について学びましょう。",
-      "keywords": "Ergo教育、blockchain学習、チュートリアル、ドキュメント",
-      "ogTitle": "Ergo Blockchainを学ぶ",
-      "ogDescription": "Ergo blockchain技術を学ぶための教育リソース、チュートリアル、ガイド。",
-      "twitterTitle": "Ergo Blockchainを学ぶ",
-      "twitterDescription": "Ergo blockchainを学ぶための教育リソース、チュートリアル、ガイド。"
-    },
-    "glossaryTermPage": {
-      "seo": {
-        "notFound": {
-          "title": "用語が見つかりません",
-          "description": "リクエストされた用語集の用語が見つかりませんでした。"
-        },
-        "titleTemplate": "「{term}」とは？ | Ergo用語集",
-        "imageAltTemplate": "{term} — Ergo用語集"
-      },
-      "schema": {
-        "definedTermSetName": "Ergo Blockchain用語集",
-        "headlineTemplate": "「{term}」とは？",
-        "proficiency": {
-          "beginner": "初心者",
-          "intermediate": "中級者",
-          "advanced": "上級者"
-        }
-      }
-    },
-    "common": {
-      "learnMore": "詳しく見る"
-    },
     "resources": {
       "tutorials": "チュートリアル",
       "videos": "動画",
@@ -53,403 +21,20 @@
         "duration": "60分以上"
       }
     },
-    "faq": {
-      "categories": {
-        "title": "カテゴリー",
-        "general": "一般",
-        "technology": "テクノロジー",
-        "economics": "経済",
-        "ecosystem": "エコシステム",
-        "wallets": "ウォレット",
-        "troubleshooting": "トラブルシューティング"
-      },
-      "searchPlaceholder": "FAQを検索...",
-      "expandAll": "すべて展開",
-      "collapseAll": "すべて折りたたむ"
-    },
     "research": {
       "research_by_category": "カテゴリー別研究",
-      "join_the_discussion": "ディスカッションに参加する",
-      "ring_signatures_for_blockchain_privacy": "Blockchain プライバシーのためのリング署名",
-      "the_core_technical_paper_describing_ergo": "Ergoを説明するコア技術文書",
-      "extended_utxo_eutxo_model": "拡張UTXO（eUTXO）モデル",
-      "by_iohk_cardano_ergo_researchers": "IOHK/CardanoとErgoの研究者による — eUTXOパラダイムに関する決定版論文。",
-      "the_cryptographic_backbone_of_privacy": "Ergoにおけるプライバシーとリング署名の暗号的基盤。",
-      "autolykos_ergo_pow_algorithm": "Autolykos：ErgoのPoWアルゴリズム",
-      "a_novel_asic_resistant_proof": "新しいASIC耐性Proof-of-Workコンセンサスメカニズム。",
-      "research_on_cross_chain_lightweight": "信頼不要な相互運用性のためのクロスチェーン軽量検証プロトコルに関する研究。",
-      "formal_security_protocol_analysis": "正式セキュリティ＆プロトコル分析",
-      "ergoscript_foundations_and_security": "ErgoScript：基礎とセキュリティ",
-      "security_properties_of_eutxo_based_smart_contracts": "eUTXOベーススマートコントラクトのセキュリティ特性",
-      "privacy_zero_knowledge": "プライバシー＆ゼロ知識",
-      "zero_knowledge_proofs_in_sigma_protocols": "Sigma Protocolsにおけるゼロ知識証明",
-      "defi_economic_models": "DeFi＆経済モデル",
-      "composable_defi_primitives_on_eutxo": "eUTXO上の組み合わせ可能なDeFiプリミティブ",
-      "on_chain_lending_lets_and_oracles": "オンチェーン貸付、LETS、オラクル",
-      "storage_rent_blockchain_sustainability": "ストレージレント＆Blockchain持続可能性",
-      "ergo_storage_rent_model": "Ergoストレージレントモデル",
-      "efficient_blockchain_state_management": "効率的なBlockchain状態管理",
-      "ergoscript_documentation": "ErgoScriptドキュメント",
-      "sigma_rust_cryptography_library": "Sigma-Rust暗号ライブラリ",
-      "ergomixer_technical_overview": "ErgoMixer技術概要",
-      "core_protocol_design_and_philosophy": "コアプロトコルの設計と哲学",
-      "cryptography_consensus_and_architecture": "暗号技術、コンセンサス、アーキテクチャ",
-      "discuss_research_and_collaborate": "研究について議論し、協力する",
       "academic_groundwork_and_technical_papers": "Ergoのプロトコル、セキュリティ、経済を支える学術的基盤と技術文書。",
-      "curated_links_to_whitepapers_formal": "ホワイトペーパー、正式分析、開発者リソースへの厳選リンク。",
-      "have_an_idea_or_want": "アイデアがありますか、または貢献したいですか？コミュニティチャンネルに参加して研究について議論し、協力しましょう。",
-      "blockchain_cryptography_consensus_algorithms_smart": "Blockchain\", 「暗号技術」, 「コンセンサスアルゴリズム」, 「スマートコントラクト」",
-      "ergo_research_papers_blockchain_academic": "Ergo研究論文 | Blockchain学術出版",
-      "ergo_research_academic_blockchain_papers": "Ergo研究 | Blockchain学術論文",
-      "peer_reviewed_research_publications_on_ergo": "Ergoに関する査読済み研究出版物",
-      "ergo_research_papers_academic_publications": "Ergo研究論文 | 学術出版",
-      "collection_of_academic_research_papers": "Ergo blockchain技術に関する学術研究論文のコレクション",
-      "collection_of_peer_reviewed_papers": "Ergo blockchainに関する査読済み論文のコレクション"
+      "curated_links_to_whitepapers_formal": "ホワイトペーパー、正式分析、開発者リソースへの厳選リンク。"
     },
-    "guides": {
-      "confidential_transactions": "機密トランザクション",
-      "practical_use_cases": "実用的なユースケース",
-      "confidential_defi_protocols": "機密DeFiプロトコル",
-      "sigma_protocols_are_advanced_cryptographic": "Sigma protocolsは、ゼロ知識証明を可能にする高度な暗号ツールであり、ユーザーが情報を明かさずに命題を証明することができます。これはErgoスマートコントラクトにおけるプライバシーの基盤です。",
-      "ergomixer_is_a_privacy_tool": "ErgoMixerは、ユーザーがERGとトークンをミックスし、送信者と受信者の間のオンチェーンリンクを断ち切ることができるプライバシーツールです。これによりトランザクションのプライバシーと代替可能性が向上します。",
-      "using_sigma_protocols_and_custom": "Sigma protocolsとカスタムスクリプトを使用して、ユーザーはErgo上で機密トランザクションとプライバシーを保護するdAppsを作成できます。",
-      "ergo_s_privacy_features_empower": "Ergoのプライバシー機能により、ユーザーはBlockchain上のデータと金融プライバシーをコントロールできます。",
-      "consensus": {
-        "consensus_in_ergo": "Ergoにおけるコンセンサス",
-        "what_is_autolykos": "Autolykosとは何ですか？",
-        "prevents_centralization_of_mining_power": "マイニングパワーの集中を防ぐ",
-        "ensures_network_security_through_fair_competition": "公正な競争を通じてネットワークセキュリティを確保する",
-        "energy_efficient_compared_to_traditional_pow": "従来のPoWと比較してエネルギー効率が高い",
-        "why_pow": "なぜPoWなのか？",
-        "ergo_uses_autolykos_a_unique": "ErgoはAutolykosを使用しています。これは独自のASIC耐性Proof-of-Work（PoW）アルゴリズムです。これにより公正なマイニングと分散化が保証され、ネットワークを安全でエネルギー効率の高い状態に保ちます。",
-        "autolykos_is_a_memory_hard": "Autolykosは、ASICに耐性を持ちGPUマイナーを優遇するように設計されたメモリ集約型PoWアルゴリズムです。分散化を維持し、マイニングの集中化を防ぐのに役立ちます。",
-        "proof_of_work_is_a": "Proof-of-Workは、ネットワークを保護し、許可不要の参加を可能にし、誠実な行動へのインセンティブを一致させる実績あるコンセンサスメカニズムです。"
-      },
-      "oraclePool": {
-        "how_oracle_pools_work": "Oracle Poolsの仕組み",
-        "multiple_oracles_submit_data_e": "複数のオラクルがデータ（例：価格フィード）をプールに送信します。",
-        "decentralized_and_trustless_data_feeds": "分散型で信頼不要のデータフィード",
-        "lower_costs_for_dapps": "dAppsのコスト削減",
-        "resistant_to_manipulation_and_single": "操作や単一障害点に対する耐性",
-        "practical_use_cases": "実用的なユースケース",
-        "stablecoins_e_g_sigmausd": "ステーブルコイン（例：SigmaUSD）",
-        "oracles_bring_real_world_data": "オラクルは現実世界のデータをBlockchainにもたらします。ErgoはOracle Poolsを先駆けて導入し、データフィードをdAppsにとって分散型で安全かつ手頃なものにしました。",
-        "oracle_pools_are_a_core": "Oracle PoolsはErgoの中核的なイノベーションであり、新世代の分散型アプリケーションを可能にします。"
-      },
-      "storageRent": {
-        "how_storage_rent_works": "ストレージレントの仕組み",
-        "fees_are_collected_by_miners": "手数料はマイナーによって徴収され、ネットワークの維持へのインセンティブとなります。",
-        "unclaimed_or_abandoned_boxes_are": "未請求または放棄されたボックスは最終的にリサイクルされ、スペースが解放されます。",
-        "prevents_blockchain_bloat": "Blockchainの肥大化を防ぐ",
-        "encourages_active_participation": "積極的な参加を促す",
-        "ensures_long_term_sustainability": "長期的な持続可能性を確保する",
-        "storage_rent_is_a_unique": "ストレージレントは、Ergoを長年にわたって効率的で持続可能に保つ独自の機能です。"
-      },
-      "what_is_a_utxo": "UTXOとは何ですか？",
-      "unspent_transaction_output": "未使用トランザクション出力",
-      "what_is_eutxo": "eUTXOとは何ですか？",
-      "high": "高",
-      "the_extended_utxo_eutxo_model": "拡張UTXO（eUTXO）モデルはErgoの基盤です。BitcoinのUTXOのシンプルさとセキュリティをスマートコントラクトのプログラム可能性と組み合わせています。",
-      "utxo_stands_for": "UTXOは次の意味です",
-      "in_ergo_a_simple_payment": "Ergoでは、シンプルな支払いは受信者のみがロック解除できるスクリプトでロックされたボックスです。ボックススクリプトにロジックを追加し、追加データを保存することで、より複雑なコントラクト（マルチシグ、オラクル、DeFiなど）が可能です。",
-      "ergo_educational_guides": "Ergo教育ガイド",
-      "want_to_suggest_your_own": "独自のガイドを提案したり、既存の資料を改善したいですか？",
-      "contribute_to_the_documentation": "ドキュメントに貢献する",
-      "how_ergoscript_works_the_basics": "ErgoScriptの仕組み：基礎",
-      "what_is_an_oracle_pool": "Oracle Poolとは何ですか？",
-      "how_fees_work_in_ergo": "Ergoでの手数料の仕組み",
-      "history_and_mission_of_ergo": "Ergoの歴史とミッション",
-      "what_is_eutxo_and_why_does_it_matter": "eUTXOとは何か、なぜ重要なのか？",
-      "a_deep_dive_into_the": "Ergoのコアにある拡張UTXOモデルの詳細な分析。",
-      "an_explanation_of_ergoscript_syntax": "スマートコントラクトのためのErgoScript構文と機能の説明。",
-      "the_role_and_structure_of": "Ergoエコシステムにおけるオラクルの役割と構造。",
-      "principles_of_fee_calculation_and": "ネットワークにおける手数料計算と配分の原則。",
-      "ergo_vs_cardano_a_comparison": "Ergo vs Cardano：比較",
-      "terms_and_definitions_every_ecosystem": "エコシステムの参加者全員が知っておくべき用語と定義。",
-      "the_project": "プロジェクト",
-      "dive_into_the_fundamental_concepts": "Ergo blockchainの基本的な概念、アーキテクチャ、テクノロジーを深く探求してください。ここでは説明、比較、用語集、最高の教育資料を見つけることができます。",
-      "how_ergoscript_works": "ErgoScriptの仕組み",
-      "simple_auditable_syntax": "シンプルで監査可能な構文",
-      "native_support_for_zero_knowledge_proofs": "ゼロ知識証明のネイティブサポート",
-      "flexible_and_secure_smart_contracts": "柔軟で安全なスマートコントラクト",
-      "efficient_execution_and_low_fees": "効率的な実行と低手数料",
-      "example_basic_ownership": "例：基本的な所有権",
-      "decentralized_exchanges": "分散型取引所",
-      "privacy_preserving_contracts": "プライバシーを保護するコントラクト",
-      "oracles_and_data_feeds": "オラクルとデータフィード",
-      "ergoscript_is_a_powerful_yet": "ErgoScriptは、Ergo blockchainのための強力でありながらシンプルなスマートコントラクト言語です。Sigma protocolsに基づいており、高度な暗号技術とプライバシーを可能にします。",
-      "ergoscript_s_design_makes_it": "ErgoScriptの設計により、Ergo上で安全で効率的、かつプライバシーに焦点を当てたdAppsを構築することができます。",
-      "how_storage_rent_works": "ストレージレントの仕組み",
-      "fees_are_collected_by_miners": "手数料はマイナーによって徴収され、ネットワークの維持へのインセンティブとなります。",
-      "unclaimed_or_abandoned_boxes_are": "未請求または放棄されたボックスは最終的にリサイクルされ、スペースが解放されます。",
-      "prevents_blockchain_bloat": "Blockchainの肥大化を防ぐ",
-      "encourages_active_participation": "積極的な参加を促す",
-      "ensures_long_term_sustainability": "長期的な持続可能性を確保する",
-      "storage_rent_is_a_unique": "ストレージレントは、Ergoを長年にわたって効率的で持続可能に保つ独自の機能です。",
-      "privacy": {
-        "confidential_transactions": "機密トランザクション",
-        "practical_use_cases": "実用的なユースケース",
-        "confidential_defi_protocols": "機密DeFiプロトコル",
-        "sigma_protocols_are_advanced_cryptographic": "Sigma protocolsは、ゼロ知識証明を可能にする高度な暗号ツールであり、ユーザーが情報を明かさずに命題を証明することができます。これはErgoスマートコントラクトにおけるプライバシーの基盤です。",
-        "ergomixer_is_a_privacy_tool": "ErgoMixerは、ユーザーがERGとトークンをミックスし、送信者と受信者の間のオンチェーンリンクを断ち切ることができるプライバシーツールです。これによりトランザクションのプライバシーと代替可能性が向上します。",
-        "using_sigma_protocols_and_custom": "Sigma protocolsとカスタムスクリプトを使用して、ユーザーはErgo上で機密トランザクションとプライバシーを保護するdAppsを作成できます。",
-        "ergo_s_privacy_features_empower": "Ergoのプライバシー機能により、ユーザーはBlockchain上のデータと金融プライバシーをコントロールできます。"
-      },
-      "how_oracle_pools_work": "Oracle Poolsの仕組み",
-      "multiple_oracles_submit_data_e": "複数のオラクルがデータ（例：価格フィード）をプールに送信します。",
-      "decentralized_and_trustless_data_feeds": "分散型で信頼不要のデータフィード",
-      "lower_costs_for_dapps": "dAppsのコスト削減",
-      "resistant_to_manipulation_and_single": "操作や単一障害点に対する耐性",
-      "stablecoins_e_g_sigmausd": "ステーブルコイン（例：SigmaUSD）",
-      "oracles_bring_real_world_data": "オラクルは現実世界のデータをBlockchainにもたらします。ErgoはOracle Poolsを先駆けて導入し、データフィードをdAppsにとって分散型で安全かつ手頃なものにしました。",
-      "oracle_pools_are_a_core": "Oracle PoolsはErgoの中核的なイノベーションであり、新世代の分散型アプリケーションを可能にします。",
-      "consensus_in_ergo": "Ergoにおけるコンセンサス",
-      "what_is_autolykos": "Autolykosとは何ですか？",
-      "prevents_centralization_of_mining_power": "マイニングパワーの集中を防ぐ",
-      "ensures_network_security_through_fair_competition": "公正な競争を通じてネットワークセキュリティを確保する",
-      "energy_efficient_compared_to_traditional_pow": "従来のPoWと比較してエネルギー効率が高い",
-      "why_pow": "なぜPoWなのか？",
-      "ergo_uses_autolykos_a_unique": "ErgoはAutolykosを使用しています。これは独自のASIC耐性Proof-of-Work（PoW）アルゴリズムです。これにより公正なマイニングと分散化が保証され、ネットワークを安全でエネルギー効率の高い状態に保ちます。",
-      "autolykos_is_a_memory_hard": "Autolykosは、ASICに耐性を持ちGPUマイナーを優遇するように設計されたメモリ集約型PoWアルゴリズムです。分散化を維持し、マイニングの集中化を防ぐのに役立ちます。",
-      "proof_of_work_is_a": "Proof-of-Workは、ネットワークを保護し、許可不要の参加を可能にし、誠実な行動へのインセンティブを一致させる実績あるコンセンサスメカニズムです。",
-      "in_depth_technical_guides_for": "Ergo blockchainの詳細な技術ガイド。eUTXOモデル、コンセンサスメカニズム、プライバシー機能、oracle pools、ストレージレントを学ぶ。開発者向けの専門チュートリアル。",
-      "expert_tutorials_on_eutxo_consensus": "eUTXO、コンセンサス、プライバシーなどに関する専門チュートリアル。",
-      "ergo_technical_guides_defi_mining": "Ergo技術ガイド | DeFi、マイニング＆開発チュートリアル",
-      "ergo_technical_guides_expert_blockchain_tutorials": "Ergo技術ガイド | 専門Blockchainチュートリアル",
-      "ergo_technical_guides_learn_blockchain": "Ergo技術ガイド | Blockchainを学ぶ",
-      "collection_of_technical_guides_and": "Ergo blockchainの技術ガイドとチュートリアルのコレクション"
-    },
-    "learnErgoscript": {
-      "title": "ErgoScriptを学ぶ",
-      "subtitle": "Ergoのスマートコントラクト言語をマスターする",
-      "description": "ErgoScriptを学ぶための包括的なガイド。Ergoの強力なスマートコントラクトプログラミング言語。",
-      "lastUpdated": "最終更新",
-      "features": {
-        "title": "なぜErgoScriptを学ぶのか？",
-        "subtitle": "Blockchain開発のための強力な機能",
-        "secure": {
-          "title": "設計による安全性",
-          "description": "組み込みのセキュリティ機能と正式検証機能"
-        }
-      },
-      "buttons": {
-        "startTutorial": "チュートリアルを開始する",
-        "documentation": "ドキュメント"
-      },
-      "cta": {
-        "title": "コーディングを始める準備はできましたか？",
-        "subtitle": "今日からErgoScriptの旅を始めよう",
-        "buttons": {
-          "startLearning": "学習を始める",
-          "joinCommunity": "コミュニティに参加する"
-        }
-      }
-    },
-    "browseFaq": "FAQを見る",
-    "sections": {
-      "basics": "Blockchainの基礎",
-      "ergoScript": "ErgoScript",
-      "development": "開発",
-      "research": "研究"
-    },
-    "categories": {
-      "basics": {
-        "title": "基礎",
-        "description": "Blockchainの基礎から旅を始める"
-      },
-      "advanced": {
-        "title": "上級",
-        "description": "技術的な概念を深く掘り下げる"
-      },
-      "development": {
-        "title": "開発",
-        "description": "Ergoでの構築を学ぶ"
-      },
-      "economics": {
-        "title": "経済",
-        "description": "Ergoの経済モデルを理解する"
-      }
-    },
-    "paths": {
-      "beginner": {
-        "title": "初心者パス",
-        "description": "Blockchainが初めての方はこちら"
-      },
-      "developer": {
-        "title": "開発者パス",
-        "description": "ErgoでdAppsを構築することを学ぶ"
-      },
-      "trader": {
-        "title": "トレーダーパス",
-        "description": "DeFiとトレーディングをマスターする"
-      }
-    },
-    "learn_more": "詳しく見る",
-    "start_your_journey_with_our": "初心者向けのイントロダクションで旅を始めましょう",
-    "new_to_ergo": "Ergoは初めてですか？",
-    "get_started": "始める",
-    "join_the_community": "コミュニティに参加する",
-    "connect_with_other_developers_and_get_help": "他の開発者とつながり、助けを得る",
-    "connect_with_other_developers_and": "他の開発者とつながり、Ergoコミュニティから助けを得る",
-    "ergoscript": {
-      "your_path_to_ergoscript_mastery": "ErgoScriptマスターへの道",
-      "ergoscript_language_fundamentals": "ErgoScript言語の基礎",
-      "advanced_contract_logic_patterns": "高度なコントラクトロジックパターン",
-      "tokens_nfts_and_sigma_protocols": "トークン、NFT、Sigma-protocols",
-      "multi_stage_dapps_and_defi": "マルチステージdAppsとDeFi",
-      "testing_and_security_best_practices": "テストとセキュリティのベストプラクティス",
-      "blockchain_basics_smart_contract_fundamentals": "「Blockchainの基礎」, 「スマートコントラクトの基礎」, 「eUTXO入門」",
-      "security_best_practices_advanced_cryptography": "「セキュリティのベストプラクティス」, 「高度な暗号技術」",
-      "functional_paradigms_type_safety_immutable": "「関数型パラダイム」, 「型安全性」, 「不変データ構造」",
-      "dex_protocols_lending_platforms_algorithmic": "「DEXプロトコル」, 「貸付プラットフォーム」, 「アルゴリズムステーブルコイン」",
-      "foundations_of_ergo_and_ergoscript": "ErgoとErgoScriptの基礎",
-      "introduction_to_ergo_the_eutxo_model_duration": "ErgoとeUTXOモデルの紹介\", duration:",
-      "what_is_ergoscript_philosophy_and": "ErgoScriptとは何か？哲学と設計目標\", duration:",
-      "setting_up_your_ergoscript_development": "ErgoScript開発環境のセットアップ\", duration:",
-      "basic_syntax_data_types_operators_duration": "基本構文、データ型、演算子\", duration:",
-      "boxes_registers_context_variables_duration": "ボックス、レジスタ、コンテキスト変数\", duration:",
-      "anatomy_of_an_ergo_transaction_duration": "Ergoトランザクションの構造\", duration:",
-      "creating_basic_contracts": "基本コントラクトの作成",
-      "always_true_duration": "常に真\"', duration:",
-      "time_locked_contracts_duration": "タイムロックコントラクト\", duration:",
-      "ergotree_compilation_duration": "ErgoTreeとコンパイル\", duration:",
-      "fees_transaction_size_duration": "手数料とトランザクションサイズ\", duration:",
-      "working_with_data_and_tokens": "データとトークンの扱い",
-      "reading_writing_registers_duration": "レジスタの読み書き\", duration:",
-      "handling_erg_native_tokens_duration": "ERGとネイティブトークンの処理\", duration:",
-      "minting_burning_tokens_duration": "トークンの発行/焼却\", duration:",
-      "nfts_in_ergoscript_duration": "ErgoScriptにおけるNFT\", duration:",
-      "intermediate_contract_logic": "中級コントラクトロジック",
-      "multi_stage_contracts_state_transitions_duration": "マルチステージコントラクトと状態遷移\", duration:",
-      "using_oracles_duration": "オラクルの使用\", duration:",
-      "basic_escrow_duration": "基本エスクロー\", duration:",
-      "sigma_protocols_proofs_of_knowledge_duration": "Sigma Protocolsと知識の証明\", duration:",
-      "daos_voting_duration": "DAOと投票\", duration:",
-      "advanced_ergoscript_cryptography": "高度なErgoScriptと暗号技術",
-      "ring_signatures_mixing_duration": "リング署名、ミキシング\", duration:",
-      "threshold_signatures_duration": "閾値署名\", duration:",
-      "designing_defi_primitives_duration": "DeFiプリミティブの設計\", duration:",
-      "gas_optimization_script_complexity_duration": "ガス最適化とスクリプト複雑性\", duration:",
-      "advanced_context_extensions_duration": "高度なコンテキスト拡張\", duration:",
-      "testing_debugging_best_practices": "テスト、デバッグ、ベストプラクティス",
-      "unit_integration_testing_duration": "ユニット＆統合テスト\", duration:",
-      "debugging_techniques_duration": "デバッグ技術\", duration:",
-      "pitfalls_vulnerabilities_duration": "落とし穴と脆弱性\", duration:",
-      "secure_development_best_practices_duration": "安全な開発のベストプラクティス\", duration:",
-      "practical_projects_dapp_examples": "実践プロジェクトとdAppの例",
-      "nft_marketplace_duration": "NFTマーケットプレイス\", duration:",
-      "decentralized_lottery_duration": "分散型ロッタリー\", duration:",
-      "defi_lending_protocol_duration": "DeFi貸付プロトコル\", duration:",
-      "privacy_preserving_payment_channel_duration": "プライバシーを保護する決済チャンネル\", duration:",
-      "custom_oracle_implementation_duration": "カスタムオラクルの実装\", duration:",
-      "your_first_contract_always_true": "初めてのコントラクト：「常に真」",
-      "secure_by_design": "設計による安全性",
-      "powerful_expressive": "強力かつ表現豊か",
-      "enables_complex_defi_multi_stage": "複雑なDeFi、マルチステージプロトコル、独自のdAppsを可能にする",
-      "only_ergoscript_unlocks_the_full": "ErgoScriptだけがeUTXOの全力を解放する：予測可能なコスト、ローカル状態、組み合わせ可能性",
-      "built_in_cryptography": "組み込み暗号技術",
-      "native_support_for_sigma_protocols": "Sigma-protocols、プライバシー、高度なアクセス方式のネイティブサポート",
-      "new_to_smart_contracts": "スマートコントラクト入門",
-      "step_by_step_explanations_of": "Blockchainとスマートコントラクトの概念のステップバイステップの説明",
-      "experienced_blockchain_developers": "経験豊富なBlockchain開発者",
-      "discover_eutxo_new_safe_patterns": "eUTXO、新しい安全なパターン、高度なコントラクト設計を発見する",
-      "scala_functional_programmers": "Scala/関数型プログラマー",
-      "build_the_next_generation_of": "次世代の分散型金融アプリケーションを構築する",
-      "introduction_to_ergo_the_eutxo_model": "ErgoとeUTXOモデルの紹介",
-      "what_is_ergoscript_philosophy_and_design_goals": "ErgoScriptとは何か？哲学と設計目標",
-      "setting_up_your_ergoscript_development_environment": "ErgoScript開発環境のセットアップ",
-      "basic_syntax_data_types_operators": "基本構文、データ型、演算子",
-      "boxes_registers_context_variables": "ボックス、レジスタ、コンテキスト変数",
-      "anatomy_of_an_ergo_transaction": "Ergoトランザクションの構造",
-      "your_first_contract": "初めてのコントラクト：",
-      "time_locked_contracts": "タイムロックコントラクト",
-      "ergotree_compilation": "ErgoTreeとコンパイル",
-      "fees_transaction_size": "手数料とトランザクションサイズ",
-      "reading_writing_registers": "レジスタの読み書き",
-      "handling_erg_native_tokens": "ERGとネイティブトークンの処理",
-      "minting_burning_tokens": "トークンの発行/焼却",
-      "nfts_in_ergoscript": "ErgoScriptにおけるNFT",
-      "token_standards_eip_004": "トークン標準（EIP-004）",
-      "multi_stage_contracts_state_transitions": "マルチステージコントラクトと状態遷移",
-      "sigma_protocols_proofs_of_knowledge": "Sigma Protocolsと知識の証明",
-      "ring_signatures_mixing": "リング署名、ミキシング",
-      "designing_defi_primitives": "DeFiプリミティブの設計",
-      "gas_optimization_script_complexity": "ガス最適化とスクリプト複雑性",
-      "advanced_context_extensions": "高度なコンテキスト拡張",
-      "unit_integration_testing": "ユニット＆統合テスト",
-      "pitfalls_vulnerabilities": "落とし穴と脆弱性",
-      "secure_development_best_practices": "安全な開発のベストプラクティス",
-      "decentralized_lottery": "分散型ロッタリー",
-      "defi_lending_protocol": "DeFi貸付プロトコル",
-      "privacy_preserving_payment_channel": "プライバシーを保護する決済チャンネル",
-      "custom_oracle_implementation": "カスタムオラクルの実装",
-      "your_first_contract_always_true_duration": "初めてのコントラクト：「常に真」', duration:",
-      "ergoscript_tutorial_series": "ErgoScriptチュートリアルシリーズ",
-      "master_ergoscript_your_path_to": "ErgoScriptをマスターする：Ergoで安全で強力なスマートコントラクトを構築するあなたの道",
-      "step_by_step_tutorials_covering": "基礎から高度なDeFiプロトコルまで、あらゆる経験レベルの開発者向けに設計されたステップバイステップのチュートリアル。",
-      "your_first_ergoscript_contract": "初めてのErgoScriptコントラクト",
-      "why_learn_ergoscript": "なぜErgoScriptを学ぶのか？",
-      "who_is_this_tutorial_series_for": "このチュートリアルシリーズは誰のためのものですか？",
-      "what_you_will_learn": "学習内容",
-      "tutorial_series_structure": "チュートリアルシリーズの構成",
-      "frequently_asked_questions": "よくある質問",
-      "ready_to_master_ergoscript": "ErgoScriptをマスターする準備はできましたか？",
-      "join_our_community_of_developers": "Ergoで分散型アプリケーションの未来を構築する開発者コミュニティに参加しましょう。包括的なチュートリアルシリーズで初心者から専門家への旅を始めましょう。",
-      "start_learning_now": "今すぐ学習を始める",
-      "master_ergoscript_programming_language_build": "ErgoScriptプログラミング言語をマスターする。ゼロ知識証明、マルチステージプロトコル、高度な暗号技術でErgo blockchain上に安全なスマートコントラクトを構築する。",
-      "build_powerful_defi_applications_with": "ErgoScriptの高度な機能で強力なDeFiアプリケーションを構築する。",
-      "smart_contracts_blockchain_programming_ergoscript": "「スマートコントラクト」, 「Blockchainプログラミング」, 「ErgoScript」, 「DeFi開発」",
-      "courseinstance_coursemode_online_courseworkload": "CourseInstance\",\n      courseMode: 「Online」,\n      courseWorkload:",
-      "learn_ergoscript_smart_contract_programming": "ErgoScriptを学ぶ | スマートコントラクトプログラミングチュートリアル",
-      "ergoscript_programming_tutorial_build_on_ergo": "ErgoScriptプログラミングチュートリアル | Ergoで構築する",
-      "learn_ergoscript_smart_contract_development": "ErgoScriptを学ぶ | スマートコントラクト開発",
-      "build_powerful_defi_applications_with_ergoscript": "ErgoScriptで強力なDeFiアプリケーションを構築する",
-      "learn_to_build_smart_contracts_with_ergoscript": "ErgoScriptでスマートコントラクトを構築することを学ぶ"
-    },
-    "learn_ergo_educational_resources": "Ergoを学ぶ - 教育リソース",
-    "learn_ergo_master_blockchain_development": "Ergoを学ぶ - Blockchain開発をマスターする",
-    "audience_audiencetype_developers_crypto_enthusiasts": "Audience',\n      audienceType: '開発者、暗号愛好家、Blockchain学習者",
-    "beginner_to_expert": "初心者から専門家まで",
-    "beginner_to_expert_teaches_ergoscript": "初心者から専門家まで',\n          teaches: 'ErgoScriptスマートコントラクト開発",
-    "comprehensive_learning_resources_for_ergo": "Ergo blockchainの包括的な学習リソース。初心者ガイドから高度なErgoScript開発まで。",
-    "ergoscript_tutorials_faq_research_papers": "すべてのレベルのためのErgoScriptチュートリアル、FAQ、研究論文、包括的なガイド。",
-    "comprehensive_education_on_ergo_blockchain": "基礎から高度な開発まで、Ergo blockchain技術の包括的な教育",
-    "master_ergoscript_your_path_to": "ErgoScriptをマスターする：Ergoで安全で強力なスマートコントラクトを構築するあなたの道、ステップバイステップ",
-    "everything_you_need_to_know": "Ergo blockchain、テクノロジー、エコシステムについて知っておくべきすべてのことを一か所に",
-    "deep_dive_into_the_academic": "Ergoの背後にある学術研究と技術論文の詳細分析\\",
     "hub": {
       "badge": "Ergo学習ハブ",
       "title": "Ergo開発をマスターする",
-      "subtitle": "実践的なチュートリアルと専門家のメンタリングを通じて、ErgoScript、eUTXOスマートコントラクト、Sigma protocolsを学ぶ。",
+      "subtitle": "実践的なチュートリアルとコミュニティの支援で、ErgoScript、eUTXO スマートコントラクト、シグマプロトコルを学べます。",
       "description": "初心者のウォレット設定から高度なプライバシーdAppsまで — 実際のプロジェクトとコミュニティサポートを含む体系化されたパス。",
       "seo": {
         "title": "Ergo開発を学ぶ — ErgoScriptチュートリアルとスマートコントラクト",
         "description": "実践的なチュートリアル、体系化された学習パス、コミュニティのメンタリングを通じて、ErgoScript、eUTXOスマートコントラクト、Sigma protocolsをマスターする。",
-        "keywords": "ErgoScriptチュートリアル、Ergoスマートコントラクト、eUTXOプログラミング、Sigma protocolsガイド、Blockchain開発コース、Ergo開発者チュートリアル、ErgoのdApp開発",
-        "ogImageAlt": "Ergoを学ぶ — Sigma Protocolsで構築する"
-      },
-      "schema": {
-        "course": {
-          "name": "Ergo学習ハブ",
-          "description": "Ergoの基礎、開発者ツーリング、プライバシー設計、研究レベルの経済学を教える体系化されたパスのセット。",
-          "audienceType": "開発者、創業者、研究者、プライバシー構築者",
-          "educationalLevel": "初心者から上級者まで",
-          "instances": [
-            {
-              "name": "ErgoScriptビルダーパス",
-              "description": "ErgoScriptパターン、決定論、デプロイメントの実践的なレッスン。",
-              "duration": "PT20H"
-            },
-            {
-              "name": "プライバシーとSigma Protocols",
-              "description": "Σ-protocols、ミキサー、選択的開示フローのインタラクティブな解説。"
-            },
-            {
-              "name": "研究とトークノミクスライブラリ",
-              "description": "オリジナルのホワイトペーパー、ストレージレントモデル、Autolykos研究資料。"
-            }
-          ]
-        }
+        "keywords": "ErgoScriptチュートリアル、Ergoスマートコントラクト、eUTXOプログラミング、Sigma protocolsガイド、Blockchain開発コース、Ergo開発者チュートリアル、ErgoのdApp開発"
       },
       "startButton": "開始",
       "quickReference": {
@@ -539,7 +124,7 @@
           "description": "監査可能なプライバシーのためのΣ-protocols、ミキサー、選択的開示フローをマスターする。",
           "bullets": [
             "視覚的に説明されるSigma protocols",
-            "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。",
+            "ErgoMixerと選択的開示の実践",
             "選択的開示プレイブック"
           ],
           "cta": "プライバシースタックを探索する",
@@ -585,7 +170,7 @@
           },
           {
             "question": "リアルタイムで質問できる場所はどこですか？",
-            "answer": "Discordの週次メンターアワーに参加するか、いつでも#devまたは#academyチャンネルに参加してください。コアコントリビューターがそこにいて、頻繁にリポジトリをレビューしています。"
+            "answer": "Discord に参加して #dev や #academy チャンネルをのぞいてみてください。コミュニティのメンバーが、ドキュメントや例、コードレビューの受け方を案内してくれます。"
           }
         ]
       },
@@ -606,150 +191,60 @@
       "cta": {
         "title": "Blockchainスキルをレベルアップする",
         "description": "Ergo開発に関する新しいチュートリアル、ワークショップ、学習リソースの通知を受け取る"
-      }
-    },
-    "glossaryHub": {
-      "title": "Ergo",
-      "titleHighlight": "用語集",
-      "termsCount": "+ 用語",
-      "categoriesCount": "カテゴリー",
-      "subtitle": "検索可能な一つのリファレンスでErgoの用語をマスターする。",
-      "searchPlaceholder": "用語を検索...",
-      "allCategories": "すべてのカテゴリー",
-      "level": "レベル：",
-      "allLevels": "すべてのレベル",
-      "beginner": "初心者",
-      "intermediate": "中級者",
-      "advanced": "上級者",
-      "popular": "人気：",
-      "noResults": {
-        "title": "用語が見つかりません",
-        "description": "検索またはフィルターを調整してみてください"
       },
-      "viewDetails": "詳細を見る",
-      "cta": {
-        "title": "Ergoで構築を始める",
-        "description": "知識を実践に活かす準備はできましたか？開発者向けドキュメントを探索して構築を始めましょう。"
+      "agentBanner": {
+        "title": "検証可能なエージェント領収証を作ってみませんか？",
+        "text": "ErgoScriptの受け入れ述語、Note、準備金、領収証の流れを学べます。まずテストネットで、動くデモを使って。",
+        "cta": "領収証スタック"
       }
     },
     "glossaryPage": {
       "seo": {
-        "title": "Ergo用語集 — 250以上のBlockchain用語解説 | Ergo",
-        "description": "250以上のBlockchain用語をわかりやすく解説。eUTXOからSigma Protocolsまで — Ergoと暗号の完全用語集。検索、フィルター、学習。",
-        "keywords": "Ergo用語集、Blockchain用語、eUTXO解説、NiPoPoWsの意味、Sigma Protocolsの定義、ErgoScript、ストレージレント解説、暗号通貨用語、Blockchain定義",
-        "imageAlt": "Ergo Blockchain用語集"
-      },
-      "schema": {
-        "definedTermSet": {
-          "name": "Ergo Blockchain用語集",
-          "description": "Ergo blockchainの用語と概念の包括的な用語集。"
-        },
-        "itemList": {
-          "name": "Ergo Blockchain用語",
-          "description": "Ergo blockchainエコシステムの主要な用語と概念のリスト。"
-        }
+        "description": "250以上のBlockchain用語をわかりやすく解説。eUTXOからSigma Protocolsまで — Ergoと暗号の完全用語集。検索、フィルター、学習。"
       }
     },
     "researchPage": {
       "title": "研究論文",
-      "titleHighlight": "とドキュメント",
-      "subtitle": "Ergoの革新的なBlockchain技術の学術的基盤を探索する",
-      "seo": {
-        "title": "Ergo研究論文 | Blockchain学術出版",
-        "description": "Ergo blockchainに関する学術研究論文。コンセンサスアルゴリズム、暗号技術、スマートコントラクト、分散システムに関する査読済み出版物。",
-        "keywords": "blockchain研究、Ergo論文、学術出版、暗号研究、コンセンサスアルゴリズム、分散システム、査読済み、科学論文",
-        "openGraph": {
-          "title": "Ergo研究 | Blockchain学術論文",
-          "description": "Ergoの革新的なBlockchain技術に関する査読済み研究出版物。",
-          "imageAlt": "Ergo研究"
-        },
-        "twitter": {
-          "title": "Ergo研究論文 | 学術出版",
-          "description": "Blockchainコンセンサス、暗号技術、スマートコントラクトに関する科学的研究。"
-        }
-      },
       "schema": {
         "breadcrumbs": {
           "research": "研究"
-        },
-        "scholarlyArticle": {
-          "name": "Ergo Platform研究コレクション",
-          "description": "Ergo blockchain技術に関する学術研究論文のコレクション",
-          "authorName": "Ergo研究チーム",
-          "about": "Blockchain、暗号技術、コンセンサスアルゴリズム、スマートコントラクト"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergoはどのような研究トピックをカバーしていますか？",
-              "answer": "Ergoの研究はコンセンサスアルゴリズム（Autolykos）、暗号技術（Sigma protocols）、スマートコントラクト（ErgoScript）、ストレージレントの経済学、NiPoPoWsをカバーしています。"
-            },
-            {
-              "question": "Ergoの論文は査読されていますか？",
-              "answer": "はい、Ergoのコア研究論文は査読されており、学術会議や学術誌に掲載されています。"
-            },
-            {
-              "question": "Ergoの研究に貢献できますか？",
-              "answer": "はい。Ergoは学術的な協力を歓迎しています — Blockchain研究に興味がある場合はお問い合わせください。"
-            }
-          ]
         }
       },
-      "badges": {
-        "papers": "論文",
-        "resources": "リソース"
-      },
       "categories": {
-        "all": "すべて",
         "coreProtocol": "コアプロトコルとアーキテクチャ",
         "privacy": "プライバシーとゼロ知識",
         "economics": "経済モデルとDeFi",
         "consensus": "コンセンサスとマイニング",
         "advanced": "高度なトピックと理論"
       },
-      "featuredPapers": {
-        "title": "注目論文",
-        "downloadPdf": "PDFをダウンロード"
-      },
       "keyPapers": [
         {
           "title": "Ergo：契約型マネーのための回復力のあるプラットフォーム",
-          "description": "Ergoのアーキテクチャ、eUTXOモデル、主要なイノベーションを説明する基礎的なホワイトペーパー。",
-          "category": "コアプロトコル"
+          "description": "Ergoのアーキテクチャ、eUTXOモデル、主要なイノベーションを説明する基礎的なホワイトペーパー。"
         },
         {
           "title": "ErgoScript言語とSigma Protocols",
-          "description": "ErgoScript言語設計とゼロ知識証明統合に関する技術論文。",
-          "category": "暗号技術"
+          "description": "ErgoScript言語設計とゼロ知識証明統合に関する技術論文。"
         },
         {
           "title": "UTXOモデルにおけるマルチステージコントラクト",
-          "description": "UTXOモデルを使用した複雑なマルチステージコントラクトの実装に関する研究。",
-          "category": "アーキテクチャ"
+          "description": "UTXOモデルを使用した複雑なマルチステージコントラクトの実装に関する研究。"
         },
         {
           "title": "高度なErgoScriptチュートリアル",
-          "description": "高度なErgoScriptプログラミングパターンとベストプラクティスの包括的なガイド。",
-          "category": "開発"
+          "description": "高度なErgoScriptプログラミングパターンとベストプラクティスの包括的なガイド。"
         },
         {
           "title": "Zerojoin：プライバシーを保護するミキシング",
-          "description": "トランザクションプライバシーを強化するためのZerocoinとCoinJoinの組み合わせに関する研究。",
-          "category": "プライバシー"
+          "description": "トランザクションプライバシーを強化するためのZerocoinとCoinJoinの組み合わせに関する研究。"
         },
         {
           "title": "Proof-of-Workの非インタラクティブ証明",
-          "description": "ライトクライアントとクロスチェーン検証を可能にするNIPoPoWsに関する基礎的な研究。",
-          "category": "暗号技術"
+          "description": "ライトクライアントとクロスチェーン検証を可能にするNIPoPoWsに関する基礎的な研究。"
         }
       ],
-      "browseByCategory": {
-        "title": "カテゴリーで見る",
-        "viewPaper": "論文を見る"
-      },
       "developerResources": {
         "title": "開発者リソース",
-        "subtitle": "技術ドキュメントと実装リファレンス",
         "items": [
           {
             "title": "ErgoScriptドキュメント"
@@ -768,31 +263,6 @@
           }
         ]
       },
-      "communityResearch": {
-        "title": "コミュニティ研究",
-        "subtitle": "Ergoの研究エコシステムに貢献する",
-        "items": [
-          {
-            "title": "研究バウンティ",
-            "description": "研究への貢献で報酬を得る"
-          },
-          {
-            "title": "EIPプロセス",
-            "description": "Ergo改善提案に参加する"
-          },
-          {
-            "title": "学術的協力",
-            "description": "大学や研究機関と提携する"
-          }
-        ],
-        "joinResearch": "研究コミュニティに参加する",
-        "viewEips": "EIPsを見る"
-      },
-      "cta": {
-        "title": "Ergo研究をより深く探求する",
-        "description": "新しい研究論文、学術的な協力、Blockchain技術の革新的な発見についての更新情報を受け取る。"
-      },
-      "curatedLinks": "ホワイトペーパー、正式分析、開発者リソースへの厳選リンク。",
       "keyDocuments": "主要文書",
       "readPaper": "論文を読む",
       "quickStart": {
@@ -802,57 +272,46 @@
         "joinCommunity": "コミュニティに参加する"
       },
       "buttons": {
-        "keyDocuments": "主要文書",
         "community": "コミュニティ"
+      },
+      "next": {
+        "subtitle": "さらに読むか、議論に参加しましょう",
+        "community": {
+          "title": "コミュニティに参加",
+          "subtitle": "議論と協力",
+          "description": "開発者、研究者、愛好家と Ergo の研究について話しましょう"
+        },
+        "github": {
+          "title": "GitHub のコード",
+          "subtitle": "貢献する",
+          "description": "オープンソースの実装を読み、改善に協力できます"
+        }
+      },
+      "email": {
+        "title": "Ergo の研究を追う",
+        "description": "新しい論文や技術的な成果をメールでお届けします。"
+      },
+      "faq": {
+        "items": [
+          {
+            "question": "Ergo の研究はどんな分野を扱いますか？",
+            "answer": "コンセンサスアルゴリズム（Autolykos）、暗号（シグマプロトコル）、スマートコントラクト（ErgoScript）、ストレージレントの経済、NiPoPoW です。"
+          },
+          {
+            "question": "Ergo の論文は査読されていますか？",
+            "answer": "主要な論文の多くは査読を経て、学術会議やワークショップで発表されました。プレプリントや作業メモもあるため、論文ごとに出典を確認してください。"
+          },
+          {
+            "question": "Ergo の研究に貢献できますか？",
+            "answer": "はい。Ergo フォーラムでアイデアを共有するか、チームに連絡してください。"
+          }
+        ]
       }
     },
     "ergoscriptPage": {
       "title": "ErgoScript",
       "subtitle": "未来のためのスマートコントラクト言語",
       "description": "ErgoScriptは、Sigma protocolsと拡張UTXOモデルで構築された強力で安全なスマートコントラクト言語です。プライバシー、予測可能な手数料、数学的保証を備えた複雑な金融コントラクトを作成します。",
-      "seo": {
-        "title": "ErgoScriptを学ぶ | スマートコントラクトプログラミングチュートリアル",
-        "description": "ErgoScriptプログラミング言語をマスターする。Sigma protocolsと拡張UTXOモデルでErgo上に安全なスマートコントラクトを構築する。",
-        "keywords": "ergoscriptチュートリアル、スマートコントラクトプログラミング、blockchain開発、ergoコーディング、defi開発、sigma protocols、zero knowledge、コントラクト言語",
-        "openGraph": {
-          "title": "ErgoScriptプログラミングチュートリアル | Ergoで構築する",
-          "description": "ErgoScriptスマートコントラクト開発の完全ガイド。基礎から高度なDeFiまで。",
-          "imageAlt": "ErgoScriptチュートリアル"
-        },
-        "twitter": {
-          "title": "ErgoScriptを学ぶ | スマートコントラクト開発",
-          "description": "ErgoScriptの高度な機能で強力なDeFiアプリケーションを構築する。"
-        }
-      },
-      "schema": {
-        "breadcrumbs": {
-          "ergoscript": "ErgoScript"
-        },
-        "course": {
-          "name": "ErgoScriptプログラミングコース",
-          "description": "ErgoScriptでスマートコントラクトを構築することを学ぶ",
-          "educationalLevel": "中級",
-          "teaches": "スマートコントラクト、Blockchainプログラミング、ErgoScript、DeFi開発",
-          "timeRequired": "PT40H"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "ErgoScriptとは何ですか？",
-              "answer": "ErgoScriptはSigma protocolsに基づいたプロトコルフレンドリーなスマートコントラクト言語で、組み込みのゼロ知識証明を持つ複雑なDeFiアプリケーションを可能にします。"
-            },
-            {
-              "question": "ErgoScriptは学ぶのが難しいですか？",
-              "answer": "ErgoScriptには学習曲線がありますが、強力な安全性特性を提供します。関数型プログラミングに精通した開発者は直感的に感じることが多いです。"
-            },
-            {
-              "question": "ErgoScriptで何を構築できますか？",
-              "answer": "DEX、貸付プロトコル、NFTマーケットプレイス、DAO、oracle pools、プライバシーツール、あらゆる複雑な金融コントラクト。"
-            }
-          ]
-        }
-      },
-      "heroDescription": "型安全、Sigmaプロトコルネイティブ、金融コントラクト専用設計。",
       "buttons": {
         "startLearning": "学習を始める",
         "viewOnGithub": "GitHubで見る"
@@ -860,45 +319,36 @@
       "quickStart": {
         "title": "クイックスタート",
         "playgroundTitle": "Playgroundを試す",
-        "playgroundDescription": "インタラクティブなErgoScript環境",
         "documentationTitle": "チュートリアルを読む",
-        "documentationDescription": "ステップバイステップガイド",
-        "examplesTitle": "例を見る",
-        "examplesDescription": "実際のコントラクトパターン"
+        "examplesTitle": "例を見る"
       },
       "features": {
         "title": "なぜErgoScriptなのか？",
-        "subtitle": "安全なスマートコントラクトのために特別設計",
+        "subtitle": "安全性、プライバシー、開発のしやすさのために設計",
         "items": [
           {
             "title": "Sigma Protocols",
-            "description": "プライバシーと複雑なマルチパーティコントラクトのための組み込みゼロ知識証明",
-            "icon": "Shield"
+            "description": "プライバシーと複雑なマルチパーティコントラクトのための組み込みゼロ知識証明"
           },
           {
             "title": "UTXOモデル",
-            "description": "セキュリティ強化のためにデータとロジックをボックスに付加した拡張UTXOモデル",
-            "icon": "Box"
+            "description": "セキュリティ強化のためにデータとロジックをボックスに付加した拡張UTXOモデル"
           },
           {
             "title": "関数型プログラミング",
-            "description": "より安全なスマートコントラクトのための不変データ構造と関数型パラダイム",
-            "icon": "Code"
+            "description": "より安全なスマートコントラクトのための不変データ構造と関数型パラダイム"
           },
           {
             "title": "オラクル統合",
-            "description": "外部依存なしで現実世界のデータ統合のためのネイティブオラクルサポート",
-            "icon": "Database"
+            "description": "外部依存なしで現実世界のデータ統合のためのネイティブオラクルサポート"
           },
           {
             "title": "マルチステージコントラクト",
-            "description": "異なる条件で複数のステージを経て進化する複雑なコントラクト",
-            "icon": "Layers"
+            "description": "異なる条件で複数のステージを経て進化する複雑なコントラクト"
           },
           {
             "title": "予測可能な手数料",
-            "description": "決定論的な手数料計算でデプロイ前に正確な実行コストを知る",
-            "icon": "Zap"
+            "description": "決定論的な手数料計算でデプロイ前に正確な実行コストを知る"
           }
         ]
       },
@@ -908,25 +358,19 @@
           "basics": "基礎",
           "advanced": "上級",
           "defi": "DeFi"
-        }
-      },
-      "learningPath": {
-        "title": "学習パス",
-        "subtitle": "初心者から上級ErgoScript開発者まで",
-        "beginner": {
-          "badge": "初心者",
-          "title": "基礎",
-          "description": "ErgoScriptとUTXOモデルの基礎から始める"
         },
-        "intermediate": {
-          "badge": "中級",
-          "title": "パターンとプロトコル",
-          "description": "一般的なパターンを学び、実際のアプリケーションを構築する"
+        "subtitle": "実際のコントラクトを見てみましょう",
+        "basic": {
+          "title": "シンプルな支払いコントラクト",
+          "text": "資金は、決められた受取人にだけ、最低額以上でのみ送れます。"
         },
-        "advanced": {
-          "badge": "上級",
-          "title": "複雑なシステム",
-          "description": "高度な技術とプロトコル設計をマスターする"
+        "multisig": {
+          "title": "タイムロック付きマルチシグ",
+          "text": "3 つのうち 2 つの署名、またはタイムロック終了後は 1 つの署名が必要です。"
+        },
+        "dex": {
+          "title": "DEX の注文コントラクト",
+          "text": "トークンは、売り手が決めた価格でのみ、1 回のトランザクションで購入できます。"
         }
       },
       "resources": {
@@ -938,10 +382,6 @@
       "faq": {
         "title": "よくある質問"
       },
-      "cta": {
-        "title": "構築する準備はできましたか？",
-        "description": "ErgoScriptの更新情報、チュートリアル、開発のヒントをあなたの受信トレイにお届けします。"
-      },
       "tutorials": {
         "title": "チュートリアル",
         "items": [
@@ -949,31 +389,28 @@
             "title": "Hello Worldコントラクト",
             "description": "初めてのErgoScriptコントラクト - 基本構文と構造",
             "difficulty": "初心者",
-            "time": "15分",
-            "link": "/docs/developers/ergoscript-languages/examples/simple-p2s-app"
+            "time": "15分"
           },
           {
             "title": "トークン発行",
             "description": "Ergo blockchain上でカスタムトークンを作成して管理する",
             "difficulty": "中級",
-            "time": "30分",
-            "link": "/patterns/ergo-fungible-token-minting-eip4"
+            "time": "30分"
           },
           {
             "title": "マルチシグウォレット",
             "description": "ErgoScriptで安全なマルチシグウォレットを構築する",
             "difficulty": "上級",
-            "time": "45分",
-            "link": "/docs/developers/infrastructure/wallets/multisig"
+            "time": "45分"
           },
           {
             "title": "オラクルデータの使用",
             "description": "外部データソースをコントラクトに統合する",
             "difficulty": "中級",
-            "time": "25分",
-            "link": "/technology/oracle-pools"
+            "time": "25分"
           }
-        ]
+        ],
+        "subtitle": "ErgoScript のステップごとのガイド"
       },
       "faqs": [
         {
@@ -994,143 +431,40 @@
         },
         {
           "question": "ErgoScriptでDeFiプロトコルを構築できますか？",
-          "answer": "Yes. ErgoScript is well-suited to DeFi because it supports deterministic, predicate-based contracts on eUTXO. Examples include SigmaUSD, historical DEX designs like ErgoDEX/Spectrum, and current or future DeFi primitives. Treat each deployed protocol separately and verify its live status before using funds."
+          "answer": "はい。eUTXO モデルのコントラクトは決定論的なので、トランザクションを送る前に結果を確認できます。ステーブルコインの SigmaUSD や、以前の取引所 ErgoDEX と Spectrum がその例です。実際の資金を使う前に、プロジェクトの現状を確認してください。"
         }
       ],
-      "viewExamples": "例を見る",
-      "faqTitle": "よくある質問"
+      "intro": "ErgoScript は、シグマプロトコルと拡張 UTXO モデルに基づくスマートコントラクト言語です。明確なルール、予測できる手数料、プライバシーを守る証明を備えた金融コントラクトを書けます。",
+      "next": {
+        "subtitle": "今日から ErgoScript で開発を始めましょう",
+        "playground": {
+          "subtitle": "実践で学ぶ",
+          "description": "オンライン環境で ErgoScript を試せます"
+        },
+        "docs": {
+          "title": "すべてのドキュメント",
+          "subtitle": "完全ガイド",
+          "description": "リファレンス、API、高度なトピック（英語）"
+        }
+      },
+      "email": {
+        "title": "ErgoScript のチュートリアルをもっと",
+        "description": "新しいガイドや開発者向け資料をメールでお届けします。"
+      }
     }
   },
   "learnErgoscript": {
     "title": "ErgoScriptを学ぶ",
     "description": "Ergoのスマートコントラクト言語の包括的なガイド",
-    "subtitle": "ErgoScriptでBlockchainプログラミングをマスターする",
-    "whyLearnFeatures": {
-      "secureByDesign": {
-        "title": "設計による安全性",
-        "description": "組み込みのセキュリティと正式検証可能性、スマートコントラクトのリスクを最小化"
-      },
-      "powerfulExpressive": {
-        "title": "強力かつ表現豊か",
-        "description": "複雑なDeFi、マルチステージプロトコル、独自のdAppsを可能にする"
-      },
-      "leverageEutxo": {
-        "title": "eUTXOを活用する",
-        "description": "ErgoScriptだけがeUTXOの全力を解放する：予測可能なコスト、ローカル状態、組み合わせ可能性"
-      },
-      "builtInCryptography": {
-        "title": "組み込み暗号技術",
-        "description": "Sigma-protocols、プライバシー、高度なアクセス方式のネイティブサポート"
-      }
-    },
-    "faqs": {
-      "needPriorExperience": {
-        "question": "始めるのにBlockchainの事前経験が必要ですか？",
-        "answer": "いいえ！私たちのチュートリアルシリーズは基礎から始まり、段階的に複雑さを増します。Blockchainとスマートコントラクトの概念を進めながら説明するので、完全な初心者にも分かりやすいです。"
-      },
-      "ergoScriptDifferentFromSolidity": {
-        "question": "ErgoScriptはSolidityとどう違いますか？",
-        "answer": "ErgoScriptはScalaに基づいてeUTXOモデルのために設計されており、より優れたセキュリティ保証、予測可能なコスト、Sigma protocolsのような高度な暗号技術のネイティブサポートを提供します。Solidityよりも関数的で数学的に厳密です。"
-      },
-      "developmentTools": {
-        "question": "どのような開発ツールが必要ですか？",
-        "answer": "テキストエディタ、Ergoノードソフトウェア、オプションでErgoScriptコンパイラが必要です。モジュール1.3で完全な開発環境の設定を始めるための詳細なセットアップ手順を提供しています。"
-      },
-      "completeSeriesDuration": {
-        "question": "シリーズ全体を完了するのにどのくらいかかりますか？",
-        "answer": "シリーズ全体には約32時間のコンテンツが含まれています。あなたのペースと事前経験に応じて、継続的な学習で4〜8週間で完了することが期待できます。"
-      }
-    },
-    "targetAudience": {
-      "newToSmartContracts": {
-        "title": "スマートコントラクト入門",
-        "description": "Blockchainとスマートコントラクトの概念のステップバイステップの説明",
-        "examples": "Blockchainの基礎、スマートコントラクトの基礎、eUTXO入門"
-      },
-      "experiencedDevelopers": {
-        "title": "経験豊富なBlockchain開発者",
-        "description": "eUTXO、新しい安全なパターン、高度なコントラクト設計を発見する",
-        "examples": "eUTXOパターン、セキュリティのベストプラクティス、高度な暗号技術"
-      },
-      "scalaFunctionalProgrammers": {
-        "title": "Scala/関数型プログラマー",
-        "description": "ErgoScriptの構文と哲学は馴染み深く感じるでしょう — スキルを簡単に活用できます",
-        "examples": "関数型パラダイム、型安全性、不変データ構造"
-      },
-      "defiEnthusiasts": {
-        "title": "DeFi愛好家",
-        "description": "次世代の分散型金融アプリケーションを構築する",
-        "examples": "DEXプロトコル、貸付プラットフォーム、アルゴリズムステーブルコイン"
-      }
-    },
-    "modules": {
-      "foundations": {
-        "title": "ErgoとErgoScriptの基礎",
-        "number": 1,
-        "totalDuration": "185分",
-        "lessons": {
-          "0": {
-            "title": "ErgoとeUTXOモデルの紹介",
-            "duration": "20分",
-            "level": "初心者"
-          },
-          "1": {
-            "title": "ErgoScriptとは何か？哲学と設計目標",
-            "duration": "15分",
-            "level": "初心者"
-          },
-          "2": {
-            "title": "ErgoScript開発環境のセットアップ",
-            "duration": "30分",
-            "level": "初心者"
-          },
-          "3": {
-            "title": "基本構文、データ型、演算子",
-            "duration": "40分",
-            "level": "初心者"
-          },
-          "4": {
-            "title": "ボックス、レジスタ、コンテキスト変数",
-            "duration": "45分",
-            "level": "初心者"
-          }
-        }
-      }
-    }
-  },
-  "learnGuides": {
-    "title": "学習ガイド",
-    "description": "ステップバイステップのチュートリアルと教育コンテンツ",
-    "subtitle": "包括的な学習リソース"
-  },
-  "learnGuidesConsensus": {
-    "title": "コンセンサスガイド",
-    "description": "Ergoのコンセンサスメカニズムとautolykosの理解",
-    "subtitle": "proof-of-workコンセンサスの詳細分析"
-  },
-  "learnGuidesOraclePool": {
-    "title": "Oracle Poolガイド",
-    "description": "Ergo上のoracle poolsの使用と作成方法",
-    "subtitle": "分散型データフィードチュートリアル"
-  },
-  "learnGuidesPrivacyFeatures": {
-    "title": "プライバシー機能ガイド",
-    "description": "Ergo上のSigma protocolsとプライバシーツールの使用",
-    "subtitle": "金融プライバシーを保護する"
-  },
-  "learnGuidesStorageRent": {
-    "title": "ストレージレントガイド",
-    "description": "Ergoのストレージレントメカニズムの理解",
-    "subtitle": "持続可能なBlockchainストレージ経済"
+    "subtitle": "ErgoScriptでBlockchainプログラミングをマスターする"
   },
   "learnResearch": {
     "title": "研究論文",
-    "description": "Ergoに関する学術研究とホワイトペーパー",
-    "subtitle": "Ergo技術の科学的基盤"
+    "description": "Ergoに関する学術研究とホワイトペーパー"
   },
   "glossary": {
     "seo": {
-      "title": "Ergo用語集 - 250以上のBlockchain用語解説 | Ergo",
+      "title": "Ergo用語集 - 250以上のBlockchain用語解説",
       "description": "250以上のBlockchain用語をわかりやすく解説。eUTXOからSigma Protocolsまで — Ergoと暗号の完全用語集。検索、フィルター、学習。",
       "keywords": "Ergo用語集、Blockchain用語、eUTXO解説、NiPoPoWsの意味、Sigma Protocolsの定義、ErgoScriptチュートリアル、ストレージレント解説、暗号通貨用語、Blockchain定義"
     },
@@ -1175,10 +509,6 @@
   },
   "glossaryTermPage": {
     "whatIs": "とは何か",
-    "share": {
-      "titleTemplate": "「{term}」とは何ですか？",
-      "tweetTextTemplate": "「{term}」とは何ですか？"
-    },
     "buttons": {
       "share": "共有",
       "copy": "リンクをコピー",
@@ -1194,7 +524,6 @@
       "relatedArticlesHighlight": "記事",
       "faq": "よくある",
       "faqHighlight": "質問",
-      "questionsAbout": "に関する質問",
       "relatedTopics": "関連",
       "relatedTopicsHighlight": "トピック",
       "exploreTopic": "トピックを探索する",

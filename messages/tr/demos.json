@@ -4,7 +4,7 @@
       "badge": "Çalışan Demolar",
       "title": "Çalışan akışlar,",
       "titleHighlight": "maket değil.",
-      "description": "Üç birleştirilebilir akış, hepsi Ergo testnet üzerinde çalışıyor. Her biri kontrat mantığını, Fleet SDK kodunu ve yeniden üretmek için gereken adımları içerir.",
+      "description": "Ajan ödemeleri ilk adımdır. Demo, programlanabilir krediye kadar uzanır: Ergo test ağında sınırlı Notes, politika limitleri, iş doğrulaması ve mutabakat makbuzları.",
       "ctaTestnet": "testnet ERG al",
       "ctaArchitecture": "Mimari"
     },
@@ -18,7 +18,7 @@
     },
     "demoItems": {
       "apiCall": {
-        "statusLabel": "testnet'te canlı",
+        "statusLabel": "Test ağı referans akışı",
         "title": "Ajan API çağrısı satın alır",
         "tagline": "Bir çağrı. Bir kanıt. Kalıcı hesap yok.",
         "description": "Otonom bir ajan not oluşturur ve API sağlayıcısına gönderir. Sağlayıcı, kabul yüklemini zincir üzerinde doğrular ve yanıtı iletir. API anahtarı yok, fatura hesabı yok, Stripe yok.",
@@ -37,18 +37,18 @@
         }
       },
       "credit": {
-        "statusLabel": "testnet'te canlı",
-        "title": "Ajan krediyle ödeme yapar",
-        "tagline": "Rezerv dağıtıldı. Notlar çıkarıldı. İzleyici izliyor.",
-        "description": "Teminatla bir rezerv dağıtılır. Kredi limitine kadar notlar çıkarılır. Ajan zaman içinde notları harcar. İzleyici toplam kullanımı takip eder. Eşik değerine ulaşıldığında rezerv otomatik olarak kapatılır.",
+        "statusLabel": "Test ağı referans akışı",
+        "title": "Ajan, alt ajana kredi açar",
+        "tagline": "Rezerv dağıtıldı. Sınırlı Notes çıkarıldı. Tracker izliyor.",
+        "description": "Ana ajan, özel anahtarını vermeden kurallarla sınırlı bir bütçe oluşturur. Notes bir rezerv karşılığında çıkarılır, alt ajan tarafından harcanır, görev kurallarıyla doğrulanır ve yalnızca açık mutabakat koşullarıyla itfa edilir.",
         "flow": [
           "Rezerv kontratı dağıtıldı (10 ERG + 100 ERG kredi limiti)",
-          "Rezerv karşılığı notlar çıkarıldı (limite kadar)",
-          "Ajan, ödeme olarak notları sağlayıcılara aktarır",
+          "Rezerv karşılığında sınırlı Notes çıkarıldı (limite kadar)",
+          "Alt ajan, Notes'u göreve bağlı kredi olarak sağlayıcılara aktarır",
           "İzleyici zincir üzerinde kümülatif bakiyeyi günceller",
-          "Bakiye eşiğine ulaşıldığında otomatik kapanış"
+          "İtfa, ancak doğrulama kuralları karşılandıktan sonra gerçekleşir"
         ],
-        "why": "Kredi, ekonomik verimliliğin temelidir. Bu, banka olmadan gerçekleştirir — sadece kontratlar ve kriptografik kanıtlar.",
+        "why": "Doğrulanabilir iş akışları ödemeyi güvenilir kılar. Programlanabilir kredi, ajanların nihai mutabakattan önce gelecekteki işi koordine etmesini sağlar.",
         "links": {
           "chaincashPaper": "ChainCash makalesi",
           "architecture": "Mimari",
@@ -56,7 +56,7 @@
         }
       },
       "community": {
-        "statusLabel": "Planlandı — tarih belirlenecek",
+        "statusLabel": "Planlanan referans akışı",
         "title": "Topluluk rezervi + izleyici",
         "tagline": "Yerel bir pazar yeri. Bir hesaplama kooperatifi. Bir ajan ağı.",
         "description": "Bir grup katılımcı, paylaşılan bir rezervde ERG havuzlar. Topluluk notları orantılı olarak çıkarılır. Kabul yüklemleri üyelik kurallarını tanımlar. Üyeler istedikleri zaman notları ERG karşılığı kullanabilir.",
@@ -115,14 +115,14 @@
       },
       "accord": {
         "title": "Accord Protocol",
-        "desc": "Repository, SDKs, demos, and issues"
+        "desc": "Depo, SDK’ler, demolar ve sorun kayıtları"
       }
     },
     "playground": {
       "badge": "testnet oyun alanı",
       "title": "İlk ajan ödemenizi oluşturun",
       "description": "Ergo testnet adresinizi yapıştırın. Canlı UTxO'larınızı alır ve gerçek verilerinizle önceden doldurulmuş Fleet SDK betiği oluştururuz.",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5... (testnet adresi)",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr... (testnet adresi)",
       "generate": "Oluştur",
       "fetching": "Alınıyor…",
       "needTestnetErg": "testnet ERG'ye mi ihtiyacınız var?",
@@ -144,7 +144,7 @@
       "errorNetwork": "testnet API'sine erişilemedi. Ağ bağlantınızı kontrol edin."
     },
     "lookup": {
-      "badge": "mainnet'te canlı",
+      "badge": "Ana ağ verileri",
       "title": "Adres bakiye sorgulama",
       "description": "Herhangi bir Ergo adresinin bakiyesini blok zincirinden canlı sorgulayın. Gerçek veri, gerçek ağ.",
       "placeholder": "9hHDQb26AjnJ...  (herhangi bir Ergo adresi yapıştırın)",
@@ -159,6 +159,30 @@
     "cta": {
       "title": "Kullanım durumunuz uymuyor mu?",
       "description": "Ne inşa ettiğinizi bize söyleyin. Doğru akışı bulacağız veya yeni bir tane tasarlamaya yardımcı olacağız."
+    },
+    "tracks": {
+      "starter": "Başlangıç deposunu klonla",
+      "eyebrow": "Accord demoları",
+      "title": "Ödemeler, araçlar, API'ler ve kredi",
+      "description": "Bu sayfalar kendi başınıza çalıştırabileceğiniz akışları anlatır. Önce taklit modunda başlarlar. Testnet modu ancak kaynak kod ve makbuzlar yeniden üretilebildiğinde eklenir.",
+      "items": {
+        "x402": {
+          "title": "x402 Accord ağ geçidi",
+          "body": "Bir 402 isteği, bir Accord anlaşması ve bir makbuz paketi."
+        },
+        "mcp": {
+          "title": "Ücretli MCP aracı",
+          "body": "Ajan, bir politika ve makbuzlarla ücretli bir aracı çağırır."
+        },
+        "api": {
+          "title": "Ajan API için öder",
+          "body": "Yalnızca ödemeyi değil, yapılan işi de doğrulayan ücretli bir API çağrısı."
+        },
+        "credit": {
+          "title": "Ajan kredi Note'u",
+          "body": "Ödeme tamamlanmadan önce alt ajana verilen sınırlı kredi."
+        }
+      }
     }
   }
 }

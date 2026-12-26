@@ -4,7 +4,7 @@
       "badge": "Demos funcionais",
       "title": "Fluxos funcionais,",
       "titleHighlight": "não mockups.",
-      "description": "Três fluxos combináveis, todos rodando na Ergo testnet. Cada um inclui a lógica do contrato, código Fleet SDK e os passos exatos para reproduzir.",
+      "description": "Os pagamentos entre agentes são o primeiro passo. A demo vai até o crédito programável: Notes com limite, políticas, verificação do trabalho e comprovantes de liquidação na testnet da Ergo.",
       "ctaTestnet": "Obter testnet ERG",
       "ctaArchitecture": "Arquitetura"
     },
@@ -18,7 +18,7 @@
     },
     "demoItems": {
       "apiCall": {
-        "statusLabel": "Ativo na testnet",
+        "statusLabel": "Fluxo de referência em testnet",
         "title": "Agente compra chamada API",
         "tagline": "Uma chamada. Uma prova. Sem conta permanente.",
         "description": "Um agente autônomo cria uma nota e a envia a um provedor de API. O provedor valida o predicado de aceitação on-chain e entrega a resposta. Sem chaves API, sem contas de cobrança, sem Stripe.",
@@ -37,18 +37,18 @@
         }
       },
       "credit": {
-        "statusLabel": "Ativo na testnet",
-        "title": "Agente paga a crédito",
-        "tagline": "Reserva implantada. Notas emitidas. Tracker monitorando.",
-        "description": "Uma reserva é implantada com colateral. Notas são emitidas até um limite de crédito. Um agente gasta notas ao longo do tempo. O tracker monitora o uso total. Quando o limite é atingido, a reserva é liquidada automaticamente.",
+        "statusLabel": "Fluxo de referência em testnet",
+        "title": "Agente concede crédito a um subagente",
+        "tagline": "Reserva implantada. Notes com limite emitidas. O tracker monitora.",
+        "description": "Um agente principal cria um orçamento sujeito a regras sem entregar uma chave privada. As Notes são emitidas contra uma reserva, gastas por um subagente, verificadas pelas regras da tarefa e resgatadas somente sob condições explícitas de liquidação.",
         "flow": [
           "Contrato de reserva implantado com 10 ERG + 100 ERG de limite de crédito",
-          "Notas emitidas contra a reserva (até o limite)",
-          "O agente transfere notas para provedores como pagamento",
+          "Notes com limite emitidas contra a reserva",
+          "O subagente transfere Notes aos fornecedores como crédito condicionado à tarefa",
           "O tracker atualiza o saldo cumulativo on-chain",
-          "Liquidação automática quando o limite é atingido"
+          "O resgate só acontece quando as regras de verificação são cumpridas"
         ],
-        "why": "O crédito é fundamental para a eficiência econômica. Isso o implementa sem um banco — apenas contratos e provas criptográficas.",
+        "why": "Fluxos verificáveis tornam o pagamento confiável. O crédito programável permite que os agentes coordenem trabalhos futuros antes da liquidação final.",
         "links": {
           "chaincashPaper": "Artigo ChainCash",
           "architecture": "Arquitetura",
@@ -56,7 +56,7 @@
         }
       },
       "community": {
-        "statusLabel": "Planejado — data a definir",
+        "statusLabel": "Fluxo de referência planejado",
         "title": "Reserva comunitária + tracker",
         "tagline": "Um marketplace local. Uma cooperativa de computação. Uma rede de agentes.",
         "description": "Um grupo de participantes agrupa ERG em uma reserva compartilhada. Notas comunitárias são emitidas proporcionalmente. Predicados de aceitação definem as regras de adesão. Os membros podem trocar notas por ERG a qualquer momento.",
@@ -115,14 +115,14 @@
       },
       "accord": {
         "title": "Accord Protocol",
-        "desc": "Repository, SDKs, demos, and issues"
+        "desc": "Repositório, SDKs, demos e issues"
       }
     },
     "playground": {
       "badge": "Playground testnet",
       "title": "Gere seu primeiro pagamento de agente",
       "description": "Cole seu endereço Ergo testnet. Buscamos seus UTxO ao vivo e geramos um script Fleet SDK pré-preenchido com seus dados reais.",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5... (endereço testnet)",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr... (endereço testnet)",
       "generate": "Gerar",
       "fetching": "Buscando…",
       "needTestnetErg": "Precisa de testnet ERG?",
@@ -144,7 +144,7 @@
       "errorNetwork": "Não foi possível acessar a API da testnet. Verifique sua conexão de rede."
     },
     "lookup": {
-      "badge": "Ativo na mainnet",
+      "badge": "Dados da mainnet",
       "title": "Consulta de saldo por endereço",
       "description": "Consulte o saldo de qualquer endereço Ergo ao vivo na blockchain. Dados reais, rede real.",
       "placeholder": "9hHDQb26AjnJ...  (cole qualquer endereço Ergo)",
@@ -159,6 +159,30 @@
     "cta": {
       "title": "Seu caso de uso não se encaixa?",
       "description": "Conte-nos o que você está construindo. Encontraremos o fluxo certo ou ajudaremos a projetar um novo."
+    },
+    "tracks": {
+      "starter": "Clonar o repositório inicial",
+      "eyebrow": "Demos do Accord",
+      "title": "Pagamentos, ferramentas, APIs e crédito",
+      "description": "Estas páginas descrevem fluxos que você mesmo pode executar. Eles começam em modo simulado. O modo testnet só chega quando o código e os comprovantes podem ser reproduzidos.",
+      "items": {
+        "x402": {
+          "title": "Gateway x402 Accord",
+          "body": "Um desafio 402, um acordo Accord e um conjunto de comprovantes."
+        },
+        "mcp": {
+          "title": "Ferramenta MCP paga",
+          "body": "Um agente chama uma ferramenta paga, com uma política e comprovantes."
+        },
+        "api": {
+          "title": "Agente paga por uma API",
+          "body": "Uma chamada de API paga que também verifica o trabalho, não só o pagamento."
+        },
+        "credit": {
+          "title": "Note de crédito para agentes",
+          "body": "Crédito limitado para um subagente antes da liquidação."
+        }
+      }
     }
   }
 }

@@ -1,13 +1,7 @@
 {
   "technology": {
     "title": "テクノロジー",
-    "subtitle": "金融の未来のための先進的なブロックチェーン技術",
     "description": "Ergoの革新的なブロックチェーン技術を探索する",
-    "sections": {
-      "useCases": "ユースケース",
-      "architecture": "アーキテクチャ",
-      "resources": "リソース"
-    },
     "hub": {
       "hero": {
         "title": "ERGO テクノロジー",
@@ -135,70 +129,6 @@
           "icon": "ArrowRight"
         }
       ],
-      "faqs": [
-        {
-          "id": "what-is-eutxo",
-          "question": "ErgoのeUTXOモデルがアカウントベースのブロックチェーンより優れている点は？",
-          "answer": "eUTXOはブロックチェーンの状態を独立した「ボックス」（出力）に分割し、グローバルな状態なしに並列スマートコントラクトを可能にし、リエントランシーリスクを低減します。DAppsはコンポーザブルになります：複雑なロジックをシンプルな出力から構築できます。",
-          "tag": "eUTXO",
-          "link": "/technology/eutxo-model"
-        },
-        {
-          "id": "what-is-ergoscript",
-          "question": "ErgoScriptはスマートコントラクトの脆弱性をどのように防ぐか？",
-          "answer": "ErgoScriptは「論理を持つマネー」のためのコントラクト言語です：形式検証可能なコード、厳密な型付け、組み込みの暗号プリミティブ。コントラクトは監査可能で予測可能 - 設計はグローバルなミュータブル状態と典型的なリエントランシーパターンを避けます。",
-          "tag": "ErgoScript",
-          "link": "/technology/ergoscript"
-        },
-        {
-          "id": "autolykos-mining",
-          "question": "Autolykosが分散化されエネルギー効率が高いとされる理由は？",
-          "answer": "メモリハードかつASIC耐性 - 一般のマイナーにとって公平。報酬はソロマイニングを促進しプール依存を減らし、適度なエネルギー使用でネットワークを安全に保ちます。",
-          "tag": "PoW",
-          "link": "/technology/secure-pow"
-        },
-        {
-          "id": "storage-rent",
-          "question": "ストレージレントはブロックチェーンの持続可能性をどのように解決するか？",
-          "answer": "約4年後に未使用のコインは「レント」を支払い始めます - これは状態リサイクルです：ブロックチェーンの無制限な成長を防ぎ、エミッション終了後もマイナーが収益を得られるようにします。",
-          "tag": "Storage",
-          "link": "/technology/storage-rent"
-        },
-        {
-          "id": "sigma-protocols",
-          "question": "Ergoがネイティブに提供するプライバシー機能は？",
-          "answer": "シグマプロトコルはネイティブなゼロ知識証明、リング署名、マルチシグ/閾値スキーム、外部ハックなしのプライベートペイメントを提供します。これにより機密dAppsの構築が簡単になります。",
-          "tag": "Privacy",
-          "link": "/technology/privacy-features"
-        },
-        {
-          "id": "nipopows",
-          "question": "NIPoPoWsはインスタントモバイルウォレット同期をどのように可能にするか？",
-          "answer": "ライトクライアント、インスタントモバイル同期、フルノードなしのトラストレスクロスチェーンブリッジを可能にする「小さな」ブロックチェーン証明。",
-          "tag": "ライトクライアント",
-          "link": "/technology/nipopows"
-        },
-        {
-          "id": "oracle-pools",
-          "question": "ErgoのオラクルプールがChainlinkより安全な理由は？",
-          "answer": "中央オペレーターなしのプロトコルネイティブでコンポーザブルなデータフィード - 収賄や障害の単一点なし。任意のコントラクトに接続可能。",
-          "tag": "オラクル",
-          "link": "/technology/oracle-pools"
-        },
-        {
-          "id": "subblocks",
-          "question": "サブブロックはどのようにサブ秒のトランザクション確認を達成するか？",
-          "answer": "ブロックを高速な「サブブロック」に分割することで、信頼されたシーケンサーなしにペイメントとdApp確認を高速化。レイヤー1スケーリングにより確認がより速く認識され、最終性はベースコンセンサスに従います。",
-          "tag": "スケーリング"
-        },
-        {
-          "id": "tokens-nfts",
-          "question": "スマートコントラクトなしにErgoでトークンとNFTを作成する方法は？",
-          "answer": "はい - 発行は1回のトランザクションでプロトコルレイヤーでネイティブに行われます。真のネイティブアセットはdAppsと即座にコンポーザブルです。",
-          "tag": "トークン & NFT",
-          "link": "/technology/native-tokens"
-        }
-      ],
       "faqTitle": "よくある質問",
       "whatsNext": {
         "title": "次は何ですか？",
@@ -217,6 +147,11 @@
       "finalCta": {
         "title": "Ergoテクノロジーを深く掘り下げる",
         "description": "最新の技術的洞察、プロトコルアップデート、開発ガイドをメールボックスにお届けします"
+      },
+      "agentStrip": {
+        "title": "エージェント経済を支える技術",
+        "description": "eUTXO、ErgoScript、Babel Fees は、Ergo での自律的な作業の決済、Notes、領収証、受け入れ条件の基盤です。",
+        "link": "エージェント経済"
       }
     },
     "seo": {
@@ -232,44 +167,6 @@
     "schema": {
       "headline": "Ergoブロックチェーンテクノロジースタック",
       "description": "eUTXO、ErgoScript、シグマプロトコルを含むErgoの技術革新の包括的な概要",
-      "about": {
-        "eutxo": {
-          "name": "eUTXOモデル",
-          "description": "並列実行を可能にする拡張UTXOモデル"
-        },
-        "ergoscript": {
-          "name": "ErgoScript",
-          "description": "プログラマブルマネーのための安全で宣言的な言語"
-        },
-        "sigma": {
-          "name": "シグマプロトコル",
-          "description": "ネイティブなゼロ知識証明とプライバシー機能"
-        },
-        "autolykos": {
-          "name": "Autolykos",
-          "description": "メモリハードプルーフオブワークアルゴリズム"
-        },
-        "storageRent": {
-          "name": "ストレージレント",
-          "description": "持続可能なブロックチェーン状態管理"
-        },
-        "nipopows": {
-          "name": "NIPoPoWs",
-          "description": "非インタラクティブなプルーフオブプルーフオブワーク"
-        }
-      },
-      "breadcrumbs": {
-        "home": "ホーム",
-        "technology": "テクノロジー"
-      },
-      "itemList": {
-        "name": "Ergoブロックチェーン技術機能",
-        "description": "eUTXO、ErgoScript、Autolykos PoWなどを含むErgoブロックチェーン技術機能の包括的なリスト。"
-      },
-      "speakable": {
-        "headline": "Ergoテクノロジースタック",
-        "summary": "Ergoは並列実行のためのeUTXOモデル、安全なコントラクトのためのErgoScript、プライバシーのためのシグマプロトコルを使用"
-      },
       "faq": {
         "0": {
           "question": "ErgoのeUTXOはアカウントモデルとどう違うか？",
@@ -301,7 +198,7 @@
         },
         "7": {
           "question": "サブブロックとは何か、なぜ使うのか？",
-          "answer": "サブブロックはブロックを高速なサブブロックに分割し、信頼されたシーケンサーなしにペイメントとdApp確認を高速化します。これによりレイヤー1スケーリングと確認の高速化を提供します。"
+          "answer": "サブブロックは、ブロックを入力ブロックと順序付けブロックに分け、信頼が必要なシーケンサーなしで支払いや dApp への応答を速めます。レイヤー1で暫定的な応答が速くなり、最終決済は引き続き順序付けブロックが担います。"
         },
         "8": {
           "question": "スマートコントラクトなしにトークンとNFTを発行できるか？",
@@ -310,186 +207,11 @@
       }
     },
     "hero": {
-      "title": "次世代ブロックチェーン技術",
       "subtitle": "金融の未来のために構築",
-      "description": "Ergoは実証済みのコンセプトと革新的なソリューションを組み合わせて、最も先進的なスマートコントラクトプラットフォームを作成",
-      "cta": {
-        "explore": "機能を探索",
-        "documentation": "ドキュメントを見る"
-      }
+      "description": "Ergoは実証済みのコンセプトと革新的なソリューションを組み合わせて、最も先進的なスマートコントラクトプラットフォームを作成"
     },
     "features": {
-      "eutxo": {
-        "title": "拡張UTXOモデル",
-        "description": "BitcoinのUTXOモデルのセキュリティを持つ高度なスマートコントラクト機能",
-        "details": {
-          "parallel": {
-            "title": "並列実行",
-            "description": "スマートコントラクトはグローバルな状態の競合なしに独立して実行されます。"
-          },
-          "composability": {
-            "title": "コンポーザビリティ",
-            "description": "シンプルで再利用可能なコンポーネントから複雑なDeFiアプリケーションを構築。"
-          },
-          "security": {
-            "title": "Bitcoinレベルのセキュリティ",
-            "description": "UTXOの実証済み二重支払い防止を継承。"
-          }
-        }
-      },
       "ergoscript": {
-        "title": "ErgoScript",
-        "subtitle": "安全なスマートコントラクト言語",
-        "description": "セキュリティと柔軟性のために設計された強力なスマートコントラクト言語。ゼロ知識証明のための組み込みシグマプロトコルと防弾コントラクトの形式検証サポートを特徴とします。",
-        "details": {
-          "verification": {
-            "title": "形式検証",
-            "description": "数学的に証明可能なコントラクトの動作"
-          },
-          "privacy": {
-            "title": "組み込みプライバシー",
-            "description": "ゼロ知識証明と機密トランザクション"
-          },
-          "safety": {
-            "title": "型安全性",
-            "description": "コンパイル時の保証によりランタイムエラーを防止"
-          }
-        },
-        "lastUpdated": "最終更新",
-        "tabs": {
-          "overview": "概要",
-          "examples": "コード例",
-          "technical": "技術的詳細",
-          "useCases": "ユースケース"
-        },
-        "keyFeatures": {
-          "title": "主要機能",
-          "functional": {
-            "title": "関数型プログラミング",
-            "description": "不変データ構造を持つScalaベース"
-          },
-          "secure": {
-            "title": "設計上安全",
-            "description": "リエントランシーと一般的な脆弱性を防止"
-          },
-          "verifiable": {
-            "title": "形式検証可能",
-            "description": "コントラクトの正確性の数学的証明"
-          }
-        },
-        "features": {
-          "security": {
-            "title": "セキュリティ第一",
-            "description": "一般的なスマートコントラクトの脆弱性に対する組み込み保護",
-            "benefits": [
-              "リエントランシー攻撃が不可能",
-              "形式検証サポート",
-              "型安全性の保証"
-            ]
-          },
-          "expressiveness": {
-            "title": "高い表現力",
-            "description": "複雑な金融コントラクトのためのリッチな言語機能",
-            "benefits": [
-              "シグマプロトコル統合",
-              "高度な暗号プリミティブ",
-              "マルチステージプロトコルサポート"
-            ]
-          },
-          "efficiency": {
-            "title": "効率的な実行",
-            "description": "パフォーマンスとコスト効率に最適化",
-            "benefits": [
-              "予測可能な実行コスト",
-              "並列トランザクション処理"
-            ]
-          },
-          "cryptography": {
-            "title": "ネイティブ暗号",
-            "description": "高度な暗号操作の組み込みサポート",
-            "benefits": [
-              "ゼロ知識証明",
-              "リング署名",
-              "マルチシグネチャ"
-            ]
-          },
-          "composability": {
-            "title": "コンポーザブル設計",
-            "description": "シンプルなコンポーネントから複雑なプロトコルを構築",
-            "benefits": [
-              "モジュラーコントラクトアーキテクチャ",
-              "再利用可能なコードパターン"
-            ]
-          },
-          "verification": {
-            "title": "形式検証",
-            "description": "コントラクトの正確性の数学的証明",
-            "benefits": [
-              "コンパイル時検証",
-              "ランタイム安全チェック"
-            ]
-          }
-        },
-        "examples": {
-          "timelock": {
-            "title": "タイムロックコントラクト",
-            "description": "シンプルな時間ベースの支出条件"
-          },
-          "multisig": {
-            "title": "マルチシグネチャウォレット",
-            "description": "支出に複数の署名を要求"
-          },
-          "oracle": {
-            "title": "オラクルデータの使用",
-            "description": "スマートコントラクトで外部データにアクセス"
-          }
-        },
-        "technical": {
-          "title": "技術的詳細",
-          "language": {
-            "aspect": "言語基盤",
-            "detail": "関数型プログラミングパラダイムと強い型システムを持つScalaベース"
-          },
-          "model": {
-            "aspect": "実行モデル",
-            "detail": "並列実行とローカル状態管理を可能にするeUTXOモデル上で動作"
-          },
-          "cryptography": {
-            "aspect": "暗号機能",
-            "detail": "ゼロ知識証明と高度な署名のためのネイティブシグマプロトコル"
-          },
-          "verification": {
-            "aspect": "検証システム",
-            "detail": "コントラクトの安全性と正確性を確保するコンパイル時とランタイム検証"
-          },
-          "compiler": {
-            "title": "コンパイルプロセス",
-            "description": "ErgoScriptは効率的な実行のためにシグマバイトコードにコンパイルされます"
-          }
-        },
-        "useCases": {
-          "examples": "例",
-          "defi": {
-            "title": "DeFiプロトコル",
-            "description": "分散型取引所、貸付プラットフォーム、ステーブルコインを構築",
-            "examples": "DEX、貸付、ステーブルコイン、イールドファーミング"
-          },
-          "oracles": {
-            "title": "オラクル統合",
-            "description": "価格情報とイベントのための外部データフィードにアクセス",
-            "examples": "価格フィード、天気データ、スポーツ結果、IoTセンサー"
-          },
-          "privacy": {
-            "title": "プライバシーアプリケーション",
-            "description": "機密トランザクションとゼロ知識証明を実装",
-            "examples": "ミキサー、リング署名、ステルスアドレス、ZK証明"
-          },
-          "tokens": {
-            "title": "トークン管理",
-            "description": "カスタムトークンとNFTを作成・管理",
-            "examples": "トークン発行、NFT作成、ロイヤルティシステム、ガバナンストークン"
-          }
-        },
         "faq": {
           "0": {
             "question": "ErgoScriptがSolidityと異なる点は何ですか？",
@@ -506,119 +228,22 @@
           "3": {
             "question": "ErgoScript開発を始めるにはどうすればよいですか？",
             "answer": "ドキュメントから始め、開発環境をセットアップし、ステップバイステップのチュートリアルに従ってください。コミュニティサポートのためにDiscordに参加してください。"
-          },
-          "title": "よくある質問"
-        },
-        "buttons": {
-          "learnErgoScript": "ErgoScriptを学ぶ",
-          "viewCode": "ソースコードを見る"
-        },
-        "cta": {
-          "title": "安全なスマートコントラクトを構築する準備はできていますか？",
-          "subtitle": "ErgoScriptの学習を始め、DeFiの未来を構築しましょう",
-          "buttons": {
-            "startLearning": "学習を始める",
-            "browseExamples": "例を見る"
-          }
-        }
-      },
-      "autolykos": {
-        "title": "Autolykos PoW",
-        "description": "ASIC耐性のメモリハードプルーフオブワークアルゴリズム",
-        "details": {
-          "efficiency": {
-            "title": "エネルギー効率",
-            "description": "メモリハードアルゴリズムにより、従来のPoWと比較して消費電力を削減。"
-          },
-          "solo": {
-            "title": "ソロマイニング対応",
-            "description": "参入障壁が低く、個人マイナーが収益性高く参加可能。"
-          },
-          "asic": {
-            "title": "ASIC耐性",
-            "description": "マイニングの中央集権化を防ぐためコンシューマGPUに最適化。"
-          }
-        }
-      },
-      "storageRent": {
-        "title": "ストレージレント",
-        "description": "ブロックチェーンの持続可能性を確保する経済モデル",
-        "details": {
-          "sustainable": {
-            "title": "持続可能なブロックチェーン",
-            "description": "未使用データの自動クリーンアップにより、ブロックチェーンをスリムで効率的に維持。"
-          },
-          "rewards": {
-            "title": "永続的マイニング",
-            "description": "ストレージ手数料はエミッションスケジュールを超えてマイナーに永続的な収入を提供。"
-          },
-          "prevention": {
-            "title": "肥大化防止",
-            "description": "ダストと未使用ボックスをクリーンアップするための経済的インセンティブ。"
-          }
-        }
-      },
-      "nipopows": {
-        "title": "NIPoPoWs",
-        "description": "非インタラクティブなプルーフオブプルーフオブワークにより、超軽量クライアントとトラストレスなクロスチェーン通信が可能になります。モバイルウォレットを時間ではなく秒で同期。",
-        "details": {
-          "instantMobileSync": {
-            "title": "インスタントモバイル同期",
-            "description": "最小限のデータで完全なセキュリティ - 任意のデバイスで数秒で同期。"
-          },
-          "trustlessBridges": {
-            "title": "トラストレスブリッジ",
-            "description": "中央集権的なバリデーターなしに他のブロックチェーンに接続。"
-          },
-          "cryptographicSecurity": {
-            "title": "暗号学的セキュリティ",
-            "description": "数学的証明によりライトクライアントにフルノードレベルのセキュリティを保証。"
-          }
-        }
-      },
-      "oracle": {
-        "title": "オラクルプール",
-        "description": "分散型オラクルプールはスマートコントラクトに信頼性の高い外部データを提供します。複数のデータプロバイダーが精度を確保し、操作を防止します。",
-        "details": {
-          "decentralized": {
-            "title": "分散型データ",
-            "description": "複数の独立したオラクルが単一障害点を防止。"
-          },
-          "reliable": {
-            "title": "高い信頼性",
-            "description": "コンセンサスメカニズムが正確なデータフィードを確保。"
-          },
-          "incentivized": {
-            "title": "経済的インセンティブ",
-            "description": "誠実な報告への報酬と操作へのペナルティ。"
           }
         }
       },
       "oraclePools": {
-        "title": "オラクルプール",
-        "subtitle": "スマートコントラクトのための分散型データフィード",
-        "description": "組み込みインセンティブを持つ信頼性の高いオフチェーンデータアクセスを提供する真の分散型オラクルプール。",
-        "buttons": {
-          "exploreOracles": "オラクルを探索",
-          "readDocs": "ドキュメントを読む",
-          "joinNetwork": "ネットワークに参加",
-          "viewLivePools": "ライブプールを見る"
-        },
         "quickStart": {
           "title": "クイックスタート",
           "steps": [
             {
-              "number": "01",
               "title": "ライブプールを探索",
               "description": "アクティブなオラクルプールと価格フィードを見る"
             },
             {
-              "number": "02",
               "title": "ドキュメントを読む",
               "description": "オラクルデータの統合方法を学ぶ"
             },
             {
-              "number": "03",
               "title": "ネットワークに参加",
               "description": "オラクルオペレーターとつながる"
             }
@@ -631,33 +256,26 @@
         "features": [
           {
             "title": "信頼性の高い価格フィード",
-            "description": "コンセンサスベースのデータ集約により、正確で操作耐性のある価格を確保",
-            "icon": "TrendingUp"
+            "description": "コンセンサスベースのデータ集約により、正確で操作耐性のある価格を確保"
           },
           {
             "title": "ユニバーサル互換性",
-            "description": "任意のスマートコントラクトが特別な統合なしにオラクルデータにアクセス可能",
-            "icon": "Globe"
+            "description": "任意のスマートコントラクトが特別な統合なしにオラクルデータにアクセス可能"
           },
           {
-            "title": "完全分散化",
-            "description": "データパイプラインに中央権限や単一障害点なし",
-            "icon": "Users"
+            "description": "データパイプラインに中央権限や単一障害点なし"
           },
           {
             "title": "経済的セキュリティ",
-            "description": "ステークベースのインセンティブが誠実なデータ提供を確保",
-            "icon": "Shield"
+            "description": "ステークベースのインセンティブが誠実なデータ提供を確保"
           },
           {
             "title": "コンセンサスメカニズム",
-            "description": "堅牢なデータ品質のための外れ値検出と平均化",
-            "icon": "CheckCircle"
+            "description": "堅牢なデータ品質のための外れ値検出と平均化"
           },
           {
             "title": "低レイテンシ更新",
-            "description": "頻繁な更新によりDeFiアプリケーションのデータ鮮度を確保",
-            "icon": "Activity"
+            "description": "頻繁な更新によりDeFiアプリケーションのデータ鮮度を確保"
           }
         ],
         "technicalSection": {
@@ -696,38 +314,24 @@
             "providers": "プロバイダー",
             "updateFreq": "更新頻度",
             "deviation": "偏差"
-          },
-          "statusLive": "稼働中",
-          "statusTesting": "テスト中"
+          }
         },
         "oraclePools": [
           {
             "name": "ERG/USD",
-            "status": "稼働中",
-            "providers": 14,
-            "updateFreq": "5分",
-            "deviation": "0.5%"
+            "updateFreq": "5分"
           },
           {
             "name": "ADA/USD",
-            "status": "稼働中",
-            "providers": 12,
-            "updateFreq": "5分",
-            "deviation": "0.5%"
+            "updateFreq": "5分"
           },
           {
             "name": "BTC/USD",
-            "status": "稼働中",
-            "providers": 10,
-            "updateFreq": "10分",
-            "deviation": "1%"
+            "updateFreq": "10分"
           },
           {
             "name": "Gold/USD",
-            "status": "テスト中",
-            "providers": 8,
-            "updateFreq": "30分",
-            "deviation": "0.25%"
+            "updateFreq": "30分"
           }
         ],
         "implementation": {
@@ -759,18 +363,15 @@
         "useCases": [
           {
             "title": "SigmaUSDステーブルコイン",
-            "description": "担保計算のためにERG/USD価格フィードを使用するアルゴリズムステーブルコイン",
-            "icon": "DollarSign"
+            "description": "担保計算のためにERG/USD価格フィードを使用するアルゴリズムステーブルコイン"
           },
           {
             "title": "Historical DEX designs",
-            "description": "指値注文と清算に価格フィードを使用する分散型取引所",
-            "icon": "BarChart3"
+            "description": "指値注文と清算に価格フィードを使用する分散型取引所"
           },
           {
             "title": "貸付プロトコル",
-            "description": "清算しきい値のオラクル価格を使用した担保付き貸付",
-            "icon": "Shield"
+            "description": "清算しきい値のオラクル価格を使用した担保付き貸付"
           }
         ],
         "faqSection": {
@@ -805,174 +406,27 @@
         }
       },
       "adaptiveEmission": {
-        "title": "適応型エミッション",
-        "subtitle": "経済パラメータのコンセンサス主導の調整",
-        "description": "コミュニティの意見とマイナー投票により、ハードフォークなしに柔軟な経済政策が可能になります。",
-        "details": {
-          "parameterTuning": {
-            "title": "パラメータチューニング",
-            "description": "コミュニティがエミッションパラメータを調整可能"
-          },
-          "economicFlexibility": {
-            "title": "経済的柔軟性",
-            "description": "変化する経済状況への対応"
-          },
-          "communityInput": {
-            "title": "コミュニティの意見",
-            "description": "金融政策の民主的なガバナンス"
-          }
-        },
-        "lastUpdated": "最終更新",
-        "keyMetrics": {
-          "title": "主要指標",
-          "currentStatus": {
-            "name": "現在のステータス",
-            "value": "アクティブ",
-            "description": "コミュニティガバナンス有効"
-          }
-        },
-        "features": {
-          "title": "主要機能",
-          "subtitle": "コミュニティコンセンサスとマイナー投票による柔軟な経済政策",
-          "parameterTuning": {
-            "title": "パラメータチューニング",
-            "description": "ネットワーク状況に基づいて経済変数を調整可能"
-          }
-        },
-        "buttons": {
-          "viewProposal": "EIP-27提案を見る",
-          "joinDiscussion": "議論に参加"
-        },
         "faq": {
           "0": {
             "question": "適応型エミッションはどのように機能しますか？",
             "answer": "適応型エミッションにより、ネットワークはマイナー投票を通じて経済パラメータを調整できます。提案が1024エポックにわたって90%のマイナーサポートに達すると、ネットワークの安定性を維持するために変更が段階的に実施されます。"
           }
-        },
-        "cta": {
-          "title": "ガバナンスに参加する準備はできていますか？",
-          "subtitle": "コミュニティに参加し、適応型ガバナンスを通じてErgoの経済的未来を形作ってください。",
-          "buttons": {
-            "joinDiscussion": "コミュニティに参加",
-            "readMore": "ガバナンスを学ぶ"
-          }
-        }
-      },
-      "sigmaProtocols": {
-        "title": "シグマプロトコル",
-        "description": "組み込みのゼロ知識証明により、サードパーティのソリューションや複雑な設定なしにプライバシー保護トランザクションと高度な暗号機能を実現。",
-        "details": {
-          "optionalPrivacy": {
-            "title": "オプションのプライバシー",
-            "description": "必要に応じて透明または機密トランザクションを選択。"
-          },
-          "advancedSecurity": {
-            "title": "高度なセキュリティ",
-            "description": "マルチシグネチャウォレット、閾値署名、安全な投票システム。"
-          },
-          "developerFriendly": {
-            "title": "開発者フレンドリー",
-            "description": "任意のアプリケーションにプライバシー機能を追加するためのシンプルなAPI。"
-          }
-        }
-      },
-      "subblocks": {
-        "title": "サブブロック（開発中）",
-        "description": "分散化やセキュリティを犠牲にすることなく、サブ秒のトランザクション確認を提供する革命的なレイヤー1スケーリングソリューション。",
-        "details": {
-          "subSecondConfirmations": {
-            "title": "サブ秒確認",
-            "description": "ユーザーエクスペリエンス向上のためのほぼ瞬時のトランザクション確定性。"
-          },
-          "layer1Security": {
-            "title": "レイヤー1セキュリティ",
-            "description": "信頼された仲介者なしの完全なブロックチェーンセキュリティ。"
-          },
-          "seamlessIntegration": {
-            "title": "シームレスな統合",
-            "description": "既存のインフラで動作 - ブリッジやサイドチェーンは不要。"
-          }
         }
       },
       "nativeTokens": {
         "title": "ネイティブトークン & NFT",
-        "subtitle": "ファーストクラスのアセット",
-        "description": "プロトコルレベルでトークンとNFTを直接作成・取引",
-        "details": {
-          "oneClickCreation": {
-            "title": "ワンクリック作成",
-            "description": "1回のトランザクションでトークンを発行"
-          },
-          "defiReady": {
-            "title": "DeFi対応",
-            "description": "すべてのDeFiプロトコルとのネイティブ互換性"
-          },
-          "trueNativeAssets": {
-            "title": "真のネイティブアセット",
-            "description": "コントラクトベースではなく、プロトコルレベルのセキュリティ"
-          }
-        },
-        "lastUpdated": "最終更新",
-        "buttons": {
-          "exploreNftEcosystem": "NFTエコシステムを探索",
-          "tokenApiDocs": "トークンAPIドキュメント"
-        },
-        "navigation": {
-          "keyFeatures": "主要機能",
-          "assetTypes": "アセットタイプ",
-          "useCases": "ユースケース",
-          "faq": "よくある質問"
-        },
         "keyMetrics": {
           "tokenCreation": {
             "name": "トークン作成",
-            "value": "1 TX",
             "description": "単一トランザクション作成"
           },
           "creationCost": {
             "name": "作成コスト",
-            "value": "~$0.01",
-            "description": "ERGの最小手数料"
+            "description": "通常のネットワーク手数料"
           },
-          "protocolSecurity": {
-            "name": "プロトコルセキュリティ",
-            "value": "100%",
-            "description": "ファーストクラスのアセット"
-          },
-          "tokenTypes": {
-            "name": "トークンタイプ",
-            "value": "∞",
-            "description": "無限の可能性"
-          }
-        },
-        "whyNativeAssets": {
-          "title": "なぜネイティブアセットなのか？",
-          "subtitle": "複雑なスマートコントラクトを必要とする他のブロックチェーンとは異なり、Ergoはカスタムトークンをファーストクラスの市民として扱います"
-        },
-        "features": {
-          "oneClick": {
-            "title": "ワンクリック作成",
-            "description": "スマートコントラクトなしで1回のトランザクションでトークン、ステーブルコイン、またはNFTを発行"
-          },
-          "trueNative": {
-            "title": "真のネイティブアセット",
-            "description": "コントラクトベースではなく、プロトコルレベルのセキュリティ保証を持つファーストクラスのトークン"
-          },
-          "defiReady": {
-            "title": "DeFi対応",
-            "description": "すべてのErgoアプリケーションとプロトコルとのネイティブ統合"
-          },
-          "costEffective": {
-            "title": "コスト効率",
-            "description": "トークンの作成と転送の最小手数料 - シンプルで安全なネイティブアセット"
-          },
-          "richMetadata": {
-            "title": "リッチなメタデータ",
-            "description": "画像、説明、カスタムプロパティを含む複雑なメタデータのサポート"
-          },
-          "universalCompatibility": {
-            "title": "ユニバーサル互換性",
-            "description": "任意のスマートコントラクトが特別な統合なしにオラクルデータにアクセス可能"
+          "standard": {
+            "name": "トークン標準",
+            "description": "名前、説明、小数点以下の桁数"
           }
         },
         "assetTypes": {
@@ -1051,24 +505,7 @@
           }
         },
         "useCases": {
-          "title": "ユースケース",
-          "subtitle": "ネイティブトークンの実世界のアプリケーション",
-          "defiTokens": {
-            "title": "DeFiトークン",
-            "description": "DeFiプロトコルのガバナンストークン、ユーティリティトークン、報酬トークンを作成"
-          },
-          "nftCollections": {
-            "title": "NFTコレクション",
-            "description": "ユニークなデジタルアート、コレクティブル、ゲーミングアセットを構築"
-          },
-          "stablecoins": {
-            "title": "ステーブルコイン",
-            "description": "オラクル統合でアルゴリズムまたは担保付きステーブルコインを発行"
-          },
-          "gamingAssets": {
-            "title": "ゲーミングアセット",
-            "description": "ゲーム内通貨、アイテム、キャラクタートークンを作成"
-          }
+          "title": "ユースケース"
         },
         "faq": {
           "0": {
@@ -1090,119 +527,23 @@
           "4": {
             "question": "ネイティブトークンを使用してステーブルコインを作成するにはどうすればよいですか？",
             "answer": "ネイティブトークンとオラクルデータフィードを組み合わせることでステーブルコインを作成できます。AgeUSDステーブルコインはこのアプローチの例で、オラクルプールを使用して価格安定性を維持しています。"
-          },
-          "title": "よくある質問",
-          "subtitle": "ネイティブトークンとその実装に関する一般的な質問"
-        },
-        "cta": {
-          "title": "ネイティブアセットの作成を始める",
-          "subtitle": "ErgoのネイティブアセットレイヤーですでにトークンとNFTを発行した数千人のクリエーターに参加してください"
-        }
-      },
-      "velvetForks": {
-        "title": "ベルベットフォーク",
-        "description": "オプションの後方互換拡張（ベルベット）。新機能はアップグレードされていないノードと共存できます；セキュリティは特定の提案によって異なります。",
-        "details": {
-          "backwardCompatible": {
-            "title": "後方互換性",
-            "description": "強制的なアップグレードなし、チェーン戦争なし。"
-          },
-          "futureProof": {
-            "title": "将来性",
-            "description": "自分のペースでイノベーションを採用。"
-          },
-          "gradualAdoption": {
-            "title": "段階的採用",
-            "description": "革命的ではなく、進化的な変化。"
           }
         }
       }
-    },
-    "innovations": {
-      "title": "主要なイノベーション",
-      "items": {
-        "utxo": {
-          "title": "拡張UTXO",
-          "description": "Bitcoinのセキュリティとイーサリアムの表現力を組み合わせる"
-        },
-        "sigma": {
-          "title": "シグマプロトコル",
-          "description": "プライバシーと認証のための組み込みゼロ知識証明"
-        },
-        "contracts": {
-          "title": "マルチステージコントラクト",
-          "description": "事前定義されたステージを経て進化する複雑なスマートコントラクト"
-        },
-        "emission": {
-          "title": "適応型エミッション",
-          "description": "長期的な安定性のために設計されたスムーズなエミッションカーブ"
-        }
-      }
-    },
-    "comparison": {
-      "title": "Ergoの比較",
-      "description": "Ergoの技術が他のプラットフォームと比べてどうかを見る",
-      "features": {
-        "model": "コンセンサスモデル",
-        "contracts": "スマートコントラクト",
-        "privacy": "プライバシー機能",
-        "scalability": "スケーラビリティ",
-        "sustainability": "持続可能性"
-      }
-    },
-    "roadmap": {
-      "title": "テクノロジーロードマップ",
-      "description": "進行中の開発と将来の改善",
-      "phases": {
-        "current": "現在の焦点",
-        "next": "次のフェーズ",
-        "future": "将来のビジョン"
-      }
-    },
-    "cta": {
-      "title": "構築する準備はできていますか？",
-      "description": "最も先進的なブロックチェーンプラットフォームで開発を始める",
-      "documentation": "ドキュメントを見る",
-      "github": "GitHubを探索"
     },
     "nativeTokens": {
       "title": "ネイティブトークンとNFT",
       "subtitle": "プロトコルレベルで直接トークンとNFTを作成・取引",
       "description": "スマートコントラクト不要 — シンプルで安全、コスト効率の高いネイティブアセット。1回のトランザクションでトークン、ステーブルコイン、NFTを発行でき、プロトコルレベルのセキュリティが保証されます。",
-      "lastUpdated": "最終更新",
       "seo": {
-        "title": "ErgoのネイティブトークンとNFT | ファーストクラスのデジタルアセット",
-        "description": "ErgoのプロトコルレベルでトークンとNFTを直接作成。スマートコントラクト不要 — シンプルで安全、コスト効率の高いネイティブアセットとプロトコルレベルのセキュリティ。",
-        "keywords": "ネイティブトークン, NFT, Ergoブロックチェーン, トークン作成, デジタルアセット, プロトコルレベルトークン, コスト効率トークン, セキュアトークン"
+        "title": "ErgoのネイティブトークンとNFT | ファーストクラスのデジタルアセット"
       },
       "buttons": {
         "exploreNFTs": "NFTエコシステムを探索",
-        "tokenAPI": "トークンAPIドキュメント",
-        "readDocumentation": "ドキュメントを読む",
-        "learnAgeUSD": "AgeUSDについて学ぶ"
+        "tokenAPI": "トークンAPIドキュメント"
       },
       "keyMetrics": {
-        "title": "主要指標",
-        "tokenCreation": {
-          "name": "トークン作成",
-          "value": "1 TX",
-          "description": "1回のトランザクションで作成"
-        },
-        "creationCost": {
-          "name": "作成コスト",
-          "value": "~$0.01",
-          "description": "ERGの最小手数料"
-        },
-        "protocolSecurity": {
-          "name": "プロトコルセキュリティ",
-          "value": "100%",
-          "description": "ファーストクラスのアセット"
-        },
-        "tokenTypes": {
-          "name": "トークン種類",
-          "value": "∞",
-          "description": "無限の可能性"
-        }
+        "title": "主要指標"
       },
       "features": {
         "title": "なぜネイティブアセットなのか？",
@@ -1221,7 +562,7 @@
         },
         "costEffective": {
           "title": "コスト効率",
-          "description": "トークン作成と転送の最小手数料 — シンプルで安全なネイティブアセット"
+          "description": "トークンの作成と送付の手数料は最小限。シンプルで安全なネイティブ資産です"
         },
         "richMetadata": {
           "title": "リッチメタデータ",
@@ -1229,81 +570,33 @@
         },
         "universalCompatibility": {
           "title": "ユニバーサル互換性",
-          "description": "あらゆるスマートコントラクトが特別な統合なしにオラクルデータにアクセス可能"
+          "description": "ウォレット、エクスプローラー、コントラクトがすべてのトークンを同じように扱う"
         }
       },
       "assetTypes": {
         "title": "アセット種類",
-        "subtitle": "ネイティブプロトコルサポートであらゆる種類のデジタルアセットを作成",
-        "tabs": {
-          "tokens": "代替可能トークン",
-          "nfts": "NFT",
-          "hybrid": "ハイブリッドアセット"
-        },
         "fungibleTokens": {
           "standard": {
-            "title": "標準トークン",
-            "description": "カスタマイズ可能なプロパティで任意の種類の代替可能トークンを作成:",
-            "features": [
-              "固定または可変供給量",
-              "小数精度の制御",
-              "メタデータと説明",
-              "バーンとミント機能"
-            ]
+            "title": "標準トークン"
           },
           "stablecoins": {
-            "title": "ステーブルコイン",
-            "description": "アルゴリズム型またはコラテラル型ステーブルコインを構築:",
-            "features": [
-              "オラクル価格フィード統合",
-              "担保管理",
-              "償還メカニズム",
-              "ガバナンストークン"
-            ]
+            "title": "ステーブルコイン"
           }
         },
         "nfts": {
           "artCollectibles": {
-            "title": "アートとコレクティブル",
-            "description": "リッチメタデータで唯一のデジタルアセットを作成:",
-            "features": [
-              "IPFS画像ストレージ",
-              "ロイヤリティメカニズム",
-              "コレクションサポート",
-              "カスタム属性"
-            ]
+            "title": "アートとコレクティブル"
           },
           "gamingAssets": {
-            "title": "ゲームアセット",
-            "description": "ゲームトークンとコレクティブルを構築:",
-            "features": [
-              "キャラクタートークン",
-              "ゲーム内アイテム",
-              "レアリティシステム",
-              "クロスゲーム互換性"
-            ]
+            "title": "ゲームアセット"
           }
         },
         "hybrid": {
           "semiFungible": {
-            "title": "半代替可能トークン",
-            "description": "代替可能と非代替可能の両方のプロパティを持つトークンを作成:",
-            "features": [
-              "バッチNFT",
-              "部分所有権",
-              "動的メタデータ",
-              "条件付き転送"
-            ]
+            "title": "半代替可能トークン"
           },
           "programmable": {
-            "title": "プログラマブルアセット",
-            "description": "ネイティブトークンとスマートコントラクトを組み合わせる:",
-            "features": [
-              "条件付きロジック",
-              "時間ベースの機能",
-              "マルチシグサポート",
-              "オラクル統合"
-            ]
+            "title": "プログラマブルアセット"
           }
         }
       },
@@ -1330,35 +623,18 @@
       "codeExample": {
         "title": "シンプルなトークン作成",
         "subtitle": "数行のコードでトークンを作成",
-        "description": "スマートコントラクトのデプロイ不要、複雑なセットアップ不要 — シンプルなネイティブトークン作成のみ。",
-        "code": "// Token creation parameters\nval tokenName = \"MyToken\"\nval tokenDescription = \"My awesome token on Ergo\"\nval tokenDecimals = 2\nval tokenAmount = 1000000L\n\n// Create token in a single transaction\nval token = Minting.issueToken(\n  ergoClient = client,\n  tokenName = tokenName,\n  tokenDescription = tokenDescription,\n  tokenAmount = tokenAmount,\n  tokenDecimals = tokenDecimals,\n  mintingAddress = address,\n  txFee = Parameters.MinFee\n)\n\n// Token is now live on the blockchain!\nprintln(s\"Token ID: ${token.getId}\")\nprintln(s\"Token created in TX: ${token.creationTx}\")"
+        "description": "スマートコントラクトのデプロイ不要、複雑なセットアップ不要 — シンプルなネイティブトークン作成のみ。"
       },
       "ecosystem": {
         "title": "トークンエコシステム",
-        "subtitle": "ネイティブトークン向けのツールとプラットフォームが充実したエコシステム",
         "marketplaces": {
-          "title": "マーケットプレイス",
-          "items": [
-            "SkyHarbor - NFTマーケットプレイス",
-            "Spectrum - トークンDEX",
-            "ErgoAuctionHouse - オークションプラットフォーム"
-          ]
+          "title": "マーケットプレイス"
         },
         "creationTools": {
-          "title": "作成ツール",
-          "items": [
-            "ErgoMixer - プライバシートークン",
-            "Ergo Token Minter - シンプルUI",
-            "Blitz TCG - ゲームトークン"
-          ]
+          "title": "作成ツール"
         },
         "infrastructure": {
-          "title": "インフラストラクチャ",
-          "items": [
-            "Token API - RESTエンドポイント",
-            "エクスプローラー - トークントラッキング",
-            "ウォレット - ネイティブサポート"
-          ]
+          "title": "インフラストラクチャ"
         }
       },
       "faq": {
@@ -1371,7 +647,7 @@
           },
           {
             "question": "ネイティブトークンの作成コストはいくらですか？",
-            "answer": "ネイティブトークンの作成にはERG手数料として約0.01ドルかかります。これは他のブロックチェーンでスマートコントラクトをデプロイするよりも大幅に安く、コストは標準的なトランザクション手数料のみです。"
+            "answer": "かかるのはネットワーク手数料だけで、通常は0.0011 ERGです。新しいトークンを入れるボックスには最低0.001 ERGが必要ですが、これは引き続きあなたのものです。コントラクトのデプロイは不要です。"
           },
           {
             "question": "リッチメタデータ付きのNFTを作成できますか？",
@@ -1383,33 +659,23 @@
           },
           {
             "question": "ネイティブトークンを使用してステーブルコインを作成するにはどうすればよいですか？",
-            "answer": "ネイティブトークンとオラクルデータフィードを組み合わせることでステーブルコインを作成できます。AgeUSDステーブルコインはこのアプローチの例であり、オラクルプールを使用して価格安定性を維持しています。"
+            "answer": "ネイティブトークンとオラクルのデータを組み合わせると、ステーブルコインを作成できます。AgeUSDプロトコルに基づくSigmaUSDがその例で、価格はオラクルプールから取得し、準備金にはERGを使います。"
           }
         ]
       },
       "cta": {
-        "title": "ネイティブアセットの作成を始めましょう",
-        "subtitle": "ErgoのネイティブアセットレイヤーですでにトークンとNFTを発行した何千人ものクリエイターに参加しましょう"
+        "title": "ネイティブアセットの作成を始めましょう"
       }
     },
     "storageRent": {
       "title": "ストレージレント",
-      "subtitle": "ストレージレントとは何ですか？",
       "description": "Ergoのストレージレントシステムは、ブロックチェーンの肥大化を防ぎ、データストレージの予測可能なコストを生み出すことで、長期的なネットワークの健全性を確保します。",
       "seo": {
-        "title": "Ergoのストレージレント",
-        "description": "数十年にわたる持続可能性のための予測可能なオンチェーン状態予算管理。",
-        "keywords": "ストレージレント, Ergoブロックチェーン, ブロックチェーン持続可能性, UTXOクリーンアップ, ネットワーク健全性, 予測可能なコスト"
+        "title": "Ergoのストレージレント"
       },
       "buttons": {
         "learnMore": "詳しく学ぶ",
         "viewDetails": "詳細を見る"
-      },
-      "navigation": {
-        "what": "概要",
-        "how": "仕組み",
-        "costs": "コスト",
-        "faq": "FAQ"
       },
       "corePrinciples": {
         "title": "基本原則",
@@ -1428,25 +694,20 @@
       },
       "problemSection": {
         "title": "課題",
-        "description": "従来のブロックチェーンは、長期的な存続可能性を脅かす重大な持続可能性の課題に直面しています",
-        "exampleMetric": "サンプル指標",
-        "disclaimer": "説明用の数値です。現在のパラメータはドキュメントをご覧ください。"
+        "description": "従来のブロックチェーンは、長期的な存続可能性を脅かす重大な持続可能性の課題に直面しています"
       },
       "problems": {
         "bloat": {
           "title": "ブロックチェーンの肥大化",
-          "description": "従来のブロックチェーンは時間とともに未使用のデータを蓄積し、非効率化とコスト増大につながります。",
-          "stats": "2TB以上の無駄なスペース"
+          "description": "従来のブロックチェーンは時間とともに未使用のデータを蓄積し、非効率化とコスト増大につながります。"
         },
         "forgottenWallets": {
           "title": "忘れられたウォレット",
-          "description": "秘密鍵の紛失により資金が永久にロックされ、有効なマネーサプライが減少します。",
-          "stats": "400万枚以上の紛失コイン"
+          "description": "秘密鍵の紛失により資金が永久にロックされ、有効なマネーサプライが減少します。"
         },
         "networkStagnation": {
           "title": "ネットワークの停滞",
-          "description": "蓄積されたダストと非アクティブなデータがネットワークを遅くし、ストレージ要件を増加させます。",
-          "stats": "同期速度50%低下"
+          "description": "蓄積されたダストと非アクティブなデータがネットワークを遅くし、ストレージ要件を増加させます。"
         }
       },
       "estimator": {
@@ -1558,53 +819,38 @@
         }
       },
       "cta": {
-        "title": "未来は持続可能",
-        "description": "ストレージレントはErgoを効率的で公正に保ち、これからの数十年に備えます。肥大化なし、デッドコインなし、陳腐化したデータなし — ただ健全で持続可能なブロックチェーン経済。",
-        "buttons": {
-          "startBuilding": "Ergoで構築を始める",
-          "technicalDocs": "技術ドキュメント"
-        }
+        "title": "未来は持続可能"
       },
       "howTo": {
         "title": "ストレージレントを回避する方法",
-        "description": "Ergoでのレント発生を最小化するためのアクション。",
         "steps": {
           "moveFunds": {
-            "title": "定期的に資金を移動する",
-            "description": "支出のたびに4年タイマーがリセットされます。"
+            "title": "定期的に資金を移動する"
           },
           "consolidateDust": {
-            "title": "ダストを統合する",
-            "description": "小さなUTXOをより大きなボックスにマージする。"
+            "title": "ダストを統合する"
           },
           "planTopUps": {
-            "title": "アプリで補充を計画する",
-            "description": "コントラクトボックスのメンテナンス/補充パスを追加する。"
+            "title": "アプリで補充を計画する"
           }
         }
       }
     },
     "eutxo": {
       "title": "eUTXOモデル",
-      "subtitle": "並列スマートコントラクトと合成可能なDeFiのための次世代未使用トランザクション出力モデル",
       "whatIs": {
-        "title": "eUTXOとは何ですか？",
-        "description1": "拡張未使用トランザクション出力（eUTXO）モデルは、BitcoinのUTXOモデルの進化形であり、元のデザインのセキュリティとシンプルさを維持しながらスマートコントラクト機能を強化したものです。",
-        "description2": "アカウントベースのモデル（Ethereumなど）とは異なり、eUTXOはトランザクションの並列処理を可能にし、プロトコルレベルで二重支出を排除し、より予測可能な手数料構造を提供します。"
+        "title": "eUTXOとは何ですか？"
       },
       "keyBenefits": {
         "title": "主な利点",
         "parallelProcessing": {
-          "title": "並列処理",
-          "description": "複数のトランザクションを同時に処理可能"
+          "title": "並列処理"
         },
         "enhancedSecurity": {
-          "title": "強化されたセキュリティ",
-          "description": "グローバル状態がなく、攻撃ベクターが少ない"
+          "title": "強化されたセキュリティ"
         },
         "smartContractSupport": {
-          "title": "スマートコントラクトサポート",
-          "description": "予測可能な実行による完全なプログラマビリティ"
+          "title": "スマートコントラクトサポート"
         }
       },
       "faq": {
@@ -1627,40 +873,16 @@
         "title": "よくある質問"
       },
       "learnMore": {
-        "title": "eUTXOについて詳しく学ぶ",
-        "readDocumentation": "ドキュメントを読む",
-        "viewOnGitHub": "GitHubで見る"
+        "title": "eUTXOについて詳しく学ぶ"
       },
-      "multiple_transactions_can_be_processed": "複数のトランザクションを同時に処理可能",
-      "no_global_state_means_fewer_attack_vectors": "グローバル状態がなく、攻撃ベクターが少ない",
-      "smart_contract_support": "スマートコントラクトサポート",
-      "full_programmability_with_predictable_execution": "予測可能な実行による完全なプログラマビリティ",
-      "how_eutxo_works": "eUTXOの仕組み",
-      "value_amount_of_erg": "価値（ERGの量）",
-      "guard_script_spending_conditions": "ガードスクリプト（支出条件）",
-      "additional_data_for_smart_contracts": "追加データ（スマートコントラクト用）",
-      "custom_tokens_and_nfts": "カスタムトークンとNFT",
-      "next_generation_unspent_transaction_output": "並列スマートコントラクトと合成可能なDeFiのための次世代未使用トランザクション出力モデル",
-      "what_is_eutxo": "eUTXOとは何ですか？",
-      "the_extended_unspent_transaction_output": "拡張未使用トランザクション出力（eUTXO）モデルは、BitcoinのUTXOモデルの進化形であり、元のデザインのセキュリティとシンプルさを維持しながらスマートコントラクト機能を強化したものです。",
-      "unlike_account_based_models_like": "アカウントベースのモデル（Ethereumなど）とは異なり、eUTXOはトランザクションの並列処理を可能にし、プロトコルレベルで二重支出を排除し、より予測可能な手数料構造を提供します。",
-      "in_the_eutxo_model_each": "eUTXOモデルでは、各トランザクション出力に次のものを含めることができます:",
-      "this_structure_allows_for_complex": "この構造により、UTXOモデルのセキュリティと予測可能性を維持しながら複雑なスマートコントラクトが可能になります。各出力は自己完結的であり、独立して処理できるため、真の並列実行が可能です。",
-      "frequently_asked_questions": "よくある質問",
-      "learn_more_about_eutxo": "eUTXOについて詳しく学ぶ",
-      "view_on_github": "GitHubで見る",
-      "description": "拡張UTXOモデルは、ビットコインのセキュリティとスマートコントラクトのプログラマビリティを組み合わせます。並列実行、決定論的コスト、リエントランシー攻撃なし。"
+      "description": "拡張 UTXO モデルは、Bitcoin の安全性とスマートコントラクトのプログラマビリティを組み合わせます。並列実行、決定論的なコスト、構造上起きないプロトコルレベルのリエントランシー（アプリのバグは起こり得ます）。"
     },
     "nipopows": {
       "title": "NIPoPoWs",
       "fullTitle": "NIPoPoWs — 非インタラクティブなProof-of-Workの証明",
-      "subtitle": "非インタラクティブなProof-of-Workの証明",
       "description": "信頼最小化検証のための簡潔なチェーンワーク証明",
-      "heroDescription": "フルシンクの代わりにコンパクトな証明を使って、モバイル、ブラウザ、または他のチェーンからErgoを検証できます。",
       "seo": {
-        "title": "NIPoPoWs - 非インタラクティブなProof-of-Workの証明 | Ergo",
-        "description": "ErgoのNIPoPoWsについて学ぶ — フルブロックチェーン同期なしにライトクライアント、クロスチェーンブリッジ、モバイル検証を可能にするコンパクトな暗号証明。",
-        "keywords": "NIPoPoWs, 非インタラクティブ証明, Proof-of-Work, ライトクライアント, クロスチェーン, モバイル検証, 簡潔な証明, Ergoブロックチェーン"
+        "title": "NIPoPoWs - 非インタラクティブなProof-of-Workの証明"
       },
       "buttons": {
         "learnMore": "詳しく学ぶ",
@@ -1670,17 +892,14 @@
         "title": "クイックスタート",
         "steps": [
           {
-            "step": 1,
             "title": "イベント発生",
             "description": "ErgoでトランザクションまたはブロックがあらわれまL た。"
           },
           {
-            "step": 2,
             "title": "証明の生成",
             "description": "サンプリングされたヘッダーから簡潔な証明が構築されます。"
           },
           {
-            "step": 3,
             "title": "検証",
             "description": "誰でも素早くトラストレスに証明を検証できます。"
           }
@@ -1688,8 +907,6 @@
       },
       "whatSection": {
         "title": "NIPoPoWsとは何ですか？",
-        "description": "NIPoPoWsはブロックチェーン全体をダウンロードせずにブロックチェーンイベントを検証できる暗号証明です — モバイルとクロスチェーンの使用に最適です。",
-        "proofSize": "証明サイズと検証は、ヘッダーからのスーパーブロックのサンプリングを介してチェーン長に対して対数的に増大します。",
         "comparison": "古典的なSPVと比較して、NIPoPoWsは完全な状態なしに蓄積されたワークによって競合するチェーンを比較するための正式な保証を提供します。",
         "notes": [
           "短いリオーグのためにファイナリティウィンドウを観察する必要がある",
@@ -1764,7 +981,6 @@
         },
         {
           "aspect": "ファイナリティ処理",
-          "traditional": "実装固有",
           "nipopows": "ウィンドウを観察。新しい証明が取って代わることができる"
         },
         {
@@ -1815,20 +1031,16 @@
       ],
       "features": [
         {
-          "title": "相互運用性",
-          "description": "SPV/NIPoPoWスタイルのプロトコルと信頼最小化クロスチェーン相互作用を実現します。"
+          "title": "相互運用性"
         },
         {
-          "title": "ライトクライアント",
-          "description": "フルブロックチェーンをダウンロードせずにモバイルまたはWebで安全な検証。"
+          "title": "ライトクライアント"
         },
         {
-          "title": "高速検証",
-          "description": "フルシンクの代わりにコンパクトな証明を使って秒単位でチェーンワークを検証。"
+          "title": "高速検証"
         },
         {
-          "title": "トラストレス",
-          "description": "信頼できるリレーやバリデーターなし。検証はPoWの前提に従います。"
+          "title": "トラストレス"
         }
       ],
       "useCases": [
@@ -1866,35 +1078,26 @@
     },
     "subblocks": {
       "title": "サブブロック",
-      "subtitle": "1秒未満のトランザクション確認を提供する革新的なレイヤー1スケーリングソリューション",
-      "description": "サブブロックは分散化やセキュリティを犠牲にすることなく、ほぼ瞬時のトランザクション最終性を実現します。従来の決済システムに匹敵するブロックチェーンスピードを体験してください。",
-      "lastUpdated": "最終更新",
+      "subtitle": "暫定的な取引応答を速めるレイヤー1スケーリング",
+      "description": "サブブロックは Matrix devnet でテスト中です。分散性や安全性を犠牲にせず、取引がブロックに取り込まれたことをほぼ即座に知らせることを目指しています。最終決済は引き続き順序付けブロックが担います。",
       "seo": {
-        "title": "サブブロック技術 | Ergoでの1秒未満の確認",
-        "description": "Ergoのサブブロックについて学ぶ — フルブロックチェーンセキュリティを維持しながら1秒未満のトランザクション確認を提供する革新的なレイヤー1スケーリング。",
-        "keywords": "サブブロック, レイヤー1スケーリング, 1秒未満の確認, Ergoブロックチェーン, 高速トランザクション, 並列処理"
+        "title": "サブブロック技術 | Ergoでの1秒未満の確認"
       },
       "buttons": {
         "learnMore": "詳しく学ぶ",
         "technicalDetails": "技術的詳細"
       },
-      "navigation": {
-        "keyFeatures": "主な機能",
-        "technicalDetails": "技術的詳細",
-        "useCases": "ユースケース",
-        "faq": "FAQ"
-      },
       "keyMetrics": {
         "title": "主要指標",
         "confirmationTime": {
-          "name": "確認時間",
-          "value": "< 1秒",
-          "description": "1秒未満のトランザクション最終性"
+          "name": "応答時間",
+          "value": "約1〜2秒",
+          "description": "暫定応答の目標値"
         },
         "throughputIncrease": {
           "name": "スループット向上",
-          "value": "10倍",
-          "description": "メインチェーンと比較"
+          "value": "Devnet",
+          "description": "Matrix の実装はまだテスト段階です"
         },
         "securityModel": {
           "name": "セキュリティモデル",
@@ -1909,12 +1112,12 @@
       },
       "featuresSection": {
         "title": "主な機能",
-        "description": "サブブロックは両世界の最良を組み合わせます: レイヤー1のセキュリティと現代的な決済システムのスピード"
+        "description": "サブブロックは、レイヤー1の安全性と、ウォレットや dApp への素早い応答の両立を目指しています"
       },
       "features": [
         {
-          "title": "1秒未満の確認",
-          "description": "分散化を犠牲にせずにユーザー体験を向上させるほぼ瞬時のトランザクション最終性"
+          "title": "素早い暫定フィードバック",
+          "description": "取引の取り込みをほぼ即座に通知し、分散性を犠牲にせず使い勝手を高めます"
         },
         {
           "title": "レイヤー1セキュリティ",
@@ -1926,7 +1129,7 @@
         },
         {
           "title": "並列処理",
-          "description": "複数のサブブロックを並列で検証してスループットを向上"
+          "description": "入力ブロックの連なりにより、体感の遅延を減らし、取引の伝播を改善できます"
         },
         {
           "title": "適応型難易度",
@@ -1952,7 +1155,7 @@
         },
         {
           "title": "トランザクション順序",
-          "content": "ErgoのeUTXOモデルは、アカウントベースのチェーンで一般的なフロントランニングやサンドイッチ型パターンを減らし、実行をより予測しやすくします。ただし、アプリケーション設計、mempoolポリシー、オフチェーンの注文フローは引き続き重要です。"
+          "content": "サブブロック内のトランザクションは、タイムスタンプとトランザクションIDの組み合わせで決定論的に並べられ、裁量による順序付けやフロントランニングの余地が減ります。公平性は、最終的な実装、メモリプールの方針、dAppの設計にも左右されます。"
         },
         {
           "title": "状態管理",
@@ -1961,20 +1164,20 @@
       ],
       "useCasesSection": {
         "title": "ユースケース",
-        "description": "1秒未満のトランザクション確認から恩恵を受けるアプリケーション"
+        "description": "素早い暫定応答が役立つアプリケーション"
       },
       "useCases": [
         {
           "title": "DeFiアプリケーション",
-          "description": "1秒未満の最終性で高頻度取引とインスタントスワップを実現"
+          "description": "最終決済は順序付けブロックに任せつつ、応答を速めてスワップを快適に"
         },
         {
           "title": "決済システム",
-          "description": "即時確認によるPOS決済"
+          "description": "暫定的な支払い応答が速い店頭決済"
         },
         {
           "title": "ゲーム",
-          "description": "ブロック確認を待たずにリアルタイムゲーム状態の更新"
+          "description": "順序付けブロックによる決済の完了を待たずに、ゲームの状態を素早く反映"
         },
         {
           "title": "ソーシャルアプリケーション",
@@ -1988,11 +1191,11 @@
       "faq": [
         {
           "question": "サブブロックとは何ですか？",
-          "answer": "サブブロックは、同じセキュリティモデルを維持しながら速い確認を提供するメインブロック間の中間ブロックです。分散化を犠牲にすることなく1秒未満のトランザクション最終性を実現します。"
+          "answer": "サブブロック（入力ブロック）は、順序付けブロックの間に作られる難易度の低いブロック候補です。暫定的な応答を速めるための仕組みで、最終決済は引き続き順序付けブロックが担います。"
         },
         {
           "question": "サブブロックの確認はどのくらい速いですか？",
-          "answer": "サブブロックは約1秒で確認を提供します。これは2分のメインブロック時間と比較してほぼ瞬時のトランザクション最終性を実現し、ユーザー体験を向上させます。"
+          "answer": "現在の設計では、2分間隔の順序付けブロックに対し、約1〜2秒での暫定応答を目標としています。リリースノートで本番対応が発表されるまでは、devnet でのテスト段階とお考えください。"
         },
         {
           "question": "サブブロックはハードフォークを必要とする？",
@@ -2000,166 +1203,39 @@
         },
         {
           "question": "サブブロックはどのようにスケーラビリティを向上させますか？",
-          "answer": "サブブロックは並列処理とより頻繁なブロック生産によって10倍のスループット向上を実現し、レイヤー1のセキュリティ保証を維持します。"
+          "answer": "サブブロックは取引データをより頻繁に伝播させ、ウォレットや dApp への応答を速めます。レイヤー1の順序付けブロックの安全性は保たれます。"
         },
         {
           "question": "サブブロックは安全ですか？",
-          "answer": "はい、サブブロックは難易度ターゲットを調整しながらメインブロックと同じセキュリティモデルを維持します。全体的なチェーンウェイトに貢献し、同じPoWコンセンサスによって保護されています。"
+          "answer": "順序付けブロックのセキュリティモデルを保つように設計されています。ただし Matrix の実装はまだテスト段階のため、本番で使う場合はノードのリリースノートを確認してください。"
         }
       ],
       "cta": {
-        "title": "1秒未満の確認を体験する準備はできていますか？",
-        "description": "スピードとセキュリティが出会うサブブロックでブロックチェーン技術の未来に参加しましょう",
-        "buttons": {
-          "readTechnicalDetails": "技術的詳細を読む",
-          "exploreOtherTechnologies": "他の技術を探索"
-        }
-      }
-    },
-    "eutxoModel": {
-      "title": "eUTXOモデル",
-      "subtitle": "ErgoがアカウントベースのブロックチェーンとどのSe違うか",
-      "description": "ErgoのeUTXOモデルは、UTXOのセキュリティ、並列性、シンプルさと複雑なスマートコントラクトに必要な表現力を融合させます。",
-      "lastUpdated": "最終更新",
-      "buttons": {
-        "readDocumentation": "ドキュメントを読む",
-        "readBlogPost": "ブログ記事を読む"
-      },
-      "navigation": {
-        "transactionFlow": "トランザクションフロー",
-        "keyDifferences": "主な違い",
-        "useCases": "ユースケース",
-        "faq": "FAQ"
-      },
-      "boxStructure": {
-        "title": "eUTXOボックス構造"
-      },
-      "introduction": {
-        "title": "はじめに",
-        "description": "すべてのブロックチェーンの核心は台帳モデルです。それはアセットとデータがどのように移動するかを定義します。2つの主要なモデルはUTXO（Bitcoinが先駆者）とアカウントベース（Ethereumが普及）です。それぞれに固有のトレードオフがあります。",
-        "details": "ErgoのeUTXO（拡張UTXO）モデルは、UTXOのセキュリティ、並列性、シンプルさと複雑なスマートコントラクトに必要な表現力を融合させます。その仕組み、重要性、そして他との違いを説明します。"
-      },
-      "comparison": {
-        "title": "eUTXO対アカウントモデル — 主な違い",
-        "headers": {
-          "aspect": "側面",
-          "utxo": "eUTXO",
-          "account": "アカウント",
-          "advantage": "優位性"
-        }
-      },
-      "transactionFlow": {
-        "title": "eUTXOトランザクションの仕組み"
-      },
-      "useCases": {
-        "title": "eUTXOの実践 — 輝く場面",
-        "learnMore": "詳しく学ぶ"
-      },
-      "faq": {
-        "title": "よくある質問"
-      },
-      "cta": {
-        "title": "eUTXOで構築する準備はできていますか？",
-        "subtitle": "eUTXOモデルは量子的な跳躍です: UTXOの明確さ、セキュリティ、スケーラビリティを保ちながら真のプログラマビリティを解き放ちます。",
-        "buttons": {
-          "readDocumentation": "ドキュメントを読む",
-          "viewOnGitHub": "GitHubで見る"
-        }
-      },
-      "ergo_s_eutxo_model_fuses": "ErgoのeUTXOモデルは、UTXOのセキュリティ、並列性、シンプルさと複雑なスマートコントラクトに必要な表現力を融合させます。",
-      "learn_more": "詳しく学ぶ",
-      "use_cases": "ユースケース",
-      "every_blockchain_s_heart_is": "すべてのブロックチェーンの核心は台帳モデルです。それはアセットとデータがどのように移動するかを定義します。2つの主要なモデルはUTXO（Bitcoinが先駆者）とアカウントベース（Ethereumが普及）です。それぞれに固有のトレードオフがあります。",
-      "ergo_s_eutxo_extended_utxo": "ErgoのeUTXO（拡張UTXO）モデルは、UTXOのセキュリティ、並列性、シンプルさと複雑なスマートコントラクトに必要な表現力を融合させます。その仕組み、重要性、そして他との違いを説明します。",
-      "blockchain_ledger_models_utxo_vs_account": "ブロックチェーン台帳モデル: UTXO対アカウント",
-      "analogy_like_having_cash_bills": "例え: 現金紙幣/コインを持つようなもの。各トランザクションはいくつかの紙幣を使い、新しい紙幣を作ります。",
-      "simplicity_privacy_parallel_processing_easier": "シンプルさ、プライバシー、並列処理、より簡単な監査証跡。",
-      "not_naturally_suited_for_stateful_dapps": "ステートフルdAppには自然に適していない。",
-      "global_state_each_account_has": "グローバル状態: 各アカウントは残高と（コントラクトの場合）独自のデータストレージを持ちます。",
-      "potential_for_re_entrancy_bugs": "再入攻撃バグ、予測できないガス、グローバル状態の肥大化の可能性。",
-      "how_eutxo_transactions_work": "eUTXOトランザクションの仕組み",
-      "frequently_asked_questions": "よくある質問",
-      "conclusion_the_future_is_eutxo": "結論: 未来はeUTXO",
-      "state_management_utxo": "状態管理\", utxo:",
-      "global_state_with_account_balances": "アカウント残高とストレージを持つグローバル状態\", advantage: \"eUTXO",
-      "security_utxo_the_reentrancy_vulnerability": "セキュリティ\", utxo: \"アカウントベースのシステムに共通する再入脆弱性クラスはeUTXOには存在しない; スクリプト実行コストは制限されている（手数料はメモリプール条件に依存）\", account: \"アカウントベースのシステムに典型的な再入クラス; ガスコストはネットワーク条件によって予測できない場合がある\", advantage: \"eUTXO",
-      "parallelism_utxo_independent_boxes_enable": "並列性\", utxo: \"独立したボックスが並列処理を実現\", account: \"状態の競合が順次処理を強制\", advantage: \"eUTXO",
-      "global_state_makes_privacy_harder": "グローバル状態はデフォルトでプライバシーを困難にする\", advantage: \"eUTXO",
-      "token_handling_utxo_tokens_are": "トークン処理\", utxo: \"トークンはボックスのファーストクラス市民\", account:",
-      "spectrum_finance_sigmausd_duckpools": "Spectrum Finance\", \"SigmaUSD\", \"DuckPools",
-      "ergo_auction_house_skyharbor_unique_assets": "Ergo Auction House\", \"SkyHarbor\", \"ユニークアセット",
-      "oracle_pools_governance_compliance_tools": "オラクルプール\", \"ガバナンス\", \"コンプライアンスツール",
-      "ergo_eutxo_explained_security_parallelism": "Ergo eUTXO解説: セキュリティ、並列性、プログラマビリティ、ユースケース。",
-      "on_this_page": "このページ",
-      "ergoscript_code_controlling_spending_conditions": "支出条件を制御するErgoScriptコード",
-      "user_defined_r4_r9_r0_r3_are_protocol_reserved": "ユーザー定義: R4〜R9 (R0〜R3はプロトコル予約済み)",
-      "creation_height_boxid_derived_from_creating_tx": "作成高さ、boxId（作成txから導出）",
-      "consume_existing_boxes": "既存のボックスを消費（",
-      "create_new_boxes_with_new_logic_or_data": "新しいロジックまたはデータで新しいボックスを作成",
-      "each_input": "各入力",
-      "state_changes_by_consuming_and_recreating_boxes": "ボックスを消費・再作成することで状態が変化する",
-      "defi_with_strong_guarantees": "強力な保証を持つDeFi",
-      "dexs_algorithmic_stablecoins_trust_minimized": "DEX、アルゴリズム型ステーブルコイン、信頼最小化レンディング",
-      "nfts_asset_registries": "NFTとアセットレジストリ",
-      "each_nft_is_a_unique_box_no_global_ledger_needed": "各NFTはユニークなボックスで、グローバル台帳不要",
-      "zero_knowledge_logic_baked_into_core_language": "コア言語に組み込まれたゼロ知識ロジック",
-      "extended_utxo_smart_contracts_blockchain": "拡張UTXO\",\n    \"スマートコントラクト\",\n    \"ブロックチェーン技術\",\n    \"DeFi\",\n    \"並列処理\",\n    \"再入保護\",\n    \"Ergoブロックチェーン\",\n    \"UTXOモデル\",\n    \"暗号通貨",
-      "discover_the_eutxo_model_a": "eUTXOモデルを発見してください。スマートコントラクトへの安全でスケーラブルなアプローチ。Ergoがどのように",
-      "parallel_secure_smart_contracts_without": "再入攻撃なしの並列で安全なスマートコントラクト。DeFiの未来。",
-      "eutxo_model_explained_parallel_smart": "eUTXOモデル解説 | 再入なしの並列スマートコントラクト",
-      "master_the_eutxo_model_powering_ergo": "Ergoを動かすeUTXOモデルをマスターする",
-      "eutxo_model_extended_utxo_for_smart_contracts": "eUTXOモデル - スマートコントラクトのための拡張UTXO",
-      "eutxo_model_secure_smart_contracts": "eUTXOモデル - セキュアなスマートコントラクト",
-      "technical_guide_to_the_eutxo": "eUTXOモデルとDeFiへの利点の技術ガイド",
-      "plain_english_guide_to_the": "ErgoのeUTXOモデルのわかりやすいガイド: 仕組み、UTXOとアカウントベースの比較、セキュリティ、並列性、実際のユースケース。",
-      "seo": {
-        "title": "eUTXOモデル — UTXOとアカウントの比較 | Ergo",
-        "description": "ErgoのeUTXOモデルのわかりやすいガイド: 仕組み、UTXOとアカウントベースの比較、セキュリティ、並列性、実際のユースケース。",
-        "ogTitle": "eUTXOモデル - スマートコントラクトのための拡張UTXO",
-        "ogDescription": "eUTXOモデルを発見してください。スマートコントラクトへの安全でスケーラブルなアプローチ。ErgoのイノベーションがどのようL に並列処理を実現し再入攻撃を排除するか。",
-        "twitterTitle": "eUTXOモデル解説 | 再入なしの並列スマートコントラクト",
-        "twitterDescription": "再入攻撃なしの並列で安全なスマートコントラクト。DeFiの未来。"
+        "title": "1秒未満の確認を体験する準備はできていますか？"
       }
     },
     "oraclePools": {
       "title": "オラクルプール",
       "subtitle": "分散型データフィード",
       "description": "DeFiアプリケーション向けの安全で信頼性の高い価格フィード",
-      "lastUpdated": "最終更新",
       "buttons": {
-        "viewLivePools": "ライブプールを見る",
         "exploreOracles": "オラクルを探索",
-        "readDocs": "ドキュメントを読む",
-        "joinNetwork": "ネットワークに参加"
+        "readDocs": "ドキュメントを読む"
       },
       "keyMetrics": {
-        "title": "主要指標",
-        "activePools": {
-          "name": "アクティブプール",
-          "description": "ライブオラクルデータフィード",
-          "value": "15+"
-        }
+        "title": "主要指標"
       },
       "features": {
         "title": "主な機能",
-        "subtitle": "組み込みのインセンティブを持つ信頼性の高い、パーミッションレスのオフチェーンデータアクセス",
         "decentralized": {
-          "title": "完全に分散化",
-          "description": "中央機関がデータフローやオラクル操作を管理しない"
+          "title": "完全に分散化"
         }
       },
       "cta": {
-        "title": "オラクルプールを使用する準備はできていますか？",
-        "subtitle": "信頼性の高い分散型データフィードで構築を始める",
-        "buttons": {
-          "exploreOracles": "オラクルを探索",
-          "viewLivePools": "ライブプールを見る"
-        }
+        "title": "オラクルプールを使用する準備はできていますか？"
       },
       "quickStart": {
-        "title": "クイックスタート",
-        "exploreOracles": "ライブオラクルプールとデータフィードを閲覧",
-        "viewLivePools": "包括的なオラクルドキュメントにアクセス"
+        "title": "クイックスタート"
       },
       "featuresArray": [
         {
@@ -2171,52 +1247,41 @@
           "description": "あらゆるスマートコントラクトが特別な統合なしにオラクルデータにアクセス可能"
         },
         {
-          "title": "完全に分散化",
-          "description": "中央機関がデータフローやオラクル操作を管理しない"
+          "title": "完全に分散化"
         },
         {
-          "title": "経済的セキュリティ",
-          "description": "オラクルは経済的な報酬とペナルティを通じて正確なデータを提供するよう動機付けられる"
+          "title": "経済的セキュリティ"
         },
         {
-          "title": "コンセンサスメカニズム",
-          "description": "データが受け入れられる前に複数のオラクルが合意する必要があり、単一障害点を防ぐ"
+          "title": "コンセンサスメカニズム"
         },
         {
-          "title": "低遅延更新",
-          "description": "効率的な更新メカニズムにより時間に敏感なアプリケーション向けに適時な価格フィードを確保"
+          "title": "低遅延更新"
         }
       ],
       "howItWorks": [
         {
-          "title": "データ集計",
-          "description": "複数のオラクルノードが様々なソースからデータを収集"
+          "title": "データ集計"
         },
         {
-          "title": "更新トリガー",
-          "description": "価格偏差が閾値を超えたときにスマートコントラクトが更新をトリガー"
+          "title": "更新トリガー"
         },
         {
-          "title": "経済的セキュリティ",
-          "description": "オラクルはERGトークンをステークし、不正なデータを提供するとペナルティを受ける"
+          "title": "経済的セキュリティ"
         },
         {
-          "title": "攻撃耐性",
-          "description": "コンセンサス要件により操作が経済的に実行不可能になる"
+          "title": "攻撃耐性"
         }
       ],
       "useCases": [
         {
-          "title": "SigmaUSDステーブルコイン",
-          "description": "ERG/USD価格フィードを使用するアルゴリズム型ステーブルコイン"
+          "title": "SigmaUSDステーブルコイン"
         },
         {
-          "title": "Historical DEX designs",
-          "description": "リアルタイム価格データを持つ分散型取引所"
+          "title": "Historical DEX designs"
         },
         {
-          "title": "レンディングプロトコル",
-          "description": "安全なレンディングのための担保評価"
+          "title": "レンディングプロトコル"
         }
       ],
       "faq": {
@@ -2227,256 +1292,159 @@
       }
     },
     "ergoscriptOld": {
-      "ergoscript_secure_smart_contract_language": "ErgoScript - セキュアなスマートコントラクト言語",
-      "learn_ergoscript_smart_contract_language": "Ergoブロックチェーン向けErgoScriptスマートコントラクト言語を学ぶ",
-      "security_first": "セキュリティ最優先",
-      "ergoscript_s_key_advantages": "ErgoScriptの主な利点",
-      "sigma_based_scala_like": "Sigmaベース（Scalaライク）",
-      "forth_like_stack_based": "Forthライク、スタックベース",
-      "no_restricted_for_security": "なし（セキュリティのため制限）",
-      "yes_with_gas_limits": "あり（ガス制限付き）",
-      "no_highly_restricted": "なし（高度に制限）",
-      "good_but_pitfalls_remain": "良好だが落とし穴が残る",
-      "very_high_haskell_based": "非常に高い（Haskellベース）",
-      "simple_but_safe": "シンプルだが安全",
-      "very_high_rust_based": "非常に高い（Rustベース）",
-      "high_no_reentrancy_no_shared_state": "高い（再入なし、共有状態なし）",
-      "complex_reentrancy_overflows": "複雑（再入、オーバーフロー）",
-      "very_high_strong_types": "非常に高い（強い型）",
-      "very_high_minimal_features": "非常に高い（最小限の機能）",
-      "native_sigma_protocols": "ネイティブSigmaプロトコル",
-      "very_steep": "非常に急峻",
-      "simple_but_limited": "シンプルだが限定的",
-      "variable_can_be_high": "変動的、高くなる可能性がある",
-      "predictable_moderate": "予測可能、中程度",
-      "copy_to_clipboard": "クリップボードにコピー",
-      "the_class_of_reentrancy_vulnerabilities": "アカウントベースのシステムに共通する再入脆弱性クラスはeUTXOには存在しない",
-      "no_shared_global_state_eliminates": "共有グローバル状態なしで再入脆弱性クラスを排除",
-      "non_custodial_defi_protocols": "ノンカストディアルDeFiプロトコル",
-      "decentralized_oracle_networks": "分散型オラクルネットワーク",
-      "stablecoins_and_native_tokens": "ステーブルコインとネイティブトークン",
-      "privacy_tools_and_mixers_check": "プライバシーツールとミキサー（お住まいの地域の法的地位を確認してください）",
-      "daos_governance_systems": "DAOとガバナンスシステム",
-      "advanced_nft_contracts": "高度なNFTコントラクト",
-      "spv_nipopow_based_protocols": "SPV/NIPoPoWベースのプロトコル",
       "like_bitcoin_script_works_with": "Bitcoin Scriptのように、アカウントではなく出力で動作します。BTCとは異なり、スクリプトはDeFi、DAO、複雑なコントラクトに対してはるかに強力です。",
-      "on_this_page": "このページ",
-      "deterministic_execution": "決定論的実行",
-      "computational_complexity_is_predictable_though": "計算複雑性は予測可能ですが、ネットワーク手数料は市場主導です",
-      "parallel_transaction_processing_with_batcher": "高競合シナリオのバッチャーパターンによる並列トランザクション処理",
-      "restricted_computation": "制限された計算",
-      "write_and_test_ergoscript_in_your_browser": "ブラウザでErgoScriptを書いてテストする",
-      "comprehensive_guides_and_api_references": "包括的なガイドとAPIリファレンス",
-      "get_help_from_experienced_developers": "経験豊富な開発者からサポートを得る",
-      "first_class_cryptographic_primitives_for": "マルチパーティ署名のためのファーストクラス暗号プリミティブ",
-      "interactive_playground": "インタラクティブプレイグラウンド",
-      "test_contracts_instantly_in_your": "セットアップなしでブラウザで即座にコントラクトをテスト",
-      "rich_tooling_ecosystem": "豊富なツールエコシステム",
-      "sdks_for_java_javascript_python_and_more": "Java、JavaScript、Python等向けSDK",
-      "learn_from_production_ready_contract_templates": "本番環境対応コントラクトテンプレートから学ぶ",
       "eutxo_extended_bitcoin_model": "eUTXO – 拡張Bitcoinモデル",
       "no_shared_state_no_global_variables": "共有状態なし、グローバル変数なし",
       "eliminates_the_reentrancy_vulnerability_class": "再入脆弱性クラスを排除; 一部のMEVパターンを軽減するが、フロントランニングを完全には防げない。",
       "cryptography_first_design": "暗号優先設計",
       "sigma_protocols_and_zero_knowledge": "Sigmaプロトコルとゼロ知識証明がネイティブ。外部ライブラリや複雑な実装不要。",
       "predictable_execution_costs": "予測可能な実行コスト",
-      "script_execution_cost_is_statically": "スクリプト実行コストは静的に制限されている。最終的なネットワーク手数料は依然として市場主導（メモリプール条件）。",
-      "intentionally_limited_to_prevent_infinite": "無限ループを防ぎすべてのコントラクトが予測可能に終了することを保証するため意図的に制限されている。",
-      "declarative_scripting": "宣言的スクリプティング",
-      "express_what_you_want_to": "どのように達成するかではなく何を達成したいかを表現する。より読みやすくエラーが少ない。",
-      "formal_methods_and_mathematical_proofs": "形式的手法と数学的証明により、コントラクトが意図通りに機能することを保証します。",
-      "mathematical_by_design_smart_contracts": "eUTXO台帳上の設計上数学的なスマートコントラクト",
-      "built_from_the_ground_up": "セキュリティと数学的精度をコア原則として一から構築されています。",
-      "designed_for_clarity_and_ease": "明確さと使いやすさのために設計されており、すべての開発者が複雑な暗号操作にアクセスできるようにします。",
-      "leverage_advanced_cryptography_for_privacy": "プライバシー保護とガバナンスソリューションのための高度な暗号技術を活用します。",
-      "start_your_ergoscript_journey_with": "インタラクティブなチュートリアルと包括的なドキュメントでErgoScriptの旅を始めましょう。",
-      "essential_tools_and_sdks_for": "お好みの環境でErgoScriptを使って構築するための必須ツールとSDK。",
-      "how_ergoscript_compares": "ErgoScriptとの比較",
-      "ergoscript_s_design_philosophy_prioritizes": "ErgoScriptの設計哲学は安全性、予測可能性、数学的厳密さを優先します。",
-      "ergoscript_vs_other_smart_contract_languages": "ErgoScript対他のスマートコントラクト言語",
-      "see_how_ergoscript_s_mathematical": "ErgoScriptの数学的アプローチが従来のスマートコントラクトとどのように比較されるかを見る",
-      "imperative_logic_with_loops_state": "ループ、状態変数、手動検証を持つ命令型ロジック",
-      "frequently_asked_questions": "よくある質問",
-      "ready_to_start_building": "構築を始める準備はできていますか？",
-      "explore_ergoscript_and_start_developing": "ErgoScriptを探索し、今日から安全なスマートコントラクトの開発を始めましょう。",
-      "try_playground": "プレイグラウンドを試す"
+      "script_execution_cost_is_statically": "スクリプト実行コストは静的に制限されている。最終的なネットワーク手数料は依然として市場主導（メモリプール条件）。"
     },
-    "ergo_technology_eutxo_ergoscript_autolykos": "Ergo テクノロジー — eUTXO、ErgoScript、Autolykos | ergoblockchain.org",
-    "explore_ergo_s_technology_stack": "Ergoのテクノロジースタックを探索する：eUTXO、ErgoScript、Autolykos PoW、ストレージレント、シグマプロトコル、NIPoPoWs。",
     "adaptiveEmission": {
       "title": "アダプティブエミッション",
-      "subtitle": "柔軟な金融政策",
-      "description": "コミュニティ主導のエミッションスケジュール調整",
-      "lastUpdated": "最終更新",
+      "description": "新しい ERG の発行の仕組み：約 9,770 万の固定供給量、2045 年ごろまで続く報酬、マイナーが投票で変えられるネットワークのパラメータ。",
       "hero": {
         "title": "アダプティブエミッション",
-        "subtitle": "コミュニティガバナンスによる柔軟な金融政策",
-        "description": "Ergoのアダプティブエミッションシステムにより、コミュニティはコンセンサスメカニズムとマイナー投票を通じて金融政策パラメータを調整でき、ハードフォークなしに変化する経済条件に対応できます。"
+        "subtitle": "固定された供給量と、マイナーが投票で調整できるルール",
+        "description": "新しい ERG の発行はコントラクトが管理し、総量が約 9,770 万を超えることはありません。マイナーは、見つけたブロックの中でネットワークのパラメータに投票します。2022 年にはソフトフォーク EIP-27 が、余分なコインを作らずに、報酬を 2045 年ごろまでの長い期間に分散しました。"
       },
       "buttons": {
         "readDocs": "ドキュメントを読む",
-        "readProposal": "提案を読む",
-        "learnMore": "詳しく学ぶ",
-        "joinGovernance": "ガバナンスに参加"
+        "readProposal": "提案を読む"
       },
-      "features": {
-        "title": "主な機能",
-        "subtitle": "コミュニティコンセンサスとマイナー参加による民主的な金融政策ガバナンス",
-        "parameterTuning": {
-          "title": "パラメータ調整",
-          "description": "ネットワーク条件に基づいてエミッションパラメータを微調整する"
-        },
-        "economicFlexibility": {
-          "title": "経済的柔軟性",
-          "description": "変化する経済条件と要件に適応する"
-        },
-        "communityInput": {
-          "title": "コミュニティ入力",
-          "description": "金融政策決定へのステークホルダー参加"
-        },
-        "minerVoting": {
-          "title": "マイナー投票",
-          "description": "マイナーがエミッションスケジュールガバナンスに参加"
-        },
-        "gradualChanges": {
-          "title": "段階的な変更",
-          "description": "スムーズな移行で経済的ショックを防ぐ"
-        },
-        "consensusDriven": {
-          "title": "コンセンサス主導",
-          "description": "変更には広範なコミュニティの合意とマイナーのコンセンサスが必要"
-        }
+      "links": {
+        "title": "クイックスタート",
+        "items": [
+          {
+            "title": "ガバナンスのガイド",
+            "description": "マイナーの投票方法と、変更できるもの"
+          },
+          {
+            "title": "EIP-27",
+            "description": "報酬をより長い期間に分散した提案"
+          },
+          {
+            "title": "フォーラム",
+            "description": "コミュニティと提案について話し合う"
+          }
+        ]
       },
-      "cta": {
-        "title": "ガバナンスに参加する準備はできていますか？",
-        "subtitle": "Ergoの金融政策を形成するコミュニティに参加する",
-        "buttons": {
-          "learnMore": "詳しく学ぶ",
-          "joinGovernance": "ガバナンスに参加"
-        }
+      "schedule": {
+        "title": "ERG の発行の仕組み",
+        "items": [
+          {
+            "title": "2019 年から",
+            "text": "最初の 2 年間は 1 ブロックあたり 75 ERG でした。その後、予定の報酬は 3 か月ごとに 3 ERG ずつ減ります。"
+          },
+          {
+            "title": "2022 年から",
+            "text": "EIP-27 は、各報酬の一部をコントラクトに取り置きます。マイナーはこのコインを後から受け取るため、報酬は 2027 年ではなく 2045 年ごろまで続きます。"
+          },
+          {
+            "title": "2045 年ごろ以降",
+            "text": "マイナーはトランザクション手数料とストレージレントを受け取ります。新しい ERG は発行されません。"
+          }
+        ]
+      },
+      "votes": {
+        "title": "マイナーが投票できること",
+        "subtitle": "変更はすべてチェーンに記録されます。最大供給量は投票の対象になりません。",
+        "groups": [
+          {
+            "title": "ネットワークの負荷",
+            "items": [
+              "ブロックの最大サイズ",
+              "ブロックの最大計算コスト",
+              "入力、出力、トークンアクセスのコスト"
+            ]
+          },
+          {
+            "title": "経済",
+            "items": [
+              "ストレージ手数料の係数",
+              "ボックスの最低額"
+            ]
+          }
+        ]
+      },
+      "process": {
+        "title": "投票の流れ",
+        "steps": [
+          {
+            "title": "議論",
+            "text": "誰かが変更を提案し、コミュニティがフォーラムやチャットで話し合います。"
+          },
+          {
+            "title": "パラメータへの投票",
+            "text": "マイナーはブロックヘッダーに票を入れます。1 エポックは 1,024 ブロックで、単純過半数ならパラメータが小さな 1 段階だけ変わります。"
+          },
+          {
+            "title": "ソフトフォーク",
+            "text": "新しいプロトコルのルールには、32 エポックにわたって 90% の票が必要で、待機期間の後に初めて有効になります。"
+          }
+        ]
+      },
+      "history": {
+        "title": "これまでの決定",
+        "items": [
+          {
+            "date": "EIP-27、2022 年",
+            "title": "発行スケジュールの見直し",
+            "text": "報酬がより長く続き、総供給量は変わりません。"
+          },
+          {
+            "date": "EIP-37、2022 年",
+            "title": "難易度の調整",
+            "text": "マイニングの難易度が、計算能力の変化により早く追従します。"
+          }
+        ]
+      },
+      "rent": {
+        "title": "ストレージレント",
+        "text": "4 年間動いていないコインは、占めている容量に対して少額の手数料を払います。手数料はマイナーに渡り、発行が終わった後の収入を補います。",
+        "link": "ストレージレントの仕組み"
       },
       "faq": {
-        "0": {
-          "question": "アダプティブエミッションとは何ですか？どのように機能しますか？",
-          "answer": "アダプティブエミッションにより、Ergoコミュニティはコンセンサスメカニズムとマイナー投票を通じてエミッションパラメータを調整できます。これによりハードフォークを必要とせず変化する経済条件に対応できる柔軟な金融政策が可能になります。"
-        },
         "title": "よくある質問",
         "questions": {
           "0": {
-            "question": "アダプティブエミッションとは何ですか？どのように機能しますか？",
-            "answer": "アダプティブエミッションにより、Ergoコミュニティはコンセンサスメカニズムとマイナー投票を通じてエミッションパラメータを調整できます。これによりハードフォークを必要とせず変化する経済条件に対応できる柔軟な金融政策が可能になります。"
+            "question": "「適応型発行」とはどういう意味ですか？",
+            "answer": "ERG の供給量は固定ですが、その周りのルールは合意によって変えられます。マイナーはネットワークのパラメータに投票し、ソフトフォークは、2022 年の EIP-27 のように報酬の時間的な配分を変えられます。"
           },
           "1": {
-            "question": "エミッションガバナンスに誰が参加できますか？",
-            "answer": "マイナーとより広範なErgoコミュニティの両方がエミッションガバナンスに参加できます。マイナーはマイニング活動を通じて投票し、コミュニティメンバーはフォーラムのディスカッションとガバナンス提案を通じて参加できます。"
+            "question": "マイナーは ERG を増やせますか？",
+            "answer": "いいえ。発行コントラクトが供給量を約 9,770 万 ERG に制限しています。ソフトフォークで変えられるのは報酬の支払い時期で、コインの数ではありません。"
           },
           "2": {
-            "question": "アダプティブエミッションで調整できるパラメータは何ですか？",
-            "answer": "アダプティブエミッションは、エミッション率、ブロック報酬、ネットワークの通貨供給とインセンティブ構造に影響を与えるその他の経済変数を含む様々な金融政策パラメータを調整できます。"
+            "question": "誰が決定に参加しますか？",
+            "answer": "マイナーは見つけたブロックのヘッダーで投票するため、影響力はマイニング能力に応じます。変更の提案や議論は誰でもでき、ノードの運用者は使うソフトウェアを自分で選びます。"
           },
           "3": {
-            "question": "これは従来のハードフォークとどのように違いますか？",
-            "answer": "すべてのノードがアップグレードする必要があるハードフォークとは異なり、アダプティブエミッションはネットワーク互換性を損なうことなくコンセンサスメカニズムを通じてパラメータ変更を可能にし、ガバナンスをより柔軟で破壊的でなくします。"
+            "question": "ハードフォークとは何が違いますか？",
+            "answer": "パラメータの投票とソフトフォークは、古いノードとの互換性を保ちます。ハードフォークは古いノードが拒否する形でルールを変えるため、全員のアップグレードが必要です。"
           }
         }
-      },
-      "featuresArray": [
-        {
-          "title": "パラメータ調整",
-          "description": "ネットワーク条件に基づいてエミッションパラメータを微調整する"
-        },
-        {
-          "title": "経済的柔軟性",
-          "description": "変化する経済条件と要件に適応する"
-        },
-        {
-          "title": "コミュニティ入力",
-          "description": "金融政策決定へのステークホルダー参加"
-        },
-        {
-          "title": "マイナー投票",
-          "description": "マイナーがエミッションスケジュールガバナンスに参加"
-        },
-        {
-          "title": "段階的な変更",
-          "description": "スムーズな移行で経済的ショックを防ぐ"
-        }
-      ]
-    },
-    "privacy": {
-      "built_in_privacy_technology_sigma": "組み込みプライバシー技術: ゼロ知識証明のためのSigmaプロトコル、匿名トランザクションのためのErgoMixer、リングシグネチャ、機密DeFi。トラステッドセットアップ不要。",
-      "native_zero_knowledge_proofs_mixer": "Ergoブロックチェーンに組み込まれたネイティブのゼロ知識証明、ミキサープロトコル、機密アセット。",
-      "optional_privacy_for_all_transactions": "SigmaプロトコルとErgoMixerを使用したすべてのトランザクションのオプションのプライバシー。",
-      "ergo_privacy_features_zero_knowledge": "Ergoプライバシー機能 | ゼロ知識証明と機密トランザクション",
-      "ergo_privacy_technology_optional_confidentiality": "Ergoプライバシー技術 | DeFiのオプション機密性",
-      "ergo_privacy_features_zk_proofs": "Ergoプライバシー機能 | トラステッドセットアップなしのZK証明",
-      "privacy_by_choice_and_selective_disclosure": "選択によるプライバシーと選択的開示",
-      "try_ergomixer": "ErgoMixerを試す",
-      "what": "概要",
-      "use_cases": "ユースケース",
-      "limits_best_practices": "制限とベストプラクティス",
-      "off_chain_network_behavior_analysis": "オフチェーンのネットワーク/行動分析によりユーザーの匿名性が失われる可能性があります。",
-      "check_the_current_anonymity_set_size_before_mixing": "ミキシング前に現在の匿名性セットサイズを確認してください。",
-      "why_privacy_matters": "プライバシーが重要な理由",
-      "key_privacy_technologies": "主要なプライバシー技術",
-      "what_you_can_do_with_ergo_privacy": "Ergoプライバシーでできること",
-      "frequently_asked_questions": "よくある質問",
-      "privacy_by_design_security_by_default": "設計によるプライバシー、デフォルトのセキュリティ",
-      "zero_knowledge_proofs_ring_signatures": "ゼロ知識証明\", \"リングシグネチャ\", \"機密アセット\", \"プライベートスマートコントラクト",
-      "non_custodial_mixing_on_chain": "ノンカストディアルミキシング\",\n      \"オンチェーンプライバシー\",\n      \"トークンミキシングサポート\",\n      \"設定可能な匿名性",
-      "hidden_token_amounts_private_smart": "隠れたトークン量\",\n      \"プライベートスマートコントラクト\",\n      \"機密トランザクション\",\n      \"選択的開示",
-      "flexible_privacy_features_usable_in": "dApps、DeFi、NFTで使用可能な柔軟なプライバシー機能\",\n  \"オープンソース、ピアレビュー済み暗号技術\",\n  \"他のErgo機能と合成可能\",\n  \"後付けではなくプロトコルに組み込み\",\n  \"数学的に証明されたセキュリティ保証",
-      "confidential_collectibles": "機密コレクティブル",
-      "answer_text_ergo_offers_multiple": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。",
-      "answer_text_sigma_protocols_are": "Answer\",\n                text:\n                  \"Sigmaプロトコルは、値自体を明かさずに秘密の値に関する文を証明できるゼロ知識証明システムです。プライバシー保護認証とトランザクション検証を可能にします。",
-      "answer_text_yes_ergo_s": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。",
-      "ergo_bakes_privacy_into_the": "Ergoはプロトコルにプライバシーを組み込んでいます: Sigmaプロトコル、リング/閾値シグネチャ、ErgoMixer、機密アセットと選択的開示。",
-      "ergo_privacy_sigma_protocols_ring": "Ergoプライバシー、Sigmaプロトコル、リングシグネチャ、ゼロ知識証明、ErgoMixer、機密トランザクション",
-      "prepare_funds_text_split_funds": "資金を準備する\", text: \"資金を分割しアドレスの再使用を避ける。",
-      "run_mix_text_choose_round": "ミックスを実行する\", text: \"大きな匿名性セットのためにラウンド数/遅延を選択する。",
-      "wait_spend_text_spend_after": "待って使う\", text: \"遅延後に使う; 直接的なリンク可能性を避ける。",
-      "pseudonymous_addresses_utxo_model_benefits": "仮名アドレス\", \"UTXOモデルの利点\", \"基本的なトランザクションプライバシー",
-      "transaction_mixing_address_unlinkability_amount": "トランザクションミキシング\", \"アドレスリンク不可能性\", \"量の難読化",
-      "enable_powerful_privacy_tools_like": "プロトコルレベルでリングシグネチャとゼロ知識証明などの強力なプライバシーツールを実現します。",
-      "on_chain_non_custodial_mixing": "トランザクションのプライバシーと匿名性のためのオンチェーン、ノンカストディアルミキシング。",
-      "issue_tokens_with_hidden_amounts": "最大プライバシーのために隠れた量とルールでトークンを発行します。",
-      "mix_your_erg_and_tokens": "ERGとトークンをミックスして強力なオンチェーン匿名性を達成（現在の匿名性セット内）",
-      "build_defi_applications_with_private": "プライベートな残高とロジックでDeFiアプリケーションを構築",
-      "create_daos_and_voting_systems_with_secret_ballots": "秘密投票でDAOと投票システムを作成",
-      "nfts_with_hidden_metadata_or_ownership_information": "隠れたメタデータまたは所有情報を持つNFT",
-      "high_level_steps_to_improve": "遅延と大きな匿名性セットを使ってErgoMixerでオンチェーンプライバシーを向上させる高レベルの手順。",
-      "standard_transactions_with_pseudonymous_addresses": "仮名アドレスを使用した標準トランザクション",
-      "using_ergomixer_for_transaction_mixing": "トランザクションミキシングとリンク不可能性のためのErgoMixerの使用",
-      "sigma_protocols_with_zero_knowledge": "ゼロ知識証明とリングシグネチャを使用したSigmaプロトコル",
-      "skip_to_content": "コンテンツにスキップ",
-      "ergo_recognizes_that_privacy_and": "Ergoはプライバシーと透明性が共存できることを認識しています。透明で監査可能なブロックチェーンエコシステムに参加しながら、トランザクションをプライベートに保つ選択肢を持つべきです。",
-      "try_ergomixer_non_custodial_community_tool": "ErgoMixerを試す（ノンカストディアルコミュニティツール）",
-      "privacy_documentation": "プライバシーに関するドキュメント"
+      }
     },
     "velvetForks": {
       "title": "ベルベットフォーク",
-      "subtitle": "スムーズなプロトコルアップグレード",
       "description": "ハードフォークなしの段階的なプロトコル改善",
       "features": [
         {
-          "title": "後方互換性",
-          "description": "新機能は既存の機能を壊さない"
+          "title": "後方互換性"
         },
         {
-          "title": "将来性",
-          "description": "プロトコルは論争的な分裂なしに進化できる"
+          "title": "将来性"
         },
         {
-          "title": "段階的な採用",
-          "description": "十分なネットワークサポートが存在する場合に機能が有効化される"
+          "title": "段階的な採用"
         },
         {
-          "title": "コンセンサスの維持",
-          "description": "アップグレード中のネットワークの統一性を維持"
+          "title": "コンセンサスの維持"
         },
         {
-          "title": "セキュリティ最優先",
-          "description": "機能有効化前の厳格なテスト"
+          "title": "セキュリティ最優先"
         }
       ]
     },
@@ -2484,11 +1452,9 @@
       "title": "Autolykos v2 — セキュアでメモリハードなProof-of-Work",
       "seo": {
         "title": "Autolykos v2 — セキュアでメモリハードなProof-of-Work",
-        "description": "ErgoはAutolykos v2を使用しています — マイニングを分散化してアクセス可能に保つメモリハードでGPUフレンドリーなProof-of-Work。",
-        "keywords": "Autolykos, ASIC耐性, Proof-of-Work, PoWマイニング, GPUマイニング, 分散型マイニング, エネルギー効率, ブロックチェーンコンセンサス, Ergoマイニング"
+        "description": "ErgoはAutolykos v2を使用しています — マイニングを分散化してアクセス可能に保つメモリハードでGPUフレンドリーなProof-of-Work。"
       },
       "description": {
-        "intro": "Ergoは公正で透明かつ持続可能な分散化にコミットしています。そのためProof-of-Work（PoW）を使用していますが、現代的なひとひねりを加えています: Autolykos v2。",
         "main": "ErgoはAutolykos v2を使用しています — マイニングを分散化してアクセス可能に保つメモリハードでGPUフレンドリーなProof-of-Work。"
       },
       "buttons": {
@@ -2496,27 +1462,15 @@
         "readWhitepaper": "ホワイトペーパーを読む"
       },
       "networkStats": {
-        "title": "ライブネットワーク統計",
-        "note": "サンプル指標。更新: 2025-08-10 · ソース: エクスプローラー · 24時間平均",
         "hashrate": {
-          "label": "ネットワークハッシュレート",
-          "value": "15.2 TH/s",
-          "change": "+5.2%"
-        },
-        "miners": {
-          "label": "アクティブマイナー",
-          "value": "12,847",
-          "change": "+2.1%"
+          "label": "ネットワークハッシュレート"
         },
         "blockTime": {
           "label": "ブロック時間",
-          "value": "2分",
-          "change": "安定"
+          "value": "2分"
         },
         "difficulty": {
-          "label": "難易度",
-          "value": "1.2P",
-          "change": "+1.8%"
+          "label": "難易度"
         }
       },
       "whyPoW": {
@@ -2538,7 +1492,6 @@
       },
       "whatIsAutolykos": {
         "title": "Autolykos v2とは何ですか？",
-        "description": "Autolykosは、ネットワークの分散化とセキュリティを維持するために設計されたErgo独自のASIC耐性マイニングアルゴリズムです。",
         "learnMore": "詳細はこちら",
         "eutxoLink": "eUTXOモデル",
         "and": "と",
@@ -2579,14 +1532,6 @@
           "description": "GPUのアクセシビリティが過半数のハッシュパワーのレンタル/購入のハードルを上げます。"
         }
       },
-      "miningDecentralization": {
-        "title": "マイニングの分散化",
-        "description": "ネットワーク全体のマイニングパワーの分布（週次更新）",
-        "topPools": "上位5プール",
-        "soloMiners": "ソロマイナー",
-        "smallPools": "小規模プール",
-        "healthyNote": "健全な分布により、単一の主体がネットワークを制御できないことが保証されます。上位5 < 50% — 健全な集中。"
-      },
       "quickStart": {
         "title": "クイックスタート: Ergoのマイニング",
         "description": "始めるための5つのステップ — 詳細は完全ガイドをご覧ください。",
@@ -2604,8 +1549,6 @@
           "avoidLaptops": "マイニングのためにラプトップを24時間365日稼働させることを避ける。"
         },
         "sampleCommand": "サンプルコマンド",
-        "copy": "コピー",
-        "copied": "コピー済み",
         "openGuide": "マイニングガイドを開く"
       },
       "exampleCommand": "./miner --algo autolykos2 --pool pool_url --wallet your_ergo_address --worker rig_name",
@@ -2637,217 +1580,62 @@
         }
       },
       "cta": {
-        "title": "Ergoのマイニングを始める",
-        "description": "Ergoを守る何千人ものGPUマイナーに参加しましょう — 数分で開始できます。",
-        "buttons": {
-          "miningGuide": "マイニングガイド",
-          "whitepaper": "ホワイトペーパー"
-        },
-        "relatedText": "関連",
-        "storageRentLink": "ストレージレント",
-        "adaptiveEmissionLink": "アダプティブエミッションとガバナンス"
+        "title": "Ergoのマイニングを始める"
       },
       "howTo": {
         "title": "Ergoのマイニングを始める",
-        "description": "GPUでErgoのマイニングを始めるためのクイックステップ。",
-        "tools": {
-          "gpu": "GPU搭載コンピューター",
-          "minerSoftware": "Autolykos v2マイナーソフトウェア"
-        },
-        "supplies": {
-          "walletAddress": "Ergoウォレットアドレス",
-          "poolUrl": "プールURL（オプション）"
-        },
         "steps": {
           "installWallet": {
-            "title": "ウォレットをインストールする",
-            "description": "互換性のあるErgoウォレットを設定し、シードフレーズを安全に保管する。"
+            "title": "ウォレットをインストールする"
           },
           "pickMiner": {
-            "title": "マイナーソフトウェアを選択する",
-            "description": "Autolykos v2対応のマイナーソフトウェアを選択し、公式ソースからダウンロードする。"
+            "title": "マイナーソフトウェアを選択する"
           },
           "choosePool": {
-            "title": "プールを選択するかソロで行く",
-            "description": "プールは報酬を平準化し、ソロマイニングはばらつきが大きくなります。好みに応じて設定する。"
+            "title": "プールを選択するかソロで行く"
           },
           "launchMiner": {
-            "title": "アドレスで起動する",
-            "description": "ウォレットアドレスと適用可能な場合はプールURLでマイナーを実行する。"
+            "title": "アドレスで起動する"
           },
           "testStability": {
-            "title": "安定性と温度をテストする",
-            "description": "ストック設定から始め、温度を監視し、初日は積極的なメモリオーバークロックを避ける。"
+            "title": "安定性と温度をテストする"
           }
         }
       }
     },
     "frequently_asked_questions": "よくある質問",
-    "go_to_docs": "ドキュメントへ",
-    "extended_utxo_model_that_enables": "並列スマートコントラクト実行とコンポーザブルなDeFiアプリケーションを可能にする拡張UTXOモデル。Bitcoinを維持しながらリエントランシー攻撃を排除",
-    "full_blockchain_security_without_trusted": "信頼された仲介者なしの完全なブロックチェーンセキュリティ。",
-    "adaptive_emission_governance": "適応型エミッション & ガバナンス",
-    "what_makes_ergo_s_eutxo": "ErgoのeUTXOモデルがアカウントベースのブロックチェーンより優れている点は？\",\n      tag: \"eUTXO",
-    "how_does_ergoscript_prevent_smart": "ErgoScriptはスマートコントラクトの脆弱性をどのように防ぐか？\",\n      tag: \"ErgoScript",
-    "why_is_autolykos_considered_decentralized": "Autolykosが分散化されエネルギー効率が高いとされる理由は？\",\n      tag: \"PoW",
-    "how_does_storage_rent_solve": "ストレージレントはブロックチェーンの持続可能性をどのように解決するか？\",\n      tag: \"Storage",
-    "what_privacy_features_does_ergo": "Ergoがネイティブに提供するプライバシー機能は？\",\n      tag: \"Privacy",
-    "why_are_ergo_s_oracle": "ErgoのオラクルプールがChainlinkより安全な理由は？\",\n      tag: \"Oracles",
-    "how_do_subblocks_achieve_sub": "サブブロックはどのようにサブ秒のトランザクション確認を達成するか？\",\n      tag: \"Scaling",
-    "how_to_create_tokens_and": "スマートコントラクトなしにErgoでトークンとNFTを作成する方法は？\",\n      tag: \"Tokens & NFTs",
-    "answer_text_typeof_f_a_string": "Answer\", text: typeof f.a === \"string",
-    "research_in_development": "研究／開発中",
-    "decentralized_mixers_and_privacy_tools": "分散型ミキサーとプライバシーツール（法的ステータスを確認）\",\n                              \"DAO & ガバナンスシステム",
-    "infrastructure_apps": "インフラ & アプリ",
-    "smart_contracts_run_independently_without": "スマートコントラクトはグローバルな状態の競合なしに独立して実行されます。",
-    "build_complex_defi_applications_from": "シンプルで再利用可能なコンポーネントから複雑なDeFiアプリケーションを構築。",
-    "bitcoin_level_security": "Bitcoinレベルのセキュリティ",
-    "mathematically_prove_your_smart_contracts": "スマートコントラクトが安全でバグのないことを数学的に証明。",
-    "native_zero_knowledge_proofs_and": "機密取引のためのネイティブなゼロ知識証明とリング署名。",
-    "safe_by_design": "設計上安全",
-    "prevents_common_vulnerabilities_like_reentrancy": "リエントランシー攻撃や予期しない動作などの一般的な脆弱性を防止。",
-    "energy_efficient_asic_resistant_mining": "ネットワーク参加を民主化するエネルギー効率の高いASIC耐性マイニングアルゴリズム。ネットワークを分散化し、誰もがアクセスできるように設計されたGPUマイニング。",
-    "memory_hard_algorithm_reduces_power": "メモリハードアルゴリズムにより、従来のPoWと比較して消費電力を削減。",
-    "low_barrier_to_entry_enables": "参入障壁が低く、個人マイナーが収益性高く参加可能。",
-    "optimized_for_consumer_gpus_to": "マイニングの中央集権化を防ぐためコンシューマGPUに最適化。",
-    "revolutionary_economic_model_that_prevents": "ブロックチェーンの肥大化を防ぐ革命的な経済モデル。非アクティブなコインは4年後に最小限のレントを支払い、持続可能なブロックチェーンサイズと永続的なマイナー報酬を確保。",
-    "sustainable_blockchain": "持続可能なブロックチェーン",
-    "automatic_cleanup_of_unused_data": "未使用データの自動クリーンアップにより、ブロックチェーンをスリムで効率的に維持。",
-    "miners_receive_rewards_forever_ensuring": "マイナーは永遠に報酬を受け取り、長期的なネットワークセキュリティを確保。",
-    "maintains_lightweight_blockchain_that_runs": "適度なハードウェアで動作する軽量ブロックチェーンを維持。",
-    "built_in_zero_knowledge_proofs": "組み込みのゼロ知識証明により、サードパーティのソリューションや複雑な設定なしにプライバシー保護トランザクションと高度な暗号機能を実現。",
-    "choose_between_transparent_or_confidential": "必要に応じて透明または機密トランザクションを選択。",
-    "simple_apis_to_add_privacy": "任意のアプリケーションにプライバシー機能を追加するためのシンプルなAPI。",
-    "full_security_with_minimal_data": "最小限のデータで完全なセキュリティ - 任意のデバイスで数秒で同期。",
-    "connect_to_other_blockchains_without": "中央集権的なバリデーターなしに他のブロックチェーンに接続。",
-    "cryptographic_security": "暗号学的セキュリティ",
-    "mathematical_proofs_ensure_full_node": "数学的証明によりライトクライアントにフルノードレベルのセキュリティを保証。",
-    "subblocks_in_development": "サブブロック（開発中）",
-    "sub_second_confirmations": "サブ秒確認",
-    "near_instant_transaction_finality_for": "ユーザーエクスペリエンス向上のためのほぼ瞬時のトランザクション確定性。",
-    "works_with_existing_infrastructure_no": "既存のインフラで動作 - ブリッジやサイドチェーンは不要。",
-    "create_and_trade_tokens_and": "プロトコルレベルでトークンとNFTを直接作成・取引。スマートコントラクト不要 - シンプルで安全、コスト効率の高いネイティブアセット。",
-    "issue_tokens_stablecoins_or_nfts": "1回のトランザクションでトークン、ステーブルコイン、またはNFTを発行。",
-    "native_integration_with_all_ergo": "すべてのErgoアプリケーションとプロトコルとのネイティブ統合。",
-    "first_class_tokens_with_protocol": "プロトコルレベルのセキュリティ保証を持つファーストクラスのトークン。",
-    "decentralized_price_feeds_and_data": "プロトコルに組み込まれた分散型価格フィードとデータオラクル。単一障害点なし、中央集権的なオペレーターなし - DeFiのための信頼性の高いコンポーザブルなデータ。",
-    "consensus_based_data_aggregation_ensures": "コンセンサスベースのデータ集約により、正確で操作耐性のある価格を確保。",
-    "universal_compatibility": "ユニバーサル互換性",
-    "any_smart_contract_can_access": "任意のスマートコントラクトが特別な統合なしにオラクルデータにアクセス可能。",
-    "no_central_authority_or_single": "データパイプラインに中央権限や単一障害点なし。",
-    "no_forced_upgrades_no_chain_wars": "強制的なアップグレードなし、チェーン戦争なし。",
-    "adopt_innovations_at_your_own_pace": "自分のペースでイノベーションを採用。",
-    "evolutionary_not_revolutionary_changes": "革命的ではなく、進化的な変化。",
-    "consensus_driven_tuning_of_economic": "コミュニティの意見を取り入れた経済パラメータのコンセンサス主導の調整（例：マイナー投票）。",
-    "economic_variables_can_be_adjusted": "経済変数を調整可能。",
-    "adapt_to_changing_network_needs": "変化するネットワークニーズへの適応。",
-    "discussions_and_decisions_involve_the_community": "議論と決定にコミュニティが関与。",
-    "see_ecosystem_apps": "エコシステムアプリを見る",
-    "sigma_protocols_provide_native_zero": "シグマプロトコルはネイティブなゼロ知識証明、リング署名を提供し、",
-    "advanced_blockchain_infrastructure_for_scalable": "スケーラブルなDeFi、安全なスマートコントラクト、真の分散化のための先進的なブロックチェーンインフラ。",
-    "ergo_tech_stack_overview": "Ergoテックスタック概要",
-    "ready_to_explore_ergo_tech": "Ergoテックを探索する準備はできていますか？",
-    "dive_deeper_into_the_docs": "ドキュメントをさらに深く掘り下げるか、最も先進的なUTXOブロックチェーン上での構築を始めてください。",
-    "discover_ergo_s_advanced_blockchain": "Ergoの先進的なブロックチェーン技術を発見：並列スマートコントラクトのためのeUTXOモデル、ErgoScriptプログラミング言語、ゼロ知識証明のためのシグマプロトコル、ASIC耐性のAutolykosマイニング。",
-    "ergoscript_smart_contracts_sigma_protocols": "ErgoScriptスマートコントラクト', 'シグマプロトコル', 'Autolykosマイニング', 'ブロックチェーン技術', 'スマートコントラクトプログラミング', 'NIPoPoWs', 'ストレージレント', 'プルーフオブワーク', 'DeFiインフラ",
-    "ergo_technology_overview": "Ergoテクノロジー概要",
-    "ergo_technology_next_generation_blockchain": "Ergoテクノロジー - 次世代ブロックチェーン",
-    "answer_text_eutxo_splits_the": "Answer',\n          text: 'eUTXOはブロックチェーンの状態を独立したボックス（出力）に分割し、グローバルな状態なしに並列スマートコントラクトを可能にし、リエントランシーリスクを低減します。DAppsはコンポーザブルになります：複雑なロジックをシンプルな出力から構築できます。",
-    "answer_text_ergoscript_is_ergo": "Answer',\n          text: 'ErgoScriptはErgoの\\",
-    "answer_text_autolykos_is_memory": "Answer',\n          text: 'Autolykosはメモリハードかつ ASIC耐性があり、一般のマイナーにとって公平です。ソロマイニングを促進しプール依存を減らし、適度なエネルギー使用でネットワークを安全に保ちます。",
-    "answer_text": "回答',\n          text:",
-    "answer_text_nipopows_create_tiny": "Answer',\n          text: 'NIPoPoWsはライトクライアント、インスタントモバイル同期、フルノードなしのトラストレスクロスチェーンブリッジを可能にする小さなブロックチェーン証明を作成します。",
-    "ergo_blockchain_technology_eutxo_smart": "Ergoブロックチェーン技術 | eUTXOスマートコントラクト & シグマプロトコル",
-    "ergo_technology_stack_building_the_future": "Ergoテクノロジースタック - 未来を構築する",
-    "advanced_blockchain_technology_eutxo_ergoscript": "先進的なブロックチェーン技術：eUTXO、ErgoScript、プライバシー機能、持続可能なPoW。",
-    "eutxo_model_ergoscript_sigma_protocols": "eUTXOモデル、ErgoScript、シグマプロトコル、NIPoPoWs - 最先端のブロックチェーン技術。",
-    "comprehensive_overview_of_ergo": "Ergoの\\",
-    "extended_utxo_model_enabling_parallel_execution": "並列実行を可能にする拡張UTXOモデル",
-    "secure_declarative_language_for_programmable_money": "プログラマブルマネーのための安全で宣言的な言語",
-    "native_zero_knowledge_proofs_and_privacy_features": "ネイティブなゼロ知識証明とプライバシー機能",
-    "memory_hard_proof_of_work_algorithm": "メモリハードプルーフオブワークアルゴリズム",
-    "sustainable_blockchain_state_management": "持続可能なブロックチェーン状態管理",
-    "non_interactive_proofs_of_proof_of_work": "非インタラクティブなプルーフオブプルーフオブワーク",
-    "ergoscriptPageOld": {
-      "features": [
-        {
-          "title": "形式検証のサポート",
-          "description": "宣言的制約とファーストクラスの暗号プリミティブによる形式検証と監査可能性をサポート"
-        },
-        {
-          "title": "eUTXOセキュリティモデル",
-          "description": "アカウントベースシステムに共通するリエントランシー脆弱性のクラスがeUTXOには存在しない"
-        },
-        {
-          "title": "決定論的実行",
-          "description": "計算の複雑さは予測可能だが、ネットワーク手数料は市場によって決まる"
-        },
-        {
-          "title": "ネイティブSigmaプロトコル",
-          "description": "マルチシグ、閾値、リング署名構造のファーストクラスサポート"
-        },
-        {
-          "title": "UTXOの並行処理",
-          "description": "高競合シナリオのためのバッチャーパターンを使用した並列トランザクション処理"
-        },
-        {
-          "title": "制限された計算",
-          "description": "安全性のためスクリプト内では非チューリング完全だが、シーケンスで複雑な動作を表現可能"
-        }
-      ],
-      "useCases": [
-        "ノンカストディアルDeFiプロトコル",
-        "カスタムマルチシグウォレット",
-        "オークションとDAO",
-        "オラクルシステム",
-        "プライバシーツールとミキサー",
-        "高度なNFTコントラクト"
-      ]
-    },
     "ergoscript": {
       "title": "ErgoScript",
       "subtitle": "eUTXO台帳上の設計上数学的なスマートコントラクト",
       "description": "共有グローバル状態なし、ファーストクラスのSigmaプロトコル、検証可能な実行。設計上予測可能な安全なアプリケーションを構築します。",
-      "lastUpdated": "最終更新",
       "seo": {
-        "title": "ErgoScriptスマートコントラクト言語 | ゼロ知識証明と形式検証",
-        "description": "安全なDeFiアプリケーションのためのErgoScriptプログラミングを学ぶ。組み込みSigmaプロトコル、形式検証、再入脆弱性なしでハッキング不可能なスマートコントラクトを構築。",
-        "keywords": "ErgoScript,スマートコントラクト言語,eUTXO,形式検証,暗号技術,DeFi,ブロックチェーン開発,Sigmaプロトコル,ブロックチェーンプログラミング,セキュアコントラクト,再入保護,Ergoブロックチェーン,暗号通貨開発"
+        "title": "ErgoScriptスマートコントラクト言語 | ゼロ知識証明と形式検証"
       },
       "hero": {
-        "title": "ErgoScript",
-        "subtitle": "eUTXO台帳上の設計上数学的なスマートコントラクト",
-        "description": "共有グローバル状態なし、ファーストクラスのSigmaプロトコル、検証可能な実行。設計上予測可能な安全なアプリケーションを構築します。"
+        "title": "ErgoScript"
       },
       "quickStart": {
         "title": "クイックスタート",
-        "learnErgoScript": "ErgoScriptを学ぶ",
-        "viewCode": "コードを見る"
+        "learnErgoScript": "ErgoScriptを学ぶ"
       },
       "keyFeatures": [
         {
-          "title": "セキュリティ最優先",
-          "description": "再入攻撃なし、予測可能な実行コスト、形式検証サポート"
+          "title": "セキュリティ最優先"
         },
         {
-          "title": "表現力",
-          "description": "豊富な型システム、Sigmaプロトコル、マルチステージコントラクト"
+          "title": "表現力"
         },
         {
-          "title": "コスト効率",
-          "description": "予測可能な手数料、並列実行、eUTXOに最適化"
+          "title": "コスト効率"
         },
         {
-          "title": "合成可能",
-          "description": "モジュラー設計、再利用可能なコンポーネント、プロトコル相互運用性"
+          "title": "合成可能"
         },
         {
-          "title": "検証可能",
-          "description": "数学的証明、形式検証、監査可能なロジック"
+          "title": "検証可能"
         },
         {
-          "title": "暗号技術ネイティブ",
-          "description": "組み込みSigmaプロトコル、ゼロ知識証明、高度な署名"
+          "title": "暗号技術ネイティブ"
         }
       ],
       "tabs": {
@@ -2856,85 +1644,32 @@
         "resources": "リソース"
       },
       "deepDive": {
-        "title": "ErgoScriptの詳細解説",
-        "description": "ErgoScriptは高度な契約的マネー機能を持つ暗号通貨として設計されています。"
+        "title": "ErgoScriptの詳細解説"
       },
       "codeExamples": {
         "title": "コード例",
         "timelock": {
-          "title": "タイムロックコントラクト",
-          "description": "特定のブロック高まで資金をロック",
-          "code": "{\n  val deadline = 500000 // Block height\n  val recipient = PK(\"9f4QF8AD1nQ3nJahQVkMj8hFSVVzVom77b52JU7EW71Zexg6N8v\")\n  \n  (HEIGHT > deadline) && recipient\n}"
+          "title": "タイムロックコントラクト"
         },
         "multisig": {
-          "title": "マルチシグウォレット",
-          "description": "資金を使うために複数の署名が必要",
-          "code": "{\n  val alice = PK(\"9f4QF8AD1nQ3nJahQVkMj8hFSVVzVom77b52JU7EW71Zexg6N8v\")\n  val bob = PK(\"9f5QF8AD1nQ3nJahQVkMj8hFSVVzVom77b52JU7EW71Zexg6N8v\")\n  val charlie = PK(\"9f6QF8AD1nQ3nJahQVkMj8hFSVVzVom77b52JU7EW71Zexg6N8v\")\n  \n  atLeast(2, Coll(alice, bob, charlie))\n}"
+          "title": "マルチシグウォレット"
         },
         "oracle": {
-          "title": "オラクルデータコントラクト",
-          "description": "コントラクト実行のために外部データを使用",
-          "code": "{\n  val oracleBox = CONTEXT.dataInputs(0)\n  val price = oracleBox.R4[Long].get\n  val threshold = 100000L // $1000 in cents\n  \n  price > threshold\n}"
+          "title": "オラクルデータコントラクト"
         }
       },
-      "technicalDetails": [
-        {
-          "aspect": "言語設計",
-          "detail": "関数型プログラミング原則を持つScalaベース"
-        },
-        {
-          "aspect": "実行モデル",
-          "detail": "共有グローバル状態なしのeUTXOモデル"
-        },
-        {
-          "aspect": "暗号基盤",
-          "detail": "ゼロ知識証明のためのSigmaプロトコルに構築"
-        },
-        {
-          "aspect": "形式検証",
-          "detail": "コントラクトの正確性の数学的証明"
-        }
-      ],
       "useCases": [
         {
-          "title": "DeFiプロトコル",
-          "description": "分散型取引所、レンディングプラットフォーム、イールドファーミングプロトコルを構築",
-          "examples": [
-            "SigmaUSDステーブルコイン",
-            "ErgoDEX取引所",
-            "Spectrum Finance",
-            "DuckPoolsレンディング"
-          ]
+          "title": "DeFiプロトコル"
         },
         {
-          "title": "オラクルシステム",
-          "description": "スマートコントラクト向けの信頼性の高いデータフィードを作成",
-          "examples": [
-            "価格オラクル",
-            "気象データ",
-            "スポーツ結果",
-            "IoTセンサー"
-          ]
+          "title": "オラクルシステム"
         },
         {
-          "title": "プライバシーアプリケーション",
-          "description": "プライバシー保護スマートコントラクトを実装",
-          "examples": [
-            "ErgoMixer",
-            "リングシグネチャ",
-            "ステルスアドレス",
-            "プライベート投票"
-          ]
+          "title": "プライバシーアプリケーション"
         },
         {
-          "title": "トークンシステム",
-          "description": "カスタムトークンとNFTを作成・管理",
-          "examples": [
-            "NFTマーケットプレイス",
-            "ゲームトークン",
-            "ロイヤリティプログラム",
-            "ガバナンストークン"
-          ]
+          "title": "トークンシステム"
         }
       ],
       "comparison": {
@@ -2943,44 +1678,10 @@
           "title": "コード比較: 2-of-3マルチシグ",
           "ergoscript": {
             "title": "ErgoScript",
-            "code": "atLeast(2, Coll(proveDlog(A), proveDlog(B), proveDlog(C)))",
-            "description": "組み込み暗号プリミティブを使った宣言的ロジック"
+            "code": "atLeast(2, Coll(proveDlog(A), proveDlog(B), proveDlog(C)))"
           },
           "solidity": {
-            "title": "Solidity",
-            "code": "require(validSignatures >= 2, \"Need 2+ sigs\");\nfor (uint i = 0; i < signers.length; i++) {\n  if (verify(signers[i], signature[i])) {\n    validSignatures++;\n  }\n}",
-            "description": "ループ、状態変数、手動検証を持つ命令型ロジック"
-          }
-        },
-        "table": {
-          "language": "言語",
-          "paradigm": "パラダイム",
-          "security": "セキュリティ",
-          "verification": "検証",
-          "privacy": "プライバシー",
-          "ergoscript": {
-            "paradigm": "関数型",
-            "security": "eUTXO + 形式",
-            "verification": "組み込み",
-            "privacy": "Sigmaプロトコル"
-          },
-          "solidity": {
-            "paradigm": "命令型",
-            "security": "アカウントベース",
-            "verification": "外部ツール",
-            "privacy": "限定的"
-          },
-          "plutus": {
-            "paradigm": "関数型",
-            "security": "eUTXO",
-            "verification": "形式的手法",
-            "privacy": "限定的"
-          },
-          "move": {
-            "paradigm": "リソース指向",
-            "security": "リソース安全",
-            "verification": "Move Prover",
-            "privacy": "なし"
+            "title": "Solidity"
           }
         }
       },
@@ -3006,47 +1707,35 @@
         ]
       },
       "cta": {
-        "title": "ErgoScriptで構築を始める",
-        "description": "安全で検証可能なスマートコントラクトを構築する準備はできていますか？リソースを探索してコミュニティに参加しましょう。",
-        "buttons": {
-          "tryPlayground": "プレイグラウンドを試す",
-          "viewDocumentation": "ドキュメントを見る"
-        }
+        "title": "ErgoScriptで構築を始める"
       },
       "features": [
         {
           "title": "形式検証サポート",
-          "description": "宣言的制約とファーストクラス暗号プリミティブを通じて形式検証と監査可能性をサポート",
-          "icon": "Shield"
+          "description": "宣言的制約とファーストクラス暗号プリミティブを通じて形式検証と監査可能性をサポート"
         },
         {
           "title": "eUTXOセキュリティモデル",
-          "description": "アカウントベースのシステムに共通する再入脆弱性クラスはeUTXOには存在しない",
-          "icon": "Lock"
+          "description": "アカウントベースのシステムに共通する再入脆弱性クラスはeUTXOには存在しない"
         },
         {
           "title": "決定論的実行",
-          "description": "計算複雑性は予測可能ですが、ネットワーク手数料は市場主導です",
-          "icon": "Zap"
+          "description": "計算複雑性は予測可能ですが、ネットワーク手数料は市場主導です"
         },
         {
           "title": "ネイティブSigmaプロトコル",
-          "description": "マルチシグネチャ、閾値、リングシグネチャ構成のファーストクラスサポート",
-          "icon": "Code"
+          "description": "マルチシグネチャ、閾値、リングシグネチャ構成のファーストクラスサポート"
         },
         {
           "title": "UTXO並行性",
-          "description": "高競合シナリオのバッチャーパターンによる並列トランザクション処理",
-          "icon": "CheckCircle"
+          "description": "高競合シナリオのバッチャーパターンによる並列トランザクション処理"
         },
         {
           "title": "制限された計算",
-          "description": "安全のためスクリプト内でチューリング完全ではないが、シーケンスで複雑な動作を表現可能",
-          "icon": "Code"
+          "description": "安全のためスクリプト内でチューリング完全ではないが、シーケンスで複雑な動作を表現可能"
         }
       ],
       "buttons": {
-        "learnErgoScript": "ErgoScriptを学ぶ",
         "tryPlayground": "プレイグラウンドを試す"
       },
       "quickStartSection": {
@@ -3054,30 +1743,21 @@
         "items": [
           {
             "title": "オンラインプレイグラウンドを試す",
-            "description": "ブラウザでErgoScriptを書いてテストする",
-            "icon": "Terminal"
+            "description": "ブラウザでErgoScriptを書いてテストする"
           },
           {
             "title": "ドキュメントを読む",
-            "description": "包括的なガイドとAPIリファレンス",
-            "icon": "BookOpen"
+            "description": "包括的なガイドとAPIリファレンス"
           },
           {
             "title": "コミュニティに参加",
-            "description": "経験豊富な開発者からサポートを得る",
-            "icon": "Users"
+            "description": "経験豊富な開発者からサポートを得る"
           }
         ]
       },
       "sections": {
         "keyFeatures": "主な機能",
-        "howCompares": "ErgoScriptとの比較",
-        "faq": "よくある質問"
-      },
-      "tabsSection": {
-        "deepDive": "詳細解説",
-        "useCases": "ユースケース",
-        "resources": "リソース"
+        "howCompares": "ErgoScriptとの比較"
       },
       "securityCard": {
         "title": "セキュリティ最優先",
@@ -3085,18 +1765,15 @@
         "items": [
           {
             "title": "形式検証サポート",
-            "description": "宣言的制約が外部検証ツールと監査を可能にする",
-            "icon": "Microscope"
+            "description": "宣言的制約が外部検証ツールと監査を可能にする"
           },
           {
             "title": "eUTXOセキュリティモデル",
-            "description": "共有グローバル状態なしで再入脆弱性クラスを排除",
-            "icon": "ShieldCheck"
+            "description": "共有グローバル状態なしで再入脆弱性クラスを排除"
           },
           {
             "title": "ネイティブSigmaプロトコル",
-            "description": "マルチパーティ署名のためのファーストクラス暗号プリミティブ",
-            "icon": "Zap"
+            "description": "マルチパーティ署名のためのファーストクラス暗号プリミティブ"
           }
         ]
       },
@@ -3106,18 +1783,15 @@
         "items": [
           {
             "title": "インタラクティブプレイグラウンド",
-            "description": "セットアップなしでブラウザで即座にコントラクトをテスト",
-            "icon": "FileText"
+            "description": "セットアップなしでブラウザで即座にコントラクトをテスト"
           },
           {
             "title": "豊富なツールエコシステム",
-            "description": "Java、JavaScript、Python等向けSDK",
-            "icon": "KeyRound"
+            "description": "Java、JavaScript、Python等向けSDK"
           },
           {
             "title": "豊富な例",
-            "description": "本番環境対応コントラクトテンプレートから学ぶ",
-            "icon": "Puzzle"
+            "description": "レビュー済みのコントラクト例と再利用できるテンプレートから学ぶ"
           }
         ]
       },
@@ -3126,20 +1800,16 @@
         "description": "予測可能なコストと形式検証で安全な金融アプリケーションを構築します。",
         "items": [
           {
-            "name": "ノンカストディアルDeFiプロトコル",
-            "icon": "Shield"
+            "name": "ノンカストディアルDeFiプロトコル"
           },
           {
-            "name": "カスタムマルチシグウォレット",
-            "icon": "KeyRound"
+            "name": "カスタムマルチシグウォレット"
           },
           {
-            "name": "分散型オラクルネットワーク",
-            "icon": "Eye"
+            "name": "分散型オラクルネットワーク"
           },
           {
-            "name": "ステーブルコインとネイティブトークン",
-            "icon": "Coins"
+            "name": "ステーブルコインとネイティブトークン"
           }
         ]
       },
@@ -3148,20 +1818,16 @@
         "description": "プライバシー保護とガバナンスソリューションのための高度な暗号技術を活用します。",
         "items": [
           {
-            "name": "プライバシーツールとミキサー（お住まいの地域の法的地位を確認してください）",
-            "icon": "Eye"
+            "name": "プライバシーツールとミキサー（お住まいの地域の法的地位を確認してください）"
           },
           {
-            "name": "DAOとガバナンスシステム",
-            "icon": "Users"
+            "name": "DAOとガバナンスシステム"
           },
           {
-            "name": "高度なNFTコントラクト",
-            "icon": "Puzzle"
+            "name": "高度なNFTコントラクト"
           },
           {
-            "name": "SPV/NIPoPoWベースのプロトコル",
-            "icon": "ArrowLeftRight"
+            "name": "SPV/NIPoPoWベースのプロトコル"
           }
         ]
       },
@@ -3170,20 +1836,16 @@
         "description": "インタラクティブなチュートリアルと包括的なドキュメントでErgoScriptの旅を始めましょう。",
         "items": [
           {
-            "name": "ErgoScriptプレイグラウンド",
-            "external": true
+            "name": "ErgoScriptプレイグラウンド"
           },
           {
-            "name": "公式ドキュメント",
-            "external": true
+            "name": "公式ドキュメント"
           },
           {
-            "name": "コード例とチュートリアル",
-            "external": false
+            "name": "コード例とチュートリアル"
           },
           {
-            "name": "プレイブック",
-            "external": false
+            "name": "プレイブック"
           }
         ]
       },
@@ -3192,20 +1854,16 @@
         "description": "お好みの環境でErgoScriptを使って構築するための必須ツールとSDK。",
         "items": [
           {
-            "name": "JVMとAndroid向けAppkit",
-            "external": true
+            "name": "JVMとAndroid向けAppkit"
           },
           {
-            "name": "ErgoScriptコンパイラ",
-            "external": true
+            "name": "ErgoScriptコンパイラ"
           },
           {
-            "name": "SDKとAPI",
-            "external": false
+            "name": "SDKとAPI"
           },
           {
-            "name": "Node.jsライブラリ",
-            "external": true
+            "name": "Node.jsライブラリ"
           }
         ]
       },
@@ -3214,24 +1872,16 @@
         "description": "セキュリティと数学的精度をコア原則として一から構築されています。",
         "items": [
           {
-            "title": "eUTXO - 拡張Bitcoinモデル",
-            "description": "Bitcoin Scriptのように、アカウントではなく出力で動作します。BTCとは異なり、スクリプトはDeFi、DAO、複雑なコントラクトに対してはるかに強力です。",
-            "icon": "Layers"
+            "title": "eUTXO - 拡張Bitcoinモデル"
           },
           {
-            "title": "共有状態なし、グローバル変数なし",
-            "description": "再入脆弱性クラスを排除; 一部のMEVパターンを軽減するが、フロントランニングを完全には防げない。",
-            "icon": "ShieldCheck"
+            "title": "共有状態なし、グローバル変数なし"
           },
           {
-            "title": "暗号優先設計",
-            "description": "Sigmaプロトコルとゼロ知識証明がネイティブ。外部ライブラリや複雑な実装不要。",
-            "icon": "Lock"
+            "title": "暗号優先設計"
           },
           {
-            "title": "予測可能な実行コスト",
-            "description": "スクリプト実行コストは静的に制限されている。最終的なネットワーク手数料は依然として市場主導（メモリプール条件）。",
-            "icon": "Zap"
+            "title": "予測可能な実行コスト"
           }
         ]
       },
@@ -3241,23 +1891,19 @@
         "items": [
           {
             "title": "制限された計算",
-            "description": "無限ループを防ぎすべてのコントラクトが予測可能に終了することを保証するため意図的に制限されている。",
-            "icon": "Shield"
+            "description": "無限ループを防ぎすべてのコントラクトが予測可能に終了することを保証するため意図的に制限されている。"
           },
           {
             "title": "宣言的スクリプティング",
-            "description": "どのように達成するかではなく何を達成したいかを表現する。より読みやすくエラーが少ない。",
-            "icon": "FileText"
+            "description": "どのように達成するかではなく何を達成したいかを表現する。より読みやすくエラーが少ない。"
           },
           {
             "title": "暗号ノートパッド",
-            "description": "コントラクトを命令型プログラムではなく数学的証明として考える。より安全で検証しやすい。",
-            "icon": "Puzzle"
+            "description": "コントラクトを命令型プログラムではなく数学的証明として考える。より安全で検証しやすい。"
           },
           {
             "title": "数学的検証",
-            "description": "形式的手法と数学的証明により、コントラクトが意図通りに機能することを保証します。",
-            "icon": "Microscope"
+            "description": "形式的手法と数学的証明により、コントラクトが意図通りに機能することを保証します。"
           }
         ]
       },
@@ -3281,14 +1927,7 @@
           "formalVerification": "形式検証",
           "learningCurve": "学習曲線",
           "transactionCosts": "トランザクションコスト"
-        },
-        "legend": {
-          "ergoAdvantages": "ErgoScriptの利点",
-          "strongFeatures": "強力な機能",
-          "moderateCapabilities": "中程度の機能",
-          "limitations": "制限"
-        },
-        "caption": "プラットフォームタイプ、言語ベース、セキュリティ機能、開発特性を含むスマートコントラクト言語の包括的な比較。"
+        }
       },
       "codeComparison": {
         "title": "コード比較: 2-of-3マルチシグ",
@@ -3305,18 +1944,45 @@
       "breadcrumbs": {
         "technology": "テクノロジー",
         "ergoscript": "ErgoScript"
+      },
+      "languageTable": {
+        "accountsEvm": "アカウント（EVM）",
+        "accountsOrObjects": "アカウント（Aptos）、オブジェクト（Sui）",
+        "scalaLike": "Scalaに似た言語で、Sigmaプロトコルが基盤",
+        "jsLike": "JavaScriptやC++に似た言語",
+        "forthLike": "スタックベースで、Forthに似た言語",
+        "rustLike": "Rustに似た言語",
+        "noEveryScriptEnds": "いいえ：スクリプトは必ず終了する",
+        "yesGas": "はい（ガスの範囲内）",
+        "yesUnits": "はい（実行ユニットの範囲内）",
+        "no": "いいえ",
+        "staticTypes": "静的型付け",
+        "staticTypesHaskell": "静的型付け（Haskell）",
+        "noTypes": "型なし",
+        "staticTypesResources": "静的型付け、資産はリソースとして扱う",
+        "noSharedState": "共有状態がなく、再入が起きない",
+        "sharedState": "共有状態があり、再入への対策が必要",
+        "fewFeatures": "機能が少なく、誤用しにくい",
+        "resourcesKept": "リソースは複製も紛失もできない",
+        "sigmaBuiltIn": "Sigmaプロトコルが言語の一部",
+        "librariesPrecompiles": "ライブラリとプリコンパイル",
+        "chosenCurves": "一部の曲線向けの組み込み関数",
+        "signaturesHashes": "署名とハッシュのみ",
+        "standardModules": "標準ライブラリのモジュール",
+        "stainless": "Stainless（Scalaで書かれたコントラクト向け）",
+        "smtChecker": "SMTCheckerと外部ツール",
+        "agdaHaskell": "AgdaとHaskellのツール",
+        "miniscript": "一般的な条件にはMiniscript",
+        "knownBeforeSigning": "署名前にわかる",
+        "gasPrice": "ガス価格による",
+        "blockSpace": "ブロックスペースの需要による"
       }
     },
     "privacyFeatures": {
       "title": "プライバシー機能",
-      "subtitle": "選択によるプライバシーと選択的開示",
       "description": "金融の自由とプライバシーは表裏一体です。Ergoはプライバシー機能を後付けではなく、プロトコルのコアに直接組み込んでいます。",
-      "lastUpdated": "最終更新",
-      "skipToContent": "コンテンツへスキップ",
       "seo": {
         "title": "Ergoのプライバシー — Sigmaプロトコル、ミキサー、機密資産",
-        "description": "Ergoはプロトコルにプライバシーを組み込んでいます：Sigmaプロトコル、リング/閾値署名、ErgoMixer、機密資産、選択的開示。",
-        "keywords": "Ergoプライバシー,Sigmaプロトコル,リング署名,ゼロ知識証明,ErgoMixer,機密トランザクション",
         "faq": {
           "whatFeatures": {
             "question": "Ergoはどのようなプライバシー機能を提供していますか？",
@@ -3336,57 +2002,29 @@
         "explorePrivacy": "プライバシーを探索",
         "tryErgoMixer": "ErgoMixerを試す"
       },
-      "navigation": {
-        "what": "概要",
-        "technologies": "技術",
-        "useCases": "ユースケース",
-        "faq": "よくある質問"
-      },
       "privacyLevels": {
         "title": "プライバシーレベル",
         "basic": {
           "title": "基本プライバシー",
-          "description": "仮名アドレスを使用した標準トランザクション",
-          "features": {
-            "pseudonymous": "仮名アドレス",
-            "utxoBenefits": "UTXOモデルの利点",
-            "basicPrivacy": "基本的なトランザクションプライバシー"
-          }
+          "description": "仮名アドレスを使用した標準トランザクション"
         },
         "enhanced": {
           "title": "強化プライバシー",
-          "description": "トランザクションのミキシングとリンク不可能性のためにErgoMixerを使用",
-          "features": {
-            "mixing": "トランザクションミキシング",
-            "unlinkability": "アドレスのリンク不可能性",
-            "amountObfuscation": "金額の難読化"
-          }
+          "description": "トランザクションのミキシングとリンク不可能性のためにErgoMixerを使用"
         },
         "maximum": {
           "title": "最大プライバシー",
-          "description": "ゼロ知識証明とリング署名を備えたSigmaプロトコル",
-          "features": {
-            "zeroKnowledge": "ゼロ知識証明",
-            "ringSignatures": "リング署名",
-            "confidentialAssets": "機密資産",
-            "privateContracts": "プライベートスマートコントラクト"
-          }
+          "description": "ゼロ知識証明とリング署名を備えたSigmaプロトコル"
         }
       },
       "bestPractices": {
-        "title": "制限とベストプラクティス",
-        "offChainAnalysis": "オフチェーンのネットワーク/行動分析によりユーザーの匿名性が失われる場合があります。",
-        "useDelays": "遅延を使用し、往復パターンを避け、アドレスを再利用しないでください。",
-        "checkAnonymitySet": "ミキシング前に現在の匿名セットのサイズを確認してください。"
+        "title": "制限とベストプラクティス"
       },
       "whyPrivacyMatters": {
-        "title": "プライバシーが重要な理由",
-        "description1": "デジタル化が進む世界において、金融プライバシーは不正行為を隠すためのものではなく、基本的権利を守るためのものです。プライバシーは表現の自由を可能にし、差別から守り、金融活動をあなた自身のものにします。",
-        "description2": "Ergoは、プライバシーと透明性が共存できることを認識しています。透明で監査可能なブロックチェーンエコシステムに参加しながら、トランザクションをプライベートに保つ選択ができるべきです。"
+        "title": "プライバシーが重要な理由"
       },
       "technologiesSection": {
-        "title": "主要プライバシー技術",
-        "docsLink": "ドキュメント"
+        "title": "主要プライバシー技術"
       },
       "technologies": {
         "sigmaProtocols": {
@@ -3409,60 +2047,47 @@
             "configurableAnonymity": "設定可能な匿名性"
           }
         },
-        "confidentialAssets": {
-          "title": "機密資産",
-          "description": "最大限のプライバシーのために、隠された金額とルールを持つトークンを発行します。",
+        "stealthAddresses": {
+          "title": "ステルスアドレス",
+          "description": "支払いごとに新しい使い捨てアドレスを使うため、受け取った支払いを公開アドレスと結び付けられません。",
           "features": {
-            "hiddenAmounts": "隠されたトークン金額",
-            "privateContracts": "プライベートスマートコントラクト",
-            "confidentialTransactions": "機密トランザクション",
-            "selectiveDisclosure": "選択的開示"
+            "oneTime": "使い捨てアドレス",
+            "standard": "EIP-41 標準",
+            "ergoMixer": "ErgoMixer が対応",
+            "receiver": "受取人のプライバシー"
           }
         }
       },
-      "advantages": {
-        "noTrustedSetup": "信頼できるセットアップ不要 — 純粋な暗号学的セキュリティ",
-        "flexibleFeatures": "dApps、DeFi、NFTで使用可能な柔軟なプライバシー機能",
-        "openSource": "オープンソースで査読済みの暗号技術",
-        "composable": "Ergoの他の機能と合成可能",
-        "builtInProtocol": "後付けではなくプロトコルに組み込み済み",
-        "mathematicalSecurity": "数学的に証明されたセキュリティ保証"
-      },
       "useCasesSection": {
-        "title": "Ergoのプライバシーでできること",
-        "guideLink": "ガイド"
+        "title": "Ergoのプライバシーでできること"
       },
       "useCases": {
         "privateTransactions": {
           "title": "プライベートトランザクション",
-          "description": "ERGとトークンをミキシングして強力なオンチェーン匿名性を実現（現在の匿名セット内）",
-          "example": "ErgoMixer"
+          "description": "ERGとトークンをミキシングして強力なオンチェーン匿名性を実現（現在の匿名セット内）"
         },
-        "confidentialDefi": {
-          "title": "機密DeFi",
-          "description": "プライベートな残高とロジックを持つDeFiアプリケーションを構築",
-          "example": "プライベートDEX注文"
+        "groupAccess": {
+          "title": "グループとしての行動",
+          "description": "グループの誰が署名したかを示さずに、メンバーの誰でもコントラクトで操作できます"
         },
         "anonymousVoting": {
           "title": "匿名投票",
-          "description": "秘密投票を持つDAOと投票システムを作成",
-          "example": "DAOガバナンス"
+          "description": "秘密投票を持つDAOと投票システムを作成"
         },
         "privateNfts": {
           "title": "プライベートNFT",
-          "description": "隠されたメタデータまたは所有者情報を持つNFT",
-          "example": "機密コレクタブル"
+          "description": "隠されたメタデータまたは所有者情報を持つNFT"
         }
       },
       "faq": {
         "title": "よくある質問",
         "privacyLevel": {
           "question": "Ergoはどのレベルのプライバシーを提供しますか？コインミキシングだけですか？",
-          "answer": "Ergoは単一の機能ではなく、多層的なプライバシーを提供します。その中核にあるのはSigmaプロトコルです — データを隠すことができる強力な暗号技術です。その上でErgoMixer（ノンカストディアルのコミュニティツール）が動作しており、eUTXO空間で最初の非インタラクティブでトラストレスなミキサーです。トランザクション間のリンクを切断し、オンチェーンで強力な匿名性を提供します。"
+          "answer": "ツールは 1 つではありません。シグマプロトコルはコアプロトコルの一部で、背後にある秘密を明かさずに何かを証明できます。コミュニティが作ったノンカストディアルのツール ErgoMixer は、これを使ってアドレス間のつながりを切ります。ステルスアドレスは、支払いを受け取る人を守ります。金額とトークンの種類はチェーン上で見え、ミキシングの強さは参加者の数に左右されます。"
         },
         "suspicious": {
           "question": "プライバシー機能を使用すると、トランザクションが疑わしく見えませんか？",
-          "answer": "むしろ逆です。プライバシーツールはErgoエコシステムのコア部分であるため、それらの使用は標準的です。多くの人がコインをミキシングすると、溶け込みやすい大きな匿名セットが形成されます。Ergoでは、金融データを保護することが標準的な慣行であり、疑惑の理由ではありません。"
+          "answer": "起こり得ます。ミキシングはチェーン上で見えるため、ミキシング済みのコインについて質問したり、受け入れを断ったりする取引所やサービスがあります。コインを送る前にサービスの規則を確認し、資金の出所を示す記録を残してください。プライバシーツールを使うことは、悪いことをしたという意味ではありません。"
         },
         "criminals": {
           "question": "このようなプライバシーは犯罪者を引きつけませんか？",
@@ -3470,32 +2095,23 @@
         },
         "auditProof": {
           "question": "税務調査や監査のためにトランザクションを証明する必要がある場合はどうすればよいですか？",
-          "answer": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
+          "answer": "何を見せるかは自分で決められます。Ergo に専用の閲覧キーはありませんが、自分のアドレスとトランザクションを監査人に示し、管理していることを証明できます。残りの履歴を公開する必要はありません。後で必要になることがあるため、支払いとミキシングの記録を残しておきましょう。"
         }
       },
       "cta": {
-        "title": "設計によるプライバシー、デフォルトによるセキュリティ",
-        "description": "Ergoのプライバシー機能は単なる追加機能ではなく、プラットフォームのアーキテクチャの根幹です。暗号学的に証明されたプライバシーで真の金融の自由を体験してください。",
-        "buttons": {
-          "tryErgoMixer": "ErgoMixerを試す（ノンカストディアルコミュニティツール）",
-          "privacyDocs": "プライバシードキュメント"
-        }
+        "title": "設計によるプライバシー、デフォルトによるセキュリティ"
       },
       "howTo": {
         "title": "ErgoMixerでプライバシーを向上させる方法",
-        "description": "遅延と大きな匿名セットを使用してErgoMixerでオンチェーンプライバシーを向上させるための概要手順。",
         "steps": {
           "prepareFunds": {
-            "title": "資金の準備",
-            "description": "資金を分割し、アドレスの再利用を避ける。"
+            "title": "資金の準備"
           },
           "runMix": {
-            "title": "ミックスの実行",
-            "description": "より大きな匿名セットのためにラウンド数/遅延を選択する。"
+            "title": "ミックスの実行"
           },
           "waitAndSpend": {
-            "title": "待機して使用",
-            "description": "遅延後に使用し、直接的なリンク可能性を避ける。"
+            "title": "待機して使用"
           }
         }
       }
@@ -3692,19 +2308,8 @@
         "directConnection": "直接接続",
         "relation": "関連技術"
       },
-      "tldr": {
-        "title": "主要技術の概要",
-        "eutxo": "拡張UTXOがセキュリティとスマートコントラクトの表現力を提供",
-        "ergoscript": "組み込みの暗号プリミティブを持つ関数型言語",
-        "autolykos": "分散化を確保するASIC耐性コンセンサス",
-        "sigma": "信頼できるセットアップなしのゼロ知識証明",
-        "storageRent": "ブロックチェーンの肥大化を防ぐ持続可能な経済学",
-        "nipopows": "暗号学的セキュリティを持つ効率的なライトクライアント",
-        "nativeTokens": "プロトコルレベルでのファーストクラスのマルチアセットサポート"
-      },
       "transactionLifecycle": {
         "title": "トランザクションのライフサイクル",
-        "subtitle": "Ergoのアーキテクチャにおけるトランザクションの流れ",
         "steps": {
           "creation": {
             "title": "トランザクションの作成",
@@ -3730,7 +2335,6 @@
       },
       "dappPatterns": {
         "title": "一般的なdAppパターン",
-        "subtitle": "Ergoアプリケーションの実証済みアーキテクチャパターン",
         "dex": {
           "title": "DEXオーダーパターン",
           "description": "ボックスチェーニングを使用したアトミックスワップ実行",
@@ -3857,10 +2461,8 @@
       },
       "furtherReading": {
         "title": "さらに読む",
-        "subtitle": "Ergoの技術をより深く掘り下げる",
         "ergoscript": "ErgoScriptガイド",
         "eutxo": "eUTXO詳細解説",
-        "documentation": "技術ドキュメント",
         "sourceCode": "ソースコード",
         "descriptions": {
           "ergoscript": "スマートコントラクト言語を学ぶ",
@@ -3872,103 +2474,10 @@
     }
   },
   "technologyPages": {
-    "securePow": {
-      "title": "セキュアPoW",
-      "subtitle": "公平なマイニングとネットワークセキュリティを確保するASIC耐性Autolykos v2アルゴリズム",
-      "seo": {
-        "title": "Autolykosマイニングアルゴリズム | ErgoのASIC耐性GPU マイニング",
-        "description": "Autolykos v2を使用してGPUでErgoをマイニング — エネルギー効率に優れたASIC耐性アルゴリズム。コンシューマーハードウェアでERGを採算性良くソロマイニング。完全なマイニングガイド付き。",
-        "keywords": "autolykos, ergoマイニング, ASIC耐性, GPUマイニング, プルーフオブワーク, セキュアマイニングアルゴリズム"
-      },
-      "features": {
-        "0": {
-          "title": "ASIC耐性",
-          "description": "メモリハードアルゴリズムによりASICの支配を防ぎ、マイニングの分散化を維持"
-        },
-        "1": {
-          "title": "エネルギー効率",
-          "description": "セキュリティ保証を維持しながらBitcoinのSHA-256よりも効率的"
-        },
-        "2": {
-          "title": "公平なマイニング",
-          "description": "GPU対応の設計により誰もがネットワークセキュリティに参加可能"
-        }
-      },
-      "networkStats": {
-        "0": {
-          "label": "ネットワークハッシュレート",
-          "value": "12.5 TH/s",
-          "change": "+5.2%"
-        },
-        "1": {
-          "label": "アクティブマイナー数",
-          "value": "2,847",
-          "change": "+12.1%"
-        },
-        "2": {
-          "label": "ブロック時間",
-          "value": "2.0分",
-          "change": "安定"
-        },
-        "3": {
-          "label": "難易度",
-          "value": "1.2P",
-          "change": "+3.8%"
-        }
-      },
-      "benefitsTitle": "Autolykosが重要な理由",
-      "benefits": {
-        "0": "ASIC耐性によりマイニングの集中化を防止",
-        "1": "従来のPoWと比較してエネルギー消費を削減",
-        "2": "コンシューマーハードウェアで採算性のあるマイニングを実現",
-        "3": "メモリハードパズルによりネットワークセキュリティを維持",
-        "4": "マイニング報酬の公平な分配をサポート",
-        "5": "マイニングハードウェアの独占に対する将来への備え"
-      },
-      "miningCommandTitle": "マイニングを開始する",
-      "exampleCommand": "ergominer --pool stratum+tcp://pool.example.com:4444 --wallet YOUR_WALLET_ADDRESS",
-      "faqTitle": "よくある質問",
-      "faq": {
-        "0": {
-          "question": "Autolykosとは何ですか？",
-          "answer": "Autolykos v2はErgoのメモリハードプルーフオブワークアルゴリズムで、ASIC耐性でGPU対応に設計されており、マイニングの分散化を維持します。"
-        },
-        "1": {
-          "question": "なぜAutolykosはASIC耐性なのですか？",
-          "answer": "Autolykosは大幅なメモリ帯域幅を必要とするため、コンシューマーGPUで効率的に動作しながら、ASIC開発を経済的に実行不可能にします。"
-        },
-        "2": {
-          "question": "Autolykosはどれほどエネルギー効率的ですか？",
-          "answer": "AutolykosはBitcoinのSHA-256よりもエネルギー効率に優れており、セキュリティを維持しながらハッシュあたりの電力消費が少なくなっています。"
-        },
-        "3": {
-          "question": "自分のGPUでErgoをマイニングできますか？",
-          "answer": "はい！AutolykosはGPUマイニング向けに設計されています。最新のGPUのほとんどでERGを採算性良くマイニングでき、ホームマイナーもアクセスしやすくなっています。"
-        },
-        "4": {
-          "question": "Autolykosはどのように集中化を防止しますか？",
-          "answer": "Autolykosのメモリハードな性質により、特殊ASICの開発が高価になり、コンシューマーハードウェアを持つ個人マイナーがマイニングにアクセスしやすい状態が維持されます。"
-        },
-        "5": {
-          "question": "Ergoをマイニングするにはどのようなハードウェアが必要ですか？",
-          "answer": "少なくとも4GB VRAMを持つ最新のGPUが必要です。NVIDIA RTXシリーズやAMD RXシリーズのグラフィックカードが人気の選択肢です。"
-        }
-      },
-      "ctaTitle": "マイニングを始める準備はできていますか？",
-      "ctaButtons": {
-        "readGuide": "マイニングガイド",
-        "viewCode": "GitHubで見る"
-      }
-    },
     "eutxoModel": {
       "title": "eUTXOモデル",
       "subtitle": "Ergoの高度なスマートコントラクト機能の基盤",
       "description": "拡張UTXOはBitcoinの実証済みのセキュリティモデルとErgoScriptによる強力なスマートコントラクト機能を組み合わせ、並列実行を可能にし、脆弱性のクラス全体を排除します。",
-      "seo": {
-        "title": "eUTXOモデル：並列スマートコントラクト | Ergo",
-        "description": "Ergoの拡張UTXOモデルが並列実行、MEV耐性、合成可能なDeFiをどのように実現するかを学びます。設計上リエントランシー攻撃なし。",
-        "keywords": "eUTXO, 拡張UTXO, UTXOモデル, 並列実行, スマートコントラクト, MEV耐性, 合成可能性, Ergoブロックチェーン, DeFiセキュリティ, ボックスモデル"
-      },
       "buttons": {
         "learnMore": "詳細を学ぶ",
         "viewCode": "コードを見る"
@@ -4093,7 +2602,7 @@
         },
         "1": {
           "question": "eUTXOは複雑なDeFiアプリケーションを処理できますか？",
-          "answer": "はい！ErgoにはDEX（Spectrum）、レンディングプロトコル、ステーブルコイン（SigmaUSD）などがあります。eUTXOモデルはリエントランシーを防ぎ、並列実行を実現することで、これらをより安全にします。"
+          "answer": "はい。Ergo は DEX、レンディング、SigmaUSD などのステーブルコイン、その他の DeFi 要素に対応しています。ErgoDEX/Spectrum のような過去の実装は参考になりますが、利用前に現在の稼働状況を確認してください。eUTXO モデルはプロトコルレベルのリエントランシーをなくし、並列実行を可能にします。"
         },
         "2": {
           "question": "なぜeUTXOモデルはより拡張性が高いのですか？",
@@ -4104,19 +2613,12 @@
           "answer": "各ボックスには支出条件を定義するガードスクリプトがあります。ボックスを使う際、スクリプトが提供された入力で実行されます。trueを返せばボックスを使うことができます。これはアカウントベースの実行よりもシンプルで予測可能です。"
         }
       },
-      "relatedTitle": "学習を続ける",
-      "relatedSubtitle": "関連するErgo技術を探索する",
       "exampleLabel": "例"
     },
     "velvetForks": {
       "title": "ベルベットフォーク",
       "subtitle": "後方互換性のあるプロトコルアップグレード",
       "description": "破壊的な変更や強制アップグレードなしにプロトコルの進化を可能にします。ベルベットフォークはエコシステムの安定性を維持しながら、機能の段階的な採用を可能にします。",
-      "seo": {
-        "title": "ベルベットフォーク：後方互換性のあるプロトコルアップグレード | Ergo",
-        "description": "Ergoがベルベットフォークを通じて破壊的な変更なしにプロトコルの進化を可能にする方法を学びます。エコシステムの安定性を維持しながら機能を段階的に採用。",
-        "keywords": "ベルベットフォーク, プロトコルアップグレード, 後方互換性, ブロックチェーンの進化, ソフトフォーク, ハードフォーク"
-      },
       "buttons": {
         "readDocumentation": "ドキュメントを読む",
         "exploreOther": "他の技術を探索する"
@@ -4267,665 +2769,81 @@
         }
       },
       "relatedTitle": "関連技術"
-    },
-    "storageRent": {
-      "title": "ストレージレント",
-      "subtitle": "ストレージレントとは何ですか？",
-      "description": "Ergoのストレージレントシステムは、ブロックチェーンの肥大化を防ぎ、データストレージのコストを予測可能にすることで、長期的なネットワークの健全性を確保します。",
-      "seo": {
-        "title": "ストレージレントの説明 | Ergoの持続可能なブロックチェーン経済学",
-        "description": "ブロックチェーンの肥大化を永久に解決する革命的な経済モデル。ストレージレントが持続可能なブロックチェーンサイズ、永続的なマイナー報酬、効率的なリソース使用を確保する方法を学ぶ。",
-        "ogTitle": "ストレージレント | ブロックチェーンの持続可能性への解決策",
-        "ogDescription": "Ergoがストレージレントを通じて永続的なネットワークセキュリティを確保しながらブロックチェーンの肥大化を防ぐ方法。",
-        "twitterTitle": "ストレージレント | ブロックチェーンの肥大化を永久に解決",
-        "twitterDescription": "持続可能な経済学：自動クリーンアップ、永続的なマイナー報酬、効率的なブロックチェーン。"
-      },
-      "problems": [
-        {
-          "title": "ブロックチェーンの肥大化",
-          "description": "従来のブロックチェーンは無制限に成長し、フルノードの運用がますます費用がかかる",
-          "stats": "〜年間500GBの成長"
-        },
-        {
-          "title": "紛失コイン",
-          "description": "紛失または忘れられたコインの数百万がブロックチェーンの恒久的なオーバーヘッドを作り出す",
-          "stats": "〜供給量の20%"
-        },
-        {
-          "title": "マイナー収益",
-          "description": "ブロック報酬が時間とともに減少し、長期的なセキュリティを脅かす",
-          "stats": "4年ごとに-50%"
-        }
-      ],
-      "benefits": [
-        "無制限のブロックチェーン成長を防止",
-        "持続可能なマイナー収益を創出",
-        "ネットワークの分散化を保護",
-        "紛失・忘れられたコインをクリーンアップ",
-        "コストを予測可能にする",
-        "インセンティブを調整する"
-      ],
-      "timeline": [
-        {
-          "year": "ボックス作成時",
-          "status": "アクティブUTXO",
-          "description": "通常の動作、レント発生なし",
-          "details": "任意のトランザクションで4年タイマーがリセットされる"
-        },
-        {
-          "year": "4年後",
-          "status": "レントの発生開始",
-          "description": "継続的なストレージに対して少額の手数料が請求される",
-          "details": "4年間あたり約0.14 ERG"
-        },
-        {
-          "year": "ボックス枯渇時",
-          "status": "マイナーによるクレーム対象",
-          "description": "レントが支払われない場合、残りの価値はマイナーに送られる",
-          "details": "資金がアクティブな流通に戻る"
-        }
-      ],
-      "schema": {
-        "techArticle": {
-          "headline": "ストレージレント：持続可能なブロックチェーン経済学",
-          "description": "ストレージレントがブロックチェーンの肥大化を解決し、長期的な持続可能性を確保する方法"
-        },
-        "faq": {
-          "what": {
-            "question": "ストレージレントとは何ですか？",
-            "answer": "ストレージレントは、4年間の非活性後に未使用コインが最小限の手数料を支払うメカニズムであり、ブロックチェーンの肥大化を防ぎ、発行終了後もマイナーに永続的な報酬を提供します。"
-          },
-          "cost": {
-            "question": "ストレージレントのコストはいくらですか？",
-            "answer": "ストレージレントは4年ごとにUTXOあたり約0.14 ERGかかります。アクティブなユーザーはトランザクションでタイマーがリセットされるため、レントを支払うことはありません。"
-          },
-          "importance": {
-            "question": "なぜストレージレントは重要ですか？",
-            "answer": "ストレージレントは無制限の成長を防ぎ、ネットワークを軽量に保ち、発行終了後もマイナー報酬を通じた永続的なセキュリティを提供することで、ブロックチェーンの持続可能性を確保します。"
-          }
-        }
-      }
-    },
-    "nativeTokens": {
-      "title": "ネイティブトークン & NFT",
-      "subtitle": "プロトコルレベルでトークンとNFTを直接作成・取引する",
-      "description": "スマートコントラクト不要 — シンプルで安全、かつコスト効率の高いネイティブアセット。プロトコルレベルのセキュリティ保証により、1回のトランザクションでトークン、ステーブルコイン、NFTを発行できます。",
-      "details": "スマートコントラクト不要 — シンプルで安全、かつコスト効率の高いネイティブアセット。プロトコルレベルのセキュリティ保証により、1回のトランザクションでトークン、ステーブルコイン、NFTを発行できます。",
-      "lastUpdated": "最終更新",
-      "buttons": {
-        "exploreNftEcosystem": "NFTエコシステムを探索",
-        "tokenApiDocs": "トークンAPIドキュメント"
-      },
-      "navigation": {
-        "keyFeatures": "主な機能",
-        "assetTypes": "アセットタイプ",
-        "useCases": "ユースケース",
-        "faq": "よくある質問"
-      },
-      "keyMetrics": {
-        "title": "主要指標",
-        "tokenCreation": {
-          "name": "トークン作成",
-          "value": "1 TX",
-          "description": "1回のトランザクションで作成"
-        },
-        "creationCost": {
-          "name": "作成コスト",
-          "value": "約$0.01",
-          "description": "ERGの最小手数料"
-        },
-        "protocolSecurity": {
-          "name": "プロトコルセキュリティ",
-          "value": "100%",
-          "description": "ファーストクラスアセット"
-        },
-        "tokenTypes": {
-          "name": "トークンタイプ",
-          "value": "∞",
-          "description": "無限の可能性"
-        }
-      },
-      "whyNativeAssets": {
-        "title": "なぜネイティブアセットなのか？",
-        "subtitle": "複雑なスマートコントラクトを必要とする他のブロックチェーンとは異なり、Ergoはカスタムトークンをファーストクラスの市民として扱います"
-      },
-      "featuresSection": {
-        "title": "なぜネイティブアセットなのか？",
-        "subtitle": "複雑なスマートコントラクトを必要とする他のブロックチェーンとは異なり、Ergoはカスタムトークンをファーストクラスの市民として扱います"
-      },
-      "features": {
-        "0": {
-          "title": "プロトコルレベルのサポート",
-          "description": "ネイティブトークンはERG自体と同様に安全なファーストクラスの市民"
-        },
-        "1": {
-          "title": "スマートコントラクト不要",
-          "description": "複雑なコードやコントラクトなしにトークンを作成"
-        },
-        "2": {
-          "title": "即時作成",
-          "description": "1回のトランザクションでトークンを発行"
-        },
-        "3": {
-          "title": "低コスト",
-          "description": "トークンの作成と転送に最小限の手数料"
-        },
-        "4": {
-          "title": "豊富なメタデータ",
-          "description": "トークンデータをオンチェーンに直接格納"
-        },
-        "5": {
-          "title": "クロスチェーン対応",
-          "description": "マルチチェーン相互運用性のために構築"
-        }
-      },
-      "assetTypes": {
-        "title": "アセットタイプ",
-        "subtitle": "ネイティブプロトコルサポートであらゆる種類のデジタルアセットを作成"
-      },
-      "tabs": {
-        "tokens": "ファンジブルトークン",
-        "nfts": "NFT",
-        "stablecoins": "ステーブルコイン"
-      },
-      "useCasesSection": {
-        "title": "ユースケース",
-        "subtitle": "ネイティブトークン作成の恩恵を受けるアプリケーション"
-      },
-      "useCases": {
-        "0": {
-          "title": "ファンジブルトークン",
-          "description": "カスタム通貨とユーティリティトークンを作成"
-        },
-        "1": {
-          "title": "NFTコレクション",
-          "description": "デジタルアートとコレクタブルをローンチ"
-        },
-        "2": {
-          "title": "ステーブルコイン",
-          "description": "プロトコルセキュリティで安定した資産を発行"
-        },
-        "3": {
-          "title": "アセットトークン化",
-          "description": "リアルワールドアセットをオンチェーンでトークン化"
-        }
-      },
-      "codeExample": {
-        "title": "シンプルなトークン作成",
-        "subtitle": "数行のコードでトークンを作成",
-        "code": "// Token creation parameters\nval tokenName = \"MyToken\"\nval tokenDescription = \"My awesome token on Ergo\"\nval tokenDecimals = 2\nval tokenAmount = 1000000L\n\n// Create token in a single transaction\nval token = Minting.issueToken(\n  ergoClient = client,\n  tokenName = tokenName,\n  tokenDescription = tokenDescription,\n  tokenAmount = tokenAmount,\n  tokenDecimals = tokenDecimals,\n  mintingAddress = address,\n  txFee = Parameters.MinFee\n)\n\n// Token is now live on the blockchain!\nprintln(s\"Token ID: ${token.getId}\")\nprintln(s\"Token created in TX: ${token.creationTx}\")",
-        "note": "スマートコントラクトのデプロイなし、複雑なセットアップなし — シンプルなネイティブトークン作成だけ。"
-      },
-      "ecosystem": {
-        "title": "トークンエコシステム",
-        "subtitle": "ネイティブトークンのためのツールとプラットフォームの繁栄するエコシステム",
-        "marketplaces": {
-          "title": "マーケットプレイス",
-          "skyHarbor": "SkyHarbor - NFTマーケットプレイス",
-          "spectrum": "Spectrum - トークンDEX",
-          "auctionHouse": "ErgoAuctionHouse - オークションプラットフォーム"
-        },
-        "creationTools": {
-          "title": "作成ツール",
-          "ergoMixer": "ErgoMixer - プライバシートークン",
-          "tokenMinter": "Ergo Token Minter - シンプルUI",
-          "blitzTcg": "Blitz TCG - ゲーミングトークン"
-        },
-        "infrastructure": {
-          "title": "インフラ",
-          "tokenApi": "Token API - RESTエンドポイント",
-          "explorer": "Explorer - トークントラッキング",
-          "wallets": "Wallets - ネイティブサポート"
-        }
-      },
-      "faq": {
-        "0": {
-          "question": "Ergoのネイティブトークンとは何ですか？",
-          "answer": "ネイティブトークンはErgo上のファーストクラスアセットであり、スマートコントラクトなしにプロトコルレベルで直接作成・取引できます。ERG自体と同じセキュリティ保証を持ちます。"
-        },
-        "1": {
-          "question": "トークンの作成にはいくらかかりますか？",
-          "answer": "Ergoでトークンを作成するには、トランザクション手数料として約$0.01かかります。これはスマートコントラクトのデプロイを必要とする他のブロックチェーンよりも大幅に安価です。"
-        },
-        "2": {
-          "question": "ErgoでNFTを作成できますか？",
-          "answer": "はい、NFTはIPFSに格納された画像、説明、カスタムプロパティを含む豊富なメタデータをサポートする供給量1のネイティブトークンとして作成されます。"
-        },
-        "3": {
-          "question": "ネイティブトークンはDeFiと互換性がありますか？",
-          "answer": "はい、ネイティブトークンは完全なDeFi互換性を持ち、特別な統合要件なしにすべてのErgoアプリケーションとプロトコルで使用できます。"
-        }
-      },
-      "cta": {
-        "title": "ネイティブアセットの作成を始める",
-        "subtitle": "Ergoのネイティブアセット層でトークンとNFTをすでに発行した数千人のクリエイターに参加する",
-        "buttons": {
-          "readDocumentation": "ドキュメントを読む",
-          "learnAboutAgeUsd": "AgeUSDについて学ぶ"
-        }
-      },
-      "seo": {
-        "title": "ネイティブトークン & NFT - ファーストクラスアセット | Ergoブロックチェーン",
-        "description": "プロトコルレベルでトークンとNFTを直接作成・取引します。スマートコントラクト不要 — Ergoブロックチェーン上のシンプルで安全、かつコスト効率の高いネイティブアセット。",
-        "keywords": "ネイティブトークン, NFT, ブロックチェーンアセット, ergoトークン, トークン作成, 非代替性トークン, プロトコルレベルアセット, トークン発行, ergo NFT, デジタルアセット",
-        "ogTitle": "Ergoのネイティブトークン & NFT - プロトコルレベルアセット",
-        "ogDescription": "1回のトランザクションでトークンとNFTを発行。プロトコルセキュリティを持つファーストクラスアセット、スマートコントラクト不要。",
-        "twitterTitle": "ネイティブトークン & NFT - ファーストクラスErgoアセット",
-        "twitterDescription": "プロトコルレベルでトークン & NFTを作成。ワンクリック作成、約$0.01のコスト、100%安全。"
-      },
-      "useCasesTitle": "ユースケース",
-      "tabContent": {
-        "tokens": "通貨、報酬、ガバナンスなどのためのファンジブルトークンを作成します。各トークンはErgoプロトコルの完全なセキュリティを継承します。",
-        "nfts": "豊富なメタデータを持つユニークなデジタルアセットを発行します。アート、コレクタブル、デジタル財産権に最適です。",
-        "stablecoins": "プロトコルレベルのセキュリティで安定したアセットを構築します。複雑なスマートコントラクト不要。"
-      },
-      "faqTitle": "よくある質問",
-      "ctaTitle": "トークンを作成する準備はできていますか？",
-      "ctaButtons": {
-        "readGuide": "ガイドを読む",
-        "viewCode": "GitHubで見る"
-      },
-      "schema": {
-        "techArticle": {
-          "headline": "ネイティブトークン & NFT：Ergo上のファーストクラスアセット",
-          "description": "Ergoブロックチェーン上でネイティブトークンとNFTを作成・管理するための包括的なガイド",
-          "steps": {
-            "name": "Ergoでネイティブトークンを作成する方法",
-            "description": "Ergoブロックチェーンでトークンを作成するためのステップバイステップガイド",
-            "defineParameters": {
-              "name": "トークンパラメータの定義",
-              "text": "トークン名、説明、数量、小数点を設定する"
-            },
-            "createTransaction": {
-              "name": "トランザクションの作成",
-              "text": "トークンパラメータでミンティングトランザクションを構築する"
-            },
-            "submitNetwork": {
-              "name": "ネットワークへの送信",
-              "text": "トランザクションを送信して即座にトークンを作成する"
-            }
-          }
-        },
-        "faq": {
-          "whatAre": {
-            "question": "Ergoのネイティブトークンとは何ですか？",
-            "answer": "ネイティブトークンはErgo上のファーストクラスアセットであり、スマートコントラクトなしにプロトコルレベルで直接作成・取引できます。ERG自体と同じセキュリティ保証を持ちます。"
-          },
-          "cost": {
-            "question": "トークンの作成にはいくらかかりますか？",
-            "answer": "Ergoでトークンを作成するには、トランザクション手数料として約$0.01かかります。これはスマートコントラクトのデプロイを必要とする他のブロックチェーンよりも大幅に安価です。"
-          },
-          "nfts": {
-            "question": "ErgoでNFTを作成できますか？",
-            "answer": "はい、NFTはIPFSに格納された画像、説明、カスタムプロパティを含む豊富なメタデータをサポートする供給量1のネイティブトークンとして作成されます。"
-          },
-          "code": {
-            "question": "トークンを作成するためにコーディングは必要ですか？",
-            "answer": "いいえ、シンプルなUIツールを使用するか、数行のコードでトークンを作成できます。プロセスはトークンパラメータを使ってトランザクションを送信するのと同じくらいシンプルです。"
-          },
-          "defi": {
-            "question": "ネイティブトークンはDeFiと互換性がありますか？",
-            "answer": "はい、ネイティブトークンは完全なDeFi互換性を持ち、特別な統合要件なしにすべてのErgoアプリケーションとプロトコルで使用できます。"
-          }
-        }
-      }
-    }
-  },
-  "privacyFeatures": {
-    "title": "プライバシー機能",
-    "subtitle": "ゼロ知識証明と機密トランザクション",
-    "description": "Ergoブロックチェーンの金融プライバシーのための高度な暗号プロトコル",
-    "technologies": {
-      "0": {
-        "title": "シグマプロトコル",
-        "description": "信頼されたセットアップなしでプライバシーを可能にするゼロ知識証明システム",
-        "features": {
-          "0": "非インタラクティブなゼロ知識証明",
-          "1": "信頼されたセットアップ不要",
-          "2": "他のプロトコルとコンポーザブル",
-          "3": "数学的に証明されたセキュリティ"
-        }
-      },
-      "1": {
-        "title": "ErgoMixer",
-        "description": "トランザクションプライバシーのためのノンカストディアルミキシングプロトコル",
-        "features": {
-          "0": "コーディネーターなしのトラストレスミキシング",
-          "1": "匿名性のためのリング署名",
-          "2": "設定可能な匿名セット",
-          "3": "インタラクション不要"
-        }
-      },
-      "2": {
-        "title": "ステルスアドレス",
-        "description": "受信者プライバシーを強化するワンタイムアドレス",
-        "features": {
-          "0": "リンク不可能な支払いアドレス",
-          "1": "受信者プライバシー保護",
-          "2": "SPVウォレット対応",
-          "3": "オンチェーンアドレスの再利用なし"
-        }
-      },
-      "3": {
-        "title": "リング署名",
-        "description": "身元を明かさずにグループのメンバーとしてトランザクションに署名",
-        "features": {
-          "0": "署名者の曖昧性",
-          "1": "否認可能な認証",
-          "2": "グループベースのプライバシー",
-          "3": "信頼される当事者なし"
-        }
-      }
-    },
-    "benefits": {
-      "title": "プライバシーのメリット",
-      "items": {
-        "0": "金融主権と自律性",
-        "1": "監視からの保護",
-        "2": "機密ビジネストランザクション",
-        "3": "選択的開示機能",
-        "4": "規制準拠オプション",
-        "5": "ファンジビリティの向上"
-      }
-    },
-    "useCases": {
-      "title": "プライバシーのユースケース",
-      "items": {
-        "0": {
-          "title": "機密DeFi",
-          "description": "プライベートな貸付、取引、イールドファーミング"
-        },
-        "1": {
-          "title": "ビジネスペイメント",
-          "description": "機密企業トランザクション"
-        },
-        "2": {
-          "title": "個人金融",
-          "description": "プライベートな貯蓄と投資"
-        },
-        "3": {
-          "title": "内部告発",
-          "description": "匿名の情報共有"
-        }
-      }
-    },
-    "faq": {
-      "title": "プライバシーよくある質問",
-      "items": {
-        "0": {
-          "question": "ErgoはどのようにプライバシーImplementationを実装していますか？",
-          "answer": "Ergoはゼロ知識証明のためにシグマプロトコルを使用し、信頼されたセットアップなしでErgoMixer、リング署名、機密トランザクションなどのオプションのプライバシー機能を可能にします。"
-        },
-        "1": {
-          "question": "Ergoはプライバシーコインですか？",
-          "answer": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
-        },
-        "2": {
-          "question": "ErgoMixerとは何ですか？",
-          "answer": "ErgoMixerはシグマプロトコルを使用してトランザクションリンクを切断するノンカストディアルでトラストレスなミキシングプロトコルで、中央集権的なオペレーターなしに強力なプライバシーを提供します。"
-        },
-        "3": {
-          "question": "プライバシー機能は安全ですか？",
-          "answer": "はい、Ergoのプライバシー機能は数学的セキュリティ保証を持つ実証済みの暗号プロトコルに基づいています。信頼されたセットアップは不要です。"
-        }
-      }
-    },
-    "cta": {
-      "title": "プライバシー機能を使う準備はできていますか？",
-      "subtitle": "今日からErgoのプライバシーツールの使用を始める",
-      "buttons": {
-        "tryErgoMixer": "ErgoMixerを試す",
-        "readGuide": "プライバシーガイド",
-        "viewCode": "GitHubで見る"
-      }
     }
   },
   "babelFees": {
-    "title": "バベルフィーズ - 任意のトークンでトランザクション手数料を支払う",
-    "description": "Ergoブロックチェーンのバベルフィーズについて学ぶ - ERGの代わりに任意のトークンでトランザクション手数料を支払う",
-    "subDescription": "バベルフィーズにより、ユーザーはERG以外のトークンでトランザクション手数料を支払うことができ、ユーザーエクスペリエンスとトークンのユーティリティが向上します",
-    "seo": {
-      "title": "バベルフィーズ - 柔軟なトランザクション手数料支払い | Ergo Platform",
-      "description": "Ergoブロックチェーンのバベルフィーズがどのように任意のトークンでトランザクション手数料の支払いを可能にするかを発見。メリット、実装、ユースケースについて学ぶ。",
-      "keywords": "バベルフィーズ, Ergoブロックチェーン, トランザクション手数料, トークン支払い, ERG代替, 柔軟な手数料, DeFi Ergo",
-      "ogTitle": "バベルフィーズ - 任意のトークンでトランザクション手数料を支払う | Ergoテクノロジー",
-      "ogDescription": "自動化された仲介者を通じてユーザーが任意のトークンでErgoトランザクション手数料を支払えるようにする革命的な手数料支払いシステム。",
-      "ogAlt": "Ergo バベルフィーズ テクノロジー",
-      "twitterTitle": "バベルフィーズ - 任意のトークンで手数料を支払う | Ergo",
-      "twitterDescription": "任意のトークンでErgoトランザクション手数料を支払う。バベルフィーズがUXとトークンのユーティリティをどのように改善するかを学ぶ。"
+    "title": "Babel Fees：対応トークンでの手数料",
+    "description": "ErgoブロックチェーンのBabel Feesについて：ERGに交換される対応トークンで手数料を支払う仕組み",
+    "hero": {
+      "subtitle": "トランザクション手数料をトークンで支払う",
+      "description": "Ergo のマイナーは、いつも ERG で報酬を受け取ります。Babel Fees では、別の人がその ERG を用意し、同じトランザクションの中で代わりにあなたのトークンを受け取ります。そのため、ステーブルコインしか入っていないウォレットからでも送金できます。",
+      "eip": "EIP-31 を読む"
     },
-    "schema": {
-      "techArticle": {
-        "headline": "バベルフィーズ：任意のトークンでトランザクション手数料を支払う",
-        "description": "バベルフィーズが自動化された仲介者を通じてユーザーが任意のトークンでErgoトランザクション手数料を支払えるようにする方法を学ぶ。",
-        "aboutName": "バベルフィーズ"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "バベルフィーズとは何ですか？",
-            "answer": "バベルフィーズにより、ユーザーは変換を処理する自動化された仲介者を通じて、ERGの代わりに任意のトークンでErgoトランザクション手数料を支払うことができます。"
-          },
-          {
-            "question": "バベルフィーズはどのように機能しますか？",
-            "answer": "ユーザーはトークンを支払いとして提供し、仲介者はこれらのオファーを検出してマイナーにERG手数料を支払い、提供されたトークンを受け取ります。"
-          },
-          {
-            "question": "手数料にどのトークンを使用できますか？",
-            "answer": "仲介者がそれを受け取りERGに変換する意思がある限り、任意のトークンを使用できます。"
-          },
-          {
-            "question": "バベルフィーズはより高価ですか？",
-            "answer": "仲介者サービスにより小さなプレミアムがある場合がありますが、利便性は最小限の追加コストを上回ることが多いです。"
-          }
-        ]
-      },
-      "howTo": {
-        "name": "バベルフィーズの使い方",
-        "description": "バベルフィーズを使用して任意のトークンでトランザクション手数料を支払うためのステップバイステップガイド",
-        "steps": [
-          {
-            "name": "dAppを選ぶ",
-            "text": "バベルフィーズをサポートするdAppを選択"
-          },
-          {
-            "name": "トークンを選ぶ",
-            "text": "手数料の支払いに使用したいトークンを選択"
-          },
-          {
-            "name": "トランザクションを実行",
-            "text": "トランザクションを完了する — 仲介者がERG変換を処理"
-          }
-        ]
-      }
-    },
-    "cta": {
-      "howItWorks": "仕組み",
-      "eip": "EIP-0019を見る",
-      "calculator": "手数料計算機",
-      "exploreWallets": "ウォレットを探索",
-      "learnMore": "詳細を学ぶ",
-      "readyToUse": "バベルフィーズを使う準備はできていますか？",
-      "experienceFlexibility": "任意のトークンで手数料を支払う柔軟性を体験してください"
-    },
-    "feePaymentOptions": "手数料支払いオプション",
-    "options": {
-      "erg": {
-        "name": "ERG（ネイティブ）",
-        "description": "標準手数料支払い方法"
-      },
-      "anyToken": {
-        "name": "任意のトークン",
-        "description": "サポートされているトークンで支払う"
-      },
-      "automaticExchange": {
-        "name": "自動交換",
-        "description": "トークンからERGへの変換"
-      }
-    },
-    "whyFees": {
-      "title": "トランザクション手数料が必要な理由",
-      "description": "トランザクション手数料はネットワークセキュリティを維持し、ブロックチェーンへのスパム攻撃を防ぐために不可欠です。",
-      "miners": "マイナー",
-      "minersDescription": "トランザクション処理の報酬を受け取る",
-      "spam": "スパム防止",
-      "spamDescription": "手数料はスパムによるネットワーク輻輳を防ぐ",
-      "network": "ネットワークセキュリティ",
-      "networkDescription": "持続可能なブロックチェーン運用を確保",
-      "standardPayment": "標準支払い",
-      "standardPaymentDescription": "通常、手数料はERG（ネイティブトークン）で支払う必要がある"
-    },
-    "whatAreBabelFees": {
-      "title": "バベルフィーズとは",
-      "whatAre": "それらは何ですか？",
-      "whatAreDescription": "バベルフィーズは、ユーザーがERGの代わりに任意のトークンでトランザクション手数料を支払えるようにするメカニズムです。",
-      "whyCreated": "作成された理由",
-      "uxImprovement": "UX改善",
-      "uxImprovementDescription": "ユーザーはトランザクションのためにERGを保有する必要がない",
-      "tokenUtility": "トークンユーティリティ",
-      "tokenUtilityDescription": "トークンの実用的な使用を増やす",
-      "dAppAccessibility": "dAppアクセシビリティ",
-      "dAppAccessibilityDescription": "分散型アプリケーションとのインタラクションを簡略化"
-    },
-    "howBabelFeesWork": {
-      "title": "バベルフィーズの仕組み",
-      "description": "バベルフィーズはトークンを受け取りERGで手数料を支払う仲介者のシステムを通じて機能します。",
-      "processFlowTitle": "トランザクションプロセス",
-      "userOffer": "ユーザーがトークンを提供",
-      "intermediaryDetect": "仲介者が検出",
-      "ergFeePaid": "ERGで手数料支払済み",
-      "userOfferTitle": "ユーザーオファー",
-      "userOfferDescription": "ユーザーが手数料支払いのためのトークンと金額を指定",
-      "intermediaryRole": "仲介者の役割",
-      "intermediaryDetectDescription": "オファーを検出",
-      "intermediaryDetectDescription2": "仲介者が収益性の高い交換オファーを発見",
-      "intermediaryExecute": "トランザクションを実行",
-      "intermediaryExecuteDescription": "仲介者がブロックにトランザクションを含める",
-      "intermediaryPay": "手数料を支払う",
-      "intermediaryPayDescription": "仲介者がマイナーにERGを支払い、トークンを受け取る",
-      "marketMechanism": "市場メカニズム",
-      "marketMechanismDescription": "仲介者間の競争により公正な為替レートを確保"
-    },
-    "benefits": {
-      "title": "バベルフィーズのメリット",
-      "forUsers": "ユーザー向け",
-      "convenience": "利便性",
-      "reducedFriction": "摩擦の削減",
-      "forTokenIssuers": "トークン発行者向け",
-      "increasedTokenUtility": "ユーティリティの向上",
-      "improvedUX": "UXの改善",
-      "forEcosystem": "エコシステム向け",
-      "moreUserFriendly": "よりユーザーフレンドリー",
-      "stimulation": "活動の活性化",
-      "userExperience": {
-        "title": "より良いユーザーエクスペリエンス",
-        "description": "トランザクションのためにERGを保有する必要がない"
-      },
-      "tokenUtility": {
-        "title": "トークンユーティリティの向上",
-        "description": "手数料のために直接トークンを使用"
-      },
-      "accessibility": {
-        "title": "アクセシビリティの向上",
-        "description": "新規ユーザーの参入障壁を低下"
-      },
-      "flexibility": {
-        "title": "支払いの柔軟性",
-        "description": "複数の支払いオプションから選択"
-      }
-    },
-    "practicalConsiderations": {
-      "title": "実用的な考慮事項",
-      "walletSupport": "ウォレットサポート",
-      "walletSupportDescription": "ウォレット統合が必要",
-      "tokenAcceptance": "トークン受け入れ",
-      "tokenAcceptanceDescription": "すべてのトークンが受け入れられるわけではない",
-      "exchangeRates": "為替レート",
-      "exchangeRatesDescription": "市場原理によって決定",
-      "howToUse": "使い方",
-      "howToUseDescription": "サポートするウォレットを選択"
-    },
-    "currentStatus": {
-      "title": "現在のステータス",
-      "important": "重要",
-      "importantDescription": "バベルフィーズは開発・実装フェーズにあります",
-      "keyQuestions": "主要な質問",
-      "widelyAdopted": "バベルフィーズはエコシステムに広く採用されるでしょうか？",
-      "activeMarkets": "トークンから手数料への交換のアクティブな市場が生まれるでしょうか？",
-      "ongoingWork": "標準化と実装に関する継続的な作業",
-      "checkUpdates": "EIP-0019で更新を確認"
-    },
-    "comparison": {
-      "title": "手数料支払い方法の比較",
-      "ergFees": "ERG手数料",
-      "babelFees": "バベルフィーズ",
-      "alwaysAccepted": "常に受け入れられる",
-      "primaryMethod": "主要な方法",
-      "predictableStable": "予測可能かつ安定",
-      "supportedAll": "すべてでサポート",
-      "offerFlexibility": "柔軟性を提供",
-      "availabilityDepends": "利用可能性は条件による",
-      "requiresIntermediary": "仲介者が必要",
-      "mayHaveVariableRates": "変動レートがある場合がある"
-    },
-    "conclusion": {
-      "title": "まとめ",
-      "description": "バベルフィーズはトランザクション手数料支払いへの革新的なアプローチを示し、Ergoブロックチェーンをよりアクセスしやすくユーザーフレンドリーにします。",
-      "keepEye": "Ergoエコシステムにおけるこの技術の発展に注目してください！"
-    },
-    "howItWorks": {
-      "title": "バベルフィーズの仕組み",
-      "description": "バベルフィーズはスマートコントラクトを通じて柔軟な手数料支払いを可能にします",
-      "steps": {
-        "userInitiates": {
-          "title": "ユーザーがトランザクションを開始",
-          "description": "手数料支払いのためにサポートされているトークンを選択"
+    "steps": {
+      "title": "仕組み",
+      "items": [
+        {
+          "title": "ERG が入ったボックス",
+          "text": "誰かが Babel ボックスに ERG をロックし、1 つのトークンに対する価格を設定します。"
         },
-        "smartContract": {
-          "title": "スマートコントラクトが処理",
-          "description": "コントラクトが自動的にトークン変換を処理"
+        {
+          "title": "ウォレットが見つける",
+          "text": "ウォレットやアプリが、あなたのトークンを適正な価格で受け付ける Babel ボックスを探します。"
         },
-        "minerReceives": {
-          "title": "マイナーがERGを受け取る",
-          "description": "マイナーは常にネイティブERGで手数料を受け取る"
+        {
+          "title": "交換",
+          "text": "トランザクションがトークンをボックスに入れ、手数料分の ERG を取り出します。価格はコントラクトが確認します。"
         },
-        "transactionComplete": {
-          "title": "トランザクション完了",
-          "description": "代替手数料支払いで処理されたトランザクション"
+        {
+          "title": "マイナーへの支払い",
+          "text": "マイナーは、ほかのトランザクションと同じように ERG を受け取ります。"
         }
+      ]
+    },
+    "uses": {
+      "title": "役立つ場面",
+      "items": [
+        {
+          "title": "利用者にとって",
+          "text": "最初の送金の前に ERG を買う必要がありません。"
+        },
+        {
+          "title": "アプリにとって",
+          "text": "初めての人が、すでに持っているトークンで始められます。"
+        },
+        {
+          "title": "トークンにとって",
+          "text": "手数料にも使えると、トークンの使い道が広がります。"
+        }
+      ]
+    },
+    "limits": {
+      "title": "知っておきたいこと",
+      "items": [
+        "あなたのトークン用に、十分な ERG が入った Babel ボックスが必要です。",
+        "ウォレットやアプリが Babel Fees に対応している必要があります。先に確認してください。",
+        "価格はボックスの所有者が決めます。署名する前に市場価格と比べてください。",
+        "合うボックスがなければ、手数料用に少額の ERG が必要です。"
+      ]
+    },
+    "faq": [
+      {
+        "question": "Babel Fees とは何ですか？",
+        "answer": "トランザクション手数料をトークンで賄う方法です。トランザクションがトークンの一部を ERG に交換し、同じ処理の中でマイナーに支払います。"
+      },
+      {
+        "question": "Babel Fees を使うのに ERG は必要ですか？",
+        "answer": "Babel ボックスがあなたのトークンを受け付けるなら不要です。そうでなければ、通常のトランザクションと同じく少額の ERG が必要です。"
+      },
+      {
+        "question": "どのトークンが使えますか？",
+        "answer": "Ergo のトークンならどれでも使えますが、誰かがそのトークン用の Babel ボックスを用意している場合に限ります。よく取引されるトークンほど見つかりやすくなります。"
+      },
+      {
+        "question": "交換レートは誰が決めますか？",
+        "answer": "Babel ボックスの所有者です。同じトークンに複数のボックスが競い合うこともあり、ウォレットは最も良い価格を選べます。"
       }
-    },
-    "technicalDetails": {
-      "title": "技術的実装",
-      "description": "バベルフィーズはErgoの高度なスマートコントラクト機能を通じて実装されています",
-      "eip": "EIP-0019仕様",
-      "smartContracts": "スマートコントラクトアーキテクチャ",
-      "tokenExchange": "トークン交換メカニズム",
-      "minerIncentives": "マイナーインセンティブ構造"
-    },
-    "supportedWallets": {
-      "title": "サポートされているウォレット",
-      "description": "バベルフィーズ機能をサポートするウォレット"
-    },
-    "faq": {
-      "title": "よくある質問",
-      "whatAre": {
-        "question": "バベルフィーズとは何ですか？",
-        "answer": "バベルフィーズにより、ERGの代わりにサポートされている任意のトークンを使用してトランザクション手数料を支払うことができます。"
-      },
-      "howWork": {
-        "question": "バベルフィーズはどのように機能しますか？",
-        "answer": "スマートコントラクトが手数料支払いのために選択したトークンを自動的にERGに変換します。"
-      },
-      "whichTokens": {
-        "question": "どのトークンがサポートされていますか？",
-        "answer": "流動性プロバイダーが有効にすれば、任意のトークンがバベルフィーズをサポートできる可能性があります。"
-      },
-      "costs": {
-        "question": "追加コストはありますか？",
-        "answer": "小さな変換手数料がある場合がありますが、利便性によって相殺されることが多いです。"
-      }
-    }
+    ]
   },
   "technologyTopicsData": {
     "eutxo-model": {
@@ -4944,7 +2862,7 @@
         },
         {
           "title": "MEV耐性",
-          "description": "ErgoのeUTXOモデルは、アカウントベースのチェーンで一般的なフロントランニングやサンドイッチ型パターンを減らし、実行をより予測しやすくします。ただし、アプリケーション設計、mempoolポリシー、オフチェーンの注文フローは引き続き重要です。"
+          "description": "eUTXOとローカルな順序付けは、一般的なフロントランニングやサンドイッチ攻撃を減らします。絶対的な保証ではなく、メモリプールの方針、オラクルの設計、dAppの仕組みによってはMEVが生じることもあります。"
         }
       ]
     },
@@ -5051,12 +2969,12 @@
     "subblocks": {
       "title": "サブブロック",
       "description": "完全なセキュリティを維持しながらサブ秒のトランザクション確認を達成するレイヤー1スケーリングソリューション",
-      "shortDescription": "レイヤー1でのサブ秒確認",
+      "shortDescription": "レイヤー1での暫定応答を高速化",
       "keywords": "サブブロック,スケーリング,高速確認,レイヤー1,スループット",
       "details": [
         {
-          "title": "サブ秒確認",
-          "description": "より良いUXのためのほぼ瞬時のトランザクションフィードバック"
+          "title": "素早い暫定フィードバック",
+          "description": "ほぼ即座の応答で使い勝手を向上"
         },
         {
           "title": "レイヤー1セキュリティ",
@@ -5130,33 +3048,33 @@
     },
     "adaptive-emission": {
       "title": "適応型エミッション",
-      "description": "長期的な経済安定のためにコミュニティガバナンスを通じて調整できる動的な金融政策",
-      "shortDescription": "コミュニティが管理する金融政策",
+      "description": "固定された ERG の供給量、2045 年ごろまで続く報酬、マイナーが投票で変えるネットワークのパラメータ",
+      "shortDescription": "固定供給量、投票で決まるパラメータ",
       "keywords": "適応型エミッション,トークノミクス,金融政策,ガバナンス,エミッションスケジュール",
       "details": [
         {
-          "title": "パラメータチューニング",
-          "description": "時間をかけてエミッションと経済パラメータを調整"
+          "title": "パラメータへの投票",
+          "description": "マイナーがネットワークのパラメータを少しずつ調整"
         },
         {
-          "title": "経済的柔軟性",
-          "description": "変化する市場状況への対応"
+          "title": "長く続く報酬",
+          "description": "EIP-27 が発行を 2045 年ごろまで分散"
         },
         {
-          "title": "コミュニティの意見",
-          "description": "ガバナンス主導の金融政策決定"
+          "title": "ソフトフォーク",
+          "description": "新しいルールには 90% の票が必要"
         }
       ]
     },
     "babel-fees": {
       "title": "バベルフィーズ",
-      "description": "自動化された仲介者を通じてERGの代わりに任意のトークンでトランザクション手数料を支払う",
-      "shortDescription": "任意のトークンで手数料を支払う",
+      "description": "ERGに交換される対応トークンで手数料を支払えます。マイナーは引き続きERGを受け取ります",
+      "shortDescription": "対応トークンでの手数料",
       "keywords": "バベルフィーズ,トランザクション手数料,ux,トークン支払い,ガス抽象化,defi ux,オンチェーン市場",
       "details": [
         {
           "title": "トークンの柔軟性",
-          "description": "任意のトークンを使用してトランザクション手数料を支払う"
+          "description": "Babelボックスまたは変換経路がある対応トークンで取引手数料を支払えます。すべてのトークンがどこでも使えるわけではなく、Babelボックスの流動性とマイナーの受け入れに左右されます。"
         },
         {
           "title": "自動交換",

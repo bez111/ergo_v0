@@ -101,7 +101,7 @@
       "toolResponse": "工具響應",
       "copied": "已複製",
       "copy": "複製",
-      "developerServicesErgo": "開發者服務 | Ergo",
+      "developerServicesErgo": "開發者服務",
       "aLiveDeveloperWorkbenchForErgoTestnetFaucet": "Ergo 線上開發工作臺提供測試網水龍頭、地址檢查、盒子與交易查詢、Sage 收據驗證、Blake2b 雜湊計算、MCP 狀態及機器可讀的服務目錄。",
       "ergoDeveloperServices": "Ergo 開發者服務",
       "fastHelpersForBuildersFaucetInspectorsReceiptVerifier": "面向開發者的快捷工具：水龍頭、檢查工具、收據驗證、雜湊計算、MCP 和實時服務狀態。",
@@ -552,7 +552,7 @@
       }
     },
     "ergoConnect": {
-      "ergoConnectWalletBoundaryErgo": "ErgoConnect 錢包許可權邊界 | Ergo",
+      "ergoConnectWalletBoundaryErgo": "ErgoConnect 錢包許可權邊界",
       "aTrustConnectStyleCAIPNativeWalletBoundarySpec": "Ergo 自主工作流程的錢包邊界規範，採用 TrustConnect 風格並基於 CAIP：錢包連線、ErgoAuth 證明、ErgoPay 交接、策略檢查、化簡交易、收據以及須經稽核的主網啟用條件。",
       "ergoConnectWalletBoundary": "ErgoConnect 錢包許可權邊界",
       "connectWalletsDelegateSafelySignOnlyPolicyApproved": "連線錢包，安全委派操作，僅為策略批准的意圖簽名，並將每次代理人操作關聯到可驗證的收據。",
@@ -694,7 +694,7 @@
       "specStatus": "測試網初始規範"
     },
     "registry": {
-      "agentServiceRegistryErgo": "代理人服務目錄 | Ergo",
+      "agentServiceRegistryErgo": "代理人服務目錄",
       "bootstrapRegistryForErgoAutonomousWorkServicesCapabilities": "Ergo 自主工作服務的初期服務目錄，列出能力、定價、接受的 Note、謂詞要求、收據結構描述、MCP/OpenAPI 端點、證據和主網使用範圍。",
       "ergoAgentServiceRegistry": "Ergo 代理人服務目錄",
       "machineReadableServiceRegistryForTheErgoAgent": "機器可讀的服務目錄，用於核查 Ergo 測試網代理人經濟的實際執行情況。",
@@ -811,7 +811,7 @@
       "quickstart": "快速入門"
     },
     "payments": {
-      "autonomousWorkClearingAgentPaymentArchitectureErgo": "自主工作清算與代理人支付架構 | Ergo",
+      "autonomousWorkClearingAgentPaymentArchitectureErgo": "自主工作清算與代理人支付架構",
       "technicalReferenceForAutonomousWorkClearingAndAgent": "Ergo 自主工作清算與代理人支付技術參考：Reserve、Note、Tracker、Acceptance Predicate、Fleet SDK 範例、收據，以及需經稽核方可開放的結算範圍。",
       "autonomousWorkClearingAgentPaymentsOnErgo": "Ergo 自主工作清算與代理人支付",
       "reserveNoteTrackerPredicateFourPrimitivesForBuilding": "Reserve、Note、Tracker 和 Predicate 是四種基礎構件，用於產生可驗證的代理人間結算收據。附 Fleet SDK 範例。",
@@ -887,7 +887,7 @@
       "ergoAgentEconomyProofExplorer": "Ergo 代理人經濟證明瀏覽器",
       "machineReadableProofExplorerForErgoTestnetAgent": "機器可讀的 Ergo 測試網代理人經濟證明瀏覽器，涵蓋收據、合規性證據、MCP 健康狀況、元件套件狀態與稽核啟用狀態。",
       "publicAPIProbesAndReceiptBundleInspection": "公共 API 探測與收據包檢查",
-      "agentEconomyProofExplorerErgo": "代理人經濟證明瀏覽器 | Ergo",
+      "agentEconomyProofExplorerErgo": "代理人經濟證明瀏覽器",
       "aPublicProofExplorerForErgoSTestnet": "Ergo 測試網代理人經濟的公共證明瀏覽器，涵蓋 Sage 收據包、Accord 合規性證據、MCP 健康狀況、Sage 元件和須經稽核的主網上線流程。",
       "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "檢查線上證明：測試網支付、歷史 Accord 證據、MCP、元件套件和主網啟用狀態。",
       "ergoAgentEconomyProofExplorerText": "Ergo 代理人經濟證明瀏覽器",

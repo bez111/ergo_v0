@@ -7,32 +7,31 @@
       "titleHighlight": "ekonomik ajanlar",
       "titleEnd": "için temel katman.",
       "description": "Otonom ajanların ödemeden fazlasına ihtiyacı vardır. Krediye, programlanabilir kabul kurallarına ve doğrulanabilir uzlaşmaya — hepsi merkezi bir karşı taraf olmadan. Ergo, bunun için gereken protokol seviyesindeki primitiflere sahip az sayıdaki uzlaşma katmanından biridir.",
-      "ctaArchitecture": "Mimariyi gör",
       "ctaDemos": "Demoları gör",
       "liveHub": "Canlı durum merkezi",
       "openLiveHub": "Canlı durum merkezini aç"
     },
     "problem": {
       "sectionLabel": "Sorun",
-      "heading": "Mevcut ödeme rayları neden",
-      "headingMuted": "ajanlara hizmet edemez"
+      "heading": "Mağaza ödeme sistemleri ticareti çözer.",
+      "headingMuted": "Otonom işin mutabakatı başka bir katman ister."
     },
     "stripeProblemItems": [
       {
         "title": "Kalıcı kimlik yok",
-        "body": "Ajanlar belirir ve kaybolur. Stripe; KYC, fatura hesapları ve statik satıcı kimlikleri ister — bunların hiçbiri kısa ömürlü otonom süreçler için işe yaramaz."
+        "body": "Ticari ödeme sistemleri kalıcı alıcılar, satıcılar, hesaplar, itirazlar ve uyumluluk üzerine kuruludur. Otonom iş ise sınırlı yetkiyle çalışan geçici süreçlerle yapılabilir."
       },
       {
         "title": "Yalnızca tek seferlik ödemeler",
-        "body": "Ajanlara kredi gerekir: şimdi düzenle, sonra it­fa et. Stripe'ın programlanabilir bir IOU katmanı yoktur. Her mikro çağrı bir ödeme işlemcisine gidip gelmeyi gerektirir."
+        "body": "Otonom hizmetler çoğu zaman sınırlı krediye ihtiyaç duyar: şimdi düzenle, sonra itfa et, politikaya göre süresini bitir. Bu, yalnızca bir ödeme işlemi değil, bir mutabakat bileşenidir."
       },
       {
         "title": "Programlanabilir kabul yok",
-        "body": "Stripe'a «yalnızca ajan X görevini tamamladıysa ve Y kimlik bilgisine sahipse ödemeyi kabul et» diyemezsiniz. Mantık ödeme katmanının dışında yaşar — tasarım gereği kırılgandır."
+        "body": "İş için kurulan bir sistemde koşullar alacağın içinde olmalıdır: yalnızca görev özeti, doğrulayıcı makbuzu, son tarih ve politika eşleşirse kabul et. Aksi hâlde ödeme ile doğrulama birbirinden ayrılır."
       },
       {
         "title": "Milisaniye ekonomisi çöker",
-        "body": "Stripe üzerinden 0,001 dolarlık bir API çağrısı, çağrının kendisinden daha pahalıya patlar. Bu raylar herhangi bir ölçekte makineler arası mikro ödemeler için yapılmamıştı."
+        "body": "Küçük makine çağrıları belirlenimci maliyetlere ve saklanan makbuzlara ihtiyaç duyar. İnsanlara yönelik ödeme sistemleri bununla yan yana var olabilir, ancak programlanabilir mutabakat katmanının yerini tutmaz."
       }
     ],
     "creditUnlock": {
@@ -64,7 +63,7 @@
     "whyErgoItems": [
       {
         "title": "eUTXO: doğrulanabilir atomiklik",
-        "body": "Her işlem deterministiktir. Ajanlar göndermeden önce ne olacağını tam olarak bilir. Yeniden giriş yok, gizli küresel durum yok, MEV sürprizi yok.",
+        "body": "İşlemler, açık girdi ve çıktılarla belirlenimcidir. Ajanlar göndermeden önce sonucu değerlendirebilir; protokol düzeyinde yeniden giriş yoktur ve hesap modelindeki yaygın MEV kalıplarına daha az maruz kalınır.",
         "href": "/technology/eutxo-model"
       },
       {
@@ -74,7 +73,7 @@
       },
       {
         "title": "Babel Fees: ajanlar ERG'ye ihtiyaç duymaz",
-        "body": "Ajanlar işlem ücretlerini herhangi bir token ile ödeyebilir. Her yeni ajan örneği için bir ERG cüzdanını önceden fonlamaya gerek yoktur — kısa ömürlü bilgi işlem için kritik.",
+        "body": "Ajanlar ücretleri, ERG’ye çevrilen desteklenen token’larla ödeyebilir. Böylece her yeni ajana önceden ERG yüklemek gerekmez; bu, kısa ömürlü hesaplamalar için önemlidir.",
         "href": "/technology/babel-fees"
       },
       {
@@ -89,15 +88,15 @@
       },
       {
         "title": "Yerel tokenlar: topluluk parası",
-        "body": "Tek bir işlemde topluluk parası çıkarın. Notes, tracker'lar ve rezerv tokenları protokol seviyesindedir — özel ERC-20 tarzı sözleşmelere gerek yoktur.",
+        "body": "ERC-20 tarzı dağıtım zahmeti olmadan yerel token çıkarın ve Note/Reserve tarzı ödeme kalıpları tasarlayın. Ajan ödemelerine özgü sözleşmeler, denetlenmedikleri sürece test ağı prototipi olarak kalır.",
         "href": "/technology/native-tokens"
       }
     ],
     "stack": {
       "sectionLabel": "Yığın",
       "heading": "Ajan ekonomisi yığını",
-      "description": "Uzlaşma ve Babel Fees bugün Ergo ana ağında çalışıyor. Reserve / Note / Tracker / Acceptance Predicate primitifleri ErgoScript sözleşmeleri olarak kullanılabilir; kanonik referans uygulaması (ChainCash) açık kaynaklı bir prototiptir ve henüz denetlenmemiştir. İtibar ve kalıcı kimlik açık araştırma sorunları olarak kalmaya devam ediyor — geliştiriciler için en ilginç olanları.",
-      "legendLive": "Ergo ana ağında çalışıyor",
+      "description": "Ergo ana ağı, temel mutabakat katmanını ve Babel Fees tarzı ücret soyutlamasını sağlar. Accord, ChainCash/Basis ve Note/Reserve/Tracker referans uygulamaları, belirli bir dağıtım denetlenip açıkça üretime hazır olarak işaretlenmedikçe test ağı prototipleridir.",
+      "legendLive": "Ergo'nun temel yeteneği",
       "legendOpen": "Açık araştırma sorunu",
       "linkArchitecture": "Teknik mimari →",
       "linkGithub": "GitHub depoları",
@@ -132,7 +131,7 @@
         "label": "Güven kuralları",
         "sublabel": "ErgoScript yüklemleri",
         "status": "live",
-        "description": "Kabul mantığı — «bu notu yalnızca şu durumda kabul et…» — tamamen zincir üstünde"
+        "description": "Kabul mantığı — «bu Note'u yalnızca bu kurallarla kabul et» — tamamen zincir üstünde"
       },
       {
         "label": "İtibar",
@@ -149,7 +148,7 @@
     ],
     "useCases": {
       "sectionLabel": "Neler inşa edebilirsiniz",
-      "heading": "Üç bileşik akış. İkisi testnet'te canlı, biri yolda.",
+      "heading": "Birleştirilebilir üç akış. İkisi test ağında referans akış, biri yolda.",
       "linkDemos": "Tüm demoları kodla birlikte gör"
     },
     "useCaseItems": [
@@ -172,7 +171,7 @@
     "bml": {
       "tag": "BetterMoneyLabs",
       "heading": "Referans yığını biz inşa ediyoruz.",
-      "description": "Notes, kredi, tracker'lar, rezervler, kabul yüklemleri — ve ajandan ajana ödemelerin vitrini. Bu alanda inşa ediyorsanız sizinle konuşmak isteriz.",
+      "description": "Notes, kredi, tracker'lar, rezervler, kabul yüklemleri — ve ajanlar arası mutabakat makbuzlarının vitrini. Bu alanda geliştirme yapıyorsanız sizinle konuşmak isteriz.",
       "ctaArchitecture": "Teknik mimari",
       "ctaTalk": "Bize ulaşın"
     },

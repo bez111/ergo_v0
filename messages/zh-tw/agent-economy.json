@@ -7,32 +7,31 @@
       "titleHighlight": "自主",
       "titleEnd": "經濟智能體的基礎層。",
       "description": "自主智能體需要的不只是支付。它們需要信用、可程式化的接受規則和可驗證的結算——且無需中心化對手方。Ergo 是少數在協定層具備實現這一切所需原語的結算層之一。",
-      "ctaArchitecture": "查看架構",
       "ctaDemos": "瀏覽展示",
       "liveHub": "即時狀態中心",
       "openLiveHub": "開啟即時狀態中心"
     },
     "problem": {
       "sectionLabel": "問題所在",
-      "heading": "為何現有支付軌道",
-      "headingMuted": "無法服務智能體"
+      "heading": "商家結帳系統解決的是商業交易。",
+      "headingMuted": "自主工作的結算需要另一層。"
     },
     "stripeProblemItems": [
       {
         "title": "沒有持久身分",
-        "body": "智能體隨時啟動消失。Stripe 要求 KYC、帳單帳戶與靜態商家 ID——這些對於短暫存在的自主程序而言根本無法適用。"
+        "body": "商業支付系統以長期存在的買家、商家、帳戶、爭議和合規為基礎。自主工作則可能由權限有限的臨時程序完成。"
       },
       {
         "title": "僅支援一次性付款",
-        "body": "智能體需要信用機制：先發行,後兌付。Stripe 沒有可程式化的 IOU 層。每次微呼叫都需要往返支付處理者。"
+        "body": "自主服務常常需要有額度限制的信用：現在發行、之後兌付、依策略到期。這是結算的基本元件，而不只是一次結帳。"
       },
       {
         "title": "沒有可程式化的接受條件",
-        "body": "你無法告訴 Stripe「僅當智能體完成任務 X 並持有憑證 Y 時才接受付款」。邏輯存在於支付層之外——天生脆弱。"
+        "body": "為工作設計的系統，必須把條件寫在債權本身：只有任務雜湊、驗證者收據、期限和策略都相符時才接受。否則付款與驗證就會脫節。"
       },
       {
         "title": "毫秒級經濟模型失效",
-        "body": "透過 Stripe 發起一筆 $0.001 的 API 呼叫,手續費本身就超過了呼叫價值。這套基礎設施根本不是為任何規模的機器間微支付而建。"
+        "body": "小額的機器呼叫需要確定的成本和可保存的收據。面向人類的結帳系統可以與之並存，但無法取代可程式化的結算層。"
       }
     ],
     "creditUnlock": {
@@ -64,7 +63,7 @@
     "whyErgoItems": [
       {
         "title": "eUTXO:可驗證的原子性",
-        "body": "每筆交易都是確定性的。智能體在提交前即可知曉確切結果。無重入漏洞、無隱藏全域狀態、無 MEV 意外。",
+        "body": "交易以明確的輸入和輸出為準，具有確定性。智能體可以在提交前判斷結果，沒有協議層重入，也較少暴露於帳戶模型常見的 MEV 手法。",
         "href": "/technology/eutxo-model"
       },
       {
@@ -74,7 +73,7 @@
       },
       {
         "title": "Babel Fees:智能體無需持有 ERG",
-        "body": "智能體可用任意代幣支付交易手續費。無需為每個新智能體實例預先儲值 ERG 錢包——對於短暫運算任務至關重要。",
+        "body": "代理人可以用可兌換成 ERG 的受支援代幣支付手續費，因此不必為每個新代理人預先存入 ERG，這對短暫的運算工作很重要。",
         "href": "/technology/babel-fees"
       },
       {
@@ -89,15 +88,15 @@
       },
       {
         "title": "原生代幣:社群貨幣",
-        "body": "一筆交易即可發行社群貨幣。票據、追蹤器和儲備代幣均為協定層原生支援——無需自訂 ERC-20 風格的合約。",
+        "body": "無需 ERC-20 式的部署流程，即可發行原生代幣並設計 Note/Reserve 式的支付模式。具體的智能體支付合約在通過稽核前，仍是測試網上的原型。",
         "href": "/technology/native-tokens"
       }
     ],
     "stack": {
       "sectionLabel": "技術堆疊",
       "heading": "智能體經濟技術堆疊",
-      "description": "結算層與 Babel Fees 今日已在 Ergo 主網上線。Reserve / Note / Tracker / Acceptance Predicate 原語可作為 ErgoScript 合約使用;標準參考實作 ChainCash 是開源原型,尚未經過稽核。聲譽與持久身分仍是開放研究問題——也是最值得開發者探索的方向。",
-      "legendLive": "已在 Ergo 主網上線",
+      "description": "Ergo 主網提供基礎結算層和 Babel Fees 式的費用抽象。除非某個部署已通過稽核並明確標示為可用於正式環境，否則 Accord、ChainCash/Basis 和 Note/Reserve/Tracker 參考實作都是測試網原型。",
+      "legendLive": "Ergo 基礎能力",
       "legendOpen": "開放研究問題",
       "linkArchitecture": "技術架構 →",
       "linkGithub": "GitHub 儲存庫",
@@ -132,7 +131,7 @@
         "label": "信任規則層",
         "sublabel": "ErgoScript 謂詞",
         "status": "live",
-        "description": "接受邏輯——「當且僅當……時接受此票據」——完全鏈上執行"
+        "description": "接受邏輯——「只在這些規則下接受此票據」——完全鏈上執行"
       },
       {
         "label": "聲譽層",
@@ -149,7 +148,7 @@
     ],
     "useCases": {
       "sectionLabel": "可以建構什麼",
-      "heading": "三種可組合的流程。兩種已在測試網上線,一種即將推出。",
+      "heading": "三種可組合的流程。兩種為測試網參考流程，一種即將推出。",
       "linkDemos": "查看所有附程式碼的展示"
     },
     "useCaseItems": [
@@ -172,7 +171,7 @@
     "bml": {
       "tag": "BetterMoneyLabs",
       "heading": "我們正在建構參考技術堆疊。",
-      "description": "票據、信用、追蹤器、儲備、接受謂詞——以及智能體間支付的展示平臺。如果你正在這一領域建構,我們期待與你交流。",
+      "description": "票據、信用、追蹤器、儲備、接受謂詞——以及智能體間結算收據的展示平臺。如果你正在這一領域開發，我們期待與你交流。",
       "ctaArchitecture": "技術架構",
       "ctaTalk": "聯絡我們"
     },

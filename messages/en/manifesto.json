@@ -1,44 +1,4 @@
 {
-  "manifesto": {
-    "title": "MANIFESTO",
-    "content": {
-      "paragraph1": "In a world of increasing surveillance and control, we stand for financial freedom and privacy.",
-      "paragraph2": "Ergo is built on the core principles that drove the original crypto revolution: open, permissionless, secure systems that empower regular people.",
-      "paragraph3": "We reject the centralization of power. We reject the surveillance state. We reject the corporate capture of our financial systems.",
-      "paragraph4": "Ergo provides the tools for people to secure their financial interactions through contractual money - programmable, private, and unstoppable.",
-      "conclusion": "This is not just technology. This is resistance."
-    }
-  },
-  "corePillars": {
-    "title": "CORE PILLARS",
-    "subtitle": "Ergo combines proven principles with cutting-edge cryptography",
-    "pillars": {
-      "security": {
-        "title": "SECURITY (POW)",
-        "description": "ASIC-resistant Autolykos v2 PoW ensures robust decentralization, fair mining, and long-term security for everyone."
-      },
-      "programmability": {
-        "title": "PROGRAMMABILITY (eUTXO + ERGOSCRIPT)",
-        "description": "Formally verifiable, expressive, and secure contracts—powered by ErgoScript and the advanced eUTXO model."
-      },
-      "sustainability": {
-        "title": "SUSTAINABILITY (STORAGE RENT)",
-        "description": "Storage rent and predictable costs maintain long-term network health and prevent blockchain bloat."
-      },
-      "privacy": {
-        "title": "PRIVACY",
-        "description": "Protocol-level privacy using Sigma protocols—enabling confidential dApps and transactions."
-      },
-      "oraclePools": {
-        "title": "ORACLE POOLS",
-        "description": "The first truly decentralized oracle pools—reliable, permissionless off-chain data access with built-in incentives."
-      },
-      "devFriendly": {
-        "title": "DEV FRIENDLY",
-        "description": "World-class docs, open tools, and a vibrant, collaborative community make building on Ergo easy and innovative."
-      }
-    }
-  },
   "whyErgo": {
     "title": "WHY ERGO?",
     "subtitle": "A chain designed for agents to transact without identity, pre-funding, or permission",
@@ -78,6 +38,22 @@
     },
     "titleStart": "Why",
     "titleHighlight": "Ergo",
-    "titleEnd": "?"
+    "titleEnd": "?",
+    "thesis": "This is the same thesis extended. The properties that make Ergo a PoW/eUTXO chain for DeFi, privacy, and sound money also make it a credible base for autonomous work: predictable costs, script-level conditions, native tokens, and neutral settlement.",
+    "soundMoney": "Sound money",
+    "sources": {
+      "eutxo": "eUTXO docs",
+      "whitepaper": "Ergo whitepaper",
+      "architecture": "Architecture",
+      "accord": "Accord Protocol repository",
+      "babel": "About Babel Fees",
+      "pattern": "Pattern reference",
+      "node": "Ergo node source code",
+      "security": "Audits & disclosures"
+    },
+    "caveats": {
+      "prototypes": "Reference implementations (ChainCash, Accord SDKs) are open-source prototypes — not yet audited.",
+      "thirdParty": "Third-party dApps, bridges and wallets may have their own controls — verify per project."
+    }
   }
 }

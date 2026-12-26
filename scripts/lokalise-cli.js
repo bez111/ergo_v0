@@ -96,36 +96,43 @@ async function projectLanguages() {
   }
 }
 
-async function seedTools(dryRun = false) {
-  const filename = 'developer-tools.json';
+// Sends the English source and every translation of the given files.
+async function seed(filenames, { dryRun = false, replace = false, roots } = {}) {
   // Upload the base language first, so every target maps to the same namespaced keys.
   const locales = ['en', ...catalogLocales(messages).filter(locale => locale !== 'en').sort()];
-  const catalogs = locales.map(locale => {
-    const { developerTools } = readJson(path.join(messages, locale, filename));
-    if (!developerTools || !Object.keys(developerTools).length) throw Error('Empty developer tools catalog: ' + locale);
-    return { locale, source: { developerTools } };
-  });
+  const wanted = key => roots ? roots.includes(key) : !documentationRoots.has(key);
+  const catalogs = filenames.map(filename => ({ filename, sources: locales.map(locale => {
+    const source = Object.fromEntries(Object.entries(readJson(path.join(messages, locale, filename))).filter(([key]) => wanted(key)));
+    if (!Object.values(source).some(value => value && Object.keys(value).length)) throw Error('Empty catalog: ' + locale + '/' + filename);
+    return { locale, source };
+  }) }));
   if (dryRun && (!process.env.LOKALISE_PROJECT_ID || !process.env.LOKALISE_API_TOKEN)) {
-    console.log('Offline seed plan for', filename, 'in', locales.join(', '));
+    console.log('Offline seed plan for', filenames.join(', '), 'in', locales.join(', '));
     return;
   }
 
   await checkProject();
   const languages = await projectLanguages();
   // Resolve every target before creating the first import job. A project may use custom ISO codes.
-  const uploads = catalogs.map(({ locale, source }) => {
+  const targets = new Map(locales.map(locale => {
     const candidates = languages.filter(iso => websiteLocale(iso) === locale);
     if (candidates.length !== 1) throw Error('Expected one Lokalise language for ' + locale + ', found ' + candidates.length);
-    return { lang_iso: candidates[0], source };
-  });
+    return [locale, candidates[0]];
+  }));
   if (dryRun) {
-    console.log('Seed targets verified for', filename, ':', uploads.map(upload => upload.lang_iso).join(', '));
+    console.log('Seed targets verified for', filenames.join(', '), ':', [...targets.values()].join(', '));
     return;
   }
-  for (const { lang_iso, source } of uploads) {
-    await uploadFile(filename, source, { lang_iso, skip_detect_lang_iso: true, replace_modified: false });
+  for (const { filename, sources } of catalogs) {
+    for (const { locale, source } of sources) {
+      await uploadFile(filename, source, { lang_iso: targets.get(locale), skip_detect_lang_iso: true, replace_modified: replace });
+    }
   }
 }
+
+const seedTools = dryRun => seed(['developer-tools.json'], { dryRun, roots: ['developerTools'] });
+// The repository wins. Run it after translations were edited here, or the next download brings the old reviewed texts back.
+const pushTranslations = dryRun => seed([...sourceCatalog().keys()], { dryRun, replace: true });
 
 function setCatalogValue(target, key, value) {
   if (value !== undefined) Object.defineProperty(target, key, {
@@ -282,12 +289,14 @@ async function main(command, flags = []) {
   if (flags.length) {
     if (flags.length === 1 && flags[0] === '--dry-run') {
       if (command === 'seed-tools') return seedTools(true);
+      if (command === 'push-translations') return pushTranslations(true);
       if (['upload', 'download', 'sync'].includes(command)) return status(true);
     }
     throw Error('Unsupported arguments: ' + flags.join(' '));
   }
   switch (command) {
     case 'seed-tools': return seedTools();
+    case 'push-translations': return pushTranslations();
     case 'upload': return upload();
     case 'download': return download();
     case 'sync': await upload(); return download();
@@ -295,7 +304,7 @@ async function main(command, flags = []) {
     case 'languages': return console.log((await projectLanguages()).join(', '));
     case 'qa': return execFileSync(process.execPath, ['scripts/localization-audit.mjs'], { cwd: root, stdio: 'inherit' });
     case 'install': unzip(['-v']); return console.log('Ready. The sync uses Node fetch and system unzip.');
-    case undefined: case 'help': return console.log('Usage: node scripts/lokalise-cli.js upload|download|sync|seed-tools [--dry-run], status|languages|qa|install');
+    case undefined: case 'help': return console.log('Usage: node scripts/lokalise-cli.js upload|download|sync|seed-tools|push-translations [--dry-run], status|languages|qa|install');
     default: throw Error('Unknown command: ' + command);
   }
 }

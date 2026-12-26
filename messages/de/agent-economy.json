@@ -7,32 +7,31 @@
       "titleHighlight": "autonome",
       "titleEnd": "ökonomische Agenten.",
       "description": "Autonome Agenten brauchen mehr als Zahlungen. Sie brauchen Kredit, programmierbare Annahmeregeln und überprüfbare Abwicklung — alles ohne zentrale Gegenpartei. Ergo ist eine der wenigen Settlement-Schichten mit den dafür nötigen Protokoll-Primitiven.",
-      "ctaArchitecture": "Architektur ansehen",
       "ctaDemos": "Demos ansehen",
       "liveHub": "Live-Übersicht",
       "openLiveHub": "Live-Übersicht öffnen"
     },
     "problem": {
       "sectionLabel": "Das Problem",
-      "heading": "Warum bestehende Zahlungswege",
-      "headingMuted": "Agenten nicht bedienen können"
+      "heading": "Händler-Zahlungssysteme lösen den Handel.",
+      "headingMuted": "Die Abrechnung autonomer Arbeit braucht eine andere Schicht."
     },
     "stripeProblemItems": [
       {
         "title": "Keine dauerhafte Identität",
-        "body": "Agenten entstehen und verschwinden. Stripe verlangt KYC, Abrechnungskonten und statische Händler-IDs — nichts davon funktioniert für kurzlebige autonome Prozesse."
+        "body": "Zahlungssysteme für den Handel bauen auf dauerhafte Käufer, Händler, Konten, Streitfälle und Compliance. Autonome Arbeit kann aus temporären Prozessen mit begrenzten Befugnissen bestehen."
       },
       {
         "title": "Nur Einmalzahlungen",
-        "body": "Agenten brauchen Kredit: jetzt ausgeben, später einlösen. Stripe hat keine programmierbare IOU-Schicht. Jeder Mikroaufruf erfordert einen Hin- und Rückweg zu einem Zahlungsdienstleister."
+        "body": "Autonome Dienste brauchen oft begrenzten Kredit: jetzt ausgeben, später einlösen, nach Richtlinie verfallen lassen. Das ist ein Baustein der Abrechnung, nicht nur ein Bezahlvorgang."
       },
       {
         "title": "Keine programmierbare Annahme",
-        "body": "Du kannst Stripe nicht sagen: «Akzeptiere die Zahlung nur, wenn der Agent Aufgabe X erledigt hat und Credential Y besitzt.» Logik liegt außerhalb der Zahlungsschicht — fragil per Design."
+        "body": "Eine Schiene für Arbeit braucht die Bedingungen in der Forderung selbst: nur annehmen, wenn Task-Hash, Prüfbeleg, Frist und Richtlinie übereinstimmen. Sonst fallen Zahlung und Prüfung auseinander."
       },
       {
         "title": "Millisekunden-Ökonomie bricht zusammen",
-        "body": "Ein API-Aufruf für 0,001 USD über Stripe kostet mehr Gebühren als der Aufruf selbst. Diese Schienen wurden nicht für Maschine-zu-Maschine-Mikrozahlungen in irgendeiner Größenordnung gebaut."
+        "body": "Kleine Maschinenaufrufe brauchen deterministische Kosten und aufbewahrte Belege. Bezahlsysteme für Menschen können daneben bestehen, ersetzen aber nicht die programmierbare Abrechnungsschicht."
       }
     ],
     "creditUnlock": {
@@ -64,7 +63,7 @@
     "whyErgoItems": [
       {
         "title": "eUTXO: überprüfbare Atomarität",
-        "body": "Jede Transaktion ist deterministisch. Agenten wissen vor dem Senden genau, was passieren wird. Keine Reentrancy, kein verborgener globaler Zustand, keine MEV-Überraschungen.",
+        "body": "Transaktionen sind durch explizite Eingänge und Ausgänge deterministisch. Agenten können das Ergebnis vor dem Absenden einschätzen – ohne Reentrancy auf Protokollebene und mit weniger Angriffsfläche für gängige MEV-Muster des Kontomodells.",
         "href": "/technology/eutxo-model"
       },
       {
@@ -74,7 +73,7 @@
       },
       {
         "title": "Babel Fees: Agenten brauchen kein ERG",
-        "body": "Agenten können Gebühren in jedem beliebigen Token zahlen. Es ist nicht nötig, eine ERG-Wallet für jede neue Agenteninstanz vorzufinanzieren — entscheidend für kurzlebiges Compute.",
+        "body": "Agenten können Gebühren mit unterstützten Token zahlen, die in ERG umgetauscht werden. So muss nicht jede neue Agenteninstanz vorab mit ERG ausgestattet werden – wichtig für kurzlebige Rechenaufgaben.",
         "href": "/technology/babel-fees"
       },
       {
@@ -89,15 +88,15 @@
       },
       {
         "title": "Native Tokens: Community-Geld",
-        "body": "Gib eine Community-Währung in einer einzigen Transaktion aus. Notes, Trackers und Reserve-Tokens sind auf Protokollebene — keine eigenen ERC-20-ähnlichen Contracts nötig.",
+        "body": "Gib native Token aus und entwirf Zahlungsmuster mit Note und Reserve, ohne den Deployment-Aufwand von ERC-20. Konkrete Verträge für Agentenzahlungen bleiben Prototypen im Testnet, solange sie nicht auditiert sind.",
         "href": "/technology/native-tokens"
       }
     ],
     "stack": {
       "sectionLabel": "Der Stack",
       "heading": "Der Stack der Agentenökonomie",
-      "description": "Settlement und Babel Fees laufen heute live im Ergo-Mainnet. Die Primitiven Reserve / Note / Tracker / Acceptance Predicate sind als ErgoScript-Verträge nutzbar; die kanonische Referenzimplementierung (ChainCash) ist ein Open-Source-Prototyp und noch nicht auditiert. Reputation und persistente Identität bleiben offene Forschungsfragen — die spannendsten für Builder.",
-      "legendLive": "Live im Ergo-Mainnet",
+      "description": "Das Ergo-Mainnet liefert die Basisschicht für die Abwicklung und eine Gebührenabstraktion nach Art der Babel Fees. Accord, ChainCash/Basis und die Referenzimplementierungen für Note/Reserve/Tracker sind Prototypen für das Testnet, solange eine konkrete Umsetzung nicht auditiert und ausdrücklich als produktionsreif gekennzeichnet ist.",
+      "legendLive": "Grundfunktion von Ergo",
       "legendOpen": "Offene Forschungsfrage",
       "linkArchitecture": "Technische Architektur →",
       "linkGithub": "GitHub-Repos",
@@ -132,7 +131,7 @@
         "label": "Vertrauensregeln",
         "sublabel": "ErgoScript-Prädikate",
         "status": "live",
-        "description": "Annahmelogik — «akzeptiere diese Note genau dann, wenn …» — vollständig on-chain"
+        "description": "Annahmelogik – „diese Note nur unter diesen Regeln annehmen“ – vollständig on-chain"
       },
       {
         "label": "Reputation",
@@ -149,7 +148,7 @@
     ],
     "useCases": {
       "sectionLabel": "Was du bauen kannst",
-      "heading": "Drei komponierbare Flows. Zwei live im Testnet, einer kommt.",
+      "heading": "Drei kombinierbare Abläufe. Zwei Referenzabläufe im Testnet, einer in Vorbereitung.",
       "linkDemos": "Alle Demos mit Code"
     },
     "useCaseItems": [
@@ -172,7 +171,7 @@
     "bml": {
       "tag": "BetterMoneyLabs",
       "heading": "Wir bauen den Referenz-Stack.",
-      "description": "Notes, Kredit, Trackers, Reserven, Annahme-Prädikate — und die Showcase für Agent-zu-Agent-Zahlungen. Wenn du in diesem Bereich baust, wollen wir mit dir reden.",
+      "description": "Notes, Kredit, Tracker, Reserven, Annahme-Prädikate – und das Schaufenster für Abrechnungsbelege zwischen Agenten. Wenn du in diesem Bereich baust, wollen wir mit dir reden.",
       "ctaArchitecture": "Technische Architektur",
       "ctaTalk": "Mit uns sprechen"
     },

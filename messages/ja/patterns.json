@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "ErgoScript パターン — Ergo スマートコントラクトテンプレート | ergo.org",
-      "description": "18の実績あるErgoScriptスマートコントラクトパターン。トークンメカニクス、タイムロック、マルチシグ、DeFiプリミティブ、オラクル統合。コピー、カスタマイズ、デプロイ。"
+      "title": "ErgoScript パターン — Ergo スマートコントラクトテンプレート",
+      "description": "成熟度バッジ付きの ErgoScript スマートコントラクトパターン 18 種。トークン、タイムロック、マルチシグ、DeFi の部品、オラクル連携。コピーして調整し、メインネットに出す前に状態を確認してください。",
+      "keywords": "ErgoScriptパターン、Ergoスマートコントラクト、ErgoScript例、eUTXOパターン、Ergo開発者、ブロックチェーンパターン、DeFiパターン、コピペスマートコントラクト"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "パターン",
-      "subtitle": "Ergo向けの実績あるスマートコントラクトパターン。コピー、カスタマイズ、デプロイ。トークンメカニクスからDeFiプリミティブまで。"
+      "subtitle": "成熟度バッジ付きの Ergo スマートコントラクトパターン。コピーして調整し、本番で使う前に各パターンの状態を確認してください。"
     },
     "search": {
       "placeholder": "パターンを検索（例：'swap', 'multisig', 'oracle'）...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "開発パターン"
     },
+    "resources": "リソース",
+    "relatedPatterns": "関連パターン",
+    "difficulty": {
+      "beginner": "初級",
+      "intermediate": "中級",
+      "advanced": "上級",
+      "expert": "エキスパート"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "ハンドブックを探索",
+      "builderResources": "ビルダーリソース",
+      "heading": "次は",
+      "headingAccent": "何を？",
+      "browseAllPatterns": "すべてのパターンを見る",
+      "browsePatternsSubtitle": "18パターン利用可能",
+      "explorePlaybooksSubtitle": "ステップバイステップガイド",
+      "builderResourcesSubtitle": "完全な開発ツールキット"
+    },
+    "emailCapture": {
+      "title": "ErgoScriptスキルを向上させよう",
+      "description": "新しいパターン、チュートリアル、開発者リソースの通知を受け取りましょう。"
+    },
     "hero": {
       "viewCode": "コードを見る"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "手数料の考慮事項",
       "relatedPatterns": "関連パターン"
     },
-    "copyCode": "コードをコピー",
-    "whatsNext": {
-      "heading": "次は",
-      "headingAccent": "何を？",
-      "browseAllPatterns": "すべてのパターンを見る",
-      "browsePatternsSubtitle": "18パターン利用可能",
-      "explorePlaybooks": "ハンドブックを探索",
-      "explorePlaybooksSubtitle": "ステップバイステップガイド",
-      "builderResources": "ビルダーリソース",
-      "builderResourcesSubtitle": "完全な開発ツールキット"
-    },
-    "emailCapture": {
-      "title": "ErgoScriptスキルを向上させよう",
-      "description": "新しいパターン、チュートリアル、開発者リソースの通知を受け取りましょう。"
-    }
+    "copyCode": "コードをコピー"
   }
 }

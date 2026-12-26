@@ -1,15 +1,13 @@
 {
   "start": {
     "title": "Başlarken",
-    "subtitle": "Ergo yolculuğuna başla",
     "description": "Ergo ile yolculuğunuza başlayın",
     "seo": {
-      "title": "Başlarken - Ergo ile Başlayın | Ergo Platformu",
+      "title": "Başlarken - Ergo ile Başlayın",
       "description": "Ergo blok zincirini kullanmaya başlayın: yeni başlayanlar için cüzdanlar, borsalar ve kaynaklar.",
       "keywords": "Ergo'ya başlayın, başlangıç rehberi, Ergo cüzdanı, nasıl başlanır"
     },
     "schema": {
-      "name": "Ergo Blok Zinciri ile Başlarken",
       "faq": {
         "items": [
           {
@@ -35,13 +33,8 @@
       "breadcrumbs": {
         "start": "Başlangıç"
       },
-      "aria": {
-        "downloadWallet": "{wallet} cüzdanını indir",
-        "tradeErgOn": "{exchange} üzerinde ERG işlemi yap"
-      },
       "disclaimer": {
-        "title": "Sorumluluk Reddi",
-        "text": "Bağlantılar bilgilendirme amaçlıdır. Kendi araştırmanızı yapın. Ticaret risk içerir."
+        "title": "Sorumluluk Reddi"
       },
       "hero": {
         "title": "Kullanmaya Başla",
@@ -73,24 +66,18 @@
           "description": "ERG token'larınızı saklamak için güvenli bir cüzdan seçin",
           "wallets": [
             {
-              "name": "Nautilus",
               "type": "Tarayıcı Uzantısı",
               "description": "dApp desteği ve gelişmiş özellikler ile en popüler Ergo cüzdanı",
-              "recommended": true,
               "buttonText": "Nautilus'u İndir"
             },
             {
-              "name": "Ergo Mobile",
               "type": "iOS ve Android",
               "description": "Güvenli depolama ve kolay işlemlerle resmi mobil cüzdan",
-              "recommended": false,
               "buttonText": "Ergo Mobile'ı Al"
             },
             {
-              "name": "SAFEW",
               "type": "Web Cüzdanı (Gelişmiş)",
               "description": "Gelişmiş web cüzdanı — bağlanmadan önce URL'yi dikkatlice doğrulayın (web cüzdanları kimlik avı riski taşır).",
-              "recommended": false,
               "buttonText": "SAFEW'i Aç"
             }
           ]
@@ -101,22 +88,19 @@
           "description": "Borsalardan veya DEX'lerden ERG satın alın",
           "exchanges": [
             {
-              "name": "KuCoin",
               "type": "Spot - ~%0,1 ücret",
               "description": "Yüksek likidite ve ERG/USDT çifti ile büyük merkezi borsa",
               "buttonText": "KuCoin'de ERG İşlemi Yap"
             },
             {
-              "name": "Gate.io",
               "type": "Spot - ~%0,2 ücret",
               "description": "Birden fazla ERG işlem çifti ve iyi hacimle küresel borsa",
               "buttonText": "Gate.io'da ERG İşlemi Yap"
             },
             {
-              "name": "ErgoDEX",
-              "type": "KYC Yok - ~%0,3 ücret",
-              "description": "Tam merkeziyetsizlik ve gizlilik ile yerel Ergo DEX",
-              "buttonText": "Review current DeFi venues"
+              "type": "Emanetçisiz",
+              "description": "Spectrum Finance, Şubat 2024'te kapanacağını duyurdu ve sözleşmeleri dondurdu. İşlem yapmadan önce bugün hangi platformların etkin olduğunu ve likiditelerini kontrol edin.",
+              "buttonText": "Güncel DeFi projelerini gör"
             }
           ],
           "disclaimer": "Bağlantılar bilgilendirme amaçlıdır. Kendi araştırmanızı yapın. Ticaret risk içerir."
@@ -161,15 +145,12 @@
     },
     "quiz": {
       "title": "Ergo Profilinizi Keşfedin",
-      "subtitle": "Yolunuzu bulun",
       "description": "Ergo yolculuğunuz için kişiselleştirilmiş öneriler almak amacıyla birkaç soruyu yanıtlayın.",
       "seo": {
         "title": "Ergo Testi | Blockchain'deki Yolunuzu Bulun",
         "description": "Ergo ekosistemindeki ideal yolunuzu keşfetmek için etkileşimli testimizi yapın. Geliştirici, madenci, yatırımcı veya meraklı olun — kişiselleştirilmiş öneriler alın.",
-        "keywords": "ergo testi, blockchain testi, kripto kişilik testi, yolunuzu bulun, ergo ekosistemi, etkileşimli test",
         "ogTitle": "Ergo Testi — Blockchain Yolunuzu Keşfedin",
         "ogDescription": "Ergo ekosistemindeki mükemmel rolünüzü bulmak için etkileşimli test.",
-        "ogAlt": "Ergo Testi",
         "twitterTitle": "Ergo'daki Yolunuzu Bulun | Etkileşimli Test",
         "twitterDescription": "Geliştirici mi? Madenci mi? Yatırımcı mı? Mükemmel uyumunuzu bulmak için testi yapın."
       },
@@ -186,245 +167,129 @@
           "timeRequired": "PT5M"
         }
       },
-      "startButton": "Testi Başlat",
-      "restartButton": "Testi Yeniden Başlat",
       "previousButton": "Önceki",
-      "nextButton": "Sonraki",
-      "progress": "{total} sorudan {current}. soru",
-      "results": {
-        "title": "Sonuçlarınız",
-        "yourProfile": "Profiliniz",
-        "matchScore": "%{score} Eşleşme",
-        "recommendedTools": "Önerilen Araçlar",
-        "nextSteps": "Sonraki Adımlar",
-        "communityChannels": "Topluluk Kanalları"
-      },
-      "cta": {
-        "title": "Yolculuğunuza Başlamaya Hazır mısınız?",
-        "description": "Ergo profilinize göre özelleştirilmiş güncellemeler ve ipuçları alın."
-      },
       "questions": [
         {
-          "id": "q1",
           "question": "Sizi blockchain teknolojisine ve Ergo'ya çeken başlıca etken nedir?",
           "options": [
             {
-              "text": "Yatırım potansiyeli ve finansal fırsatlar",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
+              "text": "Yatırım potansiyeli ve finansal fırsatlar"
             },
             {
-              "text": "Uygulama geliştirmek ve yeni teknolojilere katkıda bulunmak",
-              "profiles": [
-                "developer"
-              ]
+              "text": "Uygulama geliştirmek ve yeni teknolojilere katkıda bulunmak"
             },
             {
-              "text": "Ağ güvenliğini desteklemek ve donanım aracılığıyla ödül kazanmak",
-              "profiles": [
-                "miner"
-              ]
+              "text": "Ağ güvenliğini desteklemek ve donanım aracılığıyla ödül kazanmak"
             },
             {
-              "text": "Benzersiz dijital öğeler ve sanat eserleri toplamak, oluşturmak veya takas etmek",
-              "profiles": [
-                "nft"
-              ]
+              "text": "Benzersiz dijital öğeler ve sanat eserleri toplamak, oluşturmak veya takas etmek"
             },
             {
-              "text": "Borçlanma, borç verme veya alım satım için yeni finansal araçlar kullanmak",
-              "profiles": [
-                "defi"
-              ]
+              "text": "Borçlanma, borç verme veya alım satım için yeni finansal araçlar kullanmak"
             },
             {
-              "text": "Finansal gizliliğimi ve anonimliğimi artırmak",
-              "profiles": [
-                "privacy"
-              ]
+              "text": "Finansal gizliliğimi ve anonimliğimi artırmak"
             },
             {
-              "text": "Yeniyim, sadece önce temelleri öğrenmek istiyorum!",
-              "profiles": [
-                "learner"
-              ]
+              "text": "Yeniyim, sadece önce temelleri öğrenmek istiyorum!"
             }
           ]
         },
         {
-          "id": "q2",
           "question": "Teknik yetkinlik düzeyinizi nasıl tanımlarsınız?",
           "options": [
             {
-              "text": "Çok rahatım; kod yazabilirim veya karmaşık sistemleri yönetebilirim",
-              "profiles": [
-                "developer",
-                "miner",
-                "privacy"
-              ]
+              "text": "Çok rahatım; kod yazabilirim veya karmaşık sistemleri yönetebilirim"
             },
             {
-              "text": "Orta düzeyde rahatım; yeni yazılımlar öğrenebilir ve kılavuzları takip edebilirim",
-              "profiles": [
-                "defi",
-                "nft",
-                "miner"
-              ]
+              "text": "Orta düzeyde rahatım; yeni yazılımlar öğrenebilir ve kılavuzları takip edebilirim"
             },
             {
-              "text": "Pek teknik değilim; basit ve kullanıcı dostu uygulamaları tercih ederim",
-              "profiles": [
-                "investor",
-                "learner",
-                "nft"
-              ]
+              "text": "Pek teknik değilim; basit ve kullanıcı dostu uygulamaları tercih ederim"
             }
           ]
         },
         {
-          "id": "q3",
           "question": "Ergo içinde en çok hangi tür faaliyetle ilgileniyorsunuz?",
           "options": [
             {
-              "text": "Varlıklarımı büyütmek ve finansal araçları keşfetmek",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
+              "text": "Varlıklarımı büyütmek ve finansal araçları keşfetmek"
             },
             {
-              "text": "Yeni araçlar, dApp'ler veya akıllı sözleşmeler oluşturmak",
-              "profiles": [
-                "developer"
-              ]
+              "text": "Yeni araçlar, dApp'ler veya akıllı sözleşmeler oluşturmak"
             },
             {
-              "text": "Ağı güvence altına almak ve ERG kazanmak",
-              "profiles": [
-                "miner"
-              ]
+              "text": "Ağı güvence altına almak ve ERG kazanmak"
             },
             {
-              "text": "Dijital sanat ve koleksiyon eserlerini keşfetmek",
-              "profiles": [
-                "nft"
-              ]
+              "text": "Dijital sanat ve koleksiyon eserlerini keşfetmek"
             },
             {
-              "text": "Teknolojiyi ve ilkelerini derinlemesine anlamak",
-              "profiles": [
-                "learner",
-                "developer"
-              ]
+              "text": "Teknolojiyi ve ilkelerini derinlemesine anlamak"
             },
             {
-              "text": "Finansal gizliliğimi korumak",
-              "profiles": [
-                "privacy"
-              ]
+              "text": "Finansal gizliliğimi korumak"
             }
           ]
         },
         {
-          "id": "q4",
           "question": "Finans/yatırımla ilgileniyorsanız, yeni finansal teknolojilere yaklaşımınız nedir?",
           "options": [
             {
-              "text": "Yerleşik, düşük riskli katılım yolları arıyorum",
-              "profiles": [
-                "investor"
-              ]
+              "text": "Yerleşik, düşük riskli katılım yolları arıyorum"
             },
             {
-              "text": "Riskleri anlayarak DeFi fırsatlarını keşfediyorum",
-              "profiles": [
-                "defi"
-              ]
+              "text": "Riskleri anlayarak DeFi fırsatlarını keşfediyorum"
             },
             {
-              "text": "Deneysel, son teknoloji finansal araçlarla ilgileniyorum",
-              "profiles": [
-                "defi",
-                "developer"
-              ]
+              "text": "Deneysel, son teknoloji finansal araçlarla ilgileniyorum"
             },
             {
-              "text": "Finansal konularla pek ilgilenmiyorum",
-              "profiles": [
-                "learner",
-                "nft",
-                "miner"
-              ]
+              "text": "Finansal konularla pek ilgilenmiyorum"
             }
           ]
         },
         {
-          "id": "q5",
           "question": "Katkıda bulunmak istiyorsanız, sizi en çok hangi katılım türü ilham veriyor?",
           "options": [
             {
-              "text": "Kod yazmak ve yazılım geliştirmek",
-              "profiles": [
-                "developer"
-              ]
+              "text": "Kod yazmak ve yazılım geliştirmek"
             },
             {
-              "text": "Eğitim içeriği, sanat veya pazarlama materyalleri oluşturmak",
-              "profiles": [
-                "nft",
-                "learner"
-              ]
+              "text": "Eğitim içeriği, sanat veya pazarlama materyalleri oluşturmak"
             },
             {
-              "text": "Toplulukta diğerlerine yardım etmek ve soruları yanıtlamak",
-              "profiles": [
-                "learner"
-              ]
+              "text": "Toplulukta diğerlerine yardım etmek ve soruları yanıtlamak"
             },
             {
-              "text": "Yönetişim tartışmalarına ve tekliflere katılmak",
-              "profiles": [
-                "developer",
-                "privacy"
-              ]
+              "text": "Yönetişim tartışmalarına ve tekliflere katılmak"
             },
             {
-              "text": "Ağ altyapısını desteklemek",
-              "profiles": [
-                "miner"
-              ]
+              "text": "Ağ altyapısını desteklemek"
             }
           ]
         }
       ],
       "profiles": {
         "developer": {
-          "id": "developer",
           "name": "Gelişen Geliştirici",
           "title": "GELECEĞİ İNŞA ET",
           "description": "Yenilikçi uygulamalar oluşturmaya ve son teknoloji katkıda bulunmaya ilgi duyuyorsunuz! Ergo'nun güçlü ErgoScript ve eUTXO modeli, güvenli ve verimli dApp'ler geliştirmek için benzersiz fırsatlar sunuyor.",
-          "icon": "💻",
-          "color": "from-primary to-orange-500",
           "tools": [
             {
               "category": "Dokümantasyon ve Öğrenme",
               "items": [
                 {
                   "name": "ErgoDocs",
-                  "description": "Kapsamlı geliştirici dokümantasyonu",
-                  "link": "/docs/developers"
+                  "description": "Kapsamlı geliştirici dokümantasyonu"
                 },
                 {
                   "name": "ErgoScript Primer",
-                  "description": "Ergo'nun akıllı sözleşme dilini öğrenin",
-                  "link": "/docs/developers/tutorials"
+                  "description": "Ergo'nun akıllı sözleşme dilini öğrenin"
                 },
                 {
                   "name": "Ergo Playgrounds",
-                  "description": "Etkileşimli kodlama ortamı",
-                  "link": "/docs/developers/tooling/playgrounds"
+                  "description": "Etkileşimli kodlama ortamı"
                 }
               ]
             },
@@ -433,75 +298,60 @@
               "items": [
                 {
                   "name": "AppKit",
-                  "description": "Java/Scala geliştirme araç seti",
-                  "link": "/docs/developers/tooling/frameworks/appkit"
+                  "description": "Java/Scala geliştirme araç seti"
                 },
                 {
                   "name": "Fleet SDK",
-                  "description": "Ergo için TypeScript SDK",
-                  "link": "/docs/developers/tooling/fleet"
+                  "description": "Ergo için TypeScript SDK"
                 },
                 {
                   "name": "Sigma-Rust",
-                  "description": "Sigma protokollerinin Rust uygulaması",
-                  "link": "/docs/developers/tooling/sigma-rust"
+                  "description": "Sigma protokollerinin Rust uygulaması"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Geliştirici Dokümantasyonunu Keşfet",
-              "link": "/docs/developers"
+              "text": "Geliştirici Dokümantasyonunu Keşfet"
             },
             {
-              "text": "ErgoScript Playground'u Dene",
-              "link": "/docs/developers/tooling/playgrounds"
+              "text": "ErgoScript Playground'u Dene"
             },
             {
-              "text": "Geliştirici Discord Kanallarına Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "text": "Geliştirici Discord Kanallarına Katıl"
             },
             {
-              "text": "Geliştirici Hibelerini İncele",
-              "link": "/ecosystem/grants"
+              "text": "Geliştirici Hibelerini İncele"
             }
           ],
           "communityChannels": [
             {
-              "name": "Geliştirici Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "name": "Geliştirici Discord"
             },
             {
-              "name": "ErgoForum - Geliştirme",
-              "link": "https://ergoforum.org"
+              "name": "ErgoForum - Geliştirme"
             },
             {
-              "name": "GitHub Organizasyonu",
-              "link": "https://github.com/ergoplatform"
+              "name": "GitHub Organizasyonu"
             }
           ]
         },
         "defi": {
-          "id": "defi",
           "name": "DeFi Kaşifi",
           "title": "MERKEZSİZ FİNANS ÖNCÜSÜ",
           "description": "Ergo'nun merkezi olmayan dünyasının sunduğu yenilikçi finansal araçları ve fırsatları keşfetmeye hazırsınız! Varlıkları yönetmenin, getiri elde etmenin ve finansın geleceğine katılmanın yeni yollarını keşfedin.",
-          "icon": "🏦",
-          "color": "from-primary to-amber-500",
           "tools": [
             {
               "category": "Cüzdanlar",
               "items": [
                 {
                   "name": "Nautilus Wallet",
-                  "description": "Tarayıcı uzantısı cüzdanı",
-                  "link": "/wallet"
+                  "description": "Tarayıcı uzantısı cüzdanı"
                 },
                 {
                   "name": "Resmi Mobil Cüzdanlar",
-                  "description": "iOS ve Android uygulamaları",
-                  "link": "/wallet"
+                  "description": "iOS ve Android uygulamaları"
                 }
               ]
             },
@@ -509,19 +359,16 @@
               "category": "DeFi Platformları",
               "items": [
                 {
-                  "name": "Spectrum Finance",
-                  "description": "Merkezi olmayan borsa (DEX)",
-                  "link": "https://spectrum.fi"
+                  "name": "Tüm DeFi projeleri",
+                  "description": "Neler çalışıyor, neler test ediliyor, neler kapandı"
                 },
                 {
                   "name": "SigmaUSD",
-                  "description": "Algoritmik stablecoin protokolü",
-                  "link": "/ecosystem/sigmausd"
+                  "description": "Algoritmik stablecoin protokolü"
                 },
                 {
                   "name": "Duckpools",
-                  "description": "Borç verme ve borçlanma platformu",
-                  "link": "/ecosystem/duckpools"
+                  "description": "Borç verme platformu (test aşamasında)"
                 }
               ]
             },
@@ -530,157 +377,119 @@
               "items": [
                 {
                   "name": "ergo.watch",
-                  "description": "Ağ ve DeFi analitiği",
-                  "link": "https://ergo.watch"
+                  "description": "Ağ ve DeFi analitiği"
                 },
                 {
                   "name": "Ergo Explorer",
-                  "description": "Blockchain gezgini",
-                  "link": "/ecosystem/ergo-explorer"
+                  "description": "Blockchain gezgini"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Cüzdan Al",
-              "link": "/wallet"
+              "text": "Cüzdan Al"
             },
             {
-              "text": "Review current DeFi venues",
-              "link": "https://spectrum.fi"
+              "text": "Güncel DeFi projelerine bakın"
             },
             {
-              "text": "SigmaUSD Hakkında Bilgi Edin",
-              "link": "/ecosystem/sigmausd"
+              "text": "SigmaUSD Hakkında Bilgi Edin"
             },
             {
-              "text": "DeFi Tartışmalarına Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "text": "DeFi Tartışmalarına Katıl"
             }
           ],
           "communityChannels": [
             {
-              "name": "DeFi Discord Kanalları",
-              "link": "https://discord.gg/ergo-platform"
+              "name": "DeFi Discord Kanalları"
             },
             {
-              "name": "Ticaret Topluluğu",
-              "link": "/start/community"
+              "name": "Ticaret Topluluğu"
             },
             {
-              "name": "DeFi Tartışmaları",
-              "link": "https://ergoforum.org"
+              "name": "DeFi Tartışmaları"
             }
           ]
         },
         "investor": {
-          "id": "investor",
           "name": "Stratejik Yatırımcı",
-          "title": "PORTFÖYÜNÜzü BÜYÜTÜN",
-          "description": "Ergo'nun yatırım potansiyeliyle ilgileniyorsunuz! İster tutmak, ister işlem yapmak veya stake etmek isteyin, Ergo kripto para alanında benzersiz fırsatlar sunuyor.",
-          "icon": "📈",
-          "color": "from-primary to-amber-600",
+          "title": "UZUN VADELİ DEĞER YARATICI",
+          "description": "Ergo'nun uzun vadeli potansiyeliyle ilgileniyor ve yatırım kararı vermeden önce temelleri anlamak istiyorsunuz. Önce teknolojiyi ve ekosistemin büyümesini öğrenin.",
           "tools": [
             {
-              "category": "Borsalar",
+              "category": "Başlangıç",
               "items": [
                 {
-                  "name": "KuCoin",
-                  "description": "ERG listeleyen büyük borsa",
-                  "link": "https://www.kucoin.com"
+                  "name": "Resmî cüzdanlar",
+                  "description": "Güvenli ERG saklama"
                 },
                 {
-                  "name": "Gate.io",
-                  "description": "ERG için popüler borsa",
-                  "link": "https://www.gate.io"
-                },
-                {
-                  "name": "Spectrum DEX",
-                  "description": "Merkezi olmayan alım satım",
-                  "link": "https://spectrum.fi"
+                  "name": "ERG listeleyen borsalar",
+                  "description": "ERG nereden alınır"
                 }
               ]
             },
             {
-              "category": "Araştırma ve Analiz",
+              "category": "Araştırma ve analiz",
               "items": [
                 {
-                  "name": "Ergo Watch",
-                  "description": "Ağ analitiği",
-                  "link": "https://ergo.watch"
+                  "name": "Ergo whitepaper",
+                  "description": "Teknik temel"
                 },
                 {
-                  "name": "Token Ekonomisi",
-                  "description": "ERG tokenomics bilgisi",
-                  "link": "/technology/adaptive-emission"
+                  "name": "Ekosisteme genel bakış",
+                  "description": "Projeler ve büyüme"
                 },
                 {
-                  "name": "Emisyon Takvimi",
-                  "description": "ERG dağıtım planı",
-                  "link": "/technology/adaptive-emission#emission"
+                  "name": "Ağ istatistikleri",
+                  "description": "Gerçek zamanlı göstergeler"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "ERG Tokenomics Hakkında Bilgi Edin",
-              "link": "/technology/adaptive-emission"
+              "text": "ERG Tokenomics Hakkında Bilgi Edin"
             },
             {
-              "text": "Borsa Listelerini Bul",
-              "link": "/use/get-erg"
+              "text": "Ergo whitepaper'ını okuyun"
             },
             {
-              "text": "Stake Seçeneklerini Anla",
-              "link": "/use/defi"
+              "text": "Ekosistemi keşfedin"
             },
             {
-              "text": "Yatırımcı Topluluğuna Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "text": "Tartışmalara katılın"
             }
           ],
           "communityChannels": [
             {
-              "name": "Ticaret Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "name": "Reddit topluluğu"
             },
             {
-              "name": "Fiyat Tartışması",
-              "link": "/start/community"
-            },
-            {
-              "name": "Yatırımcı Sohbeti",
-              "link": "https://t.me/ergoplatform"
+              "name": "Telegram grubu"
             }
           ]
         },
         "miner": {
-          "id": "miner",
           "name": "Ağ Koruyucusu",
           "title": "BLOCKCHAIN'İ GÜVENLİ TUTUN",
           "description": "Ödül kazanırken Ergo ağ güvenliğini desteklemekle ilgileniyorsunuz! Ergo, ASIC dirençli ve adil madencilik için tasarlanmış Autolykos v2 algoritmasını kullanıyor.",
-          "icon": "⛏️",
-          "color": "from-primary to-amber-600",
           "tools": [
             {
               "category": "Madencilik Bilgisi",
               "items": [
                 {
                   "name": "Autolykos v2 Kılavuzu",
-                  "description": "Algoritmayı anlama",
-                  "link": "/miners"
+                  "description": "Algoritmayı anlama"
                 },
                 {
                   "name": "Madencilik Havuzları",
-                  "description": "Popüler Ergo madencilik havuzları",
-                  "link": "/miners#pools"
+                  "description": "Popüler Ergo madencilik havuzları"
                 },
                 {
                   "name": "Karlılık Hesaplayıcısı",
-                  "description": "Madencilik getirisini tahmin edin",
-                  "link": "/miners#calculator"
+                  "description": "Madencilik getirisini tahmin edin"
                 }
               ]
             },
@@ -689,70 +498,56 @@
               "items": [
                 {
                   "name": "Resmi Madenci",
-                  "description": "Referans uygulaması",
-                  "link": "/miners#mining-guide"
+                  "description": "Referans uygulaması"
                 },
                 {
                   "name": "Topluluk Madencileri",
-                  "description": "Üçüncü taraf madencilik yazılımı",
-                  "link": "/miners#mining-guide"
+                  "description": "Üçüncü taraf madencilik yazılımı"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Autolykos v2 Hakkında Bilgi Edin",
-              "link": "/technology/secure-pow"
+              "text": "Autolykos v2 Hakkında Bilgi Edin"
             },
             {
-              "text": "Madencilik Havuzlarını Bul",
-              "link": "/miners#pools"
+              "text": "Madencilik Havuzlarını Bul"
             },
             {
-              "text": "Madencilik Karlılığını Hesapla",
-              "link": "/miners#calculator"
+              "text": "Madencilik Karlılığını Hesapla"
             },
             {
-              "text": "Madencilik Topluluğuna Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "text": "Madencilik Topluluğuna Katıl"
             }
           ],
           "communityChannels": [
             {
-              "name": "Madencilik Discord Kanalları",
-              "link": "https://discord.gg/ergo-platform"
+              "name": "Madencilik Discord Kanalları"
             },
             {
-              "name": "Madencilik Havuzları Topluluğu",
-              "link": "/miners#pools"
+              "name": "Madencilik Havuzları Topluluğu"
             },
             {
-              "name": "Teknik Destek",
-              "link": "https://ergoforum.org"
+              "name": "Teknik Destek"
             }
           ]
         },
         "nft": {
-          "id": "nft",
           "name": "NFT Meraklısı",
           "title": "DİJİTAL SANAT KOLEKSİYONERİ",
           "description": "Benzersiz dijital öğeler, sanat ve koleksiyon eserleri konusunda heyecanlısınız! Ergo'nun NFT ekosistemi, düşük ücretler ve yüksek güvenlikle yenilikçi pazaryerleri ve oluşturma araçları sunuyor.",
-          "icon": "🎨",
-          "color": "from-primary to-amber-500",
           "tools": [
             {
               "category": "NFT Pazaryerleri",
               "items": [
                 {
                   "name": "Ergo Auction House",
-                  "description": "Önde gelen NFT pazaryeri",
-                  "link": "/docs/ecosystem/financial/dex/trade-house"
+                  "description": "Önde gelen NFT pazaryeri"
                 },
                 {
                   "name": "SkyHarbor",
-                  "description": "NFT alım satım platformu",
-                  "link": "/docs/ecosystem/nfts/skyharbor"
+                  "description": "NFT alım satım platformu"
                 }
               ]
             },
@@ -761,70 +556,56 @@
               "items": [
                 {
                   "name": "TokenJay",
-                  "description": "NFT basım platformu",
-                  "link": "/ecosystem/tokenjay"
+                  "description": "NFT basım platformu"
                 },
                 {
                   "name": "Ergo Utils",
-                  "description": "NFT oluşturma yardımcı programları",
-                  "link": "/docs/ecosystem/tooling"
+                  "description": "NFT oluşturma yardımcı programları"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Ergo Auction House'u Keşfet",
-              "link": "/docs/ecosystem/financial/dex/trade-house"
+              "text": "Ergo Auction House'u Keşfet"
             },
             {
-              "text": "NFT Oluşturma Hakkında Bilgi Edin",
-              "link": "/ecosystem/tokenjay"
+              "text": "NFT Oluşturma Hakkında Bilgi Edin"
             },
             {
-              "text": "NFT Koleksiyonlarına Göz At",
-              "link": "/docs/ecosystem/nfts"
+              "text": "NFT Koleksiyonlarına Göz At"
             },
             {
-              "text": "NFT Topluluğuna Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "text": "NFT Topluluğuna Katıl"
             }
           ],
           "communityChannels": [
             {
-              "name": "NFT Discord Kanalları",
-              "link": "https://discord.gg/ergo-platform"
+              "name": "NFT Discord Kanalları"
             },
             {
-              "name": "Sanatçı Topluluğu",
-              "link": "/start/community"
+              "name": "Sanatçı Topluluğu"
             },
             {
-              "name": "Koleksiyoner Grupları",
-              "link": "/start/community"
+              "name": "Koleksiyoner Grupları"
             }
           ]
         },
         "privacy": {
-          "id": "privacy",
           "name": "Gizlilik Savunucusu",
           "title": "FİNANSAL GİZLİLİK ŞAMPİYONU",
           "description": "Finansal gizliliğe değer veriyor ve işlem geçmişinizi korumak istiyorsunuz! Ergo, güvensiz ve güvenli gizlilik geliştirmesi için Sigma protokolleri üzerine inşa edilmiş son teknoloji gizlilik araçları sunuyor.",
-          "icon": "🔒",
-          "color": "from-primary to-amber-600",
           "tools": [
             {
               "category": "Gizlilik Araçları",
               "items": [
                 {
                   "name": "ErgoMixer",
-                  "description": "Gözetim dışı işlem karıştırıcı",
-                  "link": "/ecosystem/ergomixer"
+                  "description": "Gözetim dışı işlem karıştırıcı"
                 },
                 {
                   "name": "Stealth Addresses",
-                  "description": "Gelişmiş adres gizliliği",
-                  "link": "/technology/privacy-features"
+                  "description": "Gelişmiş adres gizliliği"
                 }
               ]
             },
@@ -833,75 +614,60 @@
               "items": [
                 {
                   "name": "Sigma Protokolleri Kılavuzu",
-                  "description": "Gizlilik teknolojisini anlama",
-                  "link": "/technology/privacy-features"
+                  "description": "Gizlilik teknolojisini anlama"
                 },
                 {
                   "name": "Gizlilik En İyi Uygulamaları",
-                  "description": "Gizli kalma yöntemleri",
-                  "link": "/use/privacy"
+                  "description": "Gizli kalma yöntemleri"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "ErgoMixer Hakkında Bilgi Edin",
-              "link": "/ecosystem/ergomixer"
+              "text": "ErgoMixer Hakkında Bilgi Edin"
             },
             {
-              "text": "Sigma Protokollerini Anla",
-              "link": "/technology/privacy-features"
+              "text": "Sigma Protokollerini Anla"
             },
             {
-              "text": "Gizlilik En İyi Uygulamalarını Oku",
-              "link": "/use/privacy"
+              "text": "Gizlilik En İyi Uygulamalarını Oku"
             },
             {
-              "text": "Gizlilik Tartışmalarına Katıl",
-              "link": "https://discord.gg/ergo-platform"
+              "text": "Gizlilik Tartışmalarına Katıl"
             }
           ],
           "communityChannels": [
             {
-              "name": "Gizlilik Discord Kanalları",
-              "link": "https://discord.gg/ergo-platform"
+              "name": "Gizlilik Discord Kanalları"
             },
             {
-              "name": "ErgoMixer Topluluğu",
-              "link": "/ecosystem/ergomixer"
+              "name": "ErgoMixer Topluluğu"
             },
             {
-              "name": "Teknik Tartışmalar",
-              "link": "https://ergoforum.org"
+              "name": "Teknik Tartışmalar"
             }
           ]
         },
         "learner": {
-          "id": "learner",
           "name": "Meraklı Öğrenci",
           "title": "BİLGİ ARAYAN",
           "description": "Ergo'ya yeni başlıyorsunuz ve önce temelleri anlamak istiyorsunuz! Harika — temelleri öğrenmek, ekosistemle nasıl etkileşime gireceğinize dair bilinçli kararlar almanıza yardımcı olacak.",
-          "icon": "📚",
-          "color": "from-primary to-amber-500",
           "tools": [
             {
               "category": "Eğitim Kaynakları",
               "items": [
                 {
                   "name": "Yeni Başlayanlar için SSS",
-                  "description": "Sık sorulan sorulara yanıtlar",
-                  "link": "/start/faq"
+                  "description": "Sık sorulan sorulara yanıtlar"
                 },
                 {
                   "name": "Hızlı Giriş",
-                  "description": "Ergo genel bakışı",
-                  "link": "/start/introduction"
+                  "description": "Ergo genel bakışı"
                 },
                 {
                   "name": "Ergonaut El Kitabı",
-                  "description": "Kapsamlı kılavuz",
-                  "link": "/learn"
+                  "description": "Kapsamlı kılavuz"
                 }
               ]
             },
@@ -910,47 +676,38 @@
               "items": [
                 {
                   "name": "Yeni Üye Kanalları",
-                  "description": "Yeni başlayanlara uygun tartışmalar",
-                  "link": "/start/community"
+                  "description": "Yeni başlayanlara uygun tartışmalar"
                 },
                 {
                   "name": "Öğrenme Grupları",
-                  "description": "Çalışma grupları ve mentorluk",
-                  "link": "/learn"
+                  "description": "Çalışma grupları ve mentorluk"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Yeni Başlayanlar için SSS'yi Oku",
-              "link": "/start/faq"
+              "text": "Yeni Başlayanlar için SSS'yi Oku"
             },
             {
-              "text": "Hızlı Girişi Al",
-              "link": "/start/introduction"
+              "text": "Hızlı Girişi Al"
             },
             {
-              "text": "Yeni Üye Topluluğuna Katıl",
-              "link": "/start/community"
+              "text": "Yeni Üye Topluluğuna Katıl"
             },
             {
-              "text": "Öğrenme Merkezini Keşfet",
-              "link": "/learn"
+              "text": "Öğrenme Merkezini Keşfet"
             }
           ],
           "communityChannels": [
             {
-              "name": "Genel Discord",
-              "link": "https://discord.gg/ergo-platform"
+              "name": "Genel Discord"
             },
             {
-              "name": "Yeni Üye Desteği",
-              "link": "/start/community"
+              "name": "Yeni Üye Desteği"
             },
             {
-              "name": "Öğrenme Grupları",
-              "link": "/learn"
+              "name": "Öğrenme Grupları"
             }
           ]
         }
@@ -969,17 +726,6 @@
         },
         "orSomethingElse": "yoksa başka bir şey mi?",
         "startButton": "TESTİ BAŞLAT",
-        "questionOf": "{total} SORUDAN {current}. SORU",
-        "percentComplete": "%{percent} TAMAMLANDI",
-        "previousButton": "ÖNCEKİ",
-        "nextButton": "SONRAKİ",
-        "restartButton": "TESTİ YENİDEN BAŞLAT",
-        "resultsTitle": "ERGO PROFİLİNİZ",
-        "matchPercentage": "%{percent} EŞLEŞME",
-        "recommendedTools": "ÖNERİLEN ARAÇLAR",
-        "yourNextSteps": "SONRAKİ ADIMLARINIZ",
-        "joinCommunity": "TOPLULUĞA KATIL",
-        "takeQuizAgain": "Testi Tekrar Yap",
         "exploreEcosystem": {
           "title": "Ekosistemi Keşfet",
           "subtitle": "Projeleri Keşfet",
@@ -992,8 +738,6 @@
         "quickStart": "Hızlı Başlangıç",
         "recommendedToolsResources": "Önerilen Araçlar ve Kaynaklar",
         "whatsNextTitle": "Sırada",
-        "whatsNextDescription": "Ergo'nun sunduklarını daha fazla keşfedin",
-        "viewFullEcosystem": "Tam Ekosistemi Görüntüle",
         "whatsNextTitleHighlight": "Ne Var",
         "whatsNextSubtitle": "Ergo topluluğuna katılın ve ilgi alanlarınızı paylaşan kişilerle bağlantı kurun",
         "continueLearning": {
@@ -1013,27 +757,6 @@
         "ogAlt": "Ergo blok zincir karşılaştırma tablosu",
         "twitterTitle": "Ergo ve Diğer Blok Zincirler - Ayrıntılı Karşılaştırma",
         "twitterDescription": "Ergo'yu Bitcoin, Ethereum ve Cardano ile karşılaştırın. Extended UTXO ve Sigma Protokollerinin benzersiz avantajlarını anlayın."
-      },
-      "schema": {
-        "breadcrumbs": {
-          "comparison": "Karşılaştırma"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo, Bitcoin'den nasıl farklıdır?",
-              "answer": "Bitcoin'in UTXO modelini ve PoW konsensüsünü paylaşırken Ergo, gelişmiş işlevsellik için akıllı sözleşmeler, Depolama Kirası ve NiPoPoWs ekler."
-            },
-            {
-              "question": "Ergo'nun Ethereum'a göre ne gibi avantajları var?",
-              "answer": "Ergo öngörülebilir ücretler, yeniden giriş saldırısı yokluğu, paralel işlem işleme ve enerji verimli PoW madenciliği sunar."
-            },
-            {
-              "question": "Ergo, Cardano ile nasıl karşılaştırılır?",
-              "answer": "Her ikisi de eUTXO kullanır; ancak Ergo'nun PoW konsensüsü, Depolama Kirası ve VC finansmanı yoktur; bu da onu daha merkezi olmayan ve sürdürülebilir kılar."
-            }
-          ]
-        }
       },
       "keyDifferentiators": {
         "0": {
@@ -1058,18 +781,6 @@
         }
       }
     },
-    "faq": {
-      "seo": {
-        "title": "Ergo SSS - Sıkça Sorulan Sorular",
-        "description": "Ergo blok zinciri, cüzdanlar, madencilik, akıllı sözleşmeler ve daha fazlası hakkında sık sorulan soruların yanıtlarını bulun.",
-        "keywords": "Ergo SSS, blok zinciri soruları, kripto para SSS, akıllı sözleşmeler SSS, madencilik SSS",
-        "ogTitle": "Ergo SSS - Sıkça Sorulan Sorular",
-        "ogDescription": "Ergo blok zinciri, cüzdanlar, madencilik, akıllı sözleşmeler ve daha fazlası hakkında sık sorulan soruların yanıtlarını bulun.",
-        "ogAlt": "Ergo SSS - Sıkça Sorulan Sorular",
-        "twitterTitle": "Ergo SSS - Sıkça Sorulan Sorular",
-        "twitterDescription": "Ergo blok zinciri, cüzdanlar, madencilik, akıllı sözleşmeler ve daha fazlası hakkında sık sorulan soruların yanıtlarını bulun."
-      }
-    },
     "community": {
       "seo": {
         "title": "Ergo Topluluğu - Ekosisteme Katılın",
@@ -1082,9 +793,6 @@
         "twitterDescription": "Ergo ekosistemindeki binlerce geliştirici, madenci ve meraklıya katılın"
       },
       "schema": {
-        "breadcrumbs": {
-          "community": "Topluluk"
-        },
         "faq": {
           "items": [
             {
@@ -1139,384 +847,57 @@
         }
       },
       "marketingGuide": {
-        "seo": {
-          "title": "Topluluk Pazarlama Rehberi | Ergo Platformu",
-          "description": "Ergo içeriğini tüm kanallarda nasıl yükselteceğinizi öğrenin. 7 temel pazarlama kanalı, kanıtlanmış etkileşim taktikleri, optimum zamanlama stratejileri ve başarı metrikleri."
-        },
         "breadcrumbs": {
           "start": "Başlangıç",
-          "community": "Topluluk",
-          "marketing": "Pazarlama Rehberi"
+          "community": "Topluluk"
         },
-        "hero": {
-          "title": "Topluluk Pazarlama Rehberi",
-          "subtitle": "Ergo'nun büyümesine yardımcı olmak ister misiniz? Bu rehber, Ergo içeriğini tüm kanallarda nasıl yükselteceğinizi ve her duyuruyu gerçek etkileşimi artıran koordineli bir topluluk çabasına nasıl dönüştüreceğinizi gösterir.",
-          "description": "7 temel pazarlama kanalı, kanıtlanmış etkileşim taktikleri, optimum zamanlama stratejileri ve başarı metrikleri hakkında bilgi edineceksiniz. Ergo'nun pazarlamasına bugün katkıda başlamak için ihtiyacınız olan her şey.",
-          "buttons": {
-            "startBlog": "Blog İçeriğiyle Başlayın",
-            "exploreInfographics": "İnfografikleri Keşfedin"
-          },
-          "coreChannelsTitle": "Temel Kanallar"
-        },
-        "quickStart": {
-          "title": "3 Adımda Başlayın",
-          "steps": [
-            {
-              "title": "Adım 1",
-              "subtitle": "Discord ve Telegram'a Katılın",
-              "description": "Deneyimli pazarlamacılardan öğrenebileceğiniz ve çabalarınızı diğerleriyle koordine edebileceğiniz temel topluluklara katılarak başlayın.",
-              "hoverText": "Buradan Başlayın"
-            },
-            {
-              "title": "Adım 2",
-              "subtitle": "BİR kanal seçin (Twitter / Reddit)",
-              "description": "Rahat olduğunuz tek bir platformu seçin ve genişlemeden önce onu ustaca kullanmayı öğrenin. Tek kanalda kaliteli etkileşim, kendinizi çok dağıtmaktan iyidir.",
-              "hoverText": "Önce Odaklanın"
-            },
-            {
-              "title": "Adım 3",
-              "subtitle": "Aşağıdaki 5 adımlı iş akışını takip edin",
-              "description": "Ergo'nun büyümesine yardımcı olan koordineli, topluluk çapında bir konuşmaya her blog gönderisini dönüştürmek için kanıtlanmış yükseltme stratejisini kullanın.",
-              "hoverText": "Ölçeği Büyütün"
-            }
-          ]
-        },
-        "navigation": {
-          "title": "Bu sayfada:",
-          "jumpTo": "Geç"
-        },
-        "guideTitle": "Adım Adım Rehberiniz",
         "coreChannels": [
           {
             "name": "ergoblockchain.org",
-            "description": "Blog yazısı + dahili bağlantılar",
-            "actionText": "Blogu Ziyaret Et"
+            "description": "Blog yazısı + dahili bağlantılar"
           },
           {
             "name": "Beehiiv Bülteni",
-            "description": "Özet veya özel sayı",
-            "actionText": "Abone Ol"
+            "description": "Özet veya özel sayı"
           },
           {
             "name": "Telegram",
-            "description": "Pazarlama Topluluğu",
-            "actionText": "Kanala Katıl"
+            "description": "Pazarlama Topluluğu"
           },
           {
             "name": "Ergo Discord",
-            "description": "#duyurular, #genel, #geliştirme, #araştırma",
-            "actionText": "Discord'a Katıl"
+            "description": "#duyurular, #genel, #geliştirme, #araştırma"
           },
           {
             "name": "Reddit r/ergonauts",
-            "description": "Topluluk tartışmaları",
-            "actionText": "Subredditi Ziyaret Et"
+            "description": "Topluluk tartışmaları"
           },
           {
-            "name": "X (Twitter)",
-            "description": "Thread/tweet serisi + bağlantı",
-            "actionText": "@BuildOnErgo'yu Takip Et"
-          }
-        ],
-        "guideSteps": {
-          "whyMatters": {
-            "title": "Yardımınız Neden Önemli",
-            "description": "Sizin gibi topluluk üyelerinin Ergo'nun büyümesini nasıl yönlendirdiği",
-            "intro": "Sesiniz önemli. Topluluk odaklı pazarlama, Ergo'nun büyümesinin temel taşıdır. Geleneksel pazarlamanın aksine, özgün katkılarınız gerçek ilişkiler ve güven inşa eder.",
-            "keyBenefitsTitle": "Temel Faydalar:",
-            "points": [
-              "Özgün sesiniz kurumsal mesajlardan daha fazla ağırlık taşır",
-              "Ergo'nun teknolojisini derinlemesine anlıyor ve daha iyi açıklayabiliyorsunuz",
-              "Merkezi olmayan çabalarınız Ergo'nun merkezi olmayan felsefesiyle örtüşüyor",
-              "Geleneksel pazarlamanın ulaşamadığı kitlelere ulaşabilirsiniz",
-              "Gerçek konuşmalar aracılığıyla kalıcı etkileşim yaratıyorsunuz"
-            ],
-            "checklistTitle": "Hızlı Başlangıç Kontrol Listesi:",
-            "actionItems": [
-              {
-                "text": "Gerçek zamanlı topluluk tartışmaları için Ergo Discord'a katılın",
-                "priority": "high"
-              },
-              {
-                "text": "Geliştirici güncellemeleri için Twitter'da @BuildOnErgo'yu takip edin",
-                "priority": "high"
-              },
-              {
-                "text": "Pazarlama koordinasyonu için ErgoSocials Telegram'a katılın",
-                "priority": "high"
-              },
-              {
-                "text": "Kaynak içerik için ergoblockchain.org bloguna abone olun",
-                "priority": "medium"
-              },
-              {
-                "text": "Reddit pazarlama pratiği için r/ergonauts subredditine katılın",
-                "priority": "medium"
-              },
-              {
-                "text": "Haftalık içerik özeti için Beehiiv bültenine abone olun",
-                "priority": "low"
-              }
-            ],
-            "priorityLabels": {
-              "high": "yüksek öncelik",
-              "medium": "orta öncelik",
-              "low": "düşük öncelik"
-            }
-          },
-          "coreChannels": {
-            "title": "Ergo İçeriğini Nerede Paylaşılır",
-            "description": "Bu temel kanallarla başlayın",
-            "intro": "Ergo içeriğini paylaşabileceğiniz temel kanallar bunlardır. Buradan başlayın, ardından aşağıda genişletilmiş dağıtım kanallarını keşfedin:",
-            "strategyTitle": "Profesyonel Strateji:",
-            "strategy": "ergoblockchain.org'da yeni içerik yayınlandığında, maksimum etki için 24-48 saat içinde bu kanallar aracılığıyla paylaşın.",
-            "tips": [
-              "İçeriğinizi her platformun kitlesine göre özelleştirin",
-              "Platforma özgü özellikleri kullanın (Twitter thread'leri, Reddit biçimlendirmesi)",
-              "Tutarlı bir anlatı oluşturmak için kanallar arasında çapraz referans verin",
-              "Sizin için en iyi işe yarayanı görmek için etkileşimi takip edin"
-            ]
-          },
-          "contentStrategy": {
-            "title": "Yeni İçerik Nasıl Yükseltilir",
-            "description": "Her blog gönderisini topluluk çapında bir konuşmaya dönüştürün",
-            "intro": "Yeni Ergo içeriği yayınlandığında, onu topluluk genelinde yükseltmeye nasıl yardımcı olabileceğiniz aşağıda açıklanmıştır:",
-            "workflowTitle": "5 Adımlı İş Akışı:",
-            "workflow": [
-              {
-                "title": "Kaynak İçerik",
-                "description": "ergoblockchain.org blog gönderisi veya duyurusuyla başlayın",
-                "time": "Gün 0"
-              },
-              {
-                "title": "Bülten Entegrasyonu",
-                "description": "Bir sonraki Beehiiv özetine ekleyin veya özel sayı oluşturun",
-                "time": "Gün 1-2"
-              },
-              {
-                "title": "Sosyal Medya Kaskadı",
-                "description": "Platforma özgü açılarla Telegram, Discord, Twitter'da paylaşın",
-                "time": "Gün 1-3"
-              },
-              {
-                "title": "Reddit Stratejisi",
-                "description": "Topluluktan özgü bağlamla ilgili subredditlere çapraz gönderi yapın",
-                "time": "Gün 2-7"
-              },
-              {
-                "title": "Uzun Biçimli İçerik",
-                "description": "Daha derin etkileşim için Twitter Makaleleri veya LinkedIn gönderileri oluşturun",
-                "time": "Hafta 1-2"
-              }
-            ],
-            "examplesTitle": "Gerçek Örnekler:",
-            "examples": [
-              "Yeni ErgoScript eğitimi -> Geliştirici odaklı Reddit gönderileri + Discord #geliştirme tartışması",
-              "Madencilik güncellemesi -> r/gpumining + r/cryptomining karlılık analiziyle",
-              "DeFi protokol lansmanı -> r/defi + karşılaştırma grafikleriyle Twitter thread'i"
-            ]
-          },
-          "redditMastery": {
-            "title": "Reddit'te Nasıl Paylaşılır",
-            "description": "Ergo'nun büyümesine yardımcı olmak için Reddit'in benzersiz kültüründe gezinin",
-            "intro": "Reddit farklı bir yaklaşım gerektirir. Başarınız, yalnızca Ergo'yu tanıtmak yerine topluluğa değer sağlamaktan gelir.",
-            "bestPracticesTitle": "En İyi Uygulamalar:",
-            "bestPractices": [
-              "Gönderi yapmadan önce her zaman topluluk kurallarını okuyun",
-              "Kendi içeriğinizi paylaşmadan önce diğer gönderilerle etkileşime girin",
-              "Tanıtım içermeyen, açıklayıcı başlıklar kullanın",
-              "İçeriğinizin neden o topluluğa uygun olduğunu açıklayın",
-              "Yorumlara 2-4 saat içinde yanıt verin",
-              "80/20 kuralını uygulayın: %80 etkileşim, %20 tanıtım"
-            ],
-            "timingTitle": "Optimum Zamanlama:",
-            "timing": {
-              "General Crypto": "Hafta içi sabah 9-11 EST, öğleden sonra 2-4 EST",
-              "Technical/Dev": "Salı-Perşembe, Pazartesi ve Cuma'dan kaçının",
-              "Mining": "Pazar akşamları, Çarşamba sabahları",
-              "Economics": "Ciddi tartışmalar için Pazartesi-Çarşamba"
-            },
-            "showMoreSubreddits": "+{count} daha fazla subreddit",
-            "showLess": "Daha az göster"
-          },
-          "engagementTactics": {
-            "title": "İlgi Çekici İçerik Nasıl Oluşturulur",
-            "description": "İnsanların Ergo'yu keşfetmesine yardımcı olan anlamlı konuşmalar kurun",
-            "intro": "Harika pazarlama konuşmaları kıvılcımlar. İnsanların Ergo'yu keşfetmesine yardımcı olan ilgi çekici içerik nasıl oluşturabileceğiniz aşağıda açıklanmıştır:",
-            "tactics": [
-              {
-                "name": "Soru Odaklı Gönderiler",
-                "description": "Düşündürücü sorularla başlayın",
-                "examples": [
-                  "Mevcut DeFi protokolleriyle en büyük zorluğunuz nedir?",
-                  "Gizlilik tokenlarının önümüzdeki 5 yılda nasıl gelişeceğini düşünüyorsunuz?",
-                  "Ethereum'dan Ergo'ya geçmenizi ne ikna eder?"
-                ]
-              },
-              {
-                "name": "Karşılaştırma İçeriği",
-                "description": "Ergo'yu alternatiflere karşı konumlandırın",
-                "examples": [
-                  "Ergo ve Ethereum: İşlem maliyetleri analizi",
-                  "eUTXO ile Hesap modeli: Güvenlik etkileri",
-                  "Autolykos ve diğer madencilik algoritmaları: Verimlilik analizi"
-                ]
-              },
-              {
-                "name": "Eğitim Serisi",
-                "description": "Kitle oluşturan çok bölümlü içerik oluşturun",
-                "examples": [
-                  "ErgoScript Temelleri: 5 bölümlük eğitim serisi",
-                  "Para Tarihi: Haftalık derinlemesine incelemeler",
-                  "DeFi Güvenliği: Vaka çalışmaları ve dersler"
-                ]
-              }
-            ],
-            "responseStrategyTitle": "Yanıt Stratejisi:",
-            "responseStrategy": [
-              "4 saat içinde her yorumu kabul edin",
-              "Konuşmaları uzatmak için takip soruları sorun",
-              "Teknik sorular ortaya çıktığında ilgili uzmanları etiketleyin",
-              "Yorumlarda ek kaynaklar paylaşın",
-              "Popüler sorulara dayalı takip gönderileri oluşturun"
-            ]
-          },
-          "timingOptimization": {
-            "title": "Maksimum Etki İçin Ne Zaman Gönderi Yapılır",
-            "description": "Erişiminizi en üst düzeye çıkarmak için zamanlama stratejileri",
-            "intro": "Ne zaman gönderi yaptığınız önemlidir. Maksimum görünürlük için içeriği ne zaman paylaşacağınız aşağıda belirtilmiştir:",
-            "scheduleTitle": "Optimum Program:",
-            "schedule": {
-              "Blog Posts": "Salı sabahı saat 10 EST - teknik içerik için en yüksek etkileşim",
-              "Newsletter": "İki haftada bir Perşembe - blog içeriği entegrasyonu için zaman tanır",
-              "Twitter": "Günlük sabah 9, öğlen 1, akşam 6 EST - küresel kitle zirvelerine uyar",
-              "Reddit": "Subreddit analizlerine dayalı platforma özgü zamanlama",
-              "Discord": "Gerçek zamanlı etkileşim, akşam 7-10 EST yoğun saatler",
-              "Telegram": "Haber döngüsünü takip edin, son dakika güncellemeleri için anlık"
-            },
-            "frequencyTitle": "Sıklık Yönergeleri:",
-            "frequency": [
-              "Nitelik nicelikten önemlidir - yüksek değerle daha az sıklıkta gönderi yapmak daha iyidir",
-              "Kitleleri bunaltmadan tutarlı varlık sürdürün",
-              "Verimlilik için toplu içerik üretimi yapın",
-              "Topluluk tarafından üretilen tartışmalar için boşluk bırakın",
-              "Sıklığı etkileşim metriklerine göre ayarlayın"
-            ],
-            "toolsTitle": "Önerilen Araçlar:",
-            "tools": [
-              "Zamanlama için Buffer/Hootsuite",
-              "Optimum gönderi zamanları için Reddit analitiği",
-              "Kitle bilgileri için Twitter Analitiği",
-              "Etkileşim takibi için Discord botları"
-            ]
-          },
-          "measurementSuccess": {
-            "title": "Yardımcı Olup Olmadığınızı Nasıl Anlarsınız",
-            "description": "Etkinizi takip edin ve nelerin işe yaradığını görün",
-            "intro": "Çabalarınızın fark yaratıp yaratmadığını bilmek ister misiniz? Gerçek topluluk büyümesini gösteren bu metriklere odaklanın:",
-            "keyMetrics": [
-              {
-                "category": "Etkileşim Kalitesi",
-                "metrics": [
-                  "Yorum derinliği ve düşüncenin kalitesi",
-                  "Yanıtlardaki soru kalitesi",
-                  "Platformlar arası konuşma sürekliliği"
-                ]
-              },
-              {
-                "category": "Topluluk Büyümesi",
-                "metrics": [
-                  "Yeni Discord/Telegram üyeleri",
-                  "Geliştirici GitHub etkinliği",
-                  "Ekosistem proje bahisleri"
-                ]
-              },
-              {
-                "category": "İçerik Performansı",
-                "metrics": [
-                  "Okumaya harcanan süre",
-                  "Paylaşım-görüntüleme oranı",
-                  "Takip sorusu üretimi"
-                ]
-              },
-              {
-                "category": "İş Etkisi",
-                "metrics": [
-                  "Sosyal medyadan web sitesi trafiği",
-                  "Geliştirici araç indirmeleri",
-                  "Ekosistem benimseme metrikleri"
-                ]
-              }
-            ],
-            "analyticsToolsTitle": "Analitik Araçlar:",
-            "analyticsTools": [
-              "Web sitesi trafiği ilişkilendirmesi için Google Analytics",
-              "Sosyal medyanın yerel analitiği",
-              "Discord/Telegram üye büyüme takibi",
-              "Geliştirici ilgisi için GitHub etkinlik izleme"
-            ],
-            "optimizationTitle": "Optimizasyon Süreci:",
-            "optimization": [
-              "En iyi performans gösteren içeriğin haftalık incelemesi",
-              "Kanal etkinliğinin aylık analizi",
-              "Verilere dayalı üç aylık strateji ayarlamaları",
-              "İçerik biçimleri ve zamanlama için A/B testi"
-            ]
-          }
-        },
-        "redditCategories": [
-          {
-            "title": "Genel Kripto",
-            "description": "Kripto karşılaştırmaları, DeFi, PoW, ağ ekonomisi için"
-          },
-          {
-            "title": "Gizlilik / Cypherpunk",
-            "description": "Gizlilik, programlanabilir gizlilik, kripto-anarşi"
-          },
-          {
-            "title": "Madencilik ve PoW",
-            "description": "ERG madenciliği, PoW ile PoS karşılaştırması, madencilik ekonomisi"
-          },
-          {
-            "title": "Ekonomi ve Tarih",
-            "description": "Para Tarihi serisi için mükemmel"
-          },
-          {
-            "title": "Geliştirme ve Teknoloji",
-            "description": "eUTXO, ErgoScript, Sigma protokolleri, geliştirme kılavuzları"
+            "name": "X (Twitter)"
           }
         ],
         "additionalPlatforms": {
-          "title": "Paylaşmak İçin Daha Fazla Yer",
-          "subtitle": "Temel kanallarla rahatladıktan sonra bu ek platformları keşfedin. Her biri farklı bir yaklaşım gerektirir - içeriğinizi her platformun kitlesine göre özelleştirin.",
           "categories": [
             {
-              "title": "Kripto Yerel Platformlar",
               "platforms": [
                 {
                   "name": "Bitcointalk.org",
-                  "description": "ANN thread'leri, araştırma gönderileri, madencilik/cüzdan kılavuzları",
-                  "actionText": "Forumu Ziyaret Et"
+                  "description": "ANN thread'leri, araştırma gönderileri, madencilik/cüzdan kılavuzları"
                 },
                 {
-                  "name": "Medium",
-                  "description": "Kanonik bağlantıyla en iyi makaleleri yansıtın",
-                  "actionText": "Makale Yayınla"
+                  "name": "Medium"
                 },
                 {
                   "name": "Mirror.xyz",
-                  "description": "Araştırma/denemeler için Web3 yerel blogu",
-                  "actionText": "Gönderi Oluştur"
+                  "description": "Araştırma/denemeler için Web3 yerel blogu"
                 },
                 {
                   "name": "HackerNoon",
-                  "description": "Kripto/blok zincir bölümünde uzun biçimli araştırma",
-                  "actionText": "Makale Gönder"
+                  "description": "Kripto/blok zincir bölümünde uzun biçimli araştırma"
                 },
                 {
                   "name": "Dev.to",
-                  "description": "İnşaacılar için teknik makaleler (eUTXO, zincir dışı, oracle'lar)",
-                  "actionText": "Eğitim Yayınla"
+                  "description": "İnşaacılar için teknik makaleler (eUTXO, zincir dışı, oracle'lar)"
                 }
               ]
             },
@@ -1525,118 +906,156 @@
               "platforms": [
                 {
                   "name": "Hacker News",
-                  "description": "Güçlü, tıklama tuzağı olmayan makaleler (para tarihi, eUTXO, gizlilik)",
-                  "actionText": "Hikaye Gönder"
+                  "description": "Güçlü, tıklama tuzağı olmayan makaleler (para tarihi, eUTXO, gizlilik)"
                 },
                 {
                   "name": "Lobsters",
-                  "description": "Kriptografi, PoW, protokoller üzerine teknik gönderiler",
-                  "actionText": "Bağlantı Gönder"
+                  "description": "Kriptografi, PoW, protokoller üzerine teknik gönderiler"
                 },
                 {
                   "name": "Indie Hackers",
-                  "description": "Araçlar ve ekosistemler inşa etme üzerine makaleler",
-                  "actionText": "Hikaye Paylaş"
+                  "description": "Araçlar ve ekosistemler inşa etme üzerine makaleler"
                 },
                 {
                   "name": "Stack Overflow / Bitcoin.SE",
-                  "description": "Kaynak olarak bağlantılarla soru-cevap (makale göndermek için değil)",
-                  "actionText": "Soruları Yanıtla"
+                  "description": "Kaynak olarak bağlantılarla soru-cevap (makale göndermek için değil)"
                 }
               ]
             },
             {
-              "title": "Sosyal ve İçerik Platformları",
               "platforms": [
                 {
                   "name": "Farcaster",
-                  "description": "Kanallar: /kripto, /bitcoin, /defi, /gizlilik",
-                  "actionText": "Ağa Katıl"
+                  "description": "Kanallar: /kripto, /bitcoin, /defi, /gizlilik"
                 },
                 {
                   "name": "Nostr",
-                  "description": "Anahtar noktalar ve bağlantı içeren notlar",
-                  "actionText": "Not Yayınla"
+                  "description": "Anahtar noktalar ve bağlantı içeren notlar"
                 },
                 {
                   "name": "Lens Protocol",
-                  "description": "Araştırma içeriği için Web3 yerel kitlesi",
-                  "actionText": "Gönderi Oluştur"
+                  "description": "Araştırma içeriği için Web3 yerel kitlesi"
                 },
                 {
-                  "name": "YouTube",
-                  "description": "Her önemli makale için kısa özet videolar (2-5 dakika)",
-                  "actionText": "Video Oluştur"
+                  "name": "YouTube"
                 }
               ]
             }
-          ],
-          "tipsTitle": "Genişletilmiş Kanalları Kullanmak İçin İpuçları:",
-          "tips": [
-            {
-              "strong": "Açınızı özelleştirin:",
-              "text": "Para tarihi makalelerini ekonomi/felsefe subredditlerinde paylaşın; gizlilik içeriğini gizlilik/cypherpunk topluluklarında; eUTXO içeriğini geliştirme platformlarında ve Hacker News'de paylaşın"
-            },
-            {
-              "strong": "Biçimlerinizi çeşitlendirin:",
-              "text": "Tam çapraz gönderiler (Reddit, Mirror, Medium), bağlantılı thread özetleri veya kaynak bağlantıları içeren görsel içerik (diyagramlar, alıntılar) deneyin"
-            },
-            {
-              "strong": "Zamanınızı alın:",
-              "text": "Her şeyi bir günde paylaşmaya çalışmayın. Bir alışkanlık edinin: her yeni makale için birkaç gün içinde farklı yerlerde 5-10 anlamlı gönderi yapın"
-            }
           ]
-        },
-        "faq": {
-          "title": "Sıkça Sorulan Sorular",
-          "usefulLinksTitle": "Yararlı Bağlantılar:",
-          "questions": [
-            {
-              "question": "Pazarlamaya yeniyim. Nereden başlamalıyım?",
-              "answer": "Adım 1 ile başlayın: Discord'a katılın (discord.gg/ergo-platform) ve diğer topluluk üyelerinin içeriği nasıl paylaştığını görün. Ardından, genellikle Twitter veya Reddit olmak üzere, rahat olduğunuz BİR kanal seçin ve genişlemeden önce 2 hafta boyunca bu kılavuzdaki stratejileri uygulayın."
-            },
-            {
-              "question": "Paylaşmak için içeriği nerede bulabilirim?",
-              "answer": "Resmi içerik için ergoblockchain.org/blog ile başlayın. Haftalık özetler için Beehiiv bültenine abone olun. Geliştirici güncellemeleri için @BuildOnErgo'yu takip edin. Diğer pazarlamacılarla koordinasyon sağlamak için ErgoSocials Telegram'a katılın. Anlamadığınız içerikleri asla paylaşmayın - önce Discord'da soru sorun."
-            },
-            {
-              "question": "Reddit'te yasaklanmadan nasıl başarılı olurum?",
-              "answer": "80/20 kuralını uygulayın: zamanınızın %80'ini başkalarının gönderilerine yorum yaparak, %20'sini kendi içeriğinizi paylaşarak geçirin. Subreddit kurallarını dikkatlice okuyun - her birinin farklı gereksinimleri vardır. Pratik yapmak için r/ergonauts ile başlayın, ardından r/CryptoCurrency gibi kripto subredditlerini genişletin. İçeriğinizin neden o belirli topluluk için önemli olduğunu her zaman açıklayın."
-            },
-            {
-              "question": "Ne kadar zaman ayırmam gerekiyor?",
-              "answer": "Günlük yalnızca 30 dakikayla başlayın: yeni içerik okumak için 10 dakika, Discord/Twitter'da etkileşim için 10 dakika, gönderi yapmak/yorum yapmak için 10 dakika. Rahatlıkça yaptıkça içerik üretimini toplu hale getirebilir (haftalık 1 saat) ve gerçek zamanlı etkileşime odaklanabilirsiniz. Nitelik nicelikten önemlidir - tutarlı biçimde az yapmak tükenmek yerine daha iyidir."
-            },
-            {
-              "question": "Fark yaratıp yaratmadığımı nasıl anlayabilirim?",
-              "answer": "Etkileşim kalitesine odaklanın: İnsanlar takip soruları soruyor mu? Gönderileriniz tartışmalar mı doğuruyor? Topluluk üyeleri Ergo'dan daha sık mı bahsediyor? Discord üye büyümesini, Twitter etkileşim oranlarını ve Reddit oy oranlarını takip edin. Başarı, yalnızca daha fazla görüntüleme değil, daha fazla insanın Ergo hakkında bilgi edinmesi anlamına gelir."
-            },
-            {
-              "question": "Hangi hatalardan kaçınmalıyım?",
-              "answer": "Özelleştirme yapmadan aynı içeriği platformlarda spam yapmayın. Eleştirmenlerle tartışmayın - yapıcı biçimde etkileşime girin ya da görmezden gelin. Açıklayamadığınız içerikleri paylaşmayın. Topluluk kurallarını ihmal etmeyin. Anlık sonuçlar beklemeyin - topluluk inşası günler değil, aylar sürer."
-            }
-          ]
-        },
-        "finalCta": {
-          "title": "Hazır mısınız",
-          "titleHighlight": "Yardım",
-          "titleEnd": "Ergo Büyüsün?",
-          "subtitle": "Bu stratejileri bugün uygulamaya başlayın ve Ergo'nun büyümesi üzerinde gerçek bir etki yaratın",
-          "discord": {
-            "title": "Pazarlama Discord'una Katılın",
-            "members": "15 Bin+ Aktif Üye",
-            "description": "Deneyimli topluluk pazarlamacılarıyla bağlantı kurun, stratejiler paylaşın ve kampanyalarınız hakkında #marketing kanalında geri bildirim alın"
-          },
-          "sourceContent": {
-            "title": "Kaynak İçerik Edinin",
-            "frequency": "Haftalık Taze Gönderiler",
-            "description": "Yükseltmek için özgün, yüksek kaliteli içeriğin birincil kaynağınız olan ergoblockchain.org blog gönderileri ve duyurularıyla başlayın"
-          }
-        },
-        "emailCta": {
-          "title": "Pazarlama Hakkında Güncel Kalın",
-          "description": "Yeni pazarlama stratejileri, topluluk büyüme taktikleri ve etkileşim en iyi uygulamaları hakkında bildirim alın"
         }
+      },
+      "channels": {
+        "discord": {
+          "description": "Canlı destek, AMA oturumları, madencilik ve donanım kanalları",
+          "features": [
+            "Canlı destek",
+            "AMA oturumları",
+            "Madencilik kanalları",
+            "Havuz tartışmaları"
+          ]
+        },
+        "telegram": {
+          "description": "Kısa haberler ve telefon bildirimleri",
+          "features": [
+            "Kısa haberler",
+            "Telefon bildirimleri",
+            "Haberler",
+            "Dünya çapında topluluk"
+          ]
+        },
+        "x": {
+          "description": "Ağ durumu, duyurular ve haberler",
+          "features": [
+            "Haberler",
+            "Ağ durumu",
+            "Duyurular",
+            "Kısa haberler"
+          ]
+        },
+        "youtube": {
+          "description": "Eğitimler, kılavuzlar ve teknik incelemeler",
+          "features": [
+            "Eğitimler",
+            "Başlangıç kılavuzları",
+            "Teknik incelemeler",
+            "Uygulamalı videolar"
+          ]
+        },
+        "medium": {
+          "description": "Ayrıntılı yazılar, karşılaştırmalar ve uygulama kılavuzları",
+          "features": [
+            "Yazılar",
+            "Açıklamalı infografikler",
+            "Geliştirici kılavuzları",
+            "Teknik analiz"
+          ]
+        },
+        "forum": {
+          "description": "EIP'ler, araştırma makaleleri ve yönetişim",
+          "features": [
+            "EIP tartışmaları",
+            "Araştırma makaleleri",
+            "Yönetişim",
+            "İleri düzey konular"
+          ]
+        },
+        "reddit": {
+          "description": "Uzun tartışmalar ve topluluk hikâyeleri",
+          "features": [
+            "Uzun tartışmalar",
+            "Kullanıcı deneyimi",
+            "Topluluk oylamaları",
+            "Paylaşılan hikâyeler"
+          ]
+        },
+        "instagram": {
+          "description": "Görsel hikâyeler ve kamera arkası",
+          "features": [
+            "Görsel hikâyeler",
+            "Kamera arkası",
+            "Ekipten haberler",
+            "Topluluktan öne çıkanlar"
+          ]
+        },
+        "tiktok": {
+          "description": "Kısa anlar ve popüler klipler",
+          "features": [
+            "Kısa anlar",
+            "Hızlı ipuçları",
+            "Popüler klipler",
+            "Topluluk meme'leri"
+          ]
+        }
+      },
+      "activity": {
+        "active": "Aktif",
+        "daily": "Her gün",
+        "weekly": "Her hafta",
+        "regular": "Düzenli"
+      },
+      "findPath": "Katkı sağlama yolunuzu bulun",
+      "path": {
+        "eyebrow": "Topluluk yolu",
+        "title": "Katkı sağlamak için doğru yeri bulun.",
+        "description": "Adil lansmana, kamu yararına, kültüre ve yönetişime önem veren ve toplulukla birlikte inşa etmek isteyenler için bir yol.",
+        "steps": [
+          {
+            "label": "Kanallara katılın",
+            "description": "Discord, Telegram, X, forum ve daha uzun yazılarla başlayın."
+          },
+          {
+            "label": "Projeleri keşfedin",
+            "description": "Cüzdanlara, DeFi'ye, araçlara, madencilere ve ekosistemin diğer uygulamalarına bakın."
+          },
+          {
+            "label": "Manifestoyu okuyun",
+            "description": "Ergonomik paranın ve önce topluluk diyen yaklaşımın değerlerini öğrenin."
+          },
+          {
+            "label": "Katkıda bulunun",
+            "description": "Net bir yol seçin: geliştirme, belgeler, destek, yönetişim veya pazarlama."
+          }
+        ]
       }
     },
     "introduction": {
@@ -1653,439 +1072,13 @@
       "schema": {
         "breadcrumbs": {
           "introduction": "Giriş"
-        },
-        "learningResource": {
-          "name": "Ergo Blok Zinciri Girişi",
-          "description": "Ergo blok zinciri temellerini öğrenmek için eğitim kaynağı",
-          "learningResourceType": "Sunum",
-          "educationalLevel": "Başlangıç",
-          "teaches": [
-            "Blok Zinciri",
-            "Akıllı Sözleşmeler",
-            "DeFi",
-            "Kripto Para"
-          ],
-          "timeRequired": "PT30M"
-        },
-        "techArticle": {
-          "headline": "Ergo Blok Zincirine Giriş",
-          "description": "Yeni başlayanların Ergo'yu anlaması için kapsamlı rehber",
-          "datePublished": "2024-01-01",
-          "proficiencyLevel": "Başlangıç"
         }
       }
-    },
-    "journeys": {
-      "new": {
-        "title": "Kripto'ya Yeni",
-        "subtitle": "Temellerden başlayın",
-        "steps": {
-          "why": {
-            "title": "Neden Ergo?",
-            "description": "Ergo'yu benzersiz kılan şeyi öğrenin"
-          },
-          "wallet": {
-            "title": "Cüzdan Edinin",
-            "description": "İlk Ergo cüzdanınızı kurun"
-          },
-          "testnet": {
-            "title": "Test Ağını Deneyin",
-            "description": "Test coinleriyle pratik yapın"
-          },
-          "send": {
-            "title": "İşlem Gönderin",
-            "description": "İlk işleminizi yaparak öğrenin"
-          },
-          "security": {
-            "title": "Güvenlik En İyi Uygulamaları",
-            "description": "Varlıklarınızı güvende tutun"
-          }
-        }
-      },
-      "explore": {
-        "title": "Ekosistemi Keşfedin",
-        "subtitle": "Nelerin mümkün olduğunu keşfedin",
-        "steps": {
-          "compare": {
-            "title": "Platformları Karşılaştırın",
-            "description": "Ergo'nun diğer blok zincirlerden nasıl farklı olduğunu görün"
-          },
-          "features": {
-            "title": "Temel Özellikler",
-            "description": "Ergo'nun benzersiz yeteneklerini anlayın"
-          },
-          "privacy": {
-            "title": "Gizlilik Özellikleri",
-            "description": "Sigma protokolleri hakkında bilgi edinin"
-          },
-          "stories": {
-            "title": "Başarı Hikayeleri",
-            "description": "Gerçek dünya uygulamaları ve kullanım senaryoları"
-          }
-        }
-      },
-      "build": {
-        "title": "İnşa Etmeye Başlayın",
-        "subtitle": "Ergo üzerinde geliştirin",
-        "steps": {
-          "hello": {
-            "title": "Merhaba Dünya",
-            "description": "İlk ErgoScript sözleşmeniz"
-          },
-          "playground": {
-            "title": "Oyun Alanını Kullanın",
-            "description": "İnteraktif kodlama ortamı"
-          },
-          "sdk": {
-            "title": "SDK Seçin",
-            "description": "Geliştirme araçlarınızı seçin"
-          },
-          "community": {
-            "title": "Geliştiricilere Katılın",
-            "description": "Geliştirici topluluğuyla bağlantı kurun"
-          }
-        }
-      },
-      "mine": {
-        "title": "Madenciliğe Başlayın",
-        "subtitle": "Ağı güvence altına alın",
-        "steps": {
-          "hardware": {
-            "title": "Donanımı Kontrol Edin",
-            "description": "GPU'nuzun uyumlu olduğundan emin olun"
-          },
-          "pool": {
-            "title": "Havuz Seçin",
-            "description": "Güvenilir bir madencilik havuzu bulun"
-          },
-          "software": {
-            "title": "Yazılımı Kurun",
-            "description": "Madencilik yazılımınızı yapılandırın"
-          },
-          "monitor": {
-            "title": "Performansı İzleyin",
-            "description": "Madencilik sonuçlarınızı takip edin"
-          }
-        }
-      },
-      "invest": {
-        "title": "Yatırım Yapmayı Öğrenin",
-        "subtitle": "Temelleri anlayın",
-        "steps": {
-          "research": {
-            "title": "Ergo'yu Araştırın",
-            "description": "Teknolojiyi ve token ekonomisini inceleyin"
-          },
-          "exchange": {
-            "title": "Borsaları Bulun",
-            "description": "ERG'yi nerede alıp satacağınızı öğrenin"
-          },
-          "storage": {
-            "title": "Güvenli Saklama",
-            "description": "ERG tutmak için en iyi uygulamalar"
-          },
-          "defi": {
-            "title": "DeFi'yi Keşfedin",
-            "description": "Kazanma fırsatlarını keşfedin"
-          }
-        }
-      }
-    },
-    "steps": {
-      "wallet": {
-        "title": "Cüzdan Kur",
-        "description": "Ergo cüzdanınızı seçin ve kurun"
-      },
-      "getErg": {
-        "title": "ERG Al",
-        "description": "Borsalarda ERG satın alın"
-      },
-      "explore": {
-        "title": "dApp'leri Keşfet",
-        "description": "Ergo uygulamalarını keşfedin"
-      },
-      "build": {
-        "title": "İnşa Etmeye Başla",
-        "description": "Ergo üzerinde geliştirin"
-      }
-    },
-    "quickLinks": {
-      "title": "Hızlı Bağlantılar",
-      "wallet": "Cüzdan İndir",
-      "exchange": "ERG Satın Al",
-      "documentation": "Belgeler",
-      "community": "Topluluğa Katıl"
-    },
-    "faqContent": {
-      "all_basics_technology_getting_started": "Tümü\", \"Temel Bilgiler\", \"Teknoloji\", \"Başlarken\", \"Ekosistem\", \"Topluluk",
-      "ergo_is_a_secure_proof": "Ergo, güçlü akıllı sözleşmeler için güvenli bir İş Kanıtı blok zinciridir ve merkezi olmayan finansal uygulamaları mümkün kılar. Programlanabilir kurallara sahip dijital para (ERG) olarak düşünebilirsiniz.",
-      "the_extended_utxo_model_attaches": "Extended UTXO modeli, verileri ve mantığı doğrudan para 'kutularına' ekler. Bu, akıllı sözleşme güvenliğini, ücret öngörülebilirliğini artırır ve hesap modeline kıyasla daha iyi ölçeklenebilirlik sağlar.",
-      "find_answers_to_common_questions": "Ergo, teknolojisi ve ekosistemi hakkındaki yaygın soruların yanıtlarını bulun. Aradığınızı bulamazsanız topluluk kanallarımıza katılın.",
-      "everything_you_need_to_know": "Ergo blok zinciri hakkında ihtiyacınız olan her şey tek bir yerde.",
-      "answer_text_ergo_is_a": "Answer\",\n          text: \"Ergo, finansal sözleşmeler ve DeFi uygulamaları için tasarlanmış, akıllı sözleşmeli yeni nesil bir İş Kanıtı blok zincir platformudur.",
-      "answer_text": "Answer\",\n          text:",
-      "ergo_faq_frequently_asked_questions": "Ergo SSS | Blok Zincir Hakkında Sıkça Sorulan Sorular",
-      "ergo_faq_all_your_questions_answered": "Ergo SSS - Tüm Sorularınız Yanıtlandı",
-      "ergo_faq_quick_answers_to_common_questions": "Ergo SSS | Yaygın Sorulara Hızlı Yanıtlar"
-    },
-    "introductionMeta": {
-      "ergo_introduction_pow_smart_contracts": "Ergo Girişi — PoW Akıllı Sözleşmeleri, eUTXO, Sigma Protokolleri",
-      "meet_ergo_a_pow_smart": "Ergo ile tanışın: eUTXO modelini ve Sigma protokollerini kullanan bir PoW akıllı sözleşme platformu. Öngörülebilir maliyetlerle gizlilik odaklı, denetlenebilir dApp'ler inşa edin.",
-      "pow_smart_contracts_with_eutxo_sigma_protocols": "eUTXO ve Sigma Protokolleri ile PoW akıllı sözleşmeleri.",
-      "answer_text_t": "Answer\",\n                text: t(",
-      "blockchain_smart_contracts_defi_cryptocurrency": "Blockchain\", \"Smart Contracts\", \"DeFi\", \"Cryptocurrency",
-      "introduction_to_ergo_beginner": "Ergo'ya Giriş | Başlangıç",
-      "introduction_to_ergo_start_your_blockchain_journey": "Ergo'ya Giriş - Blok Zinciri Yolculuğunuza Başlayın",
-      "beginner_friendly_guide_to_understanding": "Ergo blok zincirini, teknolojisini ve ekosistemini anlamak için yeni başlayanlara uygun rehber.",
-      "introduction_to_ergo_blockchain": "Ergo Blok Zincirine Giriş",
-      "learn_the_fundamentals_of_ergo": "Ergo'nun temellerini öğrenin - programlanabilir paranın geleceği.",
-      "comprehensive_guide_for_beginners_to": "Yeni başlayanların Ergo'yu anlaması için kapsamlı rehber",
-      "educational_resource_for_learning_ergo": "Ergo blok zinciri temellerini öğrenmek için eğitim kaynağı"
-    },
-    "quizContent": {
-      "connect_with_your_community": "TOPLULUĞUNUZLA BAĞLANTI KURUN",
-      "what_primarily_attracts_you_to": "Sizi blockchain teknolojisine ve Ergo'ya çeken başlıca etken nedir?",
-      "investment_potential_and_financial_opportunities": "Yatırım potansiyeli ve finansal fırsatlar",
-      "building_applications_and_contributing_to": "Uygulama geliştirmek ve yeni teknolojilere katkıda bulunmak",
-      "supporting_network_security_and_earning": "Ağ güvenliğini desteklemek ve donanım aracılığıyla ödül kazanmak",
-      "collecting_creating_or_trading_unique": "Benzersiz dijital öğeler ve sanat eserleri toplamak, oluşturmak veya takas etmek",
-      "using_new_financial_tools_for": "Borçlanma, borç verme veya alım satım için yeni finansal araçlar kullanmak",
-      "enhancing_my_financial_privacy_and_anonymity": "Finansal gizliliğimi ve anonimliğimi artırmak",
-      "i_m_new_and_just_want_to_learn_the_basics_first": "Yeniyim, sadece önce temelleri öğrenmek istiyorum!",
-      "how_would_you_describe_your": "Teknik yetkinlik düzeyinizi nasıl tanımlarsınız?",
-      "very_comfortable_i_can_code": "Çok rahatım; kod yazabilirim veya karmaşık sistemleri yönetebilirim",
-      "moderately_comfortable_i_can_learn": "Orta düzeyde rahatım; yeni yazılımlar öğrenebilir ve kılavuzları takip edebilirim",
-      "not_very_technical_i_prefer": "Pek teknik değilim; basit ve kullanıcı dostu uygulamaları tercih ederim",
-      "what_kind_of_activity_within": "Ergo içinde en çok hangi tür faaliyetle ilgileniyorsunuz?",
-      "growing_my_assets_and_exploring": "Varlıklarımı büyütmek ve finansal araçları keşfetmek",
-      "creating_new_tools_dapps_or_smart_contracts": "Yeni araçlar, dApp'ler veya akıllı sözleşmeler oluşturmak",
-      "securing_the_network_and_earning_erg": "Ağı güvence altına almak ve ERG kazanmak",
-      "exploring_digital_art_and_collectibles": "Dijital sanat ve koleksiyon eserlerini keşfetmek",
-      "deeply_understanding_the_technology_and": "Teknolojiyi ve ilkelerini derinlemesine anlamak",
-      "protecting_my_financial_privacy": "Finansal gizliliğimi korumak",
-      "if_you_re_interested_in": "Finans/yatırımla ilgileniyorsanız, yeni finansal teknolojilere yaklaşımınız nedir?",
-      "looking_for_established_lower_risk_ways_to_engage": "Yerleşik, düşük riskli katılım yolları arıyorum",
-      "exploring_defi_opportunities_while_understanding": "Riskleri anlayarak DeFi fırsatlarını keşfediyorum",
-      "interested_in_cutting_edge_experimental": "Deneysel, son teknoloji finansal araçlarla ilgileniyorum",
-      "not_particularly_interested_in_financial_aspects": "Finansal konularla pek ilgilenmiyorum",
-      "if_you_want_to_contribute": "Katkıda bulunmak istiyorsanız, sizi en çok hangi katılım türü ilham veriyor?",
-      "writing_code_and_building_software": "Kod yazmak ve yazılım geliştirmek",
-      "creating_educational_content_art_or": "Eğitim içeriği, sanat veya pazarlama materyalleri oluşturmak",
-      "helping_others_in_the_community": "Toplulukta diğerlerine yardım etmek ve soruları yanıtlamak",
-      "participating_in_governance_discussions_and": "Yönetişim tartışmalarına ve tekliflere katılmak",
-      "supporting_network_infrastructure": "Ağ altyapısını desteklemek",
-      "documentation_learning": "Dokümantasyon ve Öğrenme",
-      "explore_developer_documentation_link_build_docs": "Geliştirici Dokümantasyonunu Keşfet\", link: \"/docs/developers",
-      "try_the_ergoscript_playground_link": "ErgoScript Playground'u Dene\", link: \"/docs/developers/tooling/playgrounds",
-      "join_developer_discord_channels_link": "Geliştirici Discord Kanallarına Katıl\", link: \"https://discord.gg/ergo-platform",
-      "check_out_developer_grants_link_build_grants": "Geliştirici Hibelerini İncele\", link: \"/ecosystem/grants",
-      "developer_discord_link_https_discord": "Geliştirici Discord\", link: \"https://discord.gg/ergo-platform",
-      "ergoforum_development_link_https_ergoforum_org": "ErgoForum - Geliştirme\", link: \"https://ergoforum.org",
-      "github_organization_link_https_github": "GitHub Organizasyonu\", link: \"https://github.com/ergoplatform",
-      "network_and_defi_analytics_link_https_ergo_watch": "Ağ ve DeFi analitiği\", link: \"https://ergo.watch",
-      "learn_about_sigmausd_stablecoin_link": "SigmaUSD Stablecoin Hakkında Bilgi Edin\", link: \"/ecosystem/sigmausd",
-      "try_trading_on_spectrum_finance": "Review Current DeFi Venues\", link: \"/use/defi",
-      "join_defi_discussions_on_discord": "Discord'da DeFi Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform",
-      "defi_discord_channels_link_https": "DeFi Discord Kanalları\", link: \"https://discord.gg/ergo-platform",
-      "spectrum_finance_community_link_https_spectrum_fi": "Spectrum Finance Historical Notice\", link: \"https://spectrum.fi/sunset-notice",
-      "sigmausd_community_link_ecosystem_projects": "SigmaUSD Topluluğu\", link: \"/ecosystem/sigmausd",
-      "read_the_ergo_whitepaper_link": "Ergo Teknik Belgesini Oku\", link: \"/docs/introduction/research-whitepapers",
-      "explore_the_ecosystem_link_ecosystem": "Ekosistemi Keşfet\", link: \"/ecosystem",
-      "learn_about_erg_tokenomics_link_learn_tokenomics": "ERG Tokenomics Hakkında Bilgi Edin\", link: \"/technology/adaptive-emission",
-      "join_investor_discussions_link_https": "Yatırımcı Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform",
-      "general_discord_link_https_discord": "Genel Discord\", link: \"https://discord.gg/ergo-platform",
-      "reddit_community_link_https_reddit_com_r_ergonauts": "Reddit Topluluğu\", link: \"https://reddit.com/r/ergonauts",
-      "telegram_group_link_https_t_me_ergoplatform": "Telegram Grubu\", link: \"https://t.me/ergoplatform",
-      "understanding_the_algorithm_link_use_mining": "Algoritmayı anlama\", link: \"/miners",
-      "find_mining_pools_link_ecosystem_mining": "Madencilik Havuzlarını Bul\", link: \"/ecosystem/mining",
-      "calculate_mining_profitability_link_use": "Madencilik Karlılığını Hesapla\", link: \"/miners",
-      "join_mining_community_link_https": "Madencilik Topluluğuna Katıl\", link: \"https://discord.gg/ergo-platform",
-      "mining_discord_channels_link_https": "Madencilik Discord Kanalları\", link: \"https://discord.gg/ergo-platform",
-      "mining_pools_community_link_ecosystem_mining": "Madencilik Havuzları Topluluğu\", link: \"/ecosystem/mining",
-      "technical_support_link_https_ergoforum_org": "Teknik Destek\", link: \"https://ergoforum.org",
-      "explore_ergo_auction_house_link": "Ergo Auction House'u Keşfet\", link: \"/docs/ecosystem/financial/dex/trade-house",
-      "learn_about_nft_creation_link": "NFT Oluşturma Hakkında Bilgi Edin\", link: \"/ecosystem/tokenjay",
-      "browse_nft_collections_link_ecosystem_nfts": "NFT Koleksiyonlarına Göz At\", link: \"/docs/ecosystem/nfts",
-      "join_nft_community_link_https": "NFT Topluluğuna Katıl\", link: \"https://discord.gg/ergo-platform",
-      "nft_discord_channels_link_https": "NFT Discord Kanalları\", link: \"https://discord.gg/ergo-platform",
-      "artist_community_link_community_artists": "Sanatçı Topluluğu\", link: \"/start/community",
-      "collector_groups_link_community_collectors": "Koleksiyoner Grupları\", link: \"/start/community",
-      "educational_resources": "Eğitim Kaynakları",
-      "learn_about_ergomixer_link_ecosystem": "ErgoMixer Hakkında Bilgi Edin\", link: \"/ecosystem/ergomixer",
-      "understand_sigma_protocols_link_technology": "Sigma Protokollerini Anla\", link: \"/technology/privacy-features",
-      "read_privacy_best_practices_link_learn_privacy": "Gizlilik En İyi Uygulamalarını Oku\", link: \"/use/privacy",
-      "join_privacy_discussions_link_https": "Gizlilik Tartışmalarına Katıl\", link: \"https://discord.gg/ergo-platform",
-      "privacy_discord_channels_link_https": "Gizlilik Discord Kanalları\", link: \"https://discord.gg/ergo-platform",
-      "ergomixer_community_link_ecosystem_projects": "ErgoMixer Topluluğu\", link: \"/ecosystem/ergomixer",
-      "technical_discussions_link_https_ergoforum_org": "Teknik Tartışmalar\", link: \"https://ergoforum.org",
-      "read_the_faq_for_beginners_link_start_faq": "Yeni Başlayanlar için SSS'yi Oku\", link: \"/start/faq",
-      "take_the_quick_introduction_link": "Hızlı Girişi Al\", link: \"/start/introduction",
-      "join_newcomer_community_link_community": "Yeni Üye Topluluğuna Katıl\", link: \"/start/community",
-      "explore_the_learning_hub_link_learn": "Öğrenme Merkezini Keşfet\", link: \"/learn",
-      "newcomer_support_link_community_newcomers": "Yeni Üye Desteği\", link: \"/start/community",
-      "learning_groups_link_community_learning": "Öğrenme Grupları\", link: \"/learn",
-      "your_next_steps": "SONRAKİ ADIMLARINIZ",
-      "build_the_future": "GELECEĞİ İNŞA ET",
-      "comprehensive_developer_documentation": "Kapsamlı geliştirici dokümantasyonu",
-      "interactive_coding_environment": "Etkileşimli kodlama ortamı",
-      "java_scala_development_toolkit": "Java/Scala geliştirme araç seti",
-      "typescript_sdk_for_ergo": "Ergo için TypeScript SDK",
-      "rust_implementation_of_sigma_protocols": "Sigma protokollerinin Rust uygulaması",
-      "decentralized_finance_pioneer": "MERKEZSİZ FİNANS ÖNCÜSÜ",
-      "ios_and_android_apps": "iOS ve Android uygulamaları",
-      "decentralized_exchange_dex": "Merkezi olmayan borsa (DEX)",
-      "algorithmic_stablecoin_protocol": "Algoritmik stablecoin protokolü",
-      "lending_and_borrowing_platform": "Borç verme ve borçlanma platformu",
-      "network_and_defi_analytics": "Ağ ve DeFi analitiği",
-      "long_term_value_builder": "UZUN VADELİ DEĞER OLUŞTURUCU",
-      "where_to_buy_erg": "ERG nereden alınır",
-      "projects_and_growth": "Projeler ve büyüme",
-      "securing_the_blockchain": "BLOCKCHAIN'İ GÜVENLİ TUTUN",
-      "understanding_the_algorithm": "Algoritmayı anlama",
-      "popular_ergo_mining_pools": "Popüler Ergo madencilik havuzları",
-      "reference_implementation": "Referans uygulaması",
-      "third_party_mining_software": "Üçüncü taraf madencilik yazılımı",
-      "digital_art_collector": "DİJİTAL SANAT KOLEKSİYONERİ",
-      "premier_nft_marketplace": "Önde gelen NFT pazaryeri",
-      "nft_creation_utilities": "NFT oluşturma yardımcı programları",
-      "financial_privacy_champion": "FİNANSAL GİZLİLİK ŞAMPİYONU",
-      "you_value_financial_privacy_and": "Finansal gizliliğe değer veriyor ve işlem geçmişinizi korumak istiyorsunuz! Ergo, güvensiz ve güvenli gizlilik geliştirmesi için Sigma protokolleri üzerine inşa edilmiş son teknoloji gizlilik araçları sunuyor.",
-      "non_custodial_transaction_mixer": "Gözetim dışı işlem karıştırıcı",
-      "enhanced_address_privacy": "Gelişmiş adres gizliliği",
-      "understanding_privacy_tech": "Gizlilik teknolojisini anlama",
-      "how_to_stay_private": "Gizli kalma yöntemleri",
-      "common_questions_answered": "Sık sorulan sorulara yanıtlar",
-      "beginner_friendly_discussions": "Yeni başlayanlara uygun tartışmalar",
-      "study_groups_and_mentorship": "Çalışma grupları ve mentorluk",
-      "discover_your_place_in_the_ecosystem": "EKOSİSTEMDEKİ YERİNİZİ KEŞFEDİN",
-      "join_others_who_share_your": "İlgi alanlarınızı paylaşan kişilere katılın ve Ergo yolculuğunuzda destek alın",
-      "want_to_explore_other_aspects_of_ergo": "ERGO'NUN DİĞER YÖNLARINI KEŞFETMEK İSTİYOR MUSUNUZ?",
-      "explore_entire_ecosystem": "Tüm Ekosistemi Keşfet",
-      "take_quiz_again": "Testi Tekrar Yap",
-      "take_our_interactive_quiz_to": "Ergo ekosistemindeki ideal yolunuzu keşfetmek için etkileşimli testimizi yapın. İster",
-      "developer_miner_investor_take_the": "Geliştirici mi? Madenci mi? Yatırımcı mı? Mükemmel uyumunuzu bulmak için testi yapın.",
-      "ergo_quiz_find_your_path_in_blockchain": "Ergo Testi | Blockchain'deki Yolunuzu Bulun",
-      "ergo_quiz_discover_your_blockchain_path": "Ergo Testi - Blockchain Yolunuzu Keşfedin",
-      "interactive_quiz_to_find_your": "Ergo ekosistemindeki mükemmel rolünüzü bulmak için etkileşimli test.",
-      "find_your_path_in_ergo_interactive_quiz": "Ergo'daki Yolunuzu Bulun | Etkileşimli Test",
-      "interactive_quiz_to_help_users": "Kullanıcıların Ergo ekosistemindeki ideal yollarını bulmalarına yardımcı olmak için etkileşimli test"
-    },
-    "skip_to_docs": "Belgelere Geç",
-    "choose_your_path_into_ergo": "Ergo'ya giden yolunuzu seçin",
-    "pick_what_describes_you_best": "Sizi en iyi tanımlayan seçeneği belirleyin, bilmeniz gereken her şeyde size rehberlik edelim.",
-    "start_from_the_basics": "Temellerden başla",
-    "why_ergo_exists": "Ergo Neden Var",
-    "understand_the_problems_we_solve": "Çözdüğümüz sorunları anlayın",
-    "download_and_set_up_securely": "İndirin ve güvenli şekilde kurun",
-    "try_test_coins": "Test Paralarını Dene",
-    "get_free_testnet_erg_to_practice": "Pratik yapmak için ücretsiz testnet ERG alın",
-    "send_first_transaction": "İlk İşlemi Gönder",
-    "learn_by_doing_send_erg": "Yaparak öğren - ERG gönder",
-    "essential_security_practices": "Temel güvenlik uygulamaları",
-    "i_want_to_learn": "Öğrenmek İstiyorum",
-    "compare_with_bitcoin_ethereum_monero": "Bitcoin, Ethereum, Monero ile karşılaştırın",
-    "eutxo_sigma_protocols_explained": "eUTXO, Sigma Protokolleri açıklandı",
-    "how_ergo_protects_your_data": "Ergo verilerinizi nasıl korur",
-    "real_use_cases": "Gerçek Kullanım Senaryoları",
-    "community_success_stories": "Topluluk başarı hikayeleri",
-    "build_on_ergo": "Ergo Üzerinde İnşa Et",
-    "your_first_ergoscript_contract": "İlk ErgoScript sözleşmeniz",
-    "try_playground": "Oyun Alanını Dene",
-    "interactive_contract_editor": "Etkileşimli sözleşme düzenleyicisi",
-    "libraries_for_your_language": "Diliniz için kütüphaneler",
-    "get_help_from_core_devs": "Temel geliştiricilerden yardım alın",
-    "i_want_to_mine": "Madencilik Yapmak İstiyorum",
-    "secure_the_network": "Ağı güvence altına al",
-    "autolykos_v2_for_gpus": "GPU'lar için Autolykos v2",
-    "choose_a_pool": "Bir Havuz Seç",
-    "compare_pools_and_fees": "Havuzları ve ücretleri karşılaştırın",
-    "run_a_node": "Bir Düğüm Çalıştır",
-    "advanced_full_node_setup": "Gelişmiş: tam düğüm kurulumu",
-    "understand_the_asset": "Varlığı anlayın",
-    "what": "Ne",
-    "supply_distribution_governance": "Arz, dağıtım, yönetişim",
-    "major_integrations_and_users": "Büyük entegrasyonlar ve kullanıcılar",
-    "price_volume_analytics": "Fiyat, hacim, analitik",
-    "take_the_quiz": "Sınava Gir",
-    "comparisonMeta": {
-      "comparison_of_eutxo_vs_account": "eUTXO ile hesap modelleri, PoW ve PoS, gizlilik ve ücretlerin karşılaştırması: Ergo, Ethereum, Bitcoin, Cardano.",
-      "answer_text_script_cost_is": "Answer\",\n                      text: \"Betik maliyeti sınırlıdır ve ücretler öngörülebilirdir; gaz fiyatı açık artırması yoktur (nihai ücretler bellek havuzu koşullarına bağlıdır).",
-      "answer_text_yes_nipopows_enable": "Answer\",\n                      text: \"Evet. NIPoPoWs, güven gerektirmeyen hafif istemciler için özlü kanıtlar sunar.",
-      "ergo_vs_others_practical_comparison": "Ergo ve Diğerleri — Pratik Karşılaştırma",
-      "quick_comparison_of_ergo_vs": "Ergo ile hesap tabanlı zincirler arasında hızlı karşılaştırma: eUTXO, ASIC dirençli PoW (Autolykos), Sigma protokolleri, öngörülebilir ücretler, yerel L1 tokenları ve hafif istemciler (NIPoPoWs).",
-      "eutxo_autolykos_pow_sigma_protocols": "eUTXO, Autolykos PoW, Sigma protokolleri, öngörülebilir ücretler.",
-      "compare_ergo_with_bitcoin_ethereum": "Ergo'yu Bitcoin, Ethereum ve Cardano ile karşılaştırın. Teknik özellikler, konsensüs mekanizmaları, akıllı sözleşmeler, ölçeklenebilirlik ve benzersiz özellikler yan yana karşılaştırma.",
-      "compare_ergo_with_leading_blockchains": "Ergo'yu Önde Gelen Blok Zincirlerle Karşılaştırın",
-      "blockchain_comparison": "Blok Zincir Karşılaştırması",
-      "ergo_vs_bitcoin_ethereum_cardano": "Ergo ve Bitcoin, Ethereum, Cardano",
-      "technical_comparison_of_ergo_vs": "Ergo ile Bitcoin, Ethereum, Cardano'nun teknik karşılaştırması. Ergo'nun neden öne çıktığını görün.",
-      "technical_comparison_of_ergo_with": "Ergo'nun diğer blok zincir platformlarıyla teknik karşılaştırması"
-    },
-    "get_started": "Başla",
-    "communityMeta": {
-      "connect_with_developers_miners_traders": "Geliştiriciler, madenciler, yatırımcılar ve meraklılarla bağlantı kurun. Discord, Telegram, Reddit ve daha fazlası.",
-      "aggregaterating_ratingvalue": "AggregateRating\",\n      ratingValue:",
-      "ergo_community_join_discord_telegram_forums": "Ergo Topluluğu | Discord, Telegram ve Forumlara Katılın",
-      "connect_with_the_ergo_community": "Ergo topluluğuyla bağlantı kurun. Discord, Telegram, Reddit'te 15 Bin'den fazla üyeye katılın. Destek alın, yönetişime katılın, geliştirmeye katkıda bulunun ve Ergo'nun geleceğini şekillendirin.",
-      "join_the_ergo_community_15k_active_members": "Ergo Topluluğuna Katılın | 15 Bin+ Aktif Üye",
-      "ergo_community_global_blockchain_network": "Ergo Topluluğu | Küresel Blok Zincir Ağı",
-      "join_15k_members_building_the": "DeFi'nin geleceğini inşa eden 15 Bin+ üyeye katılın. Aktif Discord, Telegram, geliştirme grupları.",
-      "global_community_of_developers_miners": "Ergo üzerinde inşa eden küresel geliştirici, madenci ve meraklı topluluğu",
-      "main_community_hub_with_15k_members": "15 Bin+ üyeli ana topluluk merkezi",
-      "quick_updates_and_global_chat": "Hızlı güncellemeler ve küresel sohbet",
-      "discussions_and_community_content": "Tartışmalar ve topluluk içeriği",
-      "open_source_development": "Açık kaynak geliştirme"
-    },
-    "start_with_ergo_learning_paths": "Ergo ile Başlayın - Öğrenme Yolları",
-    "start_your_journey_with_ergo_blockchain": "Ergo Blok Zinciri ile Yolculuğunuza Başlayın",
-    "personalized_learning_paths_for_beginners": "Yeni başlayanlar, geliştiriciler, madenciler ve yatırımcılar için kişiselleştirilmiş öğrenme yolları. Ergo'ya giden yolunuzu bulun.",
-    "start_your_ergo_journey_choose_your_path": "Ergo Yolculuğunuza Başlayın - Yolunuzu Seçin",
-    "beginner_developer_miner_investor_find": "Yeni başlayan mı? Geliştirici mi? Madenci mi? Yatırımcı mı? Ergo'ya giden kişiselleştirilmiş yolunuzu bulun.",
-    "for_those_new_to_cryptocurrency_and_blockchain": "Kripto para ve blok zincirine yeni olanlar için",
-    "for_programmers_wanting_to_build_on_ergo": "Ergo üzerinde inşa etmek isteyen programcılar için",
-    "for_those_interested_in_mining_erg": "ERG madenciliğiyle ilgilenenler için",
-    "for_understanding_ergo_as_an_investment": "Ergo'yu bir yatırım olarak anlamak için",
-    "deep_dive_into_ergo_technology_and_ecosystem": "Ergo teknolojisi ve ekosistemine derinlemesine dalış"
+    }
   },
   "startIntroduction": {
     "title": "Ergo'ya Giriş",
     "description": "Ergo blok zinciri temellerine hızlı genel bakış",
-    "subtitle": "Ergo'yu benzersiz kılan nedir",
-    "coreValues": {
-      "decentralizedFirst": {
-        "title": "Önce Merkeziyetsizlik",
-        "description": "Merkezi otorite yok, tek hata noktası yok"
-      },
-      "secureReliable": {
-        "title": "Güvenli ve Güvenilir",
-        "description": "Savaş testinden geçmiş kriptografi ve kanıtlanmış konsensüs"
-      },
-      "powerfulContracts": {
-        "title": "Güçlü Sözleşmeler",
-        "description": "ErgoScript ile gelişmiş akıllı sözleşme yetenekleri"
-      },
-      "longTermFocus": {
-        "title": "Uzun Vadeli Odak",
-        "description": "Sürdürülebilir ekonomi ve geleceğe dayanıklı tasarım"
-      }
-    },
-    "keyInnovations": {
-      "proofOfWork": {
-        "title": "İş Kanıtı (PoW)",
-        "subtitle": "Maksimum güvenlik",
-        "description": "ASIC'e dirençli Autolykos algoritması adil madenciliği garanti eder"
-      },
-      "extendedUtxo": {
-        "title": "Genişletilmiş UTXO",
-        "subtitle": "Akıllı para",
-        "description": "Bitcoin güvenliğini Ethereum programlanabilirliğiyle birleştirir"
-      },
-      "sigmaProtocols": {
-        "title": "Sigma Protokolleri",
-        "subtitle": "Gelişmiş kriptografi",
-        "description": "Yerleşik sıfır-bilgi ispatları ve gizlilik özellikleri"
-      }
-    },
     "introduction": {
       "faq": {
         "eutxoModel": {
@@ -2101,24 +1094,7 @@
           "answer": "İş Kanıtı maksimum güvenlik ve merkeziyetsizlik sağlar. Ergo'nun Autolykos algoritması ASIC'e dirençli ve enerji verimlidir."
         }
       },
-      "cta": {
-        "readyToDiveIn": {
-          "title": "Başlamaya Hazır mısınız?",
-          "description": "Ergo ekosistemini keşfetmeye başlamak için yolunuzu seçin."
-        },
-        "getErgoWallet": {
-          "button": "Ergo Cüzdanı Al"
-        },
-        "exploreEcosystem": {
-          "button": "Ekosistemi Keşfet"
-        },
-        "documentation": {
-          "button": "Belgeleri Oku"
-        },
-        "lastUpdated": "Son güncelleme: Aralık 2024"
-      },
       "whatMakesErgoDifferent": {
-        "title": "ERGO'YU FARKLI YAPAN",
         "fairLaunch": {
           "title": "Adil Başlangıç",
           "description": "ICO yok, ön-madencilik yok, risk sermayesi finansmanı yok. Ergo tüm katılımcılar için eşit fırsatla adil biçimde başlatıldı."
@@ -2161,13 +1137,6 @@
           "title": "Depolama Kirası",
           "description": "Blok zinciri şişkinliğini önleyen ve uzun vadeli sürdürülebilirliği sağlayan sürdürülebilir ekonomi"
         }
-      },
-      "corePrinciples": {
-        "title": "İlkeler"
-      },
-      "keyTechnologies": {
-        "title": "Teknolojiler",
-        "learnMore": "Daha Fazla Öğren"
       },
       "ergoScriptExample": {
         "title": "ErgoScript Akıllı Sözleşme Örneği",
@@ -2233,110 +1202,11 @@
       }
     }
   },
-  "startCommunity": {
-    "title": "Topluluğa Katıl",
-    "description": "Çeşitli platformlarda Ergo topluluğuyla bağlantı kurun",
-    "subtitle": "Discord, Telegram, Reddit ve daha fazlası"
-  },
-  "startComparison": {
-    "title": "Platform Karşılaştırması",
-    "description": "Ergo'nun diğer blok zinciri platformlarıyla karşılaştırması",
-    "subtitle": "Teknik ve özellik karşılaştırması"
-  },
-  "startQuiz": {
-    "title": "Başlangıç Sınavı",
-    "description": "Ergo blok zinciri hakkındaki bilginizi test edin",
-    "subtitle": "İnteraktif öğrenme deneyimi"
-  },
-  "startClient": {
-    "loading": "Yükleniyor...",
-    "skipToDocs": "Belgelere Geç",
-    "recommended": "Önerilen",
-    "steps": "adım",
-    "minTotal": "dk toplam",
-    "changePath": "Yolu Değiştir",
-    "journeyProgress": "Yolculuk İlerlemesi",
-    "ofCompleted": "/",
-    "completed": "tamamlandı",
-    "journeyComplete": "Yolculuk Tamamlandı!",
-    "start": "Başla",
-    "review": "İncele",
-    "congratulations": "Tebrikler!",
-    "completedJourneyMessage": "{journey} yolculuğunu tamamladınız. Bir sonraki mücadeleye hazır mısınız?",
-    "chooseAnotherPath": "Başka Bir Yol Seç",
-    "exploreDocs": "Belgeleri Keşfet",
-    "developerManifesto": "Geliştirici Manifestosu",
-    "stats": {
-      "learningPaths": {
-        "value": "5",
-        "label": "Öğrenme Yolları"
-      },
-      "quickStart": {
-        "value": "< 30dk",
-        "label": "Hızlı Başlangıç"
-      },
-      "openSource": {
-        "value": "100%",
-        "label": "Açık Kaynak"
-      },
-      "community": {
-        "value": "24/7",
-        "label": "Topluluk"
-      }
-    },
-    "tailoredGuides": {
-      "title": "Özel",
-      "titleHighlight": "Rehberler",
-      "subtitle": "Belirli kullanıcı türleri için derinlemesine kaynaklar",
-      "miners": {
-        "title": "Madenciler İçin",
-        "description": "GPU dostu Autolykos PoW, adil ödüller"
-      },
-      "holders": {
-        "title": "Tutucular İçin",
-        "description": "Sağlam tokenomik, DeFi, uzun vadeli değer"
-      },
-      "builders": {
-        "title": "İnşaatçılar İçin",
-        "description": "ErgoScript, SDK'lar, geliştiriciler için hibeler"
-      }
-    },
-    "quickLinks": {
-      "faq": "SSS",
-      "joinCommunity": "Topluluğa Katıl",
-      "takeQuiz": "Sınava Gir"
-    },
-    "emailCapture": {
-      "title": "Ergo ile Başlayın",
-      "description": "En son güncellemeleri, başlangıç rehberlerini ve adım adım eğitimleri gelen kutunuza alın"
-    }
-  },
   "comparisonClient": {
     "hero": {
       "title": "Platform",
-      "titleHighlight": "Analizi",
       "subtitle": "Ergo'nun Teknik Avantajlarını Anlamak",
-      "description": "Ergo, eUTXO modelinin güvenliğini ve öngörülebilirliğini karmaşık akıllı sözleşmeler için gereken programlanabilirlikle birleştirir ve NIPoPoWlar aracılığıyla hafif istemcileri destekler.",
-      "startBuilding": "İnşa Etmeye Başla",
-      "viewComparison": "Karşılaştırmayı Gör"
-    },
-    "cards": {
-      "predictableSecurity": {
-        "title": "Öngörülebilir ve Denetlenebilir Güvenlik",
-        "description": "Bilinen protokol düzeyinde yeniden giriş sınıfı yok; deterministik yürütme sınırları; denetimlere uygun"
-      },
-      "parallelExecution": {
-        "title": "Paralel Yürütme",
-        "description": "Bağımsız UTXO'lar paralel yürütmeyi sağlar; paylaşılan kutu kalıpları çekişme yaratabilir"
-      },
-      "nativePrivacy": {
-        "title": "Yerel Gizlilik",
-        "description": "Protokol katmanında Sigma protokolleri ve UTXO karıştırma"
-      },
-      "nativeAssets": {
-        "title": "Yerel L1 Varlıkları",
-        "description": "Yerel L1 token'lar/NFT'ler (sarmalayıcı sözleşme yok)"
-      }
+      "description": "Ergo, eUTXO modelinin güvenliğini ve öngörülebilirliğini karmaşık akıllı sözleşmeler için gereken programlanabilirlikle birleştirir ve NIPoPoWlar aracılığıyla hafif istemcileri destekler."
     },
     "whyDevelopers": {
       "title": "Geliştiriciler Neden",
@@ -2347,7 +1217,7 @@
         "points": [
           "Öngörülebilir yürütme maliyetleri",
           "Tasarım gereği güvenlik",
-          "Yeniden giriş saldırısı yok"
+          "Yapısı gereği protokol düzeyinde yeniden giriş yok (uygulama hataları yine mümkündür)"
         ]
       },
       "productivity": {
@@ -2358,10 +1228,6 @@
           "Biçimsel doğrulama desteği",
           "Zengin kriptografik ilkeller"
         ]
-      },
-      "testimonial": {
-        "quote": "Ergo üzerinde geliştirme yapmak süper güçlere sahip olmak gibi hissettiriyor. eUTXO modeli tüm hata sınıflarını ortadan kaldırıyor ve ErgoScript karmaşık kriptografik işlemleri doğal hissettiriyor.",
-        "attribution": "Ergo Geliştirici Topluluğu"
       }
     },
     "stats": {
@@ -2431,30 +1297,15 @@
         "subtitle": "Kanıtlanmış güvenlik sicili"
       },
       "developers": {
-        "title": "100'den fazla geliştirici",
-        "subtitle": "Büyüyen aktif topluluk"
+        "title": "100'den fazla geliştirici"
       },
       "noIncidents": {
-        "title": "Kritik protokol düzeyinde olay yok",
+        "title": "Protokol düzeyinde bilinen kritik bir olay yok",
         "subtitle": "İtibarıyla"
       }
     },
     "faq": {
-      "title": "SSS",
-      "questions": [
-        {
-          "q": "eUTXO yeniden giriş riskini nasıl azaltır?",
-          "a": "İşlemler belirtilen UTXO'ları tüketir ve yeniden girilemez; yeniden girişin arkasındaki paylaşılan durum kalıbı mevcut değildir."
-        },
-        {
-          "q": "Ergo'da ücretler öngörülebilir mi?",
-          "a": "Betik maliyeti sınırlıdır ve ücretler öngörülebilirdir; gaz fiyatı açık artırması yoktur (nihai ücretler bellek havuzu koşullarına bağlıdır)."
-        },
-        {
-          "q": "Ergo'nun hafif istemcileri var mı?",
-          "a": "Evet. NIPoPoWlar güven minimize edilmiş hafif istemciler için özlü kanıtlar sağlar."
-        }
-      ]
+      "title": "SSS"
     },
     "whatsNext": {
       "title": "Sırada",
@@ -2470,8 +1321,7 @@
         "subtitle": "Projeleri Keşfet",
         "description": "Ergo üzerine inşa edilmiş uygulamaların, araçların ve hizmetlerin büyüyen ekosistemini keşfedin"
       },
-      "sourcesLabel": "Son güncelleme:",
-      "sourcesText": "Kaynaklar:"
+      "sourcesLabel": "Son güncelleme:"
     },
     "emailCapture": {
       "title": "Güncel Kalın",
@@ -2487,87 +1337,20 @@
       "title": "Ergo",
       "titleHighlight": "Nedir",
       "description1": "Ergo, güvenli ve güçlü merkeziyetsiz uygulamalar (dApp'ler) ve finansal sözleşmeler geliştirmek için tasarlanmıştır. Yerleşik ilkeleri yeni araştırmalarla birleştirerek on yıllık blok zinciri teorisi ve geliştirmesi üzerine inşa edilmiştir.",
-      "description2": "Misyonu, merkeziyetsiz ve erişilebilir finansal sistemler için araçlar sağlamak - insanları aracılar olmadan ekonomik özgürlükle güçlendirmektir. Şunlar hakkında öğrenin:",
-      "eutxoLink": "eUTXO modeli",
-      "powLink": "İş Kanıtı",
-      "storageRentLink": "depolama kirası",
-      "privacyLink": "gizlilik özellikleri"
-    },
-    "whyErgo": {
-      "title": "Neden Ergo?",
-      "eutxo": "Öngörülebilir, denetlenebilir sözleşmeler için Genişletilmiş UTXO (eUTXO)",
-      "sigma": "Birleştirilebilir gizlilik için Sigma Protokolleri",
-      "pow": "ASIC'e dirençli İş Kanıtı (Autolykos v2)",
-      "storageRent": "Blok zinciri sürdürülebilirliği için Depolama Kirası"
+      "description2": "Misyonu, merkeziyetsiz ve erişilebilir finansal sistemler için araçlar sağlamak - insanları aracılar olmadan ekonomik özgürlükle güçlendirmektir. Şunlar hakkında öğrenin:"
     },
     "keyInnovation": {
-      "title": "Temel Yenilik",
       "description": "Ergo, Bitcoin'in UTXO modelinin güvenliğini Ethereum'un akıllı sözleşmelerinin ifade gücüyle birleştirerek karmaşık finansal uygulamalar için benzersiz bir platform yaratır."
     },
-    "references": {
-      "autolykos": "Autolykos v2",
-      "ergoGithub": "ergo (GitHub)"
-    },
-    "featureHighlights": {
-      "privacyFirst": {
-        "title": "Önce Gizlilik",
-        "description": "İsteğe bağlı gizlilik için Sigma Protokolleri"
-      },
-      "storageRent": {
-        "title": "Depolama Kirası",
-        "description": "Sürdürülebilir blok zinciri ekonomisi"
-      },
-      "lightClients": {
-        "title": "Hafif İstemciler",
-        "description": "Mobil doğrulama için NIPoPoWlar"
-      },
-      "fairLaunch": {
-        "title": "Adil Başlangıç",
-        "description": "Ön-madencilik yok, ICO yok, risk sermayesi yok"
-      }
-    },
     "corePrinciples": {
-      "title": "İlkeler",
       "subtitle": "Uzun vadeli sürdürülebilirliği ve gerçek dünya faydasını sağlayan temel değerler üzerine inşa edildi",
-      "soundMoney": "Sağlam Para",
-      "openMoney": "Açık Para",
-      "description": "Ergo, {soundMoney}'yi (katı, öngörülebilir arz) {openMoney} ile (izinsiz, doğrulanabilir erişim) birleştirir - gerçekten özgür finans için temel oluşturur."
+      "description": "Ergo, <b>sağlam parayı</b> (katı, öngörülebilir arz) <b>açık parayla</b> (izinsiz, doğrulanabilir erişim) birleştirir. Gerçekten özgür bir finansın temeli budur."
     },
     "keyTechnologies": {
-      "title": "Teknolojiler",
       "subtitle": "Gelişmiş kriptografi ve yenilikçi konsensüs mekanizmaları Ergo platformuna güç verir"
     },
-    "ergoScriptExample": {
-      "title": "ErgoScript Zaman Kilitli Sözleşme Örneği",
-      "filename": "time-lock.ergo"
-    },
     "whatMakesErgoDifferent": {
-      "title": "ERGO'YU FARKLI YAPAN",
-      "subtitle": "Ergo, güvenli, ölçeklenebilir ve sürdürülebilir bir platform yaratmak için kanıtlanmış kriptografik teknikleri yenilikçi blok zinciri tasarımıyla birleştirir",
-      "fairLaunch": {
-        "title": "Adil Başlangıç",
-        "description": "Ön-madencilik yok, ICO yok, risk sermayesi yok. İlk günden şeffaf dağıtımla topluluk sahipli."
-      },
-      "eutxoErgoScript": {
-        "title": "eUTXO + ErgoScript",
-        "description": "Öngörülebilir yürütme, yeniden giriş yok ve yerleşik güçlü kriptografik ilkeller."
-      },
-      "storageRent": {
-        "title": "Depolama Kirası",
-        "description": "Uzun vadeli uygulanabilirliği sağlayan ve durum şişkinliğini önleyen sürdürülebilir blok zinciri ekonomisi."
-      },
-      "researchDriven": {
-        "title": "Araştırma Odaklı",
-        "description": "Hakemli akademik temellere sahip deneyimli kriptograflar tarafından inşa edildi."
-      },
-      "robustPrivacy": {
-        "title": "Güçlü Gizlilik",
-        "description": "Sigma Protokolleri, sonradan ekleme olarak değil protokol düzeyinde isteğe bağlı gizlilik sağlar."
-      },
-      "communityLed": {
-        "title": "Topluluk Güdümlü",
-        "description": "Tek kontrol veya hata noktası olmaksızın merkeziyetsiz yönetişim."
-      }
+      "subtitle": "Ergo, güvenli, ölçeklenebilir ve sürdürülebilir bir platform yaratmak için kanıtlanmış kriptografik teknikleri yenilikçi blok zinciri tasarımıyla birleştirir"
     },
     "chooseYourPath": {
       "title": "Yolunuzu",
@@ -2612,6 +1395,12 @@
     "emailCapture": {
       "title": "Ergo Yolculuğunuza Başlayın",
       "description": "Başlangıç dostu rehberleri, eğitimleri ve güncellemeleri gelen kutunuza alın."
+    },
+    "headings": {
+      "principles": "Temel ilkeler",
+      "technologies": "Temel teknolojiler",
+      "different": "Ergo’yu farklı kılan nedir",
+      "references": "Kaynaklar"
     }
   },
   "comparison": {
@@ -2643,93 +1432,13 @@
         "description": "Yerel L1 token'ları/NFT'leri (sarmalayıcı contract gerektirmez)"
       }
     },
-    "vision": {
-      "title": "Geliştiriciler Neden Ergo'yu Seçiyor",
-      "description": "'Diğer platformlar sizi kısıtlamalarını aşmaya zorlar. Ergo sizin kısıtlamalarınızı aşar.' Güvenlik, öngörülebilirlik ve geliştirici verimliliği için tasarlanmış bir platform üzerinde geliştirme yapmanın farkını yaşayın."
-    },
-    "stats": {
-      "predictable": {
-        "title": "Öngörülebilir",
-        "description": "Ücretler; gas fiyatı açık artırması yok"
-      },
-      "no_class": {
-        "title": "Sınıf yok",
-        "description": "protokol düzeyinde reentrancy"
-      },
-      "native": {
-        "title": "Yerel",
-        "description": "L1 token'ları/NFT'leri"
-      },
-      "light": {
-        "title": "Hafif",
-        "description": "client'lar (NIPoPoW'lar)"
-      }
-    },
-    "problems_vs_solutions": {
-      "title": "Sorun şu:",
-      "current_platforms": "Mevcut Platformlar",
-      "development_nightmares": {
-        "title": "Geliştirme Kabusları",
-        "items": {
-          "unpredictable_gas": "Öngörülemeyen gas maliyetleri kullanıcıları iflasa sürüklüyor",
-          "reentrancy_attacks": "Protokolleri boşaltan reentrancy saldırıları",
-          "complex_languages": "Güvenlik açıkları yaratan karmaşık diller",
-          "vc_controlled": "Kuralları değiştiren VC kontrolündeki platformlar"
-        }
-      },
-      "ergo_solution": {
-        "title": "Ergo Çözümü",
-        "items": {
-          "predictable_fees": "Öngörülebilir ücretler; denetlenebilir yürütme sınırları",
-          "security_by_design": "eUTXO modelinde tasarım gereği güvenlik",
-          "ergoscript": "ErgoScript: bildirimsel, açık durum geçişleri",
-          "community_owned": "Topluluk sahipliği, adil başlatma ilkeleri"
-        }
-      }
-    },
     "differentiators": {
       "title": "Ergo'yu",
-      "ergo": "Ergo",
-      "different": "Farklı Kılan",
-      "key_advantage": "Temel Avantaj",
-      "ergo_advantage": "Ergo Avantajı",
       "others": "Diğerleri",
-      "vs": "VS",
-      "items": {
-        "predictable_security": {
-          "title": "Öngörülebilir ve Denetlenebilir Güvenlik",
-          "ergo": "Bilinen protokol düzeyinde reentrancy sınıfı yok; öngörülebilir yürütme maliyetleri",
-          "others": "Hesap modellerinde reentrancy kalıpları ve gas fiyatı açık artırması yaygın"
-        },
-        "native_privacy": {
-          "title": "Yerel Gizlilik",
-          "ergo": "Eşik/çok imzalı işlemler ve gizlilik için Sigma protokolleri; halka benzeri yapılar mümkün",
-          "others": "Çoğunlukla harici eklentiler veya güvenilir hizmetler gerektirir"
-        },
-        "developer_experience": {
-          "title": "Geliştirici Deneyimi",
-          "ergo": "eUTXO akıl yürütmesiyle bildirimsel ErgoScript",
-          "others": "Değiştirilebilir global durum; karmaşık reentrancy güvenli kalıplar"
-        },
-        "fair_decentralized": {
-          "title": "Adil ve Merkeziyetsiz",
-          "ergo": "Adil PoW başlatma, ASIC dirençli (GPU dostu)",
-          "others": "ICO tahsisleri veya doğrulayıcı geçidi"
-        }
-      },
-      "bottom_cta": {
-        "description": "Geleceğe yönelik tasarlanmış bir platform üzerinde geliştirme yapmanın farkını yaşayın",
-        "button": "Teknolojiyi Keşfet"
-      }
+      "vs": "VS"
     },
     "comparison_table": {
-      "title": "Blockchain",
-      "platform": "Platform",
-      "comparison": "Karşılaştırma",
-      "caption": "Karşılaştırma (TR): Ergo vs BTC/ETH/ADA/SOL/SUI",
       "headers": {
-        "parameter": "Parametre",
-        "ergo": "Ergo",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "cardano": "Cardano",
@@ -2807,23 +1516,6 @@
           "distinctive": "Nesneler/sahiplik, paralel işlemler, Move güvenliği",
           "privacy": "Temel L1; uygulamalar aracılığıyla gizlilik"
         }
-      },
-      "footer": "Konsensüs mekanizmaları, durum modelleri, smart contract yetenekleri ve ayırt edici özellikler dahil başlıca blockchain platformlarının kapsamlı karşılaştırması. Güncelleme: {date}."
-    },
-    "trust_indicators": {
-      "title": "Güven",
-      "indicators": "Göstergeleri",
-      "battle_tested": {
-        "title": "2019'dan beri savaşta test edilmiş",
-        "description": "Kanıtlanmış güvenlik sicili"
-      },
-      "developers": {
-        "title": "100'den fazla geliştirici",
-        "description": "Büyüyen aktif topluluk"
-      },
-      "no_incidents": {
-        "title": "Kritik protokol düzeyinde olay yok",
-        "description": "{date} itibarıyla"
       }
     },
     "faq": {
@@ -2844,876 +1536,10 @@
       }
     },
     "cta": {
-      "title": "Farkı Yaşamaya Hazır mısınız?",
-      "description": "Ergo üzerinde güvenli, öngörülebilir ve gizlilik odaklı uygulamalar geliştiren büyüyen geliştirici topluluğuna katılın.",
-      "buttons": {
-        "start_building": "Bugün Geliştirmeye Başla",
-        "explore_ecosystem": "Ekosistemi Keşfet"
-      },
-      "footer": "Son güncelleme: {date}. Kaynaklar:",
       "links": {
         "autolykos": "Autolykos v2",
         "github": "ergo (GitHub)"
       }
     }
-  },
-  "quiz": {
-    "intro": {
-      "title": "ERGO YOL BULUCU",
-      "subtitle": "EKOSİSTEMDEKİ YERİNİZİ KEŞFEDİN",
-      "description": "Ergo'ya hoş geldiniz! Geniş ekosistemimize yeni misiniz ve nereden başlayacağınızdan emin değil misiniz? Bu kısa test, Ergo'nun hangi yönlerinin sizi en çok ilgilendirebileceğini belirlemenize ve kişiselleştirilmiş kaynaklara yönlendirilmenize yardımcı olacak.",
-      "path_description": "Yolunuzu bulmak için birkaç basit soruyu yanıtlayın: Gelecekteki bir Yatırımcı, Geliştirici, Madenci, NFT Meraklısı, DeFi Kullanıcısı mısınız, yoksa başka bir şey mi?",
-      "start_button": "TESTİ BAŞLAT"
-    },
-    "progress": {
-      "question": "SORU",
-      "of": "/",
-      "complete": "TAMAMLANDI"
-    },
-    "navigation": {
-      "previous": "Önceki",
-      "restart": "Yeniden Başlat"
-    },
-    "questions": {
-      "q1": {
-        "question": "Sizi öncelikle blockchain teknolojisine ve Ergo'ya çeken nedir?",
-        "options": {
-          "investment": "Yatırım potansiyeli ve finansal fırsatlar",
-          "building": "Uygulama geliştirme ve yeni teknolojilere katkıda bulunma",
-          "mining": "Donanım aracılığıyla ağ güvenliğini destekleme ve ödüller kazanma",
-          "nft": "Benzersiz dijital öğeler ve sanat eserleri toplama, oluşturma veya ticaret yapma",
-          "defi": "Borçlanma, borç verme veya ticaret için yeni finansal araçlar kullanma",
-          "privacy": "Finansal gizliliğimi ve anonimliğimi artırma",
-          "learning": "Yeniyim ve önce temel bilgileri öğrenmek istiyorum!"
-        }
-      },
-      "q2": {
-        "question": "Teknik konulardaki rahatlık düzeyinizi nasıl tanımlarsınız?",
-        "options": {
-          "very_comfortable": "Çok rahat; kod yazabilirim veya karmaşık sistemleri yönetebilirim",
-          "moderately_comfortable": "Orta düzeyde rahat; yeni yazılımlar öğrenebilir ve kılavuzları takip edebilirim",
-          "not_technical": "Çok teknik değilim; basit ve kullanıcı dostu uygulamaları tercih ederim"
-        }
-      },
-      "q3": {
-        "question": "Ergo içinde en çok hangi tür faaliyetle ilgileniyorsunuz?",
-        "options": {
-          "growing_assets": "Varlıklarımı büyütme ve finansal araçları keşfetme",
-          "creating_tools": "Yeni araçlar, dApp'ler veya smart contract'lar oluşturma",
-          "securing_network": "Ağı güvence altına alma ve ERG kazanma",
-          "digital_art": "Dijital sanat ve koleksiyon parçalarını keşfetme",
-          "understanding_tech": "Teknolojiyi ve ilkelerini derinlemesine anlama",
-          "financial_privacy": "Finansal gizliliğimi koruma"
-        }
-      },
-      "q4": {
-        "question": "Finans/yatırımla ilgileniyorsanız, yeni finansal teknolojilere yaklaşımınız nedir?",
-        "options": {
-          "established_low_risk": "Köklü, düşük riskli katılım yolları arıyorum",
-          "defi_opportunities": "Riskleri anlayarak DeFi fırsatlarını keşfediyorum",
-          "cutting_edge": "Son teknoloji, deneysel finansal araçlarla ilgileniyorum",
-          "not_interested": "Finansal yönlerle pek ilgilenmiyorum"
-        }
-      },
-      "q5": {
-        "question": "Önem verdiğiniz projelere katkıda bulunmak istiyorsanız, hangi katılım türü sizi en çok ilham veriyor?",
-        "options": {
-          "writing_code": "Kod yazma ve yazılım geliştirme",
-          "creating_content": "Eğitim içeriği, sanat veya pazarlama materyalleri oluşturma",
-          "helping_community": "Toplulukta başkalarına yardım etme ve soruları yanıtlama",
-          "governance": "Yönetişim tartışmalarına ve tekliflere katılma",
-          "network_infrastructure": "Ağ altyapısını destekleme"
-        }
-      }
-    },
-    "profiles": {
-      "developer": {
-        "name": "Gelecek Vaat Eden Geliştirici",
-        "title": "GELECEĞİ İNŞA ET",
-        "description": "Yenilikçi uygulamalar oluşturmaya ve son teknoloji katkıda bulunmaya ilgi duyuyorsunuz! Ergo'nun güçlü ErgoScript ve eUTXO modeli, güvenli ve verimli dApp'ler geliştirmek için benzersiz fırsatlar sunuyor.",
-        "tools": {
-          "documentation": {
-            "category": "Dokümantasyon ve Öğrenme",
-            "items": {
-              "ergodocs": {
-                "name": "ErgoDocs",
-                "description": "Kapsamlı geliştirici dokümantasyonu"
-              },
-              "ergoscript": {
-                "name": "ErgoScript Primer",
-                "description": "Ergo'nun smart contract dilini öğrenin"
-              },
-              "playground": {
-                "name": "Ergo Oyun Alanları",
-                "description": "Etkileşimli kodlama ortamı"
-              }
-            }
-          },
-          "development": {
-            "category": "Geliştirme Araçları",
-            "items": {
-              "appkit": {
-                "name": "AppKit",
-                "description": "Java/Scala geliştirme araç seti"
-              },
-              "fleet": {
-                "name": "Fleet SDK",
-                "description": "Ergo için TypeScript SDK"
-              },
-              "sigma_rust": {
-                "name": "Sigma-Rust",
-                "description": "Sigma protokollerinin Rust uygulaması"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "docs": "Geliştirici Dokümantasyonunu Keşfet",
-          "playground": "ErgoScript Oyun Alanını Dene",
-          "discord": "Geliştirici Discord Kanallarına Katıl",
-          "grants": "Geliştirici Hibelerine Göz At"
-        },
-        "community": {
-          "discord": "Geliştirici Discord",
-          "forum": "ErgoForum - Geliştirme",
-          "github": "GitHub Organizasyonu"
-        }
-      },
-      "defi": {
-        "name": "DeFi Kaşifi",
-        "title": "MERKEZİYETSİZ FİNANS ÖNCÜSÜ",
-        "description": "Ergo'nun merkeziyetsiz dünyasının sunduğu yenilikçi finansal araçları ve fırsatları keşfetmeye hazırsınız! Varlıkları yönetmenin, getiri elde etmenin ve finansın geleceğine katılmanın yeni yollarını keşfedin.",
-        "tools": {
-          "wallets": {
-            "category": "Cüzdanlar",
-            "items": {
-              "nautilus": {
-                "name": "Nautilus Cüzdan",
-                "description": "Tarayıcı uzantısı cüzdanı"
-              },
-              "mobile": {
-                "name": "Resmi Mobil Cüzdanlar",
-                "description": "iOS ve Android uygulamaları"
-              }
-            }
-          },
-          "platforms": {
-            "category": "DeFi Platformları",
-            "items": {
-              "spectrum": {
-                "name": "Spectrum Finance",
-                "description": "Merkeziyetsiz borsa (DEX)"
-              },
-              "sigmausd": {
-                "name": "SigmaUSD",
-                "description": "Algoritmik stablecoin protokolü"
-              },
-              "duckpools": {
-                "name": "Duckpools",
-                "description": "Borç verme ve borçlanma platformu"
-              }
-            }
-          },
-          "analytics": {
-            "category": "Analitik",
-            "items": {
-              "ergo_watch": {
-                "name": "ergo.watch",
-                "description": "Ağ ve DeFi analitiği"
-              },
-              "explorer": {
-                "name": "Ergo Explorer",
-                "description": "Blockchain gezgini"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "wallet": "Nautilus Cüzdanı Yükle",
-          "sigmausd": "SigmaUSD Stablecoin Hakkında Bilgi Edin",
-          "spectrum": "Review current DeFi venues",
-          "discord": "Discord'da DeFi Tartışmalarına Katıl"
-        },
-        "community": {
-          "discord": "DeFi Discord Kanalları",
-          "spectrum": "Review current DeFi venues",
-          "sigmausd": "SigmaUSD Topluluğu"
-        }
-      },
-      "investor": {
-        "name": "Stratejik Yatırımcı",
-        "title": "UZUN VADELİ DEĞER OLUŞTURUCU",
-        "description": "Ergo'nun uzun vadeli potansiyeliyle ilgileniyorsunuz ve yatırım kararları almadan önce temelleri anlamak istiyorsunuz. Teknolojiyi ve ekosistem büyümesini öğrenmeye odaklanın.",
-        "tools": {
-          "getting_started": {
-            "category": "Başlarken",
-            "items": {
-              "wallets": {
-                "name": "Resmi Cüzdanlar",
-                "description": "Güvenli ERG saklama"
-              },
-              "exchanges": {
-                "name": "Borsa Listeleri",
-                "description": "ERG nereden satın alınır"
-              }
-            }
-          },
-          "research": {
-            "category": "Araştırma ve Analitik",
-            "items": {
-              "whitepaper": {
-                "name": "Ergo White Paper",
-                "description": "Teknik temel"
-              },
-              "ecosystem": {
-                "name": "Ekosisteme Genel Bakış",
-                "description": "Projeler ve büyüme"
-              },
-              "stats": {
-                "name": "Ağ İstatistikleri",
-                "description": "Gerçek zamanlı metrikler"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "whitepaper": "Ergo White Paper'ı Oku",
-          "ecosystem": "Ekosistemi Keşfet",
-          "tokenomics": "ERG Tokenomics Hakkında Bilgi Edin",
-          "discord": "Yatırımcı Tartışmalarına Katıl"
-        },
-        "community": {
-          "discord": "Genel Discord",
-          "reddit": "Reddit Topluluğu",
-          "telegram": "Telegram Grubu"
-        }
-      },
-      "miner": {
-        "name": "Ağ Koruyucusu",
-        "title": "BLOCKCHAIN'İ GÜVENLİ KILMAK",
-        "description": "Ergo'nun ağ güvenliğini desteklerken ödüller kazanmakla ilgileniyorsunuz! Ergo, ASIC dirençli ve adil madencilik için tasarlanmış Autolykos v2 algoritmasını kullanır.",
-        "tools": {
-          "information": {
-            "category": "Madencilik Bilgileri",
-            "items": {
-              "autolykos": {
-                "name": "Autolykos v2 Rehberi",
-                "description": "Algoritmayı anlama"
-              },
-              "pools": {
-                "name": "Madencilik Havuzları",
-                "description": "Popüler Ergo madencilik havuzları"
-              },
-              "calculator": {
-                "name": "Karlılık Hesaplayıcı",
-                "description": "Madencilik getirilerini tahmin edin"
-              }
-            }
-          },
-          "software": {
-            "category": "Madencilik Yazılımı",
-            "items": {
-              "official": {
-                "name": "Resmi Madenci",
-                "description": "Referans uygulama"
-              },
-              "community": {
-                "name": "Topluluk Madencileri",
-                "description": "Üçüncü taraf madencilik yazılımı"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "autolykos": "Autolykos v2 Hakkında Bilgi Edin",
-          "pools": "Madencilik Havuzlarını Bul",
-          "calculator": "Madencilik Karlılığını Hesapla",
-          "community": "Madencilik Topluluğuna Katıl"
-        },
-        "community": {
-          "discord": "Madencilik Discord Kanalları",
-          "pools": "Madencilik Havuzları Topluluğu",
-          "support": "Teknik Destek"
-        }
-      },
-      "nft": {
-        "name": "NFT Meraklısı",
-        "title": "DİJİTAL SANAT KOLEKSİYONERİ",
-        "description": "Benzersiz dijital öğeler, sanat ve koleksiyon parçaları konusunda heyecanlısınız! Ergo'nun NFT ekosistemi, düşük ücretler ve yüksek güvenlikle yenilikçi pazar yerleri ve oluşturma araçları sunuyor.",
-        "tools": {
-          "marketplaces": {
-            "category": "NFT Pazar Yerleri",
-            "items": {
-              "auction_house": {
-                "name": "Ergo Müzayede Evi",
-                "description": "Birinci sınıf NFT pazar yeri"
-              },
-              "skyharbor": {
-                "name": "SkyHarbor",
-                "description": "NFT ticaret platformu"
-              }
-            }
-          },
-          "creation": {
-            "category": "Oluşturma Araçları",
-            "items": {
-              "tokenjay": {
-                "name": "TokenJay",
-                "description": "NFT basım platformu"
-              },
-              "utils": {
-                "name": "Ergo Utils",
-                "description": "NFT oluşturma yardımcı programları"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "auction_house": "Ergo Müzayede Evini Keşfet",
-          "creation": "NFT Oluşturma Hakkında Bilgi Edin",
-          "collections": "NFT Koleksiyonlarına Göz At",
-          "community": "NFT Topluluğuna Katıl"
-        },
-        "community": {
-          "discord": "NFT Discord Kanalları",
-          "artists": "Sanatçı Topluluğu",
-          "collectors": "Koleksiyoner Grupları"
-        }
-      },
-      "privacy": {
-        "name": "Gizlilik Savunucusu",
-        "title": "FİNANSAL GİZLİLİK ŞAMPİYONU",
-        "description": "Finansal gizliliğe önem veriyor ve işlem geçmişinizi korumak istiyorsunuz! Ergo, güvensiz ve güvenli gizlilik geliştirmesi için Sigma protokolleri üzerine inşa edilmiş son teknoloji gizlilik araçları sunuyor.",
-        "tools": {
-          "privacy_tools": {
-            "category": "Gizlilik Araçları",
-            "items": {
-              "ergomixer": {
-                "name": "ErgoMixer",
-                "description": "Velayetsiz işlem karıştırıcı"
-              },
-              "stealth": {
-                "name": "Gizli Adresler",
-                "description": "Gelişmiş adres gizliliği"
-              }
-            }
-          },
-          "educational": {
-            "category": "Eğitim Kaynakları",
-            "items": {
-              "sigma": {
-                "name": "Sigma Protokolleri Rehberi",
-                "description": "Gizlilik teknolojisini anlama"
-              },
-              "best_practices": {
-                "name": "Gizlilik En İyi Uygulamaları",
-                "description": "Gizliliğinizi nasıl korursunuz"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "ergomixer": "ErgoMixer Hakkında Bilgi Edin",
-          "sigma": "Sigma Protokollerini Anlayın",
-          "best_practices": "Gizlilik En İyi Uygulamalarını Okuyun",
-          "discussions": "Gizlilik Tartışmalarına Katılın"
-        },
-        "community": {
-          "discord": "Gizlilik Discord Kanalları",
-          "ergomixer": "ErgoMixer Topluluğu",
-          "technical": "Teknik Tartışmalar"
-        }
-      },
-      "learner": {
-        "name": "Meraklı Öğrenci",
-        "title": "BİLGİ ARAYANLAR",
-        "description": "Ergo'ya yeni başlıyorsunuz ve önce temelleri anlamak istiyorsunuz! Mükemmel - temel bilgileri öğrenmek, ekosistemle nasıl etkileşim kuracağınız konusunda bilinçli kararlar almanıza yardımcı olacak.",
-        "tools": {
-          "educational": {
-            "category": "Eğitim Kaynakları",
-            "items": {
-              "faq": {
-                "name": "Yeni Başlayanlar için SSS",
-                "description": "Sık sorulan sorular yanıtlandı"
-              },
-              "introduction": {
-                "name": "Hızlı Tanıtım",
-                "description": "Ergo'ya genel bakış"
-              },
-              "handbook": {
-                "name": "Ergonaut El Kitabı",
-                "description": "Kapsamlı rehber"
-              }
-            }
-          },
-          "community": {
-            "category": "Topluluk Desteği",
-            "items": {
-              "newcomer": {
-                "name": "Yeni Üye Kanalları",
-                "description": "Yeni başlayanlar için tartışmalar"
-              },
-              "learning_groups": {
-                "name": "Öğrenme Grupları",
-                "description": "Çalışma grupları ve mentorluk"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "faq": "Yeni Başlayanlar için SSS'yi Oku",
-          "introduction": "Hızlı Tanıtıma Katıl",
-          "community": "Yeni Üye Topluluğuna Katıl",
-          "learning_hub": "Öğrenme Merkezini Keşfet"
-        },
-        "community": {
-          "discord": "Genel Discord",
-          "newcomer": "Yeni Üye Desteği",
-          "learning_groups": "Öğrenme Grupları"
-        }
-      }
-    },
-    "results": {
-      "your_path": "ERGO YOLUNUZ",
-      "next_steps": "SONRAKI ADIMLARINIZ",
-      "community": {
-        "title": "TOPLULUĞUNUZLA BAĞLANTI KURUN",
-        "description": "İlgi alanlarınızı paylaşan diğerleriyle buluşun ve Ergo yolculuğunuzda destek alın"
-      },
-      "explore_more": {
-        "title": "ERGO'NUN DİĞER YÖNLERİNİ KEŞFETMEK İSTER MİSİNİZ?",
-        "ecosystem": "Tüm Ekosistemi Keşfet",
-        "faq": "Tam SSS'yi Oku",
-        "community": "Ana Topluluğa Katıl"
-      },
-      "take_again": "Testi Tekrar Yap"
-    },
-    "quiz": {
-      "title": "Ergo'daki Yolunuzu Bulun",
-      "subtitle": "İlgi alanlarınıza göre kişiselleştirilmiş öneriler",
-      "description": "Ergo ekosistemine en iyi nasıl katkıda bulunabileceğinizi ve fayda sağlayabileceğinizi keşfedin",
-      "questions": [
-        {
-          "question": "Sizi öncelikle blockchain teknolojisine ve Ergo'ya çeken nedir?",
-          "options": [
-            {
-              "text": "Yatırım potansiyeli ve finansal fırsatlar",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
-            },
-            {
-              "text": "Uygulama geliştirme ve yeni teknolojilere katkıda bulunma",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Donanım aracılığıyla ağ güvenliğini destekleme ve ödüller kazanma",
-              "profiles": [
-                "miner"
-              ]
-            },
-            {
-              "text": "Benzersiz dijital öğeler ve sanat eserleri toplama, oluşturma veya ticaret yapma",
-              "profiles": [
-                "nft"
-              ]
-            },
-            {
-              "text": "Borçlanma, borç verme veya ticaret için yeni finansal araçlar kullanma",
-              "profiles": [
-                "defi"
-              ]
-            },
-            {
-              "text": "Finansal gizliliğimi ve anonimliğimi artırma",
-              "profiles": [
-                "privacy"
-              ]
-            },
-            {
-              "text": "Yeniyim ve önce temel bilgileri öğrenmek istiyorum!",
-              "profiles": [
-                "beginner"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "Teknik konulardaki rahatlık düzeyinizi nasıl tanımlarsınız?",
-          "options": [
-            {
-              "text": "Çok rahat; kod yazabilirim veya karmaşık sistemleri yönetebilirim",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Orta düzeyde rahat; yeni yazılımlar öğrenebilir ve kılavuzları takip edebilirim",
-              "profiles": [
-                "miner",
-                "defi"
-              ]
-            },
-            {
-              "text": "Çok teknik değilim; basit ve kullanıcı dostu uygulamaları tercih ederim",
-              "profiles": [
-                "beginner",
-                "investor"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "Ergo ile en çok ne yapmakla ilgileniyorsunuz?",
-          "options": [
-            {
-              "text": "Varlıklarımı büyütme ve finansal araçları keşfetme",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
-            },
-            {
-              "text": "Yeni araçlar, dApp'ler veya smart contract'lar oluşturma",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Ağı güvence altına alma ve ERG kazanma",
-              "profiles": [
-                "miner"
-              ]
-            },
-            {
-              "text": "Dijital sanat ve koleksiyon parçalarını keşfetme",
-              "profiles": [
-                "nft"
-              ]
-            },
-            {
-              "text": "Teknolojiyi ve ilkelerini derinlemesine anlama",
-              "profiles": [
-                "beginner"
-              ]
-            },
-            {
-              "text": "Finansal gizliliğimi koruma",
-              "profiles": [
-                "privacy"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "Yeni finansal araçlar söz konusu olduğunda risk toleransınız nedir?",
-          "options": [
-            {
-              "text": "Köklü, düşük riskli katılım yolları arıyorum",
-              "profiles": [
-                "investor"
-              ]
-            },
-            {
-              "text": "Riskleri anlayarak DeFi fırsatlarını keşfediyorum",
-              "profiles": [
-                "defi"
-              ]
-            },
-            {
-              "text": "Son teknoloji, deneysel finansal araçlarla ilgileniyorum",
-              "profiles": [
-                "developer",
-                "privacy"
-              ]
-            },
-            {
-              "text": "Finansal yönlerle pek ilgilenmiyorum",
-              "profiles": [
-                "beginner",
-                "miner",
-                "nft"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "Önem verdiğiniz projelere nasıl katkıda bulunmayı tercih edersiniz?",
-          "options": [
-            {
-              "text": "Kod yazma ve yazılım geliştirme",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Eğitim içeriği, sanat veya pazarlama materyalleri oluşturma",
-              "profiles": [
-                "nft",
-                "beginner"
-              ]
-            },
-            {
-              "text": "Toplulukta başkalarına yardım etme ve soruları yanıtlama",
-              "profiles": [
-                "beginner"
-              ]
-            },
-            {
-              "text": "Yönetişim tartışmalarına ve tekliflere katılma",
-              "profiles": [
-                "investor",
-                "privacy"
-              ]
-            },
-            {
-              "text": "Ağ altyapısını destekleme",
-              "profiles": [
-                "miner"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "comparison": {
-      "title": "Platform Karşılaştırması",
-      "subtitle": "Ergo'nun diğer blockchain'lerle karşılaştırması",
-      "description": "Ergo'nun benzersiz avantajlarını anlama",
-      "keyDifferentiators": [
-        {
-          "title": "Öngörülebilir ve Denetlenebilir Güvenlik",
-          "ergo": "Bilinen protokol düzeyinde reentrancy sınıfı yok; öngörülebilir yürütme maliyetleri",
-          "others": "Hesap modellerinde reentrancy kalıpları ve gas fiyatı açık artırması yaygın"
-        },
-        {
-          "title": "Yerel Gizlilik",
-          "ergo": "Eşik/çok imzalı işlemler ve gizlilik için Sigma protokolleri; halka benzeri yapılar mümkün",
-          "others": "Çoğunlukla harici eklentiler veya güvenilir hizmetler gerektirir"
-        },
-        {
-          "title": "Geliştirici Deneyimi",
-          "ergo": "eUTXO akıl yürütmesiyle bildirimsel ErgoScript",
-          "others": "Değiştirilebilir global durum; karmaşık reentrancy güvenli kalıplar"
-        },
-        {
-          "title": "Adil ve Merkeziyetsiz",
-          "ergo": "Adil PoW başlatma, ASIC dirençli (GPU dostu)",
-          "others": "ICO tahsisleri veya doğrulayıcı geçidi"
-        }
-      ]
-    },
-    "community": {
-      "title": "Topluluğa Katılın",
-      "subtitle": "Dünya genelindeki Ergo meraklılarıyla bağlantı kurun",
-      "description": "Büyüyen Ergo ekosisteminin bir parçası olun",
-      "contributions": [
-        {
-          "title": "Geliştirme",
-          "description": "dApp'ler, araçlar ve altyapı oluşturun",
-          "tasks": "Smart Contract'lar, Frontend Uygulamaları, Araçlar ve Kütüphaneler"
-        },
-        {
-          "title": "İçerik Oluşturma",
-          "description": "Makaleler, videolar, öğreticiler, dokümantasyon",
-          "tasks": "Teknik Yazarlık, Video İçeriği, Öğreticiler"
-        },
-        {
-          "title": "Topluluk Desteği",
-          "description": "Yeni üyelere yardım edin ve soruları yanıtlayın",
-          "tasks": "Kullanıcı Desteği, Oryantasyon, Mentorluk"
-        },
-        {
-          "title": "Yönetişim",
-          "description": "Protokol kararlarına katılın",
-          "tasks": "EIP İncelemeleri, Oylama, Teklifler"
-        },
-        {
-          "title": "Altyapı",
-          "description": "Node çalıştırma, madencilik, ağ desteği",
-          "tasks": "Node İşletimi, Madencilik, Ağ Güvenliği"
-        },
-        {
-          "title": "Araştırma",
-          "description": "Protokol araştırması ve iyileştirmeleri",
-          "tasks": "Akademik Makaleler, Protokol Analizi, İnovasyon"
-        }
-      ]
-    }
-  },
-  "introduction": {
-    "hero": {
-      "title": "Ergo — eUTXO ve Sigma Protokolleri ile PoW smart‑contract platformu",
-      "subtitle": "Öngörülebilir, denetlenebilir smart contract'lar ve yerel gizlilikle birlikte gelen yeni nesil, ASIC dirençli Proof‑of‑Work platformu."
-    },
-    "breadcrumb": {
-      "home": "Ana Sayfa",
-      "introduction": "Giriş"
-    },
-    "schema": {
-      "tech_article": {
-        "headline": "Ergo — PoW smart‑contract platformu (eUTXO ve Sigma Protokolleri)",
-        "description": "Ergo'ya giriş: ASIC dirençli PoW, eUTXO smart contract'ları, Sigma (ZK) protokolleri, storage rent, NIPoPoW'lar."
-      }
-    },
-    "what_is_ergo": {
-      "title": "Ergo nedir?",
-      "description_1": "Ergo, güvenli ve güçlü merkeziyetsiz uygulamalar (dApp'ler) ve finansal contract'lar geliştirmek için tasarlanmıştır. On yıllık blockchain teorisi ve geliştirmesi üzerine inşa edilmiş olup köklü ilkeleri yeni araştırmalarla birleştirmektedir.",
-      "description_2": "Misyonu, aracısız ekonomik özgürlükle insanları güçlendiren merkeziyetsiz ve erişilebilir finansal sistemler için araçlar sağlamaktır. Şunlar hakkında bilgi edinin:",
-      "and": "ve",
-      "links": {
-        "eutxo_model": "eUTXO smart‑contract modeli",
-        "autolykos": "Autolykos (ASIC‑dirençli PoW)",
-        "storage_rent": "Depolama Kirası",
-        "sigma_privacy": "Sigma destekli gizlilik"
-      }
-    },
-    "why_ergo": {
-      "title": "Neden Ergo?",
-      "items": {
-        "eutxo_contracts": "Öngörülebilir yürütmeli eUTXO smart contract'ları",
-        "sigma_protocols": "Eşik/çok imzalı işlemler ve gizlilik için Sigma (ZK) protokolleri",
-        "autolykos_pow": "Autolykos — ASIC‑dirençli, GPU dostu PoW",
-        "storage_rent_nipopows": "Storage Rent ve NIPoPoW'lar (özlü kanıtlar)"
-      }
-    },
-    "key_innovation": {
-      "title": "Temel Yenilik",
-      "description": "Ergo, Bitcoin'in UTXO modelinin güvenliğini Ethereum'un smart contract'larının ifade gücüyle birleştirerek karmaşık finansal uygulamalar için benzersiz bir platform oluşturmaktadır."
-    },
-    "references": {
-      "label": "Kaynaklar",
-      "autolykos_v2": "Autolykos v2",
-      "ergo_github": "ergo (GitHub)"
-    },
-    "features": {
-      "privacy_first": {
-        "title": "Önce Gizlilik",
-        "description": "Protokol düzeyinde yerleşik gizlilik"
-      },
-      "storage_rent": {
-        "title": "Depolama Kirası",
-        "description": "Uzun vadeli sürdürülebilirlik için ekonomik model"
-      },
-      "light_clients": {
-        "title": "Light Client'lar",
-        "description": "Özlü kanıtlar (NIPoPoW'lar), neredeyse tam node güvenceleri"
-      },
-      "fair_launch": {
-        "title": "Adil Başlatma",
-        "description": "Ön madencilik yok, ICO yok, topluluk odaklı"
-      }
-    },
-    "principles": {
-      "decentralized_first": {
-        "title": "Önce Merkeziyetsizlik",
-        "description": "Ön madencilik veya ICO olmadan adil şekilde başlatıldı. Maksimum merkeziyetsizlik için topluluk odaklı."
-      },
-      "secure_reliable": {
-        "title": "Güvenli ve Güvenilir",
-        "description": "Proof-of-Work konsensüsü (Autolykos) ve yenilikçi eUTXO modeli üzerine inşa edilmiştir."
-      },
-      "powerful_contracts": {
-        "title": "Güçlü Contract'lar",
-        "description": "ErgoScript, hesap tabanlı modellerde güvenli şekilde uygulanması zor olan güvenli finansal uygulamaları mümkün kılar."
-      },
-      "long_term_focus": {
-        "title": "Uzun Vadeli Odak",
-        "description": "Spekülatif değil, gerçek dünya kullanımına odaklanarak dayanıklılık için tasarlandı."
-      }
-    },
-    "core_principles": {
-      "title": "Temel",
-      "principles": "İlkeler",
-      "subtitle": "Uzun vadeli sürdürülebilirliği ve gerçek dünya kullanımını sağlayan temel değerler üzerine inşa edilmiştir"
-    },
-    "technologies": {
-      "proof_of_work": {
-        "title": "İş Kanıtı (PoW)",
-        "subtitle": "Maksimum güvenlik",
-        "description": "Autolykos algoritması ASIC dirençlidir; adil dağılım ve güçlü güvenliği garanti eder."
-      },
-      "extended_utxo": {
-        "title": "Genişletilmiş UTXO",
-        "subtitle": "Akıllı para",
-        "description": "Daha iyi ölçeklenebilirlik ve öngörülebilir ücretlerle karmaşık smart contract'lara olanak tanır."
-      },
-      "sigma_protocols": {
-        "title": "Sigma Protokolleri",
-        "subtitle": "Gelişmiş kriptografi",
-        "description": "Gizlilik ve gelişmiş kripto ilkellerini (eşik/çok imzalı, halka benzeri yapılar) mümkün kılar."
-      }
-    },
-    "key_technologies": {
-      "title": "Temel",
-      "technologies": "Teknolojiler",
-      "subtitle": "Gelişmiş kriptografi ve yenilikçi konsensüs mekanizmaları Ergo platformuna güç veriyor"
-    },
-    "learn_more": "Daha Fazla Bilgi",
-    "code_example": {
-      "title": "ErgoScript Örneği: Zamana Kilitli Contract",
-      "comment_after": "Son tarihten sonra yalnızca alıcı harcayabilir",
-      "comment_before": "Son tarihten önce yalnızca gönderici harcayabilir"
-    },
-    "what_makes_different": {
-      "what_makes": "ERGO'YU",
-      "ergo_different": "FARKLI KILAN NEDİR",
-      "subtitle": "Ergo, güvenli, ölçeklenebilir ve sürdürülebilir bir platform oluşturmak için kanıtlanmış kriptografik teknikleri yenilikçi blockchain tasarımıyla birleştirir"
-    },
-    "pillars": {
-      "fair_launch_pow": {
-        "title": "ADİL BAŞLATMA VE PROOF-OF-WORK",
-        "description": "ICO veya ön madencilik olmadan başlatıldı; Autolykos v2 tarafından güvence altına alındı – bu ASIC dirençli ve enerji verimli Proof-of-Work algoritması, ilk günden itibaren adil dağılım ve güçlü güvenlik sağlar."
-      },
-      "eutxo_ergoscript": {
-        "title": "GELİŞMİŞ DeFi İÇİN eUTXO VE ERGOSCRIPT",
-        "description": "Genişletilmiş UTXO modeli, güçlü dilimiz ErgoScript ile birleşerek son derece güvenli, öngörülebilir ve ifade açısından zengin finansal uygulamaları mümkün kılarak DeFi'nin sınırlarını zorlar."
-      },
-      "storage_rent_sustainability": {
-        "title": "UZUN VADELİ SÜRDÜRÜLEBİLİRLİK İÇİN STORAGE RENT",
-        "description": "Kullanılmayan verilerden ('toz') ücretleri madencilere geri dönüştürerek ağ sağlığını ve öngörülebilir işletme maliyetlerini sağlayan yeni bir mekanizma; şişkinliği önler ve zinciri verimli tutar."
-      },
-      "research_driven": {
-        "title": "ARAŞTIRMA ODAKLI İNOVASYON",
-        "description": "Hakem denetimli akademik araştırma ve temel ilkeler üzerine inşa edilmiş olan Ergo, gerçek dünya uzun ömürlülüğü için tasarlanmış sağlam, çığır açan çözümleri teşvik eder."
-      },
-      "optional_privacy": {
-        "title": "SAĞLAM İSTEĞE BAĞLI GİZLİLİK (Σ-PROTOKOLLERI)",
-        "description": "Ergo, Sigma protokolleri tarafından desteklenen esnek gizlilik özellikleri sunarak işlemlerde güvenli çok imzalı, halka imzalı ve sıfır bilgi kanıtlarını özelleştirilmiş gizlilik seçenekleri için mümkün kılar."
-      },
-      "community_led": {
-        "title": "TOPLULUK LİDERLİĞİNDE GELİŞTİRME",
-        "description": "Geliştirmenin dünya genelindeki tutkulu topluluk üyeleri ve geliştiriciler tarafından yürütüldüğü, protokolün merkezi kontrolden uzak kalmasını sağlayan gerçek anlamda merkeziyetsiz, açık kaynak bir proje."
-      }
-    },
-    "faq": {
-      "title": "SSS",
-      "eutxo_model": {
-        "question": "eUTXO modeli nedir?",
-        "answer": "eUTXO, Bitcoin'in UTXO'sunun öngörülebilir yürütme maliyetleriyle ifade edici, paralel çalıştırılabilir smart contract'ları mümkün kılan bir uzantısıdır."
-      },
-      "sigma_protocols": {
-        "question": "Ergo'daki Sigma protokolleri nedir?",
-        "answer": "Sigma protokolleri, güvenilir kurulum gerektirmeden eşik/çok imzalı işlemleri ve gizliliği mümkün kılan yerel kriptografik kanıtlardır."
-      },
-      "proof_of_work": {
-        "question": "Ergo için neden Proof‑of‑Work?",
-        "answer": "PoW (Autolykos) madenciliği erişilebilir tutar (ASIC‑dirençli), merkeziyetsizliği destekler ve güçlü bir güvenlik siciline sahiptir."
-      }
-    },
-    "cta": {
-      "title": "Hazır mısınız?",
-      "dive_in": "Dalın",
-      "description": "Ergo ekosistemine yolculuğunuz birkaç tıklama uzağında. Güvenli bir cüzdan edinin ve finansın geleceğini keşfetmeye başlayın.",
-      "buttons": {
-        "get_wallet": "Ergo Cüzdanı Edinin",
-        "explore_ecosystem": "Ekosistemi Keşfet",
-        "documentation": "Dokümantasyon"
-      }
-    },
-    "last_updated": "Son güncelleme"
   }
 }

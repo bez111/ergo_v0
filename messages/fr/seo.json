@@ -1,52 +1,23 @@
 {
   "seo": {
     "defaultTitle": "Ergo — Public Proof Surface pour le travail autonome",
-    "defaultDescription": "Ergo est une couche de clearing PoW/eUTXO et une surface publique de preuve pour le travail autonome : règles d’acceptation programmables, receipt bundles, wallet policy, DeFi et règlement soumis à audit.",
+    "defaultDescription": "Ergo est une blockchain PoW/eUTXO pour la DeFi, la confidentialité et la monnaie saine, ainsi qu’une couche publique de compensation où le travail autonome est payé, prouvé et réglé.",
     "keywords": "règlement du travail autonome, public proof surface, reçus vérifiables, wallet policy, agent economy, agentic blockchain, blockchain pour agents IA, ergo blockchain, cryptomonnaie, DeFi, contrats intelligents, Ergo, eUTXO, preuve de travail",
     "home": {
       "meta": {
         "title": "Ergo — Où le travail autonome est payé, prouvé et réglé",
-        "description": "Une couche de clearing PoW/eUTXO et une surface publique de preuve pour le travail autonome : devis, acceptation programmable, receipt bundles, wallet policy et règlement soumis à audit.",
+        "description": "Blockchain PoW/eUTXO pour la DeFi, la confidentialité et la monnaie saine, et désormais un espace public où le travail autonome est payé, prouvé et réglé.",
         "keywords": "agentic blockchain, blockchain pour agents IA, blockchain paiements IA autonomes, paiements agents IA, ergo blockchain, finance décentralisée, blockchain résistante au MEV, modèle eUTXO, monnaie résistante à la censure, minage résistant aux ASIC, cryptomonnaie à lancement équitable, monnaie programmable, souveraineté financière, blockchain cypherpunk, DeFi, confidentialité, monnaie saine, ergo agent economy",
         "og": {
           "title": "Ergo — Public Proof Surface pour le travail autonome",
-          "description": "PoW + eUTXO + ErgoScript pour le crédit programmable, les reçus vérifiables, la wallet policy et le règlement d’agents soumis à audit.",
+          "description": "Blockchain PoW/eUTXO pour la DeFi, la confidentialité et la monnaie saine, avec des reçus publics pour le travail autonome, une politique de portefeuille et un règlement soumis à audit.",
           "siteName": "Ergo Blockchain",
           "imageAlt": "Ergo — Public Proof Surface pour le travail autonome"
         },
         "twitter": {
           "title": "Ergo — Public Proof Surface pour le travail autonome",
-          "description": "PoW + eUTXO pour le règlement du travail autonome : crédit programmable, receipt bundles, wallet policy et claims mainnet soumis à audit."
-        },
-        "heroImageAlt": "Ergo Platform — Public Proof Surface pour le travail autonome"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "Qu'est-ce qu'Ergo ?",
-            "answer": "Ergo est une blockchain Proof-of-Work open-source et sécurisée pour une monnaie programmable et résistante à la censure. Elle utilise le modèle eUTXO combinant la sécurité de Bitcoin avec des capacités de contrats intelligents, une confidentialité optionnelle et des frais bas prévisibles (~0,01 $)."
-          },
-          {
-            "question": "Comment acheter des ERG ?",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet, then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Ergo est-il un bon investissement ?",
-            "answer": "Ergo dispose d'une offre fixe de 97,7 M d'ERG sans pré-minage et avec un lancement équitable. C'est une blockchain Proof-of-Work dotée d'une technologie unique (eUTXO, Sigma Protocols). Comme pour toute cryptomonnaie, faites vos propres recherches et n'investissez que ce que vous pouvez vous permettre de perdre."
-          },
-          {
-            "question": "Pourquoi Ergo convient-il au règlement du travail autonome ?",
-            "answer": "Le modèle eUTXO d’Ergo donne des coûts déterministes, ErgoScript peut encoder des règles d’acceptation, Babel Fees réduit le besoin de précharger le token natif, et les workflows de reçus relient paiement, vérification et règlement. Le stack agent-economy actuel reste testnet-first jusqu’à l’ouverture des audit gates."
-          },
-          {
-            "question": "Comment démarrer avec Ergo ?",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "Quels portefeuilles prennent en charge Ergo ?",
-            "answer": "Les portefeuilles Ergo populaires incluent Nautilus (extension de navigateur), SAFEW (portefeuille web complet), Ergo Mobile Wallet (iOS/Android), Terminus (mobile) et Satergo (bureau). La prise en charge des portefeuilles matériels est disponible via l'intégration Ledger."
-          }
-        ]
+          "description": "PoW/eUTXO pour la DeFi, la confidentialité, la monnaie saine et la compensation du travail autonome : reçus, politique de portefeuille et mainnet seulement après audit."
+        }
       }
     }
   },
@@ -66,15 +37,25 @@
     "faq": "FAQ",
     "playbooks": "Playbooks",
     "patterns": "Modèles Dev",
-    "github": "GitHub",
     "grants": "Subventions",
     "blog": "Blog",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "TOUS DROITS RÉSERVÉS.",
-    "copyright": "© {{year}} ERGO PLATFORM. TOUS DROITS RÉSERVÉS.",
     "openSource": "ERGO EST UN PROJET OPEN-SOURCE.",
-    "contributeOnGithub": "CONTRIBUER SUR GITHUB"
+    "contributeOnGithub": "CONTRIBUER SUR GITHUB",
+    "tagline": "Une monnaie sans maîtres. Un règlement programmable pour les agents autonomes : résistant à la censure, déterministe, fondé sur eUTXO.",
+    "socials": "Ergo sur les réseaux sociaux",
+    "label": "Pied de page du site",
+    "build": "Développer",
+    "agents": "Agents",
+    "firstReceipt": "Premier reçu",
+    "publishService": "Publier un service",
+    "reputation": "Réputation",
+    "acceptJob": "Accepter une tâche",
+    "quoteJob": "Chiffrer une tâche",
+    "demos": "Démos",
+    "legal": "Mentions légales",
+    "terms": "Conditions",
+    "risk": "Risques",
+    "security": "Sécurité",
+    "officialDomains": "Domaines officiels"
   }
 }

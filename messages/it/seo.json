@@ -1,52 +1,23 @@
 {
   "seo": {
     "defaultTitle": "Ergo — Public Proof Surface per il lavoro autonomo",
-    "defaultDescription": "Ergo è un layer di clearing PoW/eUTXO e una public proof surface per il lavoro autonomo: accettazione programmabile, receipt bundle, wallet policy, DeFi e settlement audit-gated.",
+    "defaultDescription": "Ergo è una blockchain PoW/eUTXO per DeFi, privacy e moneta solida, e un livello pubblico di compensazione dove il lavoro autonomo viene pagato, dimostrato e regolato.",
     "keywords": "settlement del lavoro autonomo, public proof surface, ricevute verificabili, wallet policy, agent economy, agentic blockchain, blockchain per agenti IA, ergo blockchain, criptovaluta, DeFi, smart contract, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
         "title": "Ergo — Dove il lavoro autonomo viene pagato, provato e regolato",
-        "description": "Un layer di clearing PoW/eUTXO e una public proof surface per il lavoro autonomo: preventivi, accettazione programmabile, receipt bundle, wallet policy e settlement audit-gated.",
+        "description": "Blockchain PoW/eUTXO per DeFi, privacy e moneta solida, e ora anche uno spazio pubblico dove il lavoro autonomo viene pagato, dimostrato e regolato.",
         "keywords": "agentic blockchain, blockchain per agenti IA, blockchain pagamenti IA autonomi, pagamenti agenti IA, ergo blockchain, finanza decentralizzata, blockchain resistente al MEV, modello eUTXO, denaro resistente alla censura, mining resistente agli ASIC, criptovaluta a lancio equo, denaro programmabile, sovranità finanziaria, blockchain cypherpunk, DeFi, privacy, denaro sano, ergo agent economy",
         "og": {
           "title": "Ergo — Public Proof Surface per il lavoro autonomo",
-          "description": "PoW + eUTXO + ErgoScript per credito programmabile, ricevute verificabili, wallet policy e settlement degli agenti audit-gated.",
+          "description": "Blockchain PoW/eUTXO per DeFi, privacy e moneta solida, con ricevute pubbliche per il lavoro autonomo, politica del portafoglio e regolamento subordinato ad audit.",
           "siteName": "Ergo Blockchain",
           "imageAlt": "Ergo — Public Proof Surface per il lavoro autonomo"
         },
         "twitter": {
           "title": "Ergo — Public Proof Surface per il lavoro autonomo",
-          "description": "PoW + eUTXO per il settlement del lavoro autonomo: credito programmabile, receipt bundle, wallet policy e claim mainnet audit-gated."
-        },
-        "heroImageAlt": "Ergo Platform — Public Proof Surface per il lavoro autonomo"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "Cos'è Ergo?",
-            "answer": "Ergo è una blockchain Proof-of-Work open-source e sicura per denaro programmabile e resistente alla censura. Utilizza il modello eUTXO che combina la sicurezza di Bitcoin con capacità di smart contract, privacy opzionale e commissioni basse prevedibili (~0,01 $)."
-          },
-          {
-            "question": "Come comprare ERG?",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet, then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Ergo è un buon investimento?",
-            "answer": "Ergo ha un'offerta fissa di 97,7 M di ERG senza pre-mine e con un lancio equo. È una blockchain Proof-of-Work con tecnologia unica (eUTXO, Sigma Protocols). Come per qualsiasi criptovaluta, fai le tue ricerche e investi solo ciò che puoi permetterti di perdere."
-          },
-          {
-            "question": "Perché Ergo è adatto al settlement del lavoro autonomo?",
-            "answer": "Il modello eUTXO di Ergo offre costi deterministici, ErgoScript può codificare regole di accettazione, Babel Fees riduce la necessità di pre-caricare il token nativo e i workflow con ricevute collegano pagamento, verifica e settlement. L'attuale stack agent-economy rimane testnet-first finché gli audit gate non vengono aperti."
-          },
-          {
-            "question": "Come iniziare con Ergo?",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "Quali wallet supportano Ergo?",
-            "answer": "I wallet Ergo più diffusi sono Nautilus (estensione browser), SAFEW (web wallet completo), Ergo Mobile Wallet (iOS/Android), Terminus (mobile) e Satergo (desktop). Il supporto per hardware wallet è disponibile tramite integrazione Ledger."
-          }
-        ]
+          "description": "PoW/eUTXO per DeFi, privacy, moneta solida e compensazione del lavoro autonomo: ricevute, politica del portafoglio e mainnet solo dopo l’audit."
+        }
       }
     }
   },
@@ -66,15 +37,25 @@
     "faq": "FAQ",
     "playbooks": "Playbooks",
     "patterns": "Pattern Dev",
-    "github": "GitHub",
     "grants": "Sovvenzioni",
     "blog": "Blog",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "TUTTI I DIRITTI RISERVATI.",
-    "copyright": "© {{year}} ERGO PLATFORM. TUTTI I DIRITTI RISERVATI.",
     "openSource": "ERGO È UN PROGETTO OPEN-SOURCE.",
-    "contributeOnGithub": "CONTRIBUISCI SU GITHUB"
+    "contributeOnGithub": "CONTRIBUISCI SU GITHUB",
+    "tagline": "Denaro senza padroni. Regolamento programmabile per agenti autonomi: resistente alla censura, deterministico, basato su eUTXO.",
+    "socials": "Ergo sui social network",
+    "label": "Piè di pagina del sito",
+    "build": "Sviluppo",
+    "agents": "Agenti",
+    "firstReceipt": "Prima ricevuta",
+    "publishService": "Pubblica un servizio",
+    "reputation": "Reputazione",
+    "acceptJob": "Accetta un incarico",
+    "quoteJob": "Fai un preventivo",
+    "demos": "Demo",
+    "legal": "Note legali",
+    "terms": "Termini",
+    "risk": "Rischi",
+    "security": "Sicurezza",
+    "officialDomains": "Domini ufficiali"
   }
 }

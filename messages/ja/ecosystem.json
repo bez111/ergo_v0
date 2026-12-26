@@ -4,9 +4,7 @@
     "subtitle": "Ergo エコシステムを探索する",
     "description": "成長し続ける Ergo エコシステムを探索する",
     "sections": {
-      "dapps": "分散型アプリケーション",
-      "tools": "開発者ツール",
-      "services": "サービスとインフラ"
+      "tools": "開発者ツール"
     },
     "grants": {
       "hero": {
@@ -14,9 +12,7 @@
         "description": "Ergo 上で分散型金融の未来を構築する開発者、研究者、イノベーターへの資金提供"
       },
       "subscribe": {
-        "placeholder": "更新情報のメールアドレスを入力",
-        "button": "通知を受け取る",
-        "success": "ありがとうございます！グラントプログラムが開始されたらお知らせします。"
+        "button": "通知を受け取る"
       },
       "features": {
         "title": "期待できること",
@@ -25,23 +21,19 @@
         "items": [
           {
             "title": "開発者サポート",
-            "description": "革新的な dApp、ツール、インフラプロジェクトへの資金提供",
-            "icon": "Zap"
+            "description": "革新的な dApp、ツール、インフラプロジェクトへの資金提供"
           },
           {
             "title": "研究資金",
-            "description": "学術研究とプロトコル改善へのサポート",
-            "icon": "Target"
+            "description": "学術研究とプロトコル改善へのサポート"
           },
           {
             "title": "コミュニティプロジェクト",
-            "description": "コミュニティ主導の取り組みと教育コンテンツへのグラント",
-            "icon": "Users"
+            "description": "コミュニティ主導の取り組みと教育コンテンツへのグラント"
           },
           {
             "title": "イノベーショングラント",
-            "description": "画期的なアイデアと実験的プロジェクトへの特別資金",
-            "icon": "Lightbulb"
+            "description": "画期的なアイデアと実験的プロジェクトへの特別資金"
           }
         ]
       },
@@ -57,113 +49,37 @@
     "grantsPage": {
       "seo": {
         "title": "Ergo グラントプログラム | ブロックチェーンプロジェクトへの資金提供",
-        "description": "Ergo プロジェクトへの資金を獲得。開発者、研究者、コミュニティビルダー向けのグラント。Ergo ブロックチェーン上でツール、インフラ、アプリケーションを構築。",
-        "keywords": "ergo グラント, ブロックチェーン資金, 開発者グラント, 暗号通貨グラント, プロジェクト資金, オープンソースグラント",
-        "ogTitle": "Ergo グラント - ブロックチェーンイノベーションへの資金提供",
-        "ogDescription": "Ergo 上での構築グラントに申請。開発者、研究者、コミュニティの取り組みをサポート。",
-        "ogAlt": "Ergo グラントプログラム",
-        "twitterTitle": "Ergo グラントプログラム | 資金を獲得",
-        "twitterDescription": "Ergo 上で構築する開発者への資金提供。グラントに申請して最新情報を入手。"
+        "description": "Ergo プロジェクトへの資金を獲得。開発者、研究者、コミュニティビルダー向けのグラント。Ergo ブロックチェーン上でツール、インフラ、アプリケーションを構築。"
       },
       "schema": {
         "financialService": {
-          "name": "Ergo グラントプログラム",
-          "description": "Ergo ブロックチェーン上で構築するプロジェクトへの資金提供プログラム",
-          "audienceType": "開発者、研究者、コミュニティビルダー"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo グラントに申請できるのは誰ですか？",
-              "answer": "Ergo エコシステムに貢献するプロジェクトに取り組む開発者、研究者、コミュニティビルダー、および組織がグラントに申請できます。"
-            },
-            {
-              "question": "どのような種類のプロジェクトが資金提供されますか？",
-              "answer": "Ergo 技術を推進する DeFi プロトコル、開発者ツール、インフラ、教育コンテンツ、コミュニティの取り組み、研究プロジェクト。"
-            },
-            {
-              "question": "利用可能な資金はいくらですか？",
-              "answer": "グラント額はプロジェクトの規模と影響力によって異なり、小規模なコミュニティグラントからコアインフラプロジェクトへの大規模な資金まで幅があります。"
-            }
-          ]
+          "description": "Ergo ブロックチェーン上で構築するプロジェクトへの資金提供プログラム"
         }
       }
     },
     "mapPage": {
       "seo": {
         "title": "Ergo エコシステムマップ | インタラクティブ DeFi & dApp ディレクトリ",
-        "description": "Ergo エコシステム全体を視覚的に探索。DeFi プロトコル、NFT プラットフォーム、ウォレット、インフラ、開発者ツールのインタラクティブマップ。",
-        "keywords": "ergo エコシステム, defi マップ, dapp ディレクトリ, ブロックチェーンエコシステム, ergo プロジェクト, インタラクティブマップ, 暗号通貨エコシステム",
-        "ogTitle": "インタラクティブ Ergo エコシステムマップ | 50+ プロジェクト",
-        "ogDescription": "Ergo プロジェクトの視覚的探索：DeFi、NFT、ウォレット、インフラ。",
-        "ogAlt": "Ergo エコシステムインタラクティブマップ",
-        "twitterTitle": "Ergo エコシステムマップ | ビジュアルプロジェクトエクスプローラー",
-        "twitterDescription": "Ergo プロジェクトのインタラクティブな視覚化。DeFi、NFT、インフラを探索。"
+        "description": "Ergo エコシステム全体を視覚的に探索。DeFi プロトコル、NFT プラットフォーム、ウォレット、インフラ、開発者ツールのインタラクティブマップ。"
       },
       "schema": {
         "webApp": {
-          "name": "Ergo エコシステムインタラクティブマップ",
           "description": "Ergo ブロックチェーンプロジェクトとアプリケーションのビジュアルエクスプローラー"
         },
         "dataset": {
-          "name": "Ergo エコシステムプロジェクトデータセット",
           "description": "Ergo ブロックチェーン上で構築するプロジェクトの完全なデータセット"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo エコシステムマップとは何ですか？",
-              "answer": "Ergo ブロックチェーン上に構築されたすべてのアクティブなプロジェクト、プロトコル、アプリケーションをカテゴリ別に表示するインタラクティブな視覚化ツールです。"
-            },
-            {
-              "question": "Ergo エコシステムにはいくつのプロジェクトがありますか？",
-              "answer": "Ergo エコシステムには、DeFi、NFT、ウォレット、インフラ、開発者ツール、コミュニティの取り組みにわたる 50 以上のアクティブなプロジェクトがあります。"
-            },
-            {
-              "question": "マップに自分のプロジェクトを追加するにはどうすればよいですか？",
-              "answer": "エコシステム申請フォームからプロジェクトを提出するか、Ergo Foundation に連絡してエコシステムマップに掲載してもらいましょう。"
-            },
-            {
-              "question": "エコシステムマップは定期的に更新されますか？",
-              "answer": "はい。エコシステムマップは定期的に更新され、新しいプロジェクトを追加し、非アクティブなプロジェクトを削除します。"
-            }
-          ]
         }
       }
     },
     "ecosystemPage": {
       "schema": {
-        "breadcrumbs": {
-          "ecosystem": "エコシステム"
-        },
         "collection": {
-          "name": "Ergo エコシステム",
           "description": "Ergo ブロックチェーン上に構築された dApp、ウォレット、ツールの完全なディレクトリ"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo エコシステムとは何ですか？",
-              "answer": "Ergo エコシステムは、Ergo ブロックチェーン上に構築された DeFi プロトコル、NFT マーケットプレイス、開発者ツール、ウォレット、コミュニティプロジェクトで構成されています。"
-            },
-            {
-              "question": "Ergo にはどのような DeFi プロジェクトがありますか？",
-              "answer": "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Always verify each project current operational status before using real funds."
-            },
-            {
-              "question": "Ergo をサポートするウォレットはどれですか？",
-              "answer": "人気のある Ergo ウォレットには、Nautilus、Satergo、SAFEW、Ergo Mobile Wallet があります。"
-            },
-            {
-              "question": "Ergo に NFT マーケットプレイスはありますか？",
-              "answer": "はい。Ergo には、低手数料で NFT をミントしたり取引したりできる SkyHarbor のような NFT マーケットプレイスがあります。"
-            }
-          ]
         }
       }
     },
     "seo": {
-      "title": "エコシステム - Ergo ブロックチェーンプロジェクト | Ergo プラットフォーム",
+      "title": "エコシステム - Ergo ブロックチェーンプロジェクト",
       "description": "活気ある Ergo エコシステムを探索：DeFi プロトコル、NFT マーケットプレイス、ツール、アプリケーション。",
       "keywords": "Ergo エコシステム, DeFi, NFT, dApp, ブロックチェーンプロジェクト",
       "ogTitle": "Ergo エコシステム - ブロックチェーンプロジェクトとアプリケーション",
@@ -195,15 +111,6 @@
         "description": "ソーシャルプラットフォームとコミュニティ"
       }
     },
-    "stats": {
-      "projects": "アクティブプロジェクト",
-      "activeProjects": "アクティブプロジェクト",
-      "categories": "カテゴリ",
-      "status": "稼働中プロジェクト",
-      "developers": "開発者",
-      "tvl": "総ロック価値",
-      "users": "アクティブユーザー"
-    },
     "filters": {
       "all": "すべて",
       "defi": "DeFi",
@@ -221,74 +128,20 @@
       "resultsCount": "{count} 件のプロジェクト"
     },
     "featuredProjects": {
-      "title": "注目プロジェクト",
-      "badge": "注目"
+      "title": "注目プロジェクト"
     },
     "featured": {
-      "title": "注目プロジェクト",
-      "viewAll": "すべてのプロジェクトを見る"
+      "title": "注目プロジェクト"
     },
     "cta": {
       "title": "Ergo 上で構築する",
-      "description": "エコシステムに参加してブロックチェーンの未来を構築する",
-      "startBuilding": "構築を開始",
-      "viewGrants": "グラントを見る"
-    },
-    "mining": {
-      "no_pools_match_your_criteria": "条件に合うプールがありません",
-      "new_to_mining": "マイニング初心者ですか？",
-      "best_for": "最適な対象",
-      "ready_to_start_mining": "マイニングを始める準備はできましたか？",
-      "pplns_minpayout": "PPLNS\",\n      minPayout:",
-      "auto_exchange_mobile_app_api_access_ssl_tls": "Auto-exchange\", \"Mobile app\", \"API access\", \"SSL/TLS",
-      "auto_exchange_mobile_app": "Auto-exchange\", \"Mobile App",
-      "telegram_bot_email_alerts_ddos_protection": "Telegram bot\", \"Email alerts\", \"DDoS protection",
-      "telegram_bot_email_alerts": "Telegram Bot\", \"Email Alerts\",",
-      "eu_us_asia_ru": "EU\", \"US\", \"Asia\", \"RU",
-      "prop_minpayout": "PROP\",\n      minPayout:",
-      "ssl_support_worker_stats_profit": "SSL support\", \"Worker stats\", \"Profit calculator\", \"Discord bot",
-      "low_fee_discord_bot_profit_calc": "Low Fee\", \"Discord Bot\", \"Profit Calc",
-      "solo_mining_telegram_bot_mev_rewards_low_latency": "Solo mining\", \"Telegram bot\", \"MEV rewards\", \"Low latency",
-      "solo_mining_mev_rewards_low_fee": "Solo Mining\", \"MEV Rewards\", \"Low Fee",
-      "pps_minpayout": "PPS+\",\n      minPayout:",
-      "mobile_app_multi_coin_instant": "Mobile app\", \"Multi-coin\", \"Instant payments\", \"Chinese support",
-      "multi_coin_instant_pay_mobile_app": "Multi-coin\", \"Instant Pay\", \"Mobile App",
-      "mining_os_instant_payouts_profit": "Mining OS\", \"Instant payouts\", \"Profit switching\", \"Dashboard",
-      "mining_os_profit_switch_dashboard": "Mining OS\", \"Profit Switch\", \"Dashboard",
-      "api_access_multi_lang_mobile_app": "API Access\", \"Multi-lang\", \"Mobile App",
-      "eu_us_asia_au": "EU\", \"US\", \"Asia\", \"AU",
-      "best_for_mixed_rigs_download": "Best for mixed rigs\",\n      download: \"https://github.com/NebuTech/NBMiner/releases",
-      "best_for_nvidia_cards_download": "Best for NVIDIA cards\",\n      download: \"https://github.com/trexminer/T-Rex/releases",
-      "best_for_amd_cards_download": "Best for AMD cards\",\n      download: \"https://github.com/todxx/teamredminer/releases",
-      "advanced_users_download_https_github": "Advanced users\",\n      download: \"https://github.com/Lolliedieb/lolMiner-releases/releases",
-      "mining_pools_directory": "マイニングプールディレクトリ",
-      "smaller_pools_for_better_decentralization": "より良い分散化のための小規模プール",
-      "ergo_mining_software_options": "Ergo マイニングソフトウェアオプション",
-      "for_beginners": "初心者向け",
-      "all_pools": "すべてのプール",
-      "fair_launch_asic_resistant_truly": "フェアローンチ、ASIC 耐性、真の分散化。プール、ソフトウェア、リソースを見つける。",
-      "i_m_new_start_here": "初心者の方はこちらから",
-      "browse_pools_directory": "プールディレクトリを閲覧",
-      "start_with_nbminer_mixed_rigs": "最も簡単なセットアップには NBMiner（混合リグ）または T-Rex（NVIDIA のみ）から始めましょう。",
-      "how_to_choose_a_pool": "プールの選び方は？",
-      "beginners_choose_pools_with_good": "初心者：サポートが充実したプールを選ぶ。上級者：手数料とサーバーの場所を最適化する。",
-      "minimum_requirements": "最低要件は？",
-      "depends_on_hashrate_and_electricity_cost": "ハッシュレートと電気代によって異なります。",
-      "view_all_faqs": "すべての FAQ を見る",
-      "join_thousands_of_miners_securing": "何千人ものマイナーと一緒に Ergo ネットワークを守りましょう。公正で、分散化されており、収益性があります。"
+      "description": "エコシステムに参加してブロックチェーンの未来を構築する"
     },
     "map": {
       "title": "Ergo エコシステムマップ",
-      "subtitle": "インタラクティブ DeFi & dApp ディレクトリ",
       "description": "Ergo エコシステム全体を視覚的に探索。DeFi プロトコル、NFT プラットフォーム、ウォレット、インフラ、開発者ツールのインタラクティブマップ。50 以上のアクティブなプロジェクトを発見。",
-      "lastUpdated": "最終更新",
-      "buttons": {
-        "exploreProjects": "プロジェクトを探索",
-        "visitSigmaverse": "Sigmaverse を訪問"
-      },
       "features": {
         "title": "エコシステムの特徴",
-        "subtitle": "Ergo エコシステムのユニークな点を発見する",
         "interactive": {
           "title": "インタラクティブな視覚化",
           "description": "直感的なビジュアルインターフェースでプロジェクトを探索"
@@ -303,12 +156,7 @@
         }
       },
       "cta": {
-        "title": "探索する準備はできましたか？",
-        "subtitle": "成長する Ergo エコシステムに深く入り込み、革新的なプロジェクトを発見する",
-        "buttons": {
-          "exploreEcosystem": "エコシステムを探索",
-          "visitSigmaverse": "Sigmaverse を訪問"
-        }
+        "title": "探索する準備はできましたか？"
       },
       "seo": {
         "title": "Ergo エコシステムマップ | インタラクティブ DeFi & dApp ディレクトリ",
@@ -317,36 +165,11 @@
         "ogDescription": "すべての Ergo プロジェクトの視覚的探索。DeFi、NFT、ウォレット、インフラをマッピング。",
         "twitterTitle": "Ergo エコシステムマップ | ビジュアルプロジェクトエクスプローラー",
         "twitterDescription": "50 以上の Ergo プロジェクトのインタラクティブな視覚化。DeFi、NFT、インフラを探索。"
-      },
-      "jump_to": "ジャンプ先：",
-      "filter_by_category": "カテゴリでフィルター：",
-      "defi_infrastructure_oracles_privacy_nft": "DEFI\",\n  \"INFRASTRUCTURE\",\n  \"ORACLES\",\n  \"PRIVACY\",\n  \"NFT\",\n  \"WALLETS\",\n  \"DAO\",\n  \"TOOLS",
-      "suggest_a_project": "プロジェクトを提案",
-      "no_projects_found": "プロジェクトが見つかりません",
-      "ergo_ecosystem_interactive_map": "Ergo エコシステムインタラクティブマップ",
-      "datadownload_encodingformat_application_json_contenturl": "DataDownload\",\n      encodingFormat: \"application/json\",\n      contentUrl: \"https://ergoblockchain.org/api/ecosystem",
-      "ergo_ecosystem_map_interactive_defi_dapp_directory": "Ergo エコシステムマップ | インタラクティブ DeFi & dApp ディレクトリ",
-      "interactive_ergo_ecosystem_map_50_projects": "インタラクティブ Ergo エコシステムマップ | 50+ プロジェクト",
-      "ergo_ecosystem_map_visual_project_explorer": "Ergo エコシステムマップ | ビジュアルプロジェクトエクスプローラー",
-      "interactive_visualization_of_50_ergo": "50 以上の Ergo プロジェクトのインタラクティブな視覚化。DeFi、NFT、インフラを探索。",
-      "visual_explorer_for_ergo_blockchain": "Ergo ブロックチェーンプロジェクトとアプリケーションのビジュアルエクスプローラー"
+      }
     },
     "projectPage": {
       "breadcrumbs": {
         "ecosystem": "エコシステム"
-      },
-      "defaultFaq": {
-        "whatIs": {
-          "q": "{name} とは何ですか？"
-        },
-        "features": {
-          "q": "{name} はどのような機能を提供しますか？",
-          "a": "{name} は次の機能を提供します：{features}。"
-        },
-        "technologies": {
-          "q": "{name} はどの Ergo 技術を使用していますか？",
-          "a": "{name} は {technologies} を使用して構築されています。"
-        }
       },
       "buttons": {
         "visitProject": "プロジェクトを訪問",
@@ -360,7 +183,8 @@
         "operational": "稼働中",
         "testing": "テスト中",
         "prototype": "プロトタイプ",
-        "notOperating": "未稼働"
+        "notOperating": "未稼働",
+        "sunset": "終了"
       },
       "sections": {
         "keyFeatures": "主な機能",
@@ -368,64 +192,72 @@
         "relatedArticles": "関連記事",
         "viewAll": "すべて見る",
         "faq": "よくある質問",
-        "relatedProjects": "関連する {category} プロジェクト",
-        "minRead": "{time} 分で読める"
+        "relatedProjects": "関連する {category} プロジェクト"
       },
       "cta": {
         "title": "さらに多くの dApp を探索",
-        "description": "DeFi、ウォレット、ツールなどを含む完全な Ergo エコシステムを発見。",
-        "primaryButton": "すべてのプロジェクトを見る",
-        "secondaryButton": "構築を開始"
-      }
+        "description": "DeFi、ウォレット、ツールなどを含む完全な Ergo エコシステムを発見。"
+      },
+      "verification": {
+        "title": "検証とリスク",
+        "verified": "確認日",
+        "source": "情報源",
+        "result": "確認結果",
+        "audit": "監査",
+        "funds": "資金リスク",
+        "sources": {
+          "site": "公式サイト",
+          "github": "GitHub",
+          "team": "チーム",
+          "explorer": "エクスプローラー",
+          "sunset-notice": "終了のお知らせ",
+          "unknown": "未確認"
+        },
+        "results": {
+          "ok": "正常",
+          "redirect": "転送あり",
+          "not-checked": "未確認"
+        },
+        "audits": {
+          "audited": "監査済み",
+          "partial-audit": "一部監査済み",
+          "not-audited": "未監査",
+          "unknown": "不明"
+        },
+        "fundsYes": "あり — 入金前に確認してください",
+        "fundsNo": "なし — 情報のみ"
+      },
+      "seoTitle": "{name} | Ergoブロックチェーンの{category}"
     },
     "infographicPage": {
-      "breadcrumbs": {
-        "infographics": "インフォグラフィック"
-      },
-      "meta": {
-        "minRead": "{time} 分で読める"
-      },
-      "image": {
-        "clickToEnlarge": "クリックして拡大",
-        "fullSize": "フルサイズ"
-      },
       "share": {
-        "title": "このインフォグラフィックをシェア",
-        "subtitle": "他の人が Ergo を発見できるように",
-        "telegram": "Telegram",
-        "pinterest": "Pinterest",
-        "download": "ダウンロード",
-        "copyLink": "リンクをコピー",
-        "copied": "コピーしました！"
-      },
-      "sections": {
-        "about": "このインフォグラフィックについて",
-        "systemsCompared": "比較されたシステム",
-        "keyPoints": "重要なポイント",
-        "howToRead": "このインフォグラフィックの読み方",
-        "relatedTopics": "関連トピック"
+        "title": "このインフォグラフィックをシェア"
       },
       "cta": {
         "title": "さらに多くの Ergo インフォグラフィックを探索",
-        "description": "Ergo の PoW、eUTXO スマートコントラクト、ストレージレント、プライバシーなどのビジュアルガイドを発見。",
-        "button": "すべてのインフォグラフィックを閲覧"
+        "description": "Ergo の PoW、eUTXO スマートコントラクト、ストレージレント、プライバシーなどのビジュアルガイドを発見。"
       }
+    },
+    "faq": {
+      "items": [
+        {
+          "question": "Ergo のエコシステムとは何ですか？",
+          "answer": "DeFi プロトコル、NFT マーケットプレイス、開発者向けツール、ウォレット、コミュニティのプロジェクトなど、Ergo ブロックチェーン上に作られたものすべてです。"
+        },
+        {
+          "question": "Ergo にはどんな DeFi プロジェクトがありますか？",
+          "answer": "よく知られているのは、ステーブルコインの SigmaUSD、レンディングプロトコル、オラクルプールです。ErgoDEX と Spectrum は、Ergo の取引所の歴史の一部です。実際の資金を使う前に、プロジェクトの現状を確認してください。"
+        },
+        {
+          "question": "Ergo に対応するウォレットはどれですか？",
+          "answer": "よく使われるのは、Nautilus と SAFEW（ブラウザー）、Satergo（デスクトップ）、Ergo Wallet（モバイル）です。"
+        },
+        {
+          "question": "Ergo に NFT マーケットプレイスはありますか？",
+          "answer": "はい。SkyHarbor などのマーケットプレイスで、Ergo 上の NFT を作成し、売買できます。出品する前に、サービスが稼働しているか確認してください。"
+        }
+      ]
     }
-  },
-  "ecosystemGrants": {
-    "title": "エコシステムグラント",
-    "description": "Ergo エコシステム開発のための資金機会",
-    "subtitle": "コミュニティのサポートでブロックチェーンの未来を構築"
-  },
-  "ecosystemMap": {
-    "title": "エコシステムマップ",
-    "description": "Ergo エコシステムのインタラクティブな視覚化",
-    "subtitle": "プロジェクト、ツール、サービスを探索"
-  },
-  "ecosystemMining": {
-    "title": "エコシステムマイニング",
-    "description": "Ergo マイナー向けのマイニングプール、ツール、リソース",
-    "subtitle": "ERG のマイニングを始めるために必要なすべて"
   },
   "ecosystemData": {
     "spectrum-finance": {
@@ -454,7 +286,7 @@
     "sigmausd": {
       "name": "SigmaUSD",
       "description": "AgeUSD プロトコルを実装した最初の eUTXO ベースのステーブルコイン。米ドルにペッグされ、ERG で裏付けられ、浮動準備比率は 400%-800%。",
-      "longDescription": "SigmaUSD は、Ergo ブロックチェーン上で AgeUSD プロトコルを先導した画期的なアルゴリズムステーブルコインです。拡張 UTXO モデル上に構築された最初のステーブルコインとして、中央集権的な準備金や信頼できる第三者に依存することなく、分散型金融が価格安定性を実現できることを示しています。\n\nこのプロトコルは、独自のデュアルトークンメカニズムによってドルペッグを維持しています：SigmaUSD（ステーブルコイン）と SigRSV（リザーブコイン）。ユーザーは ERG を担保として預け入れることで SigmaUSD をミントし、一方リザーブ提供者は価格変動を吸収するために SigRSV をミントします。システムは 400% から 800% の間の浮動準備比率を維持し、市場のストレス下でも強固な過剰担保を確保します。\n\nSigmaUSD が他のステーブルコインと異なる点は、個々のユーザーに清算リスクがない完全分散型の設計です。価格データは Ergo のトラストレスオラクルプールから取得され、中央集権的なオラクルへの依存をなくしています。プロトコル全体がオンチェーンで検証されたスマートコントラクト上で動作し、誰でも準備比率を確認できます。これにより SigmaUSD は Ergo DeFi エコシステムの理想的な安定した価値単位となり、カウンターパーティリスクなしに予測可能な価値の保存と取引を実現します。",
+      "longDescription": "SigmaUSD は、Ergo ブロックチェーン上で AgeUSD プロトコルを先駆けて実装したアルゴリズム型ステーブルコインです。拡張 UTXO モデル上の初期のステーブルコインとして、中央集権的な準備金や信頼できる第三者に頼らずに、分散型金融が価格の安定をどう目指せるかを示しています。\n\nこのプロトコルは、SigmaUSD（ステーブルコイン）と SigRSV（リザーブコイン）という 2 つのトークンでドルとの連動を保ちます。利用者は ERG を担保として預けて SigmaUSD を発行し、リザーブ提供者は SigRSV を発行して価格変動を吸収します。準備率は 400% から 800% の間で変動し、市場が荒れたときでも十分な過剰担保を保つことを目指しています。\n\nほかのステーブルコインとの違いは、資産を預からず、利用者ごとの清算もない設計です。価格データは Ergo のオラクルプールから取得し、中央集権的なオラクルへの依存を減らしています。プロトコルはオンチェーンで検証できるスマートコントラクトで動き、準備率は誰でも確認できます。そのため SigmaUSD は Ergo の DeFi エコシステムで役立つ安定した計算単位になりますが、プロトコル、流動性、オラクル、市場のリスクは考慮してください。",
       "features": [
         "アルゴリズムステーブルコイン",
         "ERG 担保",
@@ -479,21 +311,21 @@
     "rosen-bridge": {
       "name": "Rosen Bridge",
       "description": "Ergo と Cardano、Bitcoin Runes、Dogecoin などの他のブロックチェーン間のクロスチェーン資産転送のためのオープンソースプロトコル。",
-      "longDescription": "Rosen Bridge は、Ergo と Cardano、Bitcoin、Dogecoin、Ethereum などの複数のブロックチェーンネットワーク間でトラストレスな資産転送を可能にする分散型クロスチェーンプロトコルです。NiPoPoWs（非インタラクティブな作業証明の証明）などの最先端の暗号技術を基盤に、Rosen Bridge は中央集権的なカストディアンや連合マルチシグを必要としません。\n\nこのブリッジは、接続されたチェーン上のトランザクションを監視する独立したウォッチャーのネットワークを通じて動作します。これらのウォッチャーは暗号学的証明を使用してクロスチェーン転送を検証し、いかなる単一の当事者も信頼する必要がありません。プロトコルのセキュリティモデルは、スマートコントラクトに組み込まれた経済的インセンティブと暗号学的保証により、大多数のウォッチャーが攻撃されても堅牢であるように設計されています。\n\nRosen Bridge は双方向のラップ資産をサポートし、ユーザーが Bitcoin、ADA、その他のトークンを Ergo の DeFi エコシステムに持ち込むことを可能にし、また ERG や Ergo ネイティブトークンを他のチェーンで使用できるようにします。ブリッジのオープンソースアーキテクチャにより、誰でもウォッチャーノードを運営してネットワークセキュリティに貢献し、手数料を得ることができます。この分散型のクロスチェーン相互運用性アプローチは、Rosen Bridge を DeFi のマルチチェーンの未来における重要なインフラとして位置づけています。",
+      "longDescription": "Rosen Bridge は、Ergo と Cardano、Bitcoin、Dogecoin、Ethereum などのブロックチェーンの間で資産を移すオープンソースのプロトコルです。コンセンサスは Ergo 上で動くため、接続先のネットワークに独自のスマートコントラクトはほとんど必要ありません。\n\nブリッジは 2 つのグループが支えています。ウォッチャーは接続先のネットワークを見守り、入金を Ergo に報告します。担保をロックすれば誰でもウォッチャーになれ、正しい報告には手数料の一部が支払われます。ガードは、新しいメンバーを自ら承認する連合型のグループです。報告を確認し、支払いに合意して、共同で署名します。誰も単独では資金を動かせず、不正をしたガードは担保を失いますが、ブリッジはガードの過半数が誠実であることを前提としています。\n\nラップド資産は双方向に使えます。Bitcoin や ADA などのトークンを Ergo の DeFi で使い、ERG や Ergo のトークンを他のネットワークで使えます。どのブリッジにも資金のリスクがあります。現在の稼働状況と手数料を確認し、少額から始めてください。",
       "features": [
         "クロスチェーン転送",
         "マルチブロックチェーンサポート",
         "分散型ウォッチャー",
-        "トラストレスブリッジ"
+        "ガードが共同で署名"
       ],
       "faq": [
         {
           "question": "Rosen Bridge とは何ですか？",
-          "answer": "Rosen Bridge は、中央集権的なカストディアンに依存することなく、Ergo と Cardano、Bitcoin、Ethereum などの他のブロックチェーン間で資産を転送するための分散型プロトコルです。"
+          "answer": "Rosen Bridge は、Ergo と Cardano、Bitcoin、Ethereum などのブロックチェーンの間で資産を移すオープンソースのプロトコルです。連合型のガードのグループが共同で署名するため、単独の管理者はいません。"
         },
         {
           "question": "Rosen Bridge はどのように機能しますか？",
-          "answer": "Rosen Bridge は、クロスチェーントランザクションを暗号学的に検証するウォッチャーのネットワークを使用します。NiPoPoWs 技術により、完全なブロックチェーンデータなしでトラストレスな検証が可能です。"
+          "answer": "ウォッチャーが、接続先のネットワークへの入金を Ergo に報告します。ガードがその報告を確認し、支払いに合意して、マルチシグまたはしきい値署名で署名します。"
         },
         {
           "question": "Rosen Bridge はどのブロックチェーンをサポートしていますか？",
@@ -504,7 +336,7 @@
     "ergomixer": {
       "name": "ErgoMixer",
       "description": "暗号通貨業界初の非インタラクティブかつ非カストディアルのミキサー。Sigma プロトコルを使用してプライバシーを強化したトークンの秘密送信を可能にする。",
-      "longDescription": "ErgoMixerはSigma Protocolsを利用した非カストディアルのプライバシーツールです。Ergoのプライバシー機能はオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。",
+      "longDescription": "ErgoMixer は、ERG と Ergo のトークンに対応した、オープンソースでノンカストディアルのミキサーです。コーディネーターが不要で、参加者が同時にオンラインになる必要もない ZeroJoin プロトコルを使います。\n\nコインはミキシング用のコントラクトに入り、他の利用者のコインと複数のラウンドを通ります。シグマプロトコルに基づくリング署名が、ラウンド内のどのコインが自分のものかを隠します。最後のラウンドの後に新しいアドレスへ引き出すと、チェーン上の直接のつながりが切れます。プログラムは自分の端末で動き、鍵もそこに残ります。\n\nミキシングには限界があります。金額とトークンの種類は見えたままで、結果は同じ金額をミキシングする人の数に左右されます。すぐに引き出したり、アドレスを使い回したりする習慣から、本人だと分かることもあります。十分なラウンド数を設定し、手順の間に時間を置き、ミキシング済みのコインを送る前に、お住まいの国と利用するサービスの規則を確認してください。",
       "features": [
         "非カストディアルミキシング",
         "トークンプライバシー",
@@ -518,7 +350,7 @@
         },
         {
           "question": "ErgoMixer は安全ですか？",
-          "answer": "はい、ErgoMixer は非カストディアルであるため、常に自分の資金をコントロールできます。ミキシングプロセスは数学的にプライバシーを保証する暗号学的証明を使用し、いかなる第三者も信頼する必要がありません。"
+          "answer": "ErgoMixer はノンカストディアルなので、コインを使えるのは自分の鍵だけです。暗号技術により、ミキシングの中のどのコインが自分のものかは隠されますが、プライバシーは絶対ではありません。ミキシングをする人の数と、その後のコインの使い方に左右されます。ミキシング済みのコインを受け付けないサービスもあります。"
         },
         {
           "question": "どのトークンをミックスできますか？",
@@ -555,7 +387,7 @@
     "duckpools": {
       "name": "DuckPools",
       "description": "アルゴリズムレンディングプールを持つ担保付きレンディングプラットフォーム。ユーザーは ERG またはネイティブ資産を提供して収入を得るか、ERG 担保で資産を借り入れることができる。",
-      "longDescription": "DuckPools は、従来のレンディング機能を Ergo ブロックチェーンに持ち込む分散型レンディングプロトコルです。このプラットフォームにより、ユーザーは ERG や他のネイティブ資産をアルゴリズムレンディングプールに預けて利回りを得ることができ、借り手は過剰担保ポジションを提供することで流動性にアクセスできます。\n\nこのプロトコルは、担保比率と清算しきい値が公正かつ透明に保たれるよう、正確でトラスト最小化された価格データのために Ergo のオラクルプールを使用します。金利は手動介入なしに需給のバランスをとるため、プールの利用率に基づいてアルゴリズムで調整されます。すべてのレンディングロジックは監査済みの ErgoScript スマートコントラクトを通じて実行され、確定的な結果を提供し、アカウントベースシステムに一般的なリエントランシー攻撃の可能性を排除します。\n\nDuckPools は、eUTXO モデルが強化されたセキュリティ保証で複雑な DeFi プリミティブをどのようにサポートできるかを示しています。各ローンは明示的な状態を持つ離散的な UTXO として表現され、ポジションの監査と検証が容易になります。このプラットフォームは複数の担保タイプをサポートし、他の Ergo DeFi プロトコルと統合してエコシステム全体で組み合わせ可能な収益戦略を実現するよう設計されています。",
+      "longDescription": "DuckPools は、従来の貸付の仕組みを Ergo ブロックチェーンに持ち込む分散型レンディングプロトコルです。利用者は ERG などのネイティブ資産をアルゴリズム型の貸付プールに預けて利回りを得て、借り手は借入額を上回る担保を差し入れて流動性を得ます。\n\n価格データには、信頼の必要を抑えた Ergo のオラクルプールを使い、担保率や清算の基準を透明に保ちます。金利はプールの利用率に応じて自動的に調整され、手作業なしで需要と供給のバランスを取ります。貸付のロジックは ErgoScript のスマートコントラクトで実行されるため、結果は決定論的で、アカウント型の仕組みによくあるリエントランシーの余地が小さくなります。\n\nDuckPools は、eUTXO モデルが状態を明示しながら複雑な DeFi を支えられることを示しています。各ローンは独立した UTXO なので、ポジションの確認や検証が容易です。複数の種類の担保に対応し、ほかの Ergo DeFi プロトコルとの連携も想定して設計されています。それでも、レンディングは資金を失うリスクのある DeFi ソフトウェアだと考えてください。",
       "features": [
         "レンディングプール",
         "担保付きローン",
@@ -925,6 +757,22 @@
     "emailCapture": {
       "title": "エコシステムの更新情報をキャッチアップ",
       "description": "新しい dApp、プロトコルの更新、エコシステムの発展について通知を受け取る"
+    },
+    "liquidityNotice": {
+      "title": "ErgoのDeFiエコシステムの流動性はまだ低い段階です。",
+      "text": "「稼働中」はアプリにアクセスできることを示すもので、市場に十分な厚みがあるという意味ではありません。スワップや流動性の提供を行う前に、現在の流動性、スプレッド、24時間の取引量を確認してください。"
+    },
+    "lastChecked": "状態の確認日：{date}",
+    "agentBanner": {
+      "title": "エージェント向けのdAppを作っていますか？",
+      "text": "Ergoのエージェント経済スタック（Note、準備金、受け入れ述語）は誰でも利用できます。テストネットの参考デモをご覧ください。",
+      "cta": "テストネットのデモ"
+    },
+    "check": {
+      "down": "前回の確認時、サイトは応答しませんでした",
+      "gone": "ページが見つかりません（404）",
+      "script": "表示にJavaScriptが必要です",
+      "sunset": "終了が告知されています"
     }
   },
   "mapClient": {
@@ -933,7 +781,7 @@
       "subtitle": "Ergo プロジェクト、ツール、チームのビジュアルマップ。クラスターを探索し、カテゴリでフィルタリングして、構築されているものを発見する。",
       "projects": "プロジェクト",
       "categories": "カテゴリ",
-      "trending": "トレンド"
+      "trending": "注目"
     },
     "buttons": {
       "browseEcosystem": "エコシステムを閲覧",
@@ -941,7 +789,7 @@
     },
     "controls": {
       "searchPlaceholder": "プロジェクトを検索...",
-      "trendingLabel": "トレンド"
+      "trendingLabel": "注目"
     },
     "navigation": {
       "jumpTo": "ジャンプ先：",
@@ -950,23 +798,8 @@
     },
     "map": {
       "noProjectsFound": "プロジェクトが見つかりません",
-      "open": "開く",
-      "close": "閉じる"
+      "open": "開く"
     },
-    "legend": "凡例：",
-    "categories": {
-      "DEFI": "DEFI",
-      "INFRASTRUCTURE": "INFRASTRUCTURE",
-      "ORACLES": "ORACLES",
-      "PRIVACY": "PRIVACY",
-      "NFT": "NFT",
-      "WALLETS": "WALLETS",
-      "DAO": "DAO",
-      "TOOLS": "TOOLS"
-    },
-    "download": {
-      "png": "PNG",
-      "svg": "SVG"
-    }
+    "legend": "凡例："
   }
 }

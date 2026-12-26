@@ -4,10 +4,10 @@
       "tag": "Teknik Mimari",
       "titleStart": "Ajan Ödeme Yığını: ",
       "titleHighlight": "Referans Mimari",
-      "description": "Dört zincir üstü ilkel. Üç birleştirilebilir akış. Tek bir API çağrısından tam bir topluluk para birimine kadar, Ergo üzerinde ajandan ajana ödemeler oluşturmak için ihtiyacınız olan her şey.",
+      "description": "Test ağında geliştirenler için referans mimari: Accord anlaşmaları, doğrulama ve mutabakat makbuzları, cüzdan politikası ve Note/Reserve tarzı programlanabilir kredi kalıpları. Bunu ana ağ için hazır bir plan olarak değil, tasarım haritası olarak kullanın.",
       "ctaChainCash": "ChainCash deposu",
       "ctaCodeExamples": "Kod örnekleri",
-      "ctaLiveDemos": "Canlı demolar"
+      "ctaLiveDemos": "Test ağı demoları"
     },
     "breadcrumbs": {
       "agentEconomy": "Ajan Ekonomisi",
@@ -35,7 +35,7 @@
           "Hamiline ait araç — kimlik gerekmez",
           "Eşler arası transfer edilebilir",
           "Reserve sözleşmesine karşı itfa edilebilir",
-          "Herhangi bir tokenle nominal değer"
+          "Desteklenen varlıklarla değer belirleme"
         ]
       },
       "tracker": {
@@ -64,7 +64,7 @@
     "flows": {
       "sectionLabel": "Örnek Akışlar",
       "heading": "Üç birleştirilebilir akış",
-      "seeLiveDemo": "Canlı demoyu gör",
+      "seeLiveDemo": "Test ağı demosunu görün",
       "apiCall": {
         "title": "Akış A: Ajan API çağrısı satın alır",
         "description": "Bir çağrı. Bir kanıt. Kalıcı hesap yok.",
@@ -88,24 +88,24 @@
         ]
       },
       "credit": {
-        "title": "Akış B: Ajan krediyle öder",
-        "description": "Reserve dağıtılır. Note lar ihraç edilir. Tracker izler.",
+        "title": "Akış B: Ajan, alt ajana kredi açar",
+        "description": "Rezerv dağıtıldı. Sınırlı Notes çıkarıldı. Tracker izliyor.",
         "steps": [
           {
             "label": "Reserve dağıt",
             "detail": "ERG yi kredi limiti ile Reserve sözleşmesine kilitle"
           },
           {
-            "label": "Note ları ihraç et",
-            "detail": "Kredi limitine kadar Reserve e karşı Note oluştur"
+            "label": "Sınırlı Notes çıkar",
+            "detail": "Kredi limitine kadar Reserve karşılığında itfa edilebilir Notes oluştur"
           },
           {
-            "label": "Ajan Note ları harcar",
-            "detail": "Note lar sağlayıcılara transfer edilir, Tracker güncellenir"
+            "label": "Alt ajan Notes'u harcar",
+            "detail": "Notes, sağlayıcılara yalnızca politika sınırları içinde aktarılır"
           },
           {
-            "label": "Otomatik uzlaşma",
-            "detail": "Eşik aşıldığında Reserve ödenmemiş Note ları kapatır"
+            "label": "Doğrulanmış mutabakat",
+            "detail": "Reserve, dolaşımdaki Notes'u yalnızca açık itfa kurallarıyla karşılar"
           }
         ]
       },
@@ -138,10 +138,10 @@
       "recommended": "önerilen",
       "docs": "Dokümantasyon",
       "fleetSdk": {
-        "desc": "Tarayıcınızda veya Node.js de işlem oluşturun. Ajan ödemeleri için en iyi başlangıç noktası."
+        "desc": "İşlemleri tarayıcıda veya Node.js'te oluşturun. Otonom işin mutabakatı için en iyi başlangıç noktası."
       },
       "sigmaRust": {
-        "desc": "Yüksek performanslı imzalama ve serileştirme. Üretim ajan altyapısı için ideal."
+        "desc": "Gelişmiş entegrasyonlar için yüksek performanslı imzalama ve serileştirme. Gerçek fonlarla çalışmadan önce denetlenmiş saklama ve politika denetimleri kullanın."
       },
       "appKit": {
         "desc": "Backend servisleri, botlar ve sunucu tarafı ajanlar için tam özellikli SDK."
@@ -151,10 +151,10 @@
       }
     },
     "status": {
-      "sectionLabel": "Mevcut durum",
+      "sectionLabel": "Durum",
       "heading": "Yığın durumu",
-      "description": "Beş katman canlı. İkisi açık problem. GitHub daki sohbete katılın — bunlar ajan parasındaki en ilginç çözülmemiş problemlerdir.",
-      "legendLive": "mainnet / testnet üzerinde canlı",
+      "description": "Ergo ana ağı temel mutabakat katmanını sağlar. Accord, ChainCash/Basis ve Note/Reserve/Tracker referans akışları, belirli bir uygulama denetlenip açıkça üretime hazır olarak işaretlenmedikçe önce test ağında çalışır.",
+      "legendLive": "Kullanılabilir temel araçlar",
       "legendSoon": "Yakında",
       "legendOpen": "Açık araştırma problemi",
       "live": "canlı",
@@ -164,7 +164,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "ChainCash sunucusu (Note + Reserve)",
+      "chainCash": "ChainCash prototipi (Notes + rezervler)",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "agent-economy-starter deposu",
       "identityLayer": "Ajan kimlik katmanı"
@@ -180,12 +180,12 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "Herhangi bir tokenle ücret ödeyin — ajanlar için kritik"
+        "desc": "Babel box’ı veya çevrim yolu olan yerlerde desteklenen token’larla ücret: ajanlar için önemli bir kolaylık"
       }
     },
     "cta": {
       "title": "Ajan mı inşa ediyorsunuz? Bizimle konuşun.",
-      "description": "Tasarım oturumu ayırtın, kod incelemesi alın veya inşaatçı listesine katılın. 24 saat içinde yanıt vereceğiz."
+      "description": "Bir tasarım oturumu ayırtın, kod incelemesi alın veya geliştirici listesine katılın. Size somut bir sonraki adımla dönüş yapacağız."
     }
   },
   "quickstartPage": {
@@ -220,8 +220,8 @@
     "nextCard1Title": "Ajan Ödemeleri Mimarisi",
     "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — tam teknik referans",
     "nextCard2Title": "7 Adımlık Playbook",
-    "nextCard2Desc": "Ortam kurulumundan mainnet dağıtımına — tam inşaatçı rehberi",
-    "nextCard3Title": "Canlı Demolar",
+    "nextCard2Desc": "Ortam kurulumundan test ağı demolarına ve denetimli sürüm planlamasına",
+    "nextCard3Title": "Test ağı demoları",
     "nextCard3Desc": "Ergo testnet üzerinde çalışan ajan ödeme akışlarını görün, açık kaynak",
     "nextCard4Title": "GitHub: Accord Protocol",
     "nextCard4Desc": "Açık kaynak örnekler: temel ödeme, Note IOU, Acceptance Predicate",

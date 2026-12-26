@@ -9,7 +9,8 @@
       "max": "上限 {supply}",
       "age": "网络运行时长",
       "days": "{days} 天",
-      "since": "自上线以来"
+      "since": "自上线以来",
+      "openDashboard": "打开 Ergo Watch 查看实时网络指标"
     },
     "portal": {
       "headline": "让自主工作获得报酬、得到验证并完成结算。",
@@ -28,24 +29,7 @@
       "unavailable": "状态暂不可用"
     },
     "title": "Ergo",
-    "subtitle": "为自主AI代理和机器对机器商务打造的可编程、抗审查区块链。",
-    "description": "可规划资金的全球中立结算层。",
-    "message1": "Peer-to-Peer 代理经济",
-    "message2": "代理自由交易之地",
-    "message3": "代理原生结算层",
-    "message4": "自主代理基础设施",
-    "exploreErgo": "探索 Ergo",
-    "chooseYourPath": "选择您的路径",
-    "startHere": "从这里开始",
-    "aria": {
-      "keyFeatures": "Ergo 区块链的关键特性"
-    },
-    "features": {
-      "securePow": "安全 PoW",
-      "smartContracts": "智能合约",
-      "privacy": "隐私",
-      "eutxoModel": "eUTXO 模型"
-    }
+    "description": "可规划资金的全球中立结算层。"
   },
   "buildForScale": {
     "titlePrefix": "专为",
@@ -63,7 +47,7 @@
       "blockTime": {
         "value": "~2分钟",
         "label": "出块时间",
-        "hint": "快速、可预测的最终性"
+        "hint": "快速的出块节奏，概率性的 PoW 结算"
       },
       "mev": {
         "value": "抗MEV",
@@ -114,6 +98,14 @@
         "description": "没有 VC、没有预挖、没有公司控制。自 2019 年以来由社区构建并为社区服务。",
         "cta": "加入我们"
       }
+    },
+    "steps": {
+      "getErg": "获取 ERG",
+      "miningGuide": "挖矿指南",
+      "miningMetrics": "挖矿指标",
+      "emission": "发行量",
+      "agentMetrics": "智能体指标",
+      "manifesto": "宣言"
     }
   },
   "poweredByErgoHome": {
@@ -169,8 +161,8 @@
         "a": "典型费用约为 ≈ $0.01，支付给打包区块的矿工；在你确认前会显示确切费用，费用会随网络负载变化。"
       },
       "3": {
-        "q": "为什么 Ergo 是AI代理和机器对机器支付的理想选择？",
-        "a": "Ergo 的 eUTXO 模型提供确定性成本，代理可以预先知道精确费用。Babel Fees 允许代理使用任意代币支付，无需预充 ERG。ErgoScript 将接受条件直接嵌入支付中——支付本身就是合约。无需 KYC，无需预充 gas，无需持久身份。"
+        "q": "为什么 Ergo 适合用于自主工作的结算？",
+        "a": "eUTXO 模型让成本可以预测，ErgoScript 可以定义工作的验收规则，Babel Fees 减少预先持有 ERG 的需要，收据则把支付、验证与结算连接起来。目前的智能体经济演示在审计完成前都只在测试网上运行。"
       },
       "4": {
         "q": "Ergo 是如何保证安全的？",
@@ -179,523 +171,6 @@
       "5": {
         "q": "在使用 Ergo 前我需要了解哪些风险？",
         "a": "自我托管意味着交易不可逆；市场波动剧烈；第三方 dApp 存在智能合约和运营风险；请警惕网络钓鱼。"
-      }
-    }
-  },
-  "valueProposition": {
-    "title": "代理为何选择",
-    "titleHighlight": "Ergo？",
-    "subtitle": "唯一在协议层具备全部四种代理支付原语的区块链。无需变通方案，无需应用层补丁。",
-    "items": [
-      {
-        "icon": "Zap",
-        "title": "确定性设计",
-        "description": "eUTXO 模型意味着代理在提交前就能知道确切成本。无 gas 估算失败，无 MEV，无重入攻击。交易要么完全按照构造执行——要么不执行。",
-        "benefit": "代理永远不会多付或意外失败",
-        "stat": "零 gas 失败交易"
-      },
-      {
-        "icon": "Shield",
-        "title": "支付即合约",
-        "description": "ErgoScript 将接受条件直接嵌入支付中。无需托管服务，无需 oracle，无需可信服务器。支付本身编码了赎回所需的条件。",
-        "benefit": "链上免信任任务验证",
-        "stat": "内置接受谓词"
-      },
-      {
-        "icon": "Coins",
-        "title": "零 Gas 启动",
-        "description": "Babel Fees 允许代理使用任意代币支付交易费——不仅限于 ERG。启动一个新代理，交给它一个 Note，即可立即交易。无需预充钱包。",
-        "benefit": "临时代理开箱即用",
-        "stat": "使用任意代币支付费用"
-      },
-      {
-        "icon": "Eye",
-        "title": "无终止开关",
-        "description": "Proof-of-Work 共识，无基金会多签，无验证者卡特尔，无紧急暂停。没有任何委员会能冻结代理资金或停止网络。设计上不可阻挡。",
-        "benefit": "代理无需许可即可运行",
-        "stat": "无治理终止开关"
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "社区评价",
-    "subtitle": "来自在 Ergo 上构建的开发者、矿工和用户的声音",
-    "items": [
-      {
-        "quote": "Ergo 代表了去中心化金融的未来——结合比特币的安全性和以太坊的可编程性，加上存储租金和内置隐私等独特创新。",
-        "author": "Alex Chepurnoy",
-        "role": "核心开发者与联合创始人",
-        "avatar": "AC",
-        "social": {
-          "icon": "Github",
-          "handle": "@kushti"
-        }
-      },
-      {
-        "quote": "eUTXO 模型是一项突破，解决了我们在其他区块链中看到的许多可扩展性和安全性问题。Ergo 的智能合约方法既优雅又强大。",
-        "author": "Kushti Research",
-        "role": "区块链研究员",
-        "avatar": "KR",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@kushti_ru"
-        }
-      },
-      {
-        "quote": "作为矿工，我喜欢 Ergo 坚持公平、抗 ASIC 的挖矿。Autolykos 算法确保真正的去中心化，而不会像其他 PoW 链那样浪费能源。",
-        "author": "矿池运营商",
-        "role": "社区验证者",
-        "avatar": "MP",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@ergo_mining"
-        }
-      },
-      {
-        "quote": "Ergo 的预言机池是 DeFi 拼图中缺失的一块。终于，我们有了真正去中心化、可靠的数据源，不再依赖中心化提供商。",
-        "author": "DeFi Builder",
-        "role": "dApp 开发者",
-        "avatar": "DB",
-        "social": {
-          "icon": "Github",
-          "handle": "@defi_builder"
-        }
-      },
-      {
-        "quote": "Ergo 的隐私功能改变了游戏规则。Sigma 协议为保密性提供数学保证，同时保持验证所需的透明度。",
-        "author": "隐私倡导者",
-        "role": "安全研究员",
-        "avatar": "PA",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@privacy_advocate"
-        }
-      },
-      {
-        "quote": "Ergo 对学术严谨性和同行评审研究的承诺使其与众不同。每个功能都建立在坚实的理论基础上，而不仅仅是炒作。",
-        "author": "学术研究员",
-        "role": "计算机科学教授",
-        "avatar": "AR",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@academic_research"
-        }
-      }
-    ]
-  },
-  "socialProof": {
-    "title": "社区信任",
-    "stats": [
-      {
-        "icon": "Users",
-        "value": "活跃",
-        "label": "社区",
-        "description": "全球开发者、矿工和用户"
-      },
-      {
-        "icon": "TrendingUp",
-        "value": "增长中",
-        "label": "生态系统",
-        "description": "不断扩大的生态系统价值"
-      },
-      {
-        "icon": "Activity",
-        "value": "99.9%",
-        "label": "在线率",
-        "description": "自上线以来的网络可靠性"
-      },
-      {
-        "icon": "DollarSign",
-        "value": "安全",
-        "label": "DeFi",
-        "description": "经过验证的智能合约安全性"
-      }
-    ],
-    "trustedBy": [
-      "Coinbase",
-      "KuCoin",
-      "Gate.io",
-      "MEXC",
-      "Changelly",
-      "ChangeNOW"
-    ]
-  },
-  "featureComparison": {
-    "title": "Ergo 对比",
-    "subtitle": "了解 Ergo 与其他区块链的比较",
-    "features": [
-      {
-        "name": "共识机制",
-        "ergo": "工作量证明（抗ASIC）",
-        "bitcoin": "工作量证明（ASIC主导）",
-        "ethereum": "权益证明"
-      },
-      {
-        "name": "智能合约",
-        "ergo": "eUTXO + ErgoScript",
-        "bitcoin": "非常有限",
-        "ethereum": "账户模型 + Solidity"
-      },
-      {
-        "name": "隐私",
-        "ergo": "内置 Sigma 协议",
-        "bitcoin": "透明（需要混币器）",
-        "ethereum": "透明"
-      },
-      {
-        "name": "可持续性",
-        "ergo": "存储租金机制",
-        "bitcoin": "仅手续费（长期）",
-        "ethereum": "代币销毁"
-      },
-      {
-        "name": "轻客户端",
-        "ergo": "NIPoPoWs（密码学证明）",
-        "bitcoin": "SPV（安全性较低）",
-        "ethereum": "需要信任节点"
-      }
-    ]
-  },
-  "ecosystemSection": {
-    "title": "生态系统",
-    "subtitle": "探索在 Ergo 上构建的不断增长的项目和应用生态系统。",
-    "projects": [
-      {
-        "name": "Spectrum Finance",
-        "description": "去中心化交易所和流动性协议",
-        "category": "DeFi",
-        "url": "/ecosystem/spectrum"
-      },
-      {
-        "name": "SigmaUSD",
-        "description": "算法稳定币协议",
-        "category": "稳定币",
-        "url": "/ecosystem/sigmausd"
-      },
-      {
-        "name": "Rosen Bridge",
-        "description": "Ergo 和其他网络的跨链桥",
-        "category": "基础设施",
-        "url": "/ecosystem/rosen-bridge"
-      },
-      {
-        "name": "ErgoMixer",
-        "description": "非托管隐私混币服务",
-        "category": "隐私",
-        "url": "/ecosystem/ergomixer"
-      }
-    ],
-    "viewAll": "查看所有项目"
-  },
-  "communitySection": {
-    "title": "社区",
-    "subtitle": "加入 Ergo 社区，共同构建区块链的未来。",
-    "links": [
-      {
-        "name": "Discord",
-        "description": "加入我们的社区聊天",
-        "icon": "Discord",
-        "url": "https://discord.gg/ergo"
-      },
-      {
-        "name": "Twitter",
-        "description": "关注获取更新",
-        "icon": "Twitter",
-        "url": "https://x.com/BuildOnErgo"
-      },
-      {
-        "name": "论坛",
-        "description": "讨论和提出想法",
-        "icon": "MessageSquare",
-        "url": "https://ergoforum.org"
-      },
-      {
-        "name": "GitHub",
-        "description": "为代码做贡献",
-        "icon": "Github",
-        "url": "https://github.com/ergoplatform"
-      }
-    ],
-    "joinCommunity": "加入社区",
-    "readyToContribute": "准备好贡献了吗？",
-    "readyToContributeDesc": "Ergo 是一个开放平台，任何人都可以贡献。加入我们，共同构建区块链的未来。",
-    "getInvolved": "参与其中"
-  },
-  "finalCta": {
-    "title": "加入 Ergo 构建者列表",
-    "description": "每周接收构建者更新：指南、模式和工具。无垃圾邮件。",
-    "social": {
-      "followTitle": "关注每日更新",
-      "twitterAria": "在 Twitter 上关注我们",
-      "telegramAria": "加入我们的 Telegram",
-      "discordAria": "加入我们的 Discord"
-    },
-    "alreadyOnList": {
-      "title": "你已经在列表中 ✓",
-      "subtitle": "感谢你成为 Ergo 构建者社区的一员！"
-    },
-    "errors": {
-      "invalidEmail": "请输入有效的电子邮件地址",
-      "subscriptionFailed": "订阅失败。请重试。",
-      "network": "网络错误。请重试。"
-    },
-    "form": {
-      "placeholder": "your@email.com",
-      "emailLabel": "电子邮件地址",
-      "ariaLabel": "订阅表单",
-      "submitLabel": "订阅",
-      "subscribingLabel": "正在订阅..."
-    },
-    "subscribed": {
-      "label": "✓ 已订阅",
-      "description": "欢迎加入 Ergo 构建者社区！"
-    }
-  },
-  "audiencePaths": {
-    "title": "开始使用 Ergo",
-    "subtitle": "选择您的路径并在 Ergo 生态系统中开始您的旅程",
-    "audiences": {
-      "developers": {
-        "title": "面向开发者",
-        "description": "使用 ErgoScript 构建高级的 DeFi 应用程序和 dApp",
-        "cta": "开始开发",
-        "links": {
-          "documentation": "文档",
-          "technology": "技术",
-          "useCases": "使用场景"
-        }
-      },
-      "miners": {
-        "title": "面向矿工",
-        "description": "加入抗 ASIC 的 Autolykos 挖矿网络",
-        "cta": "开始挖矿",
-        "links": {
-          "miningDocs": "挖矿文档",
-          "miningPools": "矿池",
-          "calculator": "收益计算器"
-        }
-      },
-      "users": {
-        "title": "面向用户",
-        "description": "探索生态系统并开始使用 Ergo",
-        "cta": "获取钱包",
-        "links": {
-          "wallets": "钱包",
-          "ecosystem": "生态系统",
-          "buyErg": "购买 ERG"
-        }
-      },
-      "investors": {
-        "title": "面向投资者",
-        "description": "了解 Ergo 生态系统中的投资机会",
-        "cta": "了解投资信息",
-        "links": {
-          "whatIsErgo": "什么是 Ergo",
-          "projects": "项目",
-          "community": "社区"
-        }
-      },
-      "agents": {
-        "title": "面向代理开发者",
-        "description": "构建具备链上支付、可编程信用和免信任结算能力的自主代理",
-        "cta": "探索代理技术栈",
-        "links": {
-          "agentEconomy": "代理经济",
-          "paymentStack": "支付技术栈",
-          "sdkDocs": "SDK 与文档"
-        }
-      }
-    }
-  },
-  "blogSection": {
-    "title": "ERGO 博客最新内容",
-    "subtitle": "随时了解 Ergo 生态系统的最新新闻、技术见解和社区动态",
-    "viewAllPosts": "查看所有帖子"
-  },
-  "subscribeSection": {
-    "title": "保持关注",
-    "subtitle": "每周获取 Ergo 发布、资助、开发者会议和精选文章",
-    "socialLinks": {
-      "discord": "Discord",
-      "twitter": "推特",
-      "telegram": "Telegram"
-    },
-    "privacyNotice": "我们尊重您的隐私。您的电子邮件仅用于 Ergo 更新，绝不会与第三方共享。您可以随时一键取消订阅。"
-  },
-  "ecosystemShowcase": {
-    "title": "去中心化一切",
-    "exploreEcosystem": "探索生态系统",
-    "categories": {
-      "defi": "DEFI",
-      "privacy": "隐私",
-      "stable": "稳定资产",
-      "gaming": "游戏"
-    },
-    "projects": {
-      "rosenBridge": {
-        "title": "Rosen Bridge",
-        "subtitle": "连接 Ergo 生态系统",
-        "description": "通过 Rosen Bridge 在 Ergo 与 Bitcoin、Ethereum、Cardano、BSC 等主流区块链之间无缝转移资产。我们的安全观察者与守卫系统解锁跨链流动性和新的 DeFi 可能性。",
-        "cta": "访问 ROSEN BRIDGE",
-        "stats": {
-          "crossChain": {
-            "label": "跨链支持",
-            "value": "BTC, ETH, ADA, BSC & more"
-          },
-          "secureBridge": {
-            "label": "安全桥接",
-            "value": "观察者与守卫模型"
-          },
-          "unlockLiquidity": {
-            "label": "解锁流动性",
-            "value": "进入新市场"
-          }
-        }
-      },
-      "ergoMixer": {
-        "title": "ErgoMixer",
-        "subtitle": "非托管隐私协议",
-        "description": "Ergo 的隐私是可选的，并可支持选择性披露工作流。实际法律合规取决于司法辖区、具体实现，以及协议周边的服务提供者。",
-        "cta": "了解 ERGO 上的隐私工具",
-        "stats": {
-          "mixedVolume": {
-            "label": "混合交易量",
-            "value": "$3.7M"
-          },
-          "privacyScore": {
-            "label": "隐私评分",
-            "value": "99.9%"
-          },
-          "transactions": {
-            "label": "交易次数",
-            "value": "25K+"
-          }
-        }
-      },
-      "sigmaUSD": {
-        "title": "SigmaUSD",
-        "subtitle": "算法稳定币协议",
-        "description": "SigmaUSD 是构建在 Ergo 上的加密抵押算法稳定币协议。它提供了一种去中心化的方式来创造稳定价值，无需依赖传统银行系统或中心化储备。",
-        "cta": "探索 SIGMAUSD",
-        "stats": {
-          "stabilityScore": {
-            "label": "稳定性评分",
-            "value": "99.2%"
-          },
-          "totalSupply": {
-            "label": "总供应量",
-            "value": "$2.1M"
-          },
-          "collateralRatio": {
-            "label": "抵押率",
-            "value": "400%"
-          }
-        }
-      },
-      "gaming": {
-        "title": "Ergo 游戏生态",
-        "subtitle": "区块链游戏平台",
-        "description": "通过真正的资产所有权、边玩边赚机制和去中心化锦标赛，体验游戏的未来。由 Ergo 高效安全的区块链基础设施提供支持。",
-        "cta": "在 ERGO 上开始游戏",
-        "stats": {
-          "activeGames": {
-            "label": "活跃游戏",
-            "value": "12"
-          },
-          "players": {
-            "label": "玩家",
-            "value": "5K+"
-          },
-          "gameAssets": {
-            "label": "游戏资产",
-            "value": "10K+"
-          },
-          "rewardsPaid": {
-            "label": "已发放奖励",
-            "value": "$250K"
-          }
-        }
-      }
-    }
-  },
-  "ctaSection": {
-    "title": "准备好构建未来了吗？",
-    "subtitle": "加入 Ergo 生态系统，成为去中心化革命的一部分",
-    "actions": {
-      "getStarted": {
-        "title": "开始使用",
-        "description": "设置钱包并购买 ERG",
-        "label": "立即开始"
-      },
-      "developers": {
-        "title": "面向开发者",
-        "description": "在 Ergo 上构建",
-        "label": "开始构建"
-      },
-      "miners": {
-        "title": "面向矿工",
-        "description": "保护网络安全",
-        "label": "开始挖矿"
-      }
-    }
-  },
-  "whatMakesDifferent": {
-    "title": "ERGO 有何与众不同",
-    "subtitle": "Ergo 将经过验证的加密技术与创新的区块链设计相结合，创建一个可持续、安全且真正去中心化的平台",
-    "features": {
-      "fairLaunch": {
-        "title": "公平发行与工作量证明",
-        "description": "无 ICO、无预挖，由 Autolykos v2 提供安全保障——这是一种抗 ASIC、能效高的工作量证明算法，从第一天起确保公平分配和强健安全。"
-      },
-      "eutxoErgoscript": {
-        "title": "eUTXO 与 ErgoScript 驱动高级 DeFi",
-        "description": "扩展 UTXO 模型与强大的 ErgoScript 语言相结合，使金融应用能够实现高度安全、可预测且富有表达力，推动 DeFi 边界不断扩展。"
-      },
-      "storageRent": {
-        "title": "存储租金保障长期可持续性",
-        "description": "一种新颖机制，通过将闲置数据（\"粉尘\"）的费用回收给矿工，确保网络健康和可预测的运营成本，防止链膨胀并保持链的高效运行。"
-      },
-      "researchDriven": {
-        "title": "研究驱动的创新",
-        "description": "Ergo 建立在同行评审学术研究和第一性原理之上，推动为现实世界长期应用而设计的强健突破性解决方案。"
-      },
-      "privacy": {
-        "title": "强大的可选隐私（Σ-协议）",
-        "description": "Ergo 提供由 Sigma 协议驱动的灵活隐私功能，支持安全多重签名、环签名和零知识证明，为交易提供定制化保密选项。"
-      },
-      "communityLed": {
-        "title": "社区主导的开发",
-        "description": "真正去中心化的开源项目，由全球充满热情的社区成员和开发者主导，确保协议不受中心化控制。"
-      }
-    }
-  },
-  "quickActions": {
-    "title": "开始使用 Ergo",
-    "subtitle": "选择你要探索 Ergo 生态系统的路径",
-    "actions": {
-      "getWallet": {
-        "title": "获取钱包",
-        "description": "设置你的 Ergo 钱包"
-      },
-      "buyErg": {
-        "title": "购买 ERG",
-        "description": "购买 Ergo 代币"
-      },
-      "tryDapp": {
-        "title": "尝试 DApp",
-        "description": "探索去中心化应用"
-      },
-      "mineErg": {
-        "title": "挖矿 ERG",
-        "description": "保护网络安全"
-      },
-      "agentStack": {
-        "title": "代理技术栈",
-        "description": "构建自主代理支付"
-      },
-      "joinCommunity": {
-        "title": "加入社区",
-        "description": "与 Ergo 用户连接"
       }
     }
   },
@@ -712,6 +187,71 @@
     "badge": "智能体经济",
     "heading": "为",
     "headingHighlight": "智能体经济而构建",
-    "body": "自主智能体需要的不仅仅是支付。Ergo在协议层面结合了可编程信用、接受谓词和可验证的储备。"
+    "body": "自主智能体需要的不仅仅是支付。Ergo在协议层面结合了可编程信用、接受谓词和可验证的储备。",
+    "pillars": {
+      "notes": {
+        "text": "可编程的借据。不需要银行，就能发行、转让与兑付无记名票据。"
+      },
+      "rules": {
+        "title": "信任规则",
+        "text": "ErgoScript 验收谓词：“只有在任务哈希相符且未超过期限时，才接受支付”。"
+      },
+      "money": {
+        "title": "社区货币",
+        "text": "用一笔交易创建储备并发行社区货币，协议原生支持。"
+      }
+    }
+  },
+  "clearingHome": {
+    "badge": "自主工作清算",
+    "title": "支付转移价值，清算了结义务。",
+    "text": "智能体经济不会止于支付。它需要条款、有上限的信用、工作验证、收据记录，以及没有中央对手方的公开结算。",
+    "openProofs": "打开证明浏览器",
+    "checkGate": "查看信任标准",
+    "loopText": "这就是经济循环：要求了什么、受到什么限制、如何验证，以及在哪里结算。",
+    "steps": {
+      "intent": {
+        "name": "意图",
+        "text": "用户、钱包或智能体说明工作内容。"
+      },
+      "work": {
+        "name": "工作",
+        "text": "由服务商、工具、API 或子智能体执行。"
+      },
+      "credit": {
+        "name": "信用",
+        "text": "有上限的 Note 在最终结算前协调价值。"
+      },
+      "predicate": {
+        "name": "谓词",
+        "text": "由 ErgoScript 定义验收规则。"
+      },
+      "receipt": {
+        "name": "收据",
+        "text": "协议、验证与结算都可以随时查阅。"
+      },
+      "settlement": {
+        "name": "结算",
+        "text": "义务在中立的 PoW 账本上了结。"
+      }
+    },
+    "pathLabel": "开发者路径",
+    "pathText": "创建第一张可验证的智能体收据，并清楚划分与主网的界线。"
+  },
+  "receiptHome": {
+    "badge": "已归档的测试网收据",
+    "title": "跟踪一笔 Ergo 测试网上的 Sage 支付。",
+    "text": "查看金额、Note、结算交易与三个历史 Accord 哈希。原始问题仍保持私密。",
+    "payment": "支付",
+    "block": "区块",
+    "date": "结算日期",
+    "archive": "Accord 归档",
+    "archiveValue": "三个产物哈希",
+    "open": "打开收据",
+    "gate": "主网准入条件",
+    "id": "收据 ID",
+    "status": "已在测试网结算",
+    "proofs": "证明浏览器",
+    "proofsText": "将这张收据与一致性测试、MCP、小组件及主网准入条件一起核对。"
   }
 }

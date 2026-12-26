@@ -101,7 +101,7 @@
       "toolResponse": "ответ инструмента",
       "copied": "Скопировано",
       "copy": "Копировать",
-      "developerServicesErgo": "Сервисы для разработчиков | Ergo",
+      "developerServicesErgo": "Сервисы для разработчиков",
       "aLiveDeveloperWorkbenchForErgoTestnetFaucet": "Интерактивные инструменты разработчика Ergo: кран тестовой сети, проверка адресов, поиск боксов и транзакций, проверка квитанций Sage, хеширование Blake2b, статус MCP и машиночитаемый каталог сервисов.",
       "ergoDeveloperServices": "Сервисы Ergo для разработчиков",
       "fastHelpersForBuildersFaucetInspectorsReceiptVerifier": "Инструменты быстрого доступа: кран, средства проверки, проверка квитанций, хеширование, MCP и текущий статус сервисов.",
@@ -552,7 +552,7 @@
       }
     },
     "ergoConnect": {
-      "ergoConnectWalletBoundaryErgo": "Границы полномочий кошелька в ErgoConnect | Ergo",
+      "ergoConnectWalletBoundaryErgo": "Границы полномочий кошелька в ErgoConnect",
       "aTrustConnectStyleCAIPNativeWalletBoundarySpec": "Спецификация в духе TrustConnect на основе CAIP для автономной работы в Ergo: подключение кошелька, доказательство ErgoAuth, передача через ErgoPay, проверка правил, редуцированные транзакции, квитанции и допуск к основной сети после аудита.",
       "ergoConnectWalletBoundary": "Границы полномочий кошелька в ErgoConnect",
       "connectWalletsDelegateSafelySignOnlyPolicyApproved": "Подключайте кошельки, делегируйте действия с ограниченными полномочиями, подписывайте только разрешённые правилами намерения и связывайте действие агента с проверяемой квитанцией.",
@@ -694,7 +694,7 @@
       "specStatus": "Начальная спецификация для тестовой сети"
     },
     "registry": {
-      "agentServiceRegistryErgo": "Реестр сервисов агентов | Ergo",
+      "agentServiceRegistryErgo": "Реестр сервисов агентов",
       "bootstrapRegistryForErgoAutonomousWorkServicesCapabilities": "Начальный реестр сервисов автономной работы в Ergo: возможности, цены, принимаемые Note, требования к предикатам, схемы квитанций, адреса MCP/OpenAPI, подтверждения и ограничения основной сети.",
       "ergoAgentServiceRegistry": "Реестр сервисов агентов Ergo",
       "machineReadableServiceRegistryForTheErgoAgent": "Машиночитаемый реестр сервисов для проверки работы экономики агентов Ergo в тестовой сети.",
@@ -811,7 +811,7 @@
       "quickstart": "Быстрый старт"
     },
     "payments": {
-      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Клиринг автономной работы и архитектура платежей агентов | Ergo",
+      "autonomousWorkClearingAgentPaymentArchitectureErgo": "Клиринг автономной работы и архитектура платежей агентов",
       "technicalReferenceForAutonomousWorkClearingAndAgent": "Технический справочник по клирингу автономной работы и платежам агентов в Ergo: Reserve, Note, Tracker, Acceptance Predicate, примеры Fleet SDK, квитанции и ограничения на расчёты до прохождения аудита.",
       "autonomousWorkClearingAgentPaymentsOnErgo": "Клиринг автономной работы и платежи агентов на Ergo",
       "reserveNoteTrackerPredicateFourPrimitivesForBuilding": "Reserve, Note, Tracker и Predicate — четыре примитива для создания проверяемых квитанций о расчётах между агентами. С примерами на Fleet SDK.",
@@ -887,7 +887,7 @@
       "ergoAgentEconomyProofExplorer": "Обозреватель подтверждений экономики агентов Ergo",
       "machineReadableProofExplorerForErgoTestnetAgent": "Машиночитаемый обозреватель для тестовой сети Ergo: квитанции экономики агентов, подтверждения соответствия, доступность MCP, состояние пакета виджета и статус допуска по итогам аудита.",
       "publicAPIProbesAndReceiptBundleInspection": "проверки публичного API и изучение комплектов квитанций",
-      "agentEconomyProofExplorerErgo": "Обозреватель подтверждений экономики агентов | Ergo",
+      "agentEconomyProofExplorerErgo": "Обозреватель подтверждений экономики агентов",
       "aPublicProofExplorerForErgoSTestnet": "Публичный обозреватель экономики агентов в тестовой сети Ergo: комплекты квитанций Sage, подтверждения соответствия Accord, состояние MCP, виджет Sage и условия допуска в основную сеть после аудита.",
       "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Изучите действующие подтверждения: платежи тестовой сети, архивные материалы Accord, MCP, пакет виджета и статус допуска в основную сеть.",
       "ergoAgentEconomyProofExplorerText": "Обозреватель подтверждений экономики агентов Ergo",

@@ -1,52 +1,23 @@
 {
   "seo": {
     "defaultTitle": "Ergo — 面向自主工作的 Public Proof Surface",
-    "defaultDescription": "Ergo 是面向自主工作的 PoW/eUTXO 清算層和 public proof surface：可程式化驗收、receipt bundles、wallet policy、DeFi 與 audit-gated settlement。",
+    "defaultDescription": "Ergo 是面向 DeFi、隱私和健全貨幣的 PoW/eUTXO 區塊鏈，也是公開的清算層：自主工作在這裡獲得報酬、得到證明並完成結算。",
     "keywords": "自主工作清算, public proof surface, 可驗證 receipt, wallet policy, agent economy, agentic blockchain, blockchain for AI agents, ergo blockchain, 加密貨幣, DeFi, 智能合約, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
         "title": "Ergo — 自主工作在這裡被支付、證明並清算",
-        "description": "面向自主工作的 PoW/eUTXO 清算層和 public proof surface：報價、可程式化驗收、receipt bundles、wallet policy 與 audit-gated settlement。",
+        "description": "面向 DeFi、隱私和健全貨幣的 PoW/eUTXO 區塊鏈，如今也是自主工作獲得報酬、得到證明並完成結算的公開場所。",
         "keywords": "agentic blockchain, 智能代理區塊鏈, blockchain for AI agents, AI代理區塊鏈, autonomous AI payments blockchain, 自主AI支付, AI agent payments, AI代理支付, ergo blockchain, Ergo區塊鏈, decentralized finance, 去中心化金融, MEV resistant blockchain, 抗MEV區塊鏈, eUTXO model, eUTXO模型, censorship resistant money, 抗審查貨幣, ASIC resistant mining, 抗ASIC挖礦, fair launch cryptocurrency, 公平發行加密貨幣, programmable money, 可程式化貨幣, financial sovereignty, 金融主權, cypherpunk blockchain, 密碼龐克區塊鏈, DeFi, privacy, 隱私, sound money, 健全貨幣, ergo agent economy, Ergo代理經濟",
         "og": {
           "title": "Ergo — 面向自主工作的 Public Proof Surface",
-          "description": "PoW + eUTXO + ErgoScript 支援可程式化信用、可驗證 receipt、wallet policy 和 audit-gated agent settlement。",
+          "description": "面向 DeFi、隱私和健全貨幣的 PoW/eUTXO 區塊鏈，提供自主工作的公開收據、錢包策略，以及以稽核為前提的結算。",
           "siteName": "Ergo Blockchain",
           "imageAlt": "Ergo — 面向自主工作的 Public Proof Surface"
         },
         "twitter": {
           "title": "Ergo — 面向自主工作的 Public Proof Surface",
-          "description": "PoW + eUTXO 用於自主工作 settlement：可程式化信用、receipt bundles、wallet policy 和 audit-gated mainnet claims。"
-        },
-        "heroImageAlt": "Ergo Platform — 面向自主工作的 Public Proof Surface"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "什麼是 Ergo？",
-            "answer": "Ergo 是一個安全的開源工作量證明（PoW）區塊鏈，專為可程式化、抗審查貨幣而設計。它採用 eUTXO 模型，將比特幣的安全性與智能合約能力相結合，提供可選隱私功能和可預測的低手續費（約 $0.01）。"
-          },
-          {
-            "question": "如何購買 ERG？",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet, then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Ergo 是好的投資選擇嗎？",
-            "answer": "Ergo 總供應量固定為 9770 萬 ERG，無預挖，公平發行。它是一條擁有獨特技術（eUTXO、Sigma Protocols）的工作量證明區塊鏈。與所有加密貨幣一樣，請自行研究，僅投入您能承受損失的資金。"
-          },
-          {
-            "question": "為什麼 Ergo 適合自主工作 settlement？",
-            "answer": "Ergo 的 eUTXO 模型提供確定性成本，ErgoScript 可以編碼驗收規則，Babel Fees 降低預先準備原生代幣的需求，而 receipt workflows 將支付、驗證和 settlement 連接起來。當前 agent-economy stack 在 audit gates 開啟前保持 testnet-first。"
-          },
-          {
-            "question": "如何開始使用 Ergo？",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "哪些錢包支援 Ergo？",
-            "answer": "常用的 Ergo 錢包包括：Nautilus（瀏覽器擴充功能）、SAFEW（功能完整的網頁錢包）、Ergo 行動錢包（iOS/Android）、Terminus（行動端）和 Satergo（桌面端）。透過 Ledger 整合還支援硬體錢包。"
-          }
-        ]
+          "description": "面向 DeFi、隱私、健全貨幣和自主工作清算的 PoW/eUTXO：收據、錢包策略，以及稽核後才開放的主網。"
+        }
       }
     }
   },
@@ -66,15 +37,25 @@
     "faq": "常見問題",
     "playbooks": "操作手冊",
     "patterns": "開發模式",
-    "github": "GitHub",
     "grants": "資助",
     "blog": "部落格",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "版權所有。",
-    "copyright": "© {{year}} ERGO PLATFORM. 版權所有。",
     "openSource": "ERGO 是一個開源專案。",
-    "contributeOnGithub": "在 GITHUB 上參與貢獻"
+    "contributeOnGithub": "在 GITHUB 上參與貢獻",
+    "tagline": "沒有主人的貨幣。為自主代理人打造的可程式化結算：抗審查、具確定性、以 eUTXO 為基礎。",
+    "socials": "社群網路上的 Ergo",
+    "label": "網站頁尾",
+    "build": "開發",
+    "agents": "代理人",
+    "firstReceipt": "第一張收據",
+    "publishService": "發布服務",
+    "reputation": "信譽",
+    "acceptJob": "接受工作",
+    "quoteJob": "工作報價",
+    "demos": "示範",
+    "legal": "法律資訊",
+    "terms": "條款",
+    "risk": "風險",
+    "security": "安全",
+    "officialDomains": "官方網域"
   }
 }

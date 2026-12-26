@@ -1,44 +1,4 @@
 {
-  "manifesto": {
-    "title": "MANIFESTO",
-    "content": {
-      "paragraph1": "In un mondo di sorveglianza e controllo crescenti, siamo per la libertà finanziaria e la privacy.",
-      "paragraph2": "Ergo è costruita sui principi fondamentali che hanno guidato la rivoluzione cripto originale: sistemi aperti, senza permessi e sicuri che emancipano le persone comuni.",
-      "paragraph3": "Rifiutiamo la centralizzazione del potere. Rifiutiamo lo stato di sorveglianza. Rifiutiamo la cattura corporativa dei nostri sistemi finanziari.",
-      "paragraph4": "Ergo fornisce gli strumenti per proteggere le interazioni finanziarie attraverso la moneta contrattuale — programmabile, privata e inarrestabile.",
-      "conclusion": "Questa non è solo tecnologia. Questa è resistenza."
-    }
-  },
-  "corePillars": {
-    "title": "PILASTRI FONDAMENTALI",
-    "subtitle": "Ergo unisce principi collaudati con crittografia all'avanguardia",
-    "pillars": {
-      "security": {
-        "title": "SICUREZZA (POW)",
-        "description": "L'algoritmo PoW Autolykos v2 resistente agli ASIC garantisce robusta decentralizzazione, mining equo e sicurezza a lungo termine per tutti."
-      },
-      "programmability": {
-        "title": "PROGRAMMABILITÀ (eUTXO + ERGOSCRIPT)",
-        "description": "Contratti formalmente verificabili, espressivi e sicuri — alimentati da ErgoScript e dal modello eUTXO avanzato."
-      },
-      "sustainability": {
-        "title": "SOSTENIBILITÀ (STORAGE RENT)",
-        "description": "Lo storage rent e i costi prevedibili mantengono la salute della rete a lungo termine e prevengono il bloat della blockchain."
-      },
-      "privacy": {
-        "title": "PRIVACY",
-        "description": "Privacy a livello di protocollo tramite Sigma protocol — che abilitano dApp e transazioni confidenziali."
-      },
-      "oraclePools": {
-        "title": "ORACLE POOL",
-        "description": "Le prime oracle pool veramente decentralizzate — accesso affidabile e senza permessi ai dati off-chain con incentivi integrati."
-      },
-      "devFriendly": {
-        "title": "SVILUPPATORE FRIENDLY",
-        "description": "Documentazione di livello mondiale, strumenti aperti e una comunità vivace e collaborativa rendono la costruzione su Ergo semplice e innovativa."
-      }
-    }
-  },
   "whyErgo": {
     "title": "PERCHÉ ERGO?",
     "subtitle": "Una chain pensata per gli agenti: operare senza identità, prefinanziamento o permesso",
@@ -50,13 +10,13 @@
       },
       "powerfulAndFlexible": {
         "title": "IL PAGAMENTO È IL CONTRATTO",
-        "subtitle": "ErgoScript Acceptance Predicates",
+        "subtitle": "Predicati di accettazione in ErgoScript",
         "description": "Le condizioni sono incorporate nel pagamento stesso. Nessun escrow, nessun oracle, nessun server fidato. Il pagamento codifica ciò che deve essere vero per il riscatto."
       },
       "sustainable": {
-        "title": "ZERO GAS BOOTSTRAPPING",
+        "title": "PARTIRE SENZA GAS",
         "subtitle": "Babel Fees",
-        "description": "Gli agenti pagano le commissioni in qualsiasi token — non solo ERG. Avvia, consegna una Note, opera immediatamente. Nessun wallet prefinanziato necessario."
+        "description": "Gli agenti possono pagare le commissioni con i token supportati, convertiti in ERG, invece di dover sempre avere ERG in anticipo. Avvia l’agente, consegnagli una Note: il primo passo è più semplice."
       }
     },
     "additionalFeatures": {
@@ -71,13 +31,29 @@
         "description": "Nessun multisig di fondazione, nessun cartello di validatori, nessuna pausa d'emergenza. Nessun comitato può congelare i fondi degli agenti o fermare la rete."
       },
       "developer": {
-        "title": "AGENT-READY SDK",
+        "title": "SDK PER AGENTI",
         "subtitle": "Fleet SDK, MCP, LangChain",
         "description": "SDK TypeScript e Python con strumenti LangChain, server MCP per Claude e 10 esempi funzionanti — dai pagamenti base all'orchestrazione multi-agente."
       }
     },
     "titleStart": "Perché",
     "titleHighlight": "Ergo",
-    "titleEnd": "?"
+    "titleEnd": "?",
+    "thesis": "È la stessa tesi, estesa. Le proprietà che fanno di Ergo una chain PoW/eUTXO per DeFi, privacy e moneta solida ne fanno anche una base credibile per il lavoro autonomo: costi prevedibili, condizioni nello script, token nativi e regolamento neutrale.",
+    "soundMoney": "Moneta solida",
+    "sources": {
+      "eutxo": "Documentazione eUTXO",
+      "whitepaper": "Whitepaper di Ergo",
+      "architecture": "Architettura",
+      "accord": "Repository di Accord Protocol",
+      "babel": "Informazioni sulle Babel Fees",
+      "pattern": "Riferimento del pattern",
+      "node": "Codice sorgente del nodo Ergo",
+      "security": "Audit e divulgazioni"
+    },
+    "caveats": {
+      "prototypes": "Le implementazioni di riferimento (ChainCash, SDK Accord) sono prototipi open source, non ancora sottoposti ad audit.",
+      "thirdParty": "dApp, bridge e wallet di terze parti possono avere controlli propri: verifica ogni progetto."
+    }
   }
 }

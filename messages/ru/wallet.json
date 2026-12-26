@@ -1,17 +1,10 @@
 {
   "wallet": {
     "title": "Кошельки",
-    "subtitle": "Защитите ваш ERG",
     "description": "Надёжные кошельки для Ergo",
-    "download": "Скачать",
-    "webWallet": "Веб-кошелёк",
-    "mobileWallet": "Мобильный кошелёк",
-    "desktopWallet": "Десктопный кошелёк",
-    "hardwareWallet": "Аппаратный кошелёк",
     "seo": {
-      "title": "Кошельки — безопасное хранение ERG | Ergo Platform",
+      "title": "Кошельки — безопасное хранение ERG",
       "description": "Найдите лучшие кошельки Ergo для безопасного хранения ERG и проведения транзакций.",
-      "keywords": "кошелёк Ergo, хранение ERG, Nautilus, SAFEW, мобильный кошелёк",
       "ogTitle": "Кошельки Ergo — безопасное хранение ERG",
       "ogDescription": "Найдите лучшие кошельки Ergo для безопасного хранения ERG и проведения транзакций.",
       "twitterTitle": "Кошельки Ergo — безопасное хранение ERG",
@@ -19,55 +12,27 @@
     },
     "types": {
       "mobile": {
-        "title": "Мобильные кошельки",
         "description": "Кошельки для iOS и Android"
       },
       "desktop": {
-        "title": "Десктопные кошельки",
         "description": "Кошельки для Windows, Mac и Linux"
       },
       "hardware": {
-        "title": "Аппаратные кошельки",
         "description": "Решения для холодного хранения"
       },
       "web": {
-        "title": "Веб-кошельки",
         "description": "Браузерные кошельки"
       }
     },
-    "features": {
-      "security": "Безопасность",
-      "usability": "Удобство использования",
-      "features": "Возможности",
-      "platforms": "Платформы"
-    },
     "recommended": {
-      "title": "Рекомендуемые кошельки",
       "description": "Наш выбор для различных сценариев использования"
     },
-    "security_first": "Прежде всего безопасность",
-    "desktop_mobile_mobile_browser_extension_browser": "Десктоп\",\n  mobile: \"Мобильный\",\n  \"browser-extension\": \"Браузер",
-    "hardware_paper_paper_node_node": "Hardware\",\n  paper: \"paper\",\n  node: \"node",
-    "chrome_firefox_android_ios": "Chrome\", \"Firefox\", \"Android\", \"iOS",
-    "windows_macos_linux": "Windows\", \"macOS\", \"Linux",
-    "full_node_integration_enhanced_privacy": "Интеграция с полным узлом\", \"Расширенная конфиденциальность\", \"Офлайн-хранилище\", \"Управление токенами",
-    "desktop_isofficial_true_isrecommended_true": "Десктоп\",\n    isOfficial: true,\n    isRecommended: true,\n    websiteUrl: \"https://satergo.com/",
-    "ergomixer_privacy_quick_setup_no_download_required": "Конфиденциальность ErgoMixer\", \"Быстрая настройка\", \"Не требует загрузки",
-    "browser_websiteurl_https_safew_org": "Браузер\",\n    websiteUrl: \"https://safew.org/",
-    "multi_signature_mobile_first_user_friendly": "Мультиподпись\", \"Мобильный прежде всего\", \"Удобный интерфейс",
-    "cold_storage_physical_confirmation_recovery_phrase": "Холодное хранение\", \"Физическое подтверждение\", \"Фраза восстановления",
-    "hardware_websiteurl_https_www_ledger_com": "Аппаратный\",\n    websiteUrl: \"https://www.ledger.com/",
-    "cold_storage_no_internet_required_printable_keys": "Холодное хранение\", \"Без интернета\", \"Печатаемые ключи",
-    "full_node_integration_cli_api_access_cold_storage": "Интеграция с полным узлом\", \"Доступ CLI/API\", \"Холодное хранение",
-    "offline_key_generation_and_storage": "Генерация и хранение ключей офлайн для максимальной безопасности.",
-    "offer_price": "Offer',\n            price:",
-    "aggregaterating_ratingvalue": "AggregateRating',\n            ratingValue:",
     "schema": {
       "name": "Кошельки Ergo",
       "description": "Коллекция защищённых кошельков для блокчейна Ergo",
       "wallets": {
         "nautilus": {
-          "name": "Кошелёк Nautilus",
+          "name": "Nautilus Wallet",
           "description": "Многофункциональный кошелёк-расширение браузера для Ergo с подключением к dApp"
         },
         "satergo": {
@@ -99,35 +64,19 @@
           "answer": "Для NFT часто выбирают Nautilus благодаря интеграциям с маркетплейсами (например, SkyHarbor). SAFEW тоже поддерживает NFT через расширенный просмотр токенов."
         }
       ]
-    },
-    "ui": {
-      "features": "Возможности",
-      "visitWebsite": "Посетить сайт",
-      "download": "Скачать",
-      "securityTitle": "Прежде всего безопасность",
-      "securityNote": "Всегда загружайте кошельки из официальных источников и проверяйте контрольные суммы для максимальной безопасности.",
-      "platforms": "Платформы",
-      "users": "Пользователи",
-      "rating": "Рейтинг",
-      "recommended": "Рекомендуется",
-      "official": "Официальный",
-      "allWallets": "Все кошельки",
-      "filterBy": "Фильтр по:",
-      "searchWallets": "Поиск кошельков...",
-      "noWalletsFound": "Кошельки, соответствующие вашим критериям, не найдены."
     }
   },
   "walletClient": {
     "hero": {
       "title": "Ergo",
       "titleHighlight": "Кошельки",
-      "subtitle": "Защитите ваш ERG с готовыми к использованию кошельками",
+      "subtitle": "Храните ERG в проверенных некастодиальных кошельках",
       "description": "От расширений браузера до аппаратных устройств — выберите идеальный кошелёк для ваших нужд безопасности. Все кошельки некастодиальные, что даёт вам полный контроль над средствами."
     },
     "quickStart": {
       "title": "Быстрый старт",
       "nautilus": {
-        "name": "Кошелёк Nautilus",
+        "name": "Nautilus Wallet",
         "subtitle": "Браузер — самый популярный"
       },
       "satergo": {
@@ -151,11 +100,10 @@
     },
     "allWallets": {
       "title": "Все кошельки",
-      "subtitle": "надёжные варианты для хранения вашего ERG"
+      "subtitle": "{count, plural, one {# надёжный вариант} few {# надёжных варианта} many {# надёжных вариантов} other {# надёжного варианта}} для хранения ERG"
     },
     "labels": {
       "recommended": "Рекомендуется",
-      "loading": "Загрузка кошельков...",
       "download": "Скачать",
       "visit": "Посетить",
       "securityLevels": {
@@ -168,7 +116,15 @@
         "cold": "Холодный",
         "hybrid": "Гибридный"
       },
-      "verified": "Проверено"
+      "verified": "Проверено",
+      "categories": {
+        "browser": "Браузер",
+        "desktop": "Компьютер",
+        "mobile": "Телефон",
+        "hardware": "Аппаратный",
+        "paper": "Бумажный"
+      },
+      "phishingWarning": "Проверяйте адрес сайта, прежде чем устанавливать кошелёк или подключаться: поддельные страницы встречаются часто."
     },
     "whatsNext": {
       "title": "Что",
@@ -191,129 +147,33 @@
     },
     "wallets": {
       "nautilus": {
-        "name": "Кошелёк Nautilus",
-        "description": "Многофункциональный браузерный кошелёк с подключением dApp и расширенными функциями DeFi",
-        "features": [
-          "Интеграция dApp",
-          "Поддержка аппаратного кошелька",
-          "Мультиподпись",
-          "Управление токенами",
-          "Готов к DeFi"
-        ]
+        "name": "Nautilus Wallet",
+        "description": "Многофункциональный браузерный кошелёк с подключением dApp и расширенными функциями DeFi"
       },
       "satergo": {
         "name": "Кошелёк Satergo",
-        "description": "Десктопный кошелёк с интеграцией полного узла и расширенными функциями конфиденциальности",
-        "features": [
-          "Полный узел",
-          "Интеграция ErgoMixer",
-          "Расширенная конфиденциальность",
-          "Несколько аккаунтов",
-          "Холодное хранение"
-        ]
+        "description": "Десктопный кошелёк с интеграцией полного узла и расширенными функциями конфиденциальности"
       },
       "ergo-wallet-android": {
         "name": "Ergo Wallet (Android)",
-        "description": "Официальный мобильный кошелёк для Android с QR-сканированием и простым интерфейсом",
-        "features": [
-          "Сканирование QR",
-          "Простой интерфейс",
-          "Резервное копирование и восстановление",
-          "Многоязычность",
-          "Подпись офлайн"
-        ]
+        "description": "Официальный мобильный кошелёк для Android с QR-сканированием и простым интерфейсом"
       },
       "ergo-wallet-ios": {
         "name": "Ergo Wallet (iOS)",
-        "description": "Официальный мобильный кошелёк для iOS с интуитивным дизайном и защищённым хранилищем",
-        "features": [
-          "Touch ID",
-          "Face ID",
-          "Резервная копия iCloud",
-          "Простой интерфейс",
-          "Защищённый анклав"
-        ]
+        "description": "Официальный мобильный кошелёк для iOS с интуитивным дизайном и защищённым хранилищем"
       },
       "safew": {
         "name": "SAFEW",
-        "description": "Простой и быстрый кошелёк Ergo — лёгкий десктопный кошелёк с основными функциями",
-        "features": [
-          "Лёгкий",
-          "Быстрая синхронизация",
-          "Несколько аккаунтов",
-          "Поддержка токенов",
-          "Простой интерфейс"
-        ]
+        "description": "Простой и быстрый кошелёк Ergo — лёгкий десктопный кошелёк с основными функциями"
       },
       "ledger": {
         "name": "Аппаратный кошелёк Ledger",
-        "description": "Решение для холодного хранения с поддержкой Ergo для максимальной безопасности",
-        "features": [
-          "Холодное хранение",
-          "Аппаратная безопасность",
-          "Защита PIN-кодом",
-          "Фраза восстановления",
-          "Подпись офлайн"
-        ]
+        "description": "Решение для холодного хранения с поддержкой Ergo для максимальной безопасности"
       },
       "ergo-paper-wallet": {
         "name": "Бумажный кошелёк Ergo",
-        "description": "Генерация защищённых бумажных кошельков для холодного хранения ERG",
-        "features": [
-          "Генерация офлайн",
-          "Холодное хранение",
-          "Без регистрации",
-          "Открытый код",
-          "Максимальная безопасность"
-        ]
+        "description": "Генерация защищённых бумажных кошельков для холодного хранения ERG"
       }
-    },
-    "categories": {
-      "Desktop": "Десктоп",
-      "Mobile": "Мобильный",
-      "Browser": "Браузер",
-      "Hardware": "Аппаратный",
-      "Paper": "Бумажный"
-    },
-    "securityLevels": {
-      "High": "Высокий",
-      "Very High": "Очень высокий",
-      "Maximum": "Максимальный"
-    },
-    "walletTypes": {
-      "Hot": "Горячий",
-      "Cold": "Холодный",
-      "Hybrid": "Гибридный"
-    }
-  },
-  "walletsData": {
-    "nautilus": {
-      "description": "Многофункциональный браузерный кошелёк с подключением dApp и расширенными функциями DeFi",
-      "name": "Кошелёк Nautilus"
-    },
-    "satergo": {
-      "description": "Десктопный кошелёк с интеграцией полного узла и расширенными функциями конфиденциальности",
-      "name": "Кошелёк Satergo"
-    },
-    "ergo-wallet-android": {
-      "description": "Официальный мобильный кошелёк для Android с QR-сканированием и простым интерфейсом",
-      "name": "Ergo Wallet (Android)"
-    },
-    "ergo-wallet-ios": {
-      "description": "Официальный мобильный кошелёк для iOS с интуитивным дизайном и защищённым хранилищем",
-      "name": "Ergo Wallet (iOS)"
-    },
-    "safew": {
-      "description": "Простой и быстрый кошелёк Ergo — лёгкий десктопный кошелёк с основными функциями",
-      "name": "SAFEW"
-    },
-    "ledger": {
-      "description": "Решение для холодного хранения с поддержкой Ergo для максимальной безопасности",
-      "name": "Аппаратный кошелёк Ledger"
-    },
-    "ergo-paper-wallet": {
-      "description": "Генерация защищённых бумажных кошельков для холодного хранения ERG",
-      "name": "Бумажный кошелёк Ergo"
     }
   }
 }
