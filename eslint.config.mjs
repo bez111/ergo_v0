@@ -1,7 +1,6 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
-import reactHooks from "eslint-plugin-react-hooks";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -16,16 +15,17 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Utility scripts (CommonJS, not part of the app)
     "scripts/**",
-    "PR-DIFFS/**",
     "public/monaco/**",
+    // Reports of the test runners
+    "artifacts/**",
+    "playwright-report/**",
+    "test-results/**",
   ]),
   // Custom rule overrides
   {
-    plugins: {
-      "react-hooks": reactHooks,
-    },
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     linterOptions: {
-      reportUnusedDisableDirectives: "off",
+      reportUnusedDisableDirectives: "warn",
     },
     rules: {
       // Downgrade no-explicit-any to warning (too many legitimate uses in data files)
@@ -48,6 +48,11 @@ const eslintConfig = defineConfig([
       "react-hooks/immutability": "off",
       "react-hooks/unsupported-syntax": "off",
     },
+  },
+  // Unit tests load TypeScript sources through jiti, which needs require().
+  {
+    files: ["**/*.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
   },
 ]);
 
