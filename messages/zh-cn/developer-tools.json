@@ -779,8 +779,6 @@
       "agentEconomy": "智能体经济",
       "proofExplorer": "证明浏览器",
       "publicProofExplorer": "公共证明浏览器",
-      "receiptsEndpointsAndGatesADeveloperCanVerify": "开发者可以自行核验的收据、API 端点与准入条件。",
-      "thisIsTheInspectableSurfaceBehindTheAgent": "在这里核查智能体经济的实际运行情况：Sage 测试网支付、历史签名证据、MCP 健康状况、可嵌入组件、近期钱包活动和仍处于关闭状态的主网准入。",
       "jSONProofAPI": "证明 JSON API",
       "discoveryAPI": "资源发现 API",
       "liveHub": "实时状态中心",
@@ -819,14 +817,8 @@
       "open": "打开",
       "explorer": "区块浏览器",
       "receipt": "收据",
-      "ergoAgentEconomyProofExplorer": "Ergo 智能体经济证明浏览器",
       "machineReadableProofExplorerForErgoTestnetAgent": "机器可读的 Ergo 测试网智能体经济证明浏览器，涵盖收据、合规性证据、MCP 健康状况、组件包状态与审计准入状态。",
       "publicAPIProbesAndReceiptBundleInspection": "公共 API 探测与收据包检查",
-      "agentEconomyProofExplorerErgo": "智能体经济证明浏览器",
-      "aPublicProofExplorerForErgoSTestnet": "Ergo 测试网智能体经济的公共证明浏览器，涵盖 Sage 收据包、Accord 合规性证据、MCP 健康状况、Sage 组件和须经审计的主网上线路径。",
-      "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "检查在线证明：测试网支付、历史 Accord 证据、MCP、组件包和主网准入状态。",
-      "ergoAgentEconomyProofExplorerText": "Ergo 智能体经济证明浏览器",
-      "receiptsConformanceEvidenceMCPHealthPackageStateAnd": "在同一公共面板查看收据、合规性证据、MCP 健康状况、软件包状态和审计准入条件。",
       "api": {
         "publicProofExplorerForErgoSTestnetFirst": "用于核查 Ergo 智能体经济的公共证明浏览器，优先面向测试网。API 和 JSON 文件提供可核查的证据。",
         "proofBoard": "证明面板",
@@ -911,7 +903,10 @@
         "all": "全部",
         "receipts": "收据",
         "widget": "组件"
-      }
+      },
+      "metaTitle": "Sage：收据与核验",
+      "title": "可以自己重做的收据与核验。",
+      "intro": "任何人都能核验的 Sage 内容：测试网上的付款、收据、Accord 检查结果，以及面向智能体的服务器状态。"
     },
     "lookup": {
       "eyebrow": "查询",

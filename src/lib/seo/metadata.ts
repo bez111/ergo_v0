@@ -44,7 +44,7 @@ const translatedDeveloperRoutes: ReadonlySet<string> = new Set([
 // Everything a visitor reads on these pages exists in every language.
 const translatedPages: ReadonlySet<string> = new Set([
   ...translatedDeveloperRoutes,
-  "/", "/compare", "/demos", "/ecosystem", "/faq", "/hodlers", "/infographics", "/learn", "/learn/ergoscript", "/miners",
+  "/", "/agent-economy", "/compare", "/demos", "/ecosystem", "/faq", "/hodlers", "/infographics", "/learn", "/learn/ergoscript", "/miners",
   "/start", "/start/community", "/start/comparison", "/start/introduction", "/technology", "/topics", "/use", "/wallet",
 ])
 const partlyTranslated: ReadonlySet<string> = new Set(["/ecosystem/grants", "/topics/agent-economy"])

@@ -779,8 +779,6 @@
       "agentEconomy": "Ajan ekonomisi",
       "proofExplorer": "Kanıt gezgini",
       "publicProofExplorer": "Herkese açık kanıt gezgini",
-      "receiptsEndpointsAndGatesADeveloperCanVerify": "Geliştiricilerin doğrulayabileceği makbuzlar, uç noktalar ve erişim koşulları.",
-      "thisIsTheInspectableSurfaceBehindTheAgent": "Ajan ekonomisinin dayandığı verileri burada inceleyebilirsiniz: Sage test ağı ödemeleri, imzalı geçmiş kanıtlar, MCP’nin çalışma durumu, gömülebilir bileşen, son cüzdan hareketleri ve hâlâ kapalı olan ana ağ erişimi.",
       "jSONProofAPI": "JSON kanıt API’si",
       "discoveryAPI": "Keşif API’si",
       "liveHub": "Canlı durum merkezi",
@@ -819,14 +817,8 @@
       "open": "Aç",
       "explorer": "Gezgin",
       "receipt": "Makbuz",
-      "ergoAgentEconomyProofExplorer": "Ergo ajan ekonomisi kanıt gezgini",
       "machineReadableProofExplorerForErgoTestnetAgent": "Ergo test ağındaki ajan ekonomisi makbuzları, uygunluk kanıtları, MCP’nin çalışma durumu, bileşen paketinin durumu ve denetime bağlı erişim için makinece okunabilir kanıt gezgini.",
       "publicAPIProbesAndReceiptBundleInspection": "herkese açık API kontrolleri ve makbuz paketlerinin incelenmesi",
-      "agentEconomyProofExplorerErgo": "Ajan ekonomisi kanıt gezgini — Ergo",
-      "aPublicProofExplorerForErgoSTestnet": "Ergo test ağındaki ajan ekonomisi için herkese açık kanıt gezgini: Sage makbuz paketleri, Accord uygunluk kanıtları, MCP’nin çalışma durumu, Sage bileşeni ve denetime bağlı ana ağ erişimi.",
-      "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Canlı kanıtları inceleyin: test ağı ödemeleri, Accord’un geçmiş kanıtları, MCP, bileşen paketi ve ana ağ erişim durumu.",
-      "ergoAgentEconomyProofExplorerText": "Ergo ajan ekonomisi kanıt gezgini",
-      "receiptsConformanceEvidenceMCPHealthPackageStateAnd": "Makbuzlar, uygunluk kanıtları, MCP’nin çalışma durumu, paket durumu ve denetim koşulları tek bir açık panoda.",
       "api": {
         "publicProofExplorerForErgoSTestnetFirst": "Önceliği test ağı olan Ergo ajan ekonomisine yönelik herkese açık kanıt gezgini. API ve JSON dosyaları doğrulanabilir kanıt sunar.",
         "proofBoard": "Kanıt panosu",
@@ -911,7 +903,10 @@
         "all": "Tümü",
         "receipts": "Makbuzlar",
         "widget": "Bileşen"
-      }
+      },
+      "metaTitle": "Sage: makbuzlar ve kontroller",
+      "title": "Tekrarlayabileceğiniz makbuzlar ve kontroller.",
+      "intro": "Sage hakkında herkesin kontrol edebilecekleri: test ağındaki ödemeler, makbuzlar, Accord kontrollerinin sonuçları ve ajanlar için sunucunun durumu."
     },
     "lookup": {
       "eyebrow": "Sorgulama",

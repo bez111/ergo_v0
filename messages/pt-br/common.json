@@ -1,6 +1,5 @@
 {
   "interfaceLabels": {
-    "publisher": "Portal da comunidade Ergo",
     "popular": "Buscas populares",
     "recent": "Buscas recentes",
     "clear": "Limpar histórico",
@@ -23,7 +22,6 @@
     "next": "Próximo",
     "home": "Início",
     "startBuilding": "Começar a construir",
-    "viewMore": "Ver mais",
     "blog": "Blog",
     "community": "Comunidade",
     "developers": "Desenvolvedores",
@@ -96,8 +94,6 @@
     "join the community": "Entrar na Comunidade",
     "ecosystem map": "Mapa do Ecossistema",
     "ecosystem grants & funding": "Subsídios e Financiamento do Ecossistema",
-    "clearing": "Clearing",
-    "interop": "Interop",
     "agents": "Economia de agentes",
     "mining": "Mineração",
     "learn": "Centro de aprendizado",

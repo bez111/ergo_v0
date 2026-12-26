@@ -1,6 +1,5 @@
 {
   "interfaceLabels": {
-    "publisher": "Ergo community portal",
     "popular": "Popular searches",
     "recent": "Recent searches",
     "clear": "Clear history",
@@ -23,7 +22,6 @@
     "next": "Next",
     "home": "Home",
     "startBuilding": "Start Building",
-    "viewMore": "View More",
     "blog": "Blog",
     "community": "Community",
     "developers": "Developers",
@@ -96,8 +94,6 @@
     "join the community": "Join the Community",
     "ecosystem map": "Ecosystem Map",
     "ecosystem grants & funding": "Ecosystem Grants & Funding",
-    "clearing": "Clearing",
-    "interop": "Interop",
     "agents": "Agent economy",
     "mining": "Mining",
     "learn": "Learning hub",

@@ -210,7 +210,7 @@ const TRANSLATED_PAGES: [href: string, title: string, description: string, secti
   ["/build/agent-payments/quickstart", "developerTools.paymentQuickstart.metaTitle", "developerTools.paymentQuickstart.intro", "footer.build", "Sage widget chat quickstart"],
   ["/build/agent-payments/policy-playground", "developerTools.policy.walletAgentPolicyPlaygroundErgoAgentPayments", "developerTools.policy.anInteractivePolicyCheckPlaygroundForErgoWallet", "footer.build", "policy playground"],
   ["/build/agent-payments/wallet-agent-runner", "developerTools.walletRunner.walletAgentReferenceRunnerErgoAgentPayments", "developerTools.walletRunner.aTestnetFirstReferenceRunnerForLocalWallet", "footer.build", "runner"],
-  ["/agent-economy/proofs", "developerTools.proofs.agentEconomyProofExplorerErgo", "developerTools.proofs.aPublicProofExplorerForErgoSTestnet", "navigation.agents", "proof explorer receipts evidence"],
+  ["/agent-economy/proofs", "developerTools.proofs.metaTitle", "developerTools.proofs.intro", "navigation.agents", "proof explorer receipts evidence"],
 ]
 
 function translatedPages(t: SearchTexts): SearchItem[] {

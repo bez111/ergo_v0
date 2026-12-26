@@ -779,8 +779,6 @@
       "agentEconomy": "代理人經濟",
       "proofExplorer": "證明瀏覽器",
       "publicProofExplorer": "公共證明瀏覽器",
-      "receiptsEndpointsAndGatesADeveloperCanVerify": "開發者可以自行核驗的收據、API 端點與啟用條件。",
-      "thisIsTheInspectableSurfaceBehindTheAgent": "在這裡核查代理人經濟的實際執行情況：Sage 測試網支付、歷史簽名證據、MCP 健康狀況、可嵌入元件、近期錢包活動和尚未開放的主網。",
       "jSONProofAPI": "證明 JSON API",
       "discoveryAPI": "資源發現 API",
       "liveHub": "實時狀態中心",
@@ -819,14 +817,8 @@
       "open": "開啟",
       "explorer": "區塊鏈瀏覽器",
       "receipt": "收據",
-      "ergoAgentEconomyProofExplorer": "Ergo 代理人經濟證明瀏覽器",
       "machineReadableProofExplorerForErgoTestnetAgent": "機器可讀的 Ergo 測試網代理人經濟證明瀏覽器，涵蓋收據、合規性證據、MCP 健康狀況、元件套件狀態與稽核啟用狀態。",
       "publicAPIProbesAndReceiptBundleInspection": "公共 API 探測與收據包檢查",
-      "agentEconomyProofExplorerErgo": "代理人經濟證明瀏覽器",
-      "aPublicProofExplorerForErgoSTestnet": "Ergo 測試網代理人經濟的公共證明瀏覽器，涵蓋 Sage 收據包、Accord 合規性證據、MCP 健康狀況、Sage 元件和須經稽核的主網上線流程。",
-      "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "檢查線上證明：測試網支付、歷史 Accord 證據、MCP、元件套件和主網啟用狀態。",
-      "ergoAgentEconomyProofExplorerText": "Ergo 代理人經濟證明瀏覽器",
-      "receiptsConformanceEvidenceMCPHealthPackageStateAnd": "在同一公共面板檢視收據、合規性證據、MCP 健康狀況、套件狀態和稽核啟用條件。",
       "api": {
         "publicProofExplorerForErgoSTestnetFirst": "用於核查 Ergo 代理人經濟的公共證明瀏覽器，優先面向測試網。API 和 JSON 檔案提供可核查的證據。",
         "proofBoard": "證明面板",
@@ -911,7 +903,10 @@
         "all": "全部",
         "receipts": "收據",
         "widget": "元件"
-      }
+      },
+      "metaTitle": "Sage：收據與核驗",
+      "title": "可以自己重做的收據與核驗。",
+      "intro": "任何人都能核驗的 Sage 內容：測試網路上的付款、收據、Accord 檢查結果，以及面向代理的伺服器狀態。"
     },
     "lookup": {
       "eyebrow": "查詢",

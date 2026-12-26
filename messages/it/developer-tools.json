@@ -779,8 +779,6 @@
       "agentEconomy": "Economia degli agenti",
       "proofExplorer": "Esploratore delle prove",
       "publicProofExplorer": "Esploratore pubblico delle prove",
-      "receiptsEndpointsAndGatesADeveloperCanVerify": "Ricevute, endpoint e condizioni di accesso che uno sviluppatore può verificare.",
-      "thisIsTheInspectableSurfaceBehindTheAgent": "Esamina i riscontri concreti dell’economia degli agenti: pagamenti Sage sulla rete di test, prove storiche firmate, funzionamento di MCP, widget incorporabile, attività recente del portafoglio e accesso tuttora chiuso alla rete principale.",
       "jSONProofAPI": "API JSON delle prove",
       "discoveryAPI": "API di ricerca dei servizi",
       "liveHub": "Pannello in tempo reale",
@@ -819,14 +817,8 @@
       "open": "Apri",
       "explorer": "Esploratore",
       "receipt": "Ricevuta",
-      "ergoAgentEconomyProofExplorer": "Esploratore delle prove dell’economia degli agenti Ergo",
       "machineReadableProofExplorerForErgoTestnetAgent": "Esploratore delle prove leggibili dalle macchine: ricevute dell’economia degli agenti sulla rete di test Ergo, prove di conformità, stato di MCP, stato del pacchetto del widget e condizioni dell’audit.",
       "publicAPIProbesAndReceiptBundleInspection": "controlli dell’API pubblica e ispezione dei fascicoli delle ricevute",
-      "agentEconomyProofExplorerErgo": "Esploratore delle prove dell’economia degli agenti",
-      "aPublicProofExplorerForErgoSTestnet": "Un esploratore pubblico delle prove per l’economia degli agenti sulla rete di test Ergo: fascicoli delle ricevute Sage, prove di conformità ad Accord, stato di MCP, widget Sage e accesso alla rete principale subordinato all’audit.",
-      "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Esamina le prove in tempo reale: pagamenti sulla rete di test, prove storiche Accord, MCP, pacchetto del widget e stato dell’accesso alla rete principale.",
-      "ergoAgentEconomyProofExplorerText": "Esploratore delle prove dell’economia degli agenti Ergo",
-      "receiptsConformanceEvidenceMCPHealthPackageStateAnd": "Un pannello pubblico riunisce ricevute, prove di conformità, stato di MCP, stato del pacchetto e condizioni dell’audit.",
       "api": {
         "publicProofExplorerForErgoSTestnetFirst": "Esploratore pubblico delle prove dell’economia degli agenti Ergo, sviluppata in primo luogo per la rete di test. L’API e i documenti JSON costituiscono elementi di prova e non svolgono la funzione di pagine promozionali per i motori di ricerca.",
         "proofBoard": "Pannello delle prove",
@@ -911,7 +903,10 @@
         "all": "Tutti",
         "receipts": "Ricevute",
         "widget": "Widget"
-      }
+      },
+      "metaTitle": "Sage: ricevute e verifiche",
+      "title": "Ricevute e verifiche che puoi ripetere.",
+      "intro": "Che cosa chiunque può verificare di Sage: i pagamenti sulla rete di test, le ricevute, i risultati delle verifiche Accord e lo stato del server per gli agenti."
     },
     "lookup": {
       "eyebrow": "Ricerca",

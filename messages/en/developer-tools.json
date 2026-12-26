@@ -779,8 +779,6 @@
       "agentEconomy": "Agent Economy",
       "proofExplorer": "Proof Explorer",
       "publicProofExplorer": "Public proof explorer",
-      "receiptsEndpointsAndGatesADeveloperCanVerify": "Receipts, endpoints, and gates a developer can verify.",
-      "thisIsTheInspectableSurfaceBehindTheAgent": "This is the inspectable surface behind the Agent Economy story: Sage testnet payments, historical signed evidence, MCP health, the embeddable widget, recent wallet activity, and the closed mainnet gate.",
       "jSONProofAPI": "JSON proof API",
       "discoveryAPI": "Discovery API",
       "liveHub": "Live hub",
@@ -819,14 +817,8 @@
       "open": "Open",
       "explorer": "Explorer",
       "receipt": "Receipt",
-      "ergoAgentEconomyProofExplorer": "Ergo Agent Economy Proof Explorer",
       "machineReadableProofExplorerForErgoTestnetAgent": "Machine-readable proof explorer for Ergo testnet agent economy receipts, conformance evidence, MCP health, widget package state, and audit gate status.",
       "publicAPIProbesAndReceiptBundleInspection": "public API probes and receipt bundle inspection",
-      "agentEconomyProofExplorerErgo": "Agent Economy Proof Explorer",
-      "aPublicProofExplorerForErgoSTestnet": "A public proof explorer for Ergo's testnet agent economy: Sage receipt bundles, Accord conformance evidence, MCP health, Sage widget, and the audit-gated mainnet path.",
-      "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Inspect the live proof surface: testnet payments, historical Accord evidence, MCP, widget package, and mainnet gate state.",
-      "ergoAgentEconomyProofExplorerText": "Ergo Agent Economy proof explorer",
-      "receiptsConformanceEvidenceMCPHealthPackageStateAnd": "Receipts, conformance evidence, MCP health, package state, and audit gate in one public board.",
       "api": {
         "publicProofExplorerForErgoSTestnetFirst": "Public proof explorer for Ergo's testnet-first agent economy surfaces. API and JSON artifacts are evidence, not SEO landing pages.",
         "proofBoard": "Proof board",
@@ -911,7 +903,10 @@
         "all": "All",
         "receipts": "Receipts",
         "widget": "Widget"
-      }
+      },
+      "metaTitle": "Sage: receipts and checks",
+      "title": "Receipts and checks that you can repeat.",
+      "intro": "What anybody can check about Sage: payments on the test network, receipts, the results of the Accord checks and the state of the server for agents."
     },
     "lookup": {
       "eyebrow": "Lookup",

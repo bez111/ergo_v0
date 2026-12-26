@@ -1,6 +1,5 @@
 {
   "interfaceLabels": {
-    "publisher": "Ergo コミュニティポータル",
     "popular": "人気の検索",
     "recent": "最近の検索",
     "clear": "履歴を消去",
@@ -23,7 +22,6 @@
     "next": "次へ",
     "home": "ホーム",
     "startBuilding": "構築を始める",
-    "viewMore": "もっと見る",
     "blog": "ブログ",
     "community": "コミュニティ",
     "developers": "開発者",
@@ -96,8 +94,6 @@
     "join the community": "コミュニティに参加",
     "ecosystem map": "エコシステムマップ",
     "ecosystem grants & funding": "エコシステムの助成金と資金調達",
-    "clearing": "Clearing",
-    "interop": "Interop",
     "agents": "エージェント経済",
     "mining": "マイニング",
     "learn": "学習ガイド",

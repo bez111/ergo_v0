@@ -1,6 +1,5 @@
 {
   "interfaceLabels": {
-    "publisher": "Ergo 社区门户",
     "popular": "热门搜索",
     "recent": "最近搜索",
     "clear": "清除历史记录",
@@ -23,7 +22,6 @@
     "next": "下一个",
     "home": "首页",
     "startBuilding": "开始构建",
-    "viewMore": "查看更多",
     "blog": "博客",
     "community": "社区",
     "developers": "开发者",
@@ -96,8 +94,6 @@
     "join the community": "加入社区",
     "ecosystem map": "生态系统地图",
     "ecosystem grants & funding": "生态系统资助与融资",
-    "clearing": "Clearing",
-    "interop": "Interop",
     "agents": "智能体经济",
     "mining": "挖矿",
     "learn": "学习中心",

@@ -1,6 +1,5 @@
 {
   "interfaceLabels": {
-    "publisher": "Ergo topluluk portalı",
     "popular": "Popüler aramalar",
     "recent": "Son aramalar",
     "clear": "Geçmişi temizle",
@@ -23,7 +22,6 @@
     "next": "Sonraki",
     "home": "Ana sayfa",
     "startBuilding": "İnşa etmeye başla",
-    "viewMore": "Daha fazla görüntüle",
     "blog": "Blog",
     "community": "Topluluk",
     "developers": "Geliştiriciler",
@@ -96,8 +94,6 @@
     "join the community": "Topluluğa katıl",
     "ecosystem map": "Ekosistem haritası",
     "ecosystem grants & funding": "Ekosistem hibeleri ve finansman",
-    "clearing": "Clearing",
-    "interop": "Interop",
     "agents": "Ajan ekonomisi",
     "mining": "Madencilik",
     "learn": "Öğrenme merkezi",

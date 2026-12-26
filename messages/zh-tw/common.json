@@ -1,6 +1,5 @@
 {
   "interfaceLabels": {
-    "publisher": "Ergo 社群入口網站",
     "popular": "熱門搜尋",
     "recent": "最近搜尋",
     "clear": "清除紀錄",
@@ -23,7 +22,6 @@
     "next": "下一個",
     "home": "首頁",
     "startBuilding": "開始構建",
-    "viewMore": "查看更多",
     "blog": "部落格",
     "community": "社群",
     "developers": "開發者",
@@ -96,8 +94,6 @@
     "join the community": "加入社群",
     "ecosystem map": "生態系統地圖",
     "ecosystem grants & funding": "生態系統資助與融資",
-    "clearing": "Clearing",
-    "interop": "Interop",
     "agents": "代理人經濟",
     "mining": "挖礦",
     "learn": "學習中心",

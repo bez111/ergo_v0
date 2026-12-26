@@ -234,7 +234,7 @@ export function ProofExplorerClient({
           <div className="mx-auto max-w-7xl min-w-0">
             <Breadcrumbs
               items={[
-                { name: tr("agentEconomy"), href: "/agent-economy" },
+                { name: "Sage", href: "/agent-economy/live" },
                 { name: tr("proofExplorer"), href: "/agent-economy/proofs" },
               ]}
               className="mb-8"
@@ -245,14 +245,14 @@ export function ProofExplorerClient({
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <ReceiptText className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    {tr("publicProofExplorer")}
+                    Sage
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  {tr("receiptsEndpointsAndGatesADeveloperCanVerify")}
+                  {tr("title")}
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  {tr("thisIsTheInspectableSurfaceBehindTheAgent")}
+                  {tr("intro")}
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -620,7 +620,7 @@ function ProofExplorerJsonLd({ data, canonical }: { data: ProofExplorerResponse 
   const ld = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: tr("ergoAgentEconomyProofExplorer"),
+    name: tr("metaTitle"),
     description:
       tr("machineReadableProofExplorerForErgoTestnetAgent"),
     inLanguage: Intl.getCanonicalLocales(locale)[0],

@@ -1,6 +1,5 @@
 {
   "interfaceLabels": {
-    "publisher": "Портал сообщества Ergo",
     "popular": "Популярные запросы",
     "recent": "Недавние запросы",
     "clear": "Очистить историю",
@@ -23,7 +22,6 @@
     "next": "Далее",
     "home": "Главная",
     "startBuilding": "Начать разработку",
-    "viewMore": "Подробнее",
     "blog": "Блог",
     "community": "Сообщество",
     "developers": "Разработчики",
@@ -96,8 +94,6 @@
     "join the community": "Вступить в сообщество",
     "ecosystem map": "Карта экосистемы",
     "ecosystem grants & funding": "Гранты экосистемы",
-    "clearing": "Клиринг",
-    "interop": "Совместимость",
     "agents": "Экономика агентов",
     "mining": "Майнинг",
     "learn": "Учебные материалы",

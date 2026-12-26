@@ -779,8 +779,6 @@
       "agentEconomy": "Agentenökonomie",
       "proofExplorer": "Nachweis-Explorer",
       "publicProofExplorer": "Öffentlicher Nachweis-Explorer",
-      "receiptsEndpointsAndGatesADeveloperCanVerify": "Belege, Endpunkte und Freigaben selbst überprüfen.",
-      "thisIsTheInspectableSurfaceBehindTheAgent": "Hier lassen sich Sage-Zahlungen im Testnetz, ältere signierte Nachweise, der MCP-Status, das einbettbare Widget, aktuelle Wallet-Aktivitäten und die Sperre für das Hauptnetz nachvollziehen.",
       "jSONProofAPI": "Nachweis-API als JSON",
       "discoveryAPI": "API zur Dienstsuche",
       "liveHub": "Live-Übersicht",
@@ -819,14 +817,8 @@
       "open": "Öffnen",
       "explorer": "Explorer",
       "receipt": "Beleg",
-      "ergoAgentEconomyProofExplorer": "Nachweis-Explorer für die Ergo-Agentenökonomie",
       "machineReadableProofExplorerForErgoTestnetAgent": "Maschinenlesbare Übersicht zu Belegen der Ergo-Agentenökonomie im Testnetz, Konformitätsnachweisen, MCP-Verfügbarkeit, Widget-Paket und Audit-Freigabe.",
       "publicAPIProbesAndReceiptBundleInspection": "Prüfung öffentlicher API-Endpunkte und Untersuchung der Belegpakete",
-      "agentEconomyProofExplorerErgo": "Nachweis-Explorer für die Agentenökonomie",
-      "aPublicProofExplorerForErgoSTestnet": "Öffentlicher Nachweis-Explorer für die Ergo-Agentenökonomie im Testnetz: Sage-Belegpakete, Accord-Konformitätsnachweise, MCP-Verfügbarkeit, Sage-Widget und Voraussetzungen für die Hauptnetzfreigabe.",
-      "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Aktuelle Testnetzzahlungen, historische Accord-Nachweise, MCP-Status, Widget-Paket und Hauptnetzfreigabe prüfen.",
-      "ergoAgentEconomyProofExplorerText": "Ergo-Nachweis-Explorer für die Agentenökonomie",
-      "receiptsConformanceEvidenceMCPHealthPackageStateAnd": "Belege, Konformitätsnachweise, MCP-Verfügbarkeit, Paketstatus und Audit-Freigabe in einer öffentlichen Übersicht.",
       "api": {
         "publicProofExplorerForErgoSTestnetFirst": "Öffentlicher Explorer für Nachweise der Ergo-Agentenökonomie im Testnetz. Die API und ihre JSON-Daten dienen als Belege.",
         "proofBoard": "Nachweisübersicht",
@@ -911,7 +903,10 @@
         "all": "Alle",
         "receipts": "Belege",
         "widget": "Widget"
-      }
+      },
+      "metaTitle": "Sage: Quittungen und Prüfungen",
+      "title": "Quittungen und Prüfungen, die Sie wiederholen können.",
+      "intro": "Was jeder an Sage prüfen kann: Zahlungen im Testnetz, Quittungen, die Ergebnisse der Accord-Prüfungen und den Zustand des Servers für Agenten."
     },
     "lookup": {
       "eyebrow": "Abfrage",

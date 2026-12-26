@@ -779,8 +779,6 @@
       "agentEconomy": "Économie des agents",
       "proofExplorer": "Explorateur de preuves",
       "publicProofExplorer": "Explorateur public de preuves",
-      "receiptsEndpointsAndGatesADeveloperCanVerify": "Des reçus, des points d’accès et des conditions d’accès que les développeurs peuvent vérifier.",
-      "thisIsTheInspectableSurfaceBehindTheAgent": "Examinez les éléments concrets de l’économie des agents : paiements Sage sur le réseau de test, preuves historiques signées, fonctionnement de MCP, widget intégrable, activité récente du portefeuille et accès toujours fermé au réseau principal.",
       "jSONProofAPI": "API JSON des preuves",
       "discoveryAPI": "API de découverte",
       "liveHub": "Tableau de bord en direct",
@@ -819,14 +817,8 @@
       "open": "Ouvrir",
       "explorer": "Explorateur",
       "receipt": "Reçu",
-      "ergoAgentEconomyProofExplorer": "Explorateur de preuves de l’économie des agents Ergo",
       "machineReadableProofExplorerForErgoTestnetAgent": "Explorateur de preuves lisibles par machine : reçus de l’économie des agents sur le réseau de test Ergo, preuves de conformité, état de MCP, état du paquet du widget et conditions d’audit.",
       "publicAPIProbesAndReceiptBundleInspection": "vérifications de l’API publique et examen des dossiers de reçu",
-      "agentEconomyProofExplorerErgo": "Explorateur de preuves de l’économie des agents",
-      "aPublicProofExplorerForErgoSTestnet": "Un explorateur public de preuves pour l’économie des agents sur le réseau de test Ergo : dossiers de reçu Sage, preuves de conformité Accord, état de MCP, widget Sage et passage au réseau principal conditionné à un audit.",
-      "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "Examinez les preuves disponibles en direct : paiements sur le réseau de test, preuves historiques Accord, MCP, paquet du widget et état de l’accès au réseau principal.",
-      "ergoAgentEconomyProofExplorerText": "Explorateur de preuves de l’économie des agents Ergo",
-      "receiptsConformanceEvidenceMCPHealthPackageStateAnd": "Un tableau public réunit les reçus, les preuves de conformité, l’état de MCP, celui du paquet et les conditions d’audit.",
       "api": {
         "publicProofExplorerForErgoSTestnetFirst": "Explorateur public des preuves de l’économie des agents Ergo, conçue d’abord pour le réseau de test. L’API et les documents JSON constituent des éléments de preuve, sans vocation de pages de référencement.",
         "proofBoard": "Tableau des preuves",
@@ -911,7 +903,10 @@
         "all": "Tous",
         "receipts": "Reçus",
         "widget": "Widget"
-      }
+      },
+      "metaTitle": "Sage : reçus et vérifications",
+      "title": "Des reçus et des vérifications que vous pouvez refaire.",
+      "intro": "Ce que chacun peut vérifier à propos de Sage : les paiements sur le réseau de test, les reçus, les résultats des vérifications Accord et l’état du serveur pour agents."
     },
     "lookup": {
       "eyebrow": "Recherche",

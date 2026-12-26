@@ -31,7 +31,7 @@ async function loadMessages(locale: string): Promise<Record<string, unknown>> {
   const files = [
     'agent-economy', 'build', 'common', 'demos', 'home', 'blog', 'community', 'compare', 'content-hubs',
     'developer-tools', 'developers', 'ecosystem', 'ecosystem-projects', 'faq', 'hodlers', 'infographics',
-    'learn', 'manifesto', 'miners', 'patterns', 'seo', 'start',
+    'learn', 'miners', 'patterns', 'seo', 'start',
     'technology', 'use', 'wallet'
   ];
   

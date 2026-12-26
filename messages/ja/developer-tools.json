@@ -779,8 +779,6 @@
       "agentEconomy": "エージェントエコノミー",
       "proofExplorer": "証明エクスプローラー",
       "publicProofExplorer": "公開証明エクスプローラー",
-      "receiptsEndpointsAndGatesADeveloperCanVerify": "開発者自身が検証できる領収証、エンドポイント、公開条件。",
-      "thisIsTheInspectableSurfaceBehindTheAgent": "エージェントエコノミーの実際の状態を確認できます。Sage のテストネット決済、過去の署名付き証拠、MCP の稼働状況、埋め込みウィジェット、最近のウォレット活動、メインネットの公開条件を掲載しています。",
       "jSONProofAPI": "JSON 証明 API",
       "discoveryAPI": "ディスカバリー API",
       "liveHub": "ライブハブ",
@@ -819,14 +817,8 @@
       "open": "開く",
       "explorer": "エクスプローラー",
       "receipt": "領収証",
-      "ergoAgentEconomyProofExplorer": "Ergo エージェントエコノミー証明エクスプローラー",
       "machineReadableProofExplorerForErgoTestnetAgent": "Ergo テストネット上のエージェント決済領収証、適合性の証拠、MCP の稼働状況、ウィジェットパッケージの状態、監査の進捗を機械可読な形式で公開します。",
       "publicAPIProbesAndReceiptBundleInspection": "公開 API の照会と領収証一式の検査",
-      "agentEconomyProofExplorerErgo": "エージェントエコノミー証明エクスプローラー",
-      "aPublicProofExplorerForErgoSTestnet": "Ergo テストネットのエージェントエコノミー向け公開証明エクスプローラー。Sage の領収証一式、Accord の適合性証拠、MCP の稼働状況、Sage ウィジェット、監査を条件とするメインネット開放を確認できます。",
-      "inspectTheLiveProofSurfaceTestnetPaymentsHistorical": "テストネット決済、過去の Accord 証拠、MCP、ウィジェットパッケージ、メインネットの開放状態を確認できます。",
-      "ergoAgentEconomyProofExplorerText": "Ergo エージェントエコノミー証明エクスプローラー",
-      "receiptsConformanceEvidenceMCPHealthPackageStateAnd": "領収証、適合性の証拠、MCP の稼働状況、パッケージの状態、監査の進捗を一つの公開画面で確認できます。",
       "api": {
         "publicProofExplorerForErgoSTestnetFirst": "Ergo テストネットから始まるエージェントエコノミー向けの公開証明エクスプローラーです。API と JSON 成果物は検証の根拠として提供されています。",
         "proofBoard": "証明一覧",
@@ -911,7 +903,10 @@
         "all": "すべて",
         "receipts": "領収証",
         "widget": "ウィジェット"
-      }
+      },
+      "metaTitle": "Sage：領収書と確認",
+      "title": "自分でもう一度確かめられる領収書と検証。",
+      "intro": "Sageについて誰でも確かめられること：テストネットワークでの支払い、領収書、Accordの検証結果、エージェント用サーバーの状態。"
     },
     "lookup": {
       "eyebrow": "検索",

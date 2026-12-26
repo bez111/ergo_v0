@@ -39,7 +39,7 @@ test("the page sitemap lists reciprocal translations for translated pages only",
         [link.getAttribute("hreflang"), link.getAttribute("href")])),
     ]))
   }, await response.text())
-  for (const path of [...Object.keys(tools), "/miners", "/ecosystem/map"]) {
+  for (const path of ["/agent-economy", "/build/quickstart", "/agent-economy/proofs", "/miners", "/ecosystem/map"]) {
     for (const locale of locales) {
       const alternates = entries[url(path, locale)]
       expect(Object.keys(alternates)).toHaveLength(13)
@@ -47,8 +47,10 @@ test("the page sitemap lists reciprocal translations for translated pages only",
       for (const other of locales) expect(alternates[Intl.getCanonicalLocales(other)[0]]).toBe(url(path, other))
     }
   }
-  for (const path of ["/agent-economy/live", "/ecosystem/grants", "/questions"]) {
+  for (const path of ["/agent-economy/live", "/agent-economy/vs", "/ecosystem/grants", "/questions"]) {
     expect(entries[url(path, "en")]).toBeDefined()
     expect(entries[url(path, "ru")]).toBeUndefined()
   }
+  // Drafts with sample data stay out.
+  for (const path of ["/jobs", "/agents/registry"]) expect(entries[url(path, "en")]).toBeUndefined()
 })

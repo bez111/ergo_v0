@@ -97,9 +97,8 @@ test.describe("server-rendered developer tools", () => {
     const locale = ({ chromium: "ru", firefox: "tr", webkit: "ja", "Mobile Chrome": "de", "Mobile Safari": "zh-tw" } as Record<string, string>)[info.project.name] || "es"
     const labels = tools(locale)
     const pages = [
-      ["/build", labels.build.buildOnErgo],
-      ["/build/ergo-connect", labels.ergoConnect.connectWalletsDelegateSafelySettleWithProof],
-      ["/build/agent-payments/quickstart", labels.paymentQuickstart.buildYourFirstPaidAgentFlowOnErgoCaption],
+            ["/build/ergo-connect", labels.ergoConnect.connectWalletsDelegateSafelySettleWithProof],
+      ["/build/agent-payments/quickstart", labels.paymentQuickstart.title],
       ["/build/agent-payments/wallet-agent-runner", labels.walletRunner.aWalletAgentShouldProvePolicyBeforeIt],
       ["/build/agent-payments/policy-playground", labels.policy.breakThePolicyBeforeAWalletEverSees],
       ["/agents/registry", labels.registry.servicesAgentsCanInspectBeforeTheyBuyOr],

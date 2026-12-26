@@ -1,6 +1,5 @@
 {
   "interfaceLabels": {
-    "publisher": "Ergo 커뮤니티 포털",
     "popular": "인기 검색어",
     "recent": "최근 검색어",
     "clear": "기록 삭제",
@@ -23,7 +22,6 @@
     "next": "다음",
     "home": "홈",
     "startBuilding": "구축 시작",
-    "viewMore": "더 보기",
     "blog": "블로그",
     "community": "커뮤니티",
     "developers": "개발자",
@@ -96,8 +94,6 @@
     "join the community": "커뮤니티 참여",
     "ecosystem map": "생태계 지도",
     "ecosystem grants & funding": "생태계 보조금 및 자금",
-    "clearing": "Clearing",
-    "interop": "Interop",
     "agents": "에이전트 경제",
     "mining": "채굴",
     "learn": "학습 자료",
