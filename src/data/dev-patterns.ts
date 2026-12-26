@@ -2446,7 +2446,7 @@ async function fulfillBabelBox(opp: BabelOpportunity): Promise<string> {
     feeConsiderations: "Users pay in tokens at a premium over ERG. Arbitrageurs profit from the spread. No protocol-level changes needed.",
 
     implementations: [
-      { project: "Nautilus Wallet", description: "Babel fee support in wallet", url: "https://nautilus.io" }
+      { project: "Nautilus Wallet", description: "Babel fee support in wallet", url: "https://github.com/nautls/nautilus-wallet" }
     ],
 
     publishDate: "2025-01-15"

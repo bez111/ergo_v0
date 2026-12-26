@@ -35,7 +35,7 @@ const githubOrgs = [
 ]
 
 const wallets = [
-  { name: "Nautilus Wallet", url: "https://nautilus-wallet.io", note: "Browser extension. Verify the Chrome Web Store listing matches `nautilus-wallet.io` before installing." },
+  { name: "Nautilus Wallet", url: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai", note: "Browser extension. Install it from this Chrome Web Store listing or from github.com/nautls/nautilus-wallet only." },
   { name: "Satergo", url: "https://satergo.com", note: "Desktop wallet. Releases on github.com/Satergo/Satergo only." },
   { name: "SAFEW", url: "https://safew.org", note: "Browser & desktop wallet. Verify the source URL before installing — web wallets carry phishing risk." },
   { name: "Ledger (Ergo app)", url: "https://www.ledger.com", note: "Hardware. Only install via Ledger Live." },

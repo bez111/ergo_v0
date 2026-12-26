@@ -17,7 +17,7 @@ const projects = [
   { name: "Rosen Bridge", category: "INFRASTRUCTURE", url: "https://rosen.tech" },
   { name: "ErgoMixer", category: "PRIVACY", url: "https://ergomixer.io" },
   { name: "Ergo Auction House", category: "NFT", url: "https://ergoauctions.org" },
-  { name: "Nautilus Wallet", category: "WALLETS", url: "https://nautilus-wallet.io" },
+  { name: "Nautilus Wallet", category: "WALLETS", url: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
   { name: "Paideia", category: "DAO", url: "https://paideia.im" },
   { name: "Oracle Pools", category: "ORACLES", url: "https://explorer.ergoplatform.com/en/oracle-pools-list" },
   { name: "Ergo Explorer", category: "TOOLS", url: "https://explorer.ergoplatform.com" },

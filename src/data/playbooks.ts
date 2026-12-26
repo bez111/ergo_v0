@@ -224,7 +224,7 @@ export const playbooks: Playbook[] = [
         description: "Install Nautilus or SAFEW wallet. Write down your seed phrase offline. Never share it with anyone.",
         duration: "30 minutes",
         resources: [
-          { type: 'tool', title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: 'tool', title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
           { type: 'doc', title: "Wallet Security Guide", href: "/wallet" },
         ]
       },
@@ -783,10 +783,10 @@ export const playbooks: Playbook[] = [
     steps: [
       {
         title: "Install Nautilus Wallet",
-        description: "Go to nautilus.io and install the browser extension. Nautilus is the most popular Ergo wallet with full dApp support.",
+        description: "Open the Nautilus listing in the Chrome Web Store and install the extension. Nautilus is the most popular Ergo wallet with full dApp support.",
         duration: "2 minutes",
         resources: [
-          { type: 'link', title: "Nautilus Official Site", href: "https://nautilus.io" },
+          { type: 'link', title: "Nautilus in the Chrome Web Store", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
           { type: 'glossary', title: "What is a Wallet?", href: "/learn/glossary/wallet" },
         ]
       },
@@ -827,7 +827,7 @@ export const playbooks: Playbook[] = [
     
     primaryCTA: {
       label: "Install Nautilus",
-      href: "https://nautilus.io",
+      href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai",
     },
     secondaryCTA: {
       label: "Learn More About Ergo",
@@ -1089,7 +1089,7 @@ export const playbooks: Playbook[] = [
         description: "Configure Nautilus or other wallets to use your local node. Enjoy instant transaction verification and maximum privacy.",
         duration: "10 min",
         resources: [
-          { type: "tool", title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: "tool", title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
         ],
       },
       {
@@ -1171,7 +1171,7 @@ export const playbooks: Playbook[] = [
         description: "Connect Nautilus wallet to the SigmaUSD interface. Ensure you have ERG for minting and transaction fees.",
         duration: "5 min",
         resources: [
-          { type: "tool", title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: "tool", title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
         ],
       },
       {
@@ -1269,7 +1269,7 @@ export const playbooks: Playbook[] = [
         description: "Connect your wallet on the source chain. For Ergo, use Nautilus. For other chains, use compatible wallets like MetaMask or Nami.",
         duration: "5 min",
         resources: [
-          { type: "tool", title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: "tool", title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
         ],
       },
       {
@@ -1446,7 +1446,7 @@ export const playbooks: Playbook[] = [
         description: "Each signer generates a keypair and shares their public key. Use secure channels and verify key ownership.",
         duration: "30 min",
         resources: [
-          { type: "tool", title: "Nautilus Wallet", href: "https://nautilus.io" },
+          { type: "tool", title: "Nautilus Wallet", href: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" },
         ],
       },
       {

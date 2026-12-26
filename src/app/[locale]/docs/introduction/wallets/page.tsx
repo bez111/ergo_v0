@@ -32,7 +32,7 @@ const wallets = [
     description: "A very popular browser extension wallet (similar to MetaMask). Enables seamless connection to Ergo dApps. Manages ERG, tokens, and NFTs. Includes privacy features and transaction optimization.",
     bestFor: "Users frequently interacting with DeFi, NFT marketplaces, and other web-based Ergo applications.",
     icon: <Globe className="w-6 h-6 text-cyan-400" />,
-    link: "https://nautiluswallet.io/"
+    link: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai"
   },
   {
     name: "Satergo",
@@ -297,7 +297,7 @@ export default function WalletsPage() {
       <div className="bg-gradient-to-r from-orange-400/10 to-cyan-400/10 border border-orange-400/20 rounded-xl p-5 flex items-center gap-4">
         <AlertTriangle className="w-7 h-7 text-orange-400" />
         <div>
-          <span className="font-semibold text-orange-300">Funds stuck in Yoroi?</span> Yoroi wallet no longer supports Ergo. If you have funds in an old Yoroi Ergo wallet and know the password, you might be able to use this <a href="https://ergowallet.io/yoroi-recovery" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">community recovery tool</a> to send funds to a new Ergo wallet. Alternatively, check the <a href="https://ergoplatform.org/en/blog/access-issues-guide/" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">access issues guide</a> for other troubleshooting tips.
+          <span className="font-semibold text-orange-300">Funds stuck in Yoroi?</span> Yoroi wallet no longer supports Ergo. If you have funds in an old Yoroi Ergo wallet and know the password, you might be able to use this <a href="https://github.com/satsen/yoroi-ergo-wallet-recover" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">community recovery tool</a> to send funds to a new Ergo wallet. Alternatively, check the <a href="https://ergoplatform.org/en/blog/access-issues-guide/" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">access issues guide</a> for other troubleshooting tips.
         </div>
       </div>
       {/* Canonical wallet registry pointer — keep this docs page short and

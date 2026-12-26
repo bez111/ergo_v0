@@ -225,7 +225,7 @@ export default function DevelopersGuide() {
                 <h3 className="text-lg font-semibold text-orange-300 mb-3">Core Infrastructure</h3>
                 <ul className="list-disc pl-6 text-gray-300 space-y-2">
                   <li><strong>Node:</strong> <Link href="/docs/developers/infrastructure" className="text-cyan-400 hover:underline">How to run an Ergo node</Link></li>
-                  <li><strong>Wallet:</strong> <a href="https://nautiluswallet.io/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Nautilus Wallet (dev use) <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
+                  <li><strong>Wallet:</strong> <a href="https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Nautilus Wallet (dev use) <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
                   <li><strong>Testnet Faucet:</strong> <a href="https://testnet.ergofaucet.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Get test ERG here <ExternalLink className="inline w-4 h-4 ml-1" /></a></li>
                 </ul>
               </div>
@@ -642,7 +642,7 @@ export default function DevelopersGuide() {
                 <ul className="space-y-2 text-gray-300">
                   <li><Link href="/docs/developers/infrastructure/node" className="text-cyan-400 hover:underline">Node Configuration</Link></li>
                   <li><a href="https://testnet.ergofaucet.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Testnet Faucet <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
-                  <li><a href="https://nautiluswallet.io/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Nautilus Wallet <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
+                  <li><a href="https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Nautilus Wallet <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
                 </ul>
               </div>
               <div>

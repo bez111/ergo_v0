@@ -225,7 +225,7 @@ The wallet integrates Ledger hardware wallet support for maximum security, allow
 
 Nautilus also integrates with ErgoMixer for optional transaction privacy, demonstrating how wallets can enhance user sovereignty without compromising usability. The wallet supports all Ergo native tokens, displays NFTs, and provides real-time portfolio tracking. With its open-source codebase and active development, Nautilus Wallet represents the gold standard for cryptocurrency wallets that prioritize user control and privacy.`,
     icon: "🔒", 
-    url: "https://nautilus-wallet.io",
+    url: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai",
     github: "https://github.com/capt-nemo429/nautilus-wallet",
     twitter: "https://twitter.com/ArmeanioMing",
     features: ["Browser Extension", "Mobile App", "Ledger Support", "dApp Connector", "Multi-wallet"],
