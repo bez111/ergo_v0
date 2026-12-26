@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Mit Ergo entwickeln",
+    "breadcrumb": "Entwickeln",
+    "description": "Starten Sie das Beispiel für die Bezahlung von KI-Agenten, schreiben Sie Verträge im Browser und finden Sie Testmünzen, Werkzeuge und Dokumentation zur Ergo-Blockchain.",
+    "intro": "Beginnen Sie mit dem Beispiel für die Bezahlung von Agenten oder gehen Sie direkt zu den Werkzeugen.",
+    "quickstart": "Ein ganzer bezahlter Auftrag auf Ihrem Rechner, mit dem Vertrag und seinen Tests.",
+    "playground": "Schreiben Sie einen Vertrag und übersetzen Sie ihn im Browser. Sie müssen nichts installieren.",
+    "patterns": "Kurze Verträge mit Erklärungen: Zeitsperren, gemeinsame Wallets, Auktionen und mehr.",
+    "tools": "Testmünzen, ein Blick in Adressen, Boxen und Transaktionen und ein Rechner für Hashwerte.",
+    "docs": "Wie Boxen, Transaktionen und die Vertragssprache funktionieren."
+  },
   "buildPage": {
     "hero": {
       "tag": "Technische Architektur",
-      "titleStart": "Agent-Zahlungs-Stack: ",
-      "titleHighlight": "Referenzarchitektur",
-      "description": "Referenzarchitektur für Entwickler im Testnet: Accord-Vereinbarungen, Prüf- und Abrechnungsbelege, Wallet-Richtlinien und programmierbarer Kredit nach dem Note/Reserve-Muster. Nutzen Sie sie als Entwurfskarte, nicht als fertigen Bauplan für das Mainnet.",
+      "titleStart": "Kredit zwischen Agenten: ",
+      "titleHighlight": "So könnte er funktionieren",
+      "description": "Eine Idee mit Code: Eine Reserve hält das Geld, Notes versprechen einen Teil davon, und ein Vertrag prüft die Bedingungen. Das ist ein Prototyp für das Testnetz und nicht bereit für echtes Geld.",
       "ctaChainCash": "ChainCash-Repository",
       "ctaCodeExamples": "Code-Beispiele",
       "ctaLiveDemos": "Testnet-Demos"
     },
     "breadcrumbs": {
       "agentEconomy": "Agent-Ökonomie",
-      "agentPayments": "Agent-Zahlungen"
+      "agentPayments": "Kredit zwischen Agenten"
     },
     "primitives": {
       "sectionLabel": "Die vier Primitive",

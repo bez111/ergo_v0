@@ -64,7 +64,7 @@
       "quickstart": "Quickstart",
       "playground": "Contract playground",
       "patterns": "Contract examples",
-      "tools": "Libraries and services",
+      "tools": "Developer tools",
       "docs": "Documentation",
       "compare": "Compare",
       "projects": "Projects",
@@ -139,5 +139,9 @@
       "label": "✓ Subscribed",
       "description": "Welcome to the Ergo builders community!"
     }
+  },
+  "demoNotice": {
+    "demo": "This page is about a separate demo for the test network, not about the contract from the home page. To pay an agent only for accepted work, start with <link>How it works</link>.",
+    "draft": "This is a draft with sample data: nobody offers or takes jobs here yet. To pay an agent only for accepted work, start with <link>How it works</link>."
   }
 }

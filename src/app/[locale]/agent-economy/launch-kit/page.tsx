@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -22,49 +23,17 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentEconomyDeveloperLaunchKit } from "@/lib/agent-economy/developer-launch-kit"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 
-const BASE_URL = "https://www.ergoblockchain.org"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Agent Economy Developer Launch Kit",
-    description:
-      "A practical developer launch kit for Ergo's testnet agent economy: live status, policy checks, receipts, MCP, Sage widget, and audit-gated mainnet rules.",
-    alternates: getAlternates("/agent-economy/launch-kit", locale),
-    openGraph: {
-      title: "Ergo Agent Economy Developer Launch Kit",
-      description:
-        "Start from the live cockpit, inspect receipts, try wallet-agent policy checks, call MCP, and embed the Sage widget.",
-      url: getCanonicalUrl("/agent-economy/launch-kit", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo Agent Economy developer launch kit",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Agent Economy Developer Launch Kit",
-      description:
-        "The shortest path for builders: live status, receipt bundle, policy playground, MCP, developer services, and Sage widget.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-  }
+  return agentPageMetadata({
+    path: "/agent-economy/launch-kit",
+    locale,
+    title: "Sage for developers: addresses and first steps",
+    description: "Which address to call first, how to ask for a price, check a payment and read a receipt. Everything runs on the test network.",
+  })
 }
 
 const quickLinks = [
@@ -82,7 +51,7 @@ const quickLinks = [
   },
   {
     label: "Roadmap",
-    href: "/agent-economy/roadmap",
+    href: "/agent-economy/status",
     icon: GitBranch,
     detail: "Strategic map for live surfaces, next repo work, external trust gates, and later provider registry work.",
   },
@@ -136,19 +105,21 @@ const quickLinks = [
   },
 ]
 
-export default function AgentEconomyLaunchKitPage() {
+export default async function AgentEconomyLaunchKitPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const kit = agentEconomyDeveloperLaunchKit
 
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "Launch Kit", href: "/agent-economy/launch-kit" },
+                { name: "Sage", href: "/agent-economy/live" },
+                { name: "For developers", href: "/agent-economy/launch-kit" },
               ]}
               className="mb-8"
             />
@@ -158,17 +129,14 @@ export default function AgentEconomyLaunchKitPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <Rocket className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Developer launch kit
+                    Sage for developers
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  The shortest path from curiosity to a working agent flow.
+                  Connect to Sage.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  This page turns the live proof surface into an operator-grade
-                  checklist: which endpoint to call first, what to inspect,
-                  how to test wallet-agent policy, where receipts live, and
-                  which mainnet claims remain closed.
+                  The addresses of Sage, with a command for each: its state, prices, payments, receipts and limits for wallets. All of it runs on the test network.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <LaunchLink

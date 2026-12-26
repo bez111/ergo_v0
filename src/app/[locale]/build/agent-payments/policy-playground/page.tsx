@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import { SlidersHorizontal } from "lucide-react"
@@ -58,6 +59,7 @@ export default async function WalletAgentPolicyPlaygroundPage({ params }: { para
   const tr = await getTranslations({ locale, namespace: "developerTools.policy" })
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-10 pt-28 sm:px-6 lg:px-8">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />

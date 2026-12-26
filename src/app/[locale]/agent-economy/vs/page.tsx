@@ -70,7 +70,7 @@ const WAYS: { name: string; ours?: true; cells: Record<(typeof ROWS)[number], st
       "When the money moves": "When two of them accept.",
       "If the result is bad": "Nobody accepts it, and the client takes the money back after the deadline.",
       "Money": "ERG and tokens on Ergo, including stablecoins.",
-      "How far it is": "On the test network. No independent audit yet.",
+      "How far it is": "For the test network only. No independent audit yet.",
     },
     links: [["Code", "https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance"]],
   },

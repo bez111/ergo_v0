@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -15,55 +16,20 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentEconomyFirstReceiptFlow } from "@/lib/agent-economy/first-receipt-flow"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const PATH = "/agent-economy/first-receipt"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Build First Agent Receipt",
-    description:
-      "One golden path for developers and agents: inspect the May 21 archived Sage payment, run wallet policy, read OpenAPI/MCP, and verify the closed mainnet gate.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Build First Agent Receipt on Ergo",
-      description:
-        "A concrete testnet proof path from live status to Agreement JSON, Verification Receipt JSON, Settlement Receipt JSON, policy check, and mainnet gate.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo first agent receipt flow",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Build First Agent Receipt on Ergo",
-      description:
-        "One receipt, one policy check, one mainnet gate: the fastest developer path through Ergo's agent proof surface.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-    other: {
-      "ai-content-type": "first-receipt-flow",
-      "ai-topic": "Ergo first receipt flow, archived receipt, wallet policy check, OpenAPI, MCP, mainnet gate",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agent-economy/first-receipt",
+    locale,
+    title: "A Sage payment from start to finish",
+    description: "One payment on the test network, step by step: the price, the payment, the check and the receipt that anybody can look at.",
+  })
 }
 
 const jsonLd = {
@@ -105,11 +71,13 @@ const jsonLd = {
   ],
 }
 
-export default function FirstReceiptPage() {
+export default async function FirstReceiptPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const flow = agentEconomyFirstReceiptFlow
 
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 
@@ -118,8 +86,8 @@ export default function FirstReceiptPage() {
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "First Receipt", href: PATH },
+                { name: "Sage", href: "/agent-economy/live" },
+                { name: "First receipt", href: PATH },
               ]}
               className="mb-8"
             />
@@ -129,14 +97,14 @@ export default function FirstReceiptPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-black/70 px-3 py-1.5">
                   <ReceiptText className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Golden path
+                    Sage
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Inspect a settled testnet receipt.
+                  One payment, from the price to the receipt.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  Start with the May 21 testnet payment. Follow its Note and settlement transaction, inspect the three artifact hashes, then check wallet policy and the mainnet gate.
+                  This payment was made on the test network on 21 May 2026. Follow both transactions, look at the receipt and compare its hashes.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <FlowLink

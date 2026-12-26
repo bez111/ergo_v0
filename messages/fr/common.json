@@ -64,7 +64,7 @@
       "quickstart": "Démarrage rapide",
       "playground": "Atelier de contrats",
       "patterns": "Exemples de contrats",
-      "tools": "Bibliothèques et services",
+      "tools": "Outils pour développeurs",
       "docs": "Documentation",
       "compare": "Comparaison",
       "projects": "Projets",
@@ -139,5 +139,9 @@
       "label": "✓ Abonné",
       "description": "Bienvenue dans la communauté des constructeurs Ergo !"
     }
+  },
+  "demoNotice": {
+    "demo": "Cette page décrit une démo à part pour le réseau de test, pas le contrat de la page d’accueil. Pour payer un agent uniquement pour un travail accepté, commencez par <link>Comment ça marche</link>.",
+    "draft": "C’est un brouillon avec des données d’exemple : personne n’y propose ni n’y prend encore de travail. Pour payer un agent uniquement pour un travail accepté, commencez par <link>Comment ça marche</link>."
   }
 }

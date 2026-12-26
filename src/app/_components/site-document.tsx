@@ -109,7 +109,7 @@ export const siteMetadata: Metadata = {
         secureUrl: `${siteConfig.siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'Ergo — Public Proof Surface for Autonomous Work',
+        alt: 'Pay an AI agent only when the work is accepted',
         type: 'image/png',
       },
     ],

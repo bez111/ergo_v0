@@ -64,7 +64,7 @@
       "quickstart": "Hızlı başlangıç",
       "playground": "Sözleşme deneme alanı",
       "patterns": "Sözleşme örnekleri",
-      "tools": "Kütüphaneler ve hizmetler",
+      "tools": "Geliştirici araçları",
       "docs": "Belgeler",
       "compare": "Karşılaştırma",
       "projects": "Projeler",
@@ -139,5 +139,9 @@
       "label": "✓ Abone Olundu",
       "description": "Ergo inşaatçılar topluluğuna hoş geldiniz!"
     }
+  },
+  "demoNotice": {
+    "demo": "Bu sayfa, ana sayfadaki sözleşmeyi değil, test ağı için ayrı bir demoyu anlatır. Bir ajana yalnızca kabul edilen iş için ödemek istiyorsanız <link>Nasıl çalışır</link> sayfasından başlayın.",
+    "draft": "Bu, örnek veriler içeren bir taslaktır: burada henüz kimse iş vermiyor ya da almıyor. Bir ajana yalnızca kabul edilen iş için ödemek istiyorsanız <link>Nasıl çalışır</link> sayfasından başlayın."
   }
 }

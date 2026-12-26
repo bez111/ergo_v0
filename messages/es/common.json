@@ -64,7 +64,7 @@
       "quickstart": "Inicio rápido",
       "playground": "Laboratorio de contratos",
       "patterns": "Ejemplos de contratos",
-      "tools": "Bibliotecas y servicios",
+      "tools": "Herramientas para desarrollar",
       "docs": "Documentación",
       "compare": "Comparación",
       "projects": "Proyectos",
@@ -139,5 +139,9 @@
       "label": "✓ Suscrito",
       "description": "¡Bienvenido a la comunidad de constructores de Ergo!"
     }
+  },
+  "demoNotice": {
+    "demo": "Esta página trata de una demo aparte para la red de pruebas, no del contrato de la página de inicio. Para pagar a un agente solo por el trabajo aceptado, empieza por <link>Cómo funciona</link>.",
+    "draft": "Esto es un borrador con datos de ejemplo: aquí todavía nadie ofrece ni acepta encargos. Para pagar a un agente solo por el trabajo aceptado, empieza por <link>Cómo funciona</link>."
   }
 }

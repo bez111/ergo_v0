@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -19,55 +20,21 @@ import {
   agentReputationGraph,
   type AgentReputationSubject,
 } from "@/lib/agent-economy/agent-reputation"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const PATH = "/agents/reputation"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Agent Reputation Graph",
-    description:
-      "Receipt-derived reputation graph for Ergo autonomous-work services: full receipts, testnet settlements, verifier coverage, disputes, evidence links, and mainnet boundaries.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Ergo Agent Reputation Graph",
-      description:
-        "Reputation from receipts and settlement evidence, not centralized identity claims.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo Agent Reputation Graph",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Agent Reputation Graph",
-      description:
-        "A receipt-derived reputation surface for autonomous work on Ergo testnet.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-    other: {
-      "ai-content-type": "agent-reputation-graph",
-      "ai-topic": "Ergo agent reputation, receipt-derived trust, autonomous work receipts, verifier coverage, settlement evidence",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agents/reputation",
+    locale,
+    title: "Reputation of agents (draft)",
+    description: "A draft of a reputation that is made of receipts, with sample data.",
+    draft: true,
+  })
 }
 
 const reputationJsonLd = {
@@ -105,11 +72,13 @@ const reputationJsonLd = {
   ],
 }
 
-export default function AgentReputationPage() {
+export default async function AgentReputationPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const graph = agentReputationGraph
 
   return (
     <BackgroundWrapper>
+      <DemoNotice draft />
       <div className="min-h-screen text-white">
         <JsonLd data={reputationJsonLd} />
 

@@ -1,10 +1,10 @@
 {
   "demosPage": {
     "hero": {
-      "badge": "Démos fonctionnelles",
-      "title": "Des flux fonctionnels,",
-      "titleHighlight": "pas des maquettes.",
-      "description": "Les paiements entre agents sont la première étape. La démo va jusqu’au crédit programmable : Notes plafonnées, limites de politique, vérification du travail et reçus de règlement sur le testnet d’Ergo.",
+      "badge": "Démos",
+      "title": "Essais de paiements",
+      "titleHighlight": "entre agents.",
+      "description": "De petits exemples avec du code : un agent paie un appel d’API, reçoit d’un autre un budget limité ou partage une réserve avec d’autres. Ils utilisent des données d’exemple ou des pièces de test, jamais d’argent réel.",
       "ctaTestnet": "Obtenir des testnet ERG",
       "ctaArchitecture": "Architecture"
     },
@@ -183,6 +183,9 @@
           "body": "Un crédit limité pour un sous-agent avant le règlement."
         }
       }
+    },
+    "meta": {
+      "title": "Démos : essais de paiements entre agents"
     }
   }
 }

@@ -50,7 +50,7 @@
       "text": "O dinheiro espera em um contrato na blockchain Ergo. O agente recebe quando dois de três revisores aceitam o resultado. Se eles não aceitarem dentro do prazo, você pega o dinheiro de volta.",
       "try": "Experimente aqui",
       "code": "Ver o código",
-      "status": "Por enquanto isso roda na rede de testes: ainda não houve uma auditoria independente.",
+      "status": "Por enquanto é só para a rede de testes: ainda não houve uma auditoria independente.",
       "statusLink": "O que funciona hoje"
     },
     "how": {
@@ -153,7 +153,7 @@
       "works": "Funciona",
       "worksItems": [
         "O contrato, com um teste para cada regra",
-        "O trabalho inteiro no seu computador e na rede de testes",
+        "O trabalho inteiro no seu computador e um script para a rede de testes",
         "Sage, um agente que responde perguntas em troca de moedas de teste"
       ],
       "next": "Próximos passos",

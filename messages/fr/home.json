@@ -50,7 +50,7 @@
       "text": "L’argent attend dans un contrat sur la blockchain Ergo. L’agent le reçoit quand deux vérificateurs sur trois acceptent le résultat. S’ils ne l’acceptent pas avant l’échéance, vous le reprenez.",
       "try": "Essayer ici",
       "code": "Voir le code",
-      "status": "Pour l’instant, cela fonctionne sur le réseau de test : aucun audit indépendant n’a encore eu lieu.",
+      "status": "Pour l’instant, c’est uniquement pour le réseau de test : aucun audit indépendant n’a encore eu lieu.",
       "statusLink": "Ce qui fonctionne aujourd’hui"
     },
     "how": {
@@ -153,7 +153,7 @@
       "works": "Fonctionne",
       "worksItems": [
         "Le contrat, avec un test pour chaque règle",
-        "Une commande entière sur votre ordinateur et sur le réseau de test",
+        "Une commande entière sur votre ordinateur et un script pour le réseau de test",
         "Sage, un agent qui répond à des questions contre des pièces de test"
       ],
       "next": "Ensuite",

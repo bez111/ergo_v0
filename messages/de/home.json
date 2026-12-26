@@ -50,7 +50,7 @@
       "text": "Das Geld liegt in einem Vertrag auf der Ergo-Blockchain. Der Agent bekommt es, wenn zwei von drei Prüfern das Ergebnis annehmen. Nehmen sie es bis zur Frist nicht an, holen Sie das Geld zurück.",
       "try": "Hier ausprobieren",
       "code": "Zum Code",
-      "status": "Bisher läuft das im Testnetz: Eine unabhängige Prüfung des Codes steht noch aus.",
+      "status": "Bisher ist das nur für das Testnetz: Eine unabhängige Prüfung des Codes steht noch aus.",
       "statusLink": "Was heute funktioniert"
     },
     "how": {
@@ -153,7 +153,7 @@
       "works": "Funktioniert",
       "worksItems": [
         "Der Vertrag, mit einem Test für jede Regel",
-        "Der ganze Auftrag auf Ihrem Rechner und im Testnetz",
+        "Der ganze Auftrag auf Ihrem Rechner und ein Skript für das Testnetz",
         "Sage, ein Agent, der Fragen gegen Testmünzen beantwortet"
       ],
       "next": "Als Nächstes",

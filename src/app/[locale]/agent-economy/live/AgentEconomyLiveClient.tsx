@@ -237,8 +237,7 @@ export function AgentEconomyLiveClient({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "Live Hub", href: "/agent-economy/live" },
+                { name: "Sage", href: "/agent-economy/live" },
               ]}
               className="mb-10"
             />
@@ -248,18 +247,18 @@ export function AgentEconomyLiveClient({
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5 mb-7">
                   <Radio className="w-3.5 h-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Live proof layer
+                    Sage
                   </span>
                 </div>
                 <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[0.96] text-white">
-                  Ergo Agent Economy{" "}
-                  <span className="block text-orange-400">Live Hub</span>
+                  What is running
+                  <span className="block text-orange-400">right now</span>
                 </h1>
                 <p className="mt-7 max-w-3xl text-neutral-300 leading-relaxed text-lg">
-                  One operational board for Sage paid turns, receipt storage,
-                  Accord, MCP, the npm widget, and the ErgoScript playground.
-                  The page tracks what is live, what is blocked, and what must
-                  happen before the stack can claim a protocol pass.
+                  Sage is the assistant in the corner of this site. It answers
+                  simple questions for free and harder ones for test coins. Here
+                  is the state of its parts: payments, receipts, the server for
+                  other agents and the widget.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link

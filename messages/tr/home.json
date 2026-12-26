@@ -50,7 +50,7 @@
       "text": "Para, Ergo blokzincirindeki bir sözleşmede bekler. Üç denetçiden ikisi sonucu kabul edince ajan parayı alır. Son tarihe kadar kabul etmezlerse parayı geri alırsınız.",
       "try": "Burada deneyin",
       "code": "Kodu alın",
-      "status": "Şimdilik test ağında çalışıyor: henüz bağımsız bir denetim yapılmadı.",
+      "status": "Şimdilik yalnızca test ağı için: henüz bağımsız bir denetim yapılmadı.",
       "statusLink": "Bugün neler çalışıyor"
     },
     "how": {
@@ -153,7 +153,7 @@
       "works": "Çalışıyor",
       "worksItems": [
         "Sözleşme, her kuralı için bir testle",
-        "İşin tamamı, bilgisayarınızda ve test ağında",
+        "İşin tamamı bilgisayarınızda ve test ağı için bir betik",
         "Sage, test parası karşılığında soru yanıtlayan bir ajan"
       ],
       "next": "Sırada",

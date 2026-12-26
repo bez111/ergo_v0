@@ -64,7 +64,7 @@
       "quickstart": "Início rápido",
       "playground": "Laboratório de contratos",
       "patterns": "Exemplos de contratos",
-      "tools": "Bibliotecas e serviços",
+      "tools": "Ferramentas para devs",
       "docs": "Documentação",
       "compare": "Comparação",
       "projects": "Projetos",
@@ -139,5 +139,9 @@
       "label": "✓ Inscrito",
       "description": "Bem-vindo à comunidade de construtores Ergo!"
     }
+  },
+  "demoNotice": {
+    "demo": "Esta página trata de uma demo à parte para a rede de testes, não do contrato da página inicial. Para pagar um agente só pelo trabalho aceito, comece por <link>Como funciona</link>.",
+    "draft": "Isto é um rascunho com dados de exemplo: aqui ninguém oferece nem aceita trabalhos ainda. Para pagar um agente só pelo trabalho aceito, comece por <link>Como funciona</link>."
   }
 }

@@ -1,10 +1,10 @@
 {
   "demosPage": {
     "hero": {
-      "badge": "Çalışan Demolar",
-      "title": "Çalışan akışlar,",
-      "titleHighlight": "maket değil.",
-      "description": "Ajan ödemeleri ilk adımdır. Demo, programlanabilir krediye kadar uzanır: Ergo test ağında sınırlı Notes, politika limitleri, iş doğrulaması ve mutabakat makbuzları.",
+      "badge": "Demolar",
+      "title": "Ajanlar arası",
+      "titleHighlight": "ödeme denemeleri.",
+      "description": "Kodlu küçük örnekler: bir ajan API çağrısı için öder, başka bir ajandan sınırlı bir bütçe alır ya da başkalarıyla ortak bir rezerv kullanır. Örnek veriler veya test parası kullanırlar, gerçek para asla.",
       "ctaTestnet": "testnet ERG al",
       "ctaArchitecture": "Mimari"
     },
@@ -183,6 +183,9 @@
           "body": "Ödeme tamamlanmadan önce alt ajana verilen sınırlı kredi."
         }
       }
+    },
+    "meta": {
+      "title": "Demolar: ajanlar arası ödeme denemeleri"
     }
   }
 }

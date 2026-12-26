@@ -91,7 +91,6 @@ export function Footer() {
         { label: menu("playground"), href: "/build/playground" },
         { label: menu("patterns"), href: "/patterns" },
         { label: menu("tools"), href: "/build/services" },
-        { label: "ErgoConnect", href: "/build/ergo-connect" },
         { label: common("developers"), href: "/developers" },
         { label: menu("docs"), href: "/docs" },
         { label: t("grants"), href: "/ecosystem/grants" },

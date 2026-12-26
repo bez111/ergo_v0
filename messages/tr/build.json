@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Ergo üzerinde geliştirin",
+    "breadcrumb": "Geliştirme",
+    "description": "Yapay zekâ ajanlarına ödeme örneğini çalıştırın, tarayıcıda sözleşme yazın; Ergo blokzinciri için test parası, araçlar ve belgeler bulun.",
+    "intro": "Ajanlara ödeme örneğiyle başlayın ya da doğrudan araçlara geçin.",
+    "quickstart": "Baştan sona ücretli bir iş, bilgisayarınızda; sözleşmesi ve testleriyle birlikte.",
+    "playground": "Bir sözleşme yazın ve tarayıcıda derleyin. Kurulum gerekmez.",
+    "patterns": "Açıklamalı kısa sözleşmeler: süreli kilitler, ortak cüzdanlar, açık artırmalar ve daha fazlası.",
+    "tools": "Test parası; adreslere, kutulara ve işlemlere bakma; özet (hash) hesaplama.",
+    "docs": "Kutular, işlemler ve sözleşme dili nasıl çalışır."
+  },
   "buildPage": {
     "hero": {
       "tag": "Teknik Mimari",
-      "titleStart": "Ajan Ödeme Yığını: ",
-      "titleHighlight": "Referans Mimari",
-      "description": "Test ağında geliştirenler için referans mimari: Accord anlaşmaları, doğrulama ve mutabakat makbuzları, cüzdan politikası ve Note/Reserve tarzı programlanabilir kredi kalıpları. Bunu ana ağ için hazır bir plan olarak değil, tasarım haritası olarak kullanın.",
+      "titleStart": "Ajanlar arası kredi: ",
+      "titleHighlight": "nasıl çalışabilir",
+      "description": "Kodlu bir fikir: bir rezerv parayı tutar, notlar onun bir bölümünü vaat eder, bir sözleşme de koşulları kontrol eder. Bu, test ağı için bir prototiptir; gerçek paraya hazır değildir.",
       "ctaChainCash": "ChainCash deposu",
       "ctaCodeExamples": "Kod örnekleri",
       "ctaLiveDemos": "Test ağı demoları"
     },
     "breadcrumbs": {
       "agentEconomy": "Ajan Ekonomisi",
-      "agentPayments": "Ajan Ödemeleri"
+      "agentPayments": "Ajanlar arası kredi"
     },
     "primitives": {
       "sectionLabel": "Dört İlkel",

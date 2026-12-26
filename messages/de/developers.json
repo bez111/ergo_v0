@@ -5,8 +5,8 @@
       "developers": "Entwickler"
     },
     "seo": {
-      "title": "Autonome Arbeit abrechnen mit ErgoScript, Belegen und eUTXO-Mustern – Ergo für Entwickler",
-      "description": "Entwickle die Abrechnung autonomer Arbeit auf Ergo mit dem Fleet SDK, ErgoScript-Prädikaten, programmierbarem Kredit, Belegpaketen und Wallet-Regeln. Prüfe die Nachweise im Testnet. Der Weg ins Mainnet setzt ein Audit voraus.",
+      "title": "Ergo-Entwickler — ErgoScript, SDKs, eUTXO-Muster & API",
+      "description": "Entwickler-Hub für das Bauen auf Ergo: ErgoScript, SDKs, eUTXO-Muster und praktische Ressourcen.",
       "keywords": [
         "Ergo-Entwickler",
         "ErgoScript",
@@ -109,8 +109,8 @@
     },
     "hero": {
       "badge": "Entwickler-Hub",
-      "title": "Baue für Agenten. Baue für Freiheit.",
-      "subtitle": "Belege, deterministische Smart Contracts, Wallet-Richtlinien und ein Start ohne Gas-Kauf. Der Werkzeugkasten für die Abrechnung autonomer Arbeit.",
+      "title": "Mit Ergo entwickeln",
+      "subtitle": "Starten Sie das Beispiel für die Bezahlung von KI-Agenten, schreiben Sie Verträge im Browser und finden Sie Testmünzen, Werkzeuge und Dokumentation zur Ergo-Blockchain.",
       "buttons": {
         "startLearning": "Lernen beginnen",
         "browsePatterns": "Muster durchsuchen",
@@ -406,24 +406,20 @@
       "description": "Über neue SDKs, ErgoScript-Funktionen und Ökosystem-Entwicklungen informiert werden."
     },
     "agentEconomy": {
-      "badge": "Agentenökonomie",
-      "title": "Entwickelst du für autonome Agenten?",
-      "description": "Ergo bietet eine Referenz für die Abwicklung programmierbarer Kredite, für Annahmebedingungen und für überprüfbare Abläufe mit Reservedeckung. Damit erhalten Agenten neben Zahlungen weitere wirtschaftliche Möglichkeiten.",
+      "title": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist",
+      "description": "Ein Vertrag auf der Ergo-Blockchain hält das Geld, bis zwei von drei Prüfern das Ergebnis annehmen.",
       "items": [
         {
-          "title": "Agentenökonomie",
-          "description": "Wie Ergo autonomen Wirtschaftsagenten eine Grundlage für Kredit, Notes und programmierbares Vertrauen bietet.",
-          "tag": "Überblick"
+          "title": "So funktioniert es",
+          "description": "Ein Vertrag auf der Ergo-Blockchain hält das Geld, bis zwei von drei Prüfern die Arbeit des Agenten annehmen. Wer was kann, Schritt für Schritt, und was der Vertrag nicht tut."
         },
         {
-          "title": "Zahlungen für Agenten",
-          "description": "Die technischen Bausteine Reserve, Note, Tracker und Predicate mit Codebeispielen für das Fleet SDK.",
-          "tag": "Architektur"
+          "title": "Schnellstart",
+          "description": "Laden Sie das Beispiel herunter, führen Sie es ohne Wallet aus, sehen Sie sich den Vertrag an und wiederholen Sie den Auftrag im Ergo-Testnetz mit kostenlosen Testmünzen."
         },
         {
-          "title": "Testnet-Demos",
-          "description": "Referenzabläufe im Ergo-Testnet für die Bezahlung von API-Aufrufen, ein Kreditsystem und eine Gemeinschaftsreserve.",
-          "tag": "Testnetz"
+          "title": "Projekte",
+          "description": "Wer noch für Agenten auf Ergo baut"
         }
       ]
     }

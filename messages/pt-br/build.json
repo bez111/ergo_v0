@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Desenvolva na Ergo",
+    "breadcrumb": "Desenvolver",
+    "description": "Rode o exemplo de pagamento a agentes de IA, escreva contratos no navegador e encontre moedas de teste, ferramentas e documentação da blockchain Ergo.",
+    "intro": "Comece pelo exemplo de pagamento a agentes ou vá direto às ferramentas.",
+    "quickstart": "Um trabalho pago do começo ao fim no seu computador, com o contrato e os testes dele.",
+    "playground": "Escreva um contrato e compile no navegador. Não é preciso instalar nada.",
+    "patterns": "Contratos curtos com explicações: travas por tempo, carteiras compartilhadas, leilões e mais.",
+    "tools": "Moedas de teste, consulta de endereços, caixas e transações, e uma calculadora de hashes.",
+    "docs": "Como funcionam as caixas, as transações e a linguagem dos contratos."
+  },
   "buildPage": {
     "hero": {
       "tag": "Arquitetura Técnica",
-      "titleStart": "Stack de Pagamento de Agentes: ",
-      "titleHighlight": "Arquitetura de Referência",
-      "description": "Arquitetura de referência para quem constrói em testnet: acordos Accord, comprovantes de verificação e de liquidação, política da carteira e crédito programável no estilo Note/Reserve. Use como mapa de design, não como projeto pronto para a mainnet.",
+      "titleStart": "Crédito entre agentes: ",
+      "titleHighlight": "como poderia funcionar",
+      "description": "Uma ideia com código: uma reserva guarda o dinheiro, as notas prometem uma parte dele e um contrato verifica as condições. É um protótipo para a rede de testes, não está pronto para dinheiro de verdade.",
       "ctaChainCash": "Repositório ChainCash",
       "ctaCodeExamples": "Exemplos de código",
       "ctaLiveDemos": "Demos em testnet"
     },
     "breadcrumbs": {
       "agentEconomy": "Economia de Agentes",
-      "agentPayments": "Pagamentos de Agentes"
+      "agentPayments": "Crédito entre agentes"
     },
     "primitives": {
       "sectionLabel": "As Quatro Primitivas",

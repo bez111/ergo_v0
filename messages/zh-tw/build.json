@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "在 Ergo 上開發",
+    "breadcrumb": "開發",
+    "description": "執行付款給 AI 代理的範例，在瀏覽器裡撰寫合約，並找到 Ergo 區塊鏈的測試幣、工具和文件。",
+    "intro": "從付款給代理的範例開始，或直接去看工具。",
+    "quickstart": "在你的電腦上完整跑一遍付費工作，附合約和測試。",
+    "playground": "撰寫合約並在瀏覽器裡編譯，不用安裝任何東西。",
+    "patterns": "附說明的簡短合約：時間鎖、共享錢包、拍賣等。",
+    "tools": "測試幣，查看地址、盒子和交易，以及雜湊計算。",
+    "docs": "盒子、交易和合約語言是怎樣運作的。"
+  },
   "buildPage": {
     "hero": {
       "tag": "技術架構",
-      "titleStart": "代理支付堆疊：",
-      "titleHighlight": "參考架構",
-      "description": "面向測試網開發者的參考架構：Accord 協議、驗證收據、結算收據、錢包策略，以及 Note/Reserve 式的可程式化信用模式。請把它當作設計地圖，而不是可直接用於主網的藍圖。",
+      "titleStart": "代理之間的信用：",
+      "titleHighlight": "可以怎樣實現",
+      "description": "一個附程式碼的構想：儲備保管資金，票據承諾其中一部分，合約檢查條件。這是測試網路上的原型，還不能用於真錢。",
       "ctaChainCash": "ChainCash儲存庫",
       "ctaCodeExamples": "程式碼範例",
       "ctaLiveDemos": "測試網演示"
     },
     "breadcrumbs": {
       "agentEconomy": "代理經濟",
-      "agentPayments": "代理支付"
+      "agentPayments": "代理之間的信用"
     },
     "primitives": {
       "sectionLabel": "四個原語",

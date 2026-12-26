@@ -1,10 +1,10 @@
 {
   "demosPage": {
     "hero": {
-      "badge": "可運行的示範",
-      "title": "可運行的流程，",
-      "titleHighlight": "不是模型。",
-      "description": "智能體支付只是第一步。這個示範進一步展示可程式化信用：在 Ergo 測試網上使用有額度限制的 Notes、策略限制、工作驗證和結算收據。",
+      "badge": "示範",
+      "title": "代理之間",
+      "titleHighlight": "付款的實驗。",
+      "description": "附程式碼的小範例：代理為一次 API 呼叫付款，從另一個代理那裡得到有限的預算，或與其他代理共用一筆儲備。只用範例資料或測試幣，從不使用真錢。",
       "ctaTestnet": "取得 testnet ERG",
       "ctaArchitecture": "架構"
     },
@@ -183,6 +183,9 @@
           "body": "在結算前提供給子代理的有限信用。"
         }
       }
+    },
+    "meta": {
+      "title": "示範：代理之間付款的實驗"
     }
   }
 }

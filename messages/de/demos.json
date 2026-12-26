@@ -1,10 +1,10 @@
 {
   "demosPage": {
     "hero": {
-      "badge": "Funktionierende Demos",
-      "title": "Funktionierende Abläufe,",
-      "titleHighlight": "keine Mockups.",
-      "description": "Agentenzahlungen sind der erste Schritt. Die Demo geht weiter bis zu programmierbarem Kredit: begrenzte Notes, Richtlinien-Limits, Arbeitsprüfung und Abrechnungsbelege im Ergo-Testnet.",
+      "badge": "Demos",
+      "title": "Experimente mit Zahlungen",
+      "titleHighlight": "zwischen Agenten.",
+      "description": "Kleine Beispiele mit Code: Ein Agent bezahlt einen API-Aufruf, bekommt von einem anderen ein begrenztes Budget oder teilt sich eine Reserve mit anderen. Sie arbeiten mit Beispieldaten oder Testmünzen, nie mit echtem Geld.",
       "ctaTestnet": "testnet ERG erhalten",
       "ctaArchitecture": "Architektur"
     },
@@ -183,6 +183,9 @@
           "body": "Begrenzter Kredit für einen Sub-Agenten vor der Abrechnung."
         }
       }
+    },
+    "meta": {
+      "title": "Demos: Experimente mit Zahlungen zwischen Agenten"
     }
   }
 }

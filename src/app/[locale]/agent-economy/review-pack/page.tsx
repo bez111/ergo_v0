@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import {
   ArrowRight,
   BadgeCheck,
@@ -14,65 +15,36 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentEconomyReviewPack } from "@/lib/agent-economy/review-pack"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Agent Economy Review Pack",
-    description:
-      "A reviewer handoff pack for Ergo's Agent Economy testnet proof: public evidence, scope, checklist, excluded claims, and mainnet gate rules.",
-    alternates: getAlternates("/agent-economy/review-pack", locale),
-    openGraph: {
-      title: "Ergo Agent Economy Review Pack",
-      description:
-        "Inspect the public review pack for Sage receipts, Accord evidence, signer ops, MCP, npm widget, and the audit-gated mainnet path.",
-      url: getCanonicalUrl("/agent-economy/review-pack", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo Agent Economy review pack",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Agent Economy Review Pack",
-      description:
-        "A public handoff pack for external review, audit scope, evidence, and mainnet gate controls.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-  }
+  return agentPageMetadata({
+    path: "/agent-economy/review-pack",
+    locale,
+    title: "Material for auditors",
+    description: "What there is to check in Sage and its contracts on the test network: the scope, the files, the commands and the conditions for real money.",
+  })
 }
 
 const evidenceEntries = Object.entries(agentEconomyReviewPack.evidence)
 const repositoryEntries = Object.entries(agentEconomyReviewPack.repositories)
 
-export default function AgentEconomyReviewPackPage() {
+export default async function AgentEconomyReviewPackPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "Review Pack", href: "/agent-economy/review-pack" },
+                { name: "Sage", href: "/agent-economy/live" },
+                { name: "For auditors", href: "/agent-economy/review-pack" },
               ]}
               className="mb-8"
             />
@@ -82,17 +54,14 @@ export default function AgentEconomyReviewPackPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <ClipboardCheck className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    External review handoff
+                    Before the main network
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  One pack for reviewers to inspect.
+                  Material for auditors.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  This is the operational handoff for the Ergo Agent Economy
-                  testnet proof. It lists the scope, evidence, commands, claims,
-                  and mainnet gate rules an external reviewer needs before any
-                  stronger public language can be considered.
+                  For everybody who wants to check Sage and its contracts on the test network: the scope, the files, the commands and the conditions for real money. This is not an audit report.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link

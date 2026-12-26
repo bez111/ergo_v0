@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import { siteConfig } from "@/config/site-config"
 import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
@@ -33,6 +34,7 @@ export async function generateMetadata({
     title: tr("agentServiceRegistryErgo"),
     description:
       tr("bootstrapRegistryForErgoAutonomousWorkServicesCapabilities"),
+    robots: { index: false, follow: true },
     alternates: getAlternates("/agents/registry", locale),
     openGraph: {
       title: tr("ergoAgentServiceRegistry"),
@@ -114,6 +116,7 @@ export default async function AgentServiceRegistryPage({ params }: { params: Pro
 
   return (
     <BackgroundWrapper>
+      <DemoNotice draft />
       <div className="min-h-screen text-white">
         <JsonLd data={registryJsonLd} />
 

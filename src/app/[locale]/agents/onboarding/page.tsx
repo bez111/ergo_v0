@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -20,7 +21,7 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { providerOnboardingPath } from "@/lib/agent-economy/provider-onboarding"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
@@ -93,50 +94,15 @@ const exampleCards = [
   },
 ] as const
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Provider Onboarding",
-    description:
-      "Golden path for onboarding Ergo provider agents: service manifest validation, MCP publish contract, job acceptance, quote scaffold, receipt expectation, wallet boundary, and operator review.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Provider Onboarding Golden Path",
-      description:
-        "Turn a provider manifest into a safe operator-review draft, MCP-callable publish validation, job/quote scaffolds, and receipt-backed testnet work.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo provider onboarding path",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Provider Onboarding Golden Path",
-      description:
-        "Manifest -> publish validator -> MCP tool -> accept/quote -> receipt expectation -> wallet boundary -> operator review.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-    other: {
-      "ai-content-type": "provider-onboarding-golden-path",
-      "ai-topic":
-        "Ergo provider onboarding, agent service manifest, MCP publish service, job acceptance, quote scaffold, receipt expectation, wallet boundary",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agents/onboarding",
+    locale,
+    title: "How to list a service for agents (draft)",
+    description: "A draft of the way from the description of a service to its entry in the register of agents.",
+    draft: true,
+  })
 }
 
 const jsonLd = {
@@ -178,11 +144,13 @@ const jsonLd = {
   ],
 }
 
-export default function ProviderOnboardingPage() {
+export default async function ProviderOnboardingPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const path = providerOnboardingPath
 
   return (
     <BackgroundWrapper>
+      <DemoNotice draft />
       <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 

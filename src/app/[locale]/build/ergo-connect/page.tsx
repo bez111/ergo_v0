@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -144,6 +145,7 @@ export default async function ErgoConnectPage({ params }: { params: Promise<{ lo
 
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 

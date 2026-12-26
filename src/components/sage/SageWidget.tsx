@@ -26,7 +26,7 @@ export function SageWidget() {
         }}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label="Ask Sage — Ergo agent-economy concierge"
+        aria-label="Ask Sage, the assistant of this site"
         className={`fixed z-[60] bottom-4 right-4 md:bottom-6 md:right-6 flex items-center gap-2 px-4 h-12 rounded-full bg-orange-500 text-black font-mono font-semibold uppercase tracking-wider text-sm shadow-lg shadow-orange-500/30 hover:bg-orange-400 hover:shadow-orange-400/40 active:scale-95 transition-[transform,opacity,background-color,box-shadow] ${open ? "invisible scale-75 opacity-0" : ""}`}
       >
         <Sparkles className="w-4 h-4" aria-hidden="true" />

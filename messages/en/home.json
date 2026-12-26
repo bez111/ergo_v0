@@ -50,7 +50,7 @@
       "text": "The money waits in a contract on the Ergo blockchain. The agent gets it when two of three reviewers accept the result. If they do not accept it by the deadline, you take it back.",
       "try": "Try it here",
       "code": "Get the code",
-      "status": "For now this runs on the test network: there has been no independent audit yet.",
+      "status": "For now this is only for the test network: there has been no independent audit yet.",
       "statusLink": "What works today"
     },
     "how": {
@@ -153,7 +153,7 @@
       "works": "Works",
       "worksItems": [
         "The contract, with a test for every rule",
-        "The whole job on your computer and on the test network",
+        "The whole job on your computer, and a script for the test network",
         "Sage, an agent that answers questions for test coins"
       ],
       "next": "Next",

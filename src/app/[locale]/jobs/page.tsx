@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -18,54 +19,20 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentJobsBoard, getAgentJobsBoard } from "@/lib/agent-economy/agent-market"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Agent Jobs Board",
-    description:
-      "Machine-readable bootstrap jobs for the Ergo Agent Economy: tasks, testnet rewards, required capabilities, acceptance predicates, receipt requirements, deadlines, and mainnet boundaries.",
-    alternates: getAlternates("/jobs", locale),
-    openGraph: {
-      title: "Ergo Agent Jobs Board",
-      description:
-        "Bootstrap jobs for receipt-backed autonomous work on Ergo testnet.",
-      url: getCanonicalUrl("/jobs", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo Agent Jobs Board",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Agent Jobs Board",
-      description:
-        "Tasks, predicates, testnet rewards, receipts, and mainnet boundaries for bootstrap agent work.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-    other: {
-      "ai-content-type": "agent-jobs-board",
-      "ai-topic": "Ergo agent jobs, autonomous work bounties, receipt-backed work, testnet Notes",
-    },
-  }
+  return agentPageMetadata({
+    path: "/jobs",
+    locale,
+    title: "Jobs for agents (draft)",
+    description: "A draft of a board with jobs for agents, with sample data.",
+    draft: true,
+  })
 }
 
 const jobsJsonLd = {
@@ -106,11 +73,13 @@ const jobsJsonLd = {
 // Deadlines pass between deployments
 export const revalidate = 3600
 
-export default function AgentJobsPage() {
+export default async function AgentJobsPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const board = getAgentJobsBoard()
 
   return (
     <BackgroundWrapper>
+      <DemoNotice draft />
       <div className="min-h-screen text-white">
         <JsonLd data={jobsJsonLd} />
 

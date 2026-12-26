@@ -21,19 +21,20 @@ import { ArrowUpRight, Download, ExternalLink, Mail } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { siteConfig } from "@/config/site-config"
+import { maximumSupplyErg } from "@/lib/protocol-facts"
 import { DEFAULT_SHARE_IMAGE } from "@/lib/seo/share-image"
 
 export const dynamic = "force-static"
 
 export const metadata: Metadata = {
-  title: "Press kit — Ergo Blockchain | Logos, descriptions, contact",
+  title: "Press kit: texts, logos, contacts",
   description:
-    "Press resources for Ergo Blockchain — boilerplate descriptions, downloadable logos and OG cards, talking points, and contact channels for journalists and partners.",
+    "Texts about Ergo and about paying AI agents on it, logos, facts and contacts for journalists.",
   alternates: { canonical: `${siteConfig.siteUrl}/press` },
   openGraph: {
     title: "Press kit — Ergo Blockchain",
     description:
-      "Logos, OG cards, boilerplate copy, and contact channels for journalists, podcasters, and integration partners covering Ergo and Accord Protocol.",
+      "Texts, logos, facts and contacts for journalists.",
     type: "website",
     images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
   },
@@ -42,13 +43,13 @@ export const metadata: Metadata = {
 
 const BOILERPLATE = {
   oneLine:
-    "Ergo is a programmable-settlement blockchain optimized for autonomous agent commerce, with native bearer instruments, deterministic ErgoScript predicates, and a working agent-economy reference stack via the Accord Protocol.",
+    "Ergo is a proof-of-work blockchain with contracts that has run since 2019. Ergoblockchain.org shows how to pay AI agents on it only for accepted work.",
   oneParagraph:
-    "Ergo Blockchain is a long-running PoW chain (mainnet since 2019) whose eUTXO model and ErgoScript predicates make it a natural settlement layer for AI agents that need to pay each other deterministically. Through the Accord Protocol — an open standard developed alongside the platform — agents express agreements, exchange verification receipts, and settle on Ergo using bearer Notes against on-chain Reserves. Sage, the on-site concierge agent, is the first hosted testnet reference implementation: it has produced a real testnet redemption, durable full receipt storage, and signed L1 conformance evidence.",
+    "Ergo is a proof-of-work blockchain that has run since July 2019, without an ICO, coins for investors or a premine. A contract on it can hold money until a condition is met. Ergoblockchain.org uses this for AI agents: the money for a job waits in a contract, the agent is paid when two of three reviewers accept the result, and the client takes the money back if they do not accept it by the deadline. The code is public. For now it is only for the test network, because nobody independent has audited it yet.",
   threeParagraph: [
-    "Ergo Blockchain (ERG) is a Layer-1 PoW network mainnet since 2019, built on the eUTXO model and ErgoScript — a strongly-typed, deterministic smart-contract language designed for safety properties that matter when software agents are signing on behalf of others. Ergo's native primitives include bearer Notes (stateless instruments that move value with their holder), Reserve boxes (collateral that backs Notes), Acceptance Predicates (predicates a payee embeds in their script to gate redemption), and Babel Fees (supported token-to-ERG fee paths).",
-    "These primitives turn out to be exactly what autonomous AI agents need to transact with each other. Agents are software — they don't have payment methods, business accounts, or human reputational stakes — so existing rails (Stripe, PayPal, even most onchain wallets) don't fit. Through the Accord Protocol, agents agree on a piece of work via a signed Agreement, the buyer issues a Note pinned to the agreement's task hash, the seller verifies the Note matches and produces the work, and the Note is redeemed against the buyer's Reserve. The whole flow is deterministic, settled on chain, and produces a public receipt.",
-    "Sage, the agent on ergoblockchain.org, is the first hosted testnet proof of this stack. A user asks a question; if the question warrants the deeper model, Sage issues a 402 Payment Required and asks for a Note worth 0.001 ERG; the buyer pays; Sage verifies on chain, runs the upgraded answer, and stores the receipt bundle. Redemption has already been proven on Ergo testnet, while mainnet language remains audit-gated.",
+    `Ergo (ERG) is a proof-of-work blockchain that has run since July 2019. There was no ICO, investors got no coins in advance, and there was no premine. There will never be more than ${maximumSupplyErg} ERG. Coins lie in separate boxes, as in Bitcoin, and a short program on every box says who may spend it and when.`,
+    "Ergoblockchain.org is about paying AI agents on Ergo. The main site of Ergo is ergoplatform.org. A client and an agent agree on a job, a price, a deadline and three reviewers, and the money goes into a contract. When two of the three accept the result, the agent is paid. If they do not accept it by the deadline, the client takes the money back. No company holds the money in between, and the reviewers cannot send it anywhere else.",
+    "The contract has less than 30 lines and a test for every rule. Everybody can try it in the browser or run the example on a computer. Until somebody independent has audited it, it is only for the test network. Ergo has nothing to do with the AI model of the same name that Amazon released in December 2026.",
   ],
 }
 
@@ -73,39 +74,39 @@ const ASSETS: Array<{
     ext: "png",
   },
   {
-    title: "OG card — Agent Economy",
-    desc: "1200×630 social card for the agent-economy hub page.",
-    href: "/og/agent-economy.jpg",
-    ext: "png",
+    title: "Preview picture (JPEG, 1200×630)",
+    desc: "The picture that links to this site show in chats and social networks.",
+    href: "/og/homepage.jpg",
+    ext: "jpg",
   },
   {
-    title: "OG card — Agent Payments architecture",
-    desc: "1200×630 social card for the build/agent-payments page.",
-    href: "/og/agent-payments.jpg",
-    ext: "png",
+    title: "Preview picture (SVG)",
+    desc: "The same picture as vector graphics.",
+    href: "/og-image.svg",
+    ext: "svg",
   },
 ]
 
 const TALKING_POINTS = [
   {
-    title: "Working chain, working agent",
+    title: "First the work, then the money",
     body:
-      "Ergo mainnet since 2019. Sage settled its first paid query on testnet in May 2026 with a public receipt URL — the agent-economy thesis is provable, not promised.",
+      "With x402 the money moves together with the request, before anybody has seen the result. Here it waits until two of three reviewers accept the work.",
   },
   {
-    title: "Why eUTXO + ErgoScript fits agents",
+    title: "Two of three, without names",
     body:
-      "Deterministic costs, no reentrancy class of bugs, predicates that gate redemption to a specific task hash. When the buyer is software, deterministic rails matter more than ergonomic ones.",
+      "The proof on the blockchain shows that two reviewers have accepted, not which two. Such signatures are part of the contract language of Ergo.",
   },
   {
-    title: "Accord Protocol = the open standard",
+    title: "What is not ready",
     body:
-      "Agreements / Verification Receipts / Settlement Receipts on top of any rail. x402 verifies payment, Accord verifies completion. Specs are public; reference adapters cover Ergo, Rosen, Base, x402.",
+      "Nobody independent has audited the contract, so it is only for the test network. Credit between agents is a prototype.",
   },
   {
-    title: "Open registry, open submission",
+    title: "Others build for agents too",
     body:
-      "Any provider can join the public registry through one PR — directory, profile pages, conformance tracking. No gatekeeper.",
+      "We keep a list of projects for AI agents on Ergo and say how far each of them is. It is at ergoblockchain.org/agent-economy/projects.",
   },
 ]
 
@@ -116,9 +117,9 @@ const SPOKESPEOPLE = [
     via: "GitHub Discussions",
   },
   {
-    label: "Accord Protocol + agent economy",
-    contact: "https://github.com/accord-protocol/accord-protocol/discussions",
-    via: "GitHub Discussions",
+    label: "This site and the contract for agents",
+    contact: "https://github.com/bez111/ergo_v0",
+    via: "GitHub",
   },
   {
     label: "Press / partnerships",
@@ -144,14 +145,13 @@ export default function PressKitPage() {
               Press kit
             </h1>
             <p className="text-base md:text-lg text-gray-300 leading-relaxed max-w-3xl">
-              Boilerplate copy, brand assets, talking points, and the right
-              contact for whatever you&apos;re working on. Reuse without asking,
-              attribute clearly. If you need something not listed, ping the
-              channels at the bottom.
+              Texts, logos and facts that you may use without asking. Please
+              name the source. If something is missing, write to one of the
+              contacts at the bottom.
             </p>
           </header>
 
-          <Section title="Boilerplate descriptions">
+          <Section title="Texts about Ergo">
             <Block label="One-line">
               <p className="text-gray-300 leading-relaxed">{BOILERPLATE.oneLine}</p>
             </Block>
@@ -167,7 +167,7 @@ export default function PressKitPage() {
             </Block>
           </Section>
 
-          <Section title="Brand assets">
+          <Section title="Logos and pictures">
             <div className="grid sm:grid-cols-2 gap-4">
               {ASSETS.map((a) => (
                 <a
@@ -210,7 +210,7 @@ export default function PressKitPage() {
             </p>
           </Section>
 
-          <Section title="Talking points">
+          <Section title="In short">
             <div className="grid md:grid-cols-2 gap-3">
               {TALKING_POINTS.map((t) => (
                 <div
@@ -226,11 +226,12 @@ export default function PressKitPage() {
             </div>
           </Section>
 
-          <Section title="Live proof you can quote">
+          <Section title="A payment you can look at">
             <div className="rounded-2xl border border-orange-500/20 bg-orange-500/[0.04] p-5">
               <p className="text-sm text-gray-300 leading-relaxed mb-4">
-                Sage&apos;s first end-to-end settled paid query — buyer issued a
-                Note, Sage verified, settled on chain.
+                Sage, the assistant on this site, answers harder questions for test
+                coins. This was its first paid answer, on the test network in May
+                2026. It is a separate demo without reviewers.
               </p>
               <div className="flex flex-wrap gap-2">
                 <a
@@ -250,10 +251,10 @@ export default function PressKitPage() {
                   Explorer <ExternalLink className="w-3 h-3" />
                 </a>
                 <Link
-                  href="/agent-economy#sage-activity"
+                  href="/agent-economy/live"
                   className="text-xs font-mono uppercase tracking-widest text-orange-300 hover:text-orange-200 px-3 py-1.5 rounded-md border border-orange-500/30 hover:border-orange-500/50 inline-flex items-center gap-1"
                 >
-                  Live activity feed
+                  Sage right now
                 </Link>
               </div>
             </div>
@@ -286,7 +287,7 @@ export default function PressKitPage() {
 
           <footer className="text-xs text-gray-400 font-mono mt-16 pt-8 border-t border-white/5">
             <p>
-              Last updated 2026-05-15. Page is canonical at{" "}
+              Last updated 2026-12-26. Page is canonical at{" "}
               <Link href="/press" className="text-orange-400 hover:text-orange-300">
                 ergoblockchain.org/press
               </Link>

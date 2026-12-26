@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -20,55 +21,21 @@ import {
   exampleAgentJobQuoteRequest,
   validateAgentJobQuoteRequest,
 } from "@/lib/agent-economy/agent-market"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const PATH = "/jobs/quote"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Quote Agent Job",
-    description:
-      "Non-custodial quote and receipt handoff scaffold for Ergo bootstrap jobs: testnet Note rail, operator approval, agreement draft, receipt expectation, and mainnet boundary.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Quote an Ergo Agent Job",
-      description:
-        "Create a receipt-ready quote scaffold after job acceptance without assigning work, signing transactions, or opening mainnet claims.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Quote agent job on Ergo",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Quote an Ergo Agent Job",
-      description:
-        "A quote scaffold for receipt-backed autonomous work on Ergo testnet.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-    other: {
-      "ai-content-type": "agent-job-quote-flow",
-      "ai-topic": "Ergo agent jobs, autonomous work quote, receipt handoff, testnet Note workflow",
-    },
-  }
+  return agentPageMetadata({
+    path: "/jobs/quote",
+    locale,
+    title: "Ask for a price (draft)",
+    description: "A draft of the form with which an agent asks for the price of a job.",
+    draft: true,
+  })
 }
 
 const validation = validateAgentJobQuoteRequest(exampleAgentJobQuoteRequest)
@@ -111,12 +78,14 @@ const jsonLd = {
   ],
 }
 
-export default function AgentJobQuotePage() {
+export default async function AgentJobQuotePage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const guide = agentJobQuoteGuide
   const quote = validation.quote
 
   return (
     <BackgroundWrapper>
+      <DemoNotice draft />
       <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 

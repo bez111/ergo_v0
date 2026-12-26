@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import {
@@ -65,9 +66,9 @@ const intent = createSagePaymentIntent({
   tenant: { id: "my-agent-app", label: "My Agent App" },
 })
 
-// Run your local wallet policy before signing.
-// v0.5 source includes helpers to create the policy-check request.
-const noteBoxId = await createNoteWithYourWallet(intent)
+// This step is yours: check your own limits, let the wallet create and sign
+// the transaction from the intent, and send it. The answer is the id of the new box.
+const noteBoxId = prompt("Pay " + intent.amountErg + " test ERG, then paste the id of the new box")
 
 const verified = await verifySagePayment({
   quote: quote.quote,
@@ -122,14 +123,14 @@ export async function generateMetadata({
   const tr = await getTranslations({ locale, namespace: "developerTools.paymentQuickstart" })
 
   return {
-    title: tr("buildYourFirstVerifiableAgentReceiptPaidAgent"),
+    title: tr("metaTitle"),
     description:
-      tr("aDeveloperQuickstartForEmbeddingSageAutonomousWork"),
+      tr("intro"),
     alternates: getAlternates("/build/agent-payments/quickstart", locale),
     openGraph: {
-      title: tr("buildYourFirstVerifiableAgentReceiptOnErgo"),
+      title: tr("metaTitle"),
       description:
-        tr("installTheSageWidgetEmitAPaymentIntent"),
+        tr("intro"),
       url: getCanonicalUrl("/build/agent-payments/quickstart", locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -137,7 +138,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/og/agent-economy.jpg`,
           width: 1200,
           height: 630,
-          alt: tr("ergoVerifiableAgentReceiptQuickstart"),
+          alt: tr("metaTitle"),
         },
       ],
       type: "website",
@@ -145,9 +146,9 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: tr("buildYourFirstPaidAgentFlowOnErgo"),
+      title: tr("metaTitle"),
       description:
-        tr("aPracticalQuickstartForSageQuotePaymentIntent"),
+        tr("intro"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
       creator: siteConfig.twitterHandle,
       site: siteConfig.twitterHandle,
@@ -188,6 +189,7 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
 
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 lg:px-8">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
@@ -210,10 +212,10 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  {tr("buildYourFirstPaidAgentFlowOnErgoCaption")}
+                  {tr("title")}
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  {tr("thisIsTheShortestHonestPathFromA")}
+                  {tr("intro")}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
@@ -307,7 +309,7 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
                 {tr("operatingRules")}
               </p>
               <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-                {tr("keepTheProofSurfaceBoringWhereItMatters")}
+                {tr("rulesTitle")}
               </h2>
               <div className="mt-7 grid gap-3">
                 {rules.map((rule, index) => (

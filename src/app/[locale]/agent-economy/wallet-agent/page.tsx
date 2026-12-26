@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import {
   AlertTriangle,
   ArrowRight,
@@ -22,49 +23,17 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentEconomyWalletAgentSpec } from "@/lib/agent-economy/wallet-agent"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 
-const BASE_URL = "https://www.ergoblockchain.org"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Wallet-Agent Safety Spec | Ergo Agent Economy",
-    description:
-      "A testnet-first safety spec for local Ergo wallet agents: policy caps, simulation, signing boundaries, receipt links, and mainnet gate rules.",
-    alternates: getAlternates("/agent-economy/wallet-agent", locale),
-    openGraph: {
-      title: "Ergo Wallet-Agent Safety Spec",
-      description:
-        "How local wallet agents should reason about policy, simulation, signing, and receipts before any autonomous Ergo payment flow.",
-      url: getCanonicalUrl("/agent-economy/wallet-agent", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo wallet-agent safety spec",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Wallet-Agent Safety Spec",
-      description:
-        "Local policy, simulation, signing boundaries, and receipts for testnet-first wallet agents.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-  }
+  return agentPageMetadata({
+    path: "/agent-economy/wallet-agent",
+    locale,
+    title: "A wallet with limits for an agent",
+    description: "A draft of rules for agents that may pay on their own: limits, a trial run of the transaction, a signature on your own computer and a receipt.",
+  })
 }
 
 const lifecycleIcons: LucideIcon[] = [
@@ -78,17 +47,19 @@ const lifecycleIcons: LucideIcon[] = [
   ReceiptText,
 ]
 
-export default function WalletAgentPage() {
+export default async function WalletAgentPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "Wallet Agent", href: "/agent-economy/wallet-agent" },
+                { name: "Sage", href: "/agent-economy/live" },
+                { name: "Wallet with limits", href: "/agent-economy/wallet-agent" },
               ]}
               className="mb-8"
             />
@@ -98,17 +69,14 @@ export default function WalletAgentPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Local wallet-agent boundary
+                    Draft of the rules
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Wallet agents should sign less, know more, and keep policy local.
+                  Give an agent a wallet with limits.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  This spec defines the safety envelope for the next Ergo agent
-                  surface: local policy, explicit simulation, bounded signing,
-                  and receipt-first accountability. It is a testnet-first
-                  design contract, not custody software.
+                  A draft of rules for agents that may pay on their own: how much, to whom, how often, and what has to be checked before anything is signed. It is a description, not a wallet.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link

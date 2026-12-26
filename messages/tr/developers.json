@@ -5,8 +5,8 @@
       "developers": "Geliştiriciler"
     },
     "seo": {
-      "title": "Otonom iş takası geliştirme: ErgoScript, makbuzlar ve eUTXO kalıpları — Ergo geliştiricileri",
-      "description": "Fleet SDK, ErgoScript koşulları, programlanabilir kredi, makbuz paketleri ve cüzdan politikalarıyla Ergo üzerinde otonom işler için mutabakat geliştirin. Kanıt akışlarını test ağında doğrulayın. Ana ağa geçiş denetime bağlıdır.",
+      "title": "Ergo Geliştiricileri — ErgoScript, SDK'lar, eUTXO Kalıpları ve API",
+      "description": "Ergo üzerinde inşa etmek için geliştirici merkezi: ErgoScript, SDK'lar, eUTXO kalıpları ve pratik kaynaklar.",
       "keywords": [
         "Ergo geliştiricileri",
         "ErgoScript",
@@ -109,8 +109,8 @@
     },
     "hero": {
       "badge": "Geliştirici Merkezi",
-      "title": "Ajanlar için geliştirin. Özgürlük için geliştirin.",
-      "subtitle": "Makbuzlar, belirlenimci akıllı sözleşmeler, cüzdan politikası ve gas satın almadan başlangıç. Otonom işin mutabakatı için gereken araçlar.",
+      "title": "Ergo üzerinde geliştirin",
+      "subtitle": "Yapay zekâ ajanlarına ödeme örneğini çalıştırın, tarayıcıda sözleşme yazın; Ergo blokzinciri için test parası, araçlar ve belgeler bulun.",
       "buttons": {
         "startLearning": "Öğrenmeye Başla",
         "browsePatterns": "Kalıplara Göz At",
@@ -406,24 +406,20 @@
       "description": "Yeni SDK'lar, ErgoScript özellikleri ve ekosistem gelişmeleri hakkında bildirim alın."
     },
     "agentEconomy": {
-      "badge": "Ajan ekonomisi",
-      "title": "Otonom ajanlar için mi geliştiriyorsunuz?",
-      "description": "Ergo, programlanabilir kredi, kabul koşulları ve rezerve dayalı doğrulanabilir işlemler için bir mutabakat modeli sunar. Böylece ajanlar temel ödemelerin ötesine geçebilir.",
+      "title": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin",
+      "description": "Ergo blokzincirindeki bir sözleşme, üç denetçiden ikisi sonucu kabul edene kadar parayı tutar.",
       "items": [
         {
-          "title": "Ajan ekonomisi",
-          "description": "Kredi, Note ve programlanabilir güvenin Ergo’yu otonom ekonomik ajanlar için nasıl bir temel haline getirdiğini öğrenin.",
-          "tag": "Genel bakış"
+          "title": "Nasıl çalışır",
+          "description": "Ergo blokzincirindeki bir sözleşme, üç denetçiden ikisi ajanın işini kabul edene kadar parayı tutar. Kim ne yapabilir, adım adım süreç ve sözleşmenin yapmadıkları."
         },
         {
-          "title": "Ajan ödemeleri",
-          "description": "Fleet SDK kod örnekleriyle Reserve, Note, Tracker ve Predicate bileşenlerinin mimarisi.",
-          "tag": "Mimari"
+          "title": "Hızlı başlangıç",
+          "description": "Örneği indirin, cüzdansız çalıştırın, sözleşmeye bakın ve işi ücretsiz test parasıyla Ergo test ağında tekrarlayın."
         },
         {
-          "title": "Test ağı demoları",
-          "description": "Ergo test ağında API çağrısı ödemesi, kredi sistemi ve topluluk rezervi için örnek akışlar.",
-          "tag": "Test ağı"
+          "title": "Projeler",
+          "description": "Ergo’da ajanlar için başka kimler geliştiriyor"
         }
       ]
     }

@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Sviluppa su Ergo",
+    "breadcrumb": "Sviluppo",
+    "description": "Esegui l’esempio per pagare gli agenti IA, scrivi contratti nel browser e trova monete di prova, strumenti e documentazione della blockchain Ergo.",
+    "intro": "Comincia dall’esempio per pagare gli agenti o vai direttamente agli strumenti.",
+    "quickstart": "Un incarico pagato dall’inizio alla fine sul tuo computer, con il contratto e i suoi test.",
+    "playground": "Scrivi un contratto e compilalo nel browser. Non devi installare nulla.",
+    "patterns": "Contratti brevi con spiegazioni: blocchi a tempo, portafogli condivisi, aste e altro.",
+    "tools": "Monete di prova, consultazione di indirizzi, scatole e transazioni, e un calcolatore di impronte.",
+    "docs": "Come funzionano le scatole, le transazioni e il linguaggio dei contratti."
+  },
   "buildPage": {
     "hero": {
       "tag": "Architettura Tecnica",
-      "titleStart": "Stack di Pagamento Agent: ",
-      "titleHighlight": "Architettura di Riferimento",
-      "description": "Architettura di riferimento per chi costruisce su testnet: accordi Accord, ricevute di verifica e di regolamento, politica del portafoglio e credito programmabile in stile Note/Reserve. Usala come mappa di progetto, non come schema pronto per la mainnet.",
+      "titleStart": "Credito tra agenti: ",
+      "titleHighlight": "come potrebbe funzionare",
+      "description": "Un’idea con il codice: una riserva tiene il denaro, le note ne promettono una parte e un contratto controlla le condizioni. È un prototipo per la rete di test, non pronto per denaro vero.",
       "ctaChainCash": "Repository ChainCash",
       "ctaCodeExamples": "Esempi di codice",
       "ctaLiveDemos": "Demo su testnet"
     },
     "breadcrumbs": {
       "agentEconomy": "Economia degli Agenti",
-      "agentPayments": "Pagamenti degli Agenti"
+      "agentPayments": "Credito tra agenti"
     },
     "primitives": {
       "sectionLabel": "Le Quattro Primitive",

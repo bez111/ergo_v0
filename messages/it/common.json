@@ -64,7 +64,7 @@
       "quickstart": "Guida rapida",
       "playground": "Laboratorio dei contratti",
       "patterns": "Esempi di contratti",
-      "tools": "Librerie e servizi",
+      "tools": "Strumenti per sviluppatori",
       "docs": "Documentazione",
       "compare": "Confronto",
       "projects": "Progetti",
@@ -139,5 +139,9 @@
       "label": "✓ Iscritto",
       "description": "Benvenuto nella comunità dei costruttori Ergo!"
     }
+  },
+  "demoNotice": {
+    "demo": "Questa pagina parla di una demo a parte per la rete di test, non del contratto della pagina iniziale. Per pagare un agente solo per il lavoro accettato, comincia da <link>Come funziona</link>.",
+    "draft": "È una bozza con dati di esempio: qui nessuno offre o accetta ancora incarichi. Per pagare un agente solo per il lavoro accettato, comincia da <link>Come funziona</link>."
   }
 }

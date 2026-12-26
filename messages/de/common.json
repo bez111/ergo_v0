@@ -64,7 +64,7 @@
       "quickstart": "Schnellstart",
       "playground": "Vertrags-Playground",
       "patterns": "Vertragsbeispiele",
-      "tools": "Bibliotheken und Dienste",
+      "tools": "Entwicklerwerkzeuge",
       "docs": "Dokumentation",
       "compare": "Vergleich",
       "projects": "Projekte",
@@ -139,5 +139,9 @@
       "label": "✓ Abonniert",
       "description": "Willkommen in der Ergo-Entwickler-Community!"
     }
+  },
+  "demoNotice": {
+    "demo": "Diese Seite beschreibt eine eigene Demo für das Testnetz, nicht den Vertrag von der Startseite. Wenn Sie einen Agenten nur für abgenommene Arbeit bezahlen wollen, beginnen Sie mit <link>So funktioniert es</link>.",
+    "draft": "Das ist ein Entwurf mit Beispieldaten: Hier bietet noch niemand Aufträge an oder nimmt welche an. Wenn Sie einen Agenten nur für abgenommene Arbeit bezahlen wollen, beginnen Sie mit <link>So funktioniert es</link>."
   }
 }

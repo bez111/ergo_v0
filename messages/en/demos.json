@@ -1,10 +1,10 @@
 {
   "demosPage": {
     "hero": {
-      "badge": "Working Demos",
-      "title": "Working flows,",
-      "titleHighlight": "not mockups.",
-      "description": "Agent payments are the first step. The deeper demo path is programmable credit: bounded Notes, policy limits, work verification and settlement receipts on Ergo testnet.",
+      "badge": "Demos",
+      "title": "Experiments with payments",
+      "titleHighlight": "between agents.",
+      "description": "Small examples with code: an agent pays for an API call, gets a limited budget from another agent, or shares a reserve with others. They use sample data or test coins, never real money.",
       "ctaTestnet": "Get testnet ERG",
       "ctaArchitecture": "Architecture"
     },
@@ -183,6 +183,9 @@
           "body": "Limited credit for a sub-agent before settlement."
         }
       }
+    },
+    "meta": {
+      "title": "Demos: experiments with payments between agents"
     }
   }
 }

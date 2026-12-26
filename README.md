@@ -1,7 +1,13 @@
-# Ergo community portal
+# ergoblockchain.org
 
-Source of [www.ergoblockchain.org](https://www.ergoblockchain.org): guides, documentation, a glossary, infographics and
-a blog about the Ergo blockchain in 12 languages, plus the developer tools and the Sage assistant for the agent economy.
+Source of [www.ergoblockchain.org](https://www.ergoblockchain.org). The site shows how to pay an AI agent on the Ergo
+blockchain only when the work is accepted: a contract keeps the money until two of three reviewers accept the result.
+The contract, a library and tests are in [`examples/pay-on-acceptance`](examples/pay-on-acceptance). They are for the test
+network only, because nobody independent has audited them yet.
+
+The site also has guides, a glossary and a blog about Ergo in 12 languages. The main site of Ergo is
+[ergoplatform.org](https://ergoplatform.org), the main documentation is at
+[docs.ergoplatform.com](https://docs.ergoplatform.com).
 
 Next.js 16 (App Router), React 19, Tailwind CSS 3, next-intl. The site runs on Vercel and deploys from `main`.
 
@@ -35,6 +41,7 @@ CI runs all of them on every pull request, together with an accessibility test a
 
 | Path | What it holds |
 | --- | --- |
+| `examples/pay-on-acceptance/` | the contract that pays an agent for accepted work, with its own tests |
 | `src/app/[locale]/` | pages; `docs/` is the documentation, English only |
 | `src/app/api/` | API routes |
 | `src/components/`, `src/lib/` | shared interface and logic |
@@ -54,6 +61,11 @@ CI runs all of them on every pull request, together with an accessibility test a
 - A page is a server component by default. Add `"use client"` to the smallest part that needs the browser, and list the
   texts it reads in `<ClientMessages pick={[...]}>`. A unit test fails when a text is missing or sent for nothing.
 - Page titles come without the site name. The layout adds it.
+- The demo on the home page uses the code of `examples/pay-on-acceptance`. After a change there, run `npm test` and
+  `npm run record` in that folder: the site shows the answers in `recorded.json`.
+- After `npm run testnet` in that folder, put the transactions into `src/data/pay-on-acceptance-runs.ts`. The status page
+  links to them.
+- Texts about paying agents say what works and what does not. Look at `/agent-economy/status` before you promise more.
 - Add interface texts to `messages/en`. Lokalise brings the other languages, see `docs/TMS_IMPLEMENTATION_PLAN.md`.
 - `npm run build` regenerates `src/lib/version.ts`, `src/lib/seo/docs-metadata.json` and `src/lib/sage/index.json`.
   Commit them when they change.

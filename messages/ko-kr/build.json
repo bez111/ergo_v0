@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Ergo에서 개발하기",
+    "breadcrumb": "개발",
+    "description": "AI 에이전트 지불 예제를 실행하고, 브라우저에서 컨트랙트를 작성하고, Ergo 블록체인의 테스트 코인과 도구, 문서를 찾아보세요.",
+    "intro": "에이전트 지불 예제부터 시작하거나 바로 도구로 가세요.",
+    "quickstart": "유료 작업 하나를 처음부터 끝까지 내 컴퓨터에서. 컨트랙트와 테스트가 들어 있습니다.",
+    "playground": "컨트랙트를 작성하고 브라우저에서 컴파일하세요. 설치할 것이 없습니다.",
+    "patterns": "설명이 붙은 짧은 컨트랙트: 시간 잠금, 공동 지갑, 경매 등.",
+    "tools": "테스트 코인, 주소와 박스, 거래 조회, 해시 계산.",
+    "docs": "박스, 거래, 컨트랙트 언어가 어떻게 작동하는지."
+  },
   "buildPage": {
     "hero": {
       "tag": "기술 아키텍처",
-      "titleStart": "에이전트 결제 스택: ",
-      "titleHighlight": "레퍼런스 아키텍처",
-      "description": "테스트넷 개발자를 위한 레퍼런스 아키텍처: Accord 합의, 검증 영수증, 정산 영수증, 지갑 정책, Note/Reserve 방식의 프로그래머블 신용 패턴. 메인넷용 완성 설계도가 아니라 설계 지도로 활용하세요.",
+      "titleStart": "에이전트 사이의 신용 거래: ",
+      "titleHighlight": "이렇게 될 수 있습니다",
+      "description": "코드가 있는 아이디어입니다. 준비금이 돈을 보관하고, 노트가 그 일부를 약속하고, 컨트랙트가 조건을 확인합니다. 테스트 네트워크용 시제품이며 실제 돈에는 아직 쓸 수 없습니다.",
       "ctaChainCash": "ChainCash 저장소",
       "ctaCodeExamples": "코드 예제",
       "ctaLiveDemos": "테스트넷 데모"
     },
     "breadcrumbs": {
       "agentEconomy": "에이전트 이코노미",
-      "agentPayments": "에이전트 결제"
+      "agentPayments": "에이전트 간 신용 거래"
     },
     "primitives": {
       "sectionLabel": "4가지 프리미티브",

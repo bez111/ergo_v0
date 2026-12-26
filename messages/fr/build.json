@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Développer sur Ergo",
+    "breadcrumb": "Développer",
+    "description": "Lancez l’exemple de paiement d’agents IA, écrivez des contrats dans le navigateur et trouvez des pièces de test, des outils et la documentation de la blockchain Ergo.",
+    "intro": "Commencez par l’exemple de paiement d’agents ou passez directement aux outils.",
+    "quickstart": "Une commande payée du début à la fin sur votre ordinateur, avec le contrat et ses tests.",
+    "playground": "Écrivez un contrat et compilez-le dans le navigateur. Rien à installer.",
+    "patterns": "De courts contrats expliqués : verrous dans le temps, portefeuilles partagés, enchères et plus.",
+    "tools": "Des pièces de test, la consultation d’adresses, de boîtes et de transactions, et un calculateur d’empreintes.",
+    "docs": "Comment fonctionnent les boîtes, les transactions et le langage des contrats."
+  },
   "buildPage": {
     "hero": {
       "tag": "Architecture Technique",
-      "titleStart": "Stack de Paiement Agent : ",
-      "titleHighlight": "Architecture de Référence",
-      "description": "Architecture de référence pour construire sur testnet : accords Accord, reçus de vérification et de règlement, politique du portefeuille et crédit programmable de type Note/Reserve. À utiliser comme carte de conception, pas comme plan prêt pour le mainnet.",
+      "titleStart": "Le crédit entre agents : ",
+      "titleHighlight": "comment il pourrait marcher",
+      "description": "Une idée avec du code : une réserve garde l’argent, des notes en promettent une partie et un contrat vérifie les conditions. C’est un prototype pour le réseau de test, pas prêt pour de l’argent réel.",
       "ctaChainCash": "Dépôt ChainCash",
       "ctaCodeExamples": "Exemples de code",
       "ctaLiveDemos": "Démos sur testnet"
     },
     "breadcrumbs": {
       "agentEconomy": "Économie des Agents",
-      "agentPayments": "Paiements des Agents"
+      "agentPayments": "Crédit entre agents"
     },
     "primitives": {
       "sectionLabel": "Les Quatre Primitives",

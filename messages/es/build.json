@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Desarrolla sobre Ergo",
+    "breadcrumb": "Desarrollo",
+    "description": "Ejecuta el ejemplo para pagar a agentes de IA, escribe contratos en el navegador y encuentra monedas de prueba, herramientas y documentación de la blockchain Ergo.",
+    "intro": "Empieza por el ejemplo para pagar a agentes o ve directamente a las herramientas.",
+    "quickstart": "Un encargo pagado completo en tu ordenador, con el contrato y sus pruebas.",
+    "playground": "Escribe un contrato y compílalo en el navegador. No hay que instalar nada.",
+    "patterns": "Contratos cortos con explicaciones: bloqueos por tiempo, monederos compartidos, subastas y más.",
+    "tools": "Monedas de prueba, consulta de direcciones, cajas y transacciones, y una calculadora de hashes.",
+    "docs": "Cómo funcionan las cajas, las transacciones y el lenguaje de los contratos."
+  },
   "buildPage": {
     "hero": {
       "tag": "Arquitectura Técnica",
-      "titleStart": "Stack de Pagos de Agentes: ",
-      "titleHighlight": "Arquitectura de Referencia",
-      "description": "Arquitectura de referencia para quien construye en testnet: acuerdos Accord, recibos de verificación y de liquidación, política del monedero y crédito programable al estilo Note/Reserve. Úsala como mapa de diseño, no como plano listo para mainnet.",
+      "titleStart": "Crédito entre agentes: ",
+      "titleHighlight": "cómo podría funcionar",
+      "description": "Una idea con código: una reserva guarda el dinero, las notas prometen una parte y un contrato comprueba las condiciones. Es un prototipo para la red de pruebas, no está listo para dinero real.",
       "ctaChainCash": "Repositorio ChainCash",
       "ctaCodeExamples": "Ejemplos de código",
       "ctaLiveDemos": "Demos en testnet"
     },
     "breadcrumbs": {
       "agentEconomy": "Economía de Agentes",
-      "agentPayments": "Pagos de Agentes"
+      "agentPayments": "Crédito entre agentes"
     },
     "primitives": {
       "sectionLabel": "Las Cuatro Primitivas",

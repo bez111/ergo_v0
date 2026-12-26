@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Build on Ergo",
+    "breadcrumb": "Build",
+    "description": "Run the example for paying AI agents, write contracts in the browser, and find test coins, tools and documentation for the Ergo blockchain.",
+    "intro": "Start with the example for paying agents, or go straight to the tools.",
+    "quickstart": "A whole paid job on your computer, with the contract and its tests.",
+    "playground": "Write a contract and compile it in the browser. Nothing to install.",
+    "patterns": "Short contracts with explanations: time locks, shared wallets, auctions and more.",
+    "tools": "Test coins, a look into addresses, boxes and transactions, and a calculator for hashes.",
+    "docs": "How boxes, transactions and the contract language work."
+  },
   "buildPage": {
     "hero": {
       "tag": "Technical Architecture",
-      "titleStart": "Agent Payment Stack: ",
-      "titleHighlight": "Reference Architecture",
-      "description": "Reference architecture for testnet builders: Accord agreements, verification receipts, settlement receipts, wallet policy and Note/Reserve-style programmable credit patterns. Use this as a design map, not a production mainnet blueprint.",
+      "titleStart": "Credit between agents: ",
+      "titleHighlight": "how it could work",
+      "description": "An idea with code: a reserve holds the money, notes promise a part of it, and a contract checks the conditions. It is a prototype for the test network, not ready for real money.",
       "ctaChainCash": "ChainCash repo",
       "ctaCodeExamples": "Code examples",
       "ctaLiveDemos": "Testnet demos"
     },
     "breadcrumbs": {
       "agentEconomy": "Agent Economy",
-      "agentPayments": "Agent Payments"
+      "agentPayments": "Credit between agents"
     },
     "primitives": {
       "sectionLabel": "The Four Primitives",

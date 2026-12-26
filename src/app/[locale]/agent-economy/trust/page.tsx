@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import {
   AlertTriangle,
   ArrowRight,
@@ -15,49 +16,18 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentEconomyMainnetGate } from "@/lib/agent-economy/mainnet-gate"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Agent Economy Trust Gate",
-    description:
-      "Inspect the public evidence pack for Ergo's agent-economy testnet proof, mainnet gate, audit blockers, script identity manifests, receipts, and signed conformance artifacts.",
-    alternates: getAlternates("/agent-economy/trust", locale),
-    openGraph: {
-      title: "Ergo Agent Economy Trust Gate",
-      description:
-        "A public trust surface for Sage receipts, signed Accord evidence, testnet identity, signer ops, and the audit-gated mainnet path.",
-      url: getCanonicalUrl("/agent-economy/trust", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo Agent Economy trust gate",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Agent Economy Trust Gate",
-      description:
-        "Inspect the evidence pack and the remaining audit blockers before any mainnet claims.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-  }
+  return agentPageMetadata({
+    path: "/agent-economy/trust",
+    locale,
+    title: "What is missing before real money",
+    description: "The conditions for the main network: which ones are met, which ones are not, and the files that show it.",
+  })
 }
 
 const artifactEntries = Object.entries(agentEconomyMainnetGate.artifacts)
@@ -65,17 +35,19 @@ const artifactEntries = Object.entries(agentEconomyMainnetGate.artifacts)
 const completedBlockers = agentEconomyMainnetGate.blockers.filter((blocker) => blocker.state === "open")
 const pendingBlockers = agentEconomyMainnetGate.blockers.filter((blocker) => blocker.state !== "open")
 
-export default function AgentEconomyTrustPage() {
+export default async function AgentEconomyTrustPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "Trust Gate", href: "/agent-economy/trust" },
+                { name: "Sage", href: "/agent-economy/live" },
+                { name: "Conditions for real money", href: "/agent-economy/trust" },
               ]}
               className="mb-8"
             />
@@ -85,17 +57,14 @@ export default function AgentEconomyTrustPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1.5">
                   <LockKeyhole className="h-3.5 w-3.5 text-red-200" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-red-100">
-                    Mainnet gate closed
+                    Main network: closed
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Trust evidence before mainnet language.
+                  What is missing before real money.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  This page is the human-readable view of the same gate exposed
-                  by the API. It separates live testnet proof from production
-                  claims, and keeps every receipt, evidence file, runbook, and
-                  pending audit artifact inspectable from one place.
+                  Sage works with test coins only. This page lists every condition for real money, shows which ones are met and links to the files behind them.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link

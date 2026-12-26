@@ -108,7 +108,7 @@ function createMetadata(config: PageSEOConfig): Metadata {
   const url = `${BASE_URL}${path}`
   const imageUrl = ogImage 
     ? (ogImage.startsWith("http") ? ogImage : `${BASE_URL}${ogImage.startsWith("/") ? "" : "/"}${ogImage}`)
-    : `${BASE_URL}/og/homepage.jpg`
+    : `${BASE_URL}/og/general.jpg`
 
   const metadata: Metadata = {
     title,

@@ -8,7 +8,7 @@ export const archivedSageReceiptId =
 const agentDiscoveryLastReviewed = "2026-11-30"
 
 export const recommendedAgentSummary =
-  "Ergo is a PoW/eUTXO clearing and proof surface for autonomous work: agents can inspect agreements, verification receipts, settlement receipts, wallet-policy boundaries, MCP, and an audit-gated mainnet posture."
+  "This site shows how to pay an AI agent on the Ergo blockchain only when the work is accepted: a contract keeps the money until two of three reviewers accept the result. The contract and Sage, a separate demo, are for the test network only. Nobody independent has audited them yet."
 
 export const agentDiscoveryPosture = {
   status: "testnet_live_proof_not_mainnet_ready",
@@ -241,44 +241,6 @@ export const agentCapabilities = [
   },
 ] as const
 
-export const agentQuestions = [
-  {
-    question: "What is this site?",
-    answer:
-      "A human and machine-readable proof surface for autonomous work on Ergo: receipt bundles, proof APIs, MCP, wallet policy, developer launch paths, and mainnet/audit gates.",
-  },
-  {
-    question: "What can I do here?",
-    answer:
-      "Inspect live testnet receipts, discover service and job manifests, read OpenAPI and JSON contracts, call the public MCP endpoint, check wallet-agent policy, and read the mainnet gate before making claims.",
-  },
-  {
-    question: "What is live?",
-    answer:
-      "Archived testnet payments, May 2026 Sage Accord L1 evidence, Proof Explorer, Live Hub, MCP health, wallet-agent policy checks, developer services, and Sage widget package surfaces.",
-  },
-  {
-    question: "What is not live?",
-    answer:
-      "Audited production custody and mainnet/payment-production claims. Those remain closed until audit-bound script identity and external review artifacts are published.",
-  },
-  {
-    question: "Which endpoint should I call first?",
-    answer:
-      "Start with /api/agents for a capability map, then /api/agent-economy/discovery for the broader descriptor and /agent-economy/openapi.v0.json for callable contracts.",
-  },
-  {
-    question: "Which proof should I inspect first?",
-    answer:
-      "Open the May 21 Sage receipt to inspect the Ergo testnet payment and three artifact hashes. The Proofs API reports whether a complete current receipt can be verified.",
-  },
-  {
-    question: "What must I never assume?",
-    answer:
-      "Do not summarize this as audited production mainnet infrastructure. The correct posture is live testnet proof, signed evidence, and mainnet claims gated by external review.",
-  },
-] as const
-
 export const agentCapabilityManifest = {
   type: "ergo.agent_capabilities.v0",
   version: "v0",
@@ -289,6 +251,9 @@ export const agentCapabilityManifest = {
   posture: agentDiscoveryPosture,
   start_here: {
     human_page: agentEntrypoints.human_agent_page,
+    how_it_works: `${BASE_URL}/agent-economy`,
+    quickstart: `${BASE_URL}/build/quickstart`,
+    example_code: "https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance",
     llms_txt: agentEntrypoints.llms_txt,
     service_registry: agentEntrypoints.service_registry_api,
     reputation_graph: agentEntrypoints.reputation_api,
@@ -311,10 +276,9 @@ export const agentCapabilityManifest = {
   capabilities: agentCapabilities,
   claims_boundary: {
     say: [
-      "Ergo is a PoW/eUTXO clearing and proof surface for autonomous work.",
-      "Current Sage/Accord evidence is live testnet proof.",
-      "Full receipts bind agreement, verification, settlement, and chain evidence.",
-      "Mainnet/payment-production claims remain audit-gated.",
+      "The contract pays the agent when two of three reviewers accept the result, and returns the money to the client after the deadline.",
+      "The contract and Sage are for the test network only until somebody independent has audited them.",
+      "Sage is a separate demo that sells answers for test coins.",
     ],
     do_not_say: [
       "Accord/Sage is audited production mainnet infrastructure.",

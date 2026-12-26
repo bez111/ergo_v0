@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Terminal,
 } from "lucide-react"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Card, CardContent } from "@/components/ui/card"
@@ -23,6 +24,7 @@ function statusClass(status: AgentDemo["status"]) {
 export function DemoDetailPage({ demo }: { demo: AgentDemo }) {
   return (
     <BackgroundWrapper>
+      <DemoNotice />
       <div className="min-h-screen text-white">
         <section className="relative overflow-hidden pt-32 pb-14">
           <div className="absolute inset-0 bg-gradient-to-b from-orange-500/5 via-transparent to-transparent pointer-events-none" />

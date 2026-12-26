@@ -7,7 +7,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   return {
     title: "Official Domains & Verification",
-    description: "Authoritative list of official Ergo domains, GitHub orgs, wallets and social accounts. Use this page to verify a link before clicking, and to spot phishing impersonators.",
+    description: "The real addresses of Ergo: sites, code, wallets and chats. Compare a link with this list before you open it.",
     alternates: getAlternates("/legal/official-domains", locale),
     openGraph: {
       type: "article",
@@ -19,19 +19,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
 }
 
-const LAST_REVIEWED = "2026-05-08"
+const LAST_REVIEWED = "2026-12-26"
 
 const websites = [
-  { url: "https://www.ergoblockchain.org", role: "This site — current marketing & docs front for Ergo." },
-  { url: "https://ergoplatform.org", role: "Historical Ergo Foundation site (still active for older blog posts and the 2019 audit write-up)." },
-  { url: "https://www.ergoforum.org", role: "Community forum for proposals, EIPs and long-form discussion." },
-  { url: "https://docs.ergoplatform.com", role: "Long-form developer docs (gitbook)." },
+  { url: "https://ergoplatform.org", role: "The main site of Ergo: wallets, exchanges, projects and news." },
+  { url: "https://docs.ergoplatform.com", role: "The main documentation of Ergo." },
+  { url: "https://www.ergoblockchain.org", role: "This site: how to pay AI agents on the Ergo blockchain, and guides to Ergo." },
+  { url: "https://www.ergoforum.org", role: "The forum: proposals for the protocol and long discussions." },
 ]
 
 const githubOrgs = [
-  { url: "https://github.com/ergoplatform", role: "Canonical org for the Ergo node, sigma-rust, sigma-state, Fleet SDK, AppKit." },
-  { url: "https://github.com/accord-protocol/accord-protocol", role: "Accord Protocol (testnet beta) — agreement protocol & SDKs." },
-  { url: "https://github.com/chainCashLabs", role: "ChainCash open-source prototype (Reserve + Note + Tracker)." },
+  { url: "https://github.com/ergoplatform", role: "The Ergo node, sigma-rust, sigmastate-interpreter, AppKit and the improvement proposals (EIPs)." },
+  { url: "https://github.com/fleet-sdk/fleet", role: "Fleet, the JavaScript library for Ergo transactions." },
+  { url: "https://github.com/bez111/ergo_v0", role: "The code of this site and of its example for paying agents." },
+  { url: "https://github.com/accord-protocol/accord-protocol", role: "Accord Protocol, made by the author of this site. For test networks only." },
 ]
 
 const wallets = [
@@ -43,10 +44,11 @@ const wallets = [
 ]
 
 const socials = [
-  { label: "X / Twitter", url: "https://x.com/ergo_platform", role: "Official platform account." },
-  { label: "Discord", url: "https://discord.gg/ergo-platform-668903786361651200", role: "Community + dev rooms." },
-  { label: "Telegram", url: "https://t.me/ergoplatform", role: "Community chat (read announcements channel for verified posts)." },
-  { label: "Reddit", url: "https://www.reddit.com/r/ergonauts/", role: "Community subreddit." },
+  { label: "X / Twitter", url: "https://x.com/ergo_platform", role: "The main account." },
+  { label: "Discord", url: "https://discord.gg/ergo-platform-668903786361651200", role: "Community and developers." },
+  { label: "Telegram", url: "https://t.me/ergoplatform", role: "Community chat." },
+  { label: "Telegram for developers", url: "https://t.me/ErgoDevelopers", role: "Questions about contracts and code." },
+  { label: "Reddit", url: "https://www.reddit.com/r/ergonauts/", role: "Community forum on Reddit." },
 ]
 
 const securityChannels = [
@@ -80,10 +82,9 @@ export default function OfficialDomainsPage() {
           <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">Trust &amp; Safety</p>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Official Domains &amp; Verification</h1>
           <p className="text-neutral-400 max-w-2xl">
-            Authoritative list of the domains, GitHub orgs, wallets and
-            social accounts we treat as official. If a link claims to be
-            &quot;Ergo&quot; and isn&apos;t on this page, treat it with the suspicion
-            you&apos;d give any unsolicited crypto link.
+            The real addresses of Ergo: sites, code, wallets and chats. If a
+            link says it is Ergo and is not on this page, check it before you
+            trust it.
           </p>
           <p className="text-neutral-400 text-xs mt-3 font-mono">Last reviewed: {LAST_REVIEWED}</p>
         </header>
@@ -95,7 +96,8 @@ export default function OfficialDomainsPage() {
             <div className="text-sm text-yellow-100/90 leading-relaxed">
               <p className="font-semibold text-yellow-200 mb-1">Anti-phishing — read first</p>
               <ul className="list-disc pl-5 space-y-1">
-                <li>We will <strong>never</strong> DM you a wallet, &quot;airdrop link&quot; or &quot;recovery&quot; URL.</li>
+                <li>We will <strong>never</strong> write to you first with a wallet, an &quot;airdrop&quot; or a &quot;recovery&quot; link.</li>
+                <li>Invitations to chats can be taken over by strangers when they expire. Join only through the links on this page.</li>
                 <li>We will <strong>never</strong> ask for your seed phrase, mnemonic, or private key. No wallet ever needs it.</li>
                 <li>Hover before you click. Sites with <code className="px-1 py-0.5 bg-black/30 rounded text-xs">ergo</code> in the name that aren&apos;t below — including any &quot;ergo-platform.io&quot;, &quot;ergoblockchain.app&quot;, &quot;ergodex.app&quot; — are not us.</li>
                 <li>For Chrome / Firefox extensions, install only via the link rows in the &quot;Wallets&quot; section below.</li>
@@ -117,7 +119,7 @@ export default function OfficialDomainsPage() {
         {/* GitHub */}
         <section className="mb-10">
           <h2 className="text-2xl font-bold text-white mb-3 flex items-center gap-2">
-            <Github className="w-5 h-5 text-orange-400" aria-hidden="true" /> GitHub organizations
+            <Github className="w-5 h-5 text-orange-400" aria-hidden="true" /> Code
           </h2>
           <ul className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-1">
             {githubOrgs.map((g) => <LinkRow key={g.url} url={g.url} role={g.role} />)}
@@ -141,7 +143,7 @@ export default function OfficialDomainsPage() {
         {/* Socials */}
         <section className="mb-10">
           <h2 className="text-2xl font-bold text-white mb-3 flex items-center gap-2">
-            <MessagesSquare className="w-5 h-5 text-orange-400" aria-hidden="true" /> Official social accounts
+            <MessagesSquare className="w-5 h-5 text-orange-400" aria-hidden="true" /> Chats and social networks
           </h2>
           <ul className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-1">
             {socials.map((s) => <LinkRow key={s.url} url={s.url} label={s.label} role={s.role} />)}

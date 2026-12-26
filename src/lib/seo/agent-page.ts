@@ -5,10 +5,18 @@ import { getAlternates, getCanonicalUrl, getOgLocale } from "./metadata"
 const IMAGE = `${siteConfig.siteUrl}/og/homepage.jpg`
 
 /** What search engines and previews show about a page on paying agents. */
-export function agentPageMetadata({ path, locale, title, description }: { path: string; locale: string; title: string; description: string }): Metadata {
+export function agentPageMetadata({ path, locale, title, description, draft }: {
+  path: string
+  locale: string
+  title: string
+  description: string
+  /** Pages that are not ready to be found in search engines. */
+  draft?: true
+}): Metadata {
   return {
     title,
     description,
+    ...(draft && { robots: { index: false, follow: true } }),
     alternates: getAlternates(path, locale),
     openGraph: {
       type: "article",

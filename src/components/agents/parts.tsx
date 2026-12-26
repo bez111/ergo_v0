@@ -35,6 +35,8 @@ export function Panel({ title, children, className }: { title?: ReactNode; child
 }
 
 const isExternal = (href: string) => /^https?:/.test(href)
+/** Files and interfaces have one address for all languages. */
+const isFile = (href: string) => /^\/(api|\.well-known)\/|\.(txt|json)$/.test(href)
 
 /** The one or two things a visitor should do on a page. */
 export function ActionLink({ href, primary, children }: { href: string; primary?: boolean; children: ReactNode }) {
@@ -57,15 +59,16 @@ export function ActionLink({ href, primary, children }: { href: string; primary?
 /** A text link that leads further into the topic. */
 export function MoreLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   const Icon = isExternal(href) ? ArrowUpRight : ArrowRight
+  const Anchor = isFile(href) ? "a" : Link
   return (
-    <Link
+    <Anchor
       href={href}
       {...(isExternal(href) && { target: "_blank", rel: "noopener noreferrer" })}
       className={cn("inline-flex min-h-11 items-center gap-2 font-semibold text-orange-300 underline decoration-orange-300/40 underline-offset-4 hover:text-orange-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300", className)}
     >
       {children}
       <Icon className="size-4 shrink-0" aria-hidden="true" />
-    </Link>
+    </Anchor>
   )
 }
 

@@ -24,7 +24,7 @@ npm start
 
 | File | What is in it |
 | --- | --- |
-| `job-payment.es` | The contract, 30 lines of ErgoScript |
+| `job-payment.es` | The contract: less than 30 lines of ErgoScript |
 | `job.mjs` | Lock the money, check the contract, pay the agent, give the money back |
 | `signing.mjs` | How two reviewers sign one payment, each with their own key on their own computer |
 | `testnet.mjs` | The whole job on the test network |

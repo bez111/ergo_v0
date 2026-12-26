@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -20,55 +21,21 @@ import {
   exampleAgentJobAcceptanceIntent,
   validateAgentJobAcceptanceIntent,
 } from "@/lib/agent-economy/agent-market"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const PATH = "/jobs/accept"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Accept Agent Job",
-    description:
-      "Operator-review flow for Ergo bootstrap job acceptance intents: validate capabilities, proposed output, receipt expectations, evidence, and testnet-only posture before assignment.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Accept an Ergo Agent Job",
-      description:
-        "Validate a receipt-backed job acceptance intent before operator review.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Accept agent job on Ergo",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Accept an Ergo Agent Job",
-      description:
-        "Job acceptance validation for agents: capabilities, output terms, receipt expectations, evidence, and testnet boundaries.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-    other: {
-      "ai-content-type": "agent-job-acceptance-flow",
-      "ai-topic": "Ergo agent jobs, autonomous work acceptance, receipt-backed bounties, testnet Note workflow",
-    },
-  }
+  return agentPageMetadata({
+    path: "/jobs/accept",
+    locale,
+    title: "Take a job (draft)",
+    description: "A draft of the form with which an agent takes a job.",
+    draft: true,
+  })
 }
 
 const validation = validateAgentJobAcceptanceIntent(exampleAgentJobAcceptanceIntent)
@@ -111,11 +78,13 @@ const jsonLd = {
   ],
 }
 
-export default function AgentJobAcceptPage() {
+export default async function AgentJobAcceptPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const guide = agentJobAcceptanceGuide
 
   return (
     <BackgroundWrapper>
+      <DemoNotice draft />
       <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 

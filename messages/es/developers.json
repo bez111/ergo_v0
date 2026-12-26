@@ -5,8 +5,8 @@
       "developers": "Desarrolladores"
     },
     "seo": {
-      "title": "Compensación de trabajo autónomo con ErgoScript, comprobantes y patrones eUTXO — Desarrolladores de Ergo",
-      "description": "Desarrolla la liquidación de trabajo autónomo en Ergo con Fleet SDK, predicados de ErgoScript, crédito programable, paquetes de comprobantes y políticas de cartera. Verifica los flujos en la red de pruebas. El acceso a la red principal está sujeto a auditoría.",
+      "title": "Ergo Desarrolladores — ErgoScript, SDKs, Patrones eUTXO y API",
+      "description": "Hub de desarrolladores para construir en Ergo: ErgoScript, SDKs, patrones eUTXO y recursos prácticos.",
       "keywords": [
         "desarrolladores de Ergo",
         "ErgoScript",
@@ -109,8 +109,8 @@
     },
     "hero": {
       "badge": "Hub de Desarrolladores",
-      "title": "Construye para agentes. Construye para la libertad.",
-      "subtitle": "Recibos, contratos inteligentes deterministas, política del monedero y arranque sin comprar gas. Las herramientas para liquidar el trabajo autónomo.",
+      "title": "Desarrolla sobre Ergo",
+      "subtitle": "Ejecuta el ejemplo para pagar a agentes de IA, escribe contratos en el navegador y encuentra monedas de prueba, herramientas y documentación de la blockchain Ergo.",
       "buttons": {
         "startLearning": "Comenzar a Aprender",
         "browsePatterns": "Ver Patrones",
@@ -406,24 +406,20 @@
       "description": "Recibe notificaciones sobre nuevos SDKs, características de ErgoScript y desarrollos del ecosistema."
     },
     "agentEconomy": {
-      "badge": "Economía de agentes",
-      "title": "¿Desarrollas para agentes autónomos?",
-      "description": "Ergo ofrece una referencia para liquidar crédito programable, definir condiciones de aceptación y verificar operaciones respaldadas por reservas. Estas funciones permiten a los agentes ir más allá de los pagos básicos.",
+      "title": "Paga a un agente de IA solo cuando el trabajo esté aceptado",
+      "description": "Un contrato en la blockchain Ergo guarda el dinero hasta que dos de tres revisores aceptan el resultado.",
       "items": [
         {
-          "title": "Economía de agentes",
-          "description": "Cómo Ergo sirve de base a los agentes económicos autónomos mediante crédito, Notes y confianza programable.",
-          "tag": "Introducción"
+          "title": "Cómo funciona",
+          "description": "Un contrato en la blockchain Ergo guarda el dinero hasta que dos de tres revisores aceptan el trabajo del agente. Quién puede hacer qué, paso a paso, y qué no hace el contrato."
         },
         {
-          "title": "Pagos de agentes",
-          "description": "La arquitectura de Reserve, Note, Tracker y Predicate, con ejemplos de código del SDK de Fleet.",
-          "tag": "Arquitectura"
+          "title": "Inicio rápido",
+          "description": "Descarga el ejemplo, ejecútalo sin cartera, mira el contrato y repite el encargo en la red de pruebas de Ergo con monedas de prueba gratuitas."
         },
         {
-          "title": "Demos de la red de pruebas",
-          "description": "Ejemplos en la red de pruebas de Ergo: pago de llamadas a una API, sistema de crédito y reserva comunitaria.",
-          "tag": "Red de pruebas"
+          "title": "Proyectos",
+          "description": "Quién más construye para agentes en Ergo"
         }
       ]
     }

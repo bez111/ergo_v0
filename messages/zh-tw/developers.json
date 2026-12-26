@@ -5,8 +5,8 @@
       "developers": "開發者"
     },
     "seo": {
-      "title": "開發自主工作清算系統：ErgoScript、收據與 eUTXO 模式｜Ergo 開發者",
-      "description": "運用 Fleet SDK、ErgoScript 述詞、可程式化信用、收據套件和錢包政策，在 Ergo 上打造自主工作結算系統。可以在測試網上驗證證明流程，主網上線須經稽核。",
+      "title": "Ergo 開發者 — ErgoScript、SDKs、eUTXO 模式與 API",
+      "description": "在 Ergo 上開發的開發者中心：ErgoScript、SDKs、eUTXO 模式和實用資源。",
       "keywords": [
         "Ergo 開發者",
         "ErgoScript",
@@ -109,8 +109,8 @@
     },
     "hero": {
       "badge": "開發者中心",
-      "title": "為智能體而建。為自由而建。",
-      "subtitle": "收據、確定性智能合約、錢包策略，以及無需購買 gas 即可啟動。這是結算自主工作所需的工具組。",
+      "title": "在 Ergo 上開發",
+      "subtitle": "執行付款給 AI 代理的範例，在瀏覽器裡撰寫合約，並找到 Ergo 區塊鏈的測試幣、工具和文件。",
       "buttons": {
         "startLearning": "開始學習",
         "browsePatterns": "瀏覽模式",
@@ -406,24 +406,20 @@
       "description": "獲取有關新 SDKs、ErgoScript 功能和生態系統發展的通知。"
     },
     "agentEconomy": {
-      "badge": "代理人經濟",
-      "title": "正在為自主代理人開發應用程式嗎？",
-      "description": "Ergo 提供結算參考架構，支援可程式化信用、驗收條件與可驗證的準備金運作流程，讓代理人能從事基本支付以外的經濟活動。",
+      "title": "付款給 AI 代理，等成果通過驗收",
+      "description": "Ergo 區塊鏈上的合約保管這筆錢，直到三位審核人中有兩位認可成果。",
       "items": [
         {
-          "title": "代理人經濟",
-          "description": "瞭解信用、Note 與可程式化信任如何讓 Ergo 成為自主經濟代理人的基礎層。",
-          "tag": "概覽"
+          "title": "運作方式",
+          "description": "Ergo 區塊鏈上的合約保管這筆錢，直到三位審核人中有兩位認可代理的成果。誰能做什麼、每一步怎麼走、合約不做什麼。"
         },
         {
-          "title": "代理人支付",
-          "description": "搭配 Fleet SDK 程式碼範例，瞭解 Reserve、Note、Tracker 和 Predicate 的技術架構。",
-          "tag": "架構"
+          "title": "快速開始",
+          "description": "下載範例，不用錢包就能執行，看看合約，再用免費的測試幣在 Ergo 測試網路上重做一遍。"
         },
         {
-          "title": "測試網示範",
-          "description": "查看 Ergo 測試網上的參考流程：API 呼叫付費、信用系統與社群準備金。",
-          "tag": "測試網"
+          "title": "專案",
+          "description": "還有誰在 Ergo 上為代理開發"
         }
       ]
     }

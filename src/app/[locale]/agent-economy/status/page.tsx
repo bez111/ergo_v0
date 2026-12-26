@@ -24,7 +24,7 @@ export default function StatusPage() {
       crumb="Status"
       path={PATH}
       title="What works today"
-      intro="Everything below you can check yourself. The short version: the contract works and is tested, it runs on the test network, and it is not ready for real money until somebody independent has audited it."
+      intro="Everything below you can check yourself. The short version: the contract works and has a test for every rule. Until somebody independent has audited it, it is for the test network only."
     >
       <Section title="You can use it now">
         <ul className="grid gap-4 md:grid-cols-2 md:gap-6">

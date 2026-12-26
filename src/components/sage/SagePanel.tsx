@@ -11,10 +11,10 @@ import { MessageBody } from "./MessageBody"
 import { PaymentPanel } from "./PaymentPanel"
 
 const STARTER_PROMPTS = [
-  "What is the agent economy?",
-  "How do I build my first agent payment on Ergo?",
-  "Why Ergo and not Ethereum for AI agents?",
-  "Explain Notes, Reserves and Acceptance Predicates.",
+  "How do I pay an agent only for accepted work?",
+  "Can I use this with real money?",
+  "When is x402 the better choice?",
+  "Who else builds for AI agents on Ergo?",
 ]
 
 export function SagePanel({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -139,7 +139,7 @@ export function SagePanel({ open, onClose }: { open: boolean; onClose: () => voi
                 SAGE
               </div>
               <div className="text-[10px] uppercase tracking-widest text-orange-400/90 leading-none mt-0.5">
-                Ergo agent concierge
+                Assistant of this site
               </div>
             </div>
           </div>
@@ -248,7 +248,7 @@ export function SagePanel({ open, onClose }: { open: boolean; onClose: () => voi
               }}
               rows={1}
               maxLength={MAX_QUESTION_CHARS}
-              placeholder="Ask about Ergo, receipts, Notes…"
+              placeholder="Ask about paying agents or Ergo…"
               disabled={isStreaming}
               aria-label="Message Sage"
               aria-describedby="sage-privacy"

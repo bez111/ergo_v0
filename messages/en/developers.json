@@ -5,8 +5,8 @@
       "developers": "Developers"
     },
     "seo": {
-      "title": "Build Autonomous Work Clearing — ErgoScript, Receipts & eUTXO Patterns | Ergo Developers",
-      "description": "Build autonomous work settlement on Ergo. Fleet SDK, ErgoScript predicates, programmable credit, receipt bundles, wallet policy, and audit-gated testnet proof flows.",
+      "title": "Ergo Developers — ErgoScript, SDKs, eUTXO Patterns & API",
+      "description": "Developer hub for building on Ergo: ErgoScript, SDKs, eUTXO patterns, and practical resources.",
       "keywords": [
         "Ergo developers",
         "ErgoScript",
@@ -16,24 +16,15 @@
         "Ergo SDK",
         "Fleet SDK",
         "ergo-agent-pay",
-        "autonomous work settlement",
-        "agent settlement receipts",
         "agent payments",
         "AI agent blockchain",
-        "agentic blockchain",
-        "machine-to-machine payments",
-        "autonomous agent SDK",
-        "acceptance predicates",
         "Babel Fees",
-        "programmable credit",
-        "machine-to-machine settlement",
         "sigma-rust",
         "AppKit",
         "blockchain development",
         "Sigma protocols",
         "Ergo API",
         "dApp development",
-        "autonomous work clearing",
         "Ergo grants",
         "ErgoScript tutorial"
       ]
@@ -109,8 +100,8 @@
     },
     "hero": {
       "badge": "Developer Hub",
-      "title": "Build for agents. Build for freedom.",
-      "subtitle": "Receipts, deterministic smart contracts, wallet policy, and zero gas bootstrapping. The stack for autonomous work settlement.",
+      "title": "Build on Ergo",
+      "subtitle": "Run the example for paying AI agents, write contracts in the browser, and find test coins, tools and documentation for the Ergo blockchain.",
       "buttons": {
         "startLearning": "Start Learning",
         "browsePatterns": "Browse Patterns",
@@ -406,24 +397,20 @@
       "description": "Get notified about new SDKs, ErgoScript features, and ecosystem developments."
     },
     "agentEconomy": {
-      "badge": "Agent Economy",
-      "title": "Building for autonomous agents?",
-      "description": "Ergo is a strong reference settlement rail for programmable credit, acceptance predicates, and verifiable reserve-style flows — the layer agents need beyond basic payments.",
+      "title": "Pay an AI agent only when the work is accepted",
+      "description": "A contract on the Ergo blockchain holds the money until two of three reviewers accept the result.",
       "items": [
         {
-          "title": "Agent Economy",
-          "description": "Why Ergo is the base layer for autonomous economic agents: credit, notes, programmable trust.",
-          "tag": "Overview"
+          "title": "How it works",
+          "description": "A contract on the Ergo blockchain holds the money until two of three reviewers accept the agent’s work. Who can do what, step by step, and what the contract does not do."
         },
         {
-          "title": "Agent Payments",
-          "description": "Technical architecture: Reserve · Note · Tracker · Predicate — with Fleet SDK code examples.",
-          "tag": "Architecture"
+          "title": "Quickstart",
+          "description": "Download the example, run it without a wallet, look at the contract, and repeat the job on the Ergo test network with free test coins."
         },
         {
-          "title": "Testnet Demos",
-          "description": "Reference flows on Ergo testnet: API call payment, credit system, community reserve.",
-          "tag": "Testnet"
+          "title": "Projects",
+          "description": "Others who build for agents on Ergo"
         }
       ]
     }

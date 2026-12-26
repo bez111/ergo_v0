@@ -23,6 +23,10 @@ const NOINDEX_PATTERNS: RegExp[] = [
   /^\/docs\/miners\/(Miner-Tooling|mining-guides|governance)(?:\/|$)/,
   /^\/docs\/introduction\/roadmap(?:\/|$)/,
 
+  // Drafts with sample data: a register of services, reputation and jobs for agents
+  /^\/agents\/(registry|reputation|publish|onboarding)$/,
+  /^\/jobs(?:\/|$)/,
+
   // Print/Preview/Draft versions
   /\/print$/,
   /\/preview$/,

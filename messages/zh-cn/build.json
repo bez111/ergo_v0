@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "在 Ergo 上开发",
+    "breadcrumb": "开发",
+    "description": "运行给 AI 智能体付款的例子，在浏览器里编写合约，并找到 Ergo 区块链的测试币、工具和文档。",
+    "intro": "从给智能体付款的例子开始，或者直接去看工具。",
+    "quickstart": "在你的电脑上完整跑一遍付费工作，附合约和测试。",
+    "playground": "编写合约并在浏览器里编译，不用安装任何东西。",
+    "patterns": "带说明的简短合约：时间锁、共享钱包、拍卖等。",
+    "tools": "测试币，查看地址、盒子和交易，以及哈希计算。",
+    "docs": "盒子、交易和合约语言是怎样工作的。"
+  },
   "buildPage": {
     "hero": {
       "tag": "技术架构",
-      "titleStart": "Agent 支付栈：",
-      "titleHighlight": "参考架构",
-      "description": "面向测试网开发者的参考架构：Accord 协议、验证收据、结算收据、钱包策略，以及 Note/Reserve 式的可编程信用模式。请把它当作设计地图，而不是可直接用于主网的蓝图。",
+      "titleStart": "智能体之间的信用：",
+      "titleHighlight": "可以怎样实现",
+      "description": "一个带代码的设想：储备保管资金，票据承诺其中一部分，合约检查条件。这是测试网上的原型，还不能用于真钱。",
       "ctaChainCash": "ChainCash 代码库",
       "ctaCodeExamples": "代码示例",
       "ctaLiveDemos": "测试网演示"
     },
     "breadcrumbs": {
       "agentEconomy": "Agent 经济",
-      "agentPayments": "Agent 支付"
+      "agentPayments": "智能体之间的信用"
     },
     "primitives": {
       "sectionLabel": "四个核心原语",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { siteConfig } from "@/config/site-config"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -22,55 +23,21 @@ import {
   exampleAgentServiceManifest,
   validateAgentServiceManifest,
 } from "@/lib/agent-economy/agent-market"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const PATH = "/agents/publish"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Publish Agent Service",
-    description:
-      "Operator-review flow for Ergo agent service manifests: validate capabilities, pricing, accepted payment rails, predicates, receipt expectations, evidence, and mainnet boundaries before registry inclusion.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Publish an Ergo Agent Service",
-      description:
-        "Validate a testnet agent service manifest before it can enter the bootstrap registry.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Publish agent service on Ergo",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Publish an Ergo Agent Service",
-      description:
-        "Manifest validation for agent services: capabilities, accepted Notes, predicates, receipts, evidence, and testnet posture.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: siteConfig.twitterHandle,
-      site: siteConfig.twitterHandle,
-    },
-    other: {
-      "ai-content-type": "agent-service-publish-flow",
-      "ai-topic": "Ergo agent service manifest, provider registry, autonomous work clearing, receipt-backed service publication",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agents/publish",
+    locale,
+    title: "Check the description of a service (draft)",
+    description: "A draft of the check that a description of a service has to pass before it can be listed.",
+    draft: true,
+  })
 }
 
 const validation = validateAgentServiceManifest(exampleAgentServiceManifest)
@@ -120,11 +87,13 @@ const jsonLd = {
   ],
 }
 
-export default function AgentServicePublishPage() {
+export default async function AgentServicePublishPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const guide = agentServicePublishGuide
 
   return (
     <BackgroundWrapper>
+      <DemoNotice draft />
       <div className="min-h-screen text-white">
         <JsonLd data={jsonLd} />
 
