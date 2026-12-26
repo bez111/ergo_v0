@@ -28,10 +28,15 @@ jobs:
       - run: npm run lint
       - run: npm run type-check
       - run: npm run test:unit
+      - name: Contract example
+        run: |
+          npm --prefix examples/pay-on-acceptance ci
+          npm --prefix examples/pay-on-acceptance test
       - name: Audit production dependencies
         run: |
           npm audit --omit=dev --audit-level=high
           npm --prefix scripts/sage-signer audit --omit=dev --audit-level=high
+          npm --prefix examples/pay-on-acceptance audit --audit-level=high
       - name: Check that security.txt stays valid for another month
         run: |
           node --input-type=module <<'JS'
