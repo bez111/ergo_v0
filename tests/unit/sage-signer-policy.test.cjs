@@ -1,7 +1,7 @@
 /* The signer policy decides from the bytes under the signature. No key material or network is involved. */
 const { test, before } = require("node:test")
 const assert = require("node:assert/strict")
-const { ErgoAddress, ErgoBox, FEE_CONTRACT, Network, OutputBuilder, SByte, SColl, SInt } = require("@fleet-sdk/core")
+const { ErgoAddress, ErgoBox, FEE_CONTRACT, Network, SByte, SColl, SInt } = require("@fleet-sdk/core")
 const { ErgoAgentPay } = require("ergo-agent-pay")
 
 const selfTree = "0008cd02" + "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"

@@ -60,7 +60,7 @@ test.describe('Critical Smoke Paths', () => {
     test('offers all twelve languages and follows the current page in a short viewport', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 360 })
       await page.goto('/fr/start', { waitUntil: 'domcontentloaded' })
-      const trigger = page.getByRole('button', { name: 'Changer de langue (Français)' })
+      const trigger = page.getByRole('button', { name: /^Changer de langue/ })
       await expect(trigger).toContainText(/fr/i)
       await trigger.click()
       const choices = page.getByRole('list', { name: 'Changer de langue' })
@@ -109,7 +109,7 @@ test.describe('Critical Smoke Paths', () => {
 
     const footer = page.getByRole('contentinfo')
     await expect(footer.locator('a[href="/ru/agent-economy/first-receipt"]')).toHaveCount(1)
-    await expect(footer.getByRole('link', { name: 'Присоединиться к сообществу', exact: true })).toHaveAttribute('href', '/ru/start/community')
+    await expect(footer.getByRole('link', { name: 'Вступить в сообщество', exact: true })).toHaveAttribute('href', '/ru/start/community')
     const main = page.getByRole('main')
     for (const slug of ['eutxo-model', 'secure-pow', 'storage-rent', 'privacy-features']) {
       await expect(main.locator(`a[href="/ru/technology/${slug}"]`).first()).toBeAttached()

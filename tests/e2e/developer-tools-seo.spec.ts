@@ -27,7 +27,7 @@ test("translated agent tools agree on canonical, Open Graph, structured data and
   }
 })
 
-test("the page sitemap lists reciprocal translations only for published developer tools", async ({ page, request }) => {
+test("the page sitemap lists reciprocal translations for translated pages only", async ({ page, request }) => {
   const response = await request.get("/sitemaps/sitemap-pages.xml")
   expect(response.ok()).toBe(true)
   const entries = await page.evaluate(text => {
@@ -39,7 +39,7 @@ test("the page sitemap lists reciprocal translations only for published develope
         [link.getAttribute("hreflang"), link.getAttribute("href")])),
     ]))
   }, await response.text())
-  for (const path of Object.keys(tools)) {
+  for (const path of [...Object.keys(tools), "/miners", "/ecosystem/map"]) {
     for (const locale of locales) {
       const alternates = entries[url(path, locale)]
       expect(Object.keys(alternates)).toHaveLength(13)
@@ -47,5 +47,8 @@ test("the page sitemap lists reciprocal translations only for published develope
       for (const other of locales) expect(alternates[Intl.getCanonicalLocales(other)[0]]).toBe(url(path, other))
     }
   }
-  expect(entries[url("/agent-economy/live", "ru")]).toBeUndefined()
+  for (const path of ["/agent-economy/live", "/ecosystem/grants", "/questions"]) {
+    expect(entries[url(path, "en")]).toBeDefined()
+    expect(entries[url(path, "ru")]).toBeUndefined()
+  }
 })

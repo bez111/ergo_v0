@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS tests exercise the CLI module directly. */
+ 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -183,6 +183,47 @@ test('seed-tools validates all project language codes before any uploads and pre
     assert.deepEqual(submitted.toSorted(), languages.toSorted());
     assert.equal(stored.get('fr'), 'Previously reviewed French text');
     assert.equal(stored.size, languages.length);
+  }
+});
+
+test('push-translations sends every file in every language and replaces older texts', async t => {
+  const { main, sourceCatalog } = require('../../scripts/lokalise-cli');
+  const envKeys = ['LOKALISE_PROJECT_ID', 'LOKALISE_API_TOKEN'];
+  const previous = envKeys.map(key => process.env[key]);
+  t.after(() => envKeys.forEach((key, index) => {
+    if (previous[index] === undefined) delete process.env[key];
+    else process.env[key] = previous[index];
+  }));
+  process.env.LOKALISE_PROJECT_ID = 'push-fixture';
+  process.env.LOKALISE_API_TOKEN = 'offline-push-token';
+  const languages = ['en', 'ru', 'zh_CN', 'zh_TW', 'tr', 'ko', 'es', 'pt_BR', 'ja', 'de', 'fr', 'it'];
+  const uploads = [];
+  t.mock.method(console, 'log', () => {});
+  t.mock.method(global, 'fetch', async (resource, options) => {
+    const { pathname } = new URL(resource);
+    if (options.method === 'GET') {
+      if (pathname.endsWith('/languages')) return Response.json({ languages: languages.map(lang_iso => ({ lang_iso })) });
+      if (pathname.includes('/processes/')) return Response.json({ process: { status: 'finished', details: {} } });
+      return Response.json({ project_id: 'push-fixture', base_language_iso: 'en' });
+    }
+    const payload = JSON.parse(options.body);
+    assert.equal(payload.replace_modified, true);
+    assert.equal(payload.cleanup_mode, false);
+    const data = JSON.parse(Buffer.from(payload.data, 'base64').toString('utf8'));
+    for (const root of ['docs', 'docsMenu', 'docsResources']) assert.ok(!Object.hasOwn(data, root), payload.filename + ' ' + root);
+    uploads.push([payload.filename, payload.lang_iso]);
+    return Response.json({ process: { process_id: 'push-' + uploads.length } }, { status: 202 });
+  });
+
+  await main('push-translations', ['--dry-run']);
+  assert.equal(uploads.length, 0);
+  await main('push-translations');
+  const files = [...sourceCatalog().keys()];
+  assert.equal(uploads.length, files.length * languages.length);
+  for (const file of files) {
+    const sent = uploads.filter(([name]) => name === file).map(([, language]) => language);
+    assert.equal(sent[0], 'en');
+    assert.deepEqual(sent.toSorted(), languages.toSorted());
   }
 });
 
