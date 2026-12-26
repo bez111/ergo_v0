@@ -286,7 +286,7 @@ export default function SidechainsPage() {
               <Zap className="w-6 h-6 text-orange-400" /> TLDR
             </h2>
             <p className="text-gray-300">
-              With the introduction of sub-blocks, Ergo now distinguishes between sub-blocks (input blocks) and full blocks (ordering blocks). This change reduces typical onchain confirmation times from about 2 minutes to roughly 2 seconds, achieving a 17× improvement in detecting transaction failures and transforming the current competitive mempool into a more cooperative environment.
+              Sub-blocks are being tested on a development network and are not on the main network yet. The plan is to split blocks into sub-blocks (input blocks) and full blocks (ordering blocks). A first confirmation would then take about 2 seconds instead of about 2 minutes, and a failed transaction would show up much sooner.
             </p>
           </div>
 
@@ -297,7 +297,7 @@ export default function SidechainsPage() {
                 <CheckCircle className="w-5 h-5 text-green-400" /> Rapid Confirmations
               </h3>
               <p className="text-gray-300 mb-4">
-                Sub-blocks enable most transactions to confirm in ~2 seconds, with ordering blocks providing final settlement and security.
+                With sub-blocks most transactions should get a first confirmation in about 2 seconds. Ordering blocks keep the final settlement and the security.
               </p>
               <ul className="space-y-2 text-gray-400 text-sm">
                 <li className="flex items-center gap-2">
@@ -363,11 +363,11 @@ export default function SidechainsPage() {
             <div className="space-y-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
                 <h3 className="font-bold text-orange-400 mb-2">Rapid Onchain Confirmations</h3>
-                <p className="text-gray-300 text-sm">Everyday transactions—such as receiving tokens from DEX swaps or wallet-to-wallet transfers—can now be confirmed in approximately 2 seconds due to the introduction of sub-blocks. These input blocks are produced roughly every second and carry transaction data, allowing dApps and wallets to detect transaction inclusion almost instantly.</p>
+                <p className="text-gray-300 text-sm">Everyday transactions—such as receiving tokens from DEX swaps or wallet-to-wallet transfers—should get a first confirmation in about 2 seconds with sub-blocks. These input blocks are meant to come about every second and to carry transaction data, so that dApps and wallets see almost at once that a transaction is included.</p>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
                 <h3 className="font-bold text-cyan-400 mb-2">Faster Failure Detection</h3>
-                <p className="text-gray-300 text-sm">Instead of waiting up to 6 minutes to detect a transaction failure, the new system detects failures in about 2 seconds—a 17× improvement in responsiveness.</p>
+                <p className="text-gray-300 text-sm">Today it can take up to 6 minutes to see that a transaction has failed. With sub-blocks it should take about 2 seconds.</p>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
                 <h3 className="font-bold text-green-400 mb-2">A More Cooperative Mempool</h3>

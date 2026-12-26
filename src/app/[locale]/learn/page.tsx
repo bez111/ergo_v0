@@ -24,7 +24,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
     "@id": `${learnUrl}#course`,
     name: "Ergo Learning Hub",
     description: "A structured set of paths that teach Ergo fundamentals, developer tooling, privacy design, and research-grade economics.",
-    provider: { "@type": "Organization", name: "Ergo Platform", url: siteConfig.siteUrl },
+    provider: { "@type": "Organization", name: "Ergo Blockchain", url: siteConfig.siteUrl },
     audience: { "@type": "Audience", audienceType: "Developers, founders, researchers, privacy builders" },
     educationalLevel: "Beginner to advanced",
     hasCourseInstance: [

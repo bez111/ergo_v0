@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     keywords: SEO.keywords,
     authors: [{ name: "Privacy Team" }],
     creator: "Privacy Team",
-    publisher: "Ergo Platform",
+    publisher: "Ergo Blockchain",
     alternates: getAlternates(PATH, locale),
     openGraph: {
       type: "article",

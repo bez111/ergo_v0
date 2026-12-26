@@ -112,12 +112,12 @@ function generateArticleSchema(playbook: Playbook) {
     dateModified: playbook.updatedDate || playbook.publishDate,
     author: {
       "@type": "Organization",
-      name: "Ergo Platform",
+      name: "Ergo Blockchain",
       url: "https://www.ergoblockchain.org",
     },
     publisher: {
       "@type": "Organization",
-      name: "Ergo Platform",
+      name: "Ergo Blockchain",
       url: "https://www.ergoblockchain.org",
       logo: {
         "@type": "ImageObject",

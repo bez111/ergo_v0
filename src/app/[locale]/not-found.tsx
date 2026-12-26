@@ -44,13 +44,13 @@ export default function NotFound() {
             <CardContent className="p-8">
               <div className="flex items-center gap-4 mb-6">
                 <Search className="w-6 h-6 text-orange-400" />
-                <h3 className="text-xl font-semibold text-white">Search Ergo Platform</h3>
+                <h3 className="text-xl font-semibold text-white">Search this site</h3>
               </div>
               <form action="/search" role="search" className="flex flex-wrap gap-4 max-w-md mx-auto">
                 <input
                   type="search"
                   name="q"
-                  aria-label="Search Ergo Platform"
+                  aria-label="Search this site"
                   required
                   placeholder="Search for topics, guides, or features..."
                   className="min-w-0 flex-1 px-4 py-3 bg-black/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"

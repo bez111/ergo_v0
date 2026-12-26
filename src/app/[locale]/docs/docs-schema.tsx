@@ -7,12 +7,12 @@ export function generateDocsSchema() {
       '@type': 'CollectionPage',
       '@id': `${baseUrl}/docs`,
       name: 'Ergo Documentation Hub',
-      description: 'Comprehensive documentation for Ergo Platform covering blockchain technology, development, mining, and ecosystem.',
+      description: 'Documentation of the Ergo blockchain: blockchain technology, development, mining, and ecosystem.',
       url: `${baseUrl}/docs`,
       isPartOf: {
         '@type': 'WebSite',
         '@id': `${baseUrl}`,
-        name: 'Ergo Platform',
+        name: 'Ergo Blockchain',
         url: baseUrl
       },
       breadcrumb: {

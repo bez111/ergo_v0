@@ -64,7 +64,7 @@ export default async function PlaybooksPage({ params }: Props) {
         name: playbook.title,
         description: playbook.heroDescription,
         url: `${origin}/playbooks/${playbook.slug}`,
-        provider: { "@type": "Organization", name: "Ergo Platform", url: origin },
+        provider: { "@type": "Organization", name: "Ergo Blockchain", url: origin },
         educationalLevel: playbook.difficulty === "beginner" ? "Beginner" : 
                           playbook.difficulty === "intermediate" ? "Intermediate" : "Advanced",
         timeRequired: playbook.timeToComplete,

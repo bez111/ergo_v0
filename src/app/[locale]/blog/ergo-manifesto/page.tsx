@@ -72,7 +72,7 @@ export default function ErgoManifestoPage() {
     image: `${origin}${SEO.image}`,
     datePublished: "2021-04-26T00:00:00Z",
     author: { "@type": "Person", name: "Alexander Chepurnoy (Kushti)", url: `${origin}/about/kushti` },
-    publisher: { "@type": "Organization", name: "Ergo Platform", logo: { "@type": "ImageObject", url: `${origin}/logo-ergo.svg` } },
+    publisher: { "@type": "Organization", name: "Ergo Blockchain", logo: { "@type": "ImageObject", url: `${origin}/logo-ergo.svg` } },
     mainEntityOfPage: `${origin}${PATH}`,
     wordCount: 2500,
     timeRequired: "PT10M",

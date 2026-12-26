@@ -72,7 +72,7 @@ export default async function InfographicsPage({ params }: { params: Promise<{ l
         contentUrl: `${origin}${item.fullImageUrl}`,
         thumbnailUrl: `${origin}${item.previewImageUrl}`,
         datePublished: item.publishDate,
-        author: { "@type": "Organization", name: "Ergo Platform" }
+        author: { "@type": "Organization", name: "Ergo Blockchain" }
       }
     }))
   }

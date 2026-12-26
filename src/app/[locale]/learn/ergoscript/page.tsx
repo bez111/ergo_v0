@@ -45,7 +45,7 @@ export default function ErgoScriptPage() {
     "@id": "https://www.ergoblockchain.org/learn/ergoscript",
     name: "ErgoScript Programming Course",
     description: "Learn to build smart contracts with ErgoScript",
-    provider: { "@type": "Organization", name: "Ergo Platform" },
+    provider: { "@type": "Organization", name: "Ergo Blockchain" },
     educationalLevel: "Intermediate",
     teaches: ["Smart Contracts", "Blockchain Programming", "ErgoScript", "DeFi Development"],
     timeRequired: "PT40H",

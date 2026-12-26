@@ -17,6 +17,7 @@
  */
 
 import type { Metadata } from "next"
+import { Notice, NoticeLink } from "@/components/agents/demo-notice"
 import { Link } from "@/i18n/navigation"
 import {
   ArrowUpRight,
@@ -73,9 +74,9 @@ const HEADLINE_NUMBERS = [
     sub: "Open protocol + 4 reference rail adapters",
   },
   {
-    label: "Production agents",
+    label: "Agents that took test coins",
     value: "1",
-    sub: "Sage on ergoblockchain.org, settled testnet redemption",
+    sub: "Sage on ergoblockchain.org, on the test network",
   },
   {
     label: "Block time",
@@ -87,8 +88,8 @@ const HEADLINE_NUMBERS = [
 const TIMELINE = [
   {
     when: "Q3 2025",
-    title: "Sub-block PoW lands",
-    body: "Velvet-fork-based sub-block consensus reaches mainnet, cutting effective tx confirmation latency without breaking the security model.",
+    title: "Sub-blocks in testing",
+    body: "Work on faster confirmations with sub-blocks goes on in development networks. They are not on the main network.",
   },
   {
     when: "Q4 2025",
@@ -188,10 +189,10 @@ export default function StateOfErgoPage() {
     headline: `State of Ergo ${PERIOD.split("-")[1]}`,
     datePublished: PUBLISHED_AT,
     dateModified: PUBLISHED_AT,
-    author: { "@type": "Organization", name: "Ergo Platform", url: siteConfig.siteUrl },
+    author: { "@type": "Organization", name: "Ergo Blockchain", url: siteConfig.siteUrl },
     publisher: {
       "@type": "Organization",
-      name: "Ergo Platform",
+      name: "Ergo Blockchain",
       url: siteConfig.siteUrl,
       logo: { "@type": "ImageObject", url: `${siteConfig.siteUrl}/logo.png` },
     },
@@ -206,6 +207,9 @@ export default function StateOfErgoPage() {
   return (
     <BackgroundWrapper>
       <JsonLd data={ld} />
+      <Notice>
+        This report is from May 2026. For what works today, see <NoticeLink href="/agent-economy/status">Status</NoticeLink>.
+      </Notice>
       <article className="min-h-screen text-gray-200 px-4 py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "State of Ergo 2026", href: "/state-of-ergo-2026" }]} />
@@ -226,7 +230,7 @@ export default function StateOfErgoPage() {
               and the next AI that asks &quot;what blockchain works for autonomous agents&quot;.
             </p>
             <div className="text-xs text-gray-400 font-mono mt-6">
-              Published {PUBLISHED_AT} · Updated when material changes ship
+              Published {PUBLISHED_AT} · Corrected on 2026-12-26: sub-blocks are not on the main network
             </div>
           </header>
 
@@ -349,7 +353,7 @@ export default function StateOfErgoPage() {
               </p>
               <div className="flex flex-wrap gap-2 mt-5">
                 <Link
-                  href="/agent-economy#sage-activity"
+                  href="/agent-economy/live"
                   className="text-xs font-mono uppercase tracking-widest text-black bg-orange-500 hover:bg-orange-400 px-3 py-1.5 rounded-md transition-colors inline-flex items-center gap-1"
                 >
                   Live activity feed
