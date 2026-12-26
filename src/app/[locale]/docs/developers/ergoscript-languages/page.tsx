@@ -235,7 +235,7 @@ export default function ErgoScriptLanguagesPage() {
           </div>
 
           <div className="text-gray-300 mb-6 max-w-2xl">
-            Join community discussions on <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Discord</a> (<code>#ergoscript</code>, <code>#sigma-rust</code>, <code>#appkit</code>, <code>#fleet</code>), <a href="https://t.me/ergo_dev" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Telegram</a>, or the <a href="https://www.ergoforum.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Forum</a> to ask questions and collaborate.
+            Join community discussions on <a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Discord</a> (<code>#ergoscript</code>, <code>#sigma-rust</code>, <code>#appkit</code>, <code>#fleet</code>), <a href="https://t.me/ErgoDevelopers" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Telegram</a>, or the <a href="https://www.ergoforum.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Ergo Forum</a> to ask questions and collaborate.
           </div>
 
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Advanced Cryptography & Structures</h2>

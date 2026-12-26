@@ -45,7 +45,7 @@ const wallets = [
 const socials = [
   { label: "X / Twitter", url: "https://x.com/ergo_platform", role: "Official platform account." },
   { label: "Discord", url: "https://discord.gg/ergo-platform-668903786361651200", role: "Community + dev rooms." },
-  { label: "Telegram", url: "https://t.me/Ergo_Chat", role: "Community chat (read announcements channel for verified posts)." },
+  { label: "Telegram", url: "https://t.me/ergoplatform", role: "Community chat (read announcements channel for verified posts)." },
   { label: "Reddit", url: "https://www.reddit.com/r/ergonauts/", role: "Community subreddit." },
 ]
 

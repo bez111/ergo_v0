@@ -743,7 +743,7 @@ export default function DevelopersGuide() {
                 </li>
                 <li className="flex items-center gap-3">
                   <MessageCircle className="w-5 h-5 text-blue-400" />
-                  <a href="https://t.me/ergodevs" target="_blank" rel="noopener" className="text-cyan-400 hover:underline">Telegram: Ergo Devs</a>
+                  <a href="https://t.me/ErgoDevelopers" target="_blank" rel="noopener" className="text-cyan-400 hover:underline">Telegram: Ergo Devs</a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Globe className="w-5 h-5 text-green-400" />

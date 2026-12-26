@@ -237,7 +237,7 @@ export default function StandardsPage() {
           <div>
             <h3 className="text-lg font-semibold mb-3 text-gray-300">Community</h3>
             <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
-              <li><a href="https://discord.gg/ergo" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Discord</a> - Community discussions</li>
+              <li><a href="https://discord.gg/ergo-platform-668903786361651200" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Discord</a> - Community discussions</li>
               <li><a href="https://github.com/ergoplatform/eips/issues" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">GitHub Issues</a> - EIP discussions</li>
               <li><a href="https://ergoplatform.org/en/blog/" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Blog</a> - Latest updates</li>
             </ul>

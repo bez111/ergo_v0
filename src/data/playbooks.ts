@@ -187,7 +187,7 @@ export const playbooks: Playbook[] = [
     },
     secondaryCTA: {
       label: "Join Developer Discord",
-      href: "https://discord.gg/ergo-platform",
+      href: "https://discord.gg/ergo-platform-668903786361651200",
     },
     
     icon: "Code",

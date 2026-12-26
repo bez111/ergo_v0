@@ -203,7 +203,7 @@ export default function ErgoMixerPage() {
             <li><a href="https://ergoplatform.org/en/blog/2019-11-10-fair-mining-fees/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">2019: ErgoMix: approximately fair mining fees</a></li>
             <li><a href="https://ergoplatform.org/en/blog/2019-11-10-fee-in-primary-tokens/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">2019: Paying fee in ErgoMix in primary tokens</a></li>
             <li><a href="https://ergoforum.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">More on ergoforum.org</a></li>
-            <li><a href="https://discord.com/invite/ergomixer" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Join #ergomixer on Discord</a></li>
+            <li><a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Join #ergomixer on Discord</a></li>
           </ul>
         </div>
       </TabsContent>

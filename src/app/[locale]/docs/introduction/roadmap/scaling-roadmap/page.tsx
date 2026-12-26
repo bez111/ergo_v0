@@ -15,7 +15,7 @@ export default function RoadmapDiscussionsPage() {
           Ergo Scaling Roadmap
         </h1>
         <p className="text-xl text-gray-400 mb-6">
-          Join our discussions on scaling on <a href="https://t.me/ErgoLayer2" className="text-blue-400 hover:text-blue-300 underline">Telegram</a> or <a href="https://discord.gg/nr4JRnhAyV" className="text-blue-400 hover:text-blue-300 underline">#layer2 on discord</a>. We welcome all insights and contributions.
+          Join our discussions on scaling on <a href="https://t.me/ErgoLayer2" className="text-blue-400 hover:text-blue-300 underline">Telegram</a> or <a href="https://discord.gg/ergo-platform-668903786361651200" className="text-blue-400 hover:text-blue-300 underline">#layer2 on discord</a>. We welcome all insights and contributions.
         </p>
         
         {/* Hero Buttons */}

@@ -201,7 +201,7 @@ export default function OraclePoolsPage() {
                         number: "03",
                         title: tFeatures("oraclePools.quickStart.steps.2.title"),
                         description: tFeatures("oraclePools.quickStart.steps.2.description"),
-                        link: "https://discord.gg/ergo"
+                        link: "https://discord.gg/ergo-platform-668903786361651200"
                       },
                     ].map((item) => (
                       <div key={item.number} className="flex items-center gap-4 p-4 rounded-2xl bg-black/60 border border-white/20 hover:bg-black/70 hover:border-orange-400/40 transition-all duration-300">

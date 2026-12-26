@@ -293,7 +293,7 @@ export default function BountiesPage() {
                 Join our active Discord server to connect with developers, get real-time help, and participate in discussions.
               </p>
               <Link 
-                href="https://discord.gg/ergo" 
+                href="https://discord.gg/ergo-platform-668903786361651200" 
                 className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-medium"
               >
                 Join Discord <ExternalLink className="w-4 h-4" />

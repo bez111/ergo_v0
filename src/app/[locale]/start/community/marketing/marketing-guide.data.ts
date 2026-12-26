@@ -507,9 +507,9 @@ export const faqsData = [
   {
     id: "getting-started",
     q: "I'm new to marketing. Where should I start?",
-    a: "Start with Step 1: Join Discord (discord.gg/ergo-platform) and see how other community members share content. Then pick ONE channel you're comfortable with - usually Twitter or Reddit - and practice the strategies from this guide for 2 weeks before expanding.",
+    a: "Start with Step 1: Join Discord (discord.gg/ergo-platform-668903786361651200) and see how other community members share content. Then pick ONE channel you're comfortable with - usually Twitter or Reddit - and practice the strategies from this guide for 2 weeks before expanding.",
     links: [
-      { text: "discord.gg/ergo-platform", url: "https://discord.gg/ergo-platform-668903786361651200" }
+      { text: "discord.gg/ergo-platform-668903786361651200", url: "https://discord.gg/ergo-platform-668903786361651200" }
     ]
   },
   {

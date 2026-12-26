@@ -866,7 +866,7 @@ export default function DocsPage() {
             Start Building
           </Link>
           <a 
-            href="https://discord.gg/ergo-platform"
+            href="https://discord.gg/ergo-platform-668903786361651200"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-transparent border border-orange-500 text-orange-400 hover:bg-orange-500/10 px-6 py-3 rounded-lg font-semibold transition-colors duration-300"
