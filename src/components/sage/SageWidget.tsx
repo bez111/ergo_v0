@@ -8,7 +8,7 @@ import { Sparkles } from "lucide-react"
 // visitors never open it, so it loads on the first click.
 const SagePanel = dynamic(() => import("./SagePanel").then((m) => m.SagePanel), { ssr: false })
 
-export function SageWidget() {
+export function SageWidget({ label }: { label: string }) {
   const [open, setOpen] = useState(false)
   // Once loaded, the panel stays mounted: closing it must not stop an answer.
   const [loaded, setLoaded] = useState(false)
@@ -26,11 +26,11 @@ export function SageWidget() {
         }}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label="Ask Sage, the assistant of this site"
-        className={`fixed z-[60] bottom-4 right-4 md:bottom-6 md:right-6 flex items-center gap-2 px-4 h-12 rounded-full bg-orange-500 text-black font-mono font-semibold uppercase tracking-wider text-sm shadow-lg shadow-orange-500/30 hover:bg-orange-400 hover:shadow-orange-400/40 active:scale-95 transition-[transform,opacity,background-color,box-shadow] ${open ? "invisible scale-75 opacity-0" : ""}`}
+        className={`fixed z-[60] bottom-4 right-4 md:bottom-6 md:right-6 flex items-center gap-2 px-4 h-12 rounded-full max-sm:w-12 max-sm:justify-center max-sm:px-0 bg-orange-500 text-black font-mono font-semibold uppercase tracking-wider text-sm shadow-lg shadow-orange-500/30 hover:bg-orange-400 hover:shadow-orange-400/40 active:scale-95 transition-[transform,opacity,background-color,box-shadow] ${open ? "invisible scale-75 opacity-0" : ""}`}
       >
-        <Sparkles className="w-4 h-4" aria-hidden="true" />
-        <span>Ask Sage</span>
+        <Sparkles className="size-5 sm:size-4" aria-hidden="true" />
+        {/* On a phone the words would cover the text below. */}
+        <span className="max-sm:sr-only">{label}</span>
       </button>
       {loaded && (
         <SagePanel

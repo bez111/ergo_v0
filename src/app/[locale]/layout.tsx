@@ -128,7 +128,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             </main>
             <Footer />
           </div>
-          <SageWidget />
+          <SageWidget label={t('askSage')} />
           <RevealOnScroll />
         </ErrorBoundary>
       </NextIntlClientProvider>

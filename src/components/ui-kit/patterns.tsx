@@ -28,7 +28,13 @@ export function FeatureGrid({ items, columns = 3 }: { items: FeatureGridItem[]; 
   )
 }
 
-export function CodeSnippet({ title, code, filename }: { title: string; code: string; filename?: string }) {
+export function CodeSnippet({ title, code, filename, copy }: {
+  title: string
+  code: string
+  filename?: string
+  /** What the copy button is called before and after the click. */
+  copy: { copy: string; copied: string }
+}) {
   return (
     <div className="overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900">
       <div className="flex items-center justify-between border-b border-neutral-700 p-4">
@@ -36,7 +42,7 @@ export function CodeSnippet({ title, code, filename }: { title: string; code: st
           <h3 className="font-semibold text-white">{title}</h3>
           {filename && <p className="text-sm text-gray-400">{filename}</p>}
         </div>
-        <CopyButton text={code} size="md" />
+        <CopyButton text={code} size="md" labels={copy} />
       </div>
       <pre tabIndex={0} className="overflow-x-auto bg-black p-4 text-sm text-gray-300">
         <code>{code}</code>

@@ -248,7 +248,7 @@ export function SagePanel({ open, onClose }: { open: boolean; onClose: () => voi
               }}
               rows={1}
               maxLength={MAX_QUESTION_CHARS}
-              placeholder="Ask about paying agents or Ergo…"
+              placeholder="Ask about agents or Ergo…"
               disabled={isStreaming}
               aria-label="Message Sage"
               aria-describedby="sage-privacy"

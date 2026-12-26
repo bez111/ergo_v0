@@ -34,6 +34,7 @@ export default function IntroductionClient() {
   const t = useTranslations('startIntroduction')
   const tIntroduction = useTranslations("start.introduction")
   const tIntroductionClient = useTranslations("introductionClient")
+  const tQuickstart = useTranslations("quickstartPage")
   // Core principles data for FeatureGrid
   const principlesGridItems: FeatureGridItem[] = [
     {
@@ -271,6 +272,7 @@ export default function IntroductionClient() {
           <CodeSnippet
             title={t("introduction.ergoScriptExample.title")}
             filename={t("introduction.ergoScriptExample.filename")}
+            copy={{ copy: tQuickstart("copy"), copied: tQuickstart("copied") }}
             code={`{
   val deadline = SELF.R4[Long].get
   sigmaProp(

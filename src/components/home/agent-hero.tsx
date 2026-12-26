@@ -17,7 +17,7 @@ export function AgentHero() {
         </p>
         <h1
           aria-label={`${start} ${endings[0]}`}
-          className="mt-6 max-w-5xl font-mono text-[clamp(1.25rem,6.45vw,4rem)] font-extrabold leading-[1.12] tracking-tight text-white [overflow-wrap:anywhere]"
+          className="mt-6 max-w-5xl font-mono text-[clamp(1.25rem,6.45vw,4rem)] font-extrabold leading-[1.12] tracking-tight text-pretty text-white [overflow-wrap:anywhere]"
         >
           <span aria-hidden="true" className="text-orange-500 before:content-['>_']" />
           {start}{" "}
