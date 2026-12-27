@@ -1,219 +1,78 @@
 {
   "community": {
     "hero": {
-      "title": "ERGO 社区",
-      "description": "与充满热情的开发者、研究人员和爱好者共同构建去中心化金融的未来。您的声音对于塑造 Ergo 的演进至关重要。"
+      "title": "ERGO 社区"
     },
     "platforms": {
-      "title": "交流中心",
-      "labels": {
-        "members": "成员",
-        "activity": "活动"
-      },
+      "title": "沟通中心",
       "discord": {
         "name": "Discord",
-        "description": "实时讨论、AMA 会议、技术支持",
-        "members": "15K+",
-        "activity": "24/7",
-        "buttonText": "加入 Discord",
-        "features": {
-          "liveChat": "在线聊天",
-          "voiceChannels": "语音频道",
-          "developerSupport": "开发者支持",
-          "communityEvents": "社区活动"
-        }
+        "buttonText": "加入 Discord"
       },
       "telegram": {
-        "name": "Telegram",
-        "description": "快速更新、通知、全球社区",
-        "members": "12K+",
-        "activity": "活跃",
-        "buttonText": "加入 Telegram",
-        "features": {
-          "instantUpdates": "即时更新",
-          "mobileFirst": "移动优先",
-          "globalReach": "全球覆盖",
-          "newsAlerts": "新闻与提醒"
-        }
+        "name": "Telegram"
       },
       "reddit": {
-        "name": "Reddit",
-        "description": "深度讨论、梗图、社区内容",
-        "members": "8K+",
-        "activity": "每日活跃",
-        "buttonText": "访问 r/ergonauts",
-        "features": {
-          "longFormPosts": "长文帖子",
-          "communityVoting": "社区投票",
-          "memesContent": "梗图与内容",
-          "discussions": "讨论"
-        }
+        "name": "Reddit"
       },
       "forum": {
-        "name": "ErgoForum",
-        "description": "技术讨论、EIP、治理",
-        "members": "3K+",
-        "activity": "每周活跃",
-        "buttonText": "访问论坛",
-        "features": {
-          "technicalDeepDives": "深度技术探讨",
-          "governance": "治理",
-          "eipDiscussions": "EIP 讨论",
-          "research": "研究"
-        }
-      }
-    },
-    "contributions": {
-      "title": "贡献矩阵",
-      "description": "每一份贡献都能增强 Ergo 生态系统。找到您的路径，产生影响。",
-      "types": {
-        "development": {
-          "title": "开发",
-          "description": "构建 dApp、工具和基础设施",
-          "tasks": {
-            "smartContracts": "智能合约",
-            "frontendApps": "前端应用",
-            "toolsLibraries": "工具与库"
-          }
-        },
-        "content": {
-          "title": "内容创作",
-          "description": "文章、视频、教程、文档",
-          "tasks": {
-            "technicalWriting": "技术写作",
-            "videoContent": "视频内容",
-            "tutorials": "教程"
-          }
-        },
-        "support": {
-          "title": "社区支持",
-          "description": "帮助新人并解答问题",
-          "tasks": {
-            "userSupport": "用户支持",
-            "onboarding": "新手引导",
-            "mentoring": "辅导"
-          }
-        },
-        "governance": {
-          "title": "治理",
-          "description": "参与协议决策",
-          "tasks": {
-            "eipReviews": "EIP 审查",
-            "voting": "投票",
-            "proposals": "提案"
-          }
-        },
-        "infrastructure": {
-          "title": "基础设施",
-          "description": "运行节点、挖矿、网络支持",
-          "tasks": {
-            "nodeOperation": "节点运营",
-            "mining": "挖矿",
-            "networkSecurity": "网络安全"
-          }
-        },
-        "research": {
-          "title": "研究",
-          "description": "协议研究与改进",
-          "tasks": {
-            "academicResearch": "学术研究",
-            "protocolAnalysis": "协议分析",
-            "innovation": "创新"
-          }
-        }
+        "name": "ErgoForum"
       }
     },
     "guidelines": {
-      "title": "社区准则",
       "encouraged": {
         "title": "鼓励的行为",
         "items": {
-          "respectfulDiscussions": "尊重且有建设性的讨论",
-          "helpingNewcomers": "帮助新人并分享知识",
+          "respectfulDiscussions": "尊重且具建设性的讨论",
+          "helpingNewcomers": "帮助新手并分享知识",
           "contributingProjects": "为项目和文档做出贡献",
-          "constructiveFeedback": "提供建设性反馈",
+          "constructiveFeedback": "提供建设性的反馈",
           "followingGuidelines": "遵循社区准则"
         }
       },
       "discouraged": {
         "title": "不鼓励的行为",
         "items": {
-          "spamContent": "垃圾内容、刷屏或偏离主题的内容",
-          "misinformation": "散布错误信息或 FUD",
+          "spamContent": "垃圾消息、洗版或离题内容",
+          "misinformation": "散播错误信息或 FUD",
           "personalAttacks": "人身攻击或骚扰",
-          "selfPromotion": "过度自我宣传",
-          "violatingRules": "违反平台特定规则"
+          "selfPromotion": "过度自我推销",
+          "violatingRules": "违反各平台特定规则"
         }
       }
-    },
-    "cta": {
-      "title": "准备好建立联系了吗？",
-      "description": "加入数以千计的开发者、研究人员和爱好者，共同构建 DeFi 的未来",
-      "joinDiscord": "加入 Discord",
-      "exploreMore": "探索更多"
     }
   },
   "communityClient": {
     "hero": {
       "title": "ERGO",
       "titleHighlight": "社区",
-      "subtitle": "与充满热情的开发者、研究人员和爱好者共同构建去中心化金融的未来。您的声音对于塑造 Ergo 的演进至关重要。"
+      "subtitle": "与充满热情的开发者、研究人员和爱好者联系，共同建构去中心化金融的未来。您的声音在塑造 Ergo 的演进中至关重要。"
     },
     "platforms": {
-      "sectionTitle": "交流中心",
-      "followers": "关注者",
+      "followers": "追踪者",
       "updates": "更新"
     },
     "platformGroups": [
       {
-        "title": "Real-time & Operations",
-        "subtitle": "Live support, quick updates, breaking news"
+        "title": "实时与运营",
+        "subtitle": "实时支持、快速更新、突发新闻"
       },
       {
-        "title": "Deep Content & Research",
-        "subtitle": "Tutorials, essays, EIPs, governance"
+        "title": "深度内容与研究",
+        "subtitle": "教程、文章、EIP、治理"
       },
       {
-        "title": "Community & Discovery",
-        "subtitle": "Discussions, visual content, discovery"
+        "title": "社区与探索",
+        "subtitle": "讨论、视觉内容、探索"
       }
     ],
     "contributions": {
       "sectionTitle": "贡献矩阵",
-      "subtitle": "每一份贡献都能增强 Ergo 生态系统。找到您的路径，产生影响。",
+      "subtitle": "每一项贡献都能强化 Ergo 生态系统。找到您的方式来发挥影响力。",
       "clickForGuide": "点击查看详细指南"
     },
     "guidelines": {
-      "sectionTitle": "社区准则",
-      "positive": {
-        "title": "鼓励的行为",
-        "items": [
-          "Respectful and constructive discussions",
-          "Helping newcomers and sharing knowledge",
-          "Contributing to projects and documentation",
-          "Providing constructive feedback",
-          "Following community guidelines"
-        ]
-      },
-      "negative": {
-        "title": "不鼓励的行为",
-        "items": [
-          "Spam, flooding, or off-topic content",
-          "Spreading misinformation or FUD",
-          "Personal attacks or harassment",
-          "Excessive self-promotion",
-          "Violating platform-specific rules"
-        ]
-      }
-    },
-    "cta": {
-      "title": "保持",
-      "titleHighlight": "联系",
-      "subtitle": "获取最新更新、公告和社区精彩内容，直接发送到您的收件箱",
-      "emailPlaceholder": "输入您的电子邮件地址",
-      "subscribe": "订阅",
-      "thankYou": "感谢您的订阅！",
-      "confirmationMessage": "您将收到关于 Ergo 社区的更新。"
+      "sectionTitle": "社区准则"
     }
   }
 }

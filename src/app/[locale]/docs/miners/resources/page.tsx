@@ -1,22 +1,16 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import { maximumSupplyErg } from "@/lib/protocol-facts"
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { maximumSupplyErg } from "@/lib/protocol-facts";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import {
-  BookOpen,
-  Cpu,
-  Coins,
-  Repeat,
-  Code,
-  FileText,
-  ExternalLink,
-} from "lucide-react";
+import { BookOpen, Cpu, Coins, Repeat, Code, FileText, ExternalLink } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/miners/resources")
 
 export default function MinersResourcesPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-4 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <BookOpen className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -128,7 +122,7 @@ export default function MinersResourcesPage() {
           {/* RandomX Card */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 shrink-0 bg-purple-500 rounded-lg flex items-center justify-center">
                 <Cpu className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -149,7 +143,7 @@ export default function MinersResourcesPage() {
           {/* Autolykos Card */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 shrink-0 bg-cyan-500 rounded-lg flex items-center justify-center">
                 <Code className="w-5 h-5 text-black" />
               </div>
               <div>
@@ -201,15 +195,15 @@ export default function MinersResourcesPage() {
           </p>
           <div className="grid md:grid-cols-3 gap-4 mb-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-400 mb-2">Memory Hardness</h4>
+              <h3 className="font-semibold text-blue-400 mb-2">Memory Hardness</h3>
               <p className="text-sm text-gray-300">Memory access patterns were changed to increase resistance to specialized hardware optimization.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-green-400 mb-2">Iteration Count</h4>
+              <h3 className="font-semibold text-green-400 mb-2">Iteration Count</h3>
               <p className="text-sm text-gray-300">Increased computational intensity making ASIC implementation more costly.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-purple-400 mb-2">Random Buffer</h4>
+              <h3 className="font-semibold text-purple-400 mb-2">Random Buffer</h3>
               <p className="text-sm text-gray-300">Added random program buffer to increase complexity and irregularity.</p>
             </div>
           </div>
@@ -249,15 +243,15 @@ export default function MinersResourcesPage() {
           </p>
           <div className="space-y-3">
             <div className="bg-neutral-800/50 rounded-lg p-3">
-              <h4 className="font-semibold text-purple-400 mb-1">Protocol Innovation</h4>
+              <h3 className="font-semibold text-purple-400 mb-1">Protocol Innovation</h3>
               <p className="text-sm text-gray-300">Utilizes a new protocol that verifies miners' work and leverages the Stratum protocol as a networking layer.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-3">
-              <h4 className="font-semibold text-cyan-400 mb-1">Decentralized Mining</h4>
+              <h3 className="font-semibold text-cyan-400 mb-1">Decentralized Mining</h3>
               <p className="text-sm text-gray-300">Allows miners to directly insert necessary transactions into blocks in a decentralized and trustless manner.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-3">
-              <h4 className="font-semibold text-green-400 mb-1">Blockchain Agnostic</h4>
+              <h3 className="font-semibold text-green-400 mb-1">Blockchain Agnostic</h3>
               <p className="text-sm text-gray-300">Designed to potentially support mining pools for any Proof-of-Work (PoW) blockchain.</p>
             </div>
           </div>
@@ -303,17 +297,17 @@ export default function MinersResourcesPage() {
           </p>
           <div className="grid md:grid-cols-3 gap-4 mb-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-400 mb-2">Total Supply</h4>
+              <h3 className="font-semibold text-blue-400 mb-2">Total Supply</h3>
               <p className="text-2xl font-bold text-white mb-1">{maximumSupplyErg}</p>
               <p className="text-sm text-gray-300">ERG tokens (fixed supply)</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-green-400 mb-2">Foundation Share</h4>
+              <h3 className="font-semibold text-green-400 mb-2">Foundation Share</h3>
               <p className="text-2xl font-bold text-white mb-1">4.43%</p>
               <p className="text-sm text-gray-300">Received over 2.5 years</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-purple-400 mb-2">Block Time</h4>
+              <h3 className="font-semibold text-purple-400 mb-2">Block Time</h3>
               <p className="text-2xl font-bold text-white mb-1">2 minutes</p>
               <p className="text-sm text-gray-300">Average mining interval</p>
             </div>
@@ -353,13 +347,13 @@ export default function MinersResourcesPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-6 mb-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-purple-400 mb-2">The Problem</h4>
+              <h3 className="font-semibold text-purple-400 mb-2">The Problem</h3>
               <p className="text-gray-300 text-sm">
                 If there are not enough dApps and users in the ecosystem at the end of the original emission schedule, there may not be enough transactions to incentivize miners to maintain the network.
               </p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-green-400 mb-2">The Solution</h4>
+              <h3 className="font-semibold text-green-400 mb-2">The Solution</h3>
               <p className="text-gray-300 text-sm">
                 EIP27 extends Ergo emissions by approximately 17.38 years, offering time to develop the necessary crypto-economic security for the blockchain until approximately 2045.
               </p>
@@ -408,7 +402,7 @@ export default function MinersResourcesPage() {
           </p>
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-yellow-400 mb-2">Rule 1: High Block Rewards</h4>
+              <h3 className="font-semibold text-yellow-400 mb-2">Rule 1: High Block Rewards</h3>
               <p className="text-gray-300 text-sm mb-2">
                 "If block reward is not less than 15 ERG, send 12 ERG from it to the remission contract"
               </p>
@@ -417,7 +411,7 @@ export default function MinersResourcesPage() {
               </div>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-400 mb-2">Rule 2: Low Block Rewards</h4>
+              <h3 className="font-semibold text-blue-400 mb-2">Rule 2: Low Block Rewards</h3>
               <p className="text-gray-300 text-sm mb-2">
                 "Otherwise, block reward R is less than 15 ERG, send R - 3 ERG from it to the remission contract"
               </p>
@@ -577,15 +571,15 @@ export default function MinersResourcesPage() {
           </p>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-orange-400 mb-2">Bitcoin Classic</h4>
+              <h3 className="font-semibold text-orange-400 mb-2">Bitcoin Classic</h3>
               <p className="text-sm text-gray-300">Simple algorithm with known limitations in fluctuating environments</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-400 mb-2">Ergo Previous</h4>
+              <h3 className="font-semibold text-blue-400 mb-2">Ergo Previous</h3>
               <p className="text-sm text-gray-300">Predictive method to anticipate miner behavior patterns</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-semibold text-green-400 mb-2">EIP37 Solution</h4>
+              <h3 className="font-semibold text-green-400 mb-2">EIP37 Solution</h3>
               <p className="text-sm text-gray-300">Blends Bitcoin classic with Ergo's predictive model</p>
             </div>
           </div>
@@ -600,36 +594,36 @@ export default function MinersResourcesPage() {
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
+                <div className="w-8 h-8 shrink-0 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
                 <div>
-                  <h4 className="font-semibold text-purple-400 mb-1">Shorter Epoch Length</h4>
+                  <h3 className="font-semibold text-purple-400 mb-1">Shorter Epoch Length</h3>
                   <p className="text-gray-300 text-sm">Reducing epoch length to 128 blocks, making the system more responsive to mining changes.</p>
                 </div>
               </div>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                <div className="w-8 h-8 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
                 <div>
-                  <h4 className="font-semibold text-blue-400 mb-1">Dual Calculations</h4>
+                  <h3 className="font-semibold text-blue-400 mb-1">Dual Calculations</h3>
                   <p className="text-gray-300 text-sm">Use both predictive method (last eight epochs) and classic Bitcoin-style calculation method.</p>
                 </div>
               </div>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                <div className="w-8 h-8 shrink-0 bg-green-500 text-black rounded-full flex items-center justify-center font-bold text-sm">3</div>
                 <div>
-                  <h4 className="font-semibold text-green-400 mb-1">Predictive Limits</h4>
+                  <h3 className="font-semibold text-green-400 mb-1">Predictive Limits</h3>
                   <p className="text-gray-300 text-sm">Cap predictive difficulty changes to maximum 50% per epoch for stability.</p>
                 </div>
               </div>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold text-sm">4</div>
+                <div className="w-8 h-8 shrink-0 bg-orange-500 text-black rounded-full flex items-center justify-center font-bold text-sm">4</div>
                 <div>
-                  <h4 className="font-semibold text-orange-400 mb-1">Overall Limits</h4>
+                  <h3 className="font-semibold text-orange-400 mb-1">Overall Limits</h3>
                   <p className="text-gray-300 text-sm">Average both calculated difficulties and limit final changes to maximum 50% per epoch.</p>
                 </div>
               </div>
@@ -648,17 +642,17 @@ export default function MinersResourcesPage() {
           </p>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="bg-neutral-800/50 rounded-lg p-4 text-center">
-              <h4 className="font-semibold text-cyan-400 mb-2">Price Fluctuations</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Price Fluctuations</h3>
               <div className="text-2xl font-bold text-green-400 mb-1">✓ Lower Errors</div>
               <p className="text-sm text-gray-300">Better stability during market volatility</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4 text-center">
-              <h4 className="font-semibold text-blue-400 mb-2">Consistent Growth</h4>
+              <h3 className="font-semibold text-blue-400 mb-2">Consistent Growth</h3>
               <div className="text-2xl font-bold text-green-400 mb-1">✓ Reduced Delays</div>
               <p className="text-sm text-gray-300">Faster adaptation to network changes</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4 text-center">
-              <h4 className="font-semibold text-purple-400 mb-2">Coin Hopping</h4>
+              <h3 className="font-semibold text-purple-400 mb-2">Coin Hopping</h3>
               <div className="text-2xl font-bold text-green-400 mb-1">✓ More Robust</div>
               <p className="text-sm text-gray-300">Better handling of miner migrations</p>
             </div>
@@ -707,7 +701,7 @@ export default function MinersResourcesPage() {
           </p>
           <div className="bg-green-400/20 border border-green-400/30 rounded-lg p-4">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+              <div className="w-6 h-6 shrink-0 bg-green-500 rounded-full flex items-center justify-center">
                 <span className="text-white text-sm font-bold">✓</span>
               </div>
               <span className="text-green-200 font-semibold">Upgrade Available</span>

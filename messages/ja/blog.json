@@ -1,37 +1,9 @@
 {
   "blog": {
-    "title": "ブログ",
-    "subtitle": "最新ニュースとアップデート",
-    "description": "Ergoからの最新ニュースとアップデート",
-    "readMore": "続きを読む",
-    "categories": {
-      "technology": "テクノロジー",
-      "ecosystem": "エコシステム",
-      "community": "コミュニティ",
-      "announcements": "お知らせ",
-      "all": "全投稿",
-      "development": "開発",
-      "technical": "技術",
-      "education": "教育"
-    },
     "seo": {
-      "title": "ブログ - Ergoニュース＆アップデート | Ergo Platform",
+      "title": "ブログ - Ergoニュース＆アップデート",
       "description": "Ergoブロックチェーンチームからの最新ニュース、アップデート、インサイトをお読みください。",
       "keywords": "Ergoブログ, ブロックチェーンニュース, アップデート, 記事"
-    },
-    "featured": {
-      "title": "注目の投稿",
-      "readMore": "続きを読む"
-    },
-    "recent": {
-      "title": "最新投稿",
-      "viewAll": "全投稿を見る"
-    },
-    "newsletter": {
-      "title": "ニュースレターを購読する",
-      "description": "最新アップデートをメールでお届けします",
-      "placeholder": "メールアドレスを入力",
-      "subscribe": "購読する"
     }
   }
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -18,54 +20,21 @@ import {
   agentReputationGraph,
   type AgentReputationSubject,
 } from "@/lib/agent-economy/agent-reputation"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const PATH = "/agents/reputation"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Agent Reputation Graph | Ergo",
-    description:
-      "Receipt-derived reputation graph for Ergo autonomous-work services: full receipts, testnet settlements, verifier coverage, disputes, evidence links, and mainnet boundaries.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Ergo Agent Reputation Graph",
-      description:
-        "Reputation from receipts and settlement evidence, not centralized identity claims.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo Agent Reputation Graph",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Agent Reputation Graph",
-      description:
-        "A receipt-derived reputation surface for autonomous work on Ergo testnet.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
-    },
-    other: {
-      "ai-content-type": "agent-reputation-graph",
-      "ai-topic": "Ergo agent reputation, receipt-derived trust, autonomous work receipts, verifier coverage, settlement evidence",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agents/reputation",
+    locale,
+    title: "Reputation of agents (draft)",
+    description: "A draft of a reputation that is made of receipts, with sample data.",
+    draft: true,
+  })
 }
 
 const reputationJsonLd = {
@@ -103,16 +72,15 @@ const reputationJsonLd = {
   ],
 }
 
-export default function AgentReputationPage() {
+export default async function AgentReputationPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const graph = agentReputationGraph
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(reputationJsonLd) }}
-        />
+      <DemoNotice draft />
+      <div className="min-h-screen text-white">
+        <JsonLd data={reputationJsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
@@ -122,7 +90,7 @@ export default function AgentReputationPage() {
                 { name: "Agents", href: "/agents" },
                 { name: "Reputation", href: PATH },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -170,7 +138,7 @@ export default function AgentReputationPage() {
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Graph posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -223,7 +191,7 @@ export default function AgentReputationPage() {
         </section>
 
         <section className="border-t border-white/5 bg-black/70 px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             <div>
               <SectionHeader
                 eyebrow="Next"
@@ -252,7 +220,7 @@ export default function AgentReputationPage() {
                     href={edge.evidence}
                     className="rounded-lg border border-white/10 bg-white/[0.035] p-4 transition hover:border-orange-500/35 hover:bg-orange-500/[0.045]"
                   >
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       {edge.kind.replace(/_/g, " ")}
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-neutral-300">
@@ -266,7 +234,7 @@ export default function AgentReputationPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -294,7 +262,7 @@ function SubjectCard({ subject }: { subject: AgentReputationSubject }) {
       </div>
 
       <div className="mt-5 rounded-md border border-white/10 bg-white/[0.035] p-4">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
           <ShieldCheck className="h-3.5 w-3.5 text-orange-300" />
           Trust boundary
         </div>
@@ -315,7 +283,7 @@ function SubjectCard({ subject }: { subject: AgentReputationSubject }) {
             ) : (
               <Database className="h-3.5 w-3.5 shrink-0 text-orange-300" />
             )}
-            <span className="font-mono uppercase tracking-wider text-neutral-500">{label.replace(/_/g, " ")}</span>
+            <span className="font-mono uppercase tracking-wider text-neutral-400">{label.replace(/_/g, " ")}</span>
             <ExternalLink className="ml-auto h-3.5 w-3.5 shrink-0 text-neutral-500" />
           </SurfaceLink>
         ))}
@@ -337,7 +305,7 @@ function SectionHeader({ eyebrow, title, body }: { eyebrow: string; title: strin
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-sm text-orange-100">{value}</div>
     </div>
   )

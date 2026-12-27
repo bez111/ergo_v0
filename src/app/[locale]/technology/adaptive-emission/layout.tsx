@@ -1,11 +1,8 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import {
-  createTechArticleSchema,
-  getAlternates,
-  getCanonicalUrl
-} from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { TechnologyFrame } from "@/components/technology/TechnologyFrame"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -46,14 +43,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function AdaptiveEmissionLayout({ children }: { children: React.ReactNode }) {
+export default async function AdaptiveEmissionLayout({ children, params }: Props) {
+  const { locale } = await params
   const schemas = [
     createTechArticleSchema(`/technology/${SEO.slug}`, {
-      headline: "Adaptive Emission: Ergo's Governance-Driven Economics",
-      description: "How Ergo's emission schedule adapts through miner governance for long-term sustainability",
+      headline: "Adaptive Emission: how ERG is issued and what miners vote on",
+      description: "A fixed supply of about 97.7 million ERG, rewards until about 2045, and network parameters that miners change by vote",
       image: SEO.ogImage,
       datePublished: "2025-08-15",
-      dateModified: "2026-04-27",
+      dateModified: "2026-12-26",
       proficiencyLevel: "Intermediate",
       technicalAudience: "Economists and governance researchers",
       about: [
@@ -67,7 +65,7 @@ export default function AdaptiveEmissionLayout({ children }: { children: React.R
   return (
     <>
       {renderSchemaScripts(schemas)}
-      {children}
+      <TechnologyFrame locale={locale} slug={SEO.slug}>{children}</TechnologyFrame>
     </>
   )
 }

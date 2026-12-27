@@ -1,17 +1,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block";
 
-function TutorialImagePlaceholder({ label }: { label: string }) {
-  return (
-    <div className="mb-6 flex aspect-video w-full items-center justify-center rounded-xl border border-neutral-700 bg-neutral-900/70 text-sm text-gray-400">
-      {label}
-    </div>
-  );
-}
+export const metadata = docsMetadata("/docs/developers/tooling/mosaik/simple-ui")
 
 export default function MosaikSimpleUIPage() {
   return (
@@ -36,12 +30,14 @@ export default function MosaikSimpleUIPage() {
       <h3 className="text-xl font-bold text-orange-400 mb-2 mt-8">Setting up a Spring Boot project</h3>
       <p className="text-gray-300 mb-4">To set up a Spring Boot project, visit the Spring Initializr on <a href="https://start.spring.io/" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">start.spring.io</a>. Change project to “Gradle project”, language to “Kotlin”, “Java” to “11”, and set the names as you want.</p>
       <p className="text-gray-300 mb-4">As dependencies, choose “Spring Web”.</p>
-      <p className="text-gray-300 mb-4">You should end up with something like this:</p>
-      <TutorialImagePlaceholder label="Spring Initializr screenshot" />
       <p className="text-gray-300 mb-4">Generate the project, extract the zip file and open the directory with the IDE of your choice. Using IntelliJ or another Gradle-compatible IDE will sync some time to download and index all dependencies.</p>
       <p className="text-gray-300 mb-4">To start the Spring Boot application, you can use the Terminal command</p>
+      <CodeBlock language="bash">{`./gradlew bootRun`}</CodeBlock>
+      <p className="text-gray-300 mb-4">(or <code>gradlew bootRun</code> on Windows)</p>
+      <p className="text-gray-300 mb-4">The command line will tell you that this worked and that the server is listening on port 8080.</p>
+      <p className="text-gray-300 mb-4">A quick check on <a href="http://localhost:8080" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">http://localhost:8080</a> will give you a “Whitelabel error page”. What sounds like an error means success; it is Spring’s way to tell you that there’s nothing defined it can serve and no error handling defined. Hence the “whitelabel error page”.</p>
+      <p className="text-gray-300 mb-4">Let’s change this by adding a class “MosaikAppController.kt” in the same directory (or better: “package”) as our main “MosaikappApplication”. Annotate this class and add a method as shown:</p>
       <CodeBlock language="python">{`@RestController
-
 class MosaikAppController {
    @GetMapping("/")
    fun getMainPage(): String {
@@ -59,7 +55,6 @@ class MosaikAppController {
       <h3 className="text-xl font-bold text-orange-400 mb-2 mt-8">Adding Mosaik to the project</h3>
       <p className="text-gray-300 mb-4">After making sure that Spring Boot is working, we now have to add Mosaik to the app. In the JVM ecosystem, libraries are served by Nexus servers, and the build tool fetches these libraries and adds them to the project during the build. We use Gradle as our build tool, and the dependencies for our project are declared in the <b>build.gradle.kts</b> file. Open it. You will find the following section:</p>
       <CodeBlock language="typescript">{`dependencies {
-
   implementation("org.springframework.boot:spring-boot-starter-web")
   implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
   implementation("org.jetbrains.kotlin:kotlin-reflect")
@@ -68,21 +63,18 @@ class MosaikAppController {
 }`}</CodeBlock>
       <p className="text-gray-300 mb-4">So at the moment, spring boot web and some Kotlin extensions are declared. We add mosaik below the existing entries:</p>
       <CodeBlock language="scala">{`// Mosaik
-
 val mosaikVersion = "0.5.0"
 implementation("com.github.MrStahlfelge.mosaik:common-model:$mosaikVersion")
 implementation("com.github.MrStahlfelge.mosaik:common-model-ktx:$mosaikVersion")
 implementation("com.github.MrStahlfelge.mosaik:serialization-jackson:$mosaikVersion")`}</CodeBlock>
       <p className="text-gray-300 mb-4">We also need to declare another Nexus server that hosts these files. Change the repositories section (it is in the same <b>build.gradle.kts</b> file) like this:</p>
       <CodeBlock language="typescript">{`repositories {
-
    mavenCentral()
    maven("https://jitpack.io")
 }`}</CodeBlock>
       <p className="text-gray-300 mb-4">If you use IntelliJ, it will automatically offer to resync the project. Do it, and it will download everything needed to use Mosaik.</p>
       <p className="text-gray-300 mb-4">Well done! We need one little tweak now. As said before, Spring will automatically serialize objects to JSON. This automated serialization works well in most cases - but for some cases in Mosaik, the default serialization of Jackson, the library used by Spring here, is not what the standard describes and the executing application expects. So we need to tell Spring that some of our Mosaik objects need a different serialization than the default. Configurations like that are done on the Application class, so we change the application class in <b>MosaikappApplication.kt</b> like the following:</p>
       <CodeBlock language="python">{`@SpringBootApplication
-
 class MosaikappApplication {
   @Bean
   @Primary
@@ -99,7 +91,6 @@ class MosaikappApplication {
       <p className="text-gray-300 mb-4">Now we want to define the first screen users get presented when they open up our Mosaik app. This phrase already said implicit what has to come before the first screen: we must define the Mosaik app itself.</p>
       <p className="text-gray-300 mb-4">Let's change our getMainPage method to return a Mosaik app:</p>
       <CodeBlock language="typescript">{`@GetMapping("/")
-
 fun getMainPage(): MosaikApp {
    return mosaikApp(
        "First Mosaik App", // app name shown in executors
@@ -112,7 +103,6 @@ fun getMainPage(): MosaikApp {
       <p className="text-gray-300 mb-4">A view screen consists of multiple view elements, and some layout elements can contain other view elements. Check out the layout elements demo that you’ve started in part 1: You see that the three main group elements are Row, Column, and Box. There’s also Card which is nothing else than a decorated box.</p>
       <p className="text-gray-300 mb-4">You should use one of these group elements as your root view element on a screen. We will use a card here. Inside the card, we define a label with a standard text for a first project.</p>
       <CodeBlock language="typescript">{`return mosaikApp(
-
    "First Mosaik App", // app name shown in executors
    1 // the app version
 ) {
@@ -121,11 +111,9 @@ fun getMainPage(): MosaikApp {
        label("Hello Ergo world!")
    }
 }`}</CodeBlock>
-      <p className="text-gray-300 mb-4">Start the Spring Boot server and use the desktop demo application to run your MosaikApp. It will look like this:</p>
-      <TutorialImagePlaceholder label="Mosaik simple UI screenshot" />
+      <p className="text-gray-300 mb-4">Start the Spring Boot server and use the desktop demo application to run your MosaikApp.</p>
       <p className="text-gray-300 mb-4">We see the app name, a somehow expected screen content, and we can also see how our viewtree looks like in JSON. Let’s spice this up a lot.</p>
       <CodeBlock language="typescript">{`// define the view here
-
 card {
    column(Padding.DEFAULT) {
        label("Hello Ergo world!", LabelStyle.HEADLINE2)
@@ -137,15 +125,13 @@ card {
        }
    }
 }`}</CodeBlock>
-      <p className="text-gray-300 mb-4">Running it results in this view, and the button works and presents a message.</p>
-      <TutorialImagePlaceholder label="Mosaik UI with button screenshot" />
+      <p className="text-gray-300 mb-4">Run it: the button works and presents a message.</p>
       <p className="text-gray-300 mb-4">For the first part, we improved the layout by adding padding between the card outline and the card contents. The padding is declared on the new column element, not the card element. This might be surprising for people used to web design as they probably would expect that declaring padding on the card would be the better way to do this. But this would not work here: Paddings in Mosaik are always added on the outer side of the element. If you now think that a better name would be margin because, in web design, spacing on the outer side of an element is called margin, you are not quite right. Unlike web element’s margins and like web element’s paddings, paddings in Mosaik will always add spacing for neighboring elements.</p>
       <p className="text-gray-300 mb-4">The column element lays out its child elements vertically and linearly so that the button is added below the label, which now has a better suiting style.</p>
       <p className="text-gray-300 mb-4">The box element between the label and the button has no content and simply adds spacing between the label and button.</p>
       <p className="text-gray-300 mb-4">On the button, an onClickAction is set and given an action that shows a dialog with a message. This line looks very innocent, but a lot is going on thanks to the Kotlin DSL. If you Ctrl-Click on “showDialog” and follow the code that is revealed, you will see that this expression actually defines the action and gives it a random id (because we did not set an id on our own, but the action needs an id), adds this action to the set of actions defined in our ViewContent (= the whole visible screen) and returns the action. “onClickAction” assigns the id of the action to the view element’s onClickAction property.</p>
       <p className="text-gray-300 mb-4">Although the code looks like regular programming, it is crucial to keep in mind what is going on behind the scenes to make the JSON serialization work. The behavior implies that defining two different actions with the same id will result in the first action being overwritten:</p>
       <CodeBlock language="scala">{`column(Padding.DEFAULT) {
-
    label("Hello Ergo world!", LabelStyle.HEADLINE2)
 
    box(Padding.HALF_DEFAULT)

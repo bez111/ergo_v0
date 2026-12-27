@@ -1,8 +1,6 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   Coins,
   Shield,
@@ -14,12 +12,12 @@ import {
   Database,
   CheckCircle,
   Zap,
-  Users,
-  Globe,
   GitBranch,
-  Brain
+  Brain,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/sigmafi")
 
 export default function SigmaFiPage() {
   return (
@@ -162,11 +160,11 @@ export default function SigmaFiPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">For Traders & Farmers</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Traders & Farmers</h3>
             <p className="text-gray-300 text-sm">Trade assets, provide liquidity, and earn rewards through farming pools.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">For Lenders & DAO Members</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Lenders & DAO Members</h3>
             <p className="text-gray-300 text-sm">Lend or borrow assets, participate in DAO governance, and help shape protocol upgrades.</p>
           </div>
         </div>
@@ -181,8 +179,8 @@ export default function SigmaFiPage() {
           Integrate SigmaFi into your dApp using the open API, SDKs, and contract templates. Example: set up a new pool, automate rewards, or build DAO voting logic.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-bold text-orange-400 mb-2">Example: Providing Liquidity</h4>
-          <pre className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
+          <h3 className="font-bold text-orange-400 mb-2">Example: Providing Liquidity</h3>
+          <pre tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
 {`// Example: Providing liquidity (pseudo-code)
 const tx = appkit.newTx()
   .from(user)
@@ -195,17 +193,17 @@ const tx = appkit.newTx()
         <div className="grid md:grid-cols-3 gap-4">
           <a href="https://github.com/capt-nemo429" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">GitHub Repo</h4>
+            <h3 className="font-bold text-orange-400 mb-2">GitHub Repo</h3>
             <p className="text-gray-300 text-sm">Open-source code and contract templates for SigmaFi.</p>
           </a>
           <a href="https://sigmafi.app" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Official App</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Official App</h3>
             <p className="text-gray-300 text-sm">Launch the SigmaFi dApp and try trading, farming, and lending.</p>
           </a>
-          <a href="https://ergoplatform.org/en/blog/2023-08-01-sigmafi/" target="_blank" rel="noopener noreferrer"
+          <a href="https://ergoplatform.org/en/blog/2023-01-24-Sigma-Finance-A-Peer-to-Peer-Bond-Protocol/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Protocol Overview</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Protocol Overview</h3>
             <p className="text-gray-300 text-sm">Read the official blog post about SigmaFi protocol.</p>
           </a>
         </div>

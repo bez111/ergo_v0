@@ -41,8 +41,10 @@ SAGE_SIGNER_MAX_BODY_BYTES=262144
 SAGE_SIGNER_MAX_REQUESTS_PER_MINUTE=30
 SAGE_SIGNER_FAILURE_TRIP_THRESHOLD=5
 SAGE_SIGNER_FAILURE_COOLDOWN_MS=300000
-SAGE_WHITELIST_ADDRS=<comma-separated allowed output addresses>
+SAGE_WHITELIST_ADDRS=<comma-separated allowed output addresses>   # required on mainnet
 ```
+
+The signer refuses to start when one of the numbers above is not a whole number.
 
 Do not put `SAGE_WALLET_SEED` in Vercel, source code, screenshots, logs, tickets, or prompts.
 
@@ -50,7 +52,7 @@ Before exposing the signer, confirm the local seed matches the wallet address
 used by production quotes:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0/scripts/sage-signer
+cd scripts/sage-signer   # from the repository root
 npm run inspect
 ```
 
@@ -69,7 +71,7 @@ derives that address or rotate Vercel's `SAGE_WALLET_ADDRESS` and
 ## Start settlement mode
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0/scripts/sage-signer
+cd scripts/sage-signer   # from the repository root
 npm install
 npm start
 ```
@@ -88,7 +90,7 @@ and rotation.
 Set or rotate the Vercel URL:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0
+cd "$(git rev-parse --show-toplevel)"
 vercel env add SAGE_SIGNER_URL production
 vercel env add SAGE_SIGNER_TOKEN production
 vercel --prod --yes
@@ -101,7 +103,7 @@ The URL must end with `/sign` when stored in `SAGE_SIGNER_URL`.
 Check local signer liveness/readiness:
 
 ```bash
-cd /Users/alexanderbezkrovny/Desktop/ergo_v0/scripts/sage-signer
+cd scripts/sage-signer   # from the repository root
 npm run health
 ```
 
@@ -234,9 +236,9 @@ If `sage_signer_circuit_open=1`, the signer is failing closed after repeated sig
 | signer reachable but `address_matches_expected=false` | signer seed is for a different wallet than production quotes | stop signer, restore correct seller seed or rotate Vercel wallet/reserve env |
 | receipt is `chain_proof_only` | Blob missing when payment was verified, or old receipt | create one new paid turn after Blob is configured |
 | signer returns 401 | token mismatch | rotate both local `SAGE_SIGNER_TOKEN` and Vercel `SAGE_SIGNER_TOKEN` |
-| signer rejects policy | amount or output not allowed | inspect tx policy, `SAGE_MAX_SINGLE_TX_NANOERG`, `SAGE_WHITELIST_ADDRS` |
+| signer returns 403 | amount, script or token movement not allowed | the response and the `REJECT` log line name the rule, see `scripts/sage-signer/policy.mjs`, `SAGE_MAX_SINGLE_TX_NANOERG` and `SAGE_WHITELIST_ADDRS` |
 | signer returns 429 | local signer rate limit | inspect traffic source, raise `SAGE_SIGNER_MAX_REQUESTS_PER_MINUTE` only if expected |
-| signer returns 503 `circuit open` | repeated signing failures | inspect `/ready` ops state and recent `[sage-signer] SIGN_FAIL` lines |
+| signer returns 503 `circuit open` | repeated signing failures | inspect `/ready` ops state and recent `SIGN_FAIL` log lines |
 | explorer cannot find Note yet | testnet propagation lag | wait 2-5 minutes and retry |
 
 ## Failover

@@ -1,8 +1,8 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/mobile/android")
 
 interface AndroidCardItem {
   title: string;
@@ -55,7 +55,7 @@ function CardGrid({ items }: { items: AndroidCardItem[] }) {
         <Link
           key={item.title}
           href={item.url}
-          target="_blank"
+          {...(item.url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[140px] cursor-pointer group relative"
         >
           <div>

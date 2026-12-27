@@ -1,12 +1,14 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPlaybookBySlug, getAllPlaybookSlugs, Playbook } from "@/data/playbooks";
-import { getLocalizedPlaybookBySlug, type PlaybooksTranslations } from "@/data/playbooks-i18n";
+import { getPlaybookBySlug,getAllPlaybookSlugs,playbooks,Playbook } from "@/data/playbooks";
+import { createTermLinker } from "@/components/glossary/link-terms";
+import { relatedInfographics,relatedPosts } from "@/lib/related-content";
+import { getLocalizedPlaybookBySlug,type PlaybooksTranslations } from "@/data/playbooks-i18n";
 import { PlaybookPageClient } from "./PlaybookPageClient";
 import { SchemaOrg } from "@/components/seo/schema-org";
-import { getScopedMessages } from "@/lib/messages";
-import type { Locale } from "@/i18n/request";
+import { getMessages } from "next-intl/server";
 import { selectPrebuildParams } from "@/lib/build-surface";
+import { ClientMessages } from "@/components/i18n/client-messages";
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>;
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let playbook: Playbook | undefined;
   if (locale !== 'en') {
     try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs']) as { playbooksData?: PlaybooksTranslations };
+      const messages = await getMessages({ locale }) as { playbooksData?: PlaybooksTranslations };
       playbook = getLocalizedPlaybookBySlug(slug, messages?.playbooksData);
     } catch {
       playbook = getPlaybookBySlug(slug);
@@ -50,11 +52,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `https://www.ergoblockchain.org/playbooks/${playbook.slug}`,
       publishedTime: playbook.publishDate,
       modifiedTime: playbook.updatedDate,
+      images: [{ url: "/og/hubs/playbooks.jpg", alt: playbook.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: playbook.seoTitle,
       description: playbook.seoDescription,
+      images: ["/og/hubs/playbooks.jpg"],
     },
     alternates: {
       canonical: `https://www.ergoblockchain.org/playbooks/${playbook.slug}`,
@@ -108,12 +112,12 @@ function generateArticleSchema(playbook: Playbook) {
     dateModified: playbook.updatedDate || playbook.publishDate,
     author: {
       "@type": "Organization",
-      name: "Ergo Platform",
+      name: "Ergo Blockchain",
       url: "https://www.ergoblockchain.org",
     },
     publisher: {
       "@type": "Organization",
-      name: "Ergo Platform",
+      name: "Ergo Blockchain",
       url: "https://www.ergoblockchain.org",
       logo: {
         "@type": "ImageObject",
@@ -125,27 +129,6 @@ function generateArticleSchema(playbook: Playbook) {
   };
 }
 
-// Generate BreadcrumbList schema
-function generateBreadcrumbSchema(playbook: Playbook) {
-  return {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Playbooks",
-        item: "https://www.ergoblockchain.org/playbooks",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: playbook.title,
-        item: `https://www.ergoblockchain.org/playbooks/${playbook.slug}`,
-      },
-    ],
-  };
-}
-
 export default async function PlaybookPage({ params }: Props) {
   const { slug, locale } = await params;
   
@@ -153,7 +136,7 @@ export default async function PlaybookPage({ params }: Props) {
   let playbook: Playbook | undefined;
   if (locale !== 'en') {
     try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs']) as { playbooksData?: PlaybooksTranslations };
+      const messages = await getMessages({ locale }) as { playbooksData?: PlaybooksTranslations };
       playbook = getLocalizedPlaybookBySlug(slug, messages?.playbooksData);
     } catch {
       playbook = getPlaybookBySlug(slug);
@@ -166,18 +149,31 @@ export default async function PlaybookPage({ params }: Props) {
     notFound();
   }
 
+  const linkTerms = createTermLinker();
+
   return (
     <>
-      {/* HowTo Schema for rich snippets */}
-      <SchemaOrg type="HowTo" data={generateHowToSchema(playbook)} />
+      <SchemaOrg data={generateHowToSchema(playbook)} />
+      <SchemaOrg data={generateArticleSchema(playbook)} />
 
-      {/* Article Schema */}
-      <SchemaOrg type="TechArticle" data={generateArticleSchema(playbook)} />
-
-      {/* Breadcrumb Schema */}
-      <SchemaOrg type="BreadcrumbList" data={generateBreadcrumbSchema(playbook)} />
-
-      <PlaybookPageClient playbook={playbook} />
+      <ClientMessages locale={locale} pick={["playbookPage"]}>
+        <PlaybookPageClient
+          playbook={playbook}
+          intro={{
+            description: createTermLinker()(playbook.heroDescription ?? ""),
+            problem: linkTerms(playbook.problemStatement ?? ""),
+            solution: linkTerms(playbook.solution ?? ""),
+          }}
+          infographics={await relatedInfographics(playbook.relatedInfographicTags, 2, locale)}
+          posts={relatedPosts(playbook.relatedBlogTags, 2)}
+          relatedPlaybooks={playbooks
+            .filter((item) => item.cluster === playbook.cluster && item.slug !== playbook.slug)
+            .slice(0, 2)
+            .map(({ slug, title, subtitle, icon, cluster, timeToComplete, steps }) => ({
+              slug, title, subtitle, icon, cluster, timeToComplete, steps: steps.length,
+            }))}
+        />
+      </ClientMessages>
     </>
   );
 }

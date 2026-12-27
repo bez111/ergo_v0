@@ -1,10 +1,9 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/composing/wallet-interaction/format")
 
 export default function FormatPage() {
   return (

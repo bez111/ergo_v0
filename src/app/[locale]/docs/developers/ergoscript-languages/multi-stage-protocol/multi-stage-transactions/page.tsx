@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, GitBranch } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/multi-stage-transactions")
 
 export default function MultiStageTransactionsPage() {
   return (
@@ -113,7 +113,7 @@ export default function MultiStageTransactionsPage() {
 
         <section className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700">
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Translating Real-World Scenarios to Blockchain: A Summary</h2>
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b border-neutral-700">

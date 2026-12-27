@@ -1,27 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Zap, 
-  Store, 
-  ShoppingBag, 
-  Building2, 
-  Wrench, 
-  Gift, 
-  Users, 
-  TrendingUp, 
-  Star, 
-  ExternalLink, 
-  Globe, 
-  MessageCircle,
-  ChevronRight,
-  GitBranch,
-  Coins,
-  Heart
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Store, ShoppingBag, Building2, Wrench, Gift, TrendingUp, Star, Globe, ChevronRight, Heart } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/mew")
 
 export default function MewPage() {
   return (

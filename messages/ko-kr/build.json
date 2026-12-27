@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Ergo에서 개발하기",
+    "breadcrumb": "개발",
+    "description": "AI 에이전트 지불 예제를 실행하고, 브라우저에서 컨트랙트를 작성하고, Ergo 블록체인의 테스트 코인과 도구, 문서를 찾아보세요.",
+    "intro": "에이전트 지불 예제부터 시작하거나 바로 도구로 가세요.",
+    "quickstart": "유료 작업 하나를 처음부터 끝까지 내 컴퓨터에서. 컨트랙트와 테스트가 들어 있습니다.",
+    "playground": "컨트랙트를 작성하고 브라우저에서 컴파일하세요. 설치할 것이 없습니다.",
+    "patterns": "설명이 붙은 짧은 컨트랙트: 시간 잠금, 공동 지갑, 경매 등.",
+    "tools": "테스트 코인, 주소와 박스, 거래 조회, 해시 계산.",
+    "docs": "박스, 거래, 컨트랙트 언어가 어떻게 작동하는지."
+  },
   "buildPage": {
     "hero": {
       "tag": "기술 아키텍처",
-      "titleStart": "에이전트 결제 스택: ",
-      "titleHighlight": "레퍼런스 아키텍처",
-      "description": "4가지 온체인 프리미티브. 3가지 조합 가능한 플로우. 단일 API 호출부터 완전한 커뮤니티 통화까지, Ergo에서 에이전트 간 결제를 구축하는 데 필요한 모든 것.",
+      "titleStart": "에이전트 사이의 신용 거래: ",
+      "titleHighlight": "이렇게 될 수 있습니다",
+      "description": "코드가 있는 아이디어입니다. 준비금이 돈을 보관하고, 노트가 그 일부를 약속하고, 컨트랙트가 조건을 확인합니다. 테스트 네트워크용 시제품이며 실제 돈에는 아직 쓸 수 없습니다.",
       "ctaChainCash": "ChainCash 저장소",
       "ctaCodeExamples": "코드 예제",
-      "ctaLiveDemos": "라이브 데모"
+      "ctaLiveDemos": "테스트넷 데모"
     },
     "breadcrumbs": {
       "agentEconomy": "에이전트 이코노미",
-      "agentPayments": "에이전트 결제"
+      "agentPayments": "에이전트 간 신용 거래"
     },
     "primitives": {
       "sectionLabel": "4가지 프리미티브",
@@ -35,7 +46,7 @@
           "무기명 증서 — 신원 확인 불필요",
           "피어투피어 전송 가능",
           "Reserve 컨트랙트에 대해 상환 가능",
-          "모든 토큰으로 액면가 설정"
+          "지원되는 자산으로 액면가 설정"
         ]
       },
       "tracker": {
@@ -64,7 +75,7 @@
     "flows": {
       "sectionLabel": "샘플 플로우",
       "heading": "3가지 조합 가능한 플로우",
-      "seeLiveDemo": "라이브 데모 보기",
+      "seeLiveDemo": "테스트넷 데모 보기",
       "apiCall": {
         "title": "플로우 A: 에이전트가 API 호출 구매",
         "description": "한 번의 호출. 하나의 증명. 영구 계정 불필요.",
@@ -88,24 +99,24 @@
         ]
       },
       "credit": {
-        "title": "플로우 B: 에이전트가 신용으로 결제",
-        "description": "Reserve 배포. Note 발행. Tracker가 모니터링.",
+        "title": "플로우 B: 에이전트가 하위 에이전트에 신용 발행",
+        "description": "리저브 배포 완료. 한도가 있는 Notes 발행 완료. 트래커가 모니터링 중.",
         "steps": [
           {
             "label": "Reserve 배포",
             "detail": "신용 한도와 함께 ERG를 Reserve 컨트랙트에 잠금"
           },
           {
-            "label": "Note 발행",
-            "detail": "신용 한도까지 Reserve에 대해 Note 생성"
+            "label": "한도가 있는 Note 발행",
+            "detail": "신용 한도까지 Reserve를 담보로 상환 가능한 Note 생성"
           },
           {
-            "label": "에이전트가 Note 사용",
-            "detail": "Note가 프로바이더에게 전송되고 Tracker 업데이트"
+            "label": "하위 에이전트가 Note 사용",
+            "detail": "Note는 정책 범위 안에서만 제공자에게 전달"
           },
           {
-            "label": "자동 정산",
-            "detail": "임계값 도달 시 Reserve가 미결제 Note를 정산"
+            "label": "검증된 정산",
+            "detail": "Reserve는 명시된 상환 규칙에 따라서만 미상환 Note를 정산"
           }
         ]
       },
@@ -138,10 +149,10 @@
       "recommended": "추천",
       "docs": "문서",
       "fleetSdk": {
-        "desc": "브라우저 또는 Node.js에서 트랜잭션을 구축. 에이전트 결제를 위한 최고의 시작점."
+        "desc": "브라우저나 Node.js에서 트랜잭션을 만드세요. 자율 작업 정산을 시작하기에 가장 좋은 출발점입니다."
       },
       "sigmaRust": {
-        "desc": "고성능 서명 및 직렬화. 프로덕션 에이전트 인프라에 이상적."
+        "desc": "고급 통합을 위한 고성능 서명과 직렬화. 실제 자금을 다루기 전에 감사를 받은 보관 방식과 정책 통제를 갖추세요."
       },
       "appKit": {
         "desc": "백엔드 서비스, 봇, 서버사이드 에이전트를 위한 풀 기능 SDK."
@@ -151,10 +162,10 @@
       }
     },
     "status": {
-      "sectionLabel": "현재 상태",
+      "sectionLabel": "상태",
       "heading": "스택 상태",
-      "description": "5개 레이어가 가동 중. 2개는 미해결 문제. GitHub에서 대화에 참여하세요 — 에이전트 머니에서 가장 흥미로운 미해결 문제입니다.",
-      "legendLive": "mainnet / testnet에서 가동 중",
+      "description": "Ergo 메인넷은 기본 정산 레이어를 제공합니다. Accord, ChainCash/Basis, Note/Reserve/Tracker 레퍼런스 플로우는 개별 구현이 감사를 받고 프로덕션 준비 완료로 명시되지 않는 한 테스트넷에서 먼저 실행됩니다.",
+      "legendLive": "사용 가능한 기본 도구",
       "legendSoon": "곧 출시",
       "legendOpen": "미해결 연구 과제",
       "live": "가동 중",
@@ -164,7 +175,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "ChainCash 서버 (Note + Reserve)",
+      "chainCash": "ChainCash 프로토타입 (Notes + 리저브)",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "agent-economy-starter 저장소",
       "identityLayer": "에이전트 신원 레이어"
@@ -180,53 +191,53 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "모든 토큰으로 수수료 지불 — 에이전트에 핵심"
+        "desc": "Babel 박스나 교환 경로가 있는 곳에서 지원 토큰으로 수수료 지불 — 에이전트 사용성에 중요"
       }
     },
     "cta": {
       "title": "에이전트를 구축 중이신가요? 연락주세요.",
-      "description": "디자인 세션 예약, 코드 리뷰, 또는 빌더 목록 가입. 24시간 이내에 답변드립니다."
+      "description": "설계 세션을 예약하거나, 코드 리뷰를 받거나, 빌더 목록에 등록하세요. 구체적인 다음 단계로 답변드리겠습니다."
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "빌드",
-    "breadcrumbQuickstart": "퀵스타트",
-    "badge": "10분 이내",
-    "heroTitle1": "첫 에이전트 결제",
-    "heroTitle2": "Ergo testnet에서.",
-    "heroDescription": "이론 없음. 셋업 의식 없음. npm 패키지 하나, 30줄, 명령어 하나 — Ergo testnet 탐색기에서 실제 트랜잭션을 확인하세요.",
-    "prerequisitesTitle": "사전 요구사항",
-    "prereq1": "Node.js 18+ 설치됨",
-    "prereq2": "testnet 주소 (Nautilus 지갑 → 설정 → testnet 모드에서 생성)",
-    "prereq3": "testnet.ergofaucet.org에서 testnet ERG 받기",
-    "prereq4": "집중할 수 있는 5분",
-    "copied": "복사됨",
+    "seo": {
+      "title": "빠른 시작: AI 에이전트에게 맡기는 유료 작업",
+      "description": "예제를 내려받아 지갑 없이 실행하고, 컨트랙트를 살펴보고, 무료 테스트 코인으로 Ergo 테스트 네트워크에서 다시 해 보세요."
+    },
+    "breadcrumb": "빠른 시작",
+    "title": "일 전체를 내 컴퓨터에서 실행하기",
+    "intro": "승인되어 지급되는 일 하나와 기한을 놓치는 일 하나를 보게 됩니다. Node.js 20 이상이 필요합니다. 지갑도 코인도 필요 없습니다.",
     "copy": "복사",
-    "step1Title": "Fleet SDK 설치",
-    "step1Time": "30초",
-    "step1Note": "Fleet SDK는 Ergo의 공식 TypeScript/JS SDK입니다. Node.js와 브라우저에서 작동합니다.",
-    "step2Title": "agent-pay.js 생성",
-    "step2Time": "2분",
-    "step2Note": "이 스크립트는 testnet UTxO를 가져오고, 트랜잭션을 구축하며, 미서명 TX 객체를 출력합니다.",
-    "step3Title": "스크립트 실행",
-    "step3Time": "10초",
-    "step3Note": "미서명 트랜잭션 JSON이 표시됩니다. Nautilus(브라우저) 또는 서버사이드 키로 서명한 후 /api/v1/transactions에 POST하세요.",
-    "step4Title": "Note(에이전트 결제) 추가",
-    "step4Time": "5분",
-    "step4Note": "기본 TX를 확장하여 Note — 태스크 해시 레지스터가 있는 무기명 증서 — 를 생성합니다. 수신자는 Reserve에 대해 상환합니다.",
-    "explorerTitle": "탐색기에서 TX 확인",
-    "explorerDescription": "제출 후 트랜잭션이 Ergo testnet 탐색기에 표시됩니다. TX ID를 여기에 붙여넣으세요:",
-    "whatsNextTitle": "다음 단계",
-    "nextCard1Title": "에이전트 결제 아키텍처",
-    "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — 완전한 기술 레퍼런스",
-    "nextCard2Title": "7단계 Playbook",
-    "nextCard2Desc": "환경 설정부터 mainnet 배포까지 — 완전한 빌더 가이드",
-    "nextCard3Title": "라이브 데모",
-    "nextCard3Desc": "Ergo testnet에서 작동하는 에이전트 결제 플로우, 오픈 소스",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "오픈 소스 예제: 기본 결제, Note IOU, Acceptance Predicate",
-    "readMore": "더 읽기",
-    "ctaTitle": "더 깊이 들어갈 준비가 되셨나요?",
-    "ctaDescription": "퀵스타트로 시작하세요. 완전한 아키텍처 레퍼런스와 7단계 Playbook이 기다리고 있습니다."
+    "copied": "복사됨",
+    "run": {
+      "title": "1. 내려받아 실행하기",
+      "text": "예제는 이 사이트 코드에 있는 작은 폴더입니다.",
+      "output": "이렇게 보입니다."
+    },
+    "contract": {
+      "title": "2. 컨트랙트 살펴보기",
+      "text": "돈에 관해 결정하는 것은 이 {lines}줄입니다. 폴더의 나머지는 거래를 만들고 서명을 모을 뿐입니다.",
+      "tests": "모든 규칙에 테스트가 있습니다. 컨트랙트를 조금 바꾸고 다시 돌려 보세요."
+    },
+    "testnet": {
+      "title": "3. 테스트 네트워크에서 해 보기",
+      "text": "같은 일을 Ergo의 공개 테스트 네트워크에서 합니다. 예제가 스스로 키를 만들고, 무료 테스트 코인을 어디서 받는지 알려 주고, 거래마다 링크를 보여 줍니다. 새 블록은 몇 분마다 나오므로 20분쯤 걸리고, 대부분은 기다리는 시간입니다.",
+      "late": "그리고 이것은 아무도 승인하지 않는 일입니다."
+    },
+    "use": {
+      "title": "4. 내 프로젝트에서 쓰기",
+      "lock": "의뢰인이 돈을 맡깁니다.",
+      "check": "에이전트는 시작하기 전에 컨트랙트를 확인합니다.",
+      "accept": "검토자 두 명이 결과를 승인합니다. 각자 자기 컴퓨터에서 서명합니다. 서로 주고받는 내용에는 키가 들어 있지 않습니다."
+    },
+    "warning": {
+      "title": "실제 돈을 쓰기 전에",
+      "text": "컨트랙트에 테스트는 있지만 독립적인 감사는 받지 않았습니다. 실제 돈을 넣기 전에 감사를 받으세요."
+    },
+    "next": {
+      "playground": "실험실에서 컨트랙트 바꿔 보기",
+      "patterns": "다른 컨트랙트 예제",
+      "status": "지금 되는 것"
+    }
   }
 }

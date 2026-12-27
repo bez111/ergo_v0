@@ -1,6 +1,8 @@
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, FileText, Shield, Gavel, Palette } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/standards")
 
 export default function StandardsPage() {
   return (
@@ -8,7 +10,7 @@ export default function StandardsPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-xl flex items-center justify-center">
             <FileText className="w-8 h-8 text-purple-400" />
           </div>
           <div>
@@ -40,10 +42,10 @@ export default function StandardsPage() {
           <Link href="/docs/developers/data-model-apis/assets/standards/asset-standard" className="group">
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-6 h-full hover:bg-neutral-700/50 transition-all duration-200 relative">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
                   <FileText className="w-6 h-6 text-blue-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-white">Asset Standard</h3>
+                <h2 className="text-xl font-semibold text-white">Asset Standard</h2>
               </div>
               <p className="text-gray-300 mb-4">
                 Core standards for token issuance and management on the Ergo blockchain.
@@ -58,10 +60,10 @@ export default function StandardsPage() {
           <Link href="/docs/developers/data-model-apis/assets/standards/genuine-token-verification" className="group">
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-6 h-full hover:bg-neutral-700/50 transition-all duration-200 relative">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <Shield className="w-6 h-6 text-green-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-white">Genuine Token Verification</h3>
+                <h2 className="text-xl font-semibold text-white">Genuine Token Verification</h2>
               </div>
               <p className="text-gray-300 mb-4">
                 Protocols for verifying the authenticity and legitimacy of tokens.
@@ -76,10 +78,10 @@ export default function StandardsPage() {
           <Link href="/docs/developers/data-model-apis/assets/standards/auction-contract" className="group">
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-6 h-full hover:bg-neutral-700/50 transition-all duration-200 relative">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                   <Gavel className="w-6 h-6 text-orange-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-white">Auction Contract</h3>
+                <h2 className="text-xl font-semibold text-white">Auction Contract</h2>
               </div>
               <p className="text-gray-300 mb-4">
                 Standardized auction mechanisms for token trading and sales.
@@ -94,10 +96,10 @@ export default function StandardsPage() {
           <Link href="/docs/developers/data-model-apis/assets/standards/artwork-contract" className="group">
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-6 h-full hover:bg-neutral-700/50 transition-all duration-200 relative">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-pink-500/20 rounded-lg flex items-center justify-center">
                   <Palette className="w-6 h-6 text-pink-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-white">Artwork Contract</h3>
+                <h2 className="text-xl font-semibold text-white">Artwork Contract</h2>
               </div>
               <p className="text-gray-300 mb-4">
                 Standards for NFT artwork creation, metadata, and royalty management.

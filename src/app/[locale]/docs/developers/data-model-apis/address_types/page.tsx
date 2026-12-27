@@ -1,11 +1,9 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
-import { Key, Shield, Code, FileText } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/address_types", { description: "The three address types of Ergo, P2PK, P2SH and P2S, with their prefixes and encoding." })
 
 export default function AddressTypesPage() {
   return (

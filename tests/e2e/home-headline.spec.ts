@@ -1,11 +1,15 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { expect, test, type Locator } from "@playwright/test"
 
-const english = "Where autonomous work gets paid, proven, and settled."
-const russian = "Где автономная работа оплачивается, доказывается и закрывается."
+function headline(locale: string) {
+  const { start, endings } = JSON.parse(readFileSync(join(process.cwd(), "messages", locale, "home.json"), "utf8")).agentHome.hero
+  return { start, endings: endings as string[] }
+}
 
-async function visibleLine(heading: Locator) {
+/** The headline as a visitor sees it, and whether all of it is on the screen. */
+async function visibleHeadline(heading: Locator) {
   return heading.evaluate((element) => {
-    const bounds = element.getBoundingClientRect()
     const nodes = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
     let text = ""
     let fits = true
@@ -15,40 +19,40 @@ async function visibleLine(heading: Locator) {
       text += node.textContent
       const range = document.createRange()
       range.selectNodeContents(node)
-      for (const rect of range.getClientRects()) {
-        fits &&= rect.left >= Math.max(bounds.left, 0) - 1 &&
-          rect.right <= Math.min(bounds.right, document.documentElement.clientWidth) + 1
-      }
+      for (const { left, right } of range.getClientRects()) fits &&= left >= -1 && right <= document.documentElement.clientWidth + 1
     }
-    return { text: text.replaceAll("\u00a0", " "), fits, height: bounds.height }
+    return { text: text.trim(), fits, height: element.getBoundingClientRect().height }
   })
 }
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false })
 
-  test("the full terminal headline fits at phone, tablet and desktop widths", async ({ page }) => {
+  test("the whole headline is on the page and fits every width", async ({ page }) => {
+    const { start, endings } = headline("en")
     await page.goto("/", { waitUntil: "load" })
-    const heading = page.getByRole("heading", { level: 1, name: english, exact: true })
-    for (const width of [320, 768, 1440]) {
+    const heading = page.getByRole("heading", { level: 1, name: `${start} ${endings[0]}`, exact: true })
+    for (const width of [320, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 })
-      await expect.poll(() => visibleLine(heading)).toMatchObject({ text: `> ${english}_`, fits: true })
+      await expect.poll(() => visibleHeadline(heading)).toMatchObject({ text: `${start} ${endings[0]}`, fits: true })
     }
   })
 })
 
-test("typing reserves the full Russian headline's height and respects a motion preference change", async ({ page }) => {
+test("the ending changes, the page does not jump, and nothing moves for visitors who asked for that", async ({ page }) => {
+  const { start, endings } = headline("ru")
   await page.setViewportSize({ width: 360, height: 800 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/ru", { waitUntil: "load" })
-  const heading = page.getByRole("heading", { level: 1, name: russian, exact: true })
-  const fullText = `> ${russian}_`
-  await expect.poll(() => visibleLine(heading)).toMatchObject({ text: fullText, fits: true })
+  const heading = page.getByRole("heading", { level: 1, name: `${start} ${endings[0]}`, exact: true })
+  await expect.poll(() => visibleHeadline(heading)).toMatchObject({ text: `${start} ${endings[0]}`, fits: true })
   await page.evaluate(() => document.fonts.ready.then(() => undefined))
-  const { height } = await visibleLine(heading)
+  const { height } = await visibleHeadline(heading)
 
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  await expect.poll(() => visibleLine(heading)).toMatchObject({ text: /^> Где авто[^.]*_$/, fits: true, height })
+  await expect.poll(async () => (await visibleHeadline(heading)).text, { timeout: 15_000 }).toBe(`${start} ${endings[1]}`)
+  expect(await visibleHeadline(heading)).toMatchObject({ fits: true, height })
+
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect.poll(() => visibleLine(heading)).toEqual({ text: fullText, fits: true, height })
+  await expect.poll(() => visibleHeadline(heading)).toEqual({ text: `${start} ${endings[0]}`, fits: true, height })
 })

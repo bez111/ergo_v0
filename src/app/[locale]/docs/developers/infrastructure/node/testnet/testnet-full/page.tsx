@@ -1,10 +1,10 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ChevronLeft, Info, Download, Terminal, ExternalLink } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ChevronLeft, Info, Download, Terminal } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/testnet/testnet-full")
 
 const javaCommand = `java -jar -Xmx4G ergo-*.jar --testnet -c testnet.conf`;
 const testnetConf = `ergo {

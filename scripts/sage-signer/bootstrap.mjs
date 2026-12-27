@@ -22,7 +22,7 @@
 
 import "dotenv/config"
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
-import { dirname, join } from "node:path"
+import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { ErgoHDKey, Prover, generateMnemonic } from "@fleet-sdk/wallet"
 import {
@@ -35,6 +35,7 @@ import { SByte, SColl, SInt } from "@fleet-sdk/serializer"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ENV_PATH = join(__dirname, ".env")
+const REPO_ROOT = resolve(__dirname, "../..")
 const TESTNET_API = "https://api-testnet.ergoplatform.com/api/v1"
 const TESTNET_NODE = "http://213.239.193.208:9052" // public testnet node
 const FAUCET_URL = "https://testnet.ergoplatform.com/faucet"
@@ -170,7 +171,7 @@ async function pollBalance(address) {
 function printEnvOut(address) {
   console.log("Run these on your Vercel project (one at a time, paste value when prompted):")
   console.log("")
-  console.log(`  cd /Users/alexanderbezkrovny/Desktop/ergo_v0`)
+  console.log(`  cd ${REPO_ROOT}`)
   console.log(`  vercel env add SAGE_WALLET_ADDRESS production`)
   console.log(`  # paste: ${address}`)
   console.log("")
@@ -307,7 +308,7 @@ async function createReserve(key, address) {
   console.log("")
   console.log("Update Vercel:")
   console.log("")
-  console.log(`  cd /Users/alexanderbezkrovny/Desktop/ergo_v0`)
+  console.log(`  cd ${REPO_ROOT}`)
   console.log(`  vercel env rm SAGE_RESERVE_BOX_ID production --yes`)
   console.log(`  vercel env add SAGE_RESERVE_BOX_ID production`)
   console.log(`  # paste: ${reserveBoxId}`)

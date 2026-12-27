@@ -21,10 +21,10 @@ const okRoutes = [
   "/jobs/quote",
   "/agent-economy",
   "/agent-economy/live",
-  "/agent-economy/start",
+  "/build/quickstart",
   "/agent-economy/launch-kit",
   "/agent-economy/proofs",
-  "/agent-economy/roadmap",
+  "/agent-economy/status",
   "/agent-economy/discovery.schema.v0.json",
   "/agent-economy/roadmap.schema.v0.json",
   "/agent-economy/agent-reputation.schema.v0.json",
@@ -97,7 +97,8 @@ const redirectRoutes = new Map([
   ["/patterns/time-locked-contracts", "/patterns/ergo-block-height-time-lock"],
   ["/ru/ecosystem/market", "/ru/ergo-watch"],
   ["/docs/developers/infrastructure/fleet", "/docs/developers/tooling/frameworks/fleet"],
-  ["/ru/docs/ecosystem/Community-Admin", "/ru/docs/ecosystem/Standards/Community-Admin"],
+  ["/ru/docs/introduction/eutxo", "/docs/introduction/eutxo"],
+  ["/docs/ecosystem/Community-Admin", "/docs/ecosystem/Standards/Community-Admin"],
   ["/questions/why-cant-ai-agents-use-stripe", "/blog/agents-cant-use-stripe"],
   ["/ru/questions/how-babel-fees-work-agents", "/ru/learn/glossary/babel-fees-agent"],
 ])
@@ -135,7 +136,8 @@ for (const route of routesToCheck) {
     fetchError = error instanceof Error ? error.message : String(error)
   }
 
-  const lower = body.toLowerCase()
+  // Next.js puts its own "not found" page into the scripts of every page.
+  const lower = body.replace(/<script\b[\s\S]*?<\/script>/gi, "").toLowerCase()
   const badBody =
     lower.includes("internal server error") ||
     lower.includes("application error") ||

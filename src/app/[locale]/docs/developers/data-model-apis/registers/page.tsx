@@ -1,9 +1,10 @@
+/* eslint-disable react/no-unescaped-entities, react/no-children-prop */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, Database, Info, AlertTriangle } from 'lucide-react';
+import { CodeBlock } from "@/components/ui/code-block"
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, react/no-children-prop */
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Database, Box, Key, FileText, Info, AlertTriangle } from 'lucide-react';
-import { CodeBlock } from "@/components/ui";
+export const metadata = docsMetadata("/docs/developers/data-model-apis/registers")
 
 export default function BoxRegistersPage() {
   return (
@@ -11,7 +12,7 @@ export default function BoxRegistersPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-xl flex items-center justify-center">
             <Database className="w-8 h-8 text-blue-400" />
           </div>
           <div>
@@ -42,7 +43,7 @@ export default function BoxRegistersPage() {
           </p>
 
           <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-6 mb-8">
-            <h3 className="text-xl font-semibold text-blue-400 mb-4">Each box contains at least four essential pieces of information:</h3>
+            <h2 className="text-xl font-semibold text-blue-400 mb-4">Each box contains at least four essential pieces of information:</h2>
             <ol className="list-decimal list-inside space-y-2 text-gray-300">
               <li>The value in NanoErgs (1 Erg = 1000000000 NanoErgs).</li>
               <li>The protection <Link href="/docs/developers/ergoscript-languages" className="text-blue-400 hover:text-blue-300 underline">script</Link> (similar to Bitcoin's <code className="bg-neutral-700 px-2 py-1 rounded">scriptPubKey</code>) or "<Link href="/docs/developers/ergoscript-languages" className="text-blue-400 hover:text-blue-300 underline">smart contract</Link>", which secures the box's expenditure.</li>
@@ -100,7 +101,7 @@ export default function BoxRegistersPage() {
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-6 h-6 text-orange-400 flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="text-lg font-semibold text-orange-400 mb-2">Keep in mind!</h4>
+                <h3 className="text-lg font-semibold text-orange-400 mb-2">Keep in mind!</h3>
                 <p className="text-gray-300">
                   Registers must be densely packed; you cannot place an empty register between non-empty ones (e.g., you cannot define R5 if R4 is empty).
                 </p>

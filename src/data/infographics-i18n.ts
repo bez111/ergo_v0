@@ -24,12 +24,11 @@
  */
 
 import {
-type InfographicComparisonRow,
-type InfographicComparisonSystem,
-type InfographicMeta,
-type InfographicSection
+  type InfographicComparisonRow,
+  type InfographicComparisonSystem,
+  type InfographicMeta,
+  type InfographicSection,
 } from '@/types/infographic'
-import { infographics } from './infographics'
 
 export interface InfographicTranslation {
   title?: string
@@ -87,67 +86,4 @@ export function getLocalizedInfographic(
     ...(nextComparisonRows !== undefined ? { comparisonRows: nextComparisonRows } : {}),
   }
 }
-
-/**
- * Get all infographics with localization applied
- */
-export function getLocalizedInfographics(
-  translations?: InfographicTranslations
-): InfographicMeta[] {
-  return infographics.map(item => getLocalizedInfographic(item, translations))
-}
-
-/**
- * Get a single infographic by slug with localization
- */
-export function getLocalizedInfographicBySlug(
-  slug: string,
-  translations?: InfographicTranslations
-): InfographicMeta | undefined {
-  const item = infographics.find(i => i.slug === slug)
-  if (!item) return undefined
-  return getLocalizedInfographic(item, translations)
-}
-
-/**
- * Get infographics by category with localization
- */
-export function getLocalizedInfographicsByCategory(
-  category: InfographicMeta['category'],
-  translations?: InfographicTranslations
-): InfographicMeta[] {
-  return getLocalizedInfographics(translations).filter(
-    item => item.category === category
-  )
-}
-
-/**
- * Get infographics by level with localization
- */
-export function getLocalizedInfographicsByLevel(
-  level: InfographicMeta['level'],
-  translations?: InfographicTranslations
-): InfographicMeta[] {
-  return getLocalizedInfographics(translations).filter(
-    item => item.level === level
-  )
-}
-
-/**
- * Search infographics with localization
- */
-export function searchLocalizedInfographics(
-  query: string,
-  translations?: InfographicTranslations
-): InfographicMeta[] {
-  const lowerQuery = query.toLowerCase()
-  return getLocalizedInfographics(translations).filter(item => 
-    item.title.toLowerCase().includes(lowerQuery) ||
-    item.shortDescription.toLowerCase().includes(lowerQuery) ||
-    item.tags.some(t => t.toLowerCase().includes(lowerQuery))
-  )
-}
-
-// Re-export for convenience
-export { infographics } from './infographics'
 

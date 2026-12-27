@@ -1,20 +1,10 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import {
-  Layers,
-  BookOpen,
-  ExternalLink,
-  ChevronRight,
-  Grid3X3,
-  Zap,
-  Info,
-  Cpu,
-  Users,
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Layers, BookOpen, ExternalLink, ChevronRight, Grid3X3, Info } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/grid-trading")
 
 export default function GridTradingPage() {
   return (

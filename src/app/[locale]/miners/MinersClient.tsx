@@ -1,57 +1,61 @@
 "use client"
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages, @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react"
-import { motion } from "framer-motion"
-import { useTranslations } from "next-intl"
+import { useState } from "react"
+import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
-import { 
-  Zap, 
-  Cpu, 
-  TrendingUp, 
-  Shield,
-  Coins,
-  Calculator,
-  ArrowRight,
-  CheckCircle,
-  AlertTriangle,
-  X,
-  ExternalLink,
-  ChevronDown,
-  Activity,
-  Clock,
-  Users,
-  Globe,
-  HardDrive,
-  Settings,
-  Play,
-  DollarSign,
-  BarChart3,
-  Pickaxe,
-  Wrench,
-  Download,
-  Sparkles,
-  Network
+import {
+  Activity, ArrowRight, BarChart3, Calculator, CheckCircle, Clock, Coins, Cpu, DollarSign, Download, ExternalLink,
+  Globe, HardDrive, Network, Pickaxe, Sparkles, TrendingUp, Users, Zap,
 } from "lucide-react"
 
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { BackToTop } from "@/components/ui/back-to-top"
 import { ClusterRelatedContent } from "@/components/seo/cluster-related-content"
 import { PersonaPathPanel } from "@/components/persona-path-panel"
-import { networkMetrics, formatHashrate, formatDifficulty, formatBlockTime, formatBlockReward, formatActiveMiners, formatMiningPools, METRICS_VERIFIED_AT, METRICS_VERIFIED_SOURCE } from "@/lib/network-metrics"
-import { coreValues, miningPools, miningSoftware, miningSteps, miningTools } from "./miners-data"
+import {
+  networkMetrics, formatHashrate, formatDifficulty, formatBlockTime, formatBlockReward, formatActiveMiners,
+  formatMiningPools, METRICS_VERIFIED_AT, METRICS_VERIFIED_SOURCE,
+} from "@/lib/network-metrics"
+import { coreValues,miningPools,miningSoftware,miningSteps,miningTools } from "./miners-data"
+import { FaqItem } from "@/components/faq-item"
+
+const MINERSTAT = "https://minerstat.com/coin/ERG"
+const DISCORD = "https://discord.com/invite/ergo-platform-668903786361651200"
+
+/** Name, MH/s and watts. */
+const GPU_PRESETS: [string, number, number][] = [
+  ["RTX 3060 Ti", 130, 120],
+  ["RTX 3070", 180, 150],
+  ["RX 6600 XT", 150, 130],
+  ["RX 6800", 220, 180],
+]
+
+const POOL_FILTERS = [
+  { id: "all", label: "all", icon: null, active: "bg-orange-500 text-black hover:bg-orange-600", idle: "border-neutral-700 text-neutral-300 hover:bg-neutral-900/60" },
+  { id: "beginner", label: "beginner", icon: Sparkles, active: "bg-green-500 text-black hover:bg-green-600", idle: "border-green-500/30 text-green-400 hover:bg-green-500/10" },
+  { id: "low-fee", label: "lowFee", icon: Coins, active: "bg-orange-500 text-black hover:bg-orange-600", idle: "border-orange-500/30 text-orange-400 hover:bg-orange-500/10" },
+  { id: "decentralized", label: "decentralized", icon: Network, active: "bg-purple-600 text-white hover:bg-purple-700", idle: "border-purple-500/30 text-purple-400 hover:bg-purple-500/10" },
+] as const
+
+const usd = (amount: number) => `${amount < 0 ? "-" : ""}$${Math.abs(amount).toFixed(2)}`
+
+function AnswerLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const className = "text-orange-400 underline hover:text-orange-300"
+  return href.startsWith("http")
+    ? <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
+    : <Link href={href} className={className}>{children}</Link>
+}
 
 export function MinersClient() {
+  const locale = useLocale()
   const t = useTranslations('minersPage')
   const tCommon = useTranslations('common')
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
+
   
   // Mining Calculator State
   // ergPrice default reflects an editable conservative example rather than a
@@ -92,7 +96,7 @@ export function MinersClient() {
 
 
   // Mining Pools - Full catalog
-  const [selectedPoolFilter, setSelectedPoolFilter] = useState<'all' | 'beginner' | 'low-fee' | 'decentralized'>('all')
+  const [selectedPoolFilter, setSelectedPoolFilter] = useState<(typeof POOL_FILTERS)[number]["id"]>("all")
   
 
   const filteredPools = selectedPoolFilter === 'all'
@@ -100,107 +104,40 @@ export function MinersClient() {
     : miningPools.filter(pool => pool.tags.includes(selectedPoolFilter))
 
 
-  // Live metrics from centralized network metrics
-  const liveMetrics = [
-    { label: t('metrics.networkHashrate.label'), value: formatHashrate(networkMetrics), trend: networkMetrics.hashrate.trend, icon: Zap, comment: t('metrics.networkHashrate.comment') },
-    { label: t('metrics.difficulty.label'), value: formatDifficulty(networkMetrics), trend: networkMetrics.difficulty.trend, icon: BarChart3, comment: t('metrics.difficulty.comment') },
-    { label: t('metrics.blockTime.label'), value: formatBlockTime(networkMetrics), trend: networkMetrics.blockTime.status, icon: Clock, comment: t('metrics.blockTime.comment') },
-    { label: t('metrics.blockReward.label'), value: formatBlockReward(networkMetrics), trend: t('metrics.blockReward.trend', { remaining: networkMetrics.supply.left }), icon: Coins, comment: t('metrics.blockReward.comment') },
-    { label: t('metrics.activeMiners.label'), value: formatActiveMiners(networkMetrics), trend: networkMetrics.activeMiners.trend, icon: Users, comment: t('metrics.activeMiners.comment') },
-    { label: t('metrics.miningPools.label'), value: formatMiningPools(networkMetrics), trend: networkMetrics.miningPools.status, icon: Globe, comment: t('metrics.miningPools.comment') }
+  // A dated snapshot, see network-metrics.ts
+  const metrics = [
+    { key: "networkHashrate", value: formatHashrate(networkMetrics), icon: Zap },
+    { key: "difficulty", value: formatDifficulty(networkMetrics), icon: BarChart3 },
+    { key: "blockTime", value: formatBlockTime(networkMetrics, locale), icon: Clock },
+    { key: "blockReward", value: formatBlockReward(networkMetrics), icon: Coins, note: t("metrics.blockReward.trend", { remaining: networkMetrics.supply.left }) },
+    { key: "activeMiners", value: formatActiveMiners(networkMetrics, locale), icon: Users },
+    { key: "miningPools", value: formatMiningPools(networkMetrics), icon: Globe },
   ]
 
 
-  // FAQ for miners
+  const answer = (key: string, a: string, b = "") =>
+    t.rich(`answers.${key}`, {
+      a: (chunks) => <AnswerLink href={a}>{chunks}</AnswerLink>,
+      b: (chunks) => <AnswerLink href={b}>{chunks}</AnswerLink>,
+    })
+
   const faqs = [
-    {
-      q: t('faq.questions.4.question'),
-      a: (
-        <>
-          Profitability depends on your electricity cost, hardware efficiency, ERG price, network difficulty, pool fee and applicable taxes — and on current market conditions, which change daily.
-          Cross-check with an external calculator such as <a href="https://minerstat.com/coin/ERG" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300 underline">minerstat</a> or <a href="https://whattomine.com/coins/340-erg-autolykos" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300 underline">WhatToMine</a> before buying hardware.
-          Mining may be unprofitable on some hardware and electricity rates.
-        </>
-      )
-    },
-    {
-      q: t('faq.questions.5.question'),
-      a: (
-        <>
-          Ergo uses the Autolykos algorithm specifically designed to be ASIC-resistant through memory-hard computations.
-          The algorithm can be updated if ASICs threaten decentralization. The community is committed to keeping mining
-          accessible to GPU miners. Read more about <a href="/technology/secure-pow" className="text-orange-400 hover:text-orange-300 underline">Ergo's PoW design</a>.
-        </>
-      )
-    },
-    {
-      q: t('faq.questions.6.question'),
-      a: (
-        <>
-          Ergo has a strong, active development team led by experienced cryptographers and blockchain researchers.
-          The project is open-source with regular updates and a clear roadmap. Check the
-          <a href="https://github.com/ergoplatform" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300 underline">GitHub activity</a> and
-          join <a href="https://discord.com/invite/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300 underline">Discord</a> to
-          see the active community.
-        </>
-      )
-    },
-    {
-      q: t('faq.questions.7.question'),
-      a: (
-        <>
-          Storage rent creates a sustainable fee mechanism that benefits miners long-term. Unused UTXOs pay rent over time,
-          which goes to miners as additional rewards beyond block emissions. This ensures miner incentives continue after
-          the emission schedule ends. Learn more about <a href="/technology/storage-rent" className="text-orange-400 hover:text-orange-300 underline">storage rent economics</a>.
-        </>
-      )
-    },
-    {
-      q: "Which mining pools support Ergo?",
-      a: (
-        <>
-          Popular Ergo mining pools include Herominers, Woolypooly, 2Miners, Nanopool, and F2Pool. Each has different
-          fee structures and payout methods. Solo mining is also viable for larger operations.
-          See our <a href="#pools" className="text-orange-400 hover:text-orange-300 underline">complete pool comparison</a> below for details.
-        </>
-      )
-    },
-    {
-      q: t('faq.questions.0.question'),
-      a: (
-        <>
-          You need a GPU with at least 4GB VRAM. NVIDIA GTX 1060 6GB or AMD RX 580 8GB are good starting points.
-          More powerful cards like RTX 3070+ or RX 6700 XT+ will be more profitable. Check our
-          <a href="#mining-guide" className="text-orange-400 hover:text-orange-300 underline">hardware guide</a> below for detailed recommendations and optimization tips.
-        </>
-      )
-    }
+    { q: t("faq.questions.4.question"), a: answer("profit", MINERSTAT, "https://whattomine.com/coins/340-erg-autolykos") },
+    { q: t("faq.questions.5.question"), a: answer("asic", "/technology/secure-pow") },
+    { q: t("faq.questions.6.question"), a: answer("team", "https://github.com/ergoplatform", DISCORD) },
+    { q: t("faq.questions.7.question"), a: answer("rent", "/technology/storage-rent") },
+    { q: t("answers.poolsQuestion"), a: answer("pools", "#pools") },
+    { q: t("faq.questions.0.question"), a: answer("hardware", "#mining-guide") },
   ]
-
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'good':
-        return <CheckCircle className="w-4 h-4 text-green-400" />
-      case 'warning':
-        return <AlertTriangle className="w-4 h-4 text-yellow-400" />
-      case 'bad':
-        return <X className="w-4 h-4 text-red-400" />
-      default:
-        return null
-    }
-  }
 
   return (
     <BackgroundWrapper>
       <div className="min-h-screen relative pb-24">
         {/* Hidden Breadcrumbs for SEO */}
-        <Breadcrumbs items={[...breadcrumbItems, { name: "For Miners", href: "/miners" }]} variant="hidden" />
+        <Breadcrumbs items={[...breadcrumbItems, { name: t("breadcrumbs.miners"), href: "/miners" }]} variant="hidden" />
         
         {/* Hero Section */}
-        <motion.section 
-          initial={false}
-          className="pt-28 pb-16 px-4"
-        >
+        <section className="pt-28 pb-16 px-4">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -218,20 +155,16 @@ export function MinersClient() {
                     </Link>
                   </Button>
                   <Button asChild variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 px-6 py-3 rounded-xl">
-                    <a href="https://minerstat.com/coin/ERG" target="_blank" rel="noopener noreferrer">
+                    <a href={MINERSTAT} target="_blank" rel="noopener noreferrer">
                       <Calculator className="w-5 h-5 mr-2" />
                       {t('hero.checkProfitability')}
                     </a>
                   </Button>
                 </div>
               </div>
-              <motion.div 
-                className="relative z-10" 
-                whileHover={{ scale: 1.02 }} 
-                transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              >
+              <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                 <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                  <h3 className="text-2xl font-bold mb-6 text-center text-white">{t('hero.whyMine')}</h3>
+                  <h2 className="text-2xl font-bold mb-6 text-center text-white">{t('hero.whyMine')}</h2>
                   <div className="grid grid-cols-1 gap-4">
                     {([
                       { key: 'asicResistant', icon: coreValues[0].icon },
@@ -247,7 +180,7 @@ export function MinersClient() {
                               <Icon className="w-6 h-6" />
                             </div>
                             <div>
-                              <h4 className="font-semibold text-white text-lg">{cv.title}</h4>
+                              <h3 className="font-semibold text-white text-lg">{cv.title}</h3>
                               <p className="text-neutral-400 text-sm mb-1">{cv.description}</p>
                               <span className="text-orange-400 text-xs font-medium">{cv.highlight}</span>
                             </div>
@@ -257,80 +190,73 @@ export function MinersClient() {
                     })}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         <PersonaPathPanel
-          eyebrow="Miner path"
-          title="Turn hardware curiosity into network participation."
-          description="A short route for miners who want setup guidance, live network context, emission data, and deeper pool or solo-mining docs."
+          eyebrow={t("path.eyebrow")}
+          title={t("path.title")}
+          description={t("path.text")}
           steps={[
             {
-              label: "Start mining",
-              description: "Follow the page guide for hardware, software, pools, and first setup.",
+              label: t("path.start.label"),
+              description: t("path.start.text"),
               href: "/miners#mining-guide",
             },
             {
-              label: "Watch mining data",
-              description: "Track hashrate, difficulty, block time, reward, and source status.",
+              label: t("path.data.label"),
+              description: t("path.data.text"),
               href: "/ergo-watch#mining",
             },
             {
-              label: "Check emission",
-              description: "Understand circulating supply, current block reward, and reductions.",
+              label: t("path.emission.label"),
+              description: t("path.emission.text"),
               href: "/ergo-watch#emission",
             },
             {
-              label: "Read miner docs",
-              description: "Go deeper into pool, solo-mining, node, and troubleshooting guides.",
+              label: t("path.docs.label"),
+              description: t("path.docs.text"),
               href: "/docs/miners/mining-guides",
             },
           ]}
         />
 
         {/* Live Metrics Section */}
-        <motion.section 
-          className="py-16 px-4"
-          initial={false}
-        >
+        <section className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-bold text-center mb-6 text-white">
-              Network Snapshot
+              {t("snapshot.title")}
             </h2>
             <p className="text-center text-neutral-400 mb-2">
-              Manually-verified snapshot — not a live feed.
+              {t("snapshot.note")}
             </p>
             <p className="text-center text-neutral-400 text-xs mb-2">
-              Verified {METRICS_VERIFIED_AT} against {METRICS_VERIFIED_SOURCE}.
+              {t("snapshot.verified", { date: METRICS_VERIFIED_AT, source: METRICS_VERIFIED_SOURCE })}
             </p>
             <p className="text-center text-orange-400 text-sm mb-12">
-              Hashrate &amp; difficulty → your mining rewards. Always cross-check on the explorer before buying hardware.
+              {t("snapshot.hint")}
             </p>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {liveMetrics.map((metric) => (
-                <Card key={metric.label} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl hover:border-orange-500/50 transition-all duration-300">
+              {metrics.map((metric) => (
+                <Card key={metric.key} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl hover:border-orange-500/50 transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <metric.icon className="w-8 h-8 text-orange-400" />
-                      <Badge variant="outline" className={`text-xs ${
-                        metric.trend?.startsWith('+') ? 'border-green-500/30 text-green-400' :
-                        metric.trend === 'stable' || metric.trend === 'growing' ? 'border-blue-500/30 text-blue-400' :
-                        'border-orange-500/30 text-orange-400'
-                      }`}>
-                        {metric.trend ?? ''}
-                      </Badge>
+                      {metric.note && (
+                        <Badge variant="outline" className="border-orange-500/30 text-xs text-orange-400">{metric.note}</Badge>
+                      )}
                     </div>
                     <div className="text-2xl font-bold text-white mb-1">
                       {metric.value}
                     </div>
                     <div className="text-neutral-400 text-sm mb-2">
-                      {metric.label}
+                      {t(`metrics.${metric.key}.label`)}
                     </div>
                     <div className="text-xs text-neutral-400">
-                      {metric.comment}
+                      {t(`metrics.${metric.key}.comment`)}
                     </div>
                   </CardContent>
                 </Card>
@@ -341,18 +267,15 @@ export function MinersClient() {
               <Button asChild variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 px-6 py-3 rounded-xl">
                 <a href="https://explorer.ergoplatform.com" target="_blank" rel="noopener noreferrer">
                   <Activity className="w-4 h-4 mr-2" />
-                  View on Explorer
+                  {t("snapshot.explorer")}
                 </a>
               </Button>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Mining Profitability Calculator */}
-        <motion.section 
-          className="py-16 px-4 bg-gradient-to-b from-transparent via-orange-500/5 to-transparent"
-          initial={false}
-        >
+        <section className="py-16 px-4 bg-gradient-to-b from-transparent via-orange-500/5 to-transparent">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold mb-4 text-white">
@@ -454,17 +377,17 @@ export function MinersClient() {
                       <input
                         id="mining-erg-price"
                         type="range"
-                        min="0.50"
-                        max="10.00"
-                        step="0.10"
+                        min="0.05"
+                        max="5.00"
+                        step="0.05"
                         value={ergPrice}
                         onChange={(e) => setErgPrice(Number(e.target.value))}
                         suppressHydrationWarning
                         className="w-full h-2 bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-orange-500"
                       />
                       <div className="flex justify-between text-xs text-neutral-400 mt-1">
-                        <span>$0.50</span>
-                        <span>$10.00</span>
+                        <span>$0.05</span>
+                        <span>$5.00</span>
                       </div>
                     </div>
 
@@ -498,7 +421,7 @@ export function MinersClient() {
                   <div className="space-y-4">
                     <div className="bg-gradient-to-br from-orange-500/20 to-orange-900/20 border border-orange-500/30 rounded-2xl p-6">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-12 h-12 rounded-full bg-orange-500/30 flex items-center justify-center">
+                        <div className="w-12 h-12 shrink-0 rounded-full bg-orange-500/30 flex items-center justify-center">
                           <Coins className="w-6 h-6 text-orange-400" />
                         </div>
                         <div>
@@ -507,7 +430,7 @@ export function MinersClient() {
                         </div>
                       </div>
                       <div className="text-sm text-neutral-300">
-                        ≈ ${dailyRevenue.toFixed(2)} USD/day
+                        {t("calculator.perDay", { amount: dailyRevenue.toFixed(2) })}
                       </div>
                     </div>
 
@@ -523,7 +446,7 @@ export function MinersClient() {
                       <div className="flex justify-between items-center pt-2">
                         <span className="text-white font-semibold text-lg">{t('calculator.dailyProfit')}</span>
                         <span className={`font-bold text-xl ${dailyProfit > 0 ? 'text-green-400' : 'text-red-400'}`}>
-                          ${dailyProfit.toFixed(2)}
+                          {usd(dailyProfit)}
                         </span>
                       </div>
                     </div>
@@ -532,13 +455,13 @@ export function MinersClient() {
                       <div className="bg-black/60 border border-white/10 rounded-xl p-4">
                         <p className="text-sm text-neutral-400 mb-1">{t('calculator.monthly')}</p>
                         <p className={`text-xl font-bold ${monthlyProfit > 0 ? 'text-green-400' : 'text-red-400'}`}>
-                          ${monthlyProfit.toFixed(2)}
+                          {usd(monthlyProfit)}
                         </p>
                       </div>
                       <div className="bg-black/60 border border-white/10 rounded-xl p-4">
                         <p className="text-sm text-neutral-400 mb-1">{t('calculator.yearly')}</p>
                         <p className={`text-xl font-bold ${yearlyProfit > 0 ? 'text-green-400' : 'text-red-400'}`}>
-                          ${yearlyProfit.toFixed(2)}
+                          {usd(yearlyProfit)}
                         </p>
                       </div>
                     </div>
@@ -549,11 +472,11 @@ export function MinersClient() {
                         <p className="text-sm text-neutral-400">{t('calculator.roiTime')}</p>
                       </div>
                       <p className="text-2xl font-bold text-white">
-                        {roiDays > 0 ? `${Math.round(roiDays)} days` : 'Not profitable'}
+                        {roiDays > 0 ? t("calculator.days", { count: Math.round(roiDays) }) : t("calculator.notProfitable")}
                       </p>
                       {roiDays > 0 && (
                         <p className="text-xs text-neutral-400 mt-1">
-                          ≈ {(roiDays / 30).toFixed(1)} months
+                          {t("calculator.months", { count: (roiDays / 30).toFixed(1) })}
                         </p>
                       )}
                     </div>
@@ -570,34 +493,16 @@ export function MinersClient() {
                 <div className="mt-8 pt-8 border-t border-neutral-700">
                   <p className="text-white font-semibold mb-4">{t('calculator.gpuPresets')}</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <button
-                      onClick={() => { setHashrate(130); setPowerConsumption(120); }}
-                      className="bg-black/60 hover:bg-black/80 border border-white/10 hover:border-orange-500/50 rounded-lg p-3 transition-all duration-200"
-                    >
-                      <p className="text-white font-medium text-sm">RTX 3060 Ti</p>
-                      <p className="text-xs text-neutral-400">130 MH/s · 120W</p>
-                    </button>
-                    <button
-                      onClick={() => { setHashrate(180); setPowerConsumption(150); }}
-                      className="bg-black/60 hover:bg-black/80 border border-white/10 hover:border-orange-500/50 rounded-lg p-3 transition-all duration-200"
-                    >
-                      <p className="text-white font-medium text-sm">RTX 3070</p>
-                      <p className="text-xs text-neutral-400">180 MH/s · 150W</p>
-                    </button>
-                    <button
-                      onClick={() => { setHashrate(150); setPowerConsumption(130); }}
-                      className="bg-black/60 hover:bg-black/80 border border-white/10 hover:border-orange-500/50 rounded-lg p-3 transition-all duration-200"
-                    >
-                      <p className="text-white font-medium text-sm">RX 6600 XT</p>
-                      <p className="text-xs text-neutral-400">150 MH/s · 130W</p>
-                    </button>
-                    <button
-                      onClick={() => { setHashrate(220); setPowerConsumption(180); }}
-                      className="bg-black/60 hover:bg-black/80 border border-white/10 hover:border-orange-500/50 rounded-lg p-3 transition-all duration-200"
-                    >
-                      <p className="text-white font-medium text-sm">RX 6800</p>
-                      <p className="text-xs text-neutral-400">220 MH/s · 180W</p>
-                    </button>
+                    {GPU_PRESETS.map(([name, rate, watts]) => (
+                      <button
+                        key={name}
+                        onClick={() => { setHashrate(rate); setPowerConsumption(watts) }}
+                        className="bg-black/60 hover:bg-black/80 border border-white/10 hover:border-orange-500/50 rounded-lg p-3 transition-all duration-200"
+                      >
+                        <p className="text-white font-medium text-sm">{name}</p>
+                        <p className="text-xs text-neutral-400">{rate} MH/s · {watts}W</p>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
@@ -606,12 +511,12 @@ export function MinersClient() {
                   <div className="bg-gradient-to-r from-green-500/10 to-green-900/10 border border-green-500/30 rounded-2xl p-6 text-center">
                     <h3 className="text-xl font-bold text-white mb-2">{t('calculator.readyToStart')}</h3>
                     <p className="text-neutral-300 mb-4">
-                      Follow our step-by-step guide to get your GPU mining ERG in 10 minutes
+                      {t("calculator.guide")}
                     </p>
                     <Button asChild className="bg-green-500 hover:bg-green-600 text-black font-semibold px-6 py-3 rounded-xl border border-green-500/50">
                       <Link href="#mining-guide">
                         <Pickaxe className="w-4 h-4 mr-2" />
-                        Start Mining Now
+                        {t("joinNetwork.startMining.title")}
                       </Link>
                     </Button>
                   </div>
@@ -619,69 +524,33 @@ export function MinersClient() {
               </CardContent>
             </Card>
           </div>
-        </motion.section>
+        </section>
 
         {/* Mining Pools Section */}
-        <motion.section 
-          id="pools"
-          className="py-16 px-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
+        <section id="pools" className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-bold text-center mb-4 text-white">
               {t('pools.title')} <span className="text-orange-400">{t('pools.titleHighlight')}</span> {t('pools.titleSuffix')}
             </h2>
             <p className="text-center text-neutral-400 mb-8">
-              Choose a pool based on fees, features, and your location
+              {t("pools.subtitle")}
             </p>
 
             {/* Filter Buttons */}
             <div className="flex flex-wrap gap-3 justify-center mb-8">
-              <Button
-                variant={selectedPoolFilter === 'all' ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedPoolFilter('all')}
-                className={selectedPoolFilter === 'all' 
-                  ? "bg-orange-500 text-black hover:bg-orange-600" 
-                  : "border-neutral-700 text-neutral-300 hover:bg-neutral-900/60"}
-              >
-                All Pools
-              </Button>
-              <Button
-                variant={selectedPoolFilter === 'beginner' ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedPoolFilter('beginner')}
-                className={selectedPoolFilter === 'beginner' 
-                  ? "bg-green-500 text-black hover:bg-green-600" 
-                  : "border-green-500/30 text-green-400 hover:bg-green-500/10"}
-              >
-                <Sparkles className="w-4 h-4 mr-1" />
-                For Beginners
-              </Button>
-              <Button
-                variant={selectedPoolFilter === 'low-fee' ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedPoolFilter('low-fee')}
-                className={selectedPoolFilter === 'low-fee' 
-                  ? "bg-orange-500 text-black hover:bg-orange-600" 
-                  : "border-orange-500/30 text-orange-400 hover:bg-orange-500/10"}
-              >
-                <Coins className="w-4 h-4 mr-1" />
-                Lowest Fees
-              </Button>
-              <Button
-                variant={selectedPoolFilter === 'decentralized' ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedPoolFilter('decentralized')}
-                className={selectedPoolFilter === 'decentralized' 
-                  ? "bg-purple-500 text-white hover:bg-purple-600" 
-                  : "border-purple-500/30 text-purple-400 hover:bg-purple-500/10"}
-              >
-                <Network className="w-4 h-4 mr-1" />
-                Decentralized
-              </Button>
+              {POOL_FILTERS.map(({ id, label, icon: Icon, active, idle }) => (
+                <Button
+                  key={id}
+                  variant={selectedPoolFilter === id ? "default" : "outline"}
+                  size="sm"
+                  aria-pressed={selectedPoolFilter === id}
+                  onClick={() => setSelectedPoolFilter(id)}
+                  className={selectedPoolFilter === id ? active : idle}
+                >
+                  {Icon && <Icon className="mr-1 h-4 w-4" aria-hidden="true" />}
+                  {t(`pools.${label}`)}
+                </Button>
+              ))}
             </div>
 
             {/* Pool Cards */}
@@ -692,7 +561,7 @@ export function MinersClient() {
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="text-xl font-bold text-white">{pool.name}</h3>
                       <Badge variant="outline" className="border-orange-500/30 text-orange-400">
-                        {pool.fee} fee
+                        {t("pools.fee", { fee: pool.fee })}
                       </Badge>
                     </div>
                     
@@ -706,8 +575,7 @@ export function MinersClient() {
                         <span className="text-white font-medium">{pool.paymentSystem}</span>
                       </div>
                       <p className="text-[11px] text-neutral-400 leading-snug pt-1 border-t border-neutral-800">
-                        Live hashrate / miner count is volatile — verify on the
-                        pool&apos;s own page before mining.
+                        {t("pools.volatile")}
                       </p>
                     </div>
 
@@ -719,13 +587,7 @@ export function MinersClient() {
                       ))}
                     </div>
 
-                    <div className="flex flex-wrap gap-1 mb-4">
-                      {pool.features.slice(0, 3).map((feature) => (
-                        <span key={feature} className="text-xs text-neutral-400">
-                          {feature} •
-                        </span>
-                      ))}
-                    </div>
+                    <p className="mb-4 text-xs text-neutral-400">{pool.features.join(" · ")}</p>
 
                     <a
                       href={pool.url}
@@ -733,7 +595,7 @@ export function MinersClient() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 hover:bg-orange-500/20 transition-colors"
                     >
-                      Visit Pool
+                      {t("pools.visit")}
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   </CardContent>
@@ -747,22 +609,16 @@ export function MinersClient() {
               </div>
             )}
           </div>
-        </motion.section>
+        </section>
 
         {/* Mining Software Section */}
-        <motion.section 
-          id="software"
-          className="py-16 px-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-        >
+        <section id="software" className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-bold text-center mb-4 text-white">
               {t('software.title')} <span className="text-orange-400">{t('software.titleHighlight')}</span>
             </h2>
             <p className="text-center text-neutral-400 mb-8">
-              Choose the right miner for your GPU
+              {t("software.subtitle")}
             </p>
 
             <Card className="bg-black/80 border border-white/10 rounded-3xl overflow-hidden">
@@ -816,34 +672,28 @@ export function MinersClient() {
               </p>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Comparison Section */}
-        <motion.section 
-          id="comparison"
-          className="py-16 px-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
+        <section id="comparison" className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-bold text-center mb-6 text-white">
-              Why Ergo vs BTC / ETH / XMR?
+              {t("comparison.title")}
             </h2>
             <p className="text-xl text-center text-neutral-300 mb-12">
-              Ergo is designed so that GPU miners can meaningfully participate in securing a useful network, not just chase pump-and-dumps.
+              {t("comparison.subtitle")}
             </p>
             
             <Card className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 mb-12 overflow-hidden">
               <CardHeader>
                 <CardTitle className="text-white text-center">
-                  Mining Comparison: Ergo vs BTC/ETH/XMR
+                  {t("comparison.tableTitle")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <div tabIndex={0} className="overflow-x-auto scroll-shadow-x">
                   <table className="w-full text-sm min-w-[900px]">
-                    <caption className="sr-only">Mining platform comparison</caption>
+                    <caption className="sr-only">{t("comparison.tableTitle")}</caption>
                     <thead>
                       <tr className="border-b border-neutral-700">
                         <th className="text-left p-4 font-semibold text-orange-400">{t('comparison.headers.criterion')}</th>
@@ -914,7 +764,7 @@ export function MinersClient() {
                 </div>
                 <div className="p-6 bg-black/20 border-t border-neutral-700">
                   <p className="text-xs text-neutral-400 text-center">
-                    Mining comparison focusing on accessibility, sustainability, and long-term viability for GPU miners. Updated: {new Date().toISOString().slice(0, 10)}.
+                    {t("comparison.footnote")}
                   </p>
                 </div>
               </CardContent>
@@ -926,41 +776,30 @@ export function MinersClient() {
               </Button>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Mining Guide Section */}
-        <motion.section 
-          id="mining-guide"
-          className="py-16 px-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9 }}
-        >
+        <section id="mining-guide" className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-bold text-center mb-6 text-white">
-              Step-by-step: How to Start Mining Ergo
+              {t("miningSteps.title")}
             </h2>
             <p className="text-center text-neutral-300 mb-12 max-w-3xl mx-auto">
-              Clear onboarding process to get you mining ERG with your GPU setup.
+              {t("miningSteps.subtitle")}
             </p>
             
             <div className="grid md:grid-cols-2 gap-8">
               {(t.raw('miningSteps.items') as Array<{ step: string; title: string; description: string; details: string[]; duration: string }>).map((step, index) => {
                 const StepIcon = miningSteps[index]?.icon
                 return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.15 }}
-                  >
+                  <div key={index}>
                     <Card className="h-full bg-black/80 border border-white/10 rounded-3xl p-6 flex flex-col hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                       <div className="flex items-center justify-between mb-4">
                         <div className="w-10 h-10 flex items-center justify-center rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-400 flex-shrink-0">
                           {StepIcon && <StepIcon className="w-5 h-5" aria-hidden="true" />}
                         </div>
                         <Badge variant="outline" className="bg-black/60 border-orange-500/30 text-orange-400 uppercase tracking-wider">
-                          Step {step.step}
+                          {t("miningSteps.step", { number: step.step })}
                         </Badge>
                         <span className="text-xs text-neutral-400">{step.duration}</span>
                       </div>
@@ -977,7 +816,7 @@ export function MinersClient() {
                         </ul>
                       </div>
                     </Card>
-                  </motion.div>
+                  </div>
                 )
               })}
             </div>
@@ -986,23 +825,18 @@ export function MinersClient() {
               <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-6 py-3 rounded-xl border border-orange-500/50">
                 <Link href="/docs/miners/mining-guides">
                   <HardDrive className="w-5 h-5 mr-2" />
-                  Open "Start Mining Ergo" Guide
+                  {t("miningSteps.openGuide")}
                 </Link>
               </Button>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Mining Tools Section */}
-        <motion.section 
-          className="py-16 px-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1 }}
-        >
+        <section className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-bold text-center mb-12 text-white">
-              Mining Calculator & Tools
+              {t("tools.title")}
             </h2>
             
             <div className="grid md:grid-cols-2 gap-8">
@@ -1013,7 +847,7 @@ export function MinersClient() {
                   <Card key={toolItem.name} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl hover:border-orange-500/50 transition-all duration-300">
                     <CardContent className="p-8">
                       <div className="flex items-center gap-4 mb-4">
-                        <div className="w-12 h-12 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                        <div className="w-12 h-12 shrink-0 rounded-lg bg-orange-500/20 flex items-center justify-center">
                           <tool.icon className="w-6 h-6 text-orange-400" />
                         </div>
                         <h3 className="text-xl font-bold text-white">
@@ -1051,7 +885,7 @@ export function MinersClient() {
               })}
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* FAQ Section */}
         <section className="max-w-5xl mx-auto py-16 px-4">
@@ -1060,29 +894,7 @@ export function MinersClient() {
           </h2>
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <Card key={index} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl">
-                <Collapsible open={openFAQ === index} onOpenChange={(open) => setOpenFAQ(open ? index : null)}>
-                  <CollapsibleTrigger asChild>
-                    <button className="w-full">
-                      <CardContent className="p-6 flex items-center justify-between hover:bg-black/70 transition-colors">
-                        <h3 className="text-lg font-semibold text-left text-white">{faq.q}</h3>
-                        <ChevronDown 
-                          className={`w-5 h-5 text-neutral-400 transition-transform ${
-                            openFAQ === index ? "rotate-180" : ""
-                          }`} 
-                        />
-                      </CardContent>
-                    </button>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <CardContent className="px-6 pb-6 pt-0">
-                      <div className="text-neutral-300 leading-relaxed">
-                        {faq.a}
-                      </div>
-                    </CardContent>
-                  </CollapsibleContent>
-                </Collapsible>
-              </Card>
+              <FaqItem key={index} question={faq.q}>{faq.a}</FaqItem>
             ))}
           </div>
         </section>
@@ -1094,7 +906,7 @@ export function MinersClient() {
               {t('joinNetwork.title')} <span className="text-orange-400">{t('joinNetwork.titleHighlight')}</span>
             </h2>
             <p className="text-xl text-center text-neutral-300 mb-12">
-              Ready to start mining? Choose your next step
+              {t("joinNetwork.subtitle")}
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               <Link
@@ -1102,7 +914,7 @@ export function MinersClient() {
                 className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <Pickaxe className="w-6 h-6 text-orange-400" />
                   </div>
                   <div className="flex-1">
@@ -1116,18 +928,18 @@ export function MinersClient() {
                   </div>
                 </div>
                 <p className="text-neutral-300">
-                  Step-by-step setup guide with tools and optimization tips
+                  {t("joinNetwork.startMining.text")}
                 </p>
               </Link>
 
               <a
-                href="https://discord.com/invite/ergo-platform-668903786361651200"
+                href={DISCORD}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <Users className="w-6 h-6 text-orange-400" />
                   </div>
                   <div className="flex-1">
@@ -1141,7 +953,7 @@ export function MinersClient() {
                   </div>
                 </div>
                 <p className="text-neutral-300">
-                  Connect with experienced miners and get real-time help
+                  {t("joinNetwork.joinChat.text")}
                 </p>
               </a>
 
@@ -1150,7 +962,7 @@ export function MinersClient() {
                 className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <TrendingUp className="w-6 h-6 text-orange-400" />
                   </div>
                   <div className="flex-1">
@@ -1164,7 +976,7 @@ export function MinersClient() {
                   </div>
                 </div>
                 <p className="text-neutral-300">
-                  Understand Ergo's sustainable mining economics and storage rent
+                  {t("joinNetwork.learnEconomics.text")}
                 </p>
               </Link>
             </div>
@@ -1176,7 +988,7 @@ export function MinersClient() {
           <div className="max-w-4xl mx-auto">
             <div className="bg-black/60 border border-white/10 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
                   <Coins className="w-6 h-6 text-orange-400" />
                 </div>
                 <div>
@@ -1188,7 +1000,7 @@ export function MinersClient() {
                 href="/hodlers"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-500/10 border border-orange-500/30 rounded-xl text-orange-400 hover:bg-orange-500/20 hover:border-orange-400/50 transition-all font-medium text-sm whitespace-nowrap"
               >
-                For Hodlers
+                {t("joinNetwork.holdLongTerm.cta")}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -1198,16 +1010,16 @@ export function MinersClient() {
         {/* Topic Cluster Related Content */}
         <ClusterRelatedContent 
           currentUrl="/miners"
-          title="Explore Mining"
-          subtitle="Deep dive into Ergo mining technology and resources"
+          title={t("related.title")}
+          subtitle={t("related.text")}
           maxItems={6}
           showPillarLink={false}
         />
 
         {/* Email Capture Form */}
         <FinalCTASimple 
-          title="Stay Updated on Mining"
-          description="Get the latest mining guides, profitability updates, and technical developments delivered to your inbox"
+          title={t("newsletter.title")}
+          description={t("newsletter.text")}
         />
 
       </div>

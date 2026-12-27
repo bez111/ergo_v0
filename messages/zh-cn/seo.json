@@ -1,52 +1,23 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — 面向自主工作的 Public Proof Surface",
-    "defaultDescription": "Ergo 是面向自主工作的 PoW/eUTXO 清算层和 public proof surface：可编程验收、receipt bundles、wallet policy、DeFi 与 audit-gated settlement。",
+    "defaultTitle": "Ergo 区块链：给 AI 智能体付款与开放的货币",
+    "defaultDescription": "只为通过验收的成果付款给 AI 智能体，并了解 Ergo 区块链：合约、钱包、挖矿和指南。",
     "keywords": "自主工作清算, public proof surface, 可验证 receipt, wallet policy, agent economy, agentic blockchain, blockchain for AI agents, ergo blockchain, 加密货币, DeFi, 智能合约, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
-        "title": "Ergo — 自主工作在这里被支付、证明并清算",
-        "description": "面向自主工作的 PoW/eUTXO 清算层和 public proof surface：报价、可编程验收、receipt bundles、wallet policy 与 audit-gated settlement。",
-        "keywords": "agentic blockchain, 智能代理区块链, blockchain for AI agents, AI代理区块链, autonomous AI payments blockchain, 自主AI支付, AI agent payments, AI代理支付, ergo blockchain, Ergo区块链, decentralized finance, 去中心化金融, MEV resistant blockchain, 抗MEV区块链, eUTXO model, eUTXO模型, censorship resistant money, 抗审查货币, ASIC resistant mining, 抗ASIC挖矿, fair launch cryptocurrency, 公平发行加密货币, programmable money, 可编程货币, financial sovereignty, 金融主权, cypherpunk blockchain, 密码朋克区块链, DeFi, privacy, 隐私, sound money, 健全货币, ergo agent economy, Ergo代理经济",
+        "title": "给 AI 智能体付款，等成果通过验收 | Ergo 区块链",
+        "description": "钱放在 Ergo 区块链上的合约里。三位审核人中有两位认可成果，智能体就会收到付款。如果过了期限，你把钱取回。",
+        "keywords": "给 AI 智能体付款, AI 智能体支付, 智能体托管付款, 验收后付款, 多人审核合约, x402, ERC-8183, Ergo 区块链, ErgoScript",
         "og": {
-          "title": "Ergo — 面向自主工作的 Public Proof Surface",
-          "description": "PoW + eUTXO + ErgoScript 支持可编程信用、可验证 receipt、wallet policy 和 audit-gated agent settlement。",
+          "title": "给 AI 智能体付款，等成果通过验收",
+          "description": "Ergo 区块链上的合约保管这笔钱，直到三位审核人中有两位认可成果。",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — 面向自主工作的 Public Proof Surface"
+          "imageAlt": "给 AI 智能体付款，等成果通过验收。Ergo 区块链。"
         },
         "twitter": {
-          "title": "Ergo — 面向自主工作的 Public Proof Surface",
-          "description": "PoW + eUTXO 用于自主工作 settlement：可编程信用、receipt bundles、wallet policy 和 audit-gated mainnet claims。"
-        },
-        "heroImageAlt": "Ergo Platform — 面向自主工作的 Public Proof Surface"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "什么是 Ergo？",
-            "answer": "Ergo 是一个安全的开源工作量证明（PoW）区块链，专为可编程、抗审查货币而设计。它采用 eUTXO 模型，将比特币的安全性与智能合约能力相结合，提供可选隐私功能和可预测的低手续费（约 $0.01）。"
-          },
-          {
-            "question": "如何购买 ERG？",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet, then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Ergo 是好的投资选择吗？",
-            "answer": "Ergo 总供应量固定为 9770 万 ERG，无预挖，公平发行。它是一条拥有独特技术（eUTXO、Sigma Protocols）的工作量证明区块链。与所有加密货币一样，请自行研究，仅投入您能承受损失的资金。"
-          },
-          {
-            "question": "为什么 Ergo 适合自主工作 settlement？",
-            "answer": "Ergo 的 eUTXO 模型提供确定性成本，ErgoScript 可以编码验收规则，Babel Fees 降低预先准备原生代币的需求，而 receipt workflows 将支付、验证和 settlement 连接起来。当前 agent-economy stack 在 audit gates 打开前保持 testnet-first。"
-          },
-          {
-            "question": "如何开始使用 Ergo？",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "哪些钱包支持 Ergo？",
-            "answer": "常用的 Ergo 钱包包括：Nautilus（浏览器扩展）、SAFEW（功能完整的网页钱包）、Ergo 移动钱包（iOS/Android）、Terminus（移动端）和 Satergo（桌面端）。通过 Ledger 集成还支持硬件钱包。"
-          }
-        ]
+          "title": "给 AI 智能体付款，等成果通过验收",
+          "description": "Ergo 区块链上的合约保管这笔钱，直到三位审核人中有两位认可成果。"
+        }
       }
     }
   },
@@ -66,15 +37,23 @@
     "faq": "常见问题",
     "playbooks": "操作手册",
     "patterns": "开发模式",
-    "github": "GitHub",
     "grants": "资助",
     "blog": "博客",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "版权所有。",
-    "copyright": "© {{year}} ERGO PLATFORM. 版权所有。",
     "openSource": "ERGO 是一个开源项目。",
-    "contributeOnGithub": "在 GITHUB 上参与贡献"
+    "contributeOnGithub": "在 GITHUB 上参与贡献",
+    "tagline": "本站讲的是如何在 Ergo 区块链上给 AI 智能体付款。钱包、交易所和新闻请看 Ergo 的主站 <main>ergoplatform.org</main>。",
+    "socials": "社交网络上的 Ergo",
+    "label": "网站页脚",
+    "build": "开发",
+    "agents": "智能体",
+    "demos": "演示",
+    "legal": "法律信息",
+    "terms": "条款",
+    "risk": "风险",
+    "security": "安全",
+    "officialDomains": "官方域名",
+    "agentsTitle": "给智能体付款",
+    "aboutErgo": "关于 Ergo",
+    "thisSite": "本站"
   }
 }

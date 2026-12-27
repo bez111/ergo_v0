@@ -1,27 +1,13 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
+import { useState,useMemo } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import {
-  Search,
-  Filter,
-  GraduationCap,
-  ArrowRight,
-  BookOpen,
-  Cpu,
-  Code,
-  Eye,
-  Zap,
-  Coins,
-  Pickaxe,
-} from "lucide-react";
-import { glossaryTerms, glossaryCategories, GlossaryTerm } from "@/data/glossary";
+import { Search,Filter,GraduationCap,ArrowRight,BookOpen,Cpu,Code,Eye,Zap,Coins,Pickaxe } from "lucide-react";
+import { glossaryTerms,glossaryCategories,GlossaryTerm } from "@/data/glossary";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
 import { FinalCTASimple } from "@/components/home/final-cta-simple";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { PageTransition } from "@/components/animations/page-transition";
 import { BackToTop } from "@/components/ui/back-to-top";
 
 const categoryIconMap: Record<string, React.ElementType> = {
@@ -40,35 +26,10 @@ const difficultyColors = {
   advanced: { bg: "bg-red-500/10", text: "text-red-400", border: "border-red-500/20" },
 };
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      staggerChildren: 0.05,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4 },
-  },
-};
-
 type CategoryFilter = GlossaryTerm['category'] | 'all';
 type DifficultyFilter = GlossaryTerm['difficulty'] | 'all';
 
-interface GlossaryHubClientProps {
-  locale: string;
-}
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
+export function GlossaryHubClient() {
   const t = useTranslations('glossary');
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
@@ -113,7 +74,7 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
   return (
     <BackgroundWrapper>
       <div className="container mx-auto px-4 py-16">
-        <PageTransition>
+        <div>
           <div className="max-w-5xl mx-auto">
             {/* Breadcrumbs */}
             <Breadcrumbs
@@ -125,18 +86,10 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
             />
             
             {/* Compact Search Header */}
-            <motion.section
-              className="mb-10"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
+            <section className="mb-10">
               <div className="bg-black/60 border border-white/10 rounded-2xl px-6 py-5 md:px-8 md:py-6 shadow-lg shadow-black/40 backdrop-blur-md">
                 {/* Title + stats */}
-                <motion.div
-                  variants={itemVariants}
-                  className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3"
-                >
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
                   <h1 className="text-3xl md:text-4xl font-bold text-white">
                     {t('title')} <span className="text-orange-400">{t('titleHighlight')}</span>
                   </h1>
@@ -150,23 +103,15 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                       {totalCategories} {t('stats.categories')}
                     </span>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Subtitle */}
-                <motion.p
-                  variants={itemVariants}
-                  className="text-sm md:text-base text-neutral-300 mb-4"
-                >
+                <p className="text-sm md:text-base text-neutral-300 mb-4">
                   {t('subtitle')}
-                </motion.p>
+                </p>
 
                 {/* Search + category filter */}
-                <motion.div
-                  variants={itemVariants}
-                  className="flex flex-col md:flex-row gap-3 mb-3"
-                  role="group"
-                  aria-label="Search and filter"
-                >
+                <div role="group" aria-label="Search and filter" className="flex flex-col md:flex-row gap-3 mb-3">
                   <div className="relative flex-1">
                     <Search
                       className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400"
@@ -202,13 +147,10 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                       ))}
                     </select>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Difficulty – compact pill with 44px touch target on mobile */}
-                <motion.div
-                  variants={itemVariants}
-                  className="flex items-center gap-2 text-xs text-neutral-400 mb-3"
-                >
+                <div className="flex items-center gap-2 text-xs text-neutral-400 mb-3">
                   <span className="hidden md:inline">{t('filters.level')}</span>
                   <GraduationCap className="w-3 h-3" aria-hidden="true" />
                   <select
@@ -223,13 +165,10 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                     <option value="intermediate">{t('filters.intermediate')}</option>
                     <option value="advanced">{t('filters.advanced')}</option>
                   </select>
-                </motion.div>
+                </div>
 
                 {/* Popular chips - min 44px touch target on mobile */}
-                <motion.div
-                  variants={itemVariants}
-                  className="text-xs md:text-sm text-neutral-400 flex flex-wrap gap-2 items-center"
-                >
+                <div className="text-xs md:text-sm text-neutral-400 flex flex-wrap gap-2 items-center">
                   <span className="font-medium text-neutral-300">{t('popular')}</span>
                   <Link
                     href="/learn/glossary/eutxo"
@@ -255,18 +194,13 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                   >
                     Babel Fees
                   </Link>
-                </motion.div>
+                </div>
               </div>
-            </motion.section>
+            </section>
 
             {/* Alphabetical Navigation - 44px touch targets */}
             {sortedLetters.length > 0 && (
-              <motion.div
-                variants={itemVariants}
-                initial="hidden"
-                animate="visible"
-                className="flex flex-wrap justify-center gap-1.5 md:gap-2 mb-12"
-              >
+              <div className="flex flex-wrap justify-center gap-1.5 md:gap-2 mb-12">
                 {sortedLetters.map((letter) => (
                   <a
                     key={letter}
@@ -277,7 +211,7 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                     {letter}
                   </a>
                 ))}
-              </motion.div>
+              </div>
             )}
 
             {/* Terms List */}
@@ -311,7 +245,7 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                                 {/* Header */}
                                 <div className="flex items-start justify-between mb-3">
                                   <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                    <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                                       <CategoryIcon className="w-5 h-5 text-orange-400" />
                                     </div>
                                     <div>
@@ -343,12 +277,7 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                 ))}
               </section>
             ) : (
-              <motion.div
-                variants={itemVariants}
-                initial="hidden"
-                animate="visible"
-                className="text-center py-16"
-              >
+              <div className="text-center py-16">
                 <p className="text-neutral-400 text-lg">
                   {t('noResults.message')}
                 </p>
@@ -362,21 +291,12 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                 >
                   {t('noResults.clearFilters')}
                 </button>
-              </motion.div>
+              </div>
             )}
 
             {/* CTA Section */}
-            <motion.section
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="mt-16"
-            >
-              <motion.div
-                variants={itemVariants}
-                className="bg-black border border-white/10 rounded-2xl p-8 text-center"
-              >
+            <section data-reveal className="mt-16">
+              <div className="bg-black border border-white/10 rounded-2xl p-8 text-center">
                 <h2 className="text-2xl font-bold text-white mb-4">
                   {t('cta.title')}
                 </h2>
@@ -398,8 +318,8 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
                     {t('cta.learningHub')}
                   </Link>
                 </div>
-              </motion.div>
-            </motion.section>
+              </div>
+            </section>
 
             {/* Email Capture */}
             <FinalCTASimple
@@ -407,7 +327,7 @@ export function GlossaryHubClient({ locale }: GlossaryHubClientProps) {
               description={t('emailCapture.description')}
             />
           </div>
-        </PageTransition>
+        </div>
       </div>
       
       {/* Back to Top button for long glossary */}

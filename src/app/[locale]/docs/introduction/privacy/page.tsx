@@ -1,23 +1,9 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Lock, KeyRound, Code2, Shield, Globe, Zap, Layers, BookOpen, CheckCircle, Quote, FileText } from 'lucide-react';
+import { Link } from "@/i18n/navigation";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import {
-  Lock,
-  KeyRound,
-  Code2,
-  Shield,
-  Globe,
-  Zap,
-  Layers,
-  BookOpen,
-  CheckCircle,
-  Quote,
-  Database,
-  FileText,
-  Video,
-  ExternalLink,
-} from 'lucide-react';
-import Link from 'next/link';
+export const metadata = docsMetadata("/docs/introduction/privacy")
 
 export default function PrivacyPage() {
   return (
@@ -41,7 +27,7 @@ export default function PrivacyPage() {
             <Shield className="w-5 h-5 mr-2" /> Explore Privacy Features
           </Link>
           <Link
-            href="https://ergoplatform.org/en/blog/2021-11-10-learning-ergo-101-eutxo-explained-for-human-beings/"
+            href="https://dav009.medium.com/learning-ergo-101-blockchain-paradigm-eutxo-c90b0274cf5e"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"
@@ -64,9 +50,9 @@ export default function PrivacyPage() {
       {/* Core Benefits Grid */}
       <div className="grid md:grid-cols-2 gap-6 mb-12">
         <div className="bg-neutral-900/50 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Lock className="w-5 h-5 text-orange-400" /> Zero-Knowledge Proofs
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             Prove knowledge of a secret without revealing it. ZKPs are the foundation of digital signatures and privacy-preserving protocols in Ergo.
           </p>
@@ -86,9 +72,9 @@ export default function PrivacyPage() {
           </ul>
         </div>
         <div className="bg-neutral-900/50 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <KeyRound className="w-5 h-5 text-cyan-400" /> Sigma Protocols
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             Efficient, composable zero-knowledge proofs (Σ-protocols) enable advanced cryptographic applications and flexible smart contracts in Ergo.
           </p>
@@ -108,9 +94,9 @@ export default function PrivacyPage() {
           </ul>
         </div>
         <div className="bg-neutral-900/50 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Code2 className="w-5 h-5 text-green-400" /> Flexible Privacy Logic
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             ErgoScript enables expressive privacy logic: ring signatures, multi-signatures, atomic swaps, and more — all natively supported.
           </p>
@@ -130,9 +116,9 @@ export default function PrivacyPage() {
           </ul>
         </div>
         <div className="bg-neutral-900/50 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Shield className="w-5 h-5 text-blue-400" /> Optional Privacy
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-4">
             Privacy is not forced — users and dApps can choose the level of privacy they need. Transparent ledgers and private transactions coexist in Ergo.
           </p>

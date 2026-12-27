@@ -25,7 +25,7 @@ export async function GET() {
       <width>512</width>
       <height>512</height>
     </image>
-    <copyright>Copyright ${new Date().getFullYear()} Ergo Platform</copyright>
+    <copyright>Copyright ${new Date().getFullYear()} ergoblockchain.org</copyright>
     <managingEditor>contact@ergoplatform.org (Ergo Team)</managingEditor>
     <webMaster>contact@ergoplatform.org (Ergo Team)</webMaster>
     <ttl>60</ttl>

@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, GitBranch } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-chains")
 
 export default function TransactionChainsPage() {
   return (
@@ -108,7 +108,7 @@ export default function TransactionChainsPage() {
             <p>
               To ensure the protocol progresses correctly, the script guarding state S<sub>n-1</sub> must enforce conditions on the transaction (Tx<sub>n</sub>) that spends it. Specifically, it must require that Tx<sub>n</sub> creates an output box representing state S<sub>n</sub> with the correct script and data. This is often done by checking the <code className="bg-neutral-700 px-2 py-0.5 rounded">propositionBytes</code> and relevant registers of the output box. An example is shown in the following pseudocode within the script for state S<sub>n-1</sub>:
             </p>
-            <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+            <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
               <code className="text-gray-200">
 {`// Ensure the output box has the same ErgoScript code as the state box and the same R4 data
 // This is used to propagate data from the state box to the output box

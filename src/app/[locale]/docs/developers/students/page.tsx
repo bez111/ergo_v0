@@ -1,8 +1,9 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { GraduationCap, BookOpen, Cpu, Database, Code, Network, Server, Terminal, Cloud, Lock, Shield, Users, MessageCircle, GitBranch, ExternalLink, Zap, Layers, Globe, Wrench, Key, ChevronRight } from "lucide-react";
+import { GraduationCap, BookOpen, Cpu, Database, Code, Network, Terminal, Shield, Users, Key, ChevronRight } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/students")
 
 export default function Students() {
   return (
@@ -22,7 +23,7 @@ export default function Students() {
         <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-blue-500/5 opacity-50"></div>
         <div className="relative z-10">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl mb-4 shadow-lg shadow-cyan-500/20">
+            <div className="inline-flex items-center justify-center w-16 h-16 shrink-0 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl mb-4 shadow-lg shadow-cyan-500/20">
               <Cpu className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent mb-2">
@@ -36,7 +37,7 @@ export default function Students() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="group bg-gradient-to-br from-orange-500/10 to-orange-600/5 backdrop-blur-sm border border-orange-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-orange-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Database className="w-5 h-5 text-orange-400" />
                 </div>
                 <h3 className="font-bold text-lg text-orange-300">Databases</h3>
@@ -48,7 +49,7 @@ export default function Students() {
 
             <div className="group bg-gradient-to-br from-cyan-500/10 to-cyan-600/5 backdrop-blur-sm border border-cyan-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Code className="w-5 h-5 text-cyan-400" />
                 </div>
                 <h3 className="font-bold text-lg text-cyan-300">Programming Languages</h3>
@@ -60,7 +61,7 @@ export default function Students() {
 
             <div className="group bg-gradient-to-br from-green-500/10 to-green-600/5 backdrop-blur-sm border border-green-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Network className="w-5 h-5 text-green-400" />
                 </div>
                 <h3 className="font-bold text-lg text-green-300">Networks</h3>
@@ -72,7 +73,7 @@ export default function Students() {
 
             <div className="group bg-gradient-to-br from-yellow-500/10 to-yellow-600/5 backdrop-blur-sm border border-yellow-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-yellow-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-yellow-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Terminal className="w-5 h-5 text-yellow-400" />
                 </div>
                 <h3 className="font-bold text-lg text-yellow-300">Systems Programming</h3>
@@ -84,7 +85,7 @@ export default function Students() {
 
             <div className="group bg-gradient-to-br from-purple-500/10 to-purple-600/5 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Shield className="w-5 h-5 text-purple-400" />
                 </div>
                 <h3 className="font-bold text-lg text-purple-300">Cryptography</h3>
@@ -96,7 +97,7 @@ export default function Students() {
 
             <div className="group bg-gradient-to-br from-pink-500/10 to-pink-600/5 backdrop-blur-sm border border-pink-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-pink-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Key className="w-5 h-5 text-pink-400" />
                 </div>
                 <h3 className="font-bold text-lg text-pink-300">Compiler Design</h3>
@@ -108,16 +109,14 @@ export default function Students() {
           </div>
 
           <div className="mt-8 text-center">
-            <Link href="https://discord.com/invite/ergo-platform-668903786361651200" className="group">
-              <button className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 border border-cyan-400/40 hover:border-cyan-400/60 rounded-xl text-cyan-300 hover:text-cyan-200 transition-all duration-300 group-hover:scale-105 shadow-lg hover:shadow-cyan-500/20">
+            <Link href="https://discord.com/invite/ergo-platform-668903786361651200" className="not-prose group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 border border-cyan-400/40 hover:border-cyan-400/60 rounded-xl text-cyan-300 hover:text-cyan-200 transition-all duration-300 group-hover:scale-105 shadow-lg hover:shadow-cyan-500/20 no-underline">
                 <Users className="w-5 h-5" />
                 <div className="text-left">
                   <div className="font-semibold">Ready to start building?</div>
                   <div className="text-xs opacity-80">Join the Ergo developer community</div>
                 </div>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Link>
+              </Link>
           </div>
         </div>
       </div>

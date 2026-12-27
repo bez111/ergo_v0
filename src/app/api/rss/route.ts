@@ -19,19 +19,19 @@ export async function GET() {
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Ergo Platform Blog</title>
-    <description>Latest news, updates, and insights from Ergo Platform - the next-generation smart contract platform.</description>
+    <title>Ergo Blockchain blog</title>
+    <description>Articles about payments for AI agents and about the Ergo blockchain.</description>
     <link>${baseUrl}/blog</link>
     <language>en-US</language>
     <lastBuildDate>${currentDate}</lastBuildDate>
     <atom:link href="${baseUrl}/api/rss" rel="self" type="application/rss+xml"/>
-    <copyright>Copyright © ${new Date().getFullYear()} Ergo Platform</copyright>
-    <generator>Ergo Platform RSS Generator</generator>
+    <copyright>Copyright © ${new Date().getFullYear()} ergoblockchain.org</copyright>
+    <generator>ergoblockchain.org</generator>
     <webMaster>contact@ergoblockchain.org (Ergo Team)</webMaster>
     <managingEditor>editor@ergoblockchain.org (Ergo Editorial Team)</managingEditor>
     <image>
       <url>${baseUrl}/logo.png</url>
-      <title>Ergo Platform Blog</title>
+      <title>Ergo Blockchain blog</title>
       <link>${baseUrl}/blog</link>
     </image>
     ${sortedPosts.map(post => `

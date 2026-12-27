@@ -1,8 +1,12 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ExternalLink } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/introduction/utxo-vs-account", {
+  description: "What Ergo's Extended UTXO model gains over the account model: privacy, parallel processing, predictable transaction costs and multi-stage smart contracts.",
+})
 
 export default function EutxoPage() {
   return (
@@ -44,7 +48,7 @@ export default function EutxoPage() {
           Furthermore, Ergo's Multi-Stage UTXO model, as detailed in this peer-reviewed paper, enables the implementation of Turing-complete smart contracts. (Note: ErgoScript itself is not Turing-complete by design for security, but the model allows for Turing-complete computations via multi-stage protocols).
         </p>
         <p className="text-gray-300">
-          You can see a comparison between Ergo's eUTXO model and the Account-Based model <Link href="/docs/introduction/utxo-vs-account" className="text-orange-400 hover:text-orange-300 underline">here</Link>.
+          The full reference for Ergo's side of this comparison is the <Link href="/docs/introduction/eutxo" className="text-orange-400 hover:text-orange-300">eUTXO model</Link> page.
         </p>
       </div>
 
@@ -55,8 +59,8 @@ export default function EutxoPage() {
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
             <h3 className="text-xl font-semibold mb-2">Articles</h3>
             <ul className="list-disc pl-6 space-y-2 text-gray-300">
-              <li><a href="https://ergoplatform.org/en/blog/2021-11-10-learning-ergo-101-eutxo-explained-for-human-beings/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">Learning Ergo 101 : eUTXO explained for human beings <ExternalLink className="w-4 h-4" /></a></li>
-              <li><a href="https://ergoplatform.org/en/blog/2022-01-10-off-chain-logic-and-eutxo/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">Off-chain logic & eUTXO <ExternalLink className="w-4 h-4" /></a></li>
+              <li><a href="https://dav009.medium.com/learning-ergo-101-blockchain-paradigm-eutxo-c90b0274cf5e" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">Learning Ergo 101 : eUTXO explained for human beings <ExternalLink className="w-4 h-4" /></a></li>
+              <li><a href="https://ergoplatform.org/en/blog/2021-10-04-off-chain-logic-and-eutxo/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">Off-chain logic & eUTXO <ExternalLink className="w-4 h-4" /></a></li>
               <li><a href="https://iohk.io/en/blog/posts/2021/08/12/the-utxo-alliance-announcement/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300">The UTXO Alliance Announcement <ExternalLink className="w-4 h-4" /></a></li>
             </ul>
           </div>

@@ -1,7 +1,9 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/manual")
 
 export default function ManualSetupPage() {
   return (
@@ -85,7 +87,7 @@ export default function ManualSetupPage() {
             <li>Start with a basic configuration (adjust <code className="bg-neutral-800 px-2 py-1 rounded">apiKeyHash</code> later if needed):</li>
           </ul>
           
-          <pre className="bg-neutral-800 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto mt-3">
+          <pre tabIndex={0} className="bg-neutral-800 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto mt-3">
 {`ergo {
     node {
         mining = false // Disable mining unless intended
@@ -115,7 +117,7 @@ scorex {
             <li>Run the node using the <code className="bg-neutral-800 px-2 py-1 rounded">java -jar</code> command, specifying the JAR file, network (<code className="bg-neutral-800 px-2 py-1 rounded">--mainnet</code> or <code className="bg-neutral-800 px-2 py-1 rounded">--testnet</code>), and configuration file (<code className="bg-neutral-800 px-2 py-1 rounded">-c</code>). Allocate sufficient memory using <code className="bg-neutral-800 px-2 py-1 rounded">-Xmx</code>.</li>
           </ul>
           
-          <pre className="bg-neutral-800 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto mt-3">
+          <pre tabIndex={0} className="bg-neutral-800 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto mt-3">
 {`# Example for mainnet with 4GB RAM allocated
 java -jar -Xmx4G ergo-<version>.jar --mainnet -c ergo.conf`}
           </pre>

@@ -1,18 +1,31 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
+import { Disclosure } from "@/components/ui/disclosure";
+import {
+Users,
+Book,
+Coins,
+Vote,
+Calendar,
+Star,
+Briefcase,
+Shield,
+UserCheck,
+UserCog,
+UserPlus,
+User,
+TrendingUp,
+Globe,
+CheckCircle,
+Zap,
+Layers,
+Brain,
+FileText,
+} from "lucide-react";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 
-import React, { useState } from "react";
-import { Users, Book, Coins, Vote, Calendar, Star, Briefcase, Shield, UserCheck, UserCog, UserPlus, User, ArrowRight, TrendingUp, Globe, CheckCircle, Zap, Layers, Brain, FileText } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-
-const TABS = [
-  { key: "overview", label: "Overview" },
-  { key: "scope", label: "Scope" },
-  { key: "treasury", label: "Treasury" },
-  { key: "votes", label: "Votes" },
-  { key: "future", label: "Future" },
-];
+export const metadata = docsMetadata("/docs/introduction/ergo-foundation")
 
 function OverviewContent() {
   return (
@@ -78,7 +91,7 @@ function OverviewContent() {
         </p>
         <div className="grid md:grid-cols-2 gap-6">
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="text-lg font-bold mb-2 flex items-center gap-2"><Vote className="w-5 h-5 text-orange-400" /> Members</h4>
+            <h3 className="text-lg font-bold mb-2 flex items-center gap-2"><Vote className="w-5 h-5 text-orange-400" /> Members</h3>
             <ul className="text-gray-400 list-disc list-inside space-y-1">
               <li>Vote on treasury allocation and proposals</li>
               <li>Guide protocol and wallet development</li>
@@ -87,7 +100,7 @@ function OverviewContent() {
         </ul>
       </div>
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="text-lg font-bold mb-2 flex items-center gap-2"><UserCheck className="w-5 h-5 text-orange-400" /> Officers & Advisors</h4>
+            <h3 className="text-lg font-bold mb-2 flex items-center gap-2"><UserCheck className="w-5 h-5 text-orange-400" /> Officers & Advisors</h3>
             <ul className="text-gray-400 list-disc list-inside space-y-1">
               <li>Officers support daily operations: accounting, reporting, events</li>
               <li>Advisors contribute strategic guidance and represent EF externally</li>
@@ -109,7 +122,7 @@ function OverviewContent() {
             <span className="inline-flex items-center bg-neutral-800 px-3 py-1 rounded-full text-sm text-orange-300"><Star className="w-4 h-4 mr-1 text-orange-400" /> Hackathons & Summits</span>
             <span className="inline-flex items-center bg-neutral-800 px-3 py-1 rounded-full text-sm text-orange-300"><Globe className="w-4 h-4 mr-1 text-orange-400" /> Exchange listings</span>
           </div>
-          <p className="text-sm text-gray-500">See detailed breakdown in the <a href="#spendings" className="text-orange-400 hover:underline">Spendings</a> section.</p>
+          <p className="text-sm text-gray-400">See detailed breakdown in the <a href="#spendings" className="text-orange-400 hover:underline">Spendings</a> section.</p>
         </div>
       </section>
       {/* Members */}
@@ -118,22 +131,22 @@ function OverviewContent() {
         <div className="grid md:grid-cols-2 gap-6">
           {/* Justin Simpson */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Justin Simpson</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Justin Simpson</h3>
             <p className="text-gray-300">13+ years in Investment Banking, in crypto since 2013. Focus: investor relations, Chinese strategy, banking, accounting. <br /><span className="text-gray-400 text-sm">No official EF duties except voting. Currently unpaid.</span></p>
           </div>
           {/* Mark Glasgow */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Mark Glasgow</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Mark Glasgow</h3>
             <p className="text-gray-300">Community management, dev education, Technical Director for Disabled Students UK CIC.<br /><span className="text-gray-400 text-sm">EF duties: Community advocacy, documentation. Salaried for editorial/start/community work.</span></p>
           </div>
           {/* Alexander Slesarenko */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Alexander Slesarenko (morphic)</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Alexander Slesarenko (morphic)</h3>
             <p className="text-gray-300">25+ years in software, applied mathematics, JVM/Sigma developer.<br /><span className="text-gray-400 text-sm">EF: Voting only. Salaried for dev (Sigma), unpaid for EF duties.</span></p>
           </div>
           {/* Alison Robson */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Alison Robson (anon_br)</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Alison Robson (anon_br)</h3>
             <p className="text-gray-300">Director of Engineering, Developer Relations, integration & tooling.<br /><span className="text-gray-400 text-sm">Works with community developers (Fleet, Nautilus, Ledger).</span></p>
           </div>
         </div>
@@ -144,12 +157,12 @@ function OverviewContent() {
         <div className="grid md:grid-cols-2 gap-6">
           {/* Mohammad Hasan Samadani */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserPlus className="w-5 h-5" /> Mohammad Hasan Samadani (mhs_sam)</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserPlus className="w-5 h-5" /> Mohammad Hasan Samadani (mhs_sam)</h3>
             <p className="text-gray-300">PhD in CS, security and mining infra pioneer. Incubated multiple Ergo projects.<br /><span className="text-gray-400 text-sm">Voting EF member, incubates innovation (Ergo Raffle, Rosen Bridge).</span></p>
           </div>
           {/* Joseph Armeanio */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserPlus className="w-5 h-5" /> Joseph Armeanio</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserPlus className="w-5 h-5" /> Joseph Armeanio</h3>
             <p className="text-gray-300">Crypto investor since 2013, business developer, public sector advocate.<br /><span className="text-gray-400 text-sm">Focus: business dev, partnerships, research, educational initiatives. Co-founded Rosen.</span></p>
           </div>
         </div>
@@ -160,21 +173,21 @@ function OverviewContent() {
         <div className="grid md:grid-cols-2 gap-6">
           {/* Officers */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserCheck className="w-5 h-5" /> Anastasiia Sidorova</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserCheck className="w-5 h-5" /> Anastasiia Sidorova</h3>
             <p className="text-gray-300">Treasurer: analytics, accounting, payroll, compliance.</p>
           </div>
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserCheck className="w-5 h-5" /> Angie Har</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserCheck className="w-5 h-5" /> Angie Har</h3>
             <p className="text-gray-300">Editorial team lead, events, crypto marketing expert since 2017.</p>
           </div>
           {/* Advisors */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserCog className="w-5 h-5" /> Daniel Friedman</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><UserCog className="w-5 h-5" /> Daniel Friedman</h3>
             <p className="text-gray-300">Strategic Advisor: business dev, community, IOHK ambassador.</p>
         </div>
           {/* Editorial / Marketing */}
           <div className="bg-neutral-900/50 rounded-xl p-5">
-            <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><Star className="w-5 h-5" /> Editorial & Marketing</h4>
+            <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><Star className="w-5 h-5" /> Editorial & Marketing</h3>
             <ul className="text-gray-300 text-sm space-y-1">
               <li>Andy Lowe — Video Editor</li>
               <li>Sean Rice — Editor</li>
@@ -196,7 +209,7 @@ function OverviewContent() {
       <section id="devdao">
         <div className="bg-neutral-900/50 rounded-xl p-5">
           <h2 className="text-3xl font-bold mb-3 flex items-center gap-2"><Brain className="w-7 h-7 text-orange-400" /> DevDAO</h2>
-          <h4 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Alexander Chepurnoy (kushti)</h4>
+          <h3 className="font-bold text-orange-400 text-lg flex items-center gap-2"><User className="w-5 h-5" /> Alexander Chepurnoy (kushti)</h3>
           <p className="text-gray-300">Blockchain since 2011: smartcontract.com (Chainlink), NXT, IOHK. Author of 20+ academic papers, 15+ years in dev. <br />Stepped back from EF in Jan 2024 to launch DevDAO and focus on dev. Still facilitates EF-dev communications.</p>
       </div>
       </section>
@@ -399,7 +412,7 @@ function TreasuryContent() {
       {/* Current Holdings */}
       <div className="bg-gradient-to-r from-orange-400/10 to-cyan-400/10 rounded-xl p-6">
         <h2 className="text-2xl font-bold mb-2 flex items-center gap-2"><Coins className="w-7 h-7 text-orange-400" /> Current Holdings (March 2025)</h2>
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className="min-w-full text-sm text-gray-300 rounded-xl overflow-hidden">
             <thead>
               <tr className="bg-orange-400/10">
@@ -508,7 +521,7 @@ function TreasuryContent() {
       <div className="bg-neutral-900/60 rounded-xl p-6">
         <h2 className="text-2xl font-bold mb-2 flex items-center gap-2"><Coins className="w-7 h-7 text-cyan-400" /> Historic Spending</h2>
         <p className="text-gray-300 mb-2">The Ergo Foundation has spent the majority of the Treasury for the benefit of the protocol and community. Funds were even spent when the ERG price was low, as it was necessary to bootstrap the thriving community Ergo now boasts.</p>
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className="min-w-full text-sm text-gray-300 rounded-xl overflow-hidden">
             <thead>
               <tr className="bg-cyan-400/10">
@@ -794,16 +807,6 @@ function VotesContent() {
     }
   ];
 
-  const [openYears, setOpenYears] = useState([years[0].year]);
-
-  const toggleYear = (year: string) => {
-    setOpenYears((prev) =>
-      prev.includes(year)
-        ? prev.filter((y) => y !== year)
-        : [...prev, year]
-    );
-  };
-
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-10">
       {/* Hero Section */}
@@ -822,43 +825,41 @@ function VotesContent() {
       </div>
       {/* Accordion by year */}
       <div className="space-y-4">
-        {years.map(({ year, color, rows }) => (
-          <div key={year} className={`rounded-2xl shadow-md border-0 ${color === 'orange' ? 'bg-gradient-to-r from-orange-400/10 to-orange-400/5' : 'bg-gradient-to-r from-cyan-400/10 to-cyan-400/5'}`}>
-            <button
-              className="w-full flex justify-between items-center px-6 py-4 text-xl font-bold focus:outline-none text-gray-100"
-              onClick={() => toggleYear(year)}
-            >
-              <span className="flex items-center gap-2">
+        {years.map(({ year, color, rows }, i) => (
+          <Disclosure
+            key={year}
+            open={i === 0}
+            className={`rounded-2xl border-0 shadow-md ${color === 'orange' ? 'bg-gradient-to-r from-orange-400/10 to-orange-400/5' : 'bg-gradient-to-r from-cyan-400/10 to-cyan-400/5'}`}
+            title={
+              <h2 className="flex items-center gap-2 text-xl font-bold text-gray-100">
                 <span className={`w-3 h-3 rounded-full ${color === 'orange' ? 'bg-orange-400' : 'bg-cyan-400'} shadow-md`} />
                 {year}
-              </span>
-              <span className={`transition-transform ${openYears.includes(year) ? 'rotate-90' : ''}`}>▶</span>
-            </button>
-            {openYears.includes(year) && (
-              <div className="overflow-x-auto px-4 pb-4">
-                <table className="min-w-full text-sm text-gray-300 rounded-xl overflow-hidden">
-                  <thead>
-                    <tr className={color === 'orange' ? 'bg-orange-400/10' : 'bg-cyan-400/10'}>
-                      <th className="px-4 py-2 text-left">Date</th>
-                      <th className="px-4 py-2 text-left">Description</th>
-                      <th className="px-4 py-2 text-left">Category</th>
-                      <th className="px-4 py-2 text-left">Status</th>
-                      <th className="px-4 py-2 text-left">Amount</th>
+              </h2>
+            }
+          >
+            <div tabIndex={0} className="overflow-x-auto px-4 pb-4">
+              <table className="min-w-full text-sm text-gray-300 rounded-xl overflow-hidden">
+                <thead>
+                  <tr className={color === 'orange' ? 'bg-orange-400/10' : 'bg-cyan-400/10'}>
+                    <th className="px-4 py-2 text-left">Date</th>
+                    <th className="px-4 py-2 text-left">Description</th>
+                    <th className="px-4 py-2 text-left">Category</th>
+                    <th className="px-4 py-2 text-left">Status</th>
+                    <th className="px-4 py-2 text-left">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row, i) => (
+                    <tr key={i}>
+                      {row.map((cell, j) => (
+                        <td key={j} className="px-4 py-2 border-b border-neutral-800/40 last:border-b-0">{cell}</td>
+                      ))}
                     </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((row, i) => (
-                      <tr key={i}>
-                        {row.map((cell, j) => (
-                          <td key={j} className="px-4 py-2 border-b border-neutral-800/40 last:border-b-0">{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Disclosure>
         ))}
       </div>
     </div>
@@ -940,7 +941,7 @@ function FutureContent() {
 export default function ErgoFoundationPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center"><Users className="w-4 h-4" /> Overview</TabsTrigger>
         <TabsTrigger value="scope" className="flex items-center gap-2 justify-center"><Shield className="w-4 h-4" /> Scope</TabsTrigger>
         <TabsTrigger value="treasury" className="flex items-center gap-2 justify-center"><Coins className="w-4 h-4" /> Treasury</TabsTrigger>

@@ -1,6 +1,6 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Users,
@@ -20,15 +20,17 @@ import {
   AlertTriangle,
   Infinity,
   Code,
-  Layers
+  Layers,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Alert } from "@/components/ui/alert";
 
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/perpetual-tokens")
+
 export default function PerpetualTokensPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <GitBranch className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -93,9 +95,9 @@ export default function PerpetualTokensPage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Infinity className="w-5 h-5 text-indigo-400" /> Perpetual Design
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Tokens designed to exist indefinitely, with persistence guaranteed through ErgoScript validation.
             </p>
@@ -120,9 +122,9 @@ export default function PerpetualTokensPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Code className="w-5 h-5 text-purple-400" /> Script-Based
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Perpetual tokens are implemented through ErgoScript contracts that ensure their persistence across transactions.
             </p>
@@ -154,9 +156,9 @@ export default function PerpetualTokensPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-indigo-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-indigo-400 mb-2 flex items-center gap-2">
                 <Infinity className="w-4 h-4" /> Persistence
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Tokens designed to exist indefinitely across all transactions.
               </p>
@@ -167,9 +169,9 @@ export default function PerpetualTokensPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
                 <Code className="w-4 h-4" /> Script Validation
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 ErgoScript ensures tokens persist through validation logic.
               </p>
@@ -180,9 +182,9 @@ export default function PerpetualTokensPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-pink-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-pink-400 mb-2 flex items-center gap-2">
                 <Layers className="w-4 h-4" /> Multi-Stage Support
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Support for complex multi-stage protocols and interactions.
               </p>
@@ -215,7 +217,7 @@ export default function PerpetualTokensPage() {
               The core ErgoScript code that ensures the persistence of perpetual tokens.
             </p>
             <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-              <pre className="text-xs text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-xs text-gray-300 overflow-x-auto">
 {`{
   val isPerpetual = {(b: Box) =>
     b.propositionBytes == SELF.propositionBytes && b.tokens == SELF.tokens
@@ -276,7 +278,7 @@ export default function PerpetualTokensPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">Validation Logic</h4>
+              <h3 className="font-bold text-green-400 mb-2">Validation Logic</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Proposition bytes matching</li>
                 <li>• Token collection verification</li>
@@ -285,7 +287,7 @@ export default function PerpetualTokensPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2">Garbage Collection</h4>
+              <h3 className="font-bold text-blue-400 mb-2">Garbage Collection</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Only removal mechanism</li>
                 <li>• Automatic cleanup</li>
@@ -343,7 +345,7 @@ export default function PerpetualTokensPage() {
               Example of how scripts can reference each other in multi-stage protocols.
             </p>
             <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-              <pre className="text-xs text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-xs text-gray-300 overflow-x-auto">
 {`// In script1
 hash(OUTPUTS(0).propositionBytes) == script2Hash
 
@@ -375,13 +377,13 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
           </h2>
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-red-400 mb-2">The Problem</h4>
+              <h3 className="font-bold text-red-400 mb-2">The Problem</h3>
               <p className="text-gray-300 text-sm mb-3">
                 When both scripts reference each other, we face a cyclic reference problem that prevents proper execution.
               </p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">The Solution</h4>
+              <h3 className="font-bold text-green-400 mb-2">The Solution</h3>
               <p className="text-gray-300 text-sm mb-3">
                 Store script1Hash in a register of the box that contains script2. Modify script1 to ensure the corresponding register of any box containing script2 equals hash(SELF.propositionBytes).
               </p>
@@ -469,7 +471,7 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-indigo-400 mb-2">Vanilla Pattern</h4>
+              <h3 className="font-bold text-indigo-400 mb-2">Vanilla Pattern</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Simple implementation</li>
                 <li>• Basic persistence</li>
@@ -478,7 +480,7 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-purple-400 mb-2">Max-Once-Per-Block</h4>
+              <h3 className="font-bold text-purple-400 mb-2">Max-Once-Per-Block</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Enhanced flexibility</li>
                 <li>• Greater power</li>
@@ -502,9 +504,9 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
 
         <div className="grid md:grid-cols-3 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-indigo-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-indigo-400 mb-2 flex items-center gap-2">
               <Infinity className="w-4 h-4" /> Persistent Systems
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Systems that require tokens to persist across multiple transactions and protocol stages.
             </p>
@@ -515,9 +517,9 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
               <Layers className="w-4 h-4" /> Multi-Stage Protocols
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Complex protocols that require tokens to exist across multiple stages and interactions.
             </p>
@@ -528,9 +530,9 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-pink-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-pink-400 mb-2 flex items-center gap-2">
               <Shield className="w-4 h-4" /> Security Applications
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Security-focused applications that require persistent token validation and enforcement.
             </p>
@@ -548,7 +550,7 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">For Developers</h4>
+              <h3 className="font-bold text-green-400 mb-2">For Developers</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Simplified token management</li>
                 <li>• Persistent state handling</li>
@@ -557,7 +559,7 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2">For Systems</h4>
+              <h3 className="font-bold text-blue-400 mb-2">For Systems</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Reliable token persistence</li>
                 <li>• Complex protocol support</li>
@@ -634,7 +636,7 @@ hash(OUTPUTS(0).propositionBytes) == script1Hash`}
           </h2>
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-amber-400 mb-2">"A Perpetual Token"</h4>
+              <h3 className="font-bold text-amber-400 mb-2">"A Perpetual Token"</h3>
               <p className="text-gray-300 text-sm mb-3">
                 Comprehensive discussion on the Ergo Forum about perpetual tokens, their implementation, and use cases.
               </p>

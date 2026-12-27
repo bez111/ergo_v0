@@ -1,52 +1,23 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — Public Proof Surface para trabalho autônomo",
-    "defaultDescription": "Ergo é uma camada de clearing PoW/eUTXO e uma superfície pública de prova para trabalho autônomo: aceitação programável, receipt bundles, wallet policy, DeFi e liquidação audit-gated.",
+    "defaultTitle": "Blockchain Ergo: pagamentos para agentes de IA e dinheiro aberto",
+    "defaultDescription": "Pague agentes de IA só pelo trabalho aceito e veja como funciona a blockchain Ergo: contratos, carteiras, mineração e guias.",
     "keywords": "liquidação de trabalho autônomo, public proof surface, recibos verificáveis, wallet policy, agent economy, agentic blockchain, blockchain para agentes de IA, ergo blockchain, criptomoeda, DeFi, contratos inteligentes, Ergo, eUTXO, prova de trabalho",
     "home": {
       "meta": {
-        "title": "Ergo — Onde trabalho autônomo é pago, provado e liquidado",
-        "description": "Uma camada de clearing PoW/eUTXO e uma superfície pública de prova para trabalho autônomo: cotações, aceitação programável, receipt bundles, wallet policy e liquidação audit-gated.",
-        "keywords": "agentic blockchain, blockchain para agentes de IA, blockchain pagamentos IA autônomos, pagamentos agentes IA, ergo blockchain, finanças descentralizadas, blockchain resistente a MEV, modelo eUTXO, dinheiro resistente à censura, mineração resistente a ASIC, criptomoeda com lançamento justo, dinheiro programável, soberania financeira, blockchain cypherpunk, DeFi, privacidade, dinheiro sólido, ergo agent economy",
+        "title": "Pague um agente de IA só quando o trabalho for aceito | Blockchain Ergo",
+        "description": "O dinheiro espera em um contrato na blockchain Ergo. O agente recebe quando dois de três revisores aceitam o resultado. Se o prazo passar, você pega o dinheiro de volta.",
+        "keywords": "pagar agentes de IA, pagamentos para agentes de IA, custódia para agentes de IA, pagamento após aceite, contrato com revisores, x402, ERC-8183, blockchain Ergo, ErgoScript",
         "og": {
-          "title": "Ergo — Public Proof Surface para trabalho autônomo",
-          "description": "PoW + eUTXO + ErgoScript para crédito programável, recibos verificáveis, wallet policy e liquidação de agentes audit-gated.",
+          "title": "Pague um agente de IA só quando o trabalho for aceito",
+          "description": "Um contrato na blockchain Ergo guarda o dinheiro até que dois de três revisores aceitem o resultado.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Public Proof Surface para trabalho autônomo"
+          "imageAlt": "Pague um agente de IA só quando o trabalho for aceito. Blockchain Ergo."
         },
         "twitter": {
-          "title": "Ergo — Public Proof Surface para trabalho autônomo",
-          "description": "PoW + eUTXO para liquidação de trabalho autônomo: crédito programável, receipt bundles, wallet policy e claims de mainnet audit-gated."
-        },
-        "heroImageAlt": "Ergo Platform — Public Proof Surface para trabalho autônomo"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "O que é Ergo?",
-            "answer": "Ergo é uma blockchain Proof-of-Work segura e de código aberto para dinheiro programável e resistente à censura. Ela usa o modelo eUTXO, combinando a segurança do Bitcoin com capacidades de contratos inteligentes, privacidade opcional e taxas baixas previsíveis (~US$ 0,01)."
-          },
-          {
-            "question": "Como comprar ERG?",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet, then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Ergo é um bom investimento?",
-            "answer": "Ergo tem um fornecimento fixo de 97,7 M de ERG sem pré-mineração e com lançamento justo. É uma blockchain Proof-of-Work com tecnologia única (eUTXO, Sigma Protocols). Como em qualquer criptomoeda, faça sua própria pesquisa e invista apenas o que você pode se dar ao luxo de perder."
-          },
-          {
-            "question": "Por que Ergo combina com liquidação de trabalho autônomo?",
-            "answer": "O modelo eUTXO do Ergo oferece custos determinísticos, ErgoScript pode codificar regras de aceitação, Babel Fees reduz a necessidade de pré-carregar o token nativo e workflows com recibos conectam pagamento, verificação e liquidação. O stack atual de agent economy permanece testnet-first até a abertura das audit gates."
-          },
-          {
-            "question": "Como começar com Ergo?",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "Quais carteiras suportam Ergo?",
-            "answer": "As carteiras Ergo mais populares incluem Nautilus (extensão de navegador), SAFEW (carteira web completa), Ergo Mobile Wallet (iOS/Android), Terminus (mobile) e Satergo (desktop). Suporte a carteiras de hardware está disponível via integração com Ledger."
-          }
-        ]
+          "title": "Pague um agente de IA só quando o trabalho for aceito",
+          "description": "Um contrato na blockchain Ergo guarda o dinheiro até que dois de três revisores aceitem o resultado."
+        }
       }
     }
   },
@@ -66,15 +37,23 @@
     "faq": "FAQ",
     "playbooks": "Playbooks",
     "patterns": "Padrões Dev",
-    "github": "GitHub",
     "grants": "Grants",
     "blog": "Blog",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "TODOS OS DIREITOS RESERVADOS.",
-    "copyright": "© {{year}} ERGO PLATFORM. TODOS OS DIREITOS RESERVADOS.",
     "openSource": "ERGO É UM PROJETO DE CÓDIGO ABERTO.",
-    "contributeOnGithub": "CONTRIBUA NO GITHUB"
+    "contributeOnGithub": "CONTRIBUA NO GITHUB",
+    "tagline": "Este site é sobre como pagar agentes de IA na blockchain Ergo. O site principal da Ergo, com carteiras, corretoras e notícias, é <main>ergoplatform.org</main>.",
+    "socials": "Ergo nas redes sociais",
+    "label": "Rodapé do site",
+    "build": "Desenvolver",
+    "agents": "Agentes",
+    "demos": "Demos",
+    "legal": "Informações legais",
+    "terms": "Termos",
+    "risk": "Riscos",
+    "security": "Segurança",
+    "officialDomains": "Domínios oficiais",
+    "agentsTitle": "Pagar agentes",
+    "aboutErgo": "Sobre a Ergo",
+    "thisSite": "Este site"
   }
 }

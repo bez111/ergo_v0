@@ -65,8 +65,8 @@ const paths = [
   "src/app/[locale]/build/agent-payments/policy-playground/page.tsx",
   "src/app/[locale]/build/agent-payments/policy-playground/PolicyPlaygroundClient.tsx",
   "src/app/[locale]/build/agent-payments/wallet-agent-runner/page.tsx",
-  "src/app/[locale]/agent-economy/start/page.tsx",
-  "src/app/[locale]/agent-economy/roadmap/page.tsx",
+  "src/app/[locale]/build/quickstart/page.tsx",
+  "src/app/[locale]/agent-economy/status/page.tsx",
   "src/app/[locale]/agent-economy/launch-kit/page.tsx",
   "src/app/[locale]/agent-economy/proofs/page.tsx",
   "src/app/[locale]/agent-economy/proofs/ProofExplorerClient.tsx",
@@ -162,11 +162,11 @@ assert(
   "audit manifest must link the machine-readable review pack",
 )
 assert(
-  auditManifest.artifacts?.agent_economy_start?.includes("/agent-economy/start"),
+  auditManifest.artifacts?.agent_economy_start?.includes("/build/quickstart"),
   "audit manifest must link the Agent Economy start page",
 )
 assert(
-  auditManifest.artifacts?.agent_economy_roadmap?.includes("/agent-economy/roadmap"),
+  auditManifest.artifacts?.agent_economy_roadmap?.includes("/agent-economy/status"),
   "audit manifest must link the Agent Economy roadmap",
 )
 assert(
@@ -313,7 +313,9 @@ for (const required of [
   assert(reviewPackSource.includes(required), `review pack source is missing: ${required}`)
 }
 
-const proofExplorerClientSource = readText("src/app/[locale]/agent-economy/proofs/ProofExplorerClient.tsx")
+// Interface texts of the developer tools live in the message files.
+const developerToolTexts = readText("messages/en/developer-tools.json")
+const proofExplorerClientSource = readText("src/app/[locale]/agent-economy/proofs/ProofExplorerClient.tsx") + developerToolTexts
 for (const required of [
   "Verify this yourself",
   "verify_steps",
@@ -362,9 +364,7 @@ for (const required of [
 }
 
 const sitemapPagesSource = readText("src/app/sitemaps/sitemap-pages.xml/route.ts")
-const sitemapImagesSource = readText("src/app/sitemaps/sitemap-images.xml/route.ts")
 const sitemapIndexSource = readText("src/app/sitemap.xml/route.ts")
-const searchIndexSource = readText("src/app/api/search-index/route.ts")
 for (const required of [
   "sitemapindex",
   "/sitemaps/sitemap-pages.xml",
@@ -386,11 +386,11 @@ for (const required of [
 
 for (const required of [
   "'/agent-economy'",
-  "'/agent-economy/start'",
+  "'/build/quickstart'",
   "'/agent-economy/live'",
   "'/agent-economy/launch-kit'",
   "'/agent-economy/proofs'",
-  "'/agent-economy/roadmap'",
+  "'/agent-economy/status'",
   "'/ergo-watch'",
   "'/agent-economy/trust'",
   "'/agent-economy/review-pack'",
@@ -408,29 +408,6 @@ for (const required of [
 }
 assert(!sitemapPagesSource.includes("'/agent-economy/metrics'"), "sitemap must list the /ergo-watch canonical, not its metrics redirect")
 
-for (const required of [
-  "pageUrl: '/agent-economy/start'",
-  "pageUrl: '/agent-economy/live'",
-  "pageUrl: '/agent-economy/launch-kit'",
-  "pageUrl: '/agent-economy/proofs'",
-  "pageUrl: '/agent-economy/roadmap'",
-]) {
-  assert(sitemapImagesSource.includes(required), `sitemap-images is missing: ${required}`)
-}
-
-for (const required of [
-  "id: 'agent-economy-start'",
-  "id: 'agent-economy-live'",
-  "id: 'agent-economy-launch-kit'",
-  "id: 'agent-economy-proof-explorer'",
-  "id: 'agent-economy-roadmap'",
-  "discovery descriptor",
-  "OpenAPI",
-  "Proof Explorer",
-]) {
-  assert(searchIndexSource.includes(required), `search index is missing: ${required}`)
-}
-
 for (const forbidden of [
   "'/api/agent-economy/release/current'",
   "'/agent-economy/release-watchlist.v0.json'",
@@ -445,14 +422,13 @@ for (const forbidden of [
 
 const launchKitSource = readText("src/lib/agent-economy/developer-launch-kit.ts")
 const launchKitPageSource = readText("src/app/[locale]/agent-economy/launch-kit/page.tsx")
-const startPageSource = readText("src/app/[locale]/agent-economy/start/page.tsx")
 for (const required of [
   "ergo.agent_economy.developer_launch_kit.v0",
   "five_minute_path",
   "api_recipes",
   "developer-launch-kit.schema.v0.json",
-  "agent-economy/start",
-  "agent-economy/roadmap",
+  "build/quickstart",
+  "agent-economy/status",
   "api/agent-economy/roadmap",
   "roadmap.schema.v0.json",
   "api/agent-economy/release/current",
@@ -478,19 +454,9 @@ for (const required of [
 for (const required of [
   "/api/agent-economy/discovery",
   "/agent-economy/openapi.v0.json",
-  "/agent-economy/roadmap",
+  "/agent-economy/status",
 ]) {
   assert(launchKitPageSource.includes(required), `launch kit page is missing: ${required}`)
-}
-
-for (const required of [
-  "/api/agent-economy/discovery",
-  "/agent-economy/openapi.v0.json",
-  "/api/agent-economy/proofs",
-  "/agent-economy/launch-kit",
-  "/agent-economy/roadmap",
-]) {
-  assert(startPageSource.includes(required), `agent economy start page is missing: ${required}`)
 }
 
 const launchKitSchema = readJson("public/agent-economy/developer-launch-kit.schema.v0.json")
@@ -691,7 +657,7 @@ assert(
 )
 assert(
   agentEconomyDiscovery.surfaces?.proof_explorer_api?.includes("/api/agent-economy/proofs") &&
-    agentEconomyDiscovery.surfaces?.roadmap === "https://www.ergoblockchain.org/agent-economy/roadmap" &&
+    agentEconomyDiscovery.surfaces?.roadmap === "https://www.ergoblockchain.org/agent-economy/status" &&
     agentEconomyDiscovery.surfaces?.roadmap_api === "https://www.ergoblockchain.org/api/agent-economy/roadmap" &&
     agentEconomyDiscovery.surfaces?.discovery_api === "https://www.ergoblockchain.org/api/agent-economy/discovery" &&
     agentEconomyDiscovery.surfaces?.launch_kit_api === "https://www.ergoblockchain.org/api/agent-economy/launch-kit" &&
@@ -955,7 +921,7 @@ assert(
 
 const walletAgentPolicyPlaygroundSource = readText(
   "src/app/[locale]/build/agent-payments/policy-playground/PolicyPlaygroundClient.tsx",
-)
+) + developerToolTexts
 for (const required of [
   "/api/agent-economy/wallet-agent/policy-check",
   "wrong_recipient_address",

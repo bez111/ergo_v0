@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/global-functions")
 
 export default function GlobalFunctionsPage() {
   return (
@@ -156,7 +124,7 @@ export default function GlobalFunctionsPage() {
           The <code className="bg-neutral-800 px-1 rounded">substConstants</code> function has the following signature:
         </div>
 
-        <CodeBlock>{`def substConstants[T](scriptBytes: Coll[Byte],
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`def substConstants[T](scriptBytes: Coll[Byte],
  positions: Coll[Int], newValues: Coll[T]): Coll[Byte]`}</CodeBlock>
 
         <div className="text-gray-300 mb-6 max-w-2xl">
@@ -165,7 +133,7 @@ export default function GlobalFunctionsPage() {
 
         <h2 className="text-2xl font-bold text-cyan-400 mb-4">Example: Alcohol Sale Proxy Contract</h2>
 
-        <CodeBlock>{`{
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`{
 	// ====== Alcohol Sale Proxy Contract Example ====== // 
 
 	// Hard-coded constants expected at compile time are written in UpperCamelCase.

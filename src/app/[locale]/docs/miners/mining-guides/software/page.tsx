@@ -1,9 +1,9 @@
-import React from 'react';
-import { 
-  Download, 
-  Monitor, 
-  Zap, 
-  ExternalLink, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Download,
+  Monitor,
+  Zap,
+  ExternalLink,
   ArrowLeft,
   CheckCircle,
   Star,
@@ -12,9 +12,11 @@ import {
   HardDrive,
   ChevronRight,
   Target,
-  BarChart3
+  BarChart3,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/mining-guides/software")
 
 export default function SoftwarePage() {
   const recommendedMiners = [
@@ -84,7 +86,7 @@ export default function SoftwarePage() {
           Your choice of mining software significantly impacts hashrate, stability, and profitability. Consider your GPU type, experience level, and specific requirements when selecting a miner.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-semibold text-blue-400 mb-2">Key Considerations:</h4>
+          <h3 className="font-semibold text-blue-400 mb-2">Key Considerations:</h3>
           <ul className="space-y-1 text-gray-300 text-sm">
             <li>• <strong>GPU Compatibility:</strong> Ensure the miner supports your graphics card</li>
             <li>• <strong>Developer Fee:</strong> Balance between features and fee percentage</li>
@@ -99,7 +101,7 @@ export default function SoftwarePage() {
         {recommendedMiners.map((miner, index) => (
           <div key={index} className={`bg-${miner.color.split('-')[1]}-400/10 border border-${miner.color.split('-')[1]}-400/20 rounded-xl p-6 relative`}>
             {miner.recommended && (
-              <div className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
+              <div className="absolute -top-2 -right-2 bg-green-500 text-black text-xs px-2 py-1 rounded-full flex items-center gap-1">
                 <Star className="w-3 h-3" /> Recommended
               </div>
             )}
@@ -180,7 +182,7 @@ export default function SoftwarePage() {
                 <td className="py-4 px-6 text-center">-</td>
                 <td className="py-4 px-6 text-center">1%</td>
                 <td className="py-4 px-6 text-center">
-                  <a href="https://github.com/Lolliedieb/lolMiner-releases" 
+                  <a href="https://github.com/Lolliedieb/lolMiner-releases" aria-label="lolMiner downloads" 
                      target="_blank" rel="noopener noreferrer"
                      className="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1">
                     <ExternalLink className="w-4 h-4" />
@@ -196,7 +198,7 @@ export default function SoftwarePage() {
                 <td className="py-4 px-6 text-center">-</td>
                 <td className="py-4 px-6 text-center">1%</td>
                 <td className="py-4 px-6 text-center">
-                  <a href="https://github.com/trexminer/T-Rex/releases" 
+                  <a href="https://github.com/trexminer/T-Rex/releases" aria-label="T-Rex downloads" 
                      target="_blank" rel="noopener noreferrer"
                      className="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1">
                     <ExternalLink className="w-4 h-4" />
@@ -212,7 +214,7 @@ export default function SoftwarePage() {
                 <td className="py-4 px-6 text-center">-</td>
                 <td className="py-4 px-6 text-center">2-3%</td>
                 <td className="py-4 px-6 text-center">
-                  <a href="https://github.com/todxx/teamredminer/releases" 
+                  <a href="https://github.com/todxx/teamredminer/releases" aria-label="TeamRedMiner downloads" 
                      target="_blank" rel="noopener noreferrer"
                      className="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1">
                     <ExternalLink className="w-4 h-4" />
@@ -230,7 +232,7 @@ export default function SoftwarePage() {
                 <td className="py-4 px-6 text-center">-</td>
                 <td className="py-4 px-6 text-center">2%</td>
                 <td className="py-4 px-6 text-center">
-                  <a href="https://github.com/NebuTech/NBMiner/releases" 
+                  <a href="https://github.com/NebuTech/NBMiner/releases" aria-label="NBMiner downloads" 
                      target="_blank" rel="noopener noreferrer"
                      className="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1">
                     <ExternalLink className="w-4 h-4" />
@@ -250,7 +252,7 @@ export default function SoftwarePage() {
                 </td>
                 <td className="py-4 px-6 text-center">2.5%</td>
                 <td className="py-4 px-6 text-center">
-                  <a href="https://github.com/nanopool/nanominer/releases" 
+                  <a href="https://github.com/nanopool/nanominer/releases" aria-label="Nanominer downloads" 
                      target="_blank" rel="noopener noreferrer"
                      className="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1">
                     <ExternalLink className="w-4 h-4" />
@@ -266,7 +268,7 @@ export default function SoftwarePage() {
                 <td className="py-4 px-6 text-center">-</td>
                 <td className="py-4 px-6 text-center">1%</td>
                 <td className="py-4 px-6 text-center">
-                  <a href="https://github.com/rigelminer/rigel/releases" 
+                  <a href="https://github.com/rigelminer/rigel/releases" aria-label="Rigel downloads" 
                      target="_blank" rel="noopener noreferrer"
                      className="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1">
                     <ExternalLink className="w-4 h-4" />
@@ -282,7 +284,7 @@ export default function SoftwarePage() {
                 <td className="py-4 px-6 text-center">-</td>
                 <td className="py-4 px-6 text-center">0.85%</td>
                 <td className="py-4 px-6 text-center">
-                  <a href="https://github.com/doktor83/SRBMiner-Multi/releases" 
+                  <a href="https://github.com/doktor83/SRBMiner-Multi/releases" aria-label="SRBMiner-Multi downloads" 
                      target="_blank" rel="noopener noreferrer"
                      className="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1">
                     <ExternalLink className="w-4 h-4" />
@@ -348,7 +350,7 @@ export default function SoftwarePage() {
       {/* Next Steps */}
       <div className="bg-gradient-to-r from-blue-500/10 to-green-500/10 border border-blue-500/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 shrink-0 bg-blue-500 rounded-full flex items-center justify-center">
             <Target className="w-6 h-6 text-white" />
           </div>
           <h3 className="text-xl font-bold text-white">Next Steps</h3>

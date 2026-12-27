@@ -1,11 +1,11 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ChevronLeft } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/android/termux-digest")
 
 const bash1 = `pkg update && pkg upgrade -y`;
 const bash2 = `pkg install openjdk-17 wget -y`;

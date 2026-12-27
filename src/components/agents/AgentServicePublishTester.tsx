@@ -111,10 +111,11 @@ export function AgentServicePublishTester({
           </div>
         </div>
         <textarea
+          aria-label="Service manifest (JSON)"
           value={manifestText}
           onChange={(event) => setManifestText(event.target.value)}
           spellCheck={false}
-          className="min-h-[620px] min-w-0 w-full resize-y bg-black/40 p-4 font-mono text-xs leading-relaxed text-neutral-200 outline-none placeholder:text-neutral-700"
+          className="min-h-[620px] min-w-0 w-full resize-y bg-black/40 p-4 font-mono text-xs leading-relaxed text-neutral-200 outline-none placeholder:text-neutral-400"
         />
       </div>
 
@@ -189,7 +190,7 @@ export function AgentServicePublishTester({
               {copied ? "Copied" : "Copy"}
             </button>
           </div>
-          <pre className="max-h-[420px] min-w-0 overflow-auto p-4 font-mono text-xs leading-relaxed text-neutral-300">
+          <pre tabIndex={0} className="max-h-[420px] min-w-0 overflow-auto p-4 font-mono text-xs leading-relaxed text-neutral-300">
             {JSON.stringify(result, null, 2)}
           </pre>
         </div>
@@ -201,7 +202,7 @@ export function AgentServicePublishTester({
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-black/45 p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-xs text-orange-100">{value}</div>
     </div>
   )

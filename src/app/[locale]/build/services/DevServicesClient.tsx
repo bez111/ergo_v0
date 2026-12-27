@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl"
 
 import { useEffect, useMemo, useState } from "react"
-import NextLink from "next/link"
+import { Link as NextLink } from "@/i18n/navigation"
 import {
   AlertTriangle,
   ArrowRight,
@@ -231,7 +231,7 @@ export function DevServicesClient({
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <section className="border-b border-white/10 px-4 pb-8 pt-28 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
@@ -239,7 +239,7 @@ export function DevServicesClient({
                 { name: tr("build"), href: "/build" },
                 { name: tr("developerServices"), href: "/build/services" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end">
@@ -264,7 +264,7 @@ export function DevServicesClient({
               <div className="rounded-lg border border-white/10 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       {tr("serviceIndex")}
                     </div>
                     <div className="mt-1 text-lg font-semibold text-white">
@@ -302,7 +302,7 @@ export function DevServicesClient({
           <div className="mx-auto grid max-w-7xl gap-6 xl:grid-cols-[390px_minmax(0,1fr)]">
             <aside className="space-y-4">
               <div className="rounded-lg border border-white/10 bg-black/70 p-3">
-                <div className="mb-3 px-2 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                <div className="mb-3 px-2 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                   {tr("serviceLanes")}
                 </div>
                 <div className="grid gap-2">
@@ -320,7 +320,7 @@ export function DevServicesClient({
                     >
                       <span>
                         <span className="block text-sm font-semibold">{tr(`categories.${id}.label`)}</span>
-                        <span className="mt-1 block text-xs leading-relaxed text-neutral-500">
+                        <span className="mt-1 block text-xs leading-relaxed text-neutral-400">
                           {tr(`categories.${id}.description`)}
                         </span>
                       </span>
@@ -392,7 +392,7 @@ export function DevServicesClient({
                   const card = (
                     <div className="group flex h-full flex-col rounded-lg border border-white/10 bg-black/70 p-5 transition hover:border-orange-500/35 hover:bg-orange-500/[0.035]">
                       <div className="flex items-start justify-between gap-4">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                           <Icon className="h-5 w-5 text-orange-300" />
                         </div>
                         <StatusPill state={service.state} />
@@ -431,7 +431,7 @@ export function DevServicesClient({
               <section id="tools" className="rounded-lg border border-white/10 bg-black/75 p-4 sm:p-5">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       {tr("aPIWorkbench")}
                     </div>
                     <h2 className="mt-1 text-2xl font-bold text-white">/api/dev/tools</h2>
@@ -483,7 +483,7 @@ export function DevServicesClient({
                         aria-label={tr("inputLabel")}
                         placeholder={tr(toolExamples[toolAction].placeholder)}
                         rows={toolAction === "hash" ? 5 : 2}
-                        className="min-h-[88px] w-full resize-y rounded-md border border-white/10 bg-black/65 px-3 py-3 font-mono text-sm leading-relaxed text-white placeholder:text-neutral-600 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/35"
+                        className="min-h-[88px] w-full resize-y rounded-md border border-white/10 bg-black/65 px-3 py-3 font-mono text-sm leading-relaxed text-white placeholder:text-neutral-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/35"
                       />
 
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -543,7 +543,7 @@ export function DevServicesClient({
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -572,7 +572,7 @@ async function readJsonResponse(res: Response, label: string, tr: ReturnType<typ
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-black/65 px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 text-2xl font-bold text-white">{value}</div>
     </div>
   )
@@ -594,7 +594,7 @@ function ProbeBadge({ label, probe }: { label: string; probe?: Probe }) {
         <span className={cn("h-2 w-2 rounded-full", ok ? "bg-orange-400" : probe ? "bg-red-400" : "bg-neutral-500")} />
         <span className="text-xs font-semibold text-white">{label}</span>
       </div>
-      <div className="mt-1 font-mono text-[10px] text-neutral-500">
+      <div className="mt-1 font-mono text-[10px] text-neutral-400">
         {probe ? `${probe.status ?? "ERR"} / ${probe.ms}ms` : tr("pending")}
       </div>
     </div>
@@ -667,7 +667,7 @@ function ResultBlock({
   return (
     <div className="mt-4 rounded-md border border-white/10 bg-black/75">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2">
-        <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{title}</div>
+        <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{title}</div>
         <button
           type="button"
           onClick={onCopy}
@@ -677,7 +677,7 @@ function ResultBlock({
           {copied ? tr("copied") : tr("copy")}
         </button>
       </div>
-      <pre className="max-h-[420px] overflow-auto p-3 text-xs leading-relaxed text-neutral-300">
+      <pre tabIndex={0} className="max-h-[420px] overflow-auto p-3 text-xs leading-relaxed text-neutral-300">
         {JSON.stringify(value, null, 2)}
       </pre>
     </div>

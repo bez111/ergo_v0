@@ -92,8 +92,8 @@ export const agentEconomyMainnetGate = {
       "https://www.ergoblockchain.org/agent-economy/audit-readiness-checklist.v0.json",
     review_pack: "https://www.ergoblockchain.org/agent-economy/review-pack",
     review_pack_api: "https://www.ergoblockchain.org/api/agent-economy/review-pack",
-    agent_economy_start: "https://www.ergoblockchain.org/agent-economy/start",
-    agent_economy_roadmap: "https://www.ergoblockchain.org/agent-economy/roadmap",
+    agent_economy_start: "https://www.ergoblockchain.org/build/quickstart",
+    agent_economy_roadmap: "https://www.ergoblockchain.org/agent-economy/status",
     agent_economy_roadmap_api:
       "https://www.ergoblockchain.org/api/agent-economy/roadmap",
     agent_economy_roadmap_schema:

@@ -2,7 +2,7 @@
   "compare": {
     "page": {
       "seo": {
-        "title": "Ergo vs Bitcoin, Ethereum, Cardano — Comparación Completa | Ergo",
+        "title": "Ergo vs Bitcoin, Ethereum, Cardano — Comparación Completa",
         "description": "Compara Ergo con Bitcoin, Ethereum, Cardano, Monero y más. Análisis comparativo de consenso, contratos inteligentes, privacidad y tokenomics.",
         "keywords": "comparación ergo, ergo vs bitcoin, ergo vs ethereum, comparación blockchain, ergo vs cardano, ergo vs monero, comparación criptomonedas, mejor blockchain 2025"
       },
@@ -18,7 +18,7 @@
           "items": [
             {
               "question": "¿Es Ergo mejor que Ethereum?",
-              "answer": "Ergo y Ethereum tienen propósitos diferentes. Ergo usa el modelo eUTXO que es resistente al MEV (sin frontrunning), tiene comisiones predecibles (~$0,01) y es más seguro para DeFi. Ethereum tiene un ecosistema más grande y más desarrolladores. Ergo es mejor para usuarios que quieren transacciones justas y predecibles sin extracción de MEV."
+              "answer": "Ergo y Ethereum tienen propósitos distintos. Ergo usa el modelo eUTXO, que aporta una fuerte resistencia al MEV y comisiones predecibles, mientras que Ethereum tiene un ecosistema mayor y más desarrolladores. Ergo atrae a quienes buscan una ejecución DeFi más justa y predecible, con menos exposición al front-running habitual."
             },
             {
               "question": "¿En qué se diferencia Ergo de Cardano?",
@@ -70,63 +70,27 @@
       "securityFirst": "Seguridad Primero",
       "securityFirstDesc": "El modelo eUTXO de Ergo elimina clases enteras de vulnerabilidades que afectan a las cadenas basadas en cuentas.",
       "fairLaunch": "Lanzamiento Justo",
-      "fairLaunchDesc": "Sin ICO, sin preminado, sin asignación a VC. Todo ERG se gana a través de la minería, como Bitcoin.",
+      "fairLaunchDesc": "Sin ICO, sin preminado, sin asignación a inversores: 95,57 % para los mineros y 4,43 % para una tesorería.",
       "programmablePrivacy": "Privacidad Programable",
       "programmablePrivacyDesc": "Los Sigma Protocols permiten pruebas de conocimiento cero sin configuración de confianza, integradas en el protocolo central.",
       "readyToBuild": "¿Listo para Construir en Ergo?",
       "readyToBuildDesc": "Únete a una comunidad de constructores que crean el futuro de las finanzas descentralizadas.",
       "startBuilding": "Comenzar a Construir",
       "exploreEcosystem": "Explorar Ecosistema"
-    },
-    "detail": {
-      "seo": {
-        "notFound": {
-          "title": "Comparación No Encontrada",
-          "description": "La comparación solicitada no pudo ser encontrada."
-        },
-        "imageAltTemplate": "Comparación de Ergo vs {name}"
-      },
-      "allComparisons": "Todas las Comparaciones",
-      "featureComparison": "Comparación de Características",
-      "deepDive": "Análisis Profundo",
-      "ergoAdvantage": "Ventaja de Ergo",
-      "relatedInfographics": "Infografías Relacionadas",
-      "faq": "Preguntas Frecuentes",
-      "moreComparisons": "Más Comparaciones",
-      "readyToExperience": "¿Listo para Experimentar Ergo?",
-      "readyToExperienceDesc": "Únete a miles de usuarios que eligieron la descentralización, la seguridad y la libertad financiera.",
-      "getWallet": "Obtener un Wallet",
-      "startBuilding": "Comenzar a Construir",
-      "lastUpdated": "Última actualización"
-    },
-    "features": {
-      "consensus": "Consenso",
-      "stateModel": "Modelo de Estado",
-      "smartContracts": "Contratos Inteligentes",
-      "privacy": "Privacidad",
-      "sustainability": "Sostenibilidad",
-      "lightClients": "Clientes Ligeros",
-      "miningAlgorithm": "Algoritmo de Minería",
-      "blockTime": "Tiempo de Bloque",
-      "launchModel": "Modelo de Lanzamiento",
-      "networkEffect": "Efecto de Red"
     }
   },
   "comparePageClient": {
-    "breadcrumbTitle": "Ergo vs {name}",
     "heroVs": "vs",
     "heroTitle": "Ergo vs",
     "sections": {
       "featureComparison": "Comparación de",
       "featureComparisonHighlight": "Características",
-      "feature": "Característica",
       "advantageNote": "indica ventaja en esa categoría. Última actualización:",
       "deepDive": "Análisis",
       "deepDiveHighlight": "Profundo",
       "ergoAdvantage": "Ventaja de Ergo",
       "relatedArticles": "Artículos",
       "relatedArticlesHighlight": "Relacionados",
-      "minRead": "min de lectura",
       "relatedInfographics": "Infografías",
       "relatedInfographicsHighlight": "Relacionadas",
       "faq": "Preguntas",
@@ -141,81 +105,14 @@
       "startBuilding": "Comenzar a Construir"
     }
   },
-  "comparisonsData": {
-    "bitcoin": {
-      "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025: Contratos Inteligentes, Privacidad y Sostenibilidad Comparados",
-      "seoDescription": "Comparación completa de Ergo y Bitcoin: contratos inteligentes eUTXO vs UTXO simple, privacidad con Sigma Protocols, sostenibilidad con storage rent y clientes ligeros con NiPoPoWs."
-    },
-    "ethereum": {
-      "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025: eUTXO vs Modelo de Cuentas, PoW vs PoS Comparados",
-      "seoDescription": "Comparación completa de Ergo y Ethereum: eUTXO vs modelo de cuentas, comisiones predecibles, sin ataques de reentrada, seguridad PoW y privacidad nativa con Sigma Protocols."
-    },
-    "cardano": {
-      "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025: Hermanos eUTXO con Diferentes Filosofías",
-      "seoDescription": "Compara Ergo y Cardano: ambos usan eUTXO, pero Ergo tiene consenso PoW, storage rent, lanzamiento justo y privacidad nativa con Sigma Protocols."
-    },
-    "monero": {
-      "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025: Enfoques de Privacidad Comparados",
-      "seoDescription": "Compara la privacidad de Ergo y Monero: Sigma Protocols vs Firmas en Anillo, privacidad opcional vs obligatoria, contratos inteligentes y consideraciones regulatorias."
-    },
-    "zcash": {
-      "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025: Sigma Protocols vs zk-SNARKs de Privacidad",
-      "seoDescription": "Compara Ergo y Zcash: Sigma Protocols vs zk-SNARKs, sin configuración de confianza, contratos inteligentes, lanzamiento justo vs recompensa para fundadores."
-    },
-    "solana": {
-      "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025: Concesiones entre Descentralización y Velocidad",
-      "seoDescription": "Compara Ergo y Solana: PoW vs PoS, descentralización vs TPS, lanzamiento justo vs financiación de VC y enfoques de sostenibilidad."
-    },
-    "cbdc": {
-      "name": "CBDCs",
-      "seoTitle": "Ergo vs CBDCs 2025: Dinero Descentralizado vs Monedas Digitales de Bancos Centrales",
-      "seoDescription": "Compara la blockchain de Ergo con las Monedas Digitales de Bancos Centrales: privacidad, resistencia a la censura, dinero programable y libertad financiera."
-    },
-    "vc-chains": {
-      "name": "Cadenas Financiadas por VC",
-      "seoTitle": "Ergo vs Blockchains Financiadas por VC 2025: Lanzamiento Justo vs Asignación Interna",
-      "seoDescription": "Compara el lanzamiento justo de Ergo con las blockchains financiadas por VC: distribución de tokens, gobernanza, alineación de incentivos y sostenibilidad a largo plazo."
-    },
-    "kaspa": {
-      "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025: Contratos Inteligentes, Sostenibilidad y PoW Comparados",
-      "seoDescription": "Comparación Ergo vs Kaspa: contratos inteligentes eUTXO vs pagos puros, storage rent vs sin renta, características de privacidad y sostenibilidad a largo plazo."
-    },
-    "ravencoin": {
-      "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025: Contratos Inteligentes, Privacidad y Características de Tokens Comparados",
-      "seoDescription": "Comparación Ergo vs Ravencoin: contratos inteligentes eUTXO vs scripting enfocado en activos, características de privacidad, capacidades DeFi y sostenibilidad."
-    },
-    "litecoin": {
-      "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025: Contratos Inteligentes, Privacidad y Características Comparados",
-      "seoDescription": "Comparación Ergo vs Litecoin: contratos inteligentes eUTXO vs pagos simples, Sigma Protocols vs privacidad MWEB y capacidades DeFi."
-    },
-    "avalanche": {
-      "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025: PoW con Lanzamiento Justo vs PoS Financiado por VC Comparados",
-      "seoDescription": "Comparación Ergo vs Avalanche: lanzamiento justo vs financiación de VC, PoW resistente a ASIC vs PoS, eUTXO vs modelo de cuentas y verdadera descentralización."
-    },
-    "algorand": {
-      "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025: PoW Descentralizado vs PoS Corporativo Comparados",
-      "seoDescription": "Comparación Ergo vs Algorand: PoW de base comunitaria vs PoS respaldado por MIT, lanzamiento justo vs control de fundación y verdadera descentralización vs blockchain corporativa."
-    }
-  },
   "comparisonItems": {
     "bitcoin": {
       "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025: Contratos Inteligentes, Privacidad y Sostenibilidad Comparados",
+      "seoTitle": "Ergo vs Bitcoin: Contratos Inteligentes, Privacidad y Sostenibilidad Comparados",
       "seoDescription": "Comparación completa de Ergo y Bitcoin: contratos inteligentes eUTXO vs UTXO simple, privacidad con Sigma Protocols, sostenibilidad con storage rent y clientes ligeros con NiPoPoWs.",
       "summary": {
-        "headline": "Bitcoin",
-        "subheadline": "Ergo extiende Bitcoin",
+        "headline": "El modelo de seguridad de Bitcoin más la potencia de los contratos inteligentes",
+        "subheadline": "Ergo amplía la probada seguridad UTXO de Bitcoin con contratos inteligentes programables, privacidad nativa y sostenibilidad a largo plazo.",
         "points": [
           {
             "title": "eUTXO Programable",
@@ -227,7 +124,7 @@
           },
           {
             "title": "Sostenibilidad a Largo Plazo",
-            "description": "El storage rent garantiza ingresos para los mineros más allá de las recompensas de bloque, resolviendo el problema de Bitcoin"
+            "description": "La renta de almacenamiento recupera comisiones de los UTXO inactivos y da a los mineros ingresos más allá de las recompensas de bloque. Aborda la financiación de la seguridad a largo plazo; el resultado sigue dependiendo de la adopción y del mercado de comisiones."
           },
           {
             "title": "Clientes Ligeros sin Confianza",
@@ -238,7 +135,7 @@
       "sections": [
         {
           "title": "Capacidades de Contratos Inteligentes",
-          "content": "Bitcoin",
+          "content": "El lenguaje Script de Bitcoin se limita a propósito a condiciones de gasto sencillas. Eso aporta seguridad por simplicidad, pero impide aplicaciones DeFi complejas. ErgoScript es un lenguaje potente, Turing completo dentro de ciertos límites, que permite contratos inteligentes sofisticados y conserva las ventajas de seguridad del modelo UTXO.",
           "ergoAdvantage": "Capacidades DeFi completas: DEXs, protocolos de préstamos, stablecoins, DAOs y más, todo en una L1 basada en UTXO."
         },
         {
@@ -248,18 +145,18 @@
         },
         {
           "title": "Presupuesto de Seguridad a Largo Plazo",
-          "content": "Bitcoin",
-          "ergoAdvantage": "Solución a nivel de protocolo al problema del presupuesto de seguridad que Bitcoin no ha resuelto"
+          "content": "Las recompensas de bloque de Bitcoin se reducen a la mitad cada 4 años, hasta depender por completo de las comisiones. Eso deja abiertas preguntas sobre los incentivos de los mineros a largo plazo. La renta de almacenamiento de Ergo recupera comisiones de los UTXO inactivos y añade, a nivel de protocolo, un ingreso para los mineros además de la emisión y las comisiones.",
+          "ergoAdvantage": "Un mecanismo a nivel de protocolo (la renta de almacenamiento) que aborda la financiación de la seguridad a largo plazo; el resultado sigue dependiendo de la adopción, del mercado de comisiones y de los mineros."
         }
       ],
       "faq": [
         {
           "question": "¿En qué se diferencia Ergo de Bitcoin?",
-          "answer": "Compartiendo la filosofía de Bitcoin"
+          "answer": "Ergo comparte con Bitcoin el modelo UTXO y el consenso PoW, pero añade contratos inteligentes programables con ErgoScript, privacidad nativa mediante los protocolos Sigma, renta de almacenamiento para la sostenibilidad a largo plazo y NiPoPoWs para clientes ligeros sin confianza."
         },
         {
           "question": "¿Es Ergo más privado que Bitcoin?",
-          "answer": "Sí. Ergo tiene Sigma Protocols nativos que permiten pruebas de conocimiento cero en L1, mientras que Bitcoin requiere herramientas externas o soluciones L2 para privacidad. Ergo"
+          "answer": "Sí. Ergo tiene protocolos Sigma nativos que permiten pruebas de conocimiento cero en L1, mientras que Bitcoin necesita herramientas externas o soluciones L2 para la privacidad. En Ergo la privacidad es opcional y permite la divulgación selectiva."
         },
         {
           "question": "¿Puede Ergo hacer todo lo que hace Bitcoin?",
@@ -269,23 +166,80 @@
           "question": "¿Es Ergo un fork de Bitcoin?",
           "answer": "No. Ergo fue construido desde cero con su propio código base, pero comparte alineación filosófica con Bitcoin: lanzamiento justo, consenso PoW, modelo UTXO y valores cypherpunk."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW (Autolykos v2, pensado para GPU)",
+          "competitor": "PoW (SHA-256, dominado por ASIC)"
+        },
+        {
+          "feature": "Lanzamiento y distribución",
+          "ergo": "Lanzamiento justo: sin ICO, sin premine, sin capital riesgo",
+          "competitor": "Lanzamiento justo: sin ICO ni premine"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (UTXO programable)",
+          "competitor": "UTXO (scripts limitados)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript y protocolos Sigma",
+          "competitor": "Bitcoin Script (muy limitado)"
+        },
+        {
+          "feature": "Privacidad en L1",
+          "ergo": "Privacidad programable (protocolos Sigma)",
+          "competitor": "Ninguna en L1 (seudónimo)"
+        },
+        {
+          "feature": "Renta de almacenamiento",
+          "ergo": "Tarifa por cajas inactivas (tras 4 años)",
+          "competitor": "No tiene (el estado crece sin límite)"
+        },
+        {
+          "feature": "Resistencia al MEV",
+          "ergo": "Tenida en cuenta en el diseño (eUTXO y orden local)",
+          "competitor": "MEV bajo (transacciones simples)"
+        },
+        {
+          "feature": "Comisiones y finalidad",
+          "ergo": "Comisión de ~0,01 $; bloques de ~2 min; liquidación probabilística PoW",
+          "competitor": "Comisión variable; bloques de ~10 min; 6 confirmaciones"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza, pruebas de ~1 MB)",
+          "competitor": "SPV (basado en confianza)"
+        },
+        {
+          "feature": "Resistencia a la censura",
+          "ergo": "Alta (PoW, sin validadores a los que presionar)",
+          "competitor": "Alta (PoW, red grande)"
+        },
+        {
+          "feature": "Activos nativos",
+          "ergo": "Tokens nativos de L1 (sin contratos envoltorio)",
+          "competitor": "Limitados (Ordinals, Runes)"
+        }
       ]
     },
     "ethereum": {
       "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025: eUTXO vs Modelo de Cuentas, PoW vs PoS Comparados",
-      "seoDescription": "Comparación completa de Ergo y Ethereum: eUTXO vs modelo de cuentas, comisiones predecibles, sin ataques de reentrada, seguridad PoW y privacidad nativa con Sigma Protocols.",
+      "seoTitle": "Ergo vs Ethereum: eUTXO vs Modelo de Cuentas, PoW vs PoS Comparados",
+      "seoDescription": "Comparación completa de Ergo y Ethereum: eUTXO frente al modelo de cuentas, comisiones predecibles, sin reentrada a nivel de protocolo por construcción, seguridad PoW y privacidad nativa con protocolos Sigma.",
       "summary": {
-        "headline": "Predecible, Seguro y Verdaderamente Descentralizado",
-        "subheadline": "Ergo ofrece programabilidad al nivel de Ethereum sin las trampas de seguridad, comisiones impredecibles o riesgos de centralización.",
+        "headline": "Predecible, segura y descentralizada",
+        "subheadline": "Ergo ofrece una programabilidad del nivel de Ethereum con otro equilibrio: comisiones deterministas, sin reentrada por construcción y un modelo de seguridad PoW. La cadena adecuada depende de lo que quieras priorizar.",
         "points": [
           {
-            "title": "Sin Ataques de Reentrada",
-            "description": "El modelo eUTXO elimina clases enteras de vulnerabilidades de contratos inteligentes que plagan a Ethereum"
+            "title": "Sin reentrada por construcción",
+            "description": "El modelo eUTXO elimina la clase de vulnerabilidades de reentrada de la que las máquinas virtuales basadas en cuentas deben protegerse en el código de la aplicación."
           },
           {
             "title": "Comisiones Predecibles",
-            "description": "Sin subastas de precio de gas ni extracción de MEV: las comisiones son estables y predecibles"
+            "description": "Sin subastas de gas como en la EVM: las comisiones son estables y predecibles, con menos superficie para el MEV"
           },
           {
             "title": "Descentralización Real",
@@ -300,24 +254,24 @@
       "sections": [
         {
           "title": "Modelo de Seguridad",
-          "content": "Ethereum",
+          "content": "El modelo de cuentas de Ethereum, con un estado global mutable, ha causado pérdidas de miles de millones por ataques de reentrada, exploits con préstamos flash y otras vulnerabilidades. El modelo eUTXO de Ergo hace imposibles estos vectores por diseño: cada UTXO se consume de forma atómica y no hay estado compartido que manipular.",
           "ergoAdvantage": "Sin hackeos de DAO, sin exploits de reentrada posibles. Seguridad por diseño, no por codificación cuidadosa."
         },
         {
           "title": "Economía de Comisiones",
-          "content": "Ethereum",
+          "content": "La subasta de gas de Ethereum provoca comisiones impredecibles, sobre todo cuando la red está congestionada. La extracción de MEV (ataques sándwich, frontrunning) grava aún más a los usuarios. El modelo de comisiones de Ergo es predecible, y su diseño consciente del MEV, con ordenación local de transacciones, reduce las oportunidades de extracción.",
           "ergoAdvantage": "Conoce tus comisiones antes de transaccionar. Sin picos de gas sorpresivos ni impuestos de MEV."
         },
         {
           "title": "Consenso y Descentralización",
-          "content": "Ethereum",
+          "content": "El paso de Ethereum a PoS concentró el poder en grandes stakers e introdujo nuevas vías de censura (cumplimiento de la OFAC por parte de los validadores). El PoW de Ergo, con Autolykos apto para GPU, mantiene la minería accesible y una mayor resistencia a la censura.",
           "ergoAdvantage": "Participación verdaderamente sin permiso en el consenso. Sin stake mínimo, sin cárteles de validadores."
         }
       ],
       "faq": [
         {
           "question": "¿Qué ventajas tiene Ergo sobre Ethereum?",
-          "answer": "Ergo ofrece comisiones predecibles sin extracción de MEV, elimina los ataques de reentrada por diseño, proporciona privacidad nativa a través de Sigma Protocols, mantiene la descentralización PoW y tiene tokens nativos de primera clase sin contratos envolventes."
+          "answer": "Ergo ofrece comisiones predecibles, fuerte resistencia al MEV, ausencia de reentrada a nivel de protocolo, privacidad nativa con protocolos Sigma, descentralización PoW y tokens nativos sin contratos envoltorio."
         },
         {
           "question": "¿Puede Ergo ejecutar dApps de Ethereum?",
@@ -329,13 +283,70 @@
         },
         {
           "question": "¿Es Ergo más rápido que Ethereum?",
-          "answer": "Ergo tiene bloques de ~2 minutos vs Ethereum"
+          "answer": "Ergo tiene bloques de unos 2 minutos frente a los ~12 segundos de Ethereum, pero su modelo UTXO permite la validación en paralelo y la próxima tecnología de subbloques reducirá mucho los tiempos de confirmación."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW (Autolykos v2, pensado para GPU)",
+          "competitor": "PoS (Beacon/Gasper)"
+        },
+        {
+          "feature": "Lanzamiento y distribución",
+          "ergo": "Lanzamiento justo: sin ICO, sin premine, sin capital riesgo",
+          "competitor": "ICO y premine"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (UTXO programable)",
+          "competitor": "Modelo de cuentas (estado global)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript y protocolos Sigma",
+          "competitor": "Solidity/Vyper (EVM, Turing completo)"
+        },
+        {
+          "feature": "Privacidad en L1",
+          "ergo": "Privacidad programable (protocolos Sigma)",
+          "competitor": "Ninguna en L1 (cuentas transparentes)"
+        },
+        {
+          "feature": "Renta de almacenamiento",
+          "ergo": "Tarifa por cajas inactivas (tras 4 años)",
+          "competitor": "No tiene (el estado crece sin límite)"
+        },
+        {
+          "feature": "Resistencia al MEV",
+          "ergo": "Tenida en cuenta en el diseño (eUTXO y orden local)",
+          "competitor": "MEV alto (ataques sándwich, frontrunning)"
+        },
+        {
+          "feature": "Comisiones y finalidad",
+          "ergo": "Comisión de ~0,01 $; bloques de ~2 min; liquidación probabilística PoW",
+          "competitor": "Comisiones altas en L1; slots de ~12 s; finalidad en ~15 min"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza, pruebas de ~1 MB)",
+          "competitor": "Sincronización ligera (requiere nodos de confianza)"
+        },
+        {
+          "feature": "Resistencia a la censura",
+          "ergo": "Alta (PoW, sin validadores a los que presionar)",
+          "competitor": "Más débil (validadores que siguen a la OFAC)"
+        },
+        {
+          "feature": "Activos nativos",
+          "ergo": "Tokens nativos de L1 (sin contratos envoltorio)",
+          "competitor": "Contratos ERC-20/721 (envoltorio)"
         }
       ]
     },
     "cardano": {
       "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025: Hermanos eUTXO con Diferentes Filosofías",
+      "seoTitle": "Ergo vs Cardano: Hermanos eUTXO con Diferentes Filosofías",
       "seoDescription": "Compara Ergo y Cardano: ambos usan eUTXO, pero Ergo tiene consenso PoW, storage rent, lanzamiento justo y privacidad nativa con Sigma Protocols.",
       "summary": {
         "headline": "Hermanos eUTXO con ADN Diferente",
@@ -347,7 +358,7 @@
           },
           {
             "title": "Lanzamiento Justo",
-            "description": "Sin ICO, sin preminado, sin asignación a VC: Ergo"
+            "description": "Sin ICO, sin preminado, sin asignación a inversores: 95,57 % para los mineros y 4,43 % para una tesorería"
           },
           {
             "title": "Storage Rent",
@@ -355,7 +366,7 @@
           },
           {
             "title": "Privacidad Nativa",
-            "description": "Sigma Protocols integrados vs Cardano"
+            "description": "Protocolos Sigma integrados frente a la sidechain Midnight que planea Cardano"
           }
         ]
       },
@@ -367,7 +378,7 @@
         },
         {
           "title": "Distribución de Tokens",
-          "content": "Cardano tuvo un ICO y asignación para la fundación. Ergo no tuvo ICO, sin preminado y sin inversores de VC. Todo ERG se gana a través de la minería, similar a Bitcoin",
+          "content": "Cardano tuvo una ICO y una asignación para la fundación. Ergo no tuvo ICO, ni preminado, ni inversores de capital riesgo. Los ERG se emiten bloque a bloque: el 95,57 % para los mineros y el 4,43 % para una tesorería, que se pagó durante los primeros 2,5 años.",
           "ergoAdvantage": "Sin ventaja para insiders. Todos compiten en igualdad de condiciones desde el primer día."
         },
         {
@@ -383,17 +394,74 @@
         },
         {
           "question": "¿Está Ergo relacionado con Cardano?",
-          "answer": "Sí, históricamente. Alex Chepurnoy (Ergo"
+          "answer": "Sí, históricamente. Alex Chepurnoy, fundador de Ergo, fue desarrollador principal en IOHK, la empresa que desarrolla Cardano. Ambos proyectos comparten el rigor académico, pero tomaron decisiones de diseño distintas."
         },
         {
           "question": "¿Cuál es mejor para DeFi, Ergo o Cardano?",
-          "answer": "Both support DeFi on eUTXO. Ergo has pioneering references such as ErgoDEX/Spectrum and SigmaUSD, while Cardano has a larger live DeFi ecosystem. The better choice depends on whether you value Ergo PoW/fair-launch design and smaller experimental surface or Cardano larger liquidity and app count."
+          "answer": "Ambas admiten DeFi sobre eUTXO. Ergo cuenta con implementaciones pioneras como ErgoDEX y SigmaUSD. Cardano tiene más proyectos gracias a su mayor ecosistema. El PoW y la renta de almacenamiento dan a Ergo propiedades distintas de seguridad y sostenibilidad."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW (Autolykos v2, pensado para GPU)",
+          "competitor": "PoS (Ouroboros)"
+        },
+        {
+          "feature": "Lanzamiento y distribución",
+          "ergo": "Lanzamiento justo: sin ICO, sin premine, sin capital riesgo",
+          "competitor": "ICO y parte de la fundación"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (UTXO programable)",
+          "competitor": "eUTXO (Plutus)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript y protocolos Sigma",
+          "competitor": "Plutus/Aiken (eUTXO)"
+        },
+        {
+          "feature": "Privacidad en L1",
+          "ergo": "Privacidad programable (protocolos Sigma)",
+          "competitor": "Ninguna en L1 (cadena lateral Midnight prevista)"
+        },
+        {
+          "feature": "Renta de almacenamiento",
+          "ergo": "Tarifa por cajas inactivas (tras 4 años)",
+          "competitor": "No tiene"
+        },
+        {
+          "feature": "Resistencia al MEV",
+          "ergo": "Tenida en cuenta en el diseño (eUTXO y orden local)",
+          "competitor": "MEV menor (ayuda eUTXO)"
+        },
+        {
+          "feature": "Comisiones y finalidad",
+          "ergo": "Comisión de ~0,01 $; bloques de ~2 min; liquidación probabilística PoW",
+          "competitor": "Comisiones bajas; bloques de ~20 s"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza, pruebas de ~1 MB)",
+          "competitor": "Mithril (otro enfoque)"
+        },
+        {
+          "feature": "Resistencia a la censura",
+          "ergo": "Alta (PoW, sin validadores a los que presionar)",
+          "competitor": "Media (PoS, pools de stake)"
+        },
+        {
+          "feature": "Activos nativos",
+          "ergo": "Tokens nativos de L1 (sin contratos envoltorio)",
+          "competitor": "Activos nativos (similar a Ergo)"
         }
       ]
     },
     "monero": {
       "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025: Enfoques de Privacidad Comparados",
+      "seoTitle": "Ergo vs Monero: Enfoques de Privacidad Comparados",
       "seoDescription": "Compara la privacidad de Ergo y Monero: Sigma Protocols vs Firmas en Anillo, privacidad opcional vs obligatoria, contratos inteligentes y consideraciones regulatorias.",
       "summary": {
         "headline": "Privacidad: Obligatoria vs Programable",
@@ -401,11 +469,11 @@
         "points": [
           {
             "title": "Privacidad Programable",
-            "description": "Ergo"
+            "description": "Los protocolos Sigma de Ergo permiten la divulgación selectiva: demuestra lo necesario sin revelarlo todo"
           },
           {
             "title": "Contratos Inteligentes",
-            "description": "Capacidades DeFi completas que Monero"
+            "description": "Capacidades DeFi completas que el modelo de privacidad de Monero no admite"
           },
           {
             "title": "Flexibilidad Regulatoria",
@@ -425,19 +493,19 @@
         },
         {
           "title": "Capacidades de Contratos Inteligentes",
-          "content": "Monero",
+          "content": "El modelo de privacidad de Monero (firmas de anillo, direcciones ocultas) es incompatible con contratos inteligentes complejos. Los protocolos Sigma de Ergo funcionan dentro del modelo eUTXO y permiten aplicaciones DeFi privadas.",
           "ergoAdvantage": "DEXs privados, protocolos de préstamos y stablecoins son posibles en Ergo pero no en Monero."
         },
         {
           "title": "Panorama Regulatorio",
-          "content": "Monero ha sido eliminado de muchos exchanges debido a la presión regulatoria sobre las monedas de privacidad obligatoria. Ergo",
+          "content": "Monero ha sido retirado de muchos exchanges por la presión regulatoria sobre las monedas de privacidad obligatoria. El modelo de privacidad opcional de Ergo ofrece más flexibilidad y, aun así, permite una privacidad fuerte cuando hace falta.",
           "ergoAdvantage": "Mejor accesibilidad en exchanges manteniendo capacidades de privacidad para quienes las necesiten."
         }
       ],
       "faq": [
         {
           "question": "¿Es Ergo una moneda de privacidad como Monero?",
-          "answer": "Ergo tiene sólidas capacidades de privacidad a través de Sigma Protocols, pero la privacidad es opcional en lugar de obligatoria. Esto da a los usuarios elección y permite contratos inteligentes que Monero no puede"
+          "answer": "Ergo ofrece una privacidad sólida mediante los protocolos Sigma, pero es opcional y no obligatoria. Eso da libertad de elección a los usuarios y permite contratos inteligentes que Monero no puede ofrecer."
         },
         {
           "question": "¿Cuál es más privado, Ergo o Monero?",
@@ -447,27 +515,84 @@
           "question": "¿Puede Ergo usarse para transacciones privadas?",
           "answer": "Sí. ErgoMixer y los Sigma Protocols permiten transacciones privadas. La diferencia es que los usuarios de Ergo eligen cuándo usar las características de privacidad en lugar de tenerlas impuestas."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW (Autolykos v2, pensado para GPU)",
+          "competitor": "PoW (RandomX, pensado para CPU)"
+        },
+        {
+          "feature": "Lanzamiento y distribución",
+          "ergo": "Lanzamiento justo: sin ICO, sin premine, sin capital riesgo",
+          "competitor": "Lanzamiento justo: sin premine"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (UTXO programable)",
+          "competitor": "UTXO (firmas de anillo)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript y protocolos Sigma",
+          "competitor": "No tiene (centrada en la privacidad)"
+        },
+        {
+          "feature": "Privacidad en L1",
+          "ergo": "Privacidad programable (protocolos Sigma)",
+          "competitor": "Privacidad por defecto (firmas de anillo)"
+        },
+        {
+          "feature": "Renta de almacenamiento",
+          "ergo": "Tarifa por cajas inactivas (tras 4 años)",
+          "competitor": "No tiene"
+        },
+        {
+          "feature": "Resistencia al MEV",
+          "ergo": "Tenida en cuenta en el diseño (eUTXO y orden local)",
+          "competitor": "MEV bajo (sin DeFi)"
+        },
+        {
+          "feature": "Comisiones y finalidad",
+          "ergo": "Comisión de ~0,01 $; bloques de ~2 min; liquidación probabilística PoW",
+          "competitor": "Comisiones bajas; bloques de ~2 min"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza, pruebas de ~1 MB)",
+          "competitor": "Nodos remotos (basado en confianza)"
+        },
+        {
+          "feature": "Resistencia a la censura",
+          "ergo": "Alta (PoW, sin validadores a los que presionar)",
+          "competitor": "Alta (PoW y privacidad)"
+        },
+        {
+          "feature": "Activos nativos",
+          "ergo": "Tokens nativos de L1 (sin contratos envoltorio)",
+          "competitor": "No tiene (solo XMR)"
+        }
       ]
     },
     "zcash": {
       "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025: Sigma Protocols vs zk-SNARKs de Privacidad",
+      "seoTitle": "Ergo vs Zcash: Sigma Protocols vs zk-SNARKs de Privacidad",
       "seoDescription": "Compara Ergo y Zcash: Sigma Protocols vs zk-SNARKs, sin configuración de confianza, contratos inteligentes, lanzamiento justo vs recompensa para fundadores.",
       "summary": {
         "headline": "Conocimiento Cero Sin Configuración de Confianza",
-        "subheadline": "Ambos permiten pruebas ZK, pero Ergo",
+        "subheadline": "Ambas permiten pruebas ZK, pero los protocolos Sigma de Ergo no requieren una ceremonia de configuración de confianza.",
         "points": [
           {
             "title": "Sin Configuración de Confianza",
-            "description": "Los Sigma Protocols no"
+            "description": "Los protocolos Sigma no necesitan ceremonias de configuración de confianza que puedan verse comprometidas"
           },
           {
             "title": "Contratos Inteligentes",
-            "description": "Capacidades DeFi completas vs Zcash"
+            "description": "Capacidades DeFi completas frente a la programabilidad limitada de Zcash"
           },
           {
             "title": "Lanzamiento Justo",
-            "description": "Sin recompensa para fundadores ni impuesto de desarrollo: todas las monedas ganadas a través de la minería"
+            "description": "Sin ICO, sin preminado, sin asignación a inversores: 95,57 % para los mineros y 4,43 % para una tesorería"
           },
           {
             "title": "Privacidad Composable",
@@ -478,12 +603,12 @@
       "sections": [
         {
           "title": "Preocupación por la Configuración de Confianza",
-          "content": "Zcash",
+          "content": "Los zk-SNARK de Zcash exigieron una ceremonia de configuración de confianza. Si algún participante conservó su secreto, podría crear monedas sin límite. Zcash ha celebrado varias ceremonias, pero el riesgo sigue ahí. Los protocolos Sigma de Ergo no requieren configuración de confianza.",
           "ergoAdvantage": "Seguridad matemática sin suposiciones de confianza de la ceremonia."
         },
         {
           "title": "Tokenomics",
-          "content": "Zcash tuvo un 20% ",
+          "content": "En Zcash, el 20 % de las recompensas de bloque fue a fundadores e inversores durante los primeros cuatro años y después a un fondo de desarrollo. Ergo no tuvo ICO ni preminado. Los ERG se emiten bloque a bloque: el 95,57 % para los mineros y el 4,43 % para una tesorería, que se pagó durante los primeros 2,5 años.",
           "ergoAdvantage": "Incentivos alineados sin ventajas para insiders."
         }
       ],
@@ -494,13 +619,70 @@
         },
         {
           "question": "¿Cuál tiene mejor tecnología de privacidad?",
-          "answer": "Ambos son criptográficamente sólidos. Los zk-SNARKs producen pruebas más pequeñas pero requieren configuración de confianza. Los Sigma Protocols no tienen riesgo de configuración pero pruebas más grandes. Ergo"
+          "answer": "Ambas son criptográficamente sólidas. Los zk-SNARK producen pruebas más pequeñas, pero necesitan una configuración de confianza. Los protocolos Sigma no tienen ese riesgo, aunque sus pruebas son mayores. La ventaja de Ergo es la integración con los contratos inteligentes."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW (Autolykos v2, pensado para GPU)",
+          "competitor": "PoW (Equihash, ASIC)"
+        },
+        {
+          "feature": "Lanzamiento y distribución",
+          "ergo": "Lanzamiento justo: sin ICO, sin premine, sin capital riesgo",
+          "competitor": "20 % para los fundadores"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (UTXO programable)",
+          "competitor": "UTXO y pools protegidos"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript y protocolos Sigma",
+          "competitor": "Scripts limitados"
+        },
+        {
+          "feature": "Privacidad en L1",
+          "ergo": "Privacidad programable (protocolos Sigma)",
+          "competitor": "Pools protegidos opcionales"
+        },
+        {
+          "feature": "Renta de almacenamiento",
+          "ergo": "Tarifa por cajas inactivas (tras 4 años)",
+          "competitor": "No tiene"
+        },
+        {
+          "feature": "Resistencia al MEV",
+          "ergo": "Tenida en cuenta en el diseño (eUTXO y orden local)",
+          "competitor": "MEV bajo (poco DeFi)"
+        },
+        {
+          "feature": "Comisiones y finalidad",
+          "ergo": "Comisión de ~0,01 $; bloques de ~2 min; liquidación probabilística PoW",
+          "competitor": "Comisiones bajas; bloques de ~75 s"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza, pruebas de ~1 MB)",
+          "competitor": "Monedero ligero (basado en confianza)"
+        },
+        {
+          "feature": "Resistencia a la censura",
+          "ergo": "Alta (PoW, sin validadores a los que presionar)",
+          "competitor": "Media (PoW, pero red más pequeña)"
+        },
+        {
+          "feature": "Activos nativos",
+          "ergo": "Tokens nativos de L1 (sin contratos envoltorio)",
+          "competitor": "No tiene (solo ZEC)"
         }
       ]
     },
     "solana": {
       "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025: Concesiones entre Descentralización y Velocidad",
+      "seoTitle": "Ergo vs Solana: Concesiones entre Descentralización y Velocidad",
       "seoDescription": "Compara Ergo y Solana: PoW vs PoS, descentralización vs TPS, lanzamiento justo vs financiación de VC y enfoques de sostenibilidad.",
       "summary": {
         "headline": "Descentralización Sobre Teatro de Velocidad",
@@ -516,7 +698,7 @@
           },
           {
             "title": "Estabilidad de la Red",
-            "description": "Sin interrupciones vs Solana"
+            "description": "Sin interrupciones frente a las paradas frecuentes de la red de Solana"
           },
           {
             "title": "Seguridad Sostenible",
@@ -527,12 +709,12 @@
       "sections": [
         {
           "title": "Realidad de la Descentralización",
-          "content": "Solana",
+          "content": "El alto rendimiento de Solana exige hardware caro (más de 50 000 $), lo que limita la validación a entidades con muchos fondos. La minería con GPU de Ergo permite participar en el consenso a cualquiera con hardware de consumo.",
           "ergoAdvantage": "La descentralización real significa que cualquiera puede ejecutar un nodo y minar, no solo validadores bien financiados."
         },
         {
           "title": "Distribución de Tokens",
-          "content": "Solana tuvo financiación significativa de VC y asignación interna. Casi el 50% de los tokens fueron a insiders antes de la disponibilidad pública. Ergo no tuvo ICO, sin preminado, sin VC: todos los tokens se minan.",
+          "content": "Solana tuvo financiación significativa de VC y asignación interna. Casi el 50% de los tokens fueron a insiders antes de la disponibilidad pública. Ergo no tuvo ICO, sin preminado, sin VC. Los ERG se emiten bloque a bloque: el 95,57 % para los mineros y el 4,43 % para una tesorería, que se pagó durante los primeros 2,5 años.",
           "ergoAdvantage": "Sin ventaja para insiders. Competencia justa desde el primer día."
         },
         {
@@ -544,17 +726,74 @@
       "faq": [
         {
           "question": "¿Por qué Ergo es más lento que Solana?",
-          "answer": "Ergo prioriza la seguridad y la descentralización sobre la velocidad bruta. Solana"
+          "answer": "Ergo antepone la seguridad y la descentralización a la velocidad. La rapidez de Solana tiene su coste: requisitos caros para los validadores, caídas de la red y dudas sobre la centralización."
         },
         {
           "question": "¿Es Solana más descentralizado que Ergo?",
-          "answer": "No. Solana"
+          "answer": "No. Los altos requisitos de hardware de Solana concentran a los validadores en entidades con muchos fondos. La minería con GPU de Ergo permite una participación más amplia. La descentralización real no depende del número de validadores, sino de la accesibilidad."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW (Autolykos v2, pensado para GPU)",
+          "competitor": "PoS y Proof of History"
+        },
+        {
+          "feature": "Lanzamiento y distribución",
+          "ergo": "Lanzamiento justo: sin ICO, sin premine, sin capital riesgo",
+          "competitor": "Capital riesgo, gran parte para personas internas"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (UTXO programable)",
+          "competitor": "Modelo de cuentas (Sealevel paralelo)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript y protocolos Sigma",
+          "competitor": "Rust/C (SVM)"
+        },
+        {
+          "feature": "Privacidad en L1",
+          "ergo": "Privacidad programable (protocolos Sigma)",
+          "competitor": "Ninguna en L1"
+        },
+        {
+          "feature": "Renta de almacenamiento",
+          "ergo": "Tarifa por cajas inactivas (tras 4 años)",
+          "competitor": "Renta por cuentas (otro modelo)"
+        },
+        {
+          "feature": "Resistencia al MEV",
+          "ergo": "Tenida en cuenta en el diseño (eUTXO y orden local)",
+          "competitor": "MEV alto (comisiones prioritarias, Jito)"
+        },
+        {
+          "feature": "Comisiones y finalidad",
+          "ergo": "Comisión de ~0,01 $; bloques de ~2 min; liquidación probabilística PoW",
+          "competitor": "Comisiones muy bajas; menos de 1 s; finalidad rápida"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza, pruebas de ~1 MB)",
+          "competitor": "Requiere un RPC de confianza"
+        },
+        {
+          "feature": "Resistencia a la censura",
+          "ergo": "Alta (PoW, sin validadores a los que presionar)",
+          "competitor": "Más débil (validadores concentrados)"
+        },
+        {
+          "feature": "Activos nativos",
+          "ergo": "Tokens nativos de L1 (sin contratos envoltorio)",
+          "competitor": "Tokens SPL (mediante programa)"
         }
       ]
     },
     "cbdc": {
       "name": "CBDCs",
-      "seoTitle": "Ergo vs CBDCs 2025: Dinero Descentralizado vs Monedas Digitales de Bancos Centrales",
+      "seoTitle": "Ergo vs CBDCs: Dinero Descentralizado vs Monedas Digitales de Bancos Centrales",
       "seoDescription": "Compara la blockchain de Ergo con las Monedas Digitales de Bancos Centrales: privacidad, resistencia a la censura, dinero programable y libertad financiera.",
       "summary": {
         "headline": "Dinero Sin Amos vs Control Programable",
@@ -570,7 +809,7 @@
           },
           {
             "title": "Sin Fecha de Vencimiento",
-            "description": "Tu dinero no"
+            "description": "Tu dinero no caduca, frente a fechas de vencimiento programables"
           },
           {
             "title": "Auto-Custodia",
@@ -581,12 +820,12 @@
       "sections": [
         {
           "title": "Vigilancia vs Privacidad",
-          "content": "Las CBDCs dan a los bancos centrales visibilidad completa de cada transacción. Pueden rastrear, analizar y perfilar todos los gastos. Ergo",
+          "content": "Las CBDC dan a los bancos centrales visibilidad total de cada transacción. Pueden rastrear, analizar y perfilar todos los gastos. Los protocolos Sigma de Ergo permiten privacidad con divulgación selectiva, solo cuando el usuario lo decide.",
           "ergoAdvantage": "La privacidad financiera es un derecho humano. Ergo la protege; las CBDCs la eliminan."
         },
         {
           "title": "Control Programable",
-          "content": "Las CBDCs pueden programarse con restricciones de gasto, fechas de vencimiento, límites geográficos y listas de comerciantes aprobados. Tu dinero se convierte en una herramienta de control. Ergo",
+          "content": "Las CBDC pueden programarse con restricciones de gasto, fechas de caducidad, límites geográficos y listas de comercios autorizados. Tu dinero se convierte en una herramienta de control. La programabilidad de Ergo sirve a los usuarios, no a las autoridades.",
           "ergoAdvantage": "Contratos inteligentes que empoderan a los usuarios, no que los restringen."
         },
         {
@@ -598,7 +837,7 @@
       "faq": [
         {
           "question": "¿Por qué debería preocuparme por las CBDCs?",
-          "answer": "Las CBDCs dan a los gobiernos un control sin precedentes sobre el dinero: vigilancia de todas las transacciones, capacidad de congelar cuentas, restricciones programables y posibles tasas de interés negativas. Son"
+          "answer": "Las CBDC dan a los gobiernos un control sin precedentes sobre el dinero: vigilancia de todas las transacciones, congelación de cuentas, restricciones programables y posibles tipos de interés negativos. Son lo contrario de la libertad financiera."
         },
         {
           "question": "¿Cómo protege Ergo contra el control al estilo CBDC?",
@@ -608,19 +847,76 @@
           "question": "¿Pueden coexistir Ergo y las CBDCs?",
           "answer": "Sí, pero sirven para propósitos opuestos. Las CBDCs son herramientas de control; Ergo es una herramienta de libertad. A medida que se implementan las CBDCs, alternativas como Ergo se vuelven más importantes para preservar la autonomía financiera."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW (Autolykos v2, pensado para GPU)",
+          "competitor": "Centralizado (con permiso)"
+        },
+        {
+          "feature": "Lanzamiento y distribución",
+          "ergo": "Lanzamiento justo: sin ICO, sin premine, sin capital riesgo",
+          "competitor": "100 % controlado por el banco central"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (UTXO programable)",
+          "competitor": "Cuentas (registro centralizado)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript y protocolos Sigma",
+          "competitor": "Restricciones programables"
+        },
+        {
+          "feature": "Privacidad en L1",
+          "ergo": "Privacidad programable (protocolos Sigma)",
+          "competitor": "Vigilancia total"
+        },
+        {
+          "feature": "Renta de almacenamiento",
+          "ergo": "Tarifa por cajas inactivas (tras 4 años)",
+          "competitor": "No aplica (centralizado)"
+        },
+        {
+          "feature": "Resistencia al MEV",
+          "ergo": "Tenida en cuenta en el diseño (eUTXO y orden local)",
+          "competitor": "No aplica (sin mercado abierto)"
+        },
+        {
+          "feature": "Comisiones y finalidad",
+          "ergo": "Comisión de ~0,01 $; bloques de ~2 min; liquidación probabilística PoW",
+          "competitor": "Sin comisiones (pero con control total)"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza, pruebas de ~1 MB)",
+          "competitor": "No aplica (centralizado)"
+        },
+        {
+          "feature": "Resistencia a la censura",
+          "ergo": "Alta (PoW, sin validadores a los que presionar)",
+          "competitor": "Ninguna (totalmente censurable)"
+        },
+        {
+          "feature": "Activos nativos",
+          "ergo": "Tokens nativos de L1 (sin contratos envoltorio)",
+          "competitor": "Una sola moneda"
+        }
       ]
     },
     "vc-chains": {
       "name": "Cadenas Financiadas por VC",
-      "seoTitle": "Ergo vs Blockchains Financiadas por VC 2025: Lanzamiento Justo vs Asignación Interna",
-      "seoDescription": "Compara Ergo",
+      "seoTitle": "Ergo vs Blockchains Financiadas por VC: Lanzamiento Justo vs Asignación Interna",
+      "seoDescription": "Compara el lanzamiento justo de Ergo con las blockchains financiadas por capital riesgo: distribución de tokens, gobernanza, incentivos y sostenibilidad a largo plazo.",
       "summary": {
         "headline": "Construido para Usuarios, No para Inversores",
         "subheadline": "Las cadenas de VC optimizan para el retorno de los inversores. Ergo optimiza para el empoderamiento del usuario.",
         "points": [
           {
             "title": "Distribución Justa",
-            "description": "Todo ERG se mina: sin asignación interna, sin ICO, sin preminado"
+            "description": "Sin ICO, sin preminado, sin asignación a inversores: 95,57 % para los mineros y 4,43 % para una tesorería"
           },
           {
             "title": "Incentivos Alineados",
@@ -639,42 +935,99 @@
       "sections": [
         {
           "title": "Distribución de Tokens",
-          "content": "Las cadenas de VC típicas asignan del 40 al 60% de los tokens a insiders: fundadores, equipo, asesores y VC. Estos tokens se desbloquean con el tiempo, creando presión de venta constante. Ergo tiene cero asignación interna: todo ERG se mina a través de PoW.",
+          "content": "Las cadenas de VC típicas asignan del 40 al 60% de los tokens a insiders: fundadores, equipo, asesores y VC. Estos tokens se desbloquean con el tiempo, creando presión de venta constante. Ergo no tiene asignaciones para inversores. Los ERG se emiten bloque a bloque: el 95,57 % para los mineros y el 4,43 % para una tesorería, que se pagó durante los primeros 2,5 años.",
           "ergoAdvantage": "Sin desbloqueos de tokens, sin ventas masivas de insiders. El suministro es predecible y justo."
         },
         {
           "title": "Alineación de Incentivos",
-          "content": "Los proyectos financiados por VC deben generar retornos para los inversores. Esto a menudo significa priorizar el precio del token sobre la tecnología, acelerar la llegada al mercado o alejarse de la visión original. Ergo",
+          "content": "Los proyectos financiados por capital riesgo deben dar rentabilidad a sus inversores. A menudo eso significa anteponer el precio del token a la tecnología, salir al mercado con prisas o abandonar la visión original. En Ergo los únicos interesados son los usuarios y los mineros.",
           "ergoAdvantage": "Desarrollo enfocado en la tecnología y los usuarios, no en el retorno de los inversores."
         },
         {
           "title": "Realidad de la Gobernanza",
-          "content": "A pesar de ",
+          "content": "Pese a hablar de «gobernanza descentralizada», las cadenas de capital riesgo suelen estar controladas por fundaciones con grandes participaciones de tokens. La gobernanza de Ergo surge del consenso de la comunidad y de las señales de los mineros.",
           "ergoAdvantage": "Descentralización real en la toma de decisiones, no teatro."
         }
       ],
       "faq": [
         {
-          "question": "¿Qué",
+          "question": "¿Qué problema tienen las blockchains financiadas por capital riesgo?",
           "answer": "La financiación de VC crea incentivos desalineados: los proyectos deben generar retornos para los inversores, lo que lleva a ventas masivas de tokens, desarrollo apresurado y gobernanza controlada por grandes participantes en lugar de usuarios."
         },
         {
           "question": "¿Cómo se financia Ergo sin VC?",
-          "answer": "Ergo tiene una tesorería financiada por una porción de las recompensas de bloque (similar a Zcash"
+          "answer": "La Ergo Foundation recibió el 4,43 % del suministro total, liberado por un contrato durante los primeros 2,5 años. Esos pagos ya terminaron y ningún inversor tiene una parte reservada."
         },
         {
           "question": "¿Por qué importa el lanzamiento justo?",
           "answer": "El lanzamiento justo significa que todos compiten en igualdad de condiciones desde el primer día. Ningún insider recibió tokens más baratos que tú. Esto crea genuina descentralización e incentivos comunitarios alineados."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW (Autolykos v2, pensado para GPU)",
+          "competitor": "Variantes de PoS y DPoS"
+        },
+        {
+          "feature": "Lanzamiento y distribución",
+          "ergo": "Lanzamiento justo: sin ICO, sin premine, sin capital riesgo",
+          "competitor": "40–60 % para personas internas y capital riesgo"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (UTXO programable)",
+          "competitor": "Modelo de cuentas (varios)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript y protocolos Sigma",
+          "competitor": "Suelen ser compatibles con EVM"
+        },
+        {
+          "feature": "Privacidad en L1",
+          "ergo": "Privacidad programable (protocolos Sigma)",
+          "competitor": "Normalmente ninguna"
+        },
+        {
+          "feature": "Renta de almacenamiento",
+          "ergo": "Tarifa por cajas inactivas (tras 4 años)",
+          "competitor": "Normalmente ninguna"
+        },
+        {
+          "feature": "Resistencia al MEV",
+          "ergo": "Tenida en cuenta en el diseño (eUTXO y orden local)",
+          "competitor": "Normalmente MEV alto"
+        },
+        {
+          "feature": "Comisiones y finalidad",
+          "ergo": "Comisión de ~0,01 $; bloques de ~2 min; liquidación probabilística PoW",
+          "competitor": "Variables; a menudo subvencionadas al principio"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza, pruebas de ~1 MB)",
+          "competitor": "Normalmente basado en confianza"
+        },
+        {
+          "feature": "Resistencia a la censura",
+          "ergo": "Alta (PoW, sin validadores a los que presionar)",
+          "competitor": "Débil (validadores a menudo centralizados)"
+        },
+        {
+          "feature": "Activos nativos",
+          "ergo": "Tokens nativos de L1 (sin contratos envoltorio)",
+          "competitor": "Normalmente al estilo ERC-20"
+        }
       ]
     },
     "kaspa": {
       "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025: Contratos Inteligentes, Sostenibilidad y PoW Comparados",
+      "seoTitle": "Ergo vs Kaspa: Contratos Inteligentes, Sostenibilidad y PoW Comparados",
       "seoDescription": "Comparación Ergo vs Kaspa: contratos inteligentes eUTXO vs pagos puros, storage rent vs sin renta, características de privacidad y sostenibilidad a largo plazo.",
       "summary": {
         "headline": "PoW con Contratos Inteligentes vs PoW Enfocado en Velocidad",
-        "subheadline": "Ambas son cadenas PoW con lanzamiento justo, pero Ergo añade contratos inteligentes, privacidad y características de sostenibilidad que Kaspa no tiene.",
+        "subheadline": "Ambas son cadenas PoW de lanzamiento justo. Ergo da prioridad a los contratos inteligentes, la privacidad nativa y la renta de almacenamiento; Kaspa, a la confirmación rápida mediante blockDAG. Distintos equilibrios para distintos usos.",
         "points": [
           {
             "title": "Contratos Inteligentes",
@@ -702,24 +1055,24 @@
         },
         {
           "title": "Accesibilidad a la Minería",
-          "content": "Ergo",
+          "content": "Autolykos, de Ergo, exige mucha memoria y resiste a los ASIC, por lo que la minería sigue al alcance de quien tiene una GPU. Para kHeavyHash, de Kaspa, ya existen ASIC, lo que puede centralizar la minería.",
           "ergoAdvantage": "La minería GPU sigue siendo viable, promoviendo la descentralización."
         },
         {
           "title": "Sostenibilidad a Largo Plazo",
-          "content": "Ambas cadenas eventualmente agotarán las recompensas de bloque. Ergo",
+          "content": "A ambas cadenas se les acabarán las recompensas de bloque. La renta de almacenamiento de Ergo da a los mineros un ingreso adicional de los UTXO sin uso. Kaspa dependerá por completo de las comisiones de transacción.",
           "ergoAdvantage": "El storage rent garantiza un presupuesto de seguridad sostenible."
         },
         {
           "title": "Compensación Velocidad vs Seguridad",
-          "content": "Kaspa",
+          "content": "El BlockDAG de Kaspa logra bloques de ~1 segundo, pero necesita un consenso complejo. Los bloques de ~2 minutos de Ergo son más sencillos y de seguridad demostrada, y los NiPoPoWs permiten una verificación rápida.",
           "ergoAdvantage": "Diseño más simple y probado en batalla con soporte para clientes ligeros."
         }
       ],
       "faq": [
         {
           "question": "¿Es Kaspa más rápido que Ergo?",
-          "answer": "Kaspa tiene tiempos de bloque más rápidos (~1 seg vs ~2 min), pero Ergo"
+          "answer": "Kaspa tiene bloques más rápidos (~1 s frente a ~2 min), pero los NiPoPoWs de Ergo permiten una verificación rápida. En DeFi, el modelo eUTXO de Ergo admite intercambios atómicos, mientras que la liquidación final sigue dependiendo de las confirmaciones PoW."
         },
         {
           "question": "¿Tiene Kaspa contratos inteligentes?",
@@ -731,17 +1084,64 @@
         },
         {
           "question": "¿Cuál tiene mejor economía a largo plazo?",
-          "answer": "Ergo"
+          "answer": "La renta de almacenamiento de Ergo da a los mineros un ingreso adicional tras la emisión. Kaspa dependerá sobre todo de las comisiones, así que ambos modelos siguen dependiendo del uso real y del mercado de comisiones."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW Autolykos (resistente a ASIC)",
+          "competitor": "PoW kHeavyHash (apto para ASIC)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "Compatibilidad total (ErgoScript)",
+          "competitor": "No tiene (previsto)"
+        },
+        {
+          "feature": "Tiempo de bloque",
+          "ergo": "~2 minutos",
+          "competitor": "~1 segundo"
+        },
+        {
+          "feature": "Privacidad",
+          "ergo": "Protocolos Sigma, ErgoMixer",
+          "competitor": "No tiene"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO (programable)",
+          "competitor": "UTXO (simple)"
+        },
+        {
+          "feature": "Seguridad a largo plazo",
+          "ergo": "Renta de almacenamiento y comisiones",
+          "competitor": "Solo comisiones"
+        },
+        {
+          "feature": "Clientes ligeros",
+          "ergo": "NiPoPoW (sin confianza)",
+          "competitor": "SPV (basado en confianza)"
+        },
+        {
+          "feature": "Lanzamiento justo",
+          "ergo": "Sí (sin premine)",
+          "competitor": "Sí (sin premine)"
+        },
+        {
+          "feature": "Ecosistema DeFi",
+          "ergo": "Activo (SigmaUSD, pools de oráculos)",
+          "competitor": "No tiene"
         }
       ]
     },
     "ravencoin": {
       "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025: Contratos Inteligentes, Privacidad y Características de Tokens Comparados",
+      "seoTitle": "Ergo vs Ravencoin: Contratos Inteligentes, Privacidad y Características de Tokens Comparados",
       "seoDescription": "Comparación Ergo vs Ravencoin: contratos inteligentes eUTXO vs scripting enfocado en activos, características de privacidad, capacidades DeFi y sostenibilidad.",
       "summary": {
         "headline": "Plataforma DeFi Completa vs Cadena Enfocada en Activos",
-        "subheadline": "Ambas permiten tokens nativos en PoW, pero Ergo añade contratos inteligentes, privacidad y DeFi que Ravencoin no puede",
+        "subheadline": "Ambos ofrecen tokens nativos sobre PoW. Ravencoin se centra en emitir y transferir activos; Ergo añade, sobre la misma base PoW + UTXO, contratos inteligentes programables con ErgoScript, privacidad nativa y un conjunto DeFi.",
         "points": [
           {
             "title": "Contratos Inteligentes",
@@ -764,7 +1164,7 @@
       "sections": [
         {
           "title": "Poder de los Contratos Inteligentes",
-          "content": "Ravencoin fue diseñado específicamente para la emisión de activos con scripting limitado. Ergo",
+          "content": "Ravencoin se diseñó específicamente para emitir activos, con scripting limitado. ErgoScript permite DeFi complejo: DEX, stablecoins, préstamos y más. Si necesitas algo más que transferir tokens, Ergo es la opción.",
           "ergoAdvantage": "Capacidades DeFi completas vs transferencias de activos simples."
         },
         {
@@ -779,7 +1179,7 @@
         },
         {
           "title": "Viabilidad a Largo Plazo",
-          "content": "Ambos enfrentan el desafío post-emisión. Ergo",
+          "content": "Ambas afrontan el reto posterior a la emisión. La renta de almacenamiento de Ergo añade, a nivel de protocolo, un ingreso para los mineros más allá de las comisiones. Ravencoin dependerá de las comisiones, de modo que su seguridad a largo plazo requiere una demanda sostenida.",
           "ergoAdvantage": "El storage rent garantiza un presupuesto de seguridad a largo plazo."
         }
       ],
@@ -794,21 +1194,68 @@
         },
         {
           "question": "¿Puede Ravencoin hacer DeFi?",
-          "answer": "No. Ravencoin"
+          "answer": "No. El scripting de Ravencoin se limita a operaciones con activos. Para DEX, stablecoins o préstamos necesitas los contratos inteligentes de Ergo."
         },
         {
           "question": "¿Cuál tiene una comunidad más grande?",
           "answer": "Ravencoin existe desde hace más tiempo y tiene una capitalización de mercado más grande. Ergo tiene una comunidad técnicamente más activa construyendo DeFi y herramientas."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "Autolykos PoW",
+          "competitor": "KAWPOW PoW"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "Completos (ErgoScript)",
+          "competitor": "Limitados (scripts de activos)"
+        },
+        {
+          "feature": "Tokens",
+          "ergo": "Uso general y tokens",
+          "competitor": "Centrada en emitir activos"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "Ecosistema activo",
+          "competitor": "No tiene"
+        },
+        {
+          "feature": "Privacidad",
+          "ergo": "Protocolos Sigma, ErgoMixer",
+          "competitor": "No tiene"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO",
+          "competitor": "UTXO y capa de activos"
+        },
+        {
+          "feature": "Seguridad a largo plazo",
+          "ergo": "Renta de almacenamiento",
+          "competitor": "Solo comisiones"
+        },
+        {
+          "feature": "Lanzamiento justo",
+          "ergo": "Sí",
+          "competitor": "Sí"
+        },
+        {
+          "feature": "Mensajes",
+          "ergo": "Mediante contratos",
+          "competitor": "Mensajes integrados"
+        }
       ]
     },
     "litecoin": {
       "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025: Contratos Inteligentes, Privacidad y Características Comparados",
+      "seoTitle": "Ergo vs Litecoin: Contratos Inteligentes, Privacidad y Características Comparados",
       "seoDescription": "Comparación Ergo vs Litecoin: contratos inteligentes eUTXO vs pagos simples, Sigma Protocols vs privacidad MWEB y capacidades DeFi.",
       "summary": {
         "headline": "PoW Moderno con Contratos Inteligentes vs Moneda de Pago Clásica",
-        "subheadline": "Litecoin es la plata digital del Bitcoin",
+        "subheadline": "Litecoin es la plata digital frente al oro de Bitcoin. Ergo es dinero programable con capacidades DeFi completas.",
         "points": [
           {
             "title": "Contratos Inteligentes",
@@ -831,12 +1278,12 @@
       "sections": [
         {
           "title": "Propósito y Visión",
-          "content": "Litecoin fue creado como ",
+          "content": "Litecoin nació como la «plata frente al oro de Bitcoin»: un Bitcoin más rápido y ligero para pagos. Ergo se construyó desde cero con contratos inteligentes, privacidad y sostenibilidad como funciones centrales. Visiones distintas, capacidades distintas.",
           "ergoAdvantage": "Construido para DeFi y dinero programable desde el primer día."
         },
         {
           "title": "Capacidades de Contratos Inteligentes",
-          "content": "Litecoin tiene scripting similar a Bitcoin: útil para multi-firma básica pero no para DeFi. Ergo",
+          "content": "Litecoin tiene un scripting similar al de Bitcoin: útil para multifirma básica, pero no para DeFi. ErgoScript permite DEX, stablecoins, préstamos y aplicaciones financieras complejas.",
           "ergoAdvantage": "Capacidades DeFi completas vs funcionalidad solo de pagos."
         },
         {
@@ -846,40 +1293,87 @@
         },
         {
           "title": "Descentralización de la Minería",
-          "content": "La minería de Litecoin está dominada por ASIC, concentrando el poder de hash. Ergo",
+          "content": "La minería de Litecoin está dominada por ASIC, lo que concentra la potencia de hash. Autolykos, de Ergo, sigue siendo apto para GPU y mantiene la minería al alcance de cualquiera.",
           "ergoAdvantage": "Participación de minería más descentralizada."
         }
       ],
       "faq": [
         {
           "question": "¿Es Litecoin más rápido que Ergo?",
-          "answer": "Ligeramente: bloques de 2,5 min vs 2 min. Pero para DeFi, Ergo"
+          "answer": "Un poco: bloques de 2,5 min frente a 2 min. Pero en DeFi, los intercambios atómicos de Ergo garantizan que una operación se cumpla entera o no se cumpla. La velocidad por sí sola no determina la utilidad."
         },
         {
           "question": "¿Cuál tiene mejor privacidad?",
-          "answer": "Enfoques diferentes. Litecoin usa MWEB (MimbleWimble), Ergo usa Sigma Protocols. Ergo"
+          "answer": "Son enfoques distintos. Litecoin usa MWEB (MimbleWimble) y Ergo usa los protocolos Sigma. El enfoque de Ergo se integra mejor con los contratos inteligentes."
         },
         {
           "question": "¿Puedo hacer DeFi en Litecoin?",
-          "answer": "No. Litecoin"
+          "answer": "No. El scripting de Litecoin es demasiado limitado. Para DEX, stablecoins o préstamos necesitas los contratos inteligentes de Ergo."
         },
         {
           "question": "¿Cuál es más descentralizado?",
           "answer": "Ergo, debido a la minería resistente a ASIC. La minería de Litecoin está dominada por granjas de ASIC, mientras que Ergo sigue siendo minable con GPU."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "PoW Autolykos (resistente a ASIC)",
+          "competitor": "PoW Scrypt (dominado por ASIC)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "Completos (ErgoScript)",
+          "competitor": "Limitados (como Bitcoin)"
+        },
+        {
+          "feature": "Privacidad",
+          "ergo": "Protocolos Sigma, ErgoMixer",
+          "competitor": "MWEB (opcional)"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "Ecosistema activo",
+          "competitor": "No tiene"
+        },
+        {
+          "feature": "Tiempo de bloque",
+          "ergo": "~2 minutos",
+          "competitor": "~2,5 minutos"
+        },
+        {
+          "feature": "Modelo de estado",
+          "ergo": "eUTXO",
+          "competitor": "UTXO"
+        },
+        {
+          "feature": "Seguridad a largo plazo",
+          "ergo": "Renta de almacenamiento",
+          "competitor": "Solo comisiones"
+        },
+        {
+          "feature": "Adopción",
+          "ergo": "En crecimiento",
+          "competitor": "Consolidada"
+        },
+        {
+          "feature": "Lanzamiento justo",
+          "ergo": "Sí",
+          "competitor": "Sí (minería temprana)"
+        }
       ]
     },
     "avalanche": {
       "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025: PoW con Lanzamiento Justo vs PoS Financiado por VC Comparados",
+      "seoTitle": "Ergo vs Avalanche: PoW con Lanzamiento Justo vs PoS Financiado por VC Comparados",
       "seoDescription": "Comparación Ergo vs Avalanche: lanzamiento justo vs financiación de VC, PoW resistente a ASIC vs PoS, eUTXO vs modelo de cuentas y verdadera descentralización.",
       "summary": {
         "headline": "PoW de Base Comunitaria vs PoS Respaldado por VC",
-        "subheadline": "Avalanche recaudó más de $290M de VC con asignaciones a insiders. Ergo tuvo cero preminado, cero dinero de VC: solo minería justa desde el bloque 1.",
+        "subheadline": "Avalanche recaudó más de 290 millones de dólares de fondos de capital riesgo, con asignaciones a insiders. Ergo no tuvo preminado ni dinero de fondos: cualquiera pudo minar desde el bloque 1.",
         "points": [
           {
             "title": "Distribución de Tokens",
-            "description": "Ergo: 100% minado, sin preminado. Avalanche: 50% a insiders/equipo/fundación"
+            "description": "Ergo: 95,57 % para mineros, 4,43 % tesorería. Avalanche: cerca del 50 % para el equipo, la fundación y los inversores"
           },
           {
             "title": "Consenso",
@@ -891,54 +1385,106 @@
           },
           {
             "title": "Protección contra MEV",
-            "description": "Ergo: sin frontrunning por diseño. Avalanche: la extracción de MEV es posible"
+            "description": "Ergo: menor superficie de front-running por diseño. Avalanche: la extracción de MEV es posible"
           }
         ]
       },
       "sections": [
         {
           "title": "Distribución de Tokens y Equidad",
-          "content": "Avalanche realizó múltiples rondas de financiación, recaudando más de $290M de VC incluyendo Andreessen Horowitz, Polychain y Three Arrows Capital. Aproximadamente el 50% de los tokens fue al equipo, fundación e inversores. Ergo tuvo cero preminado, cero ICO: cada ERG fue minado a través de PoW, asegurando ninguna ventaja para insiders.",
+          "content": "Avalanche realizó múltiples rondas de financiación, recaudando más de $290M de VC incluyendo Andreessen Horowitz, Polychain y Three Arrows Capital. Aproximadamente el 50% de los tokens fue al equipo, fundación e inversores. Ergo no tuvo ICO ni preminado. Los ERG se emiten bloque a bloque: el 95,57 % para los mineros y el 4,43 % para una tesorería, que se pagó durante los primeros 2,5 años.",
           "ergoAdvantage": "Verdadero lanzamiento justo sin asignación interna ni influencia de VC."
         },
         {
           "title": "Consenso y Resistencia a la Censura",
-          "content": "Avalanche usa Proof-of-Stake donde los validadores deben hacer stake de 2000 AVAX (equivalente a más de $50.000). Esto crea barreras de entrada y los validadores son identificables, convirtiéndolos en objetivos de presión regulatoria. Ergo",
+          "content": "Avalanche usa Proof-of-Stake y los validadores deben bloquear 2000 AVAX (más de 50 000 $). Eso crea barreras de entrada, y los validadores son identificables, por lo que son objetivo de la presión regulatoria. El PoW de Ergo permite minar de forma anónima a cualquiera con una GPU.",
           "ergoAdvantage": "Participación anónima y sin permiso en el consenso."
         },
         {
           "title": "MEV y Frontrunning",
-          "content": "Avalanche",
-          "ergoAdvantage": "Sin extracción de MEV significa trading más justo para los usuarios."
+          "content": "El modelo de cuentas y la finalidad rápida de Avalanche permiten extraer MEV: validadores y bots pueden adelantarse a las transacciones de los usuarios para ganar dinero. El modelo eUTXO de Ergo dificulta los patrones habituales de frontrunning porque las entradas y salidas de cada transacción son explícitas.",
+          "ergoAdvantage": "Una fuerte resistencia al MEV significa un comercio más justo para los usuarios."
         },
         {
           "title": "Modelo de Contratos Inteligentes",
-          "content": "Avalanche usa el EVM con Solidity: familiar para desarrolladores pero con problemas conocidos (reentrada, MEV). Ergo",
+          "content": "Avalanche usa la EVM con Solidity: familiar para los desarrolladores, pero con problemas conocidos (reentrada, MEV). ErgoScript sobre eUTXO es diferente, pero ofrece ventajas propias: ejecución determinista, procesamiento en paralelo y, por construcción, ausencia de reentrada a nivel de protocolo.",
           "ergoAdvantage": "Modelo de ejecución de contratos inteligentes más seguro."
         }
       ],
       "faq": [
         {
           "question": "¿Es Avalanche más rápido que Ergo?",
-          "answer": "Sí, Avalanche tiene finalidad de ~1 segundo vs Ergo"
+          "answer": "Sí, Avalanche tiene una finalidad de ~1 segundo frente a los ~10 minutos de Ergo. Pero esa velocidad tiene su coste: centralización por PoS, vulnerabilidad al MEV y menor resistencia a la censura."
         },
         {
           "question": "¿Por qué importa la financiación de VC?",
-          "answer": "Las cadenas respaldadas por VC tienen insiders que recibieron tokens baratos y pueden tener influencia sobre el desarrollo. Esto crea incentivos desalineados. Ergo"
+          "answer": "Las cadenas respaldadas por capital riesgo tienen participantes internos que recibieron tokens baratos y pueden influir en el desarrollo. Eso crea incentivos desalineados. Con el lanzamiento justo de Ergo, nadie tiene acceso privilegiado."
         },
         {
           "question": "¿Puedo construir las mismas aplicaciones en ambas?",
-          "answer": "Aplicaciones similares, enfoques diferentes. Avalanche usa Solidity/EVM, Ergo usa ErgoScript/eUTXO. Ergo"
+          "answer": "Aplicaciones similares, enfoques distintos. Avalanche usa Solidity/EVM y Ergo usa ErgoScript/eUTXO. El modelo de Ergo reduce mucho los patrones habituales de MEV y elimina la clase de reentrada a nivel de protocolo que afecta a las cadenas EVM."
         },
         {
           "question": "¿Cuál es más descentralizado?",
           "answer": "Ergo. Cualquiera puede minar con una GPU de forma anónima. Avalanche requiere hacer stake de más de $50K y los validadores son identificables, convirtiéndolos en objetivos de regulación."
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "Autolykos PoW",
+          "competitor": "Avalanche PoS"
+        },
+        {
+          "feature": "Distribución de tokens",
+          "ergo": "95,57 % para mineros, 4,43 % tesorería",
+          "competitor": "~50 % para personas internas"
+        },
+        {
+          "feature": "Capital riesgo",
+          "ergo": "No tiene",
+          "competitor": "más de 290 M$ recaudados"
+        },
+        {
+          "feature": "Requisitos de los validadores",
+          "ergo": "GPU (cualquiera)",
+          "competitor": "2000 AVAX (~$50K)"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "Solidity (EVM)"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "Muy resistente",
+          "competitor": "Presente"
+        },
+        {
+          "feature": "Privacidad",
+          "ergo": "Protocolos Sigma",
+          "competitor": "Nada integrado"
+        },
+        {
+          "feature": "TPS (declaradas)",
+          "ergo": "~47 (escalado con L2)",
+          "competitor": "4500+"
+        },
+        {
+          "feature": "Finalidad",
+          "ergo": "~10 min (probabilística)",
+          "competitor": "~1 segundo"
+        },
+        {
+          "feature": "Descentralización",
+          "ergo": "Miles de mineros",
+          "competitor": "~1200 validadores"
+        }
       ]
     },
     "algorand": {
       "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025: PoW Descentralizado vs PoS Corporativo Comparados",
+      "seoTitle": "Ergo vs Algorand: PoW Descentralizado vs PoS Corporativo Comparados",
       "seoDescription": "Comparación Ergo vs Algorand: PoW de base comunitaria vs PoS respaldado por MIT, lanzamiento justo vs control de fundación y verdadera descentralización vs blockchain corporativa.",
       "summary": {
         "headline": "PoW Cypherpunk vs PoS Corporativo",
@@ -950,7 +1496,7 @@
           },
           {
             "title": "Distribución de Tokens",
-            "description": "Ergo: 100% minado. Algorand: la fundación controla miles de millones de ALGO"
+            "description": "Ergo: 95,57 % para mineros, 4,43 % tesorería. Algorand: la fundación controla miles de millones de ALGO"
           },
           {
             "title": "Consenso",
@@ -958,29 +1504,29 @@
           },
           {
             "title": "Filosofía",
-            "description": "Ergo: cypherpunk, enfocado en privacidad. Algorand: empresarial, amigable con el cumplimiento"
+            "description": "Ergo: cypherpunk y centrada en la privacidad. Algorand: orientada a empresas e instituciones"
           }
         ]
       },
       "sections": [
         {
           "title": "Preocupaciones por la Centralización",
-          "content": "Algorand",
+          "content": "La red de Algorand depende de nodos de retransmisión gestionados por la fundación para propagar los bloques. Cualquiera puede ejecutar un nodo de participación, pero la infraestructura de retransmisión está centralizada. Además, la fundación controla miles de millones de tokens ALGO e influye mucho en el ecosistema. Ergo no tiene esos puntos centrales de control.",
           "ergoAdvantage": "Totalmente descentralizado sin infraestructura controlada por la fundación."
         },
         {
           "title": "Distribución de Tokens",
-          "content": "Algorand",
+          "content": "La economía de Algorand incluye reservas de la fundación, fondos para el ecosistema y calendarios de liberación controlados, todo gestionado por una entidad central. En Ergo la oferta entra en circulación mediante la minería, sin preminado ni asignación a inversores; la tesorería del 4,43 % se financió con recompensas de bloque.",
           "ergoAdvantage": "Distribución justa sin ninguna entidad central controlando el suministro."
         },
         {
           "title": "Enfoque Filosófico",
-          "content": "Algorand se posiciona para la adopción empresarial con características amigables con el cumplimiento y respaldo académico del MIT. Ergo abraza los valores cypherpunk: privacidad, resistencia a la censura y soberanía financiera. Diferentes audiencias objetivo, diferentes decisiones de diseño.",
+          "content": "Algorand se posiciona para la adopción empresarial, con funciones orientadas a instituciones y el respaldo académico del MIT. Ergo adopta los valores cypherpunk: privacidad, resistencia a la censura y soberanía financiera. Públicos distintos, decisiones de diseño distintas.",
           "ergoAdvantage": "Construido para la libertad individual, no para el cumplimiento corporativo."
         },
         {
           "title": "Capacidades de Contratos Inteligentes",
-          "content": "Algorand usa TEAL (Transaction Execution Approval Language) y PyTeal. Ergo usa ErgoScript. Ambos son capaces pero diferentes. Ergo",
+          "content": "Algorand usa TEAL (Transaction Execution Approval Language) y PyTeal; Ergo usa ErgoScript. Ambos son capaces, pero distintos. El modelo eUTXO de Ergo ofrece ventajas propias para DeFi: sin reentrada, ejecución determinista y procesamiento en paralelo.",
           "ergoAdvantage": "El modelo eUTXO es más seguro para aplicaciones financieras."
         }
       ],
@@ -991,7 +1537,7 @@
         },
         {
           "question": "¿Cuál es más rápido?",
-          "answer": "Algorand tiene finalidad de ~4 segundos vs Ergo"
+          "answer": "Algorand tiene una finalidad de ~4 segundos frente a los ~10 minutos de Ergo. Pero lo consigue con nodos de retransmisión centralizados y PoS, que parten de otros supuestos de seguridad."
         },
         {
           "question": "¿Pueden ambos hacer DeFi?",
@@ -999,11 +1545,63 @@
         },
         {
           "question": "¿Cuál es mejor para privacidad?",
-          "answer": "Ergo. Los Sigma Protocols permiten pruebas de conocimiento cero en L1. Algorand no tiene características de privacidad nativas y está diseñado para ser amigable con el cumplimiento."
+          "answer": "Ergo. Los protocolos Sigma permiten pruebas de conocimiento cero en L1. Algorand no tiene una capa de privacidad nativa comparable y se orienta a usos empresariales e institucionales."
         },
         {
           "question": "¿Por qué elegir Ergo sobre Algorand?",
           "answer": "Si valoras la verdadera descentralización, la privacidad, la distribución justa y los principios cypherpunk sobre la velocidad y la adopción empresarial, Ergo se alinea mejor con esos valores."
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "Consenso",
+          "ergo": "Autolykos PoW",
+          "competitor": "Pure PoS"
+        },
+        {
+          "feature": "Distribución de tokens",
+          "ergo": "95,57 % para mineros, 4,43 % tesorería",
+          "competitor": "Controlada por la fundación"
+        },
+        {
+          "feature": "Gobernanza",
+          "ergo": "Comunidad",
+          "competitor": "Dirigida por la fundación"
+        },
+        {
+          "feature": "Nodos de retransmisión",
+          "ergo": "No hacen falta",
+          "competitor": "Gestionados por la fundación"
+        },
+        {
+          "feature": "Contratos inteligentes",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "TEAL/PyTeal"
+        },
+        {
+          "feature": "Privacidad",
+          "ergo": "Protocolos Sigma",
+          "competitor": "Nada integrado"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "Resistente por diseño",
+          "competitor": "Limitado gracias al azar"
+        },
+        {
+          "feature": "TPS",
+          "ergo": "~47 (escalado con L2)",
+          "competitor": "~1000"
+        },
+        {
+          "feature": "Finalidad",
+          "ergo": "~10 min",
+          "competitor": "~4 segundos"
+        },
+        {
+          "feature": "Filosofía",
+          "ergo": "Cypherpunk",
+          "competitor": "Empresarial"
         }
       ]
     }

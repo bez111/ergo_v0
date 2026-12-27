@@ -1,50 +1,39 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Users,
   Shield,
   CheckCircle,
-  XCircle,
   ArrowRightLeft,
   Lock,
-  Eye,
   TrendingUp,
-  AlertCircle,
   BookOpen,
   Target,
   Coins,
   GitBranch,
   ExternalLink,
   Globe,
-  MessageCircle,
   Cpu,
   Network,
-  KeyRound,
   Settings,
-  Clock,
   Rocket,
   ChevronRight,
-  Wallet,
   DollarSign,
-  Info,
   ListChecks,
-  Database,
   Handshake,
   CreditCard,
-  Building2
+  Building2,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { Alert } from "@/components/ui/alert";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/mutual-credit")
 
 export default function MutualCreditPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <GitBranch className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -109,9 +98,9 @@ export default function MutualCreditPage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <CreditCard className="w-5 h-5 text-green-400" /> Alternative Currency
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               The currency used is not a commodity but an accounting unit, managed collectively by the community through a system of IOUs.
             </p>
@@ -136,9 +125,9 @@ export default function MutualCreditPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Shield className="w-5 h-5 text-blue-400" /> Trustless & Collateralized
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Ergo's technology enables a trustless and collateralized system that doesn't rely on individual trustworthiness and is backed by collateral to prevent default.
             </p>
@@ -170,9 +159,9 @@ export default function MutualCreditPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Users className="w-4 h-4" /> Community-Driven
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 All participants contribute to the credit system through collective management of IOUs.
               </p>
@@ -183,9 +172,9 @@ export default function MutualCreditPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Trustless Design
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 No reliance on individual trustworthiness, secured by blockchain technology.
               </p>
@@ -196,9 +185,9 @@ export default function MutualCreditPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
                 <ArrowRightLeft className="w-4 h-4" /> Flexible Trade
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Enables decentralized trade without physical commodity backing.
               </p>
@@ -285,7 +274,7 @@ export default function MutualCreditPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">Security Features</h4>
+              <h3 className="font-bold text-green-400 mb-2">Security Features</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Collateral-backed credit</li>
                 <li>• Automated enforcement</li>
@@ -294,7 +283,7 @@ export default function MutualCreditPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2">Scalability</h4>
+              <h3 className="font-bold text-blue-400 mb-2">Scalability</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Global reach</li>
                 <li>• Community expansion</li>
@@ -322,7 +311,7 @@ export default function MutualCreditPage() {
           </h2>
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-amber-400 mb-2">Overview</h4>
+              <h3 className="font-bold text-amber-400 mb-2">Overview</h3>
               <p className="text-gray-300 text-sm mb-3">
                 A Local Exchange Trading System (LETS) is aimed at developing local economy and is usually used by people of a locality in the vicinity of each other. We describe a <strong>trustless</strong> LETS, i.e., one where there is no management committee needed for enrolment.
               </p>
@@ -399,7 +388,7 @@ export default function MutualCreditPage() {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-4">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">LETS-1: Zero Sum, Collateral</h4>
+                <h3 className="font-bold text-green-400 mb-2">LETS-1: Zero Sum, Collateral</h3>
                 <ul className="space-y-1 text-gray-400 text-xs">
                   <li>• Time-locked joining fee</li>
                   <li>• Zero sum balance</li>
@@ -407,7 +396,7 @@ export default function MutualCreditPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">LETS-2: Zero Sum, No Collateral</h4>
+                <h3 className="font-bold text-blue-400 mb-2">LETS-2: Zero Sum, No Collateral</h3>
                 <ul className="space-y-1 text-gray-400 text-xs">
                   <li>• Non-refundable joining fee</li>
                   <li>• Zero sum balance</li>
@@ -417,7 +406,7 @@ export default function MutualCreditPage() {
             </div>
             <div className="space-y-4">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">LETS-3: Positive-Sum, Collateral</h4>
+                <h3 className="font-bold text-orange-400 mb-2">LETS-3: Positive-Sum, Collateral</h3>
                 <ul className="space-y-1 text-gray-400 text-xs">
                   <li>• Time-locked joining fee</li>
                   <li>• Positive sum balance</li>
@@ -425,7 +414,7 @@ export default function MutualCreditPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-purple-400 mb-2">LETS-4: Positive-Sum, No Collateral</h4>
+                <h3 className="font-bold text-purple-400 mb-2">LETS-4: Positive-Sum, No Collateral</h3>
                 <ul className="space-y-1 text-gray-400 text-xs">
                   <li>• Non-refundable joining fee</li>
                   <li>• Positive sum balance</li>
@@ -510,9 +499,9 @@ export default function MutualCreditPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <DollarSign className="w-4 h-4" /> Funding Access
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Communities can access funding through ErgoFund to establish mutual credit systems.
               </p>
@@ -523,9 +512,9 @@ export default function MutualCreditPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
                 <ArrowRightLeft className="w-4 h-4" /> Economic Flow
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Funds flow from crowdfunding to credit lines to service spending, creating economic cycles.
               </p>
@@ -536,9 +525,9 @@ export default function MutualCreditPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
                 <Users className="w-4 h-4" /> Community Growth
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Integration supports community development and sustainable economic practices.
               </p>
@@ -564,9 +553,9 @@ export default function MutualCreditPage() {
 
         <div className="grid md:grid-cols-3 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
               <Building2 className="w-4 h-4" /> Local Economies
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Supporting local business networks and community economic development.
             </p>
@@ -577,9 +566,9 @@ export default function MutualCreditPage() {
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
               <Users className="w-4 h-4" /> Service Exchange
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Enabling service-based economies where skills and time are valued as currency.
             </p>
@@ -590,9 +579,9 @@ export default function MutualCreditPage() {
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
               <Globe className="w-4 h-4" /> Global Networks
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Creating interconnected credit networks across different communities and regions.
             </p>
@@ -610,7 +599,7 @@ export default function MutualCreditPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">For Communities</h4>
+              <h3 className="font-bold text-green-400 mb-2">For Communities</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Reduced dependency on external currency</li>
                 <li>• Increased local economic activity</li>
@@ -619,7 +608,7 @@ export default function MutualCreditPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2">For Individuals</h4>
+              <h3 className="font-bold text-blue-400 mb-2">For Individuals</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Access to credit without traditional banks</li>
                 <li>• Ability to contribute skills and time</li>
@@ -647,7 +636,7 @@ export default function MutualCreditPage() {
           </h2>
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-amber-400 mb-2">"A Trustless Local Exchange Trading System"</h4>
+              <h3 className="font-bold text-amber-400 mb-2">"A Trustless Local Exchange Trading System"</h3>
               <p className="text-gray-300 text-sm mb-3">
                 Published on May 29, 2019, this research paper by Amitabh Saxena describes the implementation of trustless LETS on Ergo, providing the foundation for mutual credit systems.
               </p>

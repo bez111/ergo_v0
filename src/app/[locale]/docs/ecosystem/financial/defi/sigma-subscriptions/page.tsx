@@ -1,8 +1,6 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   Coins,
   Shield,
@@ -14,12 +12,12 @@ import {
   Database,
   CheckCircle,
   Zap,
-  Users,
-  Globe,
   GitBranch,
-  Brain
+  Brain,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/sigma-subscriptions")
 
 export default function SigmaSubscriptionsPage() {
   return (
@@ -162,11 +160,11 @@ export default function SigmaSubscriptionsPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">For Users</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Users</h3>
             <p className="text-gray-300 text-sm">Approve a subscription contract, lock funds, and enjoy uninterrupted access to services or content.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">For Providers</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Providers</h3>
             <p className="text-gray-300 text-sm">Deploy a contract, set payment terms, and automate revenue collection with no intermediaries.</p>
           </div>
         </div>
@@ -181,8 +179,8 @@ export default function SigmaSubscriptionsPage() {
           Integrate Sigma Subscriptions into your dApp using the open API, SDKs, and contract templates. Example: set up a monthly subscription for premium content or automate DAO membership fees.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-bold text-orange-400 mb-2">Example: Creating a Subscription</h4>
-          <pre className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
+          <h3 className="font-bold text-orange-400 mb-2">Example: Creating a Subscription</h3>
+          <pre tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
 {`// Example: Creating a subscription (pseudo-code)
 const tx = appkit.newTx()
   .from(user)
@@ -196,17 +194,17 @@ const tx = appkit.newTx()
         <div className="grid md:grid-cols-3 gap-4">
           <a href="https://github.com/anon-real/sigmasubscriptions" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">GitHub Repo</h4>
+            <h3 className="font-bold text-orange-400 mb-2">GitHub Repo</h3>
             <p className="text-gray-300 text-sm">Open-source code and contract templates for Sigma Subscriptions.</p>
           </a>
           <a href="https://sigmasubscriptions.app" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Official App</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Official App</h3>
             <p className="text-gray-300 text-sm">Launch the Sigma Subscriptions dApp and try live subscriptions.</p>
           </a>
-          <a href="https://ergoplatform.org/en/blog/2023-11-13-sigma-subscriptions/" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/cornbelt-dev/sigma-subscriptions" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Protocol Overview</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Protocol Overview</h3>
             <p className="text-gray-300 text-sm">Read the official blog post about Sigma Subscriptions protocol.</p>
           </a>
         </div>

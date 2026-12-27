@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ChevronRight, ExternalLink, Code, Shield, Key } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/swagger-ui")
 
 export default function SwaggerUIPage() {
   return (
@@ -16,7 +16,7 @@ export default function SwaggerUIPage() {
       <div className="mb-8">
         <Link
           href="/docs/developers/infrastructure/node/configuration"
-          className="inline-flex items-center px-5 py-2 bg-blue-500 rounded-lg font-semibold text-white hover:bg-blue-600 transition hover:scale-[1.02]"
+          className="inline-flex items-center px-5 py-2 bg-blue-600 rounded-lg font-semibold text-white hover:bg-blue-700 transition hover:scale-[1.02]"
         >
           <ChevronRight className="w-5 h-5 mr-2" /> Back to Node Configuration
         </Link>
@@ -97,19 +97,19 @@ export default function SwaggerUIPage() {
           </h2>
           <ol className="space-y-3 text-gray-300">
             <li className="flex items-start gap-2">
-              <span className="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">1</span>
+              <span className="bg-purple-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">1</span>
               <span>Navigate to the Swagger UI page (e.g., <code className="bg-neutral-800 px-2 py-1 rounded text-orange-300">127.0.0.1:9053/swagger</code>).</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
+              <span className="bg-purple-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
               <span>Click the green <code className="bg-neutral-800 px-2 py-1 rounded text-orange-300">"Authorize"</code> button located near the top right.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">3</span>
+              <span className="bg-purple-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">3</span>
               <span>A dialog box will appear. Enter your plain text API key (the secret phrase you configured) into the <code className="bg-neutral-800 px-2 py-1 rounded text-orange-300">Value</code> field.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">4</span>
+              <span className="bg-purple-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0">4</span>
               <span>Click <code className="bg-neutral-800 px-2 py-1 rounded text-orange-300">"Authorize"</code> within the dialog, then <code className="bg-neutral-800 px-2 py-1 rounded text-orange-300">"Close"</code>.</span>
             </li>
           </ol>
@@ -135,7 +135,7 @@ export default function SwaggerUIPage() {
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-3">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-300 mb-2">Wallet Management</h4>
+                <h3 className="font-bold text-green-300 mb-2">Wallet Management</h3>
                 <ul className="space-y-1 text-gray-300 text-sm">
                   <li><code className="text-orange-300">/wallet/init</code> - Initialize a new wallet</li>
                   <li><code className="text-orange-300">/wallet/restore</code> - Restore existing wallet</li>
@@ -145,7 +145,7 @@ export default function SwaggerUIPage() {
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-blue-300 mb-2">Transactions</h4>
+                <h3 className="font-bold text-blue-300 mb-2">Transactions</h3>
                 <ul className="space-y-1 text-gray-300 text-sm">
                   <li><code className="text-orange-300">/wallet/payment/send</code> - Send payment</li>
                   <li><code className="text-orange-300">/wallet/transactions</code> - Get transaction list</li>
@@ -154,14 +154,14 @@ export default function SwaggerUIPage() {
             </div>
             <div className="space-y-3">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-purple-300 mb-2">Address Management</h4>
+                <h3 className="font-bold text-purple-300 mb-2">Address Management</h3>
                 <ul className="space-y-1 text-gray-300 text-sm">
                   <li><code className="text-orange-300">/wallet/deriveNextKey</code> - Derive next key</li>
                   <li><code className="text-orange-300">/wallet/deriveKey</code> - Derive specific key</li>
                 </ul>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-300 mb-2">Balances</h4>
+                <h3 className="font-bold text-cyan-300 mb-2">Balances</h3>
                 <ul className="space-y-1 text-gray-300 text-sm">
                   <li><code className="text-orange-300">/wallet/balances</code> - Get wallet balances</li>
                 </ul>

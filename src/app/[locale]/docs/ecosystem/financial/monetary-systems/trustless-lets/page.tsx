@@ -1,21 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { BookOpen,ChevronRight,Code,FileText,Globe,Shield,Users } from 'lucide-react';
+import { CodeBlock } from "@/components/ui/code-block";
+import { Link } from "@/i18n/navigation";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React, { useState } from 'react';
-import {
-  Code,
-  ChevronRight,
-  BookOpen,
-  Users,
-  GitBranch,
-  Shield,
-  FileText,
-  Copy as CopyIcon,
-  Check as CheckIcon,
-  Globe
-} from 'lucide-react';
-import Link from 'next/link';
-import { CodeBlock } from "@/components/ui";
+export const metadata = docsMetadata("/docs/ecosystem/financial/monetary-systems/trustless-lets")
 
 const TOKEN_BOX_CODE = `// a tokenBox stores the membership tokens and has this script
 val tokenBox = OUTPUTS(0) // the first output must also be a tokenBox
@@ -25,12 +14,12 @@ def isLets(b:Box) = { // returns true if b is a LETS box
    // A LETS box must have exactly 1 membership token in tokens(0)
    b.tokens(0)._1 == letsTokenID && b.tokens(0)._2 == 1 &&
    blake2b256(b.propositionBytes) == memberBoxScriptHash &&
-   SELF.R4[Long].get == 0 && // start the box with zero LETS balance
+   b.R4[Long].get == 0 && // start the box with zero LETS balance
    b.value >= minErgsToJoin && // the box must contain some minimum ergs
    b.R6[Long].get <= HEIGHT // store the creation height in R6
 }
 
-// how many lets boxes creared in the tx
+// how many LETS boxes the transaction creates
 val numLetsBoxes = OUTPUTS.filter({(b:Box) => isLets(b)}).size
 
 // In the transaction following is preserved for the token box ...
@@ -140,8 +129,114 @@ export default function TrustlessLETSPage() {
         <p className="text-gray-300 mb-2">
           The LETS is defined by a global token box holding membership tokens (letsTokenID). Initially, the box contains all tokens. When a user joins, they receive a membership token in a new LETS box; the token box is updated with the remaining tokens.
         </p>
-        <div className="bg-neutral-800/50 rounded-lg p-4 mb-4 overflow-x-auto relative">
-          <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2"><Code className="w-5 h-5" /> Token Box Script (ErgoScript)</h4>
+        <h3 className="mt-4 mb-2 flex items-center gap-2 text-lg font-semibold text-orange-300"><Code className="w-5 h-5" /> Token Box Script (ErgoScript)</h3>
+        <CodeBlock language="scala">{TOKEN_BOX_CODE}</CodeBlock>
+      </div>
+
+      {/* LETS Box & Transactions */}
+      <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8">
+        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <Shield className="w-6 h-6 text-cyan-400" /> LETS Box & Transactions
+        </h2>
+        <p className="text-gray-300 mb-2">
+          A LETS box symbolizes a member. All transactions involve two members (sender and receiver). The sender transfers a positive amount, consuming both boxes and recreating them with updated balances. Negative balances must be collateralized with ergs.
+        </p>
+        <h3 className="mt-4 mb-2 flex items-center gap-2 text-lg font-semibold text-cyan-300"><Code className="w-5 h-5" /> Member Box Script (ErgoScript)</h3>
+        <CodeBlock language="scala">{MEMBER_BOX_CODE}</CodeBlock>
+      </div>
+
+      {/* Variations Table */}
+      <div className="bg-orange-400/10 border border-orange-400/20 rounded-xl p-6 mb-8">
+        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <BookOpen className="w-6 h-6 text-orange-400" /> LETS Variations
+        </h2>
+        <div tabIndex={0} className="overflow-x-auto mb-4">
+          <table className="min-w-[400px] w-full text-sm text-gray-200 border border-orange-400/30 rounded-xl">
+            <thead>
+              <tr className="bg-orange-400/10">
+                <td className="p-2 border-b border-orange-400/20" />
+                <th className="p-2 border-b border-orange-400/20 font-semibold">Zero Sum</th>
+                <th className="p-2 border-b border-orange-400/20 font-semibold">Positive Sum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b border-orange-400/20 font-semibold">Collateral</th>
+                <td className="p-2 border-b border-orange-400/20">LETS-1</td>
+                <td className="p-2 border-b border-orange-400/20">LETS-3</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b border-orange-400/20 font-semibold">No Collateral</th>
+                <td className="p-2 border-b border-orange-400/20">LETS-2</td>
+                <td className="p-2 border-b border-orange-400/20">LETS-4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul className="list-disc pl-6 text-gray-300 space-y-1">
+          <li><b>LETS-1:</b> Zero sum, collateral-backed. Time-locked refundable joining fee. Negative balances allowed if collateralized.</li>
+          <li><b>LETS-2:</b> Zero sum, no collateral. Non-refundable joining fee. Negative balances allowed.</li>
+          <li><b>LETS-3:</b> Positive sum, collateral-backed. Initial positive balance, must always be non-negative. Collateral required for reductions.</li>
+          <li><b>LETS-4:</b> Positive sum, no collateral. Non-refundable joining fee, positive balances only.</li>
+        </ul>
+      </div>
+
+      {/* Comparison Section */}
+      <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8">
+        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <Users className="w-6 h-6 text-cyan-400" /> Comparison with Managed LETS
+        </h2>
+        <ul className="list-disc pl-6 text-gray-300 space-y-1">
+          <li>No membership record: anyone can create a membership box.</li>
+          <li>Multiple boxes per person allowed; negative balances must be collateralized.</li>
+          <li>All rules enforced on-chain, no trusted committee for membership.</li>
+        </ul>
+      </div>
+
+      {/* Vision Section */}
+      <div className="bg-orange-400/10 border border-orange-400/20 rounded-xl p-6 mb-8">
+        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <Globe className="w-6 h-6 text-orange-400" /> Crossing the Last Mile
+        </h2>
+        <p className="text-gray-300">
+          The need to reform the global financial system has been clear since the crisis of 2008. Technology like Ergo can address this problem efficiently, building bridges into and within our local economies without the need for commercial or central banks. A key principle of Ergo is that it is for regular people, enabling real-world use cases and smart contracts for the people.
+        </p>
+      </div>
+
+      {/* Related Pages */}
+      <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
+        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <BookOpen className="w-6 h-6 text-cyan-400" /> Related Pages
+        </h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link
+            href="/docs/ecosystem/financial/monetary-systems/lets"
+            className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
+          >
+            <h3 className="font-bold text-orange-400 mb-2">LETS Overview</h3>
+            <p className="text-gray-300 text-sm">What is a Local Exchange Trading System?</p>
+          </Link>
+          <Link
+            href="/docs/ecosystem/financial/monetary-systems/basic-implementation"
+            className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
+          >
+            <h3 className="font-bold text-orange-400 mb-2">Basic Implementation</h3>
+            <p className="text-gray-300 text-sm">Minimal managed LETS with committee and directory.</p>
+          </Link>
+          <Link
+            href="/docs/ecosystem/financial/monetary-systems/sigmausd"
+            className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
+          >
+            <h3 className="font-bold text-orange-400 mb-2">SigmaUSD</h3>
+            <p className="text-gray-300 text-sm">The first eUTxO-based stablecoin on Ergo.</p>
+          </Link>
+          <Link
+            href="/docs/ecosystem/financial/monetary-systems/chaincash"
+            className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition"
+          >
+            <h3 className="font-bold text-green-400 mb-2">ChainCash</h3>
+            <p className="text-gray-300 text-sm">Elastic money creation combining trust and blockchain assets.</p>
+          </Link>
         </div>
       </div>
     </>

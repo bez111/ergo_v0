@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { createTechArticleSchema, createFAQSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 // Layout with Schemas
-export default function OraclesLayout({ children }: { children: React.ReactNode }) {
+export default function OraclesLayout({ children }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const schemas = [
     createTechArticleSchema(`/use/${SEO.slug}`, {
       headline: "Oracle Pools on Ergo: Decentralized Data Feeds",
@@ -51,16 +50,6 @@ export default function OraclesLayout({ children }: { children: React.ReactNode 
         { name: "DeFi infrastructure" },
       ],
     }),
-    createFAQSchema([
-      {
-        question: "What are Ergo Oracle Pools?",
-        answer: "Oracle Pools are decentralized data providers that aggregate information from multiple sources to provide reliable price feeds for DeFi applications."
-      },
-      {
-        question: "How do Oracle Pools prevent manipulation?",
-        answer: "Multiple independent data providers stake collateral and submit data. Outliers are filtered, and the median value is used, making manipulation economically infeasible."
-      }
-    ]),
   ]
 
   return (

@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import {
   AlertTriangle,
   ArrowRight,
@@ -21,49 +23,17 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentEconomyWalletAgentSpec } from "@/lib/agent-economy/wallet-agent"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 
-const BASE_URL = "https://www.ergoblockchain.org"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Wallet-Agent Safety Spec | Ergo Agent Economy",
-    description:
-      "A testnet-first safety spec for local Ergo wallet agents: policy caps, simulation, signing boundaries, receipt links, and mainnet gate rules.",
-    alternates: getAlternates("/agent-economy/wallet-agent", locale),
-    openGraph: {
-      title: "Ergo Wallet-Agent Safety Spec",
-      description:
-        "How local wallet agents should reason about policy, simulation, signing, and receipts before any autonomous Ergo payment flow.",
-      url: getCanonicalUrl("/agent-economy/wallet-agent", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo wallet-agent safety spec",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Wallet-Agent Safety Spec",
-      description:
-        "Local policy, simulation, signing boundaries, and receipts for testnet-first wallet agents.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agent-economy/wallet-agent",
+    locale,
+    title: "A wallet with limits for an agent",
+    description: "A draft of rules for agents that may pay on their own: limits, a trial run of the transaction, a signature on your own computer and a receipt.",
+  })
 }
 
 const lifecycleIcons: LucideIcon[] = [
@@ -77,19 +47,21 @@ const lifecycleIcons: LucideIcon[] = [
   ReceiptText,
 ]
 
-export default function WalletAgentPage() {
+export default async function WalletAgentPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <DemoNotice />
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "Wallet Agent", href: "/agent-economy/wallet-agent" },
+                { name: "Sage", href: "/agent-economy/live" },
+                { name: "Wallet with limits", href: "/agent-economy/wallet-agent" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-end">
@@ -97,17 +69,14 @@ export default function WalletAgentPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Local wallet-agent boundary
+                    Draft of the rules
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Wallet agents should sign less, know more, and keep policy local.
+                  Give an agent a wallet with limits.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  This spec defines the safety envelope for the next Ergo agent
-                  surface: local policy, explicit simulation, bounded signing,
-                  and receipt-first accountability. It is a testnet-first
-                  design contract, not custody software.
+                  A draft of rules for agents that may pay on their own: how much, to whom, how often, and what has to be checked before anything is signed. It is a description, not a wallet.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
@@ -137,7 +106,7 @@ export default function WalletAgentPage() {
               <div className="rounded-lg border border-white/10 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Current posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -196,7 +165,7 @@ export default function WalletAgentPage() {
                 return (
                   <div key={step.id} className="rounded-lg border border-white/10 bg-black/70 p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
                         <Icon className="h-5 w-5 text-orange-300" />
                       </div>
                       <span className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
@@ -213,7 +182,7 @@ export default function WalletAgentPage() {
         </section>
 
         <section className="border-y border-white/5 bg-black/50 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div>
               <SectionHeader
                 eyebrow="Threat model"
@@ -257,7 +226,7 @@ export default function WalletAgentPage() {
               title="A wallet-agent starts with policy, not a prompt."
               body="The policy profile is intentionally boring: caps, allowlists, expiry limits, confirmation thresholds, and receipt retention. That boring layer is what makes autonomous flows survivable."
             />
-            <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_1fr]">
+            <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div className="rounded-lg border border-white/10 bg-black/70 p-5">
                 <h2 className="text-xl font-bold text-white">Required fields</h2>
                 <div className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -306,7 +275,7 @@ export default function WalletAgentPage() {
                   body="Returns a machine-readable allow or deny verdict for a proposed local wallet action."
                 />
               </div>
-              <div className="mt-5 grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
+              <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
                 <div className="rounded-lg border border-red-500/20 bg-red-500/[0.035] p-5">
                   <h2 className="text-lg font-bold text-white">Boundary claims</h2>
                   <ul className="mt-4 space-y-3">
@@ -318,7 +287,7 @@ export default function WalletAgentPage() {
                     ))}
                   </ul>
                 </div>
-                <pre className="overflow-x-auto rounded-lg border border-white/10 bg-black/80 p-5 text-xs leading-relaxed text-neutral-300">
+                <pre tabIndex={0} className="overflow-x-auto rounded-lg border border-white/10 bg-black/80 p-5 text-xs leading-relaxed text-neutral-300">
 {`POST /api/agent-economy/wallet-agent/policy-check
 {
   "profile": "wallet-agent-policy.profile.v0",
@@ -382,7 +351,7 @@ export default function WalletAgentPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -390,7 +359,7 @@ export default function WalletAgentPage() {
 function SpecStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.025] px-3 py-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 truncate font-mono text-sm font-semibold text-orange-50">{value}</div>
     </div>
   )
@@ -458,7 +427,7 @@ function ContractLink({
       className="rounded-lg border border-white/10 bg-black/70 p-5 transition-colors hover:border-orange-500/35 hover:bg-orange-500/[0.035]"
     >
       <div className="flex items-start justify-between gap-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
           <Icon className="h-5 w-5 text-orange-300" />
         </div>
         <ExternalLink className="h-4 w-4 text-orange-300" />

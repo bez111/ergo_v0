@@ -1,10 +1,10 @@
 {
   "demosPage": {
     "hero": {
-      "badge": "Demo funzionanti",
-      "title": "Flussi funzionanti,",
-      "titleHighlight": "non mockup.",
-      "description": "Tre flussi componibili, tutti in esecuzione su Ergo testnet. Ciascuno include la logica del contratto, il codice Fleet SDK e i passaggi esatti per riprodurlo.",
+      "badge": "Demo",
+      "title": "Esperimenti con pagamenti",
+      "titleHighlight": "tra agenti.",
+      "description": "Piccoli esempi con il codice: un agente paga una chiamata API, riceve da un altro un budget limitato o condivide una riserva con altri. Usano dati di esempio o monete di prova, mai denaro vero.",
       "ctaTestnet": "Ottieni testnet ERG",
       "ctaArchitecture": "Architettura"
     },
@@ -18,7 +18,7 @@
     },
     "demoItems": {
       "apiCall": {
-        "statusLabel": "Attivo su testnet",
+        "statusLabel": "Flusso di riferimento su testnet",
         "title": "L'agente acquista una chiamata API",
         "tagline": "Una chiamata. Una prova. Nessun account permanente.",
         "description": "Un agente autonomo crea una nota e la invia a un fornitore API. Il fornitore valida il predicato di accettazione on-chain e consegna la risposta. Nessuna chiave API, nessun account di fatturazione, nessun Stripe.",
@@ -37,18 +37,18 @@
         }
       },
       "credit": {
-        "statusLabel": "Attivo su testnet",
-        "title": "L'agente paga a credito",
-        "tagline": "Riserva dispiegata. Note emesse. Tracker in monitoraggio.",
-        "description": "Una riserva viene dispiegata con collaterale. Le note vengono emesse fino a un limite di credito. Un agente spende note nel tempo. Il tracker monitora l'utilizzo totale. Quando la soglia viene raggiunta, la riserva si liquida automaticamente.",
+        "statusLabel": "Flusso di riferimento su testnet",
+        "title": "Un agente concede credito a un sub-agente",
+        "tagline": "Riserva distribuita. Notes con limite emesse. Il tracker controlla.",
+        "description": "Un agente principale crea un budget vincolato da regole senza cedere una chiave privata. Le Notes vengono emesse a fronte di una riserva, spese da un sub-agente, verificate secondo le regole del compito e riscattate solo a condizioni di regolamento esplicite.",
         "flow": [
           "Contratto di riserva dispiegato con 10 ERG + 100 ERG limite di credito",
-          "Note emesse contro la riserva (fino al limite)",
-          "L'agente trasferisce note ai fornitori come pagamento",
+          "Notes con limite emesse a fronte della riserva",
+          "Il sub-agente trasferisce Notes ai fornitori come credito legato al compito",
           "Il tracker aggiorna il saldo cumulativo on-chain",
-          "Liquidazione automatica al raggiungimento della soglia"
+          "Il riscatto avviene solo quando le regole di verifica sono soddisfatte"
         ],
-        "why": "Il credito è fondamentale per l'efficienza economica. Questo lo implementa senza una banca — solo contratti e prove crittografiche.",
+        "why": "I flussi verificabili rendono affidabile il pagamento. Il credito programmabile consente agli agenti di coordinare il lavoro futuro prima del regolamento finale.",
         "links": {
           "chaincashPaper": "Articolo ChainCash",
           "architecture": "Architettura",
@@ -56,7 +56,7 @@
         }
       },
       "community": {
-        "statusLabel": "Pianificato — data da definire",
+        "statusLabel": "Flusso di riferimento pianificato",
         "title": "Riserva comunitaria + tracker",
         "tagline": "Un marketplace locale. Una cooperativa di calcolo. Una rete di agenti.",
         "description": "Un gruppo di partecipanti raggruppa ERG in una riserva condivisa. Le note comunitarie vengono emesse proporzionalmente. I predicati di accettazione definiscono le regole di appartenenza. I membri possono riscattare note per ERG in qualsiasi momento.",
@@ -115,14 +115,14 @@
       },
       "accord": {
         "title": "Accord Protocol",
-        "desc": "Repository, SDKs, demos, and issues"
+        "desc": "Repository, SDK, demo e segnalazioni"
       }
     },
     "playground": {
       "badge": "Ambiente di test testnet",
       "title": "Genera il tuo primo pagamento agente",
       "description": "Incolla il tuo indirizzo Ergo testnet. Recuperiamo i tuoi UTxO in tempo reale e generiamo uno script Fleet SDK pre-compilato con i tuoi dati reali.",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5... (indirizzo testnet)",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr... (indirizzo testnet)",
       "generate": "Genera",
       "fetching": "Recupero in corso…",
       "needTestnetErg": "Hai bisogno di testnet ERG?",
@@ -144,7 +144,7 @@
       "errorNetwork": "Impossibile raggiungere l'API testnet. Controlla la tua connessione di rete."
     },
     "lookup": {
-      "badge": "Attivo su mainnet",
+      "badge": "Dati della mainnet",
       "title": "Ricerca saldo indirizzo",
       "description": "Interroga il saldo di qualsiasi indirizzo Ergo in tempo reale dalla blockchain. Dati reali, rete reale.",
       "placeholder": "9hHDQb26AjnJ...  (incolla qualsiasi indirizzo Ergo)",
@@ -159,6 +159,33 @@
     "cta": {
       "title": "Il tuo caso d'uso non corrisponde?",
       "description": "Dicci cosa stai costruendo. Troveremo il flusso giusto o ti aiuteremo a progettarne uno nuovo."
+    },
+    "tracks": {
+      "starter": "Clona il repository iniziale",
+      "eyebrow": "Demo di Accord",
+      "title": "Pagamenti, strumenti, API e credito",
+      "description": "Queste pagine descrivono flussi che puoi eseguire da solo. Iniziano in modalità simulata. La modalità testnet arriva solo quando il codice e le ricevute si possono riprodurre.",
+      "items": {
+        "x402": {
+          "title": "Gateway x402 Accord",
+          "body": "Una richiesta 402, un accordo Accord e un insieme di ricevute."
+        },
+        "mcp": {
+          "title": "Strumento MCP a pagamento",
+          "body": "Un agente chiama uno strumento a pagamento, con una policy e ricevute."
+        },
+        "api": {
+          "title": "Un agente paga per un’API",
+          "body": "Una chiamata API a pagamento che verifica anche il lavoro, non solo il pagamento."
+        },
+        "credit": {
+          "title": "Note di credito per agenti",
+          "body": "Credito limitato per un sub-agente prima del regolamento."
+        }
+      }
+    },
+    "meta": {
+      "title": "Demo: esperimenti con pagamenti tra agenti"
     }
   }
 }

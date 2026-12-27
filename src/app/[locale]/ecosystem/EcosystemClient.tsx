@@ -1,61 +1,67 @@
 "use client"
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, react-hooks/set-state-in-effect */
+ 
 
-import React, { useEffect, useMemo, useState, useCallback } from "react"
+import React,{ useEffect,useMemo,useState } from "react"
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card,CardContent } from "@/components/ui/card"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import {
-  Search,
-  CheckCircle,
-  Clock,
-  AlertCircle,
-  ExternalLink,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  ArrowRightLeft,
-  DollarSign,
-  GitBranch,
-  Shuffle,
-  Gavel,
-  Wallet,
-  Banknote,
-  Building2,
-  Eye,
-  Rocket,
-  Store,
-  Gem,
-  HardDrive,
-  Shield,
-  BarChart3,
-  Gamepad2,
-  Coins,
-  Globe,
-  Megaphone,
-  Package,
-  Flower,
-  RefreshCw,
-  Bot,
-  Code,
-  Wrench,
-  Microscope,
-  Database,
-  CreditCard,
-  Home,
-  Layers,
-  Activity,
-  ArrowRight,
+Search,
+CheckCircle,
+Clock,
+AlertCircle,
+ExternalLink,
+ChevronLeft,
+ChevronRight,
+ArrowRightLeft,
+DollarSign,
+GitBranch,
+Shuffle,
+Gavel,
+Wallet,
+Banknote,
+Building2,
+Eye,
+Rocket,
+Store,
+Gem,
+HardDrive,
+Shield,
+BarChart3,
+Gamepad2,
+Coins,
+Globe,
+Megaphone,
+Package,
+Flower,
+RefreshCw,
+Bot,
+Code,
+Wrench,
+Microscope,
+Database,
+CreditCard,
+Home,
+Layers,
+Activity,
+ArrowRight,
 } from "lucide-react"
-import { projects as rawProjects, featuredProjects as rawFeatured, categoryOrder, statusOrder, sortProjectsForListing, ECOSYSTEM_LAST_VERIFIED, type EcosystemProject } from "./_data"
+import {
+projects as rawProjects,
+featuredProjects as rawFeatured,
+categoryOrder,
+statusOrder,
+sortProjectsForListing,
+ECOSYSTEM_LAST_VERIFIED,
+type EcosystemProject,
+} from "./_data"
 
 type ProjectStatus = EcosystemProject["status"]
 
@@ -100,68 +106,49 @@ const projectIcons: Record<string, React.ComponentType<React.SVGProps<SVGSVGElem
   "EXLE": Home,
 }
 
-const statusConfig: Record<ProjectStatus, { icon: React.ReactNode; color: string; label: string }> = {
+const statusConfig: Record<ProjectStatus, { icon: React.ReactNode; color: string; /** key in ecosystem.projectPage.status */ label: string }> = {
   OPERATIONAL: {
     icon: <CheckCircle className="w-4 h-4 text-green-400" aria-hidden="true" focusable="false" />,
     color: "text-green-400",
-    label: "OPERATIONAL",
+    label: "operational",
   },
   TESTING: {
     icon: <Clock className="w-4 h-4 text-yellow-400" aria-hidden="true" focusable="false" />,
     color: "text-yellow-400",
-    label: "TESTING",
+    label: "testing",
   },
   PROTOTYPE: {
     icon: <AlertCircle className="w-4 h-4 text-orange-400" aria-hidden="true" focusable="false" />,
     color: "text-orange-400",
-    label: "PROTOTYPE",
+    label: "prototype",
   },
   NOT_OPERATING: {
     icon: <AlertCircle className="w-4 h-4 text-red-400" aria-hidden="true" focusable="false" />,
     color: "text-red-400",
-    label: "NOT OPERATING",
+    label: "notOperating",
   },
   SUNSET: {
     icon: <AlertCircle className="w-4 h-4 text-red-400" aria-hidden="true" focusable="false" />,
     color: "text-red-400",
-    label: "SUNSET",
+    label: "sunset",
   },
 }
-
-const statusLabelMap: Record<string, string> = {
-  NOT_OPERATING: "NOT OPERATING",
-  SUNSET: "SUNSET",
-}
-
-const containerVariants = { hidden: { opacity: 1 }, visible: { opacity: 1, transition: { staggerChildren: 0.04 } } }
-const itemVariants = { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
 
 export default function EcosystemClient() {
   const common = useTranslations("common")
   const t = useTranslations("ecosystem")
   const tProj = useTranslations("ecosystemProjects")
+  const tEcosystemClient = useTranslations("ecosystemClient")
+  const tStatus = useTranslations("ecosystem.projectPage.status")
   const [searchTerm, setSearchTerm] = useState("")
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("ALL")
   const [selectedStatus, setSelectedStatus] = useState<"ALL" | ProjectStatus>("ALL")
-  const [viewMode, setViewMode] = useState<"grid" | "list">("list")
   const [currentFeaturedIndex, setCurrentFeaturedIndex] = useState(0)
   const [isAutoPlay, setIsAutoPlay] = useState(true)
 
   const projects = useMemo(() => sortProjectsForListing(rawProjects), [])
   const featuredProjects = rawFeatured
-
-  // Функция для очистки поиска
-  const clearSearch = useCallback(() => {
-    setSearchTerm("")
-    setDebouncedSearchTerm("")
-  }, [])
-
-
-  useEffect(() => {
-    setViewMode("list")
-    try { localStorage.setItem("ecosystemViewMode", "list") } catch { }
-  }, [])
 
   // Auto-play carousel
   useEffect(() => {
@@ -192,9 +179,9 @@ export default function EcosystemClient() {
   }, [debouncedSearchTerm, selectedCategory, selectedStatus, projects])
 
   return (
-    <main className="min-h-screen bg-black text-white relative overflow-hidden" style={{ overflowAnchor: "none" }}>
+    <div className="min-h-screen bg-black text-white relative overflow-hidden" style={{ overflowAnchor: "none" }}>
       {/* Hidden Breadcrumbs for SEO */}
-      <Breadcrumbs items={[{ name: "Ecosystem", href: "/ecosystem" }]} variant="hidden" />
+      <Breadcrumbs items={[{ name: t("title"), href: "/ecosystem" }]} variant="hidden" />
 
       <BackgroundWrapper>
         <div className="pt-20">
@@ -204,25 +191,19 @@ export default function EcosystemClient() {
             <p>{t("subtitle")}</p>
           </header>
 
-          {/* DeFi liquidity / scale advisory — keeps user expectations
-              honest. Ergo's DeFi TVL and DEX volume are early-stage; many
-              projects below are technically solid but not deeply liquid.
-              See network-metrics.ts for the snapshot we cite. */}
-          <motion.section className="max-w-7xl mx-auto px-4 pt-8" variants={itemVariants} initial="hidden" animate="visible">
+          {/* Keeps expectations honest: many projects below work but are not deeply liquid. */}
+          <section className="max-w-7xl mx-auto px-4 pt-8">
             <div className="rounded-xl border border-yellow-500/25 bg-yellow-500/5 px-4 py-3 text-sm text-yellow-100/90 leading-snug flex items-start gap-2">
               <span aria-hidden="true">⚠</span>
               <span>
-                Ergo&apos;s DeFi ecosystem is <strong>early-stage in liquidity</strong>.
-                A project being marked Operational means the app is reachable
-                — it does not mean it has deep market depth or volume. Always
-                check the venue&apos;s current liquidity, spreads and 24h volume
-                before swapping or providing liquidity.
+                <strong>{tEcosystemClient("liquidityNotice.title")}</strong>{" "}
+                {tEcosystemClient("liquidityNotice.text")}
               </span>
             </div>
-          </motion.section>
+          </section>
 
           {/* Featured */}
-          <motion.section className="max-w-7xl mx-auto px-4 py-12" variants={itemVariants} initial="hidden" animate="visible">
+          <section className="max-w-7xl mx-auto px-4 py-12">
             <div className="flex justify-between items-center mb-8">
               <div className="flex items-center gap-3">
                 <h2 className="text-3xl font-bold text-white">{t("featuredProjects.title")}</h2>
@@ -266,14 +247,7 @@ export default function EcosystemClient() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredProjects.slice(currentFeaturedIndex, currentFeaturedIndex + 3).map((project) => (
-                <motion.div
-                  key={project.id}
-                  variants={itemVariants}
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -50 }}
-                  transition={{ duration: 0.5 }}
-                >
+                <div key={project.id}>
                   <Card className="bg-black/80 border border-white/10 rounded-3xl hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 h-full flex flex-col backdrop-blur-sm">
                     <CardContent className="p-6 flex-1 flex flex-col">
                       <div className="flex items-start justify-between mb-4">
@@ -295,42 +269,41 @@ export default function EcosystemClient() {
                       </div>
                       <p className="text-neutral-400 mb-3 flex-1">{(tProj.raw(project.slug) as Record<string, string>)?.description ?? project.description}</p>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-neutral-400 font-mono mb-4">
-                        <span>Last checked {project.lastVerified ?? ECOSYSTEM_LAST_VERIFIED}</span>
+                        <span>{tEcosystemClient("lastChecked", { date: project.lastVerified ?? ECOSYSTEM_LAST_VERIFIED })}</span>
                         {project.verificationStatus === "site-down" && (
                           <span
                             className="px-1.5 py-0.5 rounded border border-red-500/40 bg-red-500/10 text-red-300 normal-case"
-                            title="External site did not respond on the most recent reachability check"
-                          >
-                            Site unavailable on last check
+                            >
+                            {tEcosystemClient("check.down")}
                           </span>
                         )}
                         {project.verificationStatus === "404" && (
                           <span className="px-1.5 py-0.5 rounded border border-red-500/40 bg-red-500/10 text-red-300 normal-case">
-                            URL gone (404)
+                            {tEcosystemClient("check.gone")}
                           </span>
                         )}
                         {project.verificationStatus === "js-only" && (
                           <span className="px-1.5 py-0.5 rounded border border-yellow-500/40 bg-yellow-500/10 text-yellow-300 normal-case">
-                            JS-only render
+                            {tEcosystemClient("check.script")}
                           </span>
                         )}
                         {project.verificationStatus === "sunset-notice" && (
                           <span className="px-1.5 py-0.5 rounded border border-red-500/40 bg-red-500/10 text-red-300 normal-case">
-                            Sunset notice published
+                            {tEcosystemClient("check.sunset")}
                           </span>
                         )}
                       </div>
                       <div className="flex flex-col gap-2 mt-auto">
                         <Button asChild className="w-full bg-orange-500 hover:bg-orange-400 text-black">
-                          <Link href={`/ecosystem/${project.slug}`} aria-label={`Learn more about ${project.name}`} className="flex items-center gap-2">
-                            Learn More
+                          <Link href={`/ecosystem/${project.slug}`} className="flex items-center gap-2">
+                            <span>{tEcosystemClient("learnMore")}<span className="sr-only">: {project.name}</span></span>
                             <ArrowRight className="w-4 h-4" aria-hidden="true" focusable="false" />
                           </Link>
                         </Button>
                         {project.url !== "#" && (
                           <Button asChild variant="outline" className="w-full border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 hover:text-orange-400 transition-all duration-300">
-                            <Link href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} (opens in a new tab)`} className="flex items-center gap-2">
-                              Visit Project
+                            <Link href={project.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                              <span>{tEcosystemClient("visitProject")}<span className="sr-only"> {project.name}</span></span>
                               <ExternalLink className="w-4 h-4" aria-hidden="true" focusable="false" />
                             </Link>
                           </Button>
@@ -338,18 +311,18 @@ export default function EcosystemClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Filters */}
-          <motion.div variants={itemVariants} initial="hidden" animate="visible" className="bg-black/50 backdrop-blur-lg py-6 px-4">
+          <div className="bg-black/50 backdrop-blur-lg py-6 px-4">
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-col md:flex-row gap-4 items-center mb-6">
                 <div className="flex-1">
                   <div className="flex items-center gap-3">
-                    <h2 className="text-3xl font-bold text-white">All Projects</h2>
+                    <h2 className="text-3xl font-bold text-white">{tEcosystemClient("allProjects")}</h2>
                     <div className="px-3 py-1 bg-neutral-800 border border-neutral-700 rounded-full text-xs text-neutral-400 min-w-[80px] text-center">{t("search.resultsCount", { count: filteredProjects.length })}</div>
                   </div>
                 </div>
@@ -385,7 +358,7 @@ export default function EcosystemClient() {
               <div className="h-2" />
               <div className="flex flex-wrap gap-2 justify-center" style={{ contain: "layout paint" }}>
                 {["ALL", ...statusOrder].map((status) => {
-                  const label = status === "ALL" ? "ALL" : (statusLabelMap[status] ?? status)
+                  const label = status === "ALL" ? t("filters.all") : tStatus(statusConfig[status as ProjectStatus].label)
                   return (
                     <Button
                       key={status}
@@ -399,14 +372,14 @@ export default function EcosystemClient() {
                 })}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Projects List */}
           <div className="max-w-7xl mx-auto px-4 pb-12">
             <div className="bg-neutral-900/50 border-0 rounded-xl backdrop-blur-sm p-8">
               {filteredProjects.length === 0 ? (
                 <div className="text-center py-12">
-                  <p className="text-neutral-400">No projects found</p>
+                  <p className="text-neutral-400">{tEcosystemClient("noProjectsFound")}</p>
                 </div>
               ) : (
                 <div className="space-y-0">
@@ -431,12 +404,12 @@ export default function EcosystemClient() {
                               <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-neutral-800 text-neutral-300 border border-neutral-700">{project.category}</span>
                               <div className={`flex items-center gap-1 text-xs md:hidden ${statusConfig[project.status]?.color}`}>
                                 {statusConfig[project.status]?.icon}
-                                <span>{statusConfig[project.status]?.label ?? project.status}</span>
+                                <span>{tStatus(statusConfig[project.status].label)}</span>
                               </div>
                             </div>
                             <div className={`hidden md:flex md:col-span-2 items-center gap-2 text-sm ${statusConfig[project.status]?.color}`}>
                               {statusConfig[project.status]?.icon}
-                              <span>{statusConfig[project.status]?.label ?? project.status}</span>
+                              <span>{tStatus(statusConfig[project.status].label)}</span>
                             </div>
                             <div className="md:col-span-4 md:col-start-8">
                               <p className="text-sm text-neutral-400 line-clamp-2">{(tProj.raw(project.slug) as Record<string, string>)?.description ?? project.description}</p>
@@ -448,12 +421,12 @@ export default function EcosystemClient() {
                                         ? "border-yellow-500/40 bg-yellow-500/10 text-yellow-300"
                                         : "border-red-500/40 bg-red-500/10 text-red-300"
                                     }`}
-                                    title={`External check on ${project.lastVerified ?? ECOSYSTEM_LAST_VERIFIED}`}
+                                    title={tEcosystemClient("lastChecked", { date: project.lastVerified ?? ECOSYSTEM_LAST_VERIFIED })}
                                   >
-                                    {project.verificationStatus === "site-down" && "Site unavailable on last check"}
-                                    {project.verificationStatus === "404" && "URL gone (404)"}
-                                    {project.verificationStatus === "js-only" && "JS-only render"}
-                                    {project.verificationStatus === "sunset-notice" && "Sunset notice published"}
+                                    {project.verificationStatus === "site-down" && tEcosystemClient("check.down")}
+                                    {project.verificationStatus === "404" && tEcosystemClient("check.gone")}
+                                    {project.verificationStatus === "js-only" && tEcosystemClient("check.script")}
+                                    {project.verificationStatus === "sunset-notice" && tEcosystemClient("check.sunset")}
                                   </span>
                                 </p>
                               )}
@@ -473,15 +446,10 @@ export default function EcosystemClient() {
 
 
           {/* Related Content */}
-          <motion.section
-            className="py-16 px-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-          >
+          <section className="py-16 px-4">
             <div className="max-w-6xl mx-auto">
               <h2 className="text-4xl font-bold text-center mb-12 text-white">
-                Explore More
+                {tEcosystemClient("exploreMore")}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Link
@@ -493,11 +461,11 @@ export default function EcosystemClient() {
                       <Layers className="h-6 w-6 text-orange-400" />
                     </div>
                     <div>
-                      <h3 className="text-white font-bold text-xl mb-1">Technology</h3>
-                      <p className="text-orange-400/80 text-sm font-medium">Learn the tech that powers these projects</p>
+                      <h3 className="text-white font-bold text-xl mb-1">{tEcosystemClient("technology.title")}</h3>
+                      <p className="text-orange-400/80 text-sm font-medium">{tEcosystemClient("technology.subtitle")}</p>
                     </div>
                   </div>
-                  <p className="text-gray-400 leading-relaxed">Deep dive into Ergo's technology stack and understand the innovations that make these projects possible.</p>
+                  <p className="text-gray-400 leading-relaxed">{tEcosystemClient("technology.description")}</p>
                 </Link>
 
                 <Link
@@ -509,16 +477,16 @@ export default function EcosystemClient() {
                       <Activity className="h-6 w-6 text-orange-400" />
                     </div>
                     <div>
-                      <h3 className="text-white font-bold text-xl mb-1">Use Cases</h3>
-                      <p className="text-orange-400/80 text-sm font-medium">See what you can build on Ergo</p>
+                      <h3 className="text-white font-bold text-xl mb-1">{tEcosystemClient("useCases.title")}</h3>
+                      <p className="text-orange-400/80 text-sm font-medium">{tEcosystemClient("useCases.subtitle")}</p>
                     </div>
                   </div>
-                  <p className="text-gray-400 leading-relaxed">Explore real-world applications and discover the possibilities for building on Ergo's platform.</p>
+                  <p className="text-gray-400 leading-relaxed">{tEcosystemClient("useCases.description")}</p>
                 </Link>
               </div>
 
             </div>
-          </motion.section>
+          </section>
 
           {/* Agent Economy Banner */}
           <div className="max-w-6xl mx-auto px-4 pb-12">
@@ -528,27 +496,27 @@ export default function EcosystemClient() {
                   <Bot className="w-5 h-5 text-orange-400" />
                 </div>
                 <div>
-                  <p className="font-semibold text-white text-sm mb-0.5">Building an agent-native dApp?</p>
-                  <p className="text-neutral-400 text-sm">Ergo's agent economy stack — notes, reserves, acceptance predicates — is open to build on. See testnet reference demos.</p>
+                  <p className="font-semibold text-white text-sm mb-0.5">{tEcosystemClient("agentBanner.title")}</p>
+                  <p className="text-neutral-400 text-sm">{tEcosystemClient("agentBanner.text")}</p>
                 </div>
               </div>
               <Link
                 href="/demos"
                 className="flex-shrink-0 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-semibold px-5 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap"
               >
-                Testnet Demos <ArrowRight className="w-4 h-4" />
+                {tEcosystemClient("agentBanner.cta")} <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
 
           {/* Email Capture Form */}
           <FinalCTASimple
-            title="Stay Connected with Ecosystem Updates"
-            description="Get notified about new dApps, protocol updates, and ecosystem developments"
+            title={tEcosystemClient("emailCapture.title")}
+            description={tEcosystemClient("emailCapture.description")}
           />
 
         </div>
       </BackgroundWrapper>
-    </main>
+    </div>
   )
 }

@@ -1,130 +1,25 @@
 {
   "community": {
     "hero": {
-      "title": "ERGO TOPLULUĞU",
-      "description": "Merkeziyetsiz finansın geleceğini inşa eden tutkulu geliştiriciler, araştırmacılar ve meraklılarla bağlantı kurun. Ergo'nun evrimini şekillendirmede sesiniz önemlidir."
+      "title": "ERGO TOPLULUĞU"
     },
     "platforms": {
       "title": "İLETİŞİM MERKEZLERİ",
-      "labels": {
-        "members": "Üyeler",
-        "activity": "Aktivite"
-      },
       "discord": {
         "name": "Discord",
-        "description": "Gerçek zamanlı tartışmalar, AMA oturumları, teknik destek",
-        "members": "15K+",
-        "activity": "7/24",
-        "buttonText": "Discord'a Katıl",
-        "features": {
-          "liveChat": "Canlı Sohbet",
-          "voiceChannels": "Sesli Kanallar",
-          "developerSupport": "Geliştirici Desteği",
-          "communityEvents": "Topluluk Etkinlikleri"
-        }
+        "buttonText": "Discord'a Katıl"
       },
       "telegram": {
-        "name": "Telegram",
-        "description": "Hızlı güncellemeler, duyurular, küresel topluluk",
-        "members": "12K+",
-        "activity": "Aktif",
-        "buttonText": "Telegram'a Katıl",
-        "features": {
-          "instantUpdates": "Anlık Güncellemeler",
-          "mobileFirst": "Mobil Öncelikli",
-          "globalReach": "Küresel Erişim",
-          "newsAlerts": "Haberler ve Uyarılar"
-        }
+        "name": "Telegram"
       },
       "reddit": {
-        "name": "Reddit",
-        "description": "Derinlemesine tartışmalar, mizah, topluluk içerikleri",
-        "members": "8K+",
-        "activity": "Günlük",
-        "buttonText": "r/ergonauts'u Ziyaret Et",
-        "features": {
-          "longFormPosts": "Uzun Form Yazılar",
-          "communityVoting": "Topluluk Oylaması",
-          "memesContent": "Mizah ve İçerik",
-          "discussions": "Tartışmalar"
-        }
+        "name": "Reddit"
       },
       "forum": {
-        "name": "ErgoForum",
-        "description": "Teknik tartışmalar, EIP'ler, yönetişim",
-        "members": "3K+",
-        "activity": "Haftalık",
-        "buttonText": "Forumu Ziyaret Et",
-        "features": {
-          "technicalDeepDives": "Teknik Derinlemesine İncelemeler",
-          "governance": "Yönetişim",
-          "eipDiscussions": "EIP Tartışmaları",
-          "research": "Araştırma"
-        }
-      }
-    },
-    "contributions": {
-      "title": "KATKI MATRİSİ",
-      "description": "Her katkı Ergo ekosistemini güçlendirir. Etki yaratmak için kendi yolunuzu bulun.",
-      "types": {
-        "development": {
-          "title": "Geliştirme",
-          "description": "dApp'ler, araçlar ve altyapı oluşturun",
-          "tasks": {
-            "smartContracts": "Akıllı Sözleşmeler",
-            "frontendApps": "Ön Yüz Uygulamaları",
-            "toolsLibraries": "Araçlar ve Kütüphaneler"
-          }
-        },
-        "content": {
-          "title": "İçerik Oluşturma",
-          "description": "Makaleler, videolar, öğreticiler, belgeler",
-          "tasks": {
-            "technicalWriting": "Teknik Yazarlık",
-            "videoContent": "Video İçeriği",
-            "tutorials": "Öğreticiler"
-          }
-        },
-        "support": {
-          "title": "Topluluk Desteği",
-          "description": "Yeni gelenlere yardım edin ve soruları yanıtlayın",
-          "tasks": {
-            "userSupport": "Kullanıcı Desteği",
-            "onboarding": "Uyum Süreci",
-            "mentoring": "Mentorluk"
-          }
-        },
-        "governance": {
-          "title": "Yönetişim",
-          "description": "Protokol kararlarına katılın",
-          "tasks": {
-            "eipReviews": "EIP İncelemeleri",
-            "voting": "Oylama",
-            "proposals": "Öneriler"
-          }
-        },
-        "infrastructure": {
-          "title": "Altyapı",
-          "description": "Düğüm çalıştırın, madencilik yapın, ağı destekleyin",
-          "tasks": {
-            "nodeOperation": "Düğüm İşletimi",
-            "mining": "Madencilik",
-            "networkSecurity": "Ağ Güvenliği"
-          }
-        },
-        "research": {
-          "title": "Araştırma",
-          "description": "Protokol araştırması ve iyileştirmeleri",
-          "tasks": {
-            "academicResearch": "Akademik Araştırma",
-            "protocolAnalysis": "Protokol Analizi",
-            "innovation": "İnovasyon"
-          }
-        }
+        "name": "ErgoForum"
       }
     },
     "guidelines": {
-      "title": "TOPLULUK PROTOKOLÜ",
       "encouraged": {
         "title": "Teşvik Edilen Davranışlar",
         "items": {
@@ -145,12 +40,6 @@
           "violatingRules": "Platforma özgü kurallara uymamak"
         }
       }
-    },
-    "cta": {
-      "title": "BAĞLANTIYA HAZIR MISINIZ?",
-      "description": "DeFi'nin geleceğini inşa eden binlerce geliştirici, araştırmacı ve meraklıya katılın",
-      "joinDiscord": "Discord'a Katıl",
-      "exploreMore": "Daha Fazlasını Keşfet"
     }
   },
   "communityClient": {
@@ -160,7 +49,6 @@
       "subtitle": "Merkeziyetsiz finansın geleceğini inşa eden tutkulu geliştiriciler, araştırmacılar ve meraklılarla bağlantı kurun. Ergo'nun evrimini şekillendirmede sesiniz önemlidir."
     },
     "platforms": {
-      "sectionTitle": "İLETİŞİM MERKEZLERİ",
       "followers": "Takipçiler",
       "updates": "Güncellemeler"
     },
@@ -184,36 +72,7 @@
       "clickForGuide": "Ayrıntılı kılavuz için tıklayın"
     },
     "guidelines": {
-      "sectionTitle": "TOPLULUK PROTOKOLÜ",
-      "positive": {
-        "title": "Teşvik Edilen Davranışlar",
-        "items": [
-          "Saygılı ve yapıcı tartışmalar",
-          "Yeni gelenlere yardım etmek ve bilgi paylaşmak",
-          "Projelere ve belgelere katkı sağlamak",
-          "Yapıcı geri bildirim sağlamak",
-          "Topluluk kurallarına uymak"
-        ]
-      },
-      "negative": {
-        "title": "Caydırılan Davranışlar",
-        "items": [
-          "Spam, taşma veya konu dışı içerik",
-          "Yanlış bilgi veya FUD yaymak",
-          "Kişisel saldırılar veya taciz",
-          "Aşırı öz tanıtım",
-          "Platforma özgü kurallara uymamak"
-        ]
-      }
-    },
-    "cta": {
-      "title": "Bağlı",
-      "titleHighlight": "Kalın",
-      "subtitle": "En son güncellemeleri, duyuruları ve topluluk öne çıkanlarını gelen kutunuza alın",
-      "emailPlaceholder": "E-posta adresinizi girin",
-      "subscribe": "Abone Ol",
-      "thankYou": "Abone olduğunuz için teşekkürler!",
-      "confirmationMessage": "Ergo topluluğuyla ilgili güncellemeler alacaksınız."
+      "sectionTitle": "TOPLULUK PROTOKOLÜ"
     }
   }
 }

@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { createTechArticleSchema, createFAQSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 // Layout with Schemas
-export default function DAOsLayout({ children }: { children: React.ReactNode }) {
+export default function DAOsLayout({ children }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const schemas = [
     createTechArticleSchema(`/use/${SEO.slug}`, {
       headline: "DAOs on Ergo: Decentralized Governance",
@@ -51,16 +50,6 @@ export default function DAOsLayout({ children }: { children: React.ReactNode }) 
         { name: "Treasury management" },
       ],
     }),
-    createFAQSchema([
-      {
-        question: "What is a DAO on Ergo?",
-        answer: "A DAO on Ergo is a decentralized autonomous organization using ErgoScript smart contracts for transparent, on-chain governance and treasury management."
-      },
-      {
-        question: "How do I participate in Ergo DAOs?",
-        answer: "Connect your Ergo wallet, acquire governance tokens, and participate in proposals and voting through the DAO interface."
-      }
-    ]),
   ]
 
   return (

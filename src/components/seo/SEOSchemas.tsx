@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/seo/json-ld"
 /**
  * SEOSchemas - Server-compatible JSON-LD rendering utilities
  * 
@@ -24,41 +25,6 @@
  * }
  */
 
-interface SEOSchemasProps {
-  schemas: object[]
-}
-
-/**
- * Component version for rendering schemas
- */
-export function SEOSchemas({ schemas }: SEOSchemasProps) {
-  if (!schemas || schemas.length === 0) return null
-
-  return (
-    <>
-      {schemas.map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-      ))}
-    </>
-  )
-}
-
-/**
- * Render a single JSON-LD schema script
- */
-export function renderSchemaScript(schema: object) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  )
-}
-
 /**
  * Render multiple JSON-LD schema scripts
  */
@@ -66,14 +32,8 @@ export function renderSchemaScripts(schemas: object[]) {
   return (
     <>
       {schemas.map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <JsonLd key={index} data={schema} />
       ))}
     </>
   )
 }
-
-export default SEOSchemas

@@ -1,9 +1,4 @@
-"use client"
-
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-
-import { useState } from "react"
-import { motion } from "framer-motion"
+/* eslint-disable react/no-unescaped-entities */
 
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
@@ -14,21 +9,13 @@ import { StickyTOC } from "@/components/blog/sticky-toc"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { ResponsiveTable } from "@/components/ui/responsive-table"
 
-import {
-  ChevronDown,
-  Code,
-  Eye,
-  Zap,
-  Coins,
-  CheckCircle,
-} from "lucide-react"
+import { Code, Eye, Zap, Coins, CheckCircle } from "lucide-react"
 import { Link } from "@/i18n/navigation"
+import { FaqList } from "@/components/faq-list"
 
 export function EutxoVsAccountsClient() {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
 
   // TL;DR cards based on article content
   const tldrItems = [
@@ -121,12 +108,7 @@ export function EutxoVsAccountsClient() {
           />
           
           {/* Hero Section - Compact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-10"
-          >
+          <div className="mb-10">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-white">
               Two Blockchain Models: Why Ergo Chose Differently
             </h1>
@@ -158,24 +140,14 @@ export function EutxoVsAccountsClient() {
                 utm="?utm_source=share_hero"
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* TL;DR Section - Compact */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">TL;DR</h2>
             <div className="grid gap-3">
-              {tldrItems.map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.35, delay: i * 0.05 }}
-                >
+              {tldrItems.map((item) => (
+                <div key={item.title}>
                   <Card className="bg-black border border-white/10 rounded-xl">
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
@@ -191,18 +163,13 @@ export function EutxoVsAccountsClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Table of Contents - Hidden on 2xl where sticky TOC shows */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mb-12 2xl:hidden"
-          >
+          <section className="mb-12 2xl:hidden">
             <Card className="bg-black/80 border border-orange-500/20 rounded-2xl">
               <CardHeader className="pb-4">
                 <CardTitle className="text-lg text-white flex items-center gap-2">
@@ -233,16 +200,10 @@ export function EutxoVsAccountsClient() {
                 </nav>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* Introduction */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-14"
-            id="transaction-models"
-          >
+          <section id="transaction-models" className="mb-14">
             <div className="space-y-8">
               <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
                 <p className="text-gray-300 leading-relaxed">
@@ -260,7 +221,7 @@ export function EutxoVsAccountsClient() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-                  📊 What Is A Transaction Model In Blockchain?
+                  What Is A Transaction Model In Blockchain?
                 </h2>
                 <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
                   <p className="text-gray-300 leading-relaxed">
@@ -289,31 +250,20 @@ export function EutxoVsAccountsClient() {
                 </div>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* eUTXO vs Accounts Infographic */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-14"
-          >
+          <section className="mb-14">
             <ExpandableInfographic
               src="/og/infographics/eutxo-vs-accounts.avif"
               alt="eUTXO vs Accounts: Two Blockchain Transaction Models Compared"
             />
-          </motion.section>
+          </section>
 
           {/* Ethereum's Account Model */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-14"
-            id="ethereum-model"
-          >
+          <section id="ethereum-model" className="mb-14">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-              🏦 Ethereum's Account Model Explained
+              Ethereum's Account Model Explained
             </h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
@@ -340,18 +290,12 @@ export function EutxoVsAccountsClient() {
                 In short, <strong className="text-white">Ethereum's Account model is powerful, but its flexibility also introduces vulnerabilities.</strong>
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* Ergo's eUTXO Model */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mb-14"
-            id="ergo-model"
-          >
+          <section id="ergo-model" className="mb-14">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-              📦 Ergo's eUTXO Model Explained
+              Ergo's eUTXO Model Explained
             </h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
@@ -375,16 +319,10 @@ export function EutxoVsAccountsClient() {
                 That's why Ergo's eUTXO model has such significant benefits for security, scalability, and auditability. It also works seamlessly with Ergo's <Link href="/technology/privacy-features" className="text-orange-400 hover:underline">Sigma protocols and privacy features</Link>.
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* eUTXO vs Account Model Comparison Table */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mb-16"
-            id="comparison"
-          >
+          <section id="comparison" className="mb-16">
             <ResponsiveTable
               title="eUTXO Vs Account Model – Key Differences"
               headers={["Feature", "eUTXO (Ergo)", "Account (Ethereum)"]}
@@ -404,18 +342,12 @@ export function EutxoVsAccountsClient() {
                 <strong className="text-white">Key takeaway:</strong> It's important to recognize that both the eUTXO and the Account model have strengths and weaknesses. Broadly speaking, Ethereum offers greater flexibility, while Ergo emphasizes predictability and security.
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* Why Ergo Chose eUTXO */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="mb-16"
-            id="why-ergo-chose"
-          >
+          <section id="why-ergo-chose" className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-              🎯 Why Ergo Chose The eUTXO Model
+              Why Ergo Chose The eUTXO Model
             </h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
@@ -433,17 +365,12 @@ export function EutxoVsAccountsClient() {
                 </p>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Conclusion */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-              ✨ Conclusion
+              Conclusion
             </h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
@@ -456,46 +383,18 @@ export function EutxoVsAccountsClient() {
                 By extending Bitcoin's UTXO model to support advanced smart contracts, <strong className="text-white">Ergo offers a pathway towards scalable, secure, and privacy-preserving decentralized applications built on solid cryptographic foundations.</strong>
               </p>
             </div>
-          </motion.section>
+          </section>
 
 
           {/* FAQ */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.1 }}
-            className="mb-16"
-            id="faq"
-          >
+          <section id="faq" className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">
               Frequently Asked Questions
             </h2>
             <div className="space-y-4">
-              {faqItems.map((faq, index) => (
-                <Card key={index} className="bg-black border border-white/10 rounded-2xl">
-                  <Collapsible open={openFAQ === index} onOpenChange={(open) => setOpenFAQ(open ? index : null)}>
-                    <CollapsibleTrigger asChild>
-                      <button className="w-full text-left">
-                        <CardContent className="p-6 flex items-center justify-between hover:bg-black/70 transition-colors">
-                          <h3 className="text-lg font-semibold text-white pr-4">{faq.question}</h3>
-                          <ChevronDown
-                            className={`w-5 h-5 text-neutral-400 transition-transform shrink-0 ${
-                              openFAQ === index ? "rotate-180" : ""
-                            }`}
-                          />
-                        </CardContent>
-                      </button>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <CardContent className="px-6 pb-6 pt-0">
-                        <p className="text-gray-300 leading-relaxed">{faq.answer}</p>
-                      </CardContent>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </Card>
-              ))}
+              <FaqList items={faqItems} />
             </div>
-          </motion.section>
+          </section>
 
 
           {/* Share this post */}
@@ -507,15 +406,10 @@ export function EutxoVsAccountsClient() {
           />
 
           {/* 2. Continue Learning */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.4 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">Continue Learning</h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <a href="/blog/ergo-in-5-minutes" className="group">
+              <Link href="/blog/ergo-in-5-minutes" className="group">
                 <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300 h-full">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
@@ -532,9 +426,9 @@ export function EutxoVsAccountsClient() {
                     </div>
                   </CardContent>
                 </Card>
-              </a>
+              </Link>
 
-              <a href="/blog/ergo-manifesto" className="group">
+              <Link href="/blog/ergo-manifesto" className="group">
                 <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300 h-full">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
@@ -551,9 +445,9 @@ export function EutxoVsAccountsClient() {
                     </div>
                   </CardContent>
                 </Card>
-              </a>
+              </Link>
             </div>
-          </motion.section>
+          </section>
 
         </div>
       </div>

@@ -1,48 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React, { useState } from "react";
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-3 right-3 p-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors duration-200"
-      title="Copy to clipboard"
-    >
-      {copied ? (
-        <Check className="w-4 h-4 text-green-400" />
-      ) : (
-        <Copy className="w-4 h-4 text-gray-300" />
-      )}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "text" }: { children: string; language?: string }) => (
-  <div className="relative bg-gray-900 border border-gray-700 rounded-lg overflow-hidden mb-6">
-    <CopyButton text={children} />
-    <pre className="p-4 overflow-x-auto">
-      <code className={`language-${language} text-sm`}>
-        {children}
-      </code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/tooling/playgrounds/scastie")
 
 export default function ScastiePage() {
   return (
@@ -82,7 +44,7 @@ export default function ScastiePage() {
           Before we begin, we need to import the necessary packages to interact with the Ergo Blockchain environment. To do this, enter the following lines at the top of your Scastie workspace:
         </div>
 
-        <CodeBlock language="scala">
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">
 {`import org.ergoplatform.compiler.ErgoScalaCompiler._
 import org.ergoplatform.playground._`}
         </CodeBlock>
@@ -97,7 +59,7 @@ import org.ergoplatform.playground._`}
           In order to simulate and test the interactions of your smart contract with the Ergo blockchain, we create a new blockchain simulation instance as follows:
         </div>
 
-        <CodeBlock language="scala">
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">
 {`val blockchainSim = newBlockChainSimulation`}
         </CodeBlock>
 
@@ -111,7 +73,7 @@ import org.ergoplatform.playground._`}
           To create transactions within your simulated blockchain, we need a transaction builder. We instantiate one as follows:
         </div>
 
-        <CodeBlock language="scala">
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">
 {`val txBuilder = newTransactionBuilder(blockchainSim.ctx)`}
         </CodeBlock>
 

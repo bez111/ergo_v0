@@ -1,10 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { Settings, FileText, Zap, Database, Layers, CheckCircle, Network, BookOpen } from "lucide-react";
+import { Settings, CheckCircle, BookOpen } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/extension-section")
 
 export default function ExtensionSectionPage() {
   return (
@@ -20,10 +20,10 @@ export default function ExtensionSectionPage() {
       </div>
 
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
-        <h3 className="text-lg font-semibold mb-3 text-blue-400 flex items-center gap-2">
+        <h2 className="text-lg font-semibold mb-3 text-blue-400 flex items-center gap-2">
           <Settings className="w-5 h-5" />
           In the right place?
-        </h3>
+        </h2>
         <p className="text-gray-300">
           Unlike many blockchains that only store <Link href="/docs/developers/data-model-apis/block-transactions" className="text-orange-400 hover:underline">transaction</Link> data, Ergo includes a specialized <b>Extension section</b> in each <Link href="/docs/developers/data-model-apis/block-header" className="text-orange-400 hover:underline">block</Link>. This versatile key-value storage system provides a flexible mechanism to include critical data beyond standard transactions, enabling features like efficient <Link href="/docs/developers/ergoscript-languages/wallet-interaction" className="text-orange-400 hover:underline">light client</Link> support and future-proofing the blockchain for upgrades.
         </p>
@@ -84,7 +84,7 @@ export default function ExtensionSectionPage() {
         </div>
         <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 my-4">
           <p className="mb-2 font-semibold text-orange-300">Example Key-Value Pair:</p>
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-200 overflow-x-auto">
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-200 overflow-x-auto">
 Key: 0x0001 (Block size parameter)
 Value: 0x0000000000020000 (Represents a block size of 512 KB)
           </pre>

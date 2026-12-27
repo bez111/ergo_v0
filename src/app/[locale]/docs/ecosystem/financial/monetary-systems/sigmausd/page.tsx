@@ -1,10 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import { 
-  Coins, 
-  Shield, 
-  Code, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Coins,
+  Shield,
+  Code,
   ExternalLink,
   ChevronRight,
   Lock,
@@ -15,9 +15,11 @@ import {
   Users,
   Globe,
   GitBranch,
-  Brain
+  Brain,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/monetary-systems/sigmausd")
 
 export default function SigmaUSDPage() {
   return (
@@ -163,11 +165,11 @@ export default function SigmaUSDPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Reserve Providers</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Reserve Providers</h3>
             <p className="text-gray-300 text-sm">Deposit ERG to mint SigmaRSV, profit from price appreciation and protocol fees.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">SigmaUSD Users</h4>
+            <h3 className="font-bold text-orange-400 mb-2">SigmaUSD Users</h3>
             <p className="text-gray-300 text-sm">Mint stablecoins with ERG, redeem for ERG at oracle rate when needed.</p>
           </div>
         </div>
@@ -182,8 +184,8 @@ export default function SigmaUSDPage() {
           Interact with SigmaUSD using Ergo's AppKit or Mosaik for frontend dApps. The SigmaUSD Bot provides off-chain automation capabilities for advanced use cases.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-bold text-orange-400 mb-2">Example: Minting SigmaUSD</h4>
-          <pre className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
+          <h3 className="font-bold text-orange-400 mb-2">Example: Minting SigmaUSD</h3>
+          <pre tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
 {`// Example: Minting SigmaUSD (pseudo-code)
 const tx = appkit.newTx()
   .from(reserveProvider)
@@ -196,17 +198,17 @@ const tx = appkit.newTx()
         <div className="grid md:grid-cols-3 gap-4">
           <a href="https://github.com/ergoplatform/eips/blob/master/eip-0015.md" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">EIP-15 Protocol</h4>
+            <h3 className="font-bold text-orange-400 mb-2">EIP-15 Protocol</h3>
             <p className="text-gray-300 text-sm">Official Ergo Improvement Proposal detailing the SigmaUSD protocol.</p>
           </a>
           <a href="https://github.com/anon-real/sigmausd-bot" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">SigmaUSD Bot</h4>
+            <h3 className="font-bold text-orange-400 mb-2">SigmaUSD Bot</h3>
             <p className="text-gray-300 text-sm">Off-chain bot implementation for protocol automation.</p>
           </a>
           <a href="https://github.com/ergoplatform/ergo-appkit" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Ergo AppKit</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Ergo AppKit</h3>
             <p className="text-gray-300 text-sm">Official SDK for building Ergo applications.</p>
           </a>
         </div>
@@ -282,10 +284,10 @@ const tx = appkit.newTx()
                <div className="space-y-2">
                  <a href="https://tokenjay.app" target="_blank" rel="noopener noreferrer" className="block text-orange-400 hover:text-orange-300">TokenJay</a>
                  <a href="https://sigmausd.io" target="_blank" rel="noopener noreferrer" className="block text-orange-400 hover:text-orange-300">SigmaUSD.io</a>
-                 <a href="https://ergomixer.com" target="_blank" rel="noopener noreferrer" className="block text-orange-400 hover:text-orange-300">ErgoMixer</a>
+                 <a href="https://github.com/ergoMixer/ergoMixBack/releases" target="_blank" rel="noopener noreferrer" className="block text-orange-400 hover:text-orange-300">ErgoMixer</a>
                </div>
                <div className="space-y-2">
-                 <a href="https://minotaurwallet.com" target="_blank" rel="noopener noreferrer" className="block text-orange-400 hover:text-orange-300">Minotaur Wallet</a>
+                 <a href="https://github.com/minotaur-ergo/minotaur-wallet" target="_blank" rel="noopener noreferrer" className="block text-orange-400 hover:text-orange-300">Minotaur Wallet</a>
                  <a href="https://spectrum.fi" target="_blank" rel="noopener noreferrer" className="block text-orange-400 hover:text-orange-300">Spectrum.fi</a>
                </div>
              </div>
@@ -382,19 +384,19 @@ const tx = appkit.newTx()
              <ul className="space-y-2 text-gray-300">
                <li className="flex items-center gap-2">
                  <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="https://ergoplatform.org/en/blog/2021-03-18-ageusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Building Ergo: How the AgeUSD stablecoin works</a>
+                 <a href="https://ergoplatform.org/en/blog/2021-02-05-building-ergo-how-the-ageusd-stablecoin-works/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Building Ergo: How the AgeUSD stablecoin works</a>
                </li>
                <li className="flex items-center gap-2">
                  <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="https://ergoplatform.org/en/blog/2021-03-18-ageusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">AgeUSD Protocol: SigRSV and SigUSD</a>
+                 <a href="https://ergoplatform.org/en/blog/2021-07-30-ergos-ageusd-protocol-sigrsv-and-sigusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">AgeUSD Protocol: SigRSV and SigUSD</a>
                </li>
                <li className="flex items-center gap-2">
                  <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="https://ergoplatform.org/en/blog/2021-03-18-ageusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">SigmaUSD vs the competition</a>
+                 <a href="https://curiaregiscrypto.medium.com/sigmausd-vs-the-competition-e70b23fe37a3" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">SigmaUSD vs the competition</a>
                </li>
                <li className="flex items-center gap-2">
                  <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="https://ergoplatform.org/en/blog/2021-03-18-ageusd/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Risk and reward mechanism</a>
+                 <a href="https://veriumfellow.medium.com/introduction-to-ergos-sigmausd-stablecoin-risk-and-reward-mechanism-18690b52d672" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Risk and reward mechanism</a>
                </li>
              </ul>
            </div>
@@ -412,12 +414,12 @@ const tx = appkit.newTx()
              <h3 className="text-xl font-bold mb-3">Explainer Threads</h3>
              <ul className="space-y-2 text-gray-300">
                <li className="flex items-center gap-2">
-                 <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="/docs/ecosystem/financial/monetary-systems/sigmausd" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Noob tries to explain SigmaUSD/RSV (ELI5)</a>
+                 <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                 <a href="https://www.reddit.com/r/ergonauts/comments/nhjc1f/noob_tries_to_explain_sigmausdrsv_an_attempt_at/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Noob tries to explain SigmaUSD/RSV (ELI5)</a>
                </li>
                <li className="flex items-center gap-2">
-                 <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="/docs/ecosystem/financial/monetary-systems/sigmausd" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">PSA: sigRSV is not a simple long position</a>
+                 <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                 <a href="https://www.reddit.com/r/ergonauts/comments/prxpag/psa_sigrsv_is_not_a_simple_long_position/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">PSA: sigRSV is not a simple long position</a>
                </li>
              </ul>
            </div>
@@ -426,20 +428,20 @@ const tx = appkit.newTx()
              <h3 className="text-xl font-bold mb-3">SigmaUSD Videos</h3>
              <ul className="space-y-2 text-gray-300">
                <li className="flex items-center gap-2">
-                 <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="/docs/ecosystem/financial/monetary-systems/sigmausd" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Ergo Summit 2021 - The IOHK Perspective</a>
+                 <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                 <a href="https://youtu.be/zG-rxMCDIa0?t=9247" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Ergo Summit 2021 - The IOHK Perspective</a>
                </li>
                <li className="flex items-center gap-2">
-                 <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="/docs/ecosystem/financial/monetary-systems/sigmausd" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Overview Video (with diagrams)</a>
+                 <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                 <a href="https://www.youtube.com/watch?v=O3hPEp3tzoU" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Overview Video (with diagrams)</a>
                </li>
                <li className="flex items-center gap-2">
-                 <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="/docs/ecosystem/financial/monetary-systems/sigmausd" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">YouTube Playlist</a>
+                 <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                 <a href="https://www.youtube.com/playlist?list=PL8-KVrs6vXLSu_rLQV5-Pu8389_PLd06q" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">YouTube Playlist</a>
                </li>
                <li className="flex items-center gap-2">
-                 <ExternalLink className="w-4 h-4 text-orange-400" />
-                 <a href="/docs/ecosystem/financial/monetary-systems/sigmausd" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Buying Guide</a>
+                 <ExternalLink className="h-4 w-4 shrink-0 text-orange-400" />
+                 <a href="https://youtu.be/FR1NCJbzn7w" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Buying Guide</a>
                </li>
              </ul>
            </div>

@@ -20,7 +20,7 @@ export interface TopicCluster {
   targetKeywords: string[]; // Primary keywords to target
 }
 
-export const topicClusters: TopicCluster[] = [
+const topicClusters: TopicCluster[] = [
   // ==================== DEFI CLUSTER ====================
   {
     id: 'defi',
@@ -336,20 +336,8 @@ export const topicClusters: TopicCluster[] = [
   }
 ];
 
-// Helper function to get cluster by pillar URL
-export function getClusterByPillarUrl(url: string): TopicCluster | undefined {
-  return topicClusters.find(cluster => cluster.pillar.url === url);
-}
-
-// Helper function to get cluster by supporting URL
-export function getClusterBySupportingUrl(url: string): TopicCluster | undefined {
-  return topicClusters.find(cluster => 
-    cluster.supporting.some(link => link.url === url)
-  );
-}
-
 // Helper function to get all clusters a URL belongs to
-export function getClustersForUrl(url: string): TopicCluster[] {
+function getClustersForUrl(url: string): TopicCluster[] {
   return topicClusters.filter(cluster => 
     cluster.pillar.url === url || 
     cluster.supporting.some(link => link.url === url)

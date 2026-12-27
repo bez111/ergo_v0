@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Ergo üzerinde geliştirin",
+    "breadcrumb": "Geliştirme",
+    "description": "Yapay zekâ ajanlarına ödeme örneğini çalıştırın, tarayıcıda sözleşme yazın; Ergo blokzinciri için test parası, araçlar ve belgeler bulun.",
+    "intro": "Ajanlara ödeme örneğiyle başlayın ya da doğrudan araçlara geçin.",
+    "quickstart": "Baştan sona ücretli bir iş, bilgisayarınızda; sözleşmesi ve testleriyle birlikte.",
+    "playground": "Bir sözleşme yazın ve tarayıcıda derleyin. Kurulum gerekmez.",
+    "patterns": "Açıklamalı kısa sözleşmeler: süreli kilitler, ortak cüzdanlar, açık artırmalar ve daha fazlası.",
+    "tools": "Test parası; adreslere, kutulara ve işlemlere bakma; özet (hash) hesaplama.",
+    "docs": "Kutular, işlemler ve sözleşme dili nasıl çalışır."
+  },
   "buildPage": {
     "hero": {
       "tag": "Teknik Mimari",
-      "titleStart": "Ajan Ödeme Yığını: ",
-      "titleHighlight": "Referans Mimari",
-      "description": "Dört zincir üstü ilkel. Üç birleştirilebilir akış. Tek bir API çağrısından tam bir topluluk para birimine kadar, Ergo üzerinde ajandan ajana ödemeler oluşturmak için ihtiyacınız olan her şey.",
+      "titleStart": "Ajanlar arası kredi: ",
+      "titleHighlight": "nasıl çalışabilir",
+      "description": "Kodlu bir fikir: bir rezerv parayı tutar, notlar onun bir bölümünü vaat eder, bir sözleşme de koşulları kontrol eder. Bu, test ağı için bir prototiptir; gerçek paraya hazır değildir.",
       "ctaChainCash": "ChainCash deposu",
       "ctaCodeExamples": "Kod örnekleri",
-      "ctaLiveDemos": "Canlı demolar"
+      "ctaLiveDemos": "Test ağı demoları"
     },
     "breadcrumbs": {
       "agentEconomy": "Ajan Ekonomisi",
-      "agentPayments": "Ajan Ödemeleri"
+      "agentPayments": "Ajanlar arası kredi"
     },
     "primitives": {
       "sectionLabel": "Dört İlkel",
@@ -35,7 +46,7 @@
           "Hamiline ait araç — kimlik gerekmez",
           "Eşler arası transfer edilebilir",
           "Reserve sözleşmesine karşı itfa edilebilir",
-          "Herhangi bir tokenle nominal değer"
+          "Desteklenen varlıklarla değer belirleme"
         ]
       },
       "tracker": {
@@ -64,7 +75,7 @@
     "flows": {
       "sectionLabel": "Örnek Akışlar",
       "heading": "Üç birleştirilebilir akış",
-      "seeLiveDemo": "Canlı demoyu gör",
+      "seeLiveDemo": "Test ağı demosunu görün",
       "apiCall": {
         "title": "Akış A: Ajan API çağrısı satın alır",
         "description": "Bir çağrı. Bir kanıt. Kalıcı hesap yok.",
@@ -88,24 +99,24 @@
         ]
       },
       "credit": {
-        "title": "Akış B: Ajan krediyle öder",
-        "description": "Reserve dağıtılır. Note lar ihraç edilir. Tracker izler.",
+        "title": "Akış B: Ajan, alt ajana kredi açar",
+        "description": "Rezerv dağıtıldı. Sınırlı Notes çıkarıldı. Tracker izliyor.",
         "steps": [
           {
             "label": "Reserve dağıt",
             "detail": "ERG yi kredi limiti ile Reserve sözleşmesine kilitle"
           },
           {
-            "label": "Note ları ihraç et",
-            "detail": "Kredi limitine kadar Reserve e karşı Note oluştur"
+            "label": "Sınırlı Notes çıkar",
+            "detail": "Kredi limitine kadar Reserve karşılığında itfa edilebilir Notes oluştur"
           },
           {
-            "label": "Ajan Note ları harcar",
-            "detail": "Note lar sağlayıcılara transfer edilir, Tracker güncellenir"
+            "label": "Alt ajan Notes'u harcar",
+            "detail": "Notes, sağlayıcılara yalnızca politika sınırları içinde aktarılır"
           },
           {
-            "label": "Otomatik uzlaşma",
-            "detail": "Eşik aşıldığında Reserve ödenmemiş Note ları kapatır"
+            "label": "Doğrulanmış mutabakat",
+            "detail": "Reserve, dolaşımdaki Notes'u yalnızca açık itfa kurallarıyla karşılar"
           }
         ]
       },
@@ -138,10 +149,10 @@
       "recommended": "önerilen",
       "docs": "Dokümantasyon",
       "fleetSdk": {
-        "desc": "Tarayıcınızda veya Node.js de işlem oluşturun. Ajan ödemeleri için en iyi başlangıç noktası."
+        "desc": "İşlemleri tarayıcıda veya Node.js'te oluşturun. Otonom işin mutabakatı için en iyi başlangıç noktası."
       },
       "sigmaRust": {
-        "desc": "Yüksek performanslı imzalama ve serileştirme. Üretim ajan altyapısı için ideal."
+        "desc": "Gelişmiş entegrasyonlar için yüksek performanslı imzalama ve serileştirme. Gerçek fonlarla çalışmadan önce denetlenmiş saklama ve politika denetimleri kullanın."
       },
       "appKit": {
         "desc": "Backend servisleri, botlar ve sunucu tarafı ajanlar için tam özellikli SDK."
@@ -151,10 +162,10 @@
       }
     },
     "status": {
-      "sectionLabel": "Mevcut durum",
+      "sectionLabel": "Durum",
       "heading": "Yığın durumu",
-      "description": "Beş katman canlı. İkisi açık problem. GitHub daki sohbete katılın — bunlar ajan parasındaki en ilginç çözülmemiş problemlerdir.",
-      "legendLive": "mainnet / testnet üzerinde canlı",
+      "description": "Ergo ana ağı temel mutabakat katmanını sağlar. Accord, ChainCash/Basis ve Note/Reserve/Tracker referans akışları, belirli bir uygulama denetlenip açıkça üretime hazır olarak işaretlenmedikçe önce test ağında çalışır.",
+      "legendLive": "Kullanılabilir temel araçlar",
       "legendSoon": "Yakında",
       "legendOpen": "Açık araştırma problemi",
       "live": "canlı",
@@ -164,7 +175,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "ChainCash sunucusu (Note + Reserve)",
+      "chainCash": "ChainCash prototipi (Notes + rezervler)",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "agent-economy-starter deposu",
       "identityLayer": "Ajan kimlik katmanı"
@@ -180,53 +191,53 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "Herhangi bir tokenle ücret ödeyin — ajanlar için kritik"
+        "desc": "Babel box’ı veya çevrim yolu olan yerlerde desteklenen token’larla ücret: ajanlar için önemli bir kolaylık"
       }
     },
     "cta": {
       "title": "Ajan mı inşa ediyorsunuz? Bizimle konuşun.",
-      "description": "Tasarım oturumu ayırtın, kod incelemesi alın veya inşaatçı listesine katılın. 24 saat içinde yanıt vereceğiz."
+      "description": "Bir tasarım oturumu ayırtın, kod incelemesi alın veya geliştirici listesine katılın. Size somut bir sonraki adımla dönüş yapacağız."
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "İnşa",
-    "breadcrumbQuickstart": "Hızlı Başlangıç",
-    "badge": "10 dakikadan az",
-    "heroTitle1": "İlk ajan ödemesi",
-    "heroTitle2": "Ergo testnet üzerinde.",
-    "heroDescription": "Teori yok. Kurulum seremonisi yok. Bir npm paketi, 30 satır, bir komut — ve Ergo testnet gezgininde gerçek bir işlem görürsünüz.",
-    "prerequisitesTitle": "Ön Koşullar",
-    "prereq1": "Node.js 18+ yüklü",
-    "prereq2": "Bir testnet adresi (Nautilus cüzdan → Ayarlar → testnet modunda oluşturun)",
-    "prereq3": "testnet.ergofaucet.org adresinden testnet ERG",
-    "prereq4": "5 dakika kesintisiz odaklanma",
-    "copied": "Kopyalandı",
+    "seo": {
+      "title": "Hızlı başlangıç: yapay zekâ ajanı için ücretli bir iş",
+      "description": "Örneği indirin, cüzdansız çalıştırın, sözleşmeye bakın ve işi ücretsiz test parasıyla Ergo test ağında tekrarlayın."
+    },
+    "breadcrumb": "Hızlı başlangıç",
+    "title": "İşin tamamını bilgisayarınızda çalıştırın",
+    "intro": "Kabul edilip ödenen bir iş ve son tarihi kaçıran bir iş göreceksiniz. Node.js 20 ya da daha yenisi gerekir. Cüzdan ya da para gerekmez.",
     "copy": "Kopyala",
-    "step1Title": "Fleet SDK yı Yükle",
-    "step1Time": "30 saniye",
-    "step1Note": "Fleet SDK, Ergo nun resmi TypeScript/JS SDK sıdır. Node.js ve tarayıcılarda çalışır.",
-    "step2Title": "agent-pay.js oluştur",
-    "step2Time": "2 dakika",
-    "step2Note": "Bu script testnet UTxO larınızı getirir, bir işlem oluşturur ve imzasız TX nesnesini çıktılar.",
-    "step3Title": "Scripti çalıştır",
-    "step3Time": "10 saniye",
-    "step3Note": "İmzasız işlem JSON unu göreceksiniz. Nautilus (tarayıcı) veya sunucu tarafı bir anahtarla imzalayın, ardından /api/v1/transactions a POST edin.",
-    "step4Title": "Note (ajan ödemesi) ekle",
-    "step4Time": "5 dakika",
-    "step4Note": "Bu, temel TX i genişleterek bir Note — görev hash kaydına sahip hamiline ait araç — oluşturur. Alıcı bunu Reserve e karşı itfa eder.",
-    "explorerTitle": "Gezginde TX inizi görün",
-    "explorerDescription": "Gönderdikten sonra işleminiz Ergo testnet gezgininde görünür. TX ID nizi buraya yapıştırın:",
-    "whatsNextTitle": "Sırada ne var",
-    "nextCard1Title": "Ajan Ödemeleri Mimarisi",
-    "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — tam teknik referans",
-    "nextCard2Title": "7 Adımlık Playbook",
-    "nextCard2Desc": "Ortam kurulumundan mainnet dağıtımına — tam inşaatçı rehberi",
-    "nextCard3Title": "Canlı Demolar",
-    "nextCard3Desc": "Ergo testnet üzerinde çalışan ajan ödeme akışlarını görün, açık kaynak",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "Açık kaynak örnekler: temel ödeme, Note IOU, Acceptance Predicate",
-    "readMore": "Devamını oku",
-    "ctaTitle": "Daha derine inmeye hazır mısınız?",
-    "ctaDescription": "Hızlı başlangıç sizi harekete geçirir. Tam mimari referans ve 7 adımlık playbook sizi bekliyor."
+    "copied": "Kopyalandı",
+    "run": {
+      "title": "1. İndirin ve çalıştırın",
+      "text": "Örnek, bu sitenin kodundaki küçük bir klasördür.",
+      "output": "Şunu göreceksiniz:"
+    },
+    "contract": {
+      "title": "2. Sözleşmeye bakın",
+      "text": "Parayla ilgili kararı bu {lines} satır verir. Klasördeki diğer her şey yalnızca işlem oluşturur ve imza toplar.",
+      "tests": "Her kuralın bir testi var. Sözleşmede bir şey değiştirin ve testleri yeniden çalıştırın:"
+    },
+    "testnet": {
+      "title": "3. Test ağında yapın",
+      "text": "Aynı iş, Ergo’nun herkese açık test ağında. Örnek kendi anahtarlarını oluşturur, ücretsiz test parasını nereden alacağınızı söyler ve her işlemin bağlantısını verir. Birkaç dakikada bir yeni blok gelir, bu yüzden yaklaşık 20 dakika sürer; çoğu beklemedir.",
+      "late": "Bu da kimsenin kabul etmediği bir iş:"
+    },
+    "use": {
+      "title": "4. Kendi projenizde kullanın",
+      "lock": "Müşteri parayı yatırır:",
+      "check": "Ajan başlamadan önce sözleşmeyi kontrol eder:",
+      "accept": "İki denetçi sonucu kabul eder. Her biri kendi bilgisayarında imzalar. Birbirlerine gönderdikleri şeylerde anahtar yoktur:"
+    },
+    "warning": {
+      "title": "Gerçek para kullanmadan önce",
+      "text": "Sözleşmenin testleri var, ama bağımsız biri tarafından denetlenmedi. İçine gerçek para koymadan önce denetletin."
+    },
+    "next": {
+      "playground": "Sözleşmeyi deneme alanında değiştirin",
+      "patterns": "Daha fazla sözleşme örneği",
+      "status": "Bugün neler çalışıyor"
+    }
   }
 }

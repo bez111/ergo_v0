@@ -130,8 +130,3 @@ export function formatContext(docs: ScoredDoc[]): string {
     )
     .join("\n\n---\n\n")
 }
-
-export const sageIndexMeta = {
-  generatedAt: INDEX.generatedAt,
-  documentCount: INDEX.documentCount,
-}

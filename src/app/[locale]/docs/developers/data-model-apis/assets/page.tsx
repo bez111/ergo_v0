@@ -1,8 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities, jsx-a11y/alt-text */
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Coins, Image, Layers, FileText, CircleDollarSign, Palette, Shield, Zap } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets")
 
 export default function BoxAssetsPage() {
   return (
@@ -10,7 +12,7 @@ export default function BoxAssetsPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-xl flex items-center justify-center">
             <Coins className="w-8 h-8 text-purple-400" />
           </div>
           <div>
@@ -47,10 +49,10 @@ export default function BoxAssetsPage() {
           <Link href="/docs/developers/data-model-apis/assets/tokens" className="group">
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
                   <CircleDollarSign className="w-6 h-6 text-blue-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-blue-400">Tokens</h3>
+                <h2 className="text-lg font-semibold text-blue-400">Tokens</h2>
               </div>
               <p className="text-gray-300 text-sm mb-4">
                 Fungible tokens that can be transferred between boxes. Each token has a unique ID and can represent 
@@ -70,10 +72,10 @@ export default function BoxAssetsPage() {
           <Link href="/docs/developers/data-model-apis/assets/nfts" className="group">
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                   <Image className="w-6 h-6 text-purple-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-purple-400">Non-Fungible Tokens</h3>
+                <h2 className="text-lg font-semibold text-purple-400">Non-Fungible Tokens</h2>
               </div>
               <p className="text-gray-300 text-sm mb-4">
                 Unique digital assets that represent ownership of specific items. NFTs can store metadata 
@@ -93,10 +95,10 @@ export default function BoxAssetsPage() {
           <Link href="/docs/developers/data-model-apis/assets/singletons" className="group">
             <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <Layers className="w-6 h-6 text-green-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-green-400">Singletons</h3>
+                <h2 className="text-lg font-semibold text-green-400">Singletons</h2>
               </div>
               <p className="text-gray-300 text-sm mb-4">
                 Special tokens that exist in only one instance. Used for representing unique 
@@ -116,10 +118,10 @@ export default function BoxAssetsPage() {
           <Link href="/docs/developers/data-model-apis/assets/standards" className="group">
             <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-6 hover:scale-105 transition-transform duration-200 relative h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                   <FileText className="w-6 h-6 text-orange-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-orange-400">Standards</h3>
+                <h2 className="text-lg font-semibold text-orange-400">Standards</h2>
               </div>
               <p className="text-gray-300 text-sm mb-4">
                 Protocol standards that define how different types of assets should behave. 
@@ -149,15 +151,15 @@ export default function BoxAssetsPage() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div className="bg-neutral-800/50 rounded p-3">
-              <h4 className="font-semibold text-cyan-400 mb-2">Storage</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Storage</h3>
               <p className="text-gray-300">Assets stored in box token collections</p>
             </div>
             <div className="bg-neutral-800/50 rounded p-3">
-              <h4 className="font-semibold text-cyan-400 mb-2">Transfer</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Transfer</h3>
               <p className="text-gray-300">Moved between boxes via transactions</p>
             </div>
             <div className="bg-neutral-800/50 rounded p-3">
-              <h4 className="font-semibold text-cyan-400 mb-2">Validation</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">Validation</h3>
               <p className="text-gray-300">Smart contracts control asset behavior</p>
             </div>
           </div>

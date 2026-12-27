@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "Patrones ErgoScript — Plantillas de Contratos Inteligentes para Ergo | ergo.org",
-      "description": "18 patrones probados de contratos inteligentes ErgoScript. Mecánicas de tokens, bloqueos temporales, multisig, primitivas DeFi, integración de oráculos. Copia, adapta y despliega."
+      "title": "Patrones ErgoScript — Plantillas de Contratos Inteligentes para Ergo",
+      "description": "18 patrones de contratos inteligentes en ErgoScript con indicador de madurez: tokens, bloqueos temporales, multifirma, componentes DeFi e integración de oráculos. Copia, adapta y comprueba el estado antes de llevarlos a mainnet.",
+      "keywords": "patrones ErgoScript, contratos inteligentes Ergo, ejemplos ErgoScript, patrones eUTXO, desarrollador Ergo, patrones blockchain, patrones DeFi, contratos inteligentes copia-pega"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "Patrones",
-      "subtitle": "Patrones probados de contratos inteligentes para Ergo. Copia, adapta y despliega. Desde mecánicas de tokens hasta primitivas DeFi."
+      "subtitle": "Patrones de contratos inteligentes para Ergo con indicador de madurez. Copia, adapta y comprueba el estado de cada patrón antes de usarlo en producción."
     },
     "search": {
       "placeholder": "Buscar patrones (ej., 'swap', 'multisig', 'oracle')...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "Patrones de desarrollo"
     },
+    "resources": "Recursos",
+    "relatedPatterns": "Patrones Relacionados",
+    "difficulty": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado",
+      "expert": "Experto"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "Explorar guías",
+      "builderResources": "Recursos para desarrolladores",
+      "heading": "¿Qué",
+      "headingAccent": "sigue?",
+      "browseAllPatterns": "Ver todos los patrones",
+      "browsePatternsSubtitle": "18 patrones disponibles",
+      "explorePlaybooksSubtitle": "Guías paso a paso",
+      "builderResourcesSubtitle": "Kit completo de desarrollo"
+    },
+    "emailCapture": {
+      "title": "Mejora tus habilidades en ErgoScript",
+      "description": "Recibe notificaciones sobre nuevos patrones, tutoriales y recursos para desarrolladores."
+    },
     "hero": {
       "viewCode": "Ver código"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "Consideraciones de comisiones",
       "relatedPatterns": "Patrones relacionados"
     },
-    "copyCode": "Copiar código",
-    "whatsNext": {
-      "heading": "¿Qué",
-      "headingAccent": "sigue?",
-      "browseAllPatterns": "Ver todos los patrones",
-      "browsePatternsSubtitle": "18 patrones disponibles",
-      "explorePlaybooks": "Explorar guías",
-      "explorePlaybooksSubtitle": "Guías paso a paso",
-      "builderResources": "Recursos para desarrolladores",
-      "builderResourcesSubtitle": "Kit completo de desarrollo"
-    },
-    "emailCapture": {
-      "title": "Mejora tus habilidades en ErgoScript",
-      "description": "Recibe notificaciones sobre nuevos patrones, tutoriales y recursos para desarrolladores."
-    }
+    "copyCode": "Copiar código"
   }
 }

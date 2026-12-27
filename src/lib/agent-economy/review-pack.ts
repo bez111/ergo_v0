@@ -26,8 +26,8 @@ export const agentEconomyReviewPack = {
   entrypoints: {
     human_review_page: "https://www.ergoblockchain.org/agent-economy/review-pack",
     machine_review_pack: "https://www.ergoblockchain.org/api/agent-economy/review-pack",
-    agent_economy_start: "https://www.ergoblockchain.org/agent-economy/start",
-    agent_economy_roadmap: "https://www.ergoblockchain.org/agent-economy/roadmap",
+    agent_economy_start: "https://www.ergoblockchain.org/build/quickstart",
+    agent_economy_roadmap: "https://www.ergoblockchain.org/agent-economy/status",
     agent_economy_roadmap_api: "https://www.ergoblockchain.org/api/agent-economy/roadmap",
     agent_economy_roadmap_schema:
       "https://www.ergoblockchain.org/agent-economy/roadmap.schema.v0.json",
@@ -58,8 +58,8 @@ export const agentEconomyReviewPack = {
     ...agentEconomyMainnetGate.artifacts,
     review_pack_page: "https://www.ergoblockchain.org/agent-economy/review-pack",
     review_pack_api: "https://www.ergoblockchain.org/api/agent-economy/review-pack",
-    agent_economy_start: "https://www.ergoblockchain.org/agent-economy/start",
-    agent_economy_roadmap: "https://www.ergoblockchain.org/agent-economy/roadmap",
+    agent_economy_start: "https://www.ergoblockchain.org/build/quickstart",
+    agent_economy_roadmap: "https://www.ergoblockchain.org/agent-economy/status",
     agent_economy_roadmap_api: "https://www.ergoblockchain.org/api/agent-economy/roadmap",
     agent_economy_roadmap_schema:
       "https://www.ergoblockchain.org/agent-economy/roadmap.schema.v0.json",

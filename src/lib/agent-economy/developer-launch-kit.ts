@@ -6,8 +6,8 @@ export const agentEconomyDeveloperLaunchKit = {
   public_claim:
     "A practical developer entrypoint for Ergo's testnet-first agent economy surfaces. Mainnet remains audit-gated.",
   entrypoints: {
-    start_page: "https://www.ergoblockchain.org/agent-economy/start",
-    roadmap: "https://www.ergoblockchain.org/agent-economy/roadmap",
+    start_page: "https://www.ergoblockchain.org/build/quickstart",
+    roadmap: "https://www.ergoblockchain.org/agent-economy/status",
     roadmap_api: "https://www.ergoblockchain.org/api/agent-economy/roadmap",
     roadmap_schema: "https://www.ergoblockchain.org/agent-economy/roadmap.schema.v0.json",
     human_page: "https://www.ergoblockchain.org/agent-economy/launch-kit",

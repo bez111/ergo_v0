@@ -8,9 +8,8 @@
  */
 
 // Pages/patterns that should NOT be indexed
-export const NOINDEX_PATTERNS: RegExp[] = [
+const NOINDEX_PATTERNS: RegExp[] = [
   // Internal/Test/Admin
-  /^\/ui-kit/,
   /^\/test-/,
   /^\/admin/,
   /^\/_next/,
@@ -24,6 +23,10 @@ export const NOINDEX_PATTERNS: RegExp[] = [
   /^\/docs\/miners\/(Miner-Tooling|mining-guides|governance)(?:\/|$)/,
   /^\/docs\/introduction\/roadmap(?:\/|$)/,
 
+  // Drafts with sample data: a register of services, reputation and jobs for agents
+  /^\/agents\/(registry|reputation|publish|onboarding)$/,
+  /^\/jobs(?:\/|$)/,
+
   // Print/Preview/Draft versions
   /\/print$/,
   /\/preview$/,
@@ -34,7 +37,7 @@ export const NOINDEX_PATTERNS: RegExp[] = [
 ]
 
 // Pages that should ALWAYS be indexed (override patterns above)
-export const FORCE_INDEX_PATHS: string[] = [
+const FORCE_INDEX_PATHS: string[] = [
   // Main hubs
   '/',
   '/use',
@@ -128,30 +131,4 @@ export function shouldNoIndex(path: string): boolean {
   
   // Check against noindex patterns
   return NOINDEX_PATTERNS.some(pattern => pattern.test(cleanPath))
-}
-
-/**
- * Get robots meta content for a path
- * @param path - The URL path
- * @returns robots meta content string
- */
-export function getRobotsMeta(path: string): string {
-  if (shouldNoIndex(path)) {
-    return 'noindex, follow'
-  }
-  return 'index, follow'
-}
-
-/**
- * Estimated page counts for monitoring
- */
-export const PAGE_ESTIMATES = {
-  before: 549,
-  targetIndexed: 250,
-  noindexed: {
-    docsDeep: 200,
-    ecosystemDeep: 50,
-    minersDeep: 25,
-    internal: 10,
-  }
 }

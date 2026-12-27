@@ -3,8 +3,9 @@ import { getTranslations } from "next-intl/server"
 import { siteConfig } from "@/config/site-config"
 import { glossaryTerms } from "@/data/glossary"
 import { GlossaryHubClient } from "./GlossaryHubClient"
-import { createBreadcrumbSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { getAlternates,getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -17,12 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     alternates: getAlternates('/learn/glossary', locale),
     openGraph: {
       type: "website",
       url: getCanonicalUrl('/learn/glossary', locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title: t('title'),
       description: t('description'),
       images: [{ url: `${siteConfig.siteUrl}/og/glossary.jpg`, width: 1200, height: 630, alt: "Ergo Blockchain Glossary" }],
@@ -80,16 +80,14 @@ export default async function GlossaryPage({ params }: Props) {
   const schemas = [
     glossarySchema,
     itemListSchema,
-    createBreadcrumbSchema([
-      { name: "Learn", href: "/learn" },
-      { name: "Glossary", href: "/learn/glossary" },
-    ]),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <GlossaryHubClient locale={locale} />
+      <ClientMessages locale={locale} pick={["glossary"]}>
+        <GlossaryHubClient />
+      </ClientMessages>
     </>
   )
 }

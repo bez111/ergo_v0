@@ -1,35 +1,23 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Settings, 
-  Database, 
-  Link as LinkIcon, 
-  Wallet, 
-  Vote, 
-  ChevronRight, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Settings,
+  Database,
+  Link as LinkIcon,
+  ChevronRight,
   ExternalLink,
   CheckCircle,
-  Code,
-  BookOpen,
   GitBranch,
-  Info,
-  Cpu,
   Shield,
   Zap,
-  Globe,
-  Lock,
   FileText,
-  AlertCircle,
-  AlertTriangle,
   Clock,
-  Network,
   Server,
-  ArrowLeft
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/application-conf/node")
 
 export default function NodeConfigPage() {
   return (
@@ -205,11 +193,11 @@ export default function NodeConfigPage() {
         
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">maxUnconfirmed</h4>
+            <h3 className="font-bold text-orange-400 mb-2">maxUnconfirmed</h3>
             <p className="text-gray-300 text-sm">Maximum number of unconfirmed transactions in the memory pool.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">recheckInterval</h4>
+            <h3 className="font-bold text-orange-400 mb-2">recheckInterval</h3>
             <p className="text-gray-300 text-sm">Interval for re-checking transactions in the memory pool.</p>
           </div>
         </div>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -16,54 +18,21 @@ import {
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
-import { agentJobsBoard, type AgentJob } from "@/lib/agent-economy/agent-market"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentJobsBoard, getAgentJobsBoard } from "@/lib/agent-economy/agent-market"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Agent Jobs Board | Ergo",
-    description:
-      "Machine-readable bootstrap jobs for the Ergo Agent Economy: tasks, testnet rewards, required capabilities, acceptance predicates, receipt requirements, deadlines, and mainnet boundaries.",
-    alternates: getAlternates("/jobs", locale),
-    openGraph: {
-      title: "Ergo Agent Jobs Board",
-      description:
-        "Bootstrap jobs for receipt-backed autonomous work on Ergo testnet.",
-      url: getCanonicalUrl("/jobs", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo Agent Jobs Board",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ergo Agent Jobs Board",
-      description:
-        "Tasks, predicates, testnet rewards, receipts, and mainnet boundaries for bootstrap agent work.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
-    },
-    other: {
-      "ai-content-type": "agent-jobs-board",
-      "ai-topic": "Ergo agent jobs, autonomous work bounties, receipt-backed work, testnet Notes",
-    },
-  }
+  return agentPageMetadata({
+    path: "/jobs",
+    locale,
+    title: "Jobs for agents (draft)",
+    description: "A draft of a board with jobs for agents, with sample data.",
+    draft: true,
+  })
 }
 
 const jobsJsonLd = {
@@ -101,21 +70,23 @@ const jobsJsonLd = {
   ],
 }
 
-export default function AgentJobsPage() {
-  const board = agentJobsBoard
+// Deadlines pass between deployments
+export const revalidate = 3600
+
+export default async function AgentJobsPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
+  const board = getAgentJobsBoard()
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jobsJsonLd) }}
-        />
+      <DemoNotice draft />
+      <div className="min-h-screen text-white">
+        <JsonLd data={jobsJsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
-            <Breadcrumbs items={[{ name: "Jobs", href: "/jobs" }]} className="mb-8 opacity-70" />
+            <Breadcrumbs items={[{ name: "Jobs", href: "/jobs" }]} className="mb-8" />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
               <div>
@@ -176,7 +147,7 @@ export default function AgentJobsPage() {
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Board posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -258,12 +229,12 @@ export default function AgentJobsPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
 
-function JobCard({ job }: { job: AgentJob }) {
+function JobCard({ job }: { job: ReturnType<typeof getAgentJobsBoard>["jobs"][number] }) {
   return (
     <div className="rounded-lg border border-white/10 bg-black/80 p-5">
       <div className="flex items-start justify-between gap-4">
@@ -281,7 +252,7 @@ function JobCard({ job }: { job: AgentJob }) {
         <MiniPanel label="Reward" value={`${job.reward.amount} / ${job.reward.type}`} />
         <MiniPanel label="Network" value={job.network} />
         <MiniPanel label="Verifier" value={job.acceptance_predicate.verifier} />
-        <MiniPanel label="Deadline" value={job.deadline} />
+        <MiniPanel label="Deadline" value={job.deadline.slice(0, 10)} />
       </div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -322,7 +293,7 @@ function JobCard({ job }: { job: AgentJob }) {
             className="flex min-w-0 items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-neutral-300 transition hover:border-orange-500/35 hover:text-white"
           >
             <ExternalLink className="h-3.5 w-3.5 shrink-0 text-orange-300" />
-            <span className="min-w-0 truncate font-mono text-neutral-500">{shortUrl(href)}</span>
+            <span className="min-w-0 truncate font-mono text-neutral-400">{shortUrl(href)}</span>
           </JobsLink>
         ))}
       </div>
@@ -383,7 +354,7 @@ function Checklist({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-black/70 p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-sm text-orange-100">{value}</div>
     </div>
   )
@@ -392,7 +363,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 function MiniPanel({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
         <CalendarClock className="h-3.5 w-3.5 text-orange-300" />
         {label}
       </div>

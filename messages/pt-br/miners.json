@@ -1,18 +1,15 @@
 {
   "minersPage": {
+    "seo": {
+      "title": "Minerar Ergo (ERG): ideal para GPU e resistente a ASIC",
+      "description": "Como começar a minerar Ergo com uma GPU: o algoritmo Autolykos resistente a ASIC, hardware e software, pools ativos, configuração passo a passo e calculadora de rentabilidade."
+    },
     "hero": {
-      "title": "Mine com GPUs. Ganhe para sempre. Mantenha-se lucrativo.",
-      "subtitle": "Algoritmo resistente a ASICs. Recompensas justas. O storage rent mantém os mineradores pagos após o fim das emissões.",
+      "title": "Minere ERG com GPUs.",
+      "subtitle": "Algoritmo resistente a ASICs. Recompensas justas. O aluguel de armazenamento continua pagando os mineradores após o fim da emissão. A lucratividade depende da dificuldade, do preço do ERG e do custo da eletricidade: confira a calculadora antes de comprar hardware.",
       "cta": "Começar a minerar Ergo",
       "checkProfitability": "Verificar lucratividade",
       "whyMine": "Por que minerar Ergo em vez de outras moedas?"
-    },
-    "stats": {
-      "networkHashrate": "Hashrate da rede",
-      "blockReward": "Recompensa por bloco",
-      "blockTime": "Tempo de bloco",
-      "activeMiners": "Mineradores ativos",
-      "miningPools": "Pools de mineração"
     },
     "breadcrumbs": {
       "home": "Início",
@@ -47,19 +44,19 @@
     },
     "coreValues": {
       "asicResistant": {
-        "title": "Resistente a ASICs",
-        "description": "Mineração somente com GPU. Sem ASICs. Sem fazendas industriais te eliminando. Sua placa de jogos permanece competitiva.",
-        "highlight": "Campo de jogo nivelado"
+        "title": "Resistente a ASICs por design",
+        "description": "O Autolykos v2 exige muita memória e foi projetado para manter a mineração acessível a quem usa GPU. A lucratividade ainda depende de hardware, eletricidade, preço do ERG, dificuldade e taxas do pool: faça as contas antes de comprar hardware.",
+        "highlight": "Amigável a GPUs"
       },
       "fairLaunch": {
         "title": "Lançamento justo",
-        "description": "Zero pré-mineração. Zero taxa de desenvolvimento. Zero alocação de VC. Cada ERG minerado de forma justa desde o primeiro dia.",
+        "description": "Sem pré-mineração e sem alocação para VCs. A tesouraria de 4,43% foi paga nos primeiros 2,5 anos; hoje as recompensas de bloco vão para os mineradores.",
         "highlight": "Sem despejos de insiders"
       },
       "realUseCases": {
-        "title": "Casos de uso reais",
-        "description": "DeFi, DEXs, recursos de privacidade criam demanda real. Não apenas especulação - utilidade real gerando valor.",
-        "highlight": "Demanda sustentável"
+        "title": "Ecossistema ativo",
+        "description": "DeFi, DEXs, privacidade e economia de agentes geram atividade on-chain além da pura especulação. A demanda e o preço continuam sujeitos às condições gerais do mercado.",
+        "highlight": "Atividade on-chain"
       },
       "storageRent": {
         "title": "Storage rent",
@@ -87,8 +84,11 @@
       "gpuPresets": "Presets de GPU populares:",
       "readyToStart": "Pronto para começar a minerar?",
       "poolFee": "Taxa do pool (%)",
-      "monthlyProfit": "Lucro mensal",
-      "yearlyProfit": "Lucro anual"
+      "perDay": "≈ {amount} USD por dia",
+      "days": "{count, plural, one {# dia} other {# dias}}",
+      "months": "≈ {count} meses",
+      "notProfitable": "Não é rentável",
+      "guide": "Siga nosso guia passo a passo para minerar ERG com sua GPU"
     },
     "pools": {
       "title": "Diretório de",
@@ -98,7 +98,15 @@
       "miners": "Mineradores",
       "minPayout": "Pagamento mínimo",
       "payment": "Pagamento",
-      "noPoolsFound": "Nenhum pool corresponde aos seus critérios"
+      "noPoolsFound": "Nenhum pool corresponde aos seus critérios",
+      "subtitle": "Escolha um pool conforme as taxas, os recursos e a sua localização",
+      "all": "Todos os pools",
+      "beginner": "Para iniciantes",
+      "lowFee": "Menores taxas",
+      "decentralized": "Descentralizados",
+      "fee": "Taxa de {fee}",
+      "volatile": "O hashrate e o número de mineradores mudam rápido: confira a página do pool antes de minerar.",
+      "visit": "Visitar o pool"
     },
     "software": {
       "title": "Software de",
@@ -145,77 +153,8 @@
           "fee": "1%",
           "recommended": "Usuários avançados"
         }
-      ]
-    },
-    "miningPools": {
-      "items": [
-        {
-          "name": "GetBlok",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "Auto-exchange",
-            "App mobile",
-            "Acesso à API"
-          ]
-        },
-        {
-          "name": "2Miners",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.1 ERG",
-          "features": [
-            "Suporte 24/7",
-            "Bot do Telegram",
-            "Alertas por e-mail"
-          ]
-        },
-        {
-          "name": "HeroMiners",
-          "fee": "0.9%",
-          "paymentSystem": "PROP",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "Suporte SSL",
-            "Estatísticas de worker",
-            "Bot do Discord"
-          ]
-        },
-        {
-          "name": "WoolyPooly",
-          "fee": "0.9%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "Mineração solo",
-            "Bot do Telegram",
-            "Recompensas MEV"
-          ]
-        },
-        {
-          "name": "F2Pool",
-          "fee": "2%",
-          "paymentSystem": "PPS+",
-          "minPayout": "1 ERG",
-          "features": [
-            "App mobile",
-            "Multi-moeda",
-            "Pagamentos instantâneos"
-          ]
-        },
-        {
-          "name": "Nanopool",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "1 ERG",
-          "features": [
-            "Notificações por e-mail",
-            "API",
-            "Multilíngue"
-          ]
-        }
-      ]
+      ],
+      "subtitle": "Escolha o minerador certo para a sua GPU"
     },
     "miningSteps": {
       "items": [
@@ -224,8 +163,8 @@
           "title": "Verifique seu hardware",
           "description": "Verifique a compatibilidade da GPU e os requisitos de energia para desempenho de mineração ideal.",
           "details": [
-            "NVIDIA GTX 1060 6GB+ ou AMD RX 580 8GB+",
-            "Mínimo de 4GB de VRAM necessários",
+            "NVIDIA RTX 3060 12GB+ ou AMD RX 580 8GB+",
+            "Mínimo de 8GB de VRAM necessários",
             "Fonte de alimentação estável (80+ Gold recomendado)",
             "Resfriamento e ventilação adequados"
           ],
@@ -267,10 +206,14 @@
           ],
           "duration": "Em andamento"
         }
-      ]
+      ],
+      "title": "Como começar a minerar Ergo, passo a passo",
+      "subtitle": "Um caminho claro da sua GPU até os primeiros ERG.",
+      "step": "Passo {number}",
+      "openGuide": "Abrir o guia de mineração"
     },
     "comparison": {
-      "title": "Como a mineração de ERG se compara",
+      "title": "Por que a Ergo em vez de BTC, ETH ou XMR?",
       "headers": {
         "criterion": "Critério",
         "bitcoin": "Bitcoin",
@@ -375,7 +318,10 @@
             "text": "Rigs de GPU viáveis"
           }
         }
-      ]
+      ],
+      "subtitle": "A Ergo foi feita para que quem minera com GPU participe de verdade da segurança de uma rede útil, em vez de correr atrás de altas passageiras.",
+      "tableTitle": "Comparação de mineração: Ergo, BTC, ETH e XMR",
+      "footnote": "A comparação considera acessibilidade, sustentabilidade e viabilidade de longo prazo para quem minera com GPU."
     },
     "tools": {
       "openTool": "Abrir ferramenta",
@@ -397,250 +343,98 @@
           "name": "Economia do storage rent",
           "description": "Como o storage rent garante incentivos de longo prazo para os mineradores."
         }
-      ]
+      ],
+      "title": "Calculadora e ferramentas de mineração"
     },
     "joinNetwork": {
       "title": "Junte-se à",
       "titleHighlight": "rede",
       "startMining": {
         "title": "Comece a minerar agora",
-        "subtitle": "Guia completo"
+        "subtitle": "Guia completo",
+        "text": "Guia de configuração passo a passo, com ferramentas e dicas de otimização"
       },
       "joinChat": {
         "title": "Junte-se ao chat dos mineradores",
-        "subtitle": "Suporte da comunidade"
+        "subtitle": "Suporte da comunidade",
+        "text": "Converse com mineradores experientes e receba ajuda na hora"
       },
       "learnEconomics": {
         "title": "Aprenda sobre economia",
-        "subtitle": "Viabilidade de longo prazo"
+        "subtitle": "Viabilidade de longo prazo",
+        "text": "Entenda a economia sustentável da mineração da Ergo e o aluguel de armazenamento"
       },
       "holdLongTerm": {
         "title": "Quer guardar a longo prazo?",
-        "description": "Aprenda sobre ERG como reserva de valor e investimento"
-      }
+        "description": "Aprenda sobre ERG como reserva de valor e investimento",
+        "cta": "Para Hodlers"
+      },
+      "subtitle": "Pronto para minerar? Escolha o próximo passo"
     },
     "faq": {
       "title": "FAQ sobre mineração",
       "questions": {
         "0": {
-          "question": "Qual hardware preciso para minerar ERG?",
-          "answer": "Qualquer GPU moderna com 4GB+ de VRAM pode minerar ERG com eficiência. Placas AMD e NVIDIA funcionam bem. Escolhas populares incluem RTX 3070, RTX 4070 e RX 6800."
-        },
-        "1": {
-          "question": "Qual software de mineração devo usar?",
-          "answer": "lolMiner e T-Rex são as opções mais populares para mineração de ERG. Ambos são gratuitos (com taxa de desenvolvimento) e suportam Windows e Linux."
-        },
-        "2": {
-          "question": "Qual é a recompensa atual por bloco?",
-          "answer": "A recompensa atual por bloco é ajustada dinamicamente. Verifique as estatísticas da rede acima para o valor mais recente."
-        },
-        "3": {
-          "question": "A mineração solo é lucrativa?",
-          "answer": "Para a maioria dos mineradores, a mineração em pool é mais consistente. A mineração solo requer hashrate significativo para encontrar blocos regularmente."
+          "question": "Qual hardware preciso para minerar ERG?"
         },
         "4": {
-          "question": "Ainda é lucrativo minerar Ergo?",
-          "answer": "A lucratividade depende dos seus custos de eletricidade, eficiência do hardware e dificuldade atual da rede. Use uma calculadora de mineração para estimar os ganhos. Muitos mineradores acham o Ergo lucrativo devido à menor concorrência em comparação com as principais moedas."
+          "question": "Ainda é lucrativo minerar Ergo?"
         },
         "5": {
-          "question": "ASICs vão chegar ao Ergo?",
-          "answer": "Ergo usa o algoritmo Autolykos especificamente projetado para ser resistente a ASICs por meio de computações memory-hard. O algoritmo pode ser atualizado se os ASICs ameaçarem a descentralização. A comunidade está comprometida em manter a mineração acessível aos mineradores de GPU."
+          "question": "ASICs vão chegar ao Ergo?"
         },
         "6": {
-          "question": "Quão estável é a equipe de desenvolvimento do Ergo?",
-          "answer": "Ergo tem uma equipe de desenvolvimento forte e ativa liderada por criptógrafos experientes e pesquisadores de blockchain. O projeto é de código aberto com atualizações regulares e um roteiro claro. Verifique a atividade no GitHub e junte-se ao Discord para ver a comunidade ativa."
+          "question": "Quão estável é a equipe de desenvolvimento do Ergo?"
         },
         "7": {
-          "question": "Como o storage rent afeta os mineradores?",
-          "answer": "O storage rent é um mecanismo único que fornece aos mineradores renda além das recompensas de bloco. Quando as emissões terminam, os mineradores continuarão ganhando com o storage rent coletado de boxes dormentes. Isso garante a segurança da rede de longo prazo e a lucratividade dos mineradores."
+          "question": "Como o storage rent afeta os mineradores?"
         }
       }
-    }
-  },
-  "mining": {
-    "title": "Mineração de Ergo (ERG)",
-    "description": "Aprenda como minerar ERG usando o algoritmo proof of work Autolykos",
-    "subDescription": "Comece a minerar ERG hoje com nosso guia completo. Configuração, calculadora de lucratividade e recomendações de pools.",
-    "seo": {
-      "title": "Mineração de ERG - Guia completo de mineração Ergo | Autolykos PoW",
-      "description": "Guia completo para minerar Ergo (ERG). Saiba mais sobre o algoritmo Autolykos, configuração de mineração, lucratividade e os melhores pools de mineração.",
-      "keywords": "mineração ERG, mineração Ergo, Autolykos, proof of work, pools de mineração, mineração GPU, lucratividade de mineração",
-      "openGraph": {
-        "title": "Mineração de ERG - Guia completo",
-        "description": "Comece a minerar Ergo com nosso guia abrangente",
-        "imageAlt": "Guia de mineração Ergo"
+    },
+    "path": {
+      "eyebrow": "Caminho do minerador",
+      "title": "Transforme a curiosidade por hardware em participação na rede.",
+      "text": "Um caminho curto para mineradores: configuração, estado da rede, dados de emissão e documentação detalhada sobre pools e mineração solo.",
+      "start": {
+        "label": "Comece a minerar",
+        "text": "Hardware, software, pools e primeira configuração no guia desta página."
       },
-      "twitter": {
-        "title": "Mineração de ERG - Guia completo",
-        "description": "Aprenda como minerar Ergo (ERG)"
+      "data": {
+        "label": "Acompanhe os dados de mineração",
+        "text": "Hashrate, dificuldade, tempo de bloco, recompensa e estado das fontes."
+      },
+      "emission": {
+        "label": "Confira a emissão",
+        "text": "Entenda a oferta em circulação, a recompensa de bloco atual e as reduções."
+      },
+      "docs": {
+        "label": "Leia a documentação",
+        "text": "Guias detalhados sobre pools, mineração solo, nó e solução de problemas."
       }
     },
-    "cta": {
-      "calculator": "Calculadora de mineração"
+    "snapshot": {
+      "title": "Estado da rede",
+      "note": "Verificado manualmente, não são dados ao vivo.",
+      "verified": "Verificado em {date} com {source}.",
+      "hint": "O hashrate e a dificuldade determinam suas recompensas. Consulte sempre o explorador antes de comprar hardware.",
+      "explorer": "Ver no explorador"
     },
-    "networkStats": {
-      "title": "Estatísticas da rede",
-      "hashrate": "Hashrate",
-      "blockTime": "Tempo de bloco",
-      "reward": "Recompensa por bloco",
-      "miners": "Mineradores ativos"
+    "related": {
+      "title": "Explorar a mineração",
+      "text": "A tecnologia de mineração da Ergo e seus recursos em detalhes"
     },
-    "tabs": {
-      "overview": "Visão geral",
-      "setup": "Guia de configuração",
-      "pools": "Pools de mineração",
-      "profitability": "Lucratividade",
-      "gettingStarted": "Primeiros passos",
-      "hardware": "Hardware",
-      "calculator": "Calculadora",
-      "help": "Ajuda"
+    "newsletter": {
+      "title": "Fique por dentro da mineração",
+      "text": "Guias de mineração, atualizações de rentabilidade e novidades técnicas no seu e-mail"
     },
-    "stats": {
-      "hashrate": "210 TH/s",
-      "blockTime": "2 min",
-      "reward": "1,2 ERG",
-      "miners": "12.847"
-    },
-    "seoSchema": {
-      "name": "Como minerar Ergo (ERG)",
-      "description": "Guia completo para minerar Ergo usando GPU",
-      "supply": {
-        "gpu": "Placa de vídeo (GPU)",
-        "software": "Software de mineração",
-        "wallet": "Carteira Ergo"
-      },
-      "tool": {
-        "miner": "Software de mineração",
-        "pool": "Pool de mineração"
-      },
-      "steps": {
-        "compatibility": {
-          "name": "Verifique a compatibilidade da GPU",
-          "text": "Certifique-se de que sua GPU tenha pelo menos 4GB de memória"
-        },
-        "download": {
-          "name": "Baixe o software de mineração",
-          "text": "Obtenha um minerador compatível como NBMiner ou TeamRedMiner"
-        },
-        "pool": {
-          "name": "Escolha um pool de mineração",
-          "text": "Selecione um pool de mineração com bom hashrate e taxas baixas"
-        },
-        "configure": {
-          "name": "Configure o minerador",
-          "text": "Defina o endereço do pool e a carteira na configuração do minerador"
-        },
-        "start": {
-          "name": "Comece a minerar",
-          "text": "Execute o minerador e monitore seu hashrate"
-        }
-      },
-      "calculator": {
-        "name": "Calculadora de mineração Ergo",
-        "description": "Calcule seus lucros potenciais de mineração"
-      }
-    },
-    "faq": {
-      "profitability": {
-        "question": "É lucrativo minerar ERG?",
-        "answer": "A lucratividade depende dos custos de eletricidade, eficiência do hardware e preço do ERG. Use nossa calculadora para estimar."
-      },
-      "bestGpu": {
-        "question": "Qual é a melhor GPU para minerar ERG?",
-        "answer": "AMD RX 6800 XT e NVIDIA RTX 3070 oferecem excelente eficiência para Autolykos."
-      },
-      "whichPool": {
-        "question": "Qual pool de mineração devo usar?",
-        "answer": "Pools populares incluem HeroMiners, 2Miners e WoolyPooly. Escolha com base em taxas e localização."
-      },
-      "earnings": {
-        "question": "Quanto posso ganhar?",
-        "answer": "Os ganhos variam com base no hashrate, dificuldade da rede e preço do ERG. Consulte nossa calculadora para estimativas."
-      }
-    }
-  },
-  "minersData": {
-    "asic-resistant": {
-      "title": "Resistente a ASICs",
-      "description": "Mineração somente com GPU. Sem ASICs. Sem fazendas industriais te eliminando. Sua placa de jogos permanece competitiva."
-    },
-    "fair-launch": {
-      "title": "Lançamento justo",
-      "description": "Zero pré-mineração. Zero taxa de desenvolvimento. Zero alocação de VC. Cada ERG minerado de forma justa desde o primeiro dia."
-    },
-    "real-use-cases": {
-      "title": "Casos de uso reais",
-      "description": "DeFi, DEXs, recursos de privacidade criam demanda real. Não apenas especulação - utilidade real gerando valor."
-    },
-    "long-term-economics": {
-      "title": "Economia de longo prazo",
-      "description": "O storage rent paga os mineradores para sempre. Quando as emissões terminam, você ainda ganha. Construído para décadas, não para pump & dump."
-    },
-    "getblok": {
-      "name": "GetBlok"
-    },
-    "2miners": {
-      "name": "2Miners"
-    },
-    "herominers": {
-      "name": "HeroMiners"
-    },
-    "woolypooly": {
-      "name": "WoolyPooly"
-    },
-    "f2pool": {
-      "name": "F2Pool"
-    },
-    "nanopool": {
-      "name": "Nanopool"
-    },
-    "nbminer": {
-      "name": "NBMiner"
-    },
-    "trex": {
-      "name": "T-Rex"
-    },
-    "teamredminer": {
-      "name": "TeamRedMiner"
-    },
-    "lolminer": {
-      "name": "lolMiner"
-    },
-    "calculator": {
-      "description": "Calcule os ganhos potenciais com base no seu hardware e custos de eletricidade.",
-      "name": "Calculadora de lucratividade de mineração"
-    },
-    "guide": {
-      "description": "Guia de configuração completo para iniciantes e mineradores avançados.",
-      "name": "Guia oficial de mineração"
-    },
-    "autolykos": {
-      "description": "Saiba mais sobre Ergo",
-      "name": "Algoritmo Autolykos"
-    },
-    "storage-rent": {
-      "question": "Como o storage rent afeta os mineradores?",
-      "answer": "O storage rent cria um mecanismo de taxas sustentável que beneficia os mineradores a longo prazo. UTXOs não utilizados pagam aluguel ao longo do tempo, que vai para os mineradores como recompensas adicionais além das emissões de bloco. Isso garante que os incentivos dos mineradores continuem após o fim do cronograma de emissões. Saiba mais sobre <a href=\\"
-    },
-    "profitable": {
-      "question": "Ainda é lucrativo minerar Ergo?",
-      "answer": "A lucratividade depende dos seus custos de eletricidade, eficiência do hardware e dificuldade atual da rede. Use uma <a href=\\"
-    },
-    "asics": {
-      "question": "ASICs vão chegar ao Ergo?",
-      "answer": "Ergo usa o algoritmo Autolykos especificamente projetado para ser resistente a ASICs por meio de computações memory-hard. O algoritmo pode ser atualizado se os ASICs ameaçarem a descentralização. A comunidade está comprometida em manter a mineração acessível aos mineradores de GPU. Leia mais sobre <a href=\\"
-    },
-    "team": {
-      "question": "Quão estável é a equipe de desenvolvimento do Ergo?",
-      "answer": "Ergo tem uma equipe de desenvolvimento forte e ativa liderada por criptógrafos experientes e pesquisadores de blockchain. O projeto é de código aberto com atualizações regulares e um roteiro claro. Verifique <a href=\\"
-    },
-    "pools": {
-      "question": "Quais pools de mineração suportam Ergo?",
-      "answer": "Pools de mineração Ergo populares incluem Herominers, Woolypooly, 2Miners, Nanopool e F2Pool. Cada um tem estruturas de taxas e métodos de pagamento diferentes. A mineração solo também é viável para operações maiores. Veja a comparação completa de pools nesta página para detalhes."
-    },
-    "hardware": {
-      "question": "Qual",
-      "answer": "Você precisa de uma GPU com pelo menos 4GB de VRAM. NVIDIA GTX 1060 6GB ou AMD RX 580 8GB são bons pontos de partida. Placas mais potentes como RTX 3070+ ou RX 6700 XT+ serão mais lucrativas. Verifique o guia de hardware nesta página para recomendações detalhadas e dicas de otimização."
+    "answers": {
+      "hardware": "Você precisa de uma GPU com pelo menos 8 GB de VRAM. Uma NVIDIA RTX 3060 12GB ou uma AMD RX 580 8GB é um bom começo; RTX 3070, RX 6700 XT e placas mais novas são mais rápidas. Veja recomendações e dicas de otimização no <a>guia de hardware</a> acima.",
+      "profit": "Depende do preço da energia, da eficiência do hardware, do preço do ERG, da dificuldade da rede, da taxa do pool e dos impostos, e tudo isso muda todos os dias. Antes de comprar hardware, consulte uma calculadora externa como a <a>minerstat</a> ou a <b>WhatToMine</b>. Com algumas placas e tarifas, minerar dá prejuízo.",
+      "asic": "A Ergo usa o Autolykos, um algoritmo criado para resistir a ASICs com cálculos que exigem muita memória. Ele pode ser atualizado se os ASICs ameaçarem a descentralização, e a comunidade quer que a mineração continue aberta às GPUs. Saiba mais sobre o <a>design de PoW da Ergo</a>.",
+      "team": "A Ergo é um projeto de código aberto iniciado por criptógrafos e pesquisadores de blockchain experientes. Você pode acompanhar o trabalho por conta própria: veja a <a>atividade no GitHub</a> e entre no <b>Discord</b>.",
+      "rent": "Boxes sem uso pagam um aluguel com o tempo, que vai para os mineradores além das recompensas de bloco. Assim os mineradores mantêm um incentivo depois do fim da emissão. Saiba mais sobre o <a>aluguel de armazenamento</a>.",
+      "poolsQuestion": "Quais pools de mineração aceitam Ergo?",
+      "pools": "Entre os pools conhecidos estão HeroMiners, WoolyPooly, 2Miners, Nanopool e F2Pool. Eles diferem nas taxas e na forma de pagamento. Operações maiores também podem minerar solo. Veja os detalhes na <a>comparação de pools</a> acima."
     }
   }
 }

@@ -1,48 +1,16 @@
-"use client"
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SchemaOrg } from "@/components/seo/schema-org"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
-import { FadeIn } from "@/components/animations/fade-in"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
-import { Rocket, Shield, Zap, ExternalLink, ArrowRight, ChevronDown, Lock, CheckCircle, Layers, Clock, Network, GitBranch, Activity, Cpu, Database, Server, Users, Globe, Terminal, BookOpen } from "lucide-react"
+import { Shield,Layers,Clock,Network,GitBranch,Activity,Cpu,Database,Server,Users } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { useState } from "react"
-import { RelatedTechnologies, WhatsNextCTA, RelatedBlogPostsForTechnology } from "@/components/technology"
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
-}
+import { FaqList } from "@/components/faq-list"
 
 export default function SubblocksPage() {
   const t = useTranslations("technology.subblocks")
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
-  const [activeTab, setActiveTab] = useState("features")
+
 
   const features = [
     {
@@ -144,43 +112,6 @@ export default function SubblocksPage() {
 
   return (
     <>
-      {/* BreadcrumbList Schema */}
-      <SchemaOrg
-        type="BreadcrumbList"
-        data={{
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Technology",
-              item: "https://www.ergoblockchain.org/technology"
-            },
-            {
-              "@type": "ListItem", 
-              position: 2,
-              name: "Subblocks",
-              item: "https://www.ergoblockchain.org/technology/subblocks"
-            }
-          ]
-        }}
-      />
-
-      {/* FAQPage Schema */}
-      <SchemaOrg
-        type="FAQPage"
-        data={{
-          "@type": "FAQPage",
-          mainEntity: faqs.map(faq => ({
-              "@type": "Question",
-            name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer", 
-              text: faq.answer
-              }
-          }))
-        }}
-      />
       
       <BackgroundWrapper>
         {/* Breadcrumbs */}
@@ -188,13 +119,13 @@ export default function SubblocksPage() {
           <Breadcrumbs
             items={[
               { name: "Technology", href: "/technology" },
-              { name: "Subblocks", href: "/technology/subblocks" }
+              { name: t("title"), href: "/technology/subblocks" }
             ]}
             className="mb-8"
           />
         </div>
 
-        <FadeIn>
+        <div>
           {/* Hero Section */}
           <section className="pt-28 md:pt-32 pb-12 md:pb-16 px-4">
             <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
@@ -209,26 +140,19 @@ export default function SubblocksPage() {
                   {t("description")}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Link href="/docs">
-                    <Button className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl">
+                  <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-8 py-3 rounded-xl"><Link href="/docs">
                       {t("buttons.learnMore")}
-                    </Button>
-                  </Link>
-                  <Link href="/docs/introduction/roadmap/sub-blocks">
-                    <Button
-                      variant="outline"
-                      className="border-neutral-700 text-neutral-300 hover:bg-orange-500/10 hover:border-orange-500/50 hover:text-orange-400 px-8 py-3 rounded-xl"
-                    >
+                    </Link></Button>
+                  <Button asChild variant="outline" className="border-neutral-700 text-neutral-300 hover:bg-orange-500/10 hover:border-orange-500/50 hover:text-orange-400 px-8 py-3 rounded-xl"><Link href="/docs/introduction/roadmap/sub-blocks">
                       {t("buttons.technicalDetails")}
-                    </Button>
-                  </Link>
+                    </Link></Button>
                 </div>
               </div>
-              <motion.div className="relative z-10" whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
+              <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                 <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                  <h3 className="text-2xl font-bold mb-6 text-center text-white">
+                  <h2 className="text-2xl font-bold mb-6 text-center text-white">
                     {t("keyMetrics.title")}
-                  </h3>
+                  </h2>
                   <div className="grid grid-cols-1 gap-4">
                     {[
                       {
@@ -255,7 +179,7 @@ export default function SubblocksPage() {
                       <div key={item.name} className="p-4 rounded-2xl bg-black/60 border border-white/20 hover:bg-black/70 hover:border-orange-400/40 transition-all duration-300">
                         <div className="flex items-center justify-between">
                           <div>
-                            <h4 className="font-semibold text-white text-lg">{item.name}</h4>
+                            <h3 className="font-semibold text-white text-lg">{item.name}</h3>
                             <p className="text-sm text-neutral-400">{item.description}</p>
                           </div>
                           <div className="text-right">
@@ -266,12 +190,12 @@ export default function SubblocksPage() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.2}>
+        <div>
           {/* Features Section */}
           <section id="features" className="py-16 px-4">
             <div className="max-w-7xl mx-auto">
@@ -285,7 +209,7 @@ export default function SubblocksPage() {
               </div>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {features.map((feature, index) => (
+                {features.map((feature) => (
                   <div key={feature.title} className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 h-full">
                     <div className="flex items-center gap-4 mb-6">
                       <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -299,17 +223,10 @@ export default function SubblocksPage() {
               </div>
             </div>
           </section>
-        </FadeIn>
+        </div>
 
           {/* Technical Details Section */}
-          <motion.section 
-            id="technical"
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 bg-neutral-900/20"
-          >
+          <section id="technical" data-reveal className="py-16 px-4 bg-neutral-900/20">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
@@ -321,36 +238,22 @@ export default function SubblocksPage() {
               </div>
               
               <div className="grid md:grid-cols-2 gap-8">
-                {technicalDetails.map((detail, index) => (
-                  <motion.div
-                    key={detail.title}
-                    variants={itemVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="h-full"
-                  >
+                {technicalDetails.map((detail) => (
+                  <div key={detail.title} data-reveal className="h-full">
                     <div className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm h-full flex flex-col hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                       <h3 className="text-white text-xl font-semibold mb-4">{detail.title}</h3>
                       <p className="text-neutral-300 leading-relaxed flex-1">
                         {detail.content}
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Use Cases Section */}
-          <motion.section 
-            id="use-cases"
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4"
-          >
+          <section id="use-cases" data-reveal className="py-16 px-4">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
@@ -362,14 +265,8 @@ export default function SubblocksPage() {
               </div>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                {useCases.map((useCase, index) => (
-                  <motion.div
-                    key={useCase.title}
-                    variants={itemVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                  >
+                {useCases.map((useCase) => (
+                  <div key={useCase.title} data-reveal>
                     <div className="bg-black/80 border border-white/10 rounded-3xl p-8 backdrop-blur-sm h-full hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                       <div className="flex items-center gap-4 mb-6">
                         <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -381,21 +278,14 @@ export default function SubblocksPage() {
                         {useCase.description}
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* FAQ Section */}
-          <motion.section 
-            id="faq"
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 bg-neutral-900/20"
-          >
+          <section id="faq" data-reveal className="py-16 px-4 bg-neutral-900/20">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
@@ -407,57 +297,11 @@ export default function SubblocksPage() {
               </div>
               
               <div className="space-y-4">
-                {faqs.map((faq, index) => (
-                  <motion.div
-                    key={index}
-                    variants={itemVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                  >
-                    <Collapsible
-                      open={openFAQ === index}
-                      onOpenChange={() => setOpenFAQ(openFAQ === index ? null : index)}
-                    >
-                      <div className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm">
-                        <CollapsibleTrigger asChild>
-                          <div className="cursor-pointer hover:bg-neutral-800/30 transition-colors p-8">
-                            <div className="flex items-center justify-between">
-                              <h3 className="text-white text-left font-semibold">{faq.question}</h3>
-                              <ChevronDown 
-                                className={`w-5 h-5 text-neutral-400 transition-transform ${
-                                  openFAQ === index ? 'rotate-180' : ''
-                                }`} 
-                              />
-                            </div>
-                          </div>
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          <div className="px-8 pb-8">
-                            <p className="text-neutral-300 leading-relaxed">
-                              {faq.answer}
-                            </p>
-                          </div>
-                        </CollapsibleContent>
-                      </div>
-                    </Collapsible>
-                  </motion.div>
-                ))}
+                <FaqList items={faqs} />
               </div>
             </div>
-          </motion.section>
+          </section>
 
-        {/* Related Technologies - Data-driven */}
-        <RelatedTechnologies 
-          currentSlug="subblocks"
-          title="Related Technologies"
-        />
-
-        {/* Related Blog Articles - lightweight */}
-        <RelatedBlogPostsForTechnology currentSlug="subblocks" />
-
-        {/* What's Next - CTA Section */}
-        <WhatsNextCTA currentSlug="subblocks" />
       </BackgroundWrapper>
     </>
   )

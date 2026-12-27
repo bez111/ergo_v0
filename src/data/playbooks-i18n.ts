@@ -1,4 +1,4 @@
-import { playbooks,type Playbook } from "./playbooks"
+import { playbooks, type Playbook } from "./playbooks"
 
 export interface PlaybookStepTranslation {
   title?: string
@@ -69,16 +69,6 @@ function applyPlaybookTranslation(base: Playbook, tr?: PlaybookTranslation): Pla
         }
       : {}),
   }
-}
-
-export function getLocalizedPlaybooks(
-  translations?: PlaybooksTranslations
-): Playbook[] {
-  if (!translations) return playbooks
-
-  return playbooks.map((p) => {
-    return applyPlaybookTranslation(p, translations?.[p.slug])
-  })
 }
 
 export function getLocalizedPlaybookBySlug(

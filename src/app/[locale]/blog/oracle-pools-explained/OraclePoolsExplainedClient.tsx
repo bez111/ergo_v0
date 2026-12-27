@@ -1,37 +1,20 @@
-"use client"
-
 /* eslint-disable react/no-unescaped-entities */
 
-import { useState } from "react"
-import { motion } from "framer-motion"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { ShareCTA } from "@/components/blog/share-cta"
 import { ShareInline } from "@/components/blog/share-inline"
 import { ExpandableInfographic } from "@/components/blog/expandable-infographic"
 import { StickyTOC } from "@/components/blog/sticky-toc"
 import OracleComparisonTable from "@/components/oracle-comparison-table"
-import { 
-  ChevronDown,
-  Shield,
-  Network,
-  Eye,
-  CheckCircle,
-  Zap,
-  Code,
-  AlertTriangle,
-  Target,
-  Users,
-  Lock
-} from "lucide-react"
+import { Shield, Network, Eye, CheckCircle, Zap, Code, AlertTriangle, Target, Users, Lock } from "lucide-react"
 import { Link } from "@/i18n/navigation"
+import { FaqList } from "@/components/faq-list"
 
 export function OraclePoolsExplainedClient() {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
 
   const tldrItems = [
     {
@@ -188,12 +171,7 @@ export function OraclePoolsExplainedClient() {
           />
           
           {/* Hero Section - Compact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-12"
-          >
+          <div className="mb-12">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight">
               Ergo Oracle Pools: A Trust-Minimised Oracle Model Explained
             </h1>
@@ -208,27 +186,17 @@ export function OraclePoolsExplainedClient() {
                 url="https://www.ergoblockchain.org/blog/oracle-pools-explained" 
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* TL;DR Section - Compact */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">
               TL;DR
             </h2>
             
             <div className="grid gap-2">
-              {tldrItems.map((item, index) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                >
+              {tldrItems.map((item) => (
+                <div key={item.title}>
                   <Card className="bg-black border border-white/10 rounded-xl">
                     <CardContent className="p-3">
                       <div className="flex items-start gap-3">
@@ -246,18 +214,13 @@ export function OraclePoolsExplainedClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Article Contents - Hidden on 2xl where sticky TOC shows */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-12 2xl:hidden"
-          >
+          <section className="mb-12 2xl:hidden">
             <Card className="bg-black/80 border border-orange-500/20 rounded-2xl">
               <CardHeader className="pb-4">
                 <CardTitle className="text-lg text-white flex items-center gap-2">
@@ -279,16 +242,10 @@ export function OraclePoolsExplainedClient() {
                 </nav>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* Main Content - Introduction */}
-          <motion.section
-            id="introduction"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mb-12"
-          >
+          <section id="introduction" className="mb-12">
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
                 As blockchain gains adoption and is integrated into more and more mainstream applications, smart contracts will increasingly need to access real-world data of all kinds. Everything from the outcomes of sporting events to weather and traffic feeds will end up being processed by decentralized applications (dApps).
@@ -308,29 +265,18 @@ export function OraclePoolsExplainedClient() {
                 Ergo approaches the problem differently. Ergo's oracle pools offer predictable incentives and involve minimal trust assumptions. It's a decentralized answer to the challenge of bringing real-world data on-chain, closely matching the decentralization of the blockchain itself.
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* Oracle Pools Infographic */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <ExpandableInfographic
               src="/og/infographics/oracle-pools-explained.avif"
               alt="Ergo Oracle Pools Explained: Decentralized, Reliable Data for dApps"
             />
-          </motion.section>
+          </section>
 
           {/* Why Oracles Fail */}
-          <motion.section
-            id="oracle-problems"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mb-12"
-          >
+          <section id="oracle-problems" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Why Oracles Fail: The Problem Space</h2>
             
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6 mb-8">
@@ -341,12 +287,7 @@ export function OraclePoolsExplainedClient() {
 
             <div className="grid gap-6 mb-8">
               {oracleProblems.map((problem, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
-                >
+                <div key={index}>
                   <Card className="bg-black border border-white/10 rounded-2xl hover:border-red-400/40 transition-colors">
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
@@ -360,7 +301,7 @@ export function OraclePoolsExplainedClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
 
@@ -381,16 +322,10 @@ export function OraclePoolsExplainedClient() {
                 When designing oracle systems, the key question becomes: <strong className="text-white">How do you minimize trust when you need off-chain data?</strong>
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* What Are Oracle Pools */}
-          <motion.section
-            id="oracle-pools"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mb-12"
-          >
+          <section id="oracle-pools" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">What Are Ergo Oracle Pools?</h2>
             
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6 mb-8">
@@ -428,16 +363,10 @@ export function OraclePoolsExplainedClient() {
                 </p>
               </Card>
             </div>
-          </motion.section>
+          </section>
 
           {/* Trust Reduction */}
-          <motion.section
-            id="trust-reduction"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="mb-12"
-          >
+          <section id="trust-reduction" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">How Oracle Pools Reduce Trust Assumptions</h2>
             
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6 mb-8">
@@ -448,13 +377,7 @@ export function OraclePoolsExplainedClient() {
 
             <div className="space-y-6">
               {trustReductions.map((reduction, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
-                  className="bg-black border border-white/10 rounded-2xl p-6"
-                >
+                <div key={index} className="bg-black border border-white/10 rounded-2xl p-6">
                   <div className="flex items-start gap-4">
                     <div className="w-8 h-8 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center shrink-0 mt-1">
                       <span className="text-green-400 font-bold text-sm">{index + 1}</span>
@@ -464,38 +387,26 @@ export function OraclePoolsExplainedClient() {
                       <p className="text-gray-300 leading-relaxed">{reduction.description}</p>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
         </div>
       </div>
       
       {/* Oracle Comparison Table - Full Width */}
-      <motion.section
-        id="comparison"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.8 }}
-        className="mb-12 px-4"
-      >
+      <section id="comparison" className="mb-12 px-4">
         <div className="max-w-7xl mx-auto">
           <OracleComparisonTable />
         </div>
-      </motion.section>
+      </section>
       
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
 
           {/* eUTXO Integration */}
-          <motion.section
-            id="eutxo-model"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="mb-12"
-          >
+          <section id="eutxo-model" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Why Oracle Pools Fit Ergo's eUTXO Model</h2>
             
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
@@ -512,16 +423,10 @@ export function OraclePoolsExplainedClient() {
                 </p>
               </Card>
             </div>
-          </motion.section>
+          </section>
 
           {/* Use Cases */}
-          <motion.section
-            id="use-cases"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-            className="mb-12"
-          >
+          <section id="use-cases" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Real-World Use Cases</h2>
             
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6 mb-8">
@@ -532,12 +437,7 @@ export function OraclePoolsExplainedClient() {
 
             <div className="grid md:grid-cols-2 gap-6">
               {useCases.map((useCase, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.1 + index * 0.1 }}
-                >
+                <div key={index}>
                   <Card className="bg-black border border-white/10 rounded-2xl hover:border-orange-400/40 transition-colors h-full">
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
@@ -551,19 +451,13 @@ export function OraclePoolsExplainedClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Conclusion */}
-          <motion.section
-            id="conclusion"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.1 }}
-            className="mb-12"
-          >
+          <section id="conclusion" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Conclusion</h2>
             
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
@@ -574,54 +468,16 @@ export function OraclePoolsExplainedClient() {
                 Ergo takes a pragmatic approach that is well suited to its eUTXO model and smart contract system. Oracle pools reduce trust compared with most other designs, recording all data points on-chain, deterministically creating the final aggregated value, and maintaining a high degree of decentralization and transparency throughout.
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* FAQ Section */}
-          <motion.section
-            id="faq"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-            className="mb-12"
-          >
+          <section id="faq" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Frequently Asked Questions</h2>
             
             <div className="space-y-4">
-              {faqItems.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.3 + index * 0.1 }}
-                >
-                  <Collapsible
-                    open={openFAQ === index}
-                    onOpenChange={() => setOpenFAQ(openFAQ === index ? null : index)}
-                  >
-                    <CollapsibleTrigger className="w-full">
-                      <Card className="bg-black border border-white/10 rounded-xl hover:border-orange-400/40 transition-colors">
-                        <CardContent className="p-4">
-                          <div className="flex items-center justify-between">
-                            <h3 className="text-white font-semibold text-left">{item.question}</h3>
-                            <ChevronDown 
-                              className={`w-5 h-5 text-orange-400 transition-transform ${
-                                openFAQ === index ? 'rotate-180' : ''
-                              }`} 
-                            />
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <div className="mt-2 p-4 bg-black/50 border border-white/5 rounded-xl">
-                        <p className="text-gray-300 leading-relaxed">{item.answer}</p>
-                      </div>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </motion.div>
-              ))}
+              <FaqList items={faqItems} />
             </div>
-          </motion.section>
+          </section>
 
           {/* Share CTA */}
           <ShareCTA 
@@ -631,12 +487,7 @@ export function OraclePoolsExplainedClient() {
           />
 
           {/* Continue Learning */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.4 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">Continue Learning</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <Link href="/blog/ergo-in-5-minutes" className="group">
@@ -677,7 +528,7 @@ export function OraclePoolsExplainedClient() {
                 </Card>
               </Link>
             </div>
-          </motion.section>
+          </section>
 
           {/* Final CTA */}
           <FinalCTASimple />

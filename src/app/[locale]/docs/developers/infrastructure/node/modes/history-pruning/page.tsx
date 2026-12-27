@@ -1,19 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import { 
-  History,
-  Info,
-  Settings,
-  Shield,
-  CheckCircle,
-  ArrowLeft,
-  ExternalLink,
-  BookOpen,
-  ChevronRight
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Info, Settings, Shield, CheckCircle, BookOpen, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/modes/history-pruning")
 
 export default function HistoryPruningPage() {
   return (
@@ -33,7 +24,7 @@ export default function HistoryPruningPage() {
       <div className="flex flex-wrap gap-6 mb-12">
         <Link 
           href="/docs/developers/infrastructure/node/modes"
-          className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+          className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
         >
           <ChevronRight className="w-5 h-5 mr-2" />
           Back to Node Modes
@@ -121,22 +112,22 @@ export default function HistoryPruningPage() {
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
               <ul className="space-y-2 text-gray-300">
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/digest-state" 
+                  <Link href="/docs/developers/infrastructure/node/modes/digest-state" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Digest State Documentation
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/pruned-full-node" 
+                  <Link href="/docs/developers/infrastructure/node/modes/pruned-full-node" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Pruned Full-Node Mode
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/docs/developers/infrastructure/node/configuration" 
+                  <Link href="/docs/developers/infrastructure/node/configuration" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Node Configuration
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

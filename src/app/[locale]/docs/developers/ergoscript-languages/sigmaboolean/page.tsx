@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/sigmaboolean")
 
 export default function SigmaBooleanPage() {
   return (
@@ -68,7 +36,7 @@ export default function SigmaBooleanPage() {
           To gain a deeper understanding of SigmaBoolean, let's examine its structure:
         </div>
 
-        <CodeBlock>{`/** SigmaBoolean represents the algebraic data type of sigma proposition expressions.
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`/** SigmaBoolean represents the algebraic data type of sigma proposition expressions.
  * 
  */
 trait SigmaBoolean {
@@ -112,7 +80,7 @@ trait SigmaBoolean {
           Alternatively, you can use bs58 for serialization in TypeScript:
         </div>
 
-        <CodeBlock language="typescript">{`const decodedBuffer = bs58.decode(ergoAddress);
+        <CodeBlock className="mb-6 border border-neutral-700" language="typescript">{`const decodedBuffer = bs58.decode(ergoAddress);
 const rawBytes = Uint8Array.from(decodedBuffer);
 const slicedBytes = rawBytes.subarray(2, rawBytes.length - 4);
 const combinedBytes = new Uint8Array([0xCD, 0x03, ...slicedBytes]);
@@ -123,7 +91,7 @@ const sigmaBoolean = Buffer.from(combinedBytes).toString('base64');`}</CodeBlock
           Here's how you can serialize SigmaBoolean using <Link href="/docs/developers/tooling/frameworks/fleet" className="text-cyan-400 hover:underline">Fleet</Link> in TypeScript:
         </div>
 
-        <CodeBlock language="typescript">{`// Extract the public key from the encoded address
+        <CodeBlock className="mb-6 border border-neutral-700" language="typescript">{`// Extract the public key from the encoded address
 const pk = ErgoAddress.fromBase58("address_here").getPublicKeys()[0];
 
 // For base64 encoding (typically required for ergopay):

@@ -1,49 +1,19 @@
-"use client"
+ 
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SchemaOrg } from "@/components/seo/schema-org"
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card"
+import { Tabs,TabsContent,TabsList,TabsTrigger } from "@/components/ui/tabs"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
-import { FadeIn } from "@/components/animations/fade-in"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
-import { Link2, Shield, Zap, ExternalLink, ArrowRight, Lock, CheckCircle, Layers, Globe, Network, Code, Terminal, BookOpen, ChevronDown } from "lucide-react"
+import { Link2,Shield,Zap,ExternalLink,Lock,Layers,Globe,Network,Terminal,BookOpen } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { useState } from "react"
-import React from "react"
 import { useTranslations } from "next-intl"
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
-}
+import { FaqList } from "@/components/faq-list"
 
 export default function CrossChainBridgesPage() {
   const t = useTranslations("use.bridges")
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
-  const [activeTab, setActiveTab] = useState("overview")
+
 
   const features = [
     {
@@ -78,41 +48,6 @@ export default function CrossChainBridgesPage() {
     },
   ]
 
-  const existingProjects = [
-    {
-      name: t("projects.rosenBridge.name"),
-      description: t("projects.rosenBridge.description"),
-      status: t("projects.rosenBridge.status"),
-      chains: [
-        t("projects.rosenBridge.chains.chain1"),
-        t("projects.rosenBridge.chains.chain2"),
-        t("projects.rosenBridge.chains.chain3")
-      ],
-      link: "https://rosen.tech",
-    },
-    {
-      name: t("projects.spectrumBridge.name"),
-      description: t("projects.spectrumBridge.description"),
-      status: t("projects.spectrumBridge.status"),
-      chains: [
-        t("projects.spectrumBridge.chains.chain1"),
-        t("projects.spectrumBridge.chains.chain2")
-      ],
-      link: "https://spectrum.fi",
-    },
-    {
-      name: t("projects.graviton.name"),
-      description: t("projects.graviton.description"),
-      status: t("projects.graviton.status"),
-      chains: [
-        t("projects.graviton.chains.chain1"),
-        t("projects.graviton.chains.chain2"),
-        t("projects.graviton.chains.chain3")
-      ],
-      link: "#",
-    },
-  ]
-
   const faqs = [
     {
       question: t("faq.howBridgesWork.question"),
@@ -136,46 +71,8 @@ export default function CrossChainBridgesPage() {
     },
   ]
 
-  const lastUpdated = "2024-01-15"
-
   return (
     <>
-      {/* SEO Schemas */}
-      <SchemaOrg
-        type="BreadcrumbList"
-        data={{
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: t("schema.breadcrumbs.useCases"),
-              item: "https://www.ergoblockchain.org/use"
-            },
-            {
-              "@type": "ListItem", 
-              position: 2,
-              name: t("schema.breadcrumbs.crossChainBridges"),
-              item: "https://www.ergoblockchain.org/use/bridges"
-            }
-          ]
-        }}
-      />
-
-      <SchemaOrg
-        type="FAQPage"
-        data={{
-          "@type": "FAQPage",
-          mainEntity: faqs.map(faq => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer", 
-              text: faq.answer
-            }
-          }))
-        }}
-      />
       
       <BackgroundWrapper>
 
@@ -190,15 +87,9 @@ export default function CrossChainBridgesPage() {
           />
         </div>
 
-        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative z-10 motion-reduce:animate-none pb-24">
+        <div className="relative z-10 motion-reduce:animate-none pb-24">
           {/* Hero Section */}
-          <motion.section 
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="pt-28 pb-10 px-4 motion-reduce:transform-none"
-          >
+          <section data-reveal className="pt-28 pb-10 px-4 motion-reduce:transform-none">
             <div className="max-w-7xl mx-auto">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div>
@@ -212,30 +103,19 @@ export default function CrossChainBridgesPage() {
                     {t("description")}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <a href="https://rosen.tech" target="_blank" rel="noopener noreferrer">
-                      <Button className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-6 py-3 rounded-xl border border-orange-500/50 transition-all duration-300">
+                    <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-6 py-3 rounded-xl border border-orange-500/50 transition-all duration-300"><a href="https://rosen.tech" target="_blank" rel="noopener noreferrer">
                         {t("cta.tryRosenBridge")}
-                      </Button>
-                    </a>
-                    <Link href="https://github.com/rosen-bridge" target="_blank">
-                      <Button
-                        variant="outline"
-                        className="border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 px-6 py-3 rounded-xl transition-all duration-300"
-                      >
+                      </a></Button>
+                    <Button asChild variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 px-6 py-3 rounded-xl transition-all duration-300"><Link href="https://github.com/rosen-bridge" target="_blank" rel="noopener noreferrer">
                         {t("cta.viewCode")}
-                      </Button>
-                    </Link>
+                      </Link></Button>
                   </div>
                 </div>
-                <motion.div 
-                  className="relative"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.2 }}
-                >
+                <div className="relative transition-transform duration-200 hover:scale-[1.02]">
                   <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                    <h3 className="text-2xl font-bold mb-6 text-center text-white">
+                    <h2 className="text-2xl font-bold mb-6 text-center text-white">
                       {t("quickStart.title")}
-                    </h3>
+                    </h2>
                     <div className="grid grid-cols-1 gap-4">
                       <a
                         href="https://rosen.tech"
@@ -248,7 +128,7 @@ export default function CrossChainBridgesPage() {
                             <Link2 className="w-6 h-6" />
                           </div>
                           <div>
-                            <h4 className="font-semibold text-white text-lg">{t("quickStart.useRosenBridge.name")}</h4>
+                            <h3 className="font-semibold text-white text-lg">{t("quickStart.useRosenBridge.name")}</h3>
                           </div>
                         </div>
                       </a>
@@ -264,7 +144,7 @@ export default function CrossChainBridgesPage() {
                             <BookOpen className="w-6 h-6" />
                           </div>
                           <div>
-                            <h4 className="font-semibold text-white text-lg">{t("quickStart.bridgeDocs.name")}</h4>
+                            <h3 className="font-semibold text-white text-lg">{t("quickStart.bridgeDocs.name")}</h3>
                           </div>
                         </div>
                       </a>
@@ -278,26 +158,19 @@ export default function CrossChainBridgesPage() {
                             <Terminal className="w-6 h-6" />
                           </div>
                           <div>
-                            <h4 className="font-semibold text-white text-lg">{t("quickStart.developerGuide.name")}</h4>
+                            <h3 className="font-semibold text-white text-lg">{t("quickStart.developerGuide.name")}</h3>
                           </div>
                         </div>
                       </Link>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Features Section */}
-          <motion.section 
-            id="features"
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 motion-reduce:transform-none"
-          >
+          <section id="features" data-reveal className="py-16 px-4 motion-reduce:transform-none">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
@@ -309,20 +182,12 @@ export default function CrossChainBridgesPage() {
               </div>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {features.map((feature, index) => (
-                  <motion.div
-                    key={feature.title}
-                    variants={itemVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="motion-reduce:transform-none"
-                  >
+                {features.map((feature) => (
+                  <div key={feature.title} data-reveal className="motion-reduce:transform-none">
                     <Card className="bg-black/80 border-white/10 rounded-3xl backdrop-blur-sm h-full hover:bg-black/90 hover:border-orange-400/40 transition-colors">
                       <CardContent className="p-6">
                         <div className="flex items-center gap-4 mb-4">
-                          <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-orange-500/20 border border-orange-500/30">
+                          <div className="w-12 h-12 shrink-0 flex items-center justify-center rounded-lg bg-orange-500/20 border border-orange-500/30">
                             <feature.icon className="w-6 h-6 text-orange-400" />
                           </div>
                           <h3 className="text-xl font-semibold text-white">{feature.title}</h3>
@@ -330,20 +195,14 @@ export default function CrossChainBridgesPage() {
                         <p className="text-neutral-400 leading-relaxed">{feature.description}</p>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Technical Implementation */}
-          <motion.section 
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 bg-neutral-900/20 motion-reduce:transform-none"
-          >
+          <section data-reveal className="py-16 px-4 bg-neutral-900/20 motion-reduce:transform-none">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
@@ -354,7 +213,7 @@ export default function CrossChainBridgesPage() {
                 </p>
               </div>
 
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <Tabs defaultValue="overview" className="w-full">
                 <TabsList className="bg-black/60 border border-white/20 rounded-2xl p-1">
                   <TabsTrigger value="overview" className="data-[state=active]:bg-white/10 data-[state=active]:text-orange-400 data-[state=active]:border data-[state=active]:border-orange-400/50 text-neutral-400 hover:text-white rounded-xl transition-all duration-300">
                     {t("technical.tabs.overview")}
@@ -398,7 +257,7 @@ export default function CrossChainBridgesPage() {
                       <CardContent>
                         <div className="grid md:grid-cols-2 gap-6">
                           <div>
-                            <h4 className="font-semibold text-orange-300 mb-3">{t("technical.rosen.watchers.title")}</h4>
+                            <h3 className="font-semibold text-orange-300 mb-3">{t("technical.rosen.watchers.title")}</h3>
                             <ul className="space-y-2 text-neutral-400 text-sm">
                               <li>• {t("technical.rosen.watchers.points.point1")}</li>
                               <li>• {t("technical.rosen.watchers.points.point2")}</li>
@@ -407,7 +266,7 @@ export default function CrossChainBridgesPage() {
                             </ul>
                           </div>
                           <div>
-                            <h4 className="font-semibold text-orange-300 mb-3">{t("technical.rosen.guards.title")}</h4>
+                            <h3 className="font-semibold text-orange-300 mb-3">{t("technical.rosen.guards.title")}</h3>
                             <ul className="space-y-2 text-neutral-400 text-sm">
                               <li>• {t("technical.rosen.guards.points.point1")}</li>
                               <li>• {t("technical.rosen.guards.points.point2")}</li>
@@ -425,7 +284,7 @@ export default function CrossChainBridgesPage() {
                       </CardHeader>
                       <CardContent>
                         <div className="bg-neutral-950/50 rounded-lg p-4">
-                          <pre className="text-sm text-orange-300 overflow-x-auto">
+                          <pre tabIndex={0} className="text-sm text-orange-300 overflow-x-auto">
                             <code>{`1. User locks assets on source chain
 2. Watchers detect and report event
 3. Guards validate the lock proof
@@ -447,7 +306,7 @@ export default function CrossChainBridgesPage() {
                     </CardHeader>
                     <CardContent>
                       <div className="bg-neutral-950/50 rounded-lg p-4">
-                        <pre className="text-sm text-orange-300 overflow-x-auto">
+                        <pre tabIndex={0} className="text-sm text-orange-300 overflow-x-auto">
                           <code>{`{
   // Bridge lock contract
   val bridgeMultiSig = atLeast(
@@ -480,17 +339,10 @@ export default function CrossChainBridgesPage() {
                 </TabsContent>
               </Tabs>
             </div>
-          </motion.section>
+          </section>
 
           {/* Existing Projects */}
-          <motion.section 
-            id="projects"
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 motion-reduce:transform-none"
-          >
+          <section id="projects" data-reveal className="py-16 px-4 motion-reduce:transform-none">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
@@ -501,97 +353,41 @@ export default function CrossChainBridgesPage() {
                 </p>
               </div>
               
-              <div className="grid md:grid-cols-3 gap-8">
-                {existingProjects.map((project, index) => (
-                  <motion.div
-                    key={project.name}
-                    variants={itemVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="motion-reduce:transform-none"
-                  >
-                    {project.link !== "#" ? (
-                      <a 
-                        href={project.link} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="group"
-                      >
-                        <Card className="bg-black/80 border-white/10 rounded-3xl backdrop-blur-sm h-full hover:bg-black/90 hover:border-orange-400/40 transition-colors group-hover:shadow-lg group-hover:shadow-orange-500/10">
-                          <CardHeader>
-                            <div className="flex items-center justify-between">
-                              <CardTitle className="text-white group-hover:text-orange-400 transition-colors">{project.name}</CardTitle>
-                              <div className="flex items-center gap-2">
-                                <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                                  project.status === t("projects.rosenBridge.status")
-                                    ? 'bg-green-500/20 text-green-400' 
-                                    : project.status === t("projects.spectrumBridge.status")
-                                    ? 'bg-yellow-500/20 text-yellow-400'
-                                    : 'bg-blue-500/20 text-blue-400'
-                                }`}>
-                                  {project.status}
-                                </span>
-                                <ExternalLink className="w-4 h-4 text-neutral-400 group-hover:text-orange-400 transition-colors" />
-                              </div>
-                            </div>
-                          </CardHeader>
-                          <CardContent className="space-y-4">
-                            <p className="text-neutral-400">{project.description}</p>
-                            <div className="flex flex-wrap gap-2">
-                              {project.chains.map((chain) => (
-                                <span key={chain} className="px-2 py-1 bg-neutral-800 rounded text-xs text-neutral-300">
-                                  {chain}
-                                </span>
-                              ))}
-                            </div>
-                          </CardContent>
-                        </Card>
-                      </a>
-                    ) : (
-                      <Card className="bg-black/80 border-white/10 rounded-3xl backdrop-blur-sm h-full">
-                        <CardHeader>
-                          <div className="flex items-center justify-between">
-                            <CardTitle className="text-white">{project.name}</CardTitle>
-                            <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                              project.status === t("projects.rosenBridge.status")
-                                ? 'bg-green-500/20 text-green-400' 
-                                : project.status === t("projects.spectrumBridge.status")
-                                ? 'bg-yellow-500/20 text-yellow-400'
-                                : 'bg-blue-500/20 text-blue-400'
-                            }`}>
-                              {project.status}
-                            </span>
-                          </div>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                          <p className="text-neutral-400">{project.description}</p>
-                          <div className="flex flex-wrap gap-2">
-                            {project.chains.map((chain) => (
-                              <span key={chain} className="px-2 py-1 bg-neutral-800 rounded text-xs text-neutral-300">
-                                {chain}
-                              </span>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </Card>
-                    )}
-                  </motion.div>
-                ))}
-              </div>
+              <a
+                href="https://rosen.tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mx-auto block max-w-2xl"
+              >
+                <Card className="bg-black/80 border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-colors group-hover:shadow-lg group-hover:shadow-orange-500/10">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-white group-hover:text-orange-400 transition-colors">{t("projects.rosenBridge.name")}</CardTitle>
+                      <div className="flex items-center gap-2">
+                        <span className="px-3 py-1 rounded-full text-sm font-medium bg-green-500/20 text-green-400">
+                          {t("projects.rosenBridge.status")}
+                        </span>
+                        <ExternalLink className="w-4 h-4 text-neutral-400 group-hover:text-orange-400 transition-colors" aria-hidden="true" />
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-neutral-400">{t("projects.rosenBridge.description")}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {(["chain1", "chain2", "chain3"] as const).map((chain) => (
+                        <span key={chain} className="px-2 py-1 bg-neutral-800 rounded text-xs text-neutral-300">
+                          {t(`projects.rosenBridge.chains.${chain}`)}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
             </div>
-          </motion.section>
+          </section>
 
           {/* FAQ Section */}
-          <motion.section 
-            id="faq"
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 motion-reduce:transform-none"
-          >
+          <section id="faq" data-reveal className="py-16 px-4 motion-reduce:transform-none">
             <div className="max-w-5xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
@@ -600,36 +396,19 @@ export default function CrossChainBridgesPage() {
               </div>
               
               <div className="space-y-4">
-                {faqs.map((faq, index) => (
-                  <Card key={index} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl">
-                    <Collapsible
-                      open={openFAQ === index}
-                      onOpenChange={() => setOpenFAQ(openFAQ === index ? null : index)}
-                    >
-                      <CollapsibleTrigger asChild>
-                        <button className="flex w-full items-center justify-between p-6 text-left hover:bg-black/70 transition-colors rounded-3xl">
-                          <span className="text-lg font-medium text-white">{faq.question}</span>
-                          <ChevronDown className={`h-5 w-5 text-neutral-400 transition-transform ${openFAQ === index ? 'rotate-180' : ''}`} />
-                        </button>
-                      </CollapsibleTrigger>
-                      <CollapsibleContent className="px-6 pb-6">
-                        <p className="text-neutral-400 leading-relaxed">{faq.answer}</p>
-                      </CollapsibleContent>
-                    </Collapsible>
-                  </Card>
-                ))}
+                <FaqList items={faqs} />
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* What's Next Section */}
           <section className="py-16 px-4">
             <div className="max-w-6xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-center mb-6 text-white">
-                What's <span className="text-orange-400">Next?</span>
+                {t("whatsNext.titlePrefix")} <span className="text-orange-400">{t("whatsNext.titleHighlight")}</span>
               </h2>
               <p className="text-xl text-center text-neutral-300 mb-12">
-                Start bridging assets or learn how to build cross-chain applications on Ergo
+                {t("whatsNext.subtitle")}
               </p>
               <div className="grid md:grid-cols-2 gap-6">
                 <a 
@@ -639,16 +418,16 @@ export default function CrossChainBridgesPage() {
                   className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block"
                 >
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
                       <Link2 className="w-6 h-6 text-orange-400" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-white">Use Rosen Bridge</h3>
-                      <p className="text-orange-400 text-sm">Start Bridging</p>
+                      <h3 className="text-xl font-bold text-white">{t("whatsNext.cards.useRosenBridge.title")}</h3>
+                      <p className="text-orange-400 text-sm">{t("whatsNext.cards.useRosenBridge.subtitle")}</p>
                     </div>
                   </div>
                   <p className="text-neutral-300">
-                    Bridge assets between Ergo and other blockchains using the most secure and decentralized bridge protocol
+                    {t("whatsNext.cards.useRosenBridge.description")}
                   </p>
                 </a>
                 
@@ -657,16 +436,16 @@ export default function CrossChainBridgesPage() {
                   className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block"
                 >
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
                       <BookOpen className="w-6 h-6 text-orange-400" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-white">Developer Docs</h3>
-                      <p className="text-orange-400 text-sm">Build Bridges</p>
+                      <h3 className="text-xl font-bold text-white">{t("whatsNext.cards.developerDocs.title")}</h3>
+                      <p className="text-orange-400 text-sm">{t("whatsNext.cards.developerDocs.subtitle")}</p>
                     </div>
                   </div>
                   <p className="text-neutral-300">
-                    Learn how to integrate cross-chain functionality into your applications and contribute to the bridge ecosystem
+                    {t("whatsNext.cards.developerDocs.description")}
                   </p>
                 </Link>
               </div>
@@ -675,10 +454,10 @@ export default function CrossChainBridgesPage() {
 
           {/* Email Capture */}
           <FinalCTASimple
-            title="Stay Updated on Cross-Chain Bridges"
-            description="Get notified about new bridge integrations, security updates, and cross-chain opportunities."
+            title={t("emailCapture.title")}
+            description={t("emailCapture.description")}
           />
-        </motion.div>
+        </div>
       </BackgroundWrapper>
     </>
   )

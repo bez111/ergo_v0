@@ -1,5 +1,5 @@
 import "server-only"
-import { timingSafeEqual } from "node:crypto"
+import { requestHasSecret } from "@/lib/security/secrets"
 
 export interface BlogAdminAuthResult {
   ok: boolean
@@ -26,25 +26,11 @@ export function checkBlogAdminAuth(request: Request): BlogAdminAuthResult {
     return { ok: true, devBypass: true }
   }
 
-  const authorization = request.headers.get("authorization") ?? ""
-  const bearer = authorization.toLowerCase().startsWith("bearer ")
-    ? authorization.slice(7).trim()
-    : ""
-  const headerToken = request.headers.get("x-blog-admin-token")?.trim() ?? ""
-
-  if (constantTimeEquals(bearer, expected) || constantTimeEquals(headerToken, expected)) {
-    return { ok: true }
-  }
+  if (requestHasSecret(request, "x-blog-admin-token", expected)) return { ok: true }
 
   return {
     ok: false,
     status: 401,
     error: "Invalid blog admin token",
   }
-}
-
-function constantTimeEquals(actual: string, expected: string): boolean {
-  const actualBuffer = Buffer.from(actual)
-  const expectedBuffer = Buffer.from(expected)
-  return actualBuffer.length === expectedBuffer.length && timingSafeEqual(actualBuffer, expectedBuffer)
 }

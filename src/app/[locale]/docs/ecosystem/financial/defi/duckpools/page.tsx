@@ -1,8 +1,6 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   Coins,
   Shield,
@@ -14,12 +12,12 @@ import {
   Database,
   CheckCircle,
   Zap,
-  Users,
-  Globe,
   GitBranch,
-  Brain
+  Brain,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/duckpools")
 
 export default function DuckpoolsPage() {
   return (
@@ -40,7 +38,7 @@ export default function DuckpoolsPage() {
             <ChevronRight className="w-5 h-5 mr-2" /> Back to DeFi
           </Link>
           <a
-            href="https://duckpools.com"
+            href="https://duckpools.io"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"
@@ -162,11 +160,11 @@ export default function DuckpoolsPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">For Liquidity Providers</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Liquidity Providers</h3>
             <p className="text-gray-300 text-sm">Deposit assets, receive LP tokens, and earn a share of protocol rewards.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">For Farmers</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Farmers</h3>
             <p className="text-gray-300 text-sm">Stake LP tokens or assets to participate in yield farming and maximize returns.</p>
           </div>
         </div>
@@ -181,8 +179,8 @@ export default function DuckpoolsPage() {
           Integrate Duckpools into your dApp using the open API, SDKs, and contract templates. Example: set up a new pool or automate reward distribution for your community.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-          <h4 className="font-bold text-orange-400 mb-2">Example: Creating a Pool</h4>
-          <pre className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
+          <h3 className="font-bold text-orange-400 mb-2">Example: Creating a Pool</h3>
+          <pre tabIndex={0} className="bg-neutral-900 rounded p-3 text-xs overflow-x-auto text-gray-300">
 {`// Example: Creating a pool (pseudo-code)
 const tx = appkit.newTx()
   .from(provider)
@@ -195,17 +193,17 @@ const tx = appkit.newTx()
         <div className="grid md:grid-cols-3 gap-4">
           <a href="https://github.com/anon-real/duckpools" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">GitHub Repo</h4>
+            <h3 className="font-bold text-orange-400 mb-2">GitHub Repo</h3>
             <p className="text-gray-300 text-sm">Open-source code and contract templates for Duckpools.</p>
           </a>
-          <a href="https://duckpools.com" target="_blank" rel="noopener noreferrer"
+          <a href="https://duckpools.io" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Official App</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Official App</h3>
             <p className="text-gray-300 text-sm">Launch the Duckpools dApp and try live pools and farming.</p>
           </a>
-          <a href="https://ergoplatform.org/en/blog/2023-10-01-duckpools/" target="_blank" rel="noopener noreferrer"
+          <a href="https://ergoplatform.org/en/blog/2023-01-22-Duckpools-A-Lending-and-Borrowing-Protocol-on-Ergo/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-orange-400 mb-2">Protocol Overview</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Protocol Overview</h3>
             <p className="text-gray-300 text-sm">Read the official blog post about Duckpools protocol.</p>
           </a>
         </div>

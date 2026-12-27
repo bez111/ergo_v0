@@ -1,52 +1,23 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — PoW/eUTXO Blockchain for DeFi, Privacy & Autonomous Work",
-    "defaultDescription": "Ergo is a PoW/eUTXO blockchain for DeFi, privacy and sound money, and a public clearing layer where autonomous work gets paid, proven and settled.",
+    "defaultTitle": "Ergo blockchain: payments for AI agents and open money",
+    "defaultDescription": "Pay AI agents only for accepted work, and learn how the Ergo blockchain works: contracts, wallets, mining and guides.",
     "keywords": "autonomous work clearing, autonomous work settlement, public proof surface, verifiable receipts, agent settlement, AI agent payments, agentic blockchain, blockchain for AI agents, autonomous AI payments blockchain, machine-to-machine payments, ergo blockchain, Ergo, ERG, ERG coin, ERG wallet, buy ERG, PoW blockchain, proof of work, eUTXO, UTXO DeFi, eUTXO smart contracts, ErgoScript, Sigma Protocols, Autolykos, GPU mining, ASIC resistant mining, Babel Fees, Storage Rent, NiPoPoWs, Oracle Pools, native tokens, DeFi, privacy, ErgoMixer, SigmaUSD, Rosen Bridge, programmable money, censorship resistant money, sound money, fair launch cryptocurrency, no premine, cypherpunk blockchain, MEV resistance",
     "home": {
       "meta": {
-        "title": "Ergo — PoW/eUTXO Blockchain for DeFi & Autonomous Work",
-        "description": "PoW/eUTXO blockchain for DeFi, privacy and sound money, now a public clearing and proof surface where autonomous work gets paid, proven and settled.",
-        "keywords": "autonomous work clearing, autonomous work settlement, public proof surface, verifiable receipt bundles, programmable credit, task-conditioned settlement, wallet policy, AI agent payments, agentic blockchain, blockchain for AI agents, autonomous AI payments blockchain, machine-to-machine commerce, Ergo blockchain, Ergo, ERG, ERG coin, ERG wallet, buy ERG, PoW blockchain, proof of work, eUTXO model, UTXO DeFi, eUTXO smart contracts, ErgoScript, Sigma Protocols, Autolykos, GPU mining, ASIC resistant mining, Babel Fees, Storage Rent, NiPoPoWs, Oracle Pools, native tokens, DeFi, decentralized finance, privacy, ErgoMixer, SigmaUSD, Rosen Bridge, Spectrum Finance, smart contracts, programmable money, censorship resistant money, sound money, fair launch cryptocurrency, no premine, self custody, financial sovereignty, cypherpunk blockchain, MEV resistance, ergo agent economy",
+        "title": "Pay an AI agent only when the work is accepted | Ergo blockchain",
+        "description": "The money waits in a contract on the Ergo blockchain. The agent is paid when two of three reviewers accept the result. If the deadline passes, you take it back.",
+        "keywords": "pay AI agents, AI agent payments, escrow for AI agents, pay on acceptance, agent escrow contract, two of three reviewers, x402 alternative, ERC-8183, Ergo blockchain, ErgoScript",
         "og": {
-          "title": "Ergo — DeFi, Privacy & Autonomous Work Clearing",
-          "description": "PoW/eUTXO blockchain for DeFi, privacy and sound money, with a public proof surface for autonomous work receipts, wallet policy and audit-gated settlement.",
+          "title": "Pay an AI agent only when the work is accepted",
+          "description": "A contract on the Ergo blockchain holds the money until two of three reviewers accept the result.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Public Proof Surface for Autonomous Work"
+          "imageAlt": "Pay an AI agent only when the work is accepted. Ergo blockchain."
         },
         "twitter": {
-          "title": "Ergo — DeFi, Privacy & Autonomous Work Clearing",
-          "description": "PoW/eUTXO for DeFi, privacy, sound money and autonomous work clearing: receipts, wallet policy, and audit-gated mainnet claims."
-        },
-        "heroImageAlt": "Ergo Platform — Public Proof Surface for Autonomous Work"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "What is Ergo?",
-            "answer": "Ergo is a secure, open-source Proof-of-Work blockchain for programmable, censorship-resistant money. It uses the eUTXO model combining Bitcoin's security with smart contract capabilities, optional privacy, and predictable low fees (~$0.01)."
-          },
-          {
-            "question": "How to buy ERG?",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet (Nautilus, SAFEW, or Ergo Mobile Wallet), then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Is Ergo a good investment?",
-            "answer": "Ergo has a fixed supply of 97.7M ERG with no pre-mine and fair launch. It's a Proof-of-Work blockchain with unique technology (eUTXO, Sigma Protocols). As with any cryptocurrency, do your own research and only invest what you can afford to lose."
-          },
-          {
-            "question": "Why is Ergo a strong fit for autonomous work settlement?",
-            "answer": "Ergo's eUTXO model gives deterministic transaction costs, ErgoScript can encode acceptance rules, Babel Fees reduce native-token bootstrapping, and receipt-bearing workflows can connect payment, task verification and settlement. The current agent-economy stack is presented as testnet-first proof until audit gates open."
-          },
-          {
-            "question": "How to get started with Ergo?",
-            "answer": "1) Download a wallet (Nautilus for browser, Ergo Mobile Wallet for phone). 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project's status."
-          },
-          {
-            "question": "What wallets support Ergo?",
-            "answer": "Popular Ergo wallets include Nautilus (browser extension), SAFEW (full-featured web wallet), Ergo Mobile Wallet (iOS/Android), Terminus (mobile), and Satergo (desktop). Hardware wallet support is available through Ledger integration."
-          }
-        ]
+          "title": "Pay an AI agent only when the work is accepted",
+          "description": "A contract on the Ergo blockchain holds the money until two of three reviewers accept the result."
+        }
       }
     }
   },
@@ -66,15 +37,23 @@
     "faq": "FAQ",
     "playbooks": "Playbooks",
     "patterns": "Dev Patterns",
-    "github": "GitHub",
     "grants": "Grants",
     "blog": "Blog",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "ALL RIGHTS RESERVED.",
-    "copyright": "© {{year}} ERGO PLATFORM. ALL RIGHTS RESERVED.",
     "openSource": "ERGO IS AN OPEN-SOURCE PROJECT.",
-    "contributeOnGithub": "CONTRIBUTE ON GITHUB"
+    "contributeOnGithub": "CONTRIBUTE ON GITHUB",
+    "tagline": "This site is about paying AI agents on the Ergo blockchain. The main site of Ergo, with wallets, exchanges and news, is <main>ergoplatform.org</main>.",
+    "socials": "Ergo on social networks",
+    "label": "Site footer",
+    "build": "Build",
+    "agents": "Agents",
+    "demos": "Demos",
+    "legal": "Legal",
+    "terms": "Terms",
+    "risk": "Risk",
+    "security": "Security",
+    "officialDomains": "Official domains",
+    "agentsTitle": "Pay agents",
+    "aboutErgo": "About Ergo",
+    "thisSite": "This site"
   }
 }

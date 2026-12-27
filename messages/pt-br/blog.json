@@ -1,37 +1,9 @@
 {
   "blog": {
-    "title": "Blog",
-    "subtitle": "Últimas notícias e atualizações",
-    "description": "Últimas notícias e atualizações da Ergo",
-    "readMore": "Leia mais",
-    "categories": {
-      "technology": "Tecnologia",
-      "ecosystem": "Ecossistema",
-      "community": "Comunidade",
-      "announcements": "Anúncios",
-      "all": "Todas as postagens",
-      "development": "Desenvolvimento",
-      "technical": "Técnico",
-      "education": "Educação"
-    },
     "seo": {
-      "title": "Blog - Notícias e Atualizações Ergo | Ergo Platform",
+      "title": "Blog - Notícias e Atualizações Ergo",
       "description": "Leia as últimas notícias, atualizações e insights da equipe Ergo blockchain.",
       "keywords": "blog Ergo, notícias blockchain, atualizações, artigos"
-    },
-    "featured": {
-      "title": "Postagens em Destaque",
-      "readMore": "Leia mais"
-    },
-    "recent": {
-      "title": "Postagens Recentes",
-      "viewAll": "Ver todas as postagens"
-    },
-    "newsletter": {
-      "title": "Assinar Newsletter",
-      "description": "Receba as últimas atualizações na sua caixa de entrada",
-      "placeholder": "Digite seu email",
-      "subscribe": "Assinar"
     }
   }
 }

@@ -25,7 +25,7 @@
           "value": "agents.ergoblockchain.org"
         }
       ],
-      "destination": "/agent-economy/start"
+      "destination": "/build/quickstart"
     },
     {
       "source": "/live",
@@ -65,7 +65,7 @@
           "value": "agents.ergoblockchain.org"
         }
       ],
-      "destination": "/agent-economy/roadmap"
+      "destination": "/agent-economy/status"
     },
     {
       "source": "/registry",

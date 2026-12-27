@@ -1,14 +1,11 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CodeBlock } from "@/components/ui/code-block";
 import { Link } from "@/i18n/navigation";
-import { Copy as CopyIcon, Check as CheckIcon, ChevronRight, BookOpen, GitBranch, Info, Zap, Database, Lock, Target } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ChevronRight,BookOpen,Info,Database,Lock,Target } from "lucide-react";
 
-export default function ICOPage() {
-  const fundingCode = `val selfIndexIsZero = INPUTS(0).id == SELF.id
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/ico")
+
+const FUNDING_CODE = `val selfIndexIsZero = INPUTS(0).id == SELF.id
 
 val proof = getVar[Coll[Byte]](1).get
 
@@ -40,7 +37,7 @@ val outputsCorrect = outputsCount && feeOutputCorrect && selfOutputCorrect
 
 selfIndexIsZero && outputsCorrect && properTreeModification`;
 
-  const issuanceCode = `val openTree = SELF.R5[AvlTree].get
+const ISSUANCE_CODE = `val openTree = SELF.R5[AvlTree].get
 
 val closedTree = OUTPUTS(0).R5[AvlTree].get
 
@@ -62,7 +59,7 @@ treeIsCorrect = digestPreserved && valueLengthPreserved && keyLengthPreserved &&
 
 projectPubKey && treeIsCorrect && valuePreserved && stateChanged`;
 
-  const withdrawCode = `val removeProof = getVar[Coll[Byte]](2).get
+const WITHDRAW_CODE = `val removeProof = getVar[Coll[Byte]](2).get
 val lookupProof = getVar[Coll[Byte]](3).get
 val withdrawIndexes = getVar[Coll[Int]](4).get
 
@@ -99,6 +96,7 @@ val selfOutputCorrect = out0.propositionBytes == SELF.propositionBytes
 
 properTreeModification && valuesCorrect && selfOutputCorrect && tokensPreserved`;
 
+export default function ICOPage() {
   return (
     <div className="w-full">
       {/* HERO Section */}
@@ -146,25 +144,25 @@ properTreeModification && valuesCorrect && selfOutputCorrect && tokensPreserved`
       {/* ICO Stages Section */}
       <div className="grid md:grid-cols-3 gap-6 mb-8">
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+          <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
             <Database className="w-4 h-4" /> Funding Stage
-          </h4>
+          </h3>
           <p className="text-gray-300 text-sm mb-3">
             Investors deposit ERG, and their contributions are recorded in an authenticated dictionary. The contract ensures only valid insertions and pays a fee to miners.
           </p>
         </div>
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+          <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
             <Lock className="w-4 h-4" /> Issuance Stage
-          </h4>
+          </h3>
           <p className="text-gray-300 text-sm mb-3">
             Once the funding period ends, tokens are issued based on the total ERG collected. The contract transitions to a read-only state for the investor dictionary.
           </p>
         </div>
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+          <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
             <Target className="w-4 h-4" /> Withdrawal Stage
-          </h4>
+          </h3>
           <p className="text-gray-300 text-sm mb-3">
             Investors withdraw their ICO tokens according to their contributions. The contract verifies withdrawals and updates the dictionary accordingly.
           </p>
@@ -174,6 +172,27 @@ properTreeModification && valuesCorrect && selfOutputCorrect && tokensPreserved`
       {/* Funding Stage Code */}
       <div className="bg-neutral-900/50 border border-orange-700 rounded-xl p-6 mb-8">
         <h3 className="text-lg font-bold mb-2 text-orange-400">Funding Stage Contract</h3>
+        <CodeBlock language="scala">{FUNDING_CODE}</CodeBlock>
+      </div>
+
+      {/* Issuance Stage Code */}
+      <div className="bg-neutral-900/50 border border-cyan-700 rounded-xl p-6 mb-8">
+        <h3 className="text-lg font-bold mb-2 text-cyan-400">Issuance Stage Contract</h3>
+        <CodeBlock language="scala">{ISSUANCE_CODE}</CodeBlock>
+      </div>
+
+      {/* Withdrawal Stage Code */}
+      <div className="bg-neutral-900/50 border border-green-700 rounded-xl p-6 mb-8">
+        <h3 className="text-lg font-bold mb-2 text-green-400">Withdrawal Stage Contract</h3>
+        <CodeBlock language="scala">{WITHDRAW_CODE}</CodeBlock>
+      </div>
+
+      {/* Enhancements Section */}
+      <div className="bg-pink-400/10 border border-pink-400/30 rounded-xl p-6 mb-8">
+        <h3 className="text-lg font-bold mb-2 text-pink-400">Possible Enhancements</h3>
+        <p className="text-gray-300 mb-2">
+          The example contract can be extended with additional features, such as project or arbiter signatures, self-destruction logic, or more advanced withdrawal conditions. For more, see the <a href="https://link.springer.com/chapter/10.1007/978-3-030-00305-0_4" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Self-reproducing Coins as Universal Turing Machine</a> paper.
+        </p>
       </div>
     </div>
   );

@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ChevronLeft, Users, Shield, AlertTriangle, Search, Clock } from "lucide-react";
+import { ChevronLeft, Users, Shield, Search, Clock } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/protocol/peer-management")
 
 export default function PeerManagementPage() {
   return (
@@ -21,8 +21,6 @@ export default function PeerManagementPage() {
           Back to P2P Overview
         </Link>
       </div>
-
-      
 
       <section className="mb-8">
         <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
@@ -195,7 +193,7 @@ export default function PeerManagementPage() {
         
         <div className="bg-red-900/20 border border-red-400/30 rounded-xl p-6">
           <h3 className="text-lg font-bold text-red-300 mb-3">Penalty System Details</h3>
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
               <thead className="bg-neutral-800">
                 <tr>

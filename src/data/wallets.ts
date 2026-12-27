@@ -61,8 +61,8 @@ export interface WalletEntry {
   color?: string
   /** YYYY-MM-DD — date this entry was last manually verified. */
   lastVerified: string
-  /** Optional risk note shown inline on the card (e.g. phishing for web wallets). */
-  warning?: string
+  /** Browser wallets: the card reminds people to check the web address. */
+  phishingRisk?: boolean
 }
 
 const VERIFIED = "2026-05-08"
@@ -78,7 +78,7 @@ export const wallets: WalletEntry[] = [
     type: "Hot",
     securityLevel: "High",
     status: "Mainnet",
-    websiteUrl: "https://github.com/capt-nemo429/nautilus-wallet",
+    websiteUrl: "https://github.com/nautls/nautilus-wallet",
     downloadUrl: "https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai",
     iconName: "Chrome",
     isRecommended: true,
@@ -86,7 +86,7 @@ export const wallets: WalletEntry[] = [
     rating: 4.8,
     color: "from-orange-500/20 to-orange-500/5",
     lastVerified: VERIFIED,
-    warning: "Verify the URL before connecting (browser wallets carry phishing risk).",
+    phishingRisk: true,
   },
   {
     id: "satergo",
@@ -116,7 +116,7 @@ export const wallets: WalletEntry[] = [
     type: "Hot",
     securityLevel: "High",
     status: "Mainnet",
-    websiteUrl: "https://ergoplatform.org/en/wallets/",
+    websiteUrl: "https://ergoplatform.org/en/get-erg/#Wallets",
     downloadUrl: "https://play.google.com/store/apps/details?id=org.ergoplatform.android",
     iconName: "Smartphone",
     users: "25K+",
@@ -158,13 +158,13 @@ export const wallets: WalletEntry[] = [
     rating: 4.5,
     color: "from-green-500/20 to-green-500/5",
     lastVerified: VERIFIED,
-    warning: "Browser wallet — verify source URL before installing to avoid phishing.",
+    phishingRisk: true,
   },
   {
     id: "ledger",
     name: "Ledger Hardware Wallet",
     description: "Cold storage solution with Ergo support for maximum security.",
-    platforms: ["Hardware"],
+    platforms: [],
     features: ["Cold Storage", "Hardware Security", "PIN Protection", "Recovery Phrase", "Offline Signing"],
     category: "Hardware",
     type: "Cold",
@@ -188,7 +188,7 @@ export const wallets: WalletEntry[] = [
     type: "Cold",
     securityLevel: "Maximum",
     status: "Mainnet",
-    websiteUrl: "https://ergoplatform.org/en/wallets/",
+    websiteUrl: "https://ergoplatform.org/en/get-erg/#Wallets",
     iconName: "Lock",
     users: "Used by thousands",
     rating: 4.8,
@@ -204,6 +204,3 @@ export function getWalletById(id: string): WalletEntry {
   if (!w) throw new Error(`Unknown wallet id: ${id}`)
   return w
 }
-
-/** Subset used by /start "Recommended for newcomers". Order matters. */
-export const featuredWalletIds = ["nautilus", "ergo-wallet-android", "safew"] as const

@@ -1,21 +1,11 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import { 
-  Database,
-  Settings,
-  CheckCircle,
-  AlertTriangle,
-  ArrowLeft,
-  ExternalLink,
-  BookOpen,
-  ChevronRight,
-  Info,
-  Shield,
-  Zap
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
+import { Database, Settings, CheckCircle, AlertTriangle, BookOpen, ChevronRight, Shield, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/modes/digest-state")
 
 export default function DigestStatePage() {
   return (
@@ -36,7 +26,7 @@ export default function DigestStatePage() {
       <div className="flex flex-wrap gap-6 mb-12">
         <Link 
           href="/docs/developers/infrastructure/node/modes"
-          className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+          className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
         >
           <ChevronRight className="w-5 h-5 mr-2" />
           Back to Node Modes
@@ -138,21 +128,13 @@ export default function DigestStatePage() {
           </div>
           
           <div className="relative">
-            <button
-              onClick={() => navigator.clipboard.writeText(`ergo {
+            <CopyButton text={`ergo {
     node {
         stateType = "digest"
         blocksToKeep = 1000
     }
-}`)}
-              className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-              title="Copy code"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            </button>
-            <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+            <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
               <code>{`ergo {
     node {
         stateType = "digest"
@@ -174,22 +156,22 @@ export default function DigestStatePage() {
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
               <ul className="space-y-2 text-gray-300">
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/history-pruning" 
+                  <Link href="/docs/developers/infrastructure/node/modes/history-pruning" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     History Pruning Documentation
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/pruned-full-node" 
+                  <Link href="/docs/developers/infrastructure/node/modes/pruned-full-node" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Pruned Full-Node Mode
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/docs/developers/infrastructure/node/configuration" 
+                  <Link href="/docs/developers/infrastructure/node/configuration" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Node Configuration
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

@@ -1,14 +1,23 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getMessages } from 'next-intl/server'
-import { projects, getProjectBySlug, categoryLabels, type EcosystemProject } from "../_data"
+import { getMessages, getTranslations } from 'next-intl/server'
+import { projects, getRelatedProjects, techToBlogTagMapping } from "../_data"
+import { relatedPosts } from "@/lib/related-content"
 import { getLocalizedProjectBySlug, type EcosystemTranslations } from "../ecosystem-i18n"
 import ProjectClient from "./ProjectClient"
-import { createBreadcrumbSchema, createFAQSchema, createSoftwareAppSchema } from "@/lib/seo"
+import { createHubMetadata, createSoftwareAppSchema, describe } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { selectPrebuildParams } from "@/lib/build-surface"
 
-export const revalidate = 600
+async function projectTranslations(locale: string): Promise<EcosystemTranslations | undefined> {
+  if (locale === "en") return undefined
+  return (await getMessages({ locale }) as { ecosystemData?: EcosystemTranslations }).ecosystemData
+}
+
+/** "TOOLS" is short for developer tools; the other names are the same as in the filters of the list. */
+function categoryName(t: (key: string) => string, category: string): string {
+  return t(category === "TOOLS" ? "sections.tools" : `filters.${category.toLowerCase()}`)
+}
 
 // Generate static params for all projects
 export async function generateStaticParams() {
@@ -20,51 +29,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug, locale } = await params
   
   // Get translations for non-English locales
-  let project: EcosystemProject | undefined
-  if (locale !== 'en') {
-    try {
-      const messages = await getMessages({ locale }) as { ecosystemData?: EcosystemTranslations }
-      project = getLocalizedProjectBySlug(slug, messages?.ecosystemData)
-    } catch {
-      project = getProjectBySlug(slug)
-    }
-  } else {
-    project = getProjectBySlug(slug)
-  }
+  const project = getLocalizedProjectBySlug(slug, await projectTranslations(locale))
   
   if (!project) {
     return { title: "Project Not Found | Ergo Ecosystem" }
   }
 
-  const categoryLabel = categoryLabels[project.category] || project.category
-  const title = `${project.name} | ${categoryLabel} on Ergo Blockchain`
-  const description = project.longDescription 
-    ? project.longDescription.split('\n\n')[0].slice(0, 160) 
-    : project.description
-  const canonical = `https://www.ergoblockchain.org/ecosystem/${project.slug}`
-
-  return {
-    title,
-    description,
-    alternates: { canonical },
-    openGraph: {
-      type: "website",
-      url: canonical,
-      title,
-      description,
-      images: [{ url: "/og/hubs/ecosystem.jpg", width: 1200, height: 630 }],
-      siteName: "Ergo Platform",
-      locale: "en_US",
-    },
-    twitter: { 
-      card: "summary_large_image", 
-      site: "@ergoplatform", 
-      creator: "@ergoplatform",
-      title,
-      description,
-    },
-    robots: { index: true, follow: true },
-    keywords: [
+  const t = await getTranslations({ locale, namespace: "ecosystem" })
+  const categoryLabel = categoryName(t, project.category)
+  return createHubMetadata(
+    `/ecosystem/${project.slug}`,
+    t("projectPage.seoTitle", { name: project.name, category: categoryLabel }),
+    describe(project.longDescription ?? project.description),
+    "/og/hubs/ecosystem.jpg",
+    [
       project.name,
       categoryLabel,
       "Ergo",
@@ -73,42 +51,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ...(project.technologies || []),
       ...(project.features || []).slice(0, 5),
     ],
-  }
+    locale,
+  )
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string; locale: string }> }) {
   const { slug, locale } = await params
   
   // Get translations for non-English locales
-  let project: EcosystemProject | undefined
-  if (locale !== 'en') {
-    try {
-      const messages = await getMessages({ locale }) as { ecosystemData?: EcosystemTranslations }
-      project = getLocalizedProjectBySlug(slug, messages?.ecosystemData)
-    } catch {
-      project = getProjectBySlug(slug)
-    }
-  } else {
-    project = getProjectBySlug(slug)
-  }
+  const translations = await projectTranslations(locale)
+  const project = getLocalizedProjectBySlug(slug, translations)
 
   if (!project) {
     notFound()
   }
 
-  const categoryLabel = categoryLabels[project.category] || project.category
-  const projectUrl = `/ecosystem/${project.slug}`
-
-  // FAQ items
-  const faqItems = project.faq && project.faq.length > 0 
-    ? project.faq.map(item => ({ question: item.question, answer: item.answer }))
-    : project.features && project.features.length > 0 
-      ? [
-          { question: `What is ${project.name}?`, answer: project.description },
-          { question: `What features does ${project.name} offer?`, answer: `${project.name} offers: ${project.features.join(", ")}.` },
-          { question: `What Ergo technologies does ${project.name} use?`, answer: project.technologies ? `${project.name} is built using ${project.technologies.join(", ")}.` : `${project.name} is built on Ergo blockchain using eUTXO model and ErgoScript.` },
-        ]
-      : []
+  const categoryLabel = categoryName(await getTranslations({ locale, namespace: "ecosystem" }), project.category)
 
   // SoftwareApplication schema
   const softwareAppSchema = createSoftwareAppSchema({
@@ -123,17 +81,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   const schemas = [
     softwareAppSchema,
-    createBreadcrumbSchema([
-      { name: "Ecosystem", href: "/ecosystem" },
-      { name: project.name, href: projectUrl },
-    ]),
-    ...(faqItems.length > 0 ? [createFAQSchema(faqItems)] : []),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <ProjectClient project={project} categoryLabel={categoryLabel} />
+      <ProjectClient
+          project={project}
+          categoryLabel={categoryLabel}
+          posts={relatedPosts([
+            ...(project.relatedTags ?? []),
+            ...(project.technologies ?? []).flatMap((name) => techToBlogTagMapping[name] ?? []),
+          ], 4)}
+          relatedProjects={getRelatedProjects(project, 4).map((item) => {
+            const { slug, name, description, status } = getLocalizedProjectBySlug(item.slug, translations) ?? item
+            return { slug, name, description, status }
+          })}
+        />
     </>
   )
 }

@@ -1,42 +1,24 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import { 
-  ArrowLeft, 
-  Package, 
-  AlertTriangle, 
-  GitBranch, 
-  Download, 
+import {
+  Package,
+  AlertTriangle,
+  GitBranch,
+  Download,
   CheckCircle,
-  Copy,
-  Check,
   Info,
-  Terminal,
   Settings,
-  Cpu,
-  Database,
-  Zap,
-  Shield,
   Brain,
   ChevronRight,
-  ExternalLink
+  ExternalLink,
 } from "lucide-react";
 
-export default function DependenciesPage() {
-  const [copied, setCopied] = useState<string | null>(null);
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/dependencies")
 
-  const copyToClipboard = async (text: string, id: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(id);
-      setTimeout(() => setCopied(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
+export default function DependenciesPage() {
 
   return (
     <>
@@ -95,27 +77,9 @@ export default function DependenciesPage() {
             <div className="bg-neutral-800 rounded-lg p-4 mt-4">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Example Error</span>
-                <button
-                  onClick={() => copyToClipboard(
-                    'sbt.ResolveException: unresolved dependency: org.ergoplatform#sigmastate-interpreter_2.12;6.0.0-RC2-SNAPSHOT: not found',
-                    'error-example'
-                  )}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'error-example' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text="sbt.ResolveException: unresolved dependency: org.ergoplatform#sigmastate-interpreter_2.12;6.0.0-RC2-SNAPSHOT: not found" variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`sbt.ResolveException: unresolved dependency: 
 org.ergoplatform#sigmastate-interpreter_2.12;
 6.0.0-RC2-SNAPSHOT: not found`}
@@ -137,24 +101,9 @@ org.ergoplatform#sigmastate-interpreter_2.12;
             <div className="bg-neutral-800 rounded-lg p-4 mt-4">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Local Repository</span>
-                <button
-                  onClick={() => copyToClipboard('~/.ivy2/local', 'local-repo')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'local-repo' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text="~/.ivy2/local" variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`~/.ivy2/local  # Linux/macOS
 %USERPROFILE%\.ivy2\local  # Windows`}
               </pre>
@@ -181,24 +130,9 @@ org.ergoplatform#sigmastate-interpreter_2.12;
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">build.sbt</span>
-                <button
-                  onClick={() => copyToClipboard('val sigmastateVersion = "6.0.0-RC2-SNAPSHOT"', 'build-sbt')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'build-sbt' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text={'val sigmastateVersion = "6.0.0-RC2-SNAPSHOT"'} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`val sigmastateVersion = "6.0.0-RC2-SNAPSHOT"`}
               </pre>
             </div>
@@ -211,24 +145,9 @@ org.ergoplatform#sigmastate-interpreter_2.12;
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Clone Command</span>
-                <button
-                  onClick={() => copyToClipboard('git clone https://github.com/ergoplatform/sigmastate-interpreter.git', 'clone-cmd')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'clone-cmd' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text="git clone https://github.com/ergoplatform/sigmastate-interpreter.git" variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`git clone https://github.com/ergoplatform/sigmastate-interpreter.git`}
               </pre>
             </div>
@@ -241,25 +160,10 @@ org.ergoplatform#sigmastate-interpreter_2.12;
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Checkout Commands</span>
-                <button
-                  onClick={() => copyToClipboard(`cd sigmastate-interpreter
-git checkout <commit_hash_specified_in_release_notes>`, 'checkout-cmd')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'checkout-cmd' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text={`cd sigmastate-interpreter
+git checkout <commit_hash_specified_in_release_notes>`} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`cd sigmastate-interpreter
 git checkout <commit_hash_specified_in_release_notes>`}
               </pre>
@@ -273,24 +177,9 @@ git checkout <commit_hash_specified_in_release_notes>`}
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Publish Command</span>
-                <button
-                  onClick={() => copyToClipboard('sbt publishLocal', 'publish-cmd')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'publish-cmd' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text="sbt publishLocal" variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`sbt publishLocal`}
               </pre>
             </div>
@@ -303,25 +192,10 @@ git checkout <commit_hash_specified_in_release_notes>`}
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Build Commands</span>
-                <button
-                  onClick={() => copyToClipboard(`cd ../ergo
-sbt assembly`, 'build-cmd')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'build-cmd' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text={`cd ../ergo
+sbt assembly`} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`cd ../ergo
 sbt assembly`}
               </pre>

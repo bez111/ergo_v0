@@ -1,9 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages, @typescript-eslint/no-unused-vars */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { CheckCircle,Zap,TrendingUp,ExternalLink,Info } from "lucide-react";
 
-import React from "react";
-import { CheckCircle, Zap, TrendingUp, ExternalLink, Info } from "lucide-react";
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex")
 
 const dexList = [
   {
@@ -12,7 +13,7 @@ const dexList = [
     description:
       "Mew Finance is a sophisticated decentralized finance platform on the Ergo Blockchain, designed to deliver a secure, user-friendly, and innovative DeFi experience.",
     highlight: true,
-    link: "https://mew.fi"
+    link: "https://www.mewfinance.com"
   },
   {
     name: "Spectrum Finance",
@@ -70,13 +71,13 @@ export default function DexPage() {
           Explore Ergo's DEX landscape: non-custodial, cross-chain, and innovative trading platforms for everyone.
         </p>
         <div className="flex flex-wrap gap-4">
-          <a
+          <Link
             href="/docs/ecosystem/financial"
             className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105"
           >
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"></path></svg>
             Back to Financial
-          </a>
+          </Link>
         </div>
       </div>
       {/* Overview Section */}
@@ -102,7 +103,7 @@ export default function DexPage() {
         <TrendingUp className="w-6 h-6 text-cyan-400" /> Decentralised Exchanges on Ergo
       </h2>
       <div className="grid md:grid-cols-2 gap-6">
-        {dexList.map((dex, idx) => {
+        {dexList.map((dex) => {
           // Определяем внутреннюю ссылку для More
           let moreLink = null;
           if (dex.name === "Spectrum Finance") moreLink = "/docs/ecosystem/financial/dex/spectrum";
@@ -141,10 +142,10 @@ export default function DexPage() {
                     href={moreLink}
                     className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: {dex.name}</span>
                   </a>
                 ) : (
-                  <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                  <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                     More
                   </span>
                 )}
@@ -159,7 +160,7 @@ export default function DexPage() {
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </a>
                 ) : (
-                  <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                  <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </span>
                 )}
@@ -187,12 +188,12 @@ export default function DexPage() {
               Trade tokens person to person, trustless and decentralised with TokenJay's open P2P Escrow service.
             </p>
             <div className="flex flex-row justify-between items-center gap-2 mt-auto">
-              <a
+              <Link
                 href="/docs/ecosystem/financial/dex/token-jay"
                 className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 transition-colors duration-150 focus:outline-none focus:underline"
               >
-                More
-              </a>
+                More<span className="sr-only">: Token Jay</span>
+              </Link>
               <a
                 href="https://tokenjay.app/"
                 target="_blank"
@@ -210,12 +211,12 @@ export default function DexPage() {
               Analog Ergo is a cross-chain peer-to-peer marketplace in development.
             </p>
             <div className="flex flex-row justify-between items-center gap-2 mt-auto">
-              <a
+              <Link
                 href="/docs/ecosystem/financial/dex/analog-ergo"
                 className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 transition-colors duration-150 focus:outline-none focus:underline"
               >
-                More
-              </a>
+                More<span className="sr-only">: Analog Ergo</span>
+              </Link>
               <a
                 href="https://analog-ergo.com/"
                 target="_blank"
@@ -233,12 +234,12 @@ export default function DexPage() {
               single-tx-swap.com is a multi-sig trustless escrow service compatible with Nautilus.
             </p>
             <div className="flex flex-row justify-between items-center gap-2 mt-auto">
-              <a
+              <Link
                 href="/docs/ecosystem/financial/dex/single-tx-swap"
                 className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 transition-colors duration-150 focus:outline-none focus:underline"
               >
-                More
-              </a>
+                More<span className="sr-only">: Single Transaction Swap</span>
+              </Link>
               <a
                 href="https://single-tx-swap.com/"
                 target="_blank"

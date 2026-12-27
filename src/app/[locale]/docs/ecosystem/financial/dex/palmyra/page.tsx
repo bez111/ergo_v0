@@ -1,24 +1,9 @@
-"use client";
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Globe, 
-  Target, 
-  TrendingUp, 
-  Users, 
-  Shield, 
-  FileText, 
-  ExternalLink, 
-  MessageCircle, 
-  Mail,
-  ChevronRight,
-  GitBranch,
-  Coins,
-  Zap
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Globe,Target,TrendingUp,Users,Shield,FileText,ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/palmyra")
 
 export default function PalmyraPage() {
   return (
@@ -134,15 +119,6 @@ export default function PalmyraPage() {
                 <li>Discord channel</li>
               </ul>
 
-              <h4 className="font-semibold text-cyan-400 mb-2">Resources</h4>
-              <a 
-                href="/docs/ecosystem/financial/dex/palmyra" 
-                className="inline-flex items-center text-cyan-300 hover:underline gap-2 text-base"
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                PalmyraComDex Litepaper Overview <ExternalLink className="w-4 h-4" />
-              </a>
             </div>
           </details>
         </div>

@@ -1,9 +1,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft, Code, Database, GitBranch, BookOpen, Download, CheckCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs/implementation")
 
 export default function MerkleBatchProofsImplementationPage() {
   return (
@@ -12,7 +14,7 @@ export default function MerkleBatchProofsImplementationPage() {
         {/* HERO Section */}
         <section className="mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-xl flex items-center justify-center">
               <Code className="w-8 h-8 text-blue-400" />
             </div>
             <div>

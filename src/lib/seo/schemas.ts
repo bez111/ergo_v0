@@ -12,9 +12,6 @@ import type {
   HowToConfig,
   SoftwareAppConfig,
   WebApplicationConfig,
-  DatasetConfig,
-  FinancialServiceConfig,
-  EventConfig,
 } from "./types"
 
 const BASE_URL = siteConfig.siteUrl
@@ -223,10 +220,15 @@ export function createWebSiteSchema() {
     "@type": "WebSite",
     "@id": `${BASE_URL}#website`,
     name: ergoProtocolFacts.publisher.name,
-    about: { "@type": "Thing", name: "Ergo blockchain", url: "https://ergoplatform.org/" },
+    about: {
+      "@type": "Thing",
+      name: "Ergo blockchain",
+      url: "https://ergoplatform.org/",
+      disambiguatingDescription: "A proof-of-work blockchain that has been running since 2019. Not the AI model that Amazon calls Ergo.",
+    },
     url: BASE_URL,
-    description: "PoW/eUTXO clearing layer and public proof surface for autonomous work, verifiable receipts, wallet policy, DeFi, privacy, ErgoScript smart contracts, ERG, GPU mining, and audit-gated settlement",
-    keywords: "Ergo blockchain, ERG, proof of work, eUTXO, ErgoScript, Sigma Protocols, Autolykos, GPU mining, Babel Fees, Storage Rent, NiPoPoWs, Oracle Pools, DeFi, UTXO DeFi, privacy, sound money, no premine, cypherpunk blockchain, MEV resistance, autonomous work clearing, AI agent payments, verifiable receipts",
+    description: "How to pay AI agents only for accepted work on the Ergo blockchain, with guides, documentation and tools.",
+    keywords: "Ergo blockchain, ERG, proof of work, eUTXO, ErgoScript, Sigma Protocols, Autolykos, GPU mining, Babel Fees, Storage Rent, NiPoPoWs, Oracle Pools, DeFi, UTXO DeFi, privacy, sound money, no premine, cypherpunk blockchain, MEV resistance, AI agent payments, escrow for AI agents",
     publisher,
     potentialAction: {
       "@type": "SearchAction",
@@ -295,112 +297,8 @@ export function createWebApplicationSchema(config: WebApplicationConfig) {
     },
     creator: {
       "@type": "Organization",
-      name: config.creator || "Ergo Platform",
+      name: config.creator || "Ergo Blockchain",
       url: BASE_URL,
     },
   }
 }
-
-// =====================
-// Dataset Schema
-// =====================
-
-export function createDatasetSchema(config: DatasetConfig) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: config.name,
-    description: config.description,
-    creator: {
-      "@type": "Organization",
-      name: config.creator || "Ergo Platform",
-    },
-    ...(config.contentUrl && {
-      distribution: {
-        "@type": "DataDownload",
-        encodingFormat: config.encodingFormat || "application/json",
-        contentUrl: config.contentUrl,
-      },
-    }),
-    ...(config.temporalCoverage && { temporalCoverage: config.temporalCoverage }),
-    ...(config.keywords && { keywords: config.keywords }),
-  }
-}
-
-// =====================
-// FinancialService Schema
-// =====================
-
-export function createFinancialServiceSchema(config: FinancialServiceConfig) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FinancialService",
-    "@id": config.url,
-    name: config.name,
-    description: config.description,
-    provider: {
-      "@type": "Organization",
-      name: config.provider || "Ergo Foundation",
-      url: BASE_URL,
-    },
-    areaServed: {
-      "@type": "Place",
-      name: config.areaServed || "Worldwide",
-    },
-    ...(config.audienceType && {
-      audience: {
-        "@type": "Audience",
-        audienceType: config.audienceType,
-      },
-    }),
-    availableChannel: {
-      "@type": "ServiceChannel",
-      serviceUrl: config.url,
-      serviceType: "Online Application",
-    },
-  }
-}
-
-// =====================
-// Event Schema
-// =====================
-
-export function createEventSchema(config: EventConfig) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: config.name,
-    description: config.description,
-    startDate: config.startDate,
-    ...(config.endDate && { endDate: config.endDate }),
-    eventStatus: `https://schema.org/${config.eventStatus || "EventScheduled"}`,
-    eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-    location: {
-      "@type": "VirtualLocation",
-      url: config.location || BASE_URL,
-    },
-    organizer: {
-      "@type": "Organization",
-      name: config.organizer || "Ergo Foundation",
-      url: BASE_URL,
-    },
-  }
-}
-
-const schemaHelpers = {
-  createBreadcrumbSchema,
-  createFAQSchema,
-  createTechArticleSchema,
-  createCollectionSchema,
-  createItemListSchema,
-  createHowToSchema,
-  createSoftwareAppSchema,
-  createWebSiteSchema,
-  createOrganizationSchema,
-  createWebApplicationSchema,
-  createDatasetSchema,
-  createFinancialServiceSchema,
-  createEventSchema,
-}
-
-export default schemaHelpers

@@ -88,7 +88,7 @@
         "id": { "type": "string" },
         "title": { "type": "string" },
         "category": { "type": "string" },
-        "status": { "const": "open_bootstrap" },
+        "status": { "enum": ["open_bootstrap", "expired"] },
         "task": { "type": "string" },
         "reward": {
           "type": "object",

@@ -1,11 +1,11 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Zap, ExternalLink } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ArrowLeft,Zap,ExternalLink } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block";
+
+export const metadata = docsMetadata("/docs/developers/tooling/flowcards")
 
 export default function FlowCardsPage() {
   return (
@@ -23,6 +23,9 @@ export default function FlowCardsPage() {
           </p>
           <p>
             See also, <a href="https://github.com/lucagdangelo/flowcardLib" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">flowcardLib: Ergo FlowCard library for diagrams.net <ExternalLink className="w-4 h-4 inline ml-1" /></a>
+          </p>
+          <p className="mt-4">
+            This page follows the article <a href="https://ergoplatform.org/en/blog/2020_04_29_flow_cards/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">FlowCards: A Declarative Framework for Development of Ergo dApps <ExternalLink className="w-4 h-4 inline ml-1" /></a> by Alexander Slesarenko. The figures mentioned below are in the original.
           </p>
         </div>
 
@@ -46,28 +49,28 @@ export default function FlowCardsPage() {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">Paradigm</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">Paradigm</h3>
         <div className="text-gray-300 mb-6">
           <p>
             The account model of Ethereum is imperative. This means that the typical task of sending coins from Alice to Bob requires changing the balances in storage as a series of operations. Ergo's UTXO-based programming model, on the other hand, is declarative. ErgoScript contracts specify conditions for a transaction to be accepted by the blockchain (not changes to be made in the storage state resulting from the contract execution).
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">Scalability</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">Scalability</h3>
         <div className="text-gray-300 mb-6">
           <p>
             In the account model of Ethereum, both storage changes and validity checks are performed <em>on-chain</em> during code execution. In contrast, Ergo transactions are created <em>off-chain</em>, and only validation checks are performed on-chain, thus reducing the number of operations performed by every node on the network. In addition, due to the immutability of the transaction graph, various optimization strategies can improve the throughput of transactions per second in the network. Light verifying nodes are also possible, thus further facilitating scalability and accessibility of the network.
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">Shared state</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">Shared state</h3>
         <div className="text-gray-300 mb-6">
           <p>
             The account-based model relies on the shared mutable state, which is known to lead to complex semantics (and subtle, million-dollar bugs) in the context of concurrent and distributed computation. Ergo's model is based on an immutable graph of transactions. This approach, inherited from Bitcoin, is well-suited to the concurrent and distributed nature of blockchains and facilitates light trustless clients.
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">Expressive Power</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">Expressive Power</h3>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">
             Ethereum advocated the execution of a Turing-complete language on the blockchain. It theoretically promised unlimited potential; however, in practice, severe limitations arose from excessive blockchain bloat, subtle multi-million dollar bugs, gas costs that limit contract complexity, and other such problems. Ergo, on the flip side, extends UTXO to enable Turing-completeness while limiting the complexity of the ErgoScript language itself. The same expressive power is achieved in a different, more semantically sound way.
@@ -185,14 +188,14 @@ function send(address receiver, uint amount) public {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">1. Name and Parameters</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">1. Name and Parameters</h3>
         <div className="text-gray-300 mb-6">
           <p>
             Each flow card is given a name and a list of typed parameters. This is similar to a template with parameters. In the above figure, we can see the <code className="bg-neutral-800 px-2 py-1 rounded">Send</code> flow card, which has five parameters. The parameters are used in the specification.
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">2. Contract Wallet</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">2. Contract Wallet</h3>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">
             This is a key element of the flow card. Every box has a guarding script. Often, it is the script that checks a signature against a public key. This script is trivial in ErgoScript and is defined like the <code className="bg-neutral-800 px-2 py-1 rounded">def pk(pubkey: Address) = {'{'} pubkey {'}'}</code> template, where <code className="bg-neutral-800 px-2 py-1 rounded">pubkey</code> is a parameter of the type <code className="bg-neutral-800 px-2 py-1 rounded">Address</code>. In the figure, the script template is applied to the parameter <code className="bg-neutral-800 px-2 py-1 rounded">pk(sender)</code>, and thus a concrete wallet contract is obtained. Therefore, <code className="bg-neutral-800 px-2 py-1 rounded">pk(sender)</code> and <code className="bg-neutral-800 px-2 py-1 rounded">pk(receiver)</code> yield different scripts and represent <em>different</em> wallets on the diagram, even though they use the same template.
@@ -202,21 +205,21 @@ function send(address receiver, uint amount) public {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">3. Contract</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">3. Contract</h3>
         <div className="text-gray-300 mb-6">
           <p>
             Even though a contract is a property of a box, on the diagram, we group the boxes by their contracts. Therefore, it looks like the boxes belong to the contracts rather than the contracts belonging to the boxes. In the example, we have three instantiated contracts: <code className="bg-neutral-800 px-2 py-1 rounded">pk(sender)</code>, <code className="bg-neutral-800 px-2 py-1 rounded">pk(receiver)</code>, and <code className="bg-neutral-800 px-2 py-1 rounded">minerFee</code>. Note that <code className="bg-neutral-800 px-2 py-1 rounded">pk(sender)</code> is the instantiation of the <code className="bg-neutral-800 px-2 py-1 rounded">pk</code> template with the concrete parameter <code className="bg-neutral-800 px-2 py-1 rounded">sender</code>, and <code className="bg-neutral-800 px-2 py-1 rounded">minerFee</code> is the instantiation of the pre-defined contract that protects the miner reward boxes.
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">4. Box name</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">4. Box name</h3>
         <div className="text-gray-300 mb-6">
           <p>
             In the diagram, we can give each box a name. Besides the readability of the diagram, we also use the name as a synonym for a more complex indexed access to the box in the contract. For example, <code className="bg-neutral-800 px-2 py-1 rounded">change</code> is the name of the box, which can also be used in the ErgoScript conditions instead of <code className="bg-neutral-800 px-2 py-1 rounded">OUTPUTS(2)</code>. We also use box names to associate spending conditions with the boxes.
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">5. Boxes in the wallet</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">5. Boxes in the wallet</h3>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">
             In the diagram, we show boxes (darker rectangles) as belonging to the contract wallets (lighter rectangles). Each such <em>box rectangle</em> is connected to a grey <em>transaction rectangle</em> by either <strong>orange</strong> or <strong>green</strong> arrows or both. An output box (with an incoming green arrow) may include many lines of text where each line specifies a condition that should be checked as part of the transaction. The first line specifies the condition on the amount of ERG that should be placed in the box. Other lines may take one of the following forms:
@@ -231,7 +234,7 @@ function send(address receiver, uint amount) public {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">6. Amount of ERGs in the box</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">6. Amount of ERGs in the box</h3>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">
             Each box must store a minimum amount of ERGs. This is checked when the creating transaction is validated. In the diagram, the amount of ERGs is <em>always</em> shown as the first line (e.g., <code className="bg-neutral-800 px-2 py-1 rounded">B: ERG</code> or <code className="bg-neutral-800 px-2 py-1 rounded">B - minErg - txFee</code>). The value type ascription <code className="bg-neutral-800 px-2 py-1 rounded">B: ERG</code> is optional and may be used for readability. When the value is given as a formula, then this formula must be respected by the transaction that creates the box.
@@ -241,14 +244,14 @@ function send(address receiver, uint amount) public {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">7. Amount of T token</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">7. Amount of T token</h3>
         <div className="text-gray-300 mb-6">
           <p>
             A box can store the values of many tokens. The tokens on the diagram are named, and a <code className="bg-neutral-800 px-2 py-1 rounded">value</code> variable may be associated with the token <code className="bg-neutral-800 px-2 py-1 rounded">T</code> using the <code className="bg-neutral-800 px-2 py-1 rounded">value: T</code> expression. The <code className="bg-neutral-800 px-2 py-1 rounded">value</code> may be given as a formula. If the formula is prefixed with a box name like <code className="bg-neutral-800 px-2 py-1 rounded">boxName ? formula</code>, then it should also be checked in the guarding script of the <code className="bg-neutral-800 px-2 py-1 rounded">boxName</code> box. This additional specification is very convenient because 1) it allows the visual design to be validated automatically, and 2) the conditions specified in the boxes of a diagram are enough to synthesize the necessary guarding scripts (more about this below at <strong>"From Diagrams To ErgoScript Contracts"</strong>).
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">8. Tx Inputs</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">8. Tx Inputs</h3>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">
             Inputs are connected to the corresponding transaction by <strong>orange</strong> arrows. An input arrow may have a label of the following forms:
@@ -262,14 +265,14 @@ function send(address receiver, uint amount) public {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">9. Transaction</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">9. Transaction</h3>
         <div className="text-gray-300 mb-6">
           <p>
             A transaction spends input boxes and creates output boxes. The input boxes are given by the <strong>orange</strong> arrows, and the labels are expected to place inputs at the right indexes in the <code className="bg-neutral-800 px-2 py-1 rounded">INPUTS</code> collection. The output boxes are given by the <strong>green</strong> arrows. Each transaction must preserve a strict balance of ERG values (sum of inputs == sum of outputs), and for each token, the sum of inputs {'>'}= the sum of outputs. The design diagram requires an explicit specification of the ERG and token values for all output boxes to avoid implicit errors and ensure better readability.
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">10. Tx Outputs</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">10. Tx Outputs</h3>
         <div className="text-gray-300 mb-6">
           <p>
             Outputs are connected to the corresponding transaction by <strong>green</strong> arrows. An output arrow may have a label of the following form <code className="bg-neutral-800 px-2 py-1 rounded">name@index</code>, where an optional name is accompanied by an index, e.g., <code className="bg-neutral-800 px-2 py-1 rounded">fee@0</code> or <code className="bg-neutral-800 px-2 py-1 rounded">@2</code>. This is a property of the source endpoint of the arrow. The name is used in conditions of the related boxes, and the <code className="bg-neutral-800 px-2 py-1 rounded">index</code> is the position of the corresponding box in the <code className="bg-neutral-800 px-2 py-1 rounded">OUTPUTS</code> collection of the transaction.
@@ -282,7 +285,6 @@ function send(address receiver, uint amount) public {
             Now let's use the above-described notation to design a FlowCard for a DEX dApp. It is simple enough yet also illustrates all the key features of FlowCard diagrams that we've introduced in the previous section.
           </p>
           <p className="mb-4">
-            The dApp scenario is shown in the figure below:
             There are three participants (buyer, seller, and DEX) of the DEX dApp and five different transaction types that are created by participants. The buyer wants to swap <code className="bg-neutral-800 px-2 py-1 rounded">ergAmt</code> of ERGs for <code className="bg-neutral-800 px-2 py-1 rounded">tAmt</code> of <code className="bg-neutral-800 px-2 py-1 rounded">TID</code> tokens (or vice versa, the seller wants to sell <code className="bg-neutral-800 px-2 py-1 rounded">TID</code> tokens for ERGs; who sends the order first doesn't matter). Both the buyer and the seller can cancel their orders at any time. The DEX off-chain matching service can find matching orders and create the <code className="bg-neutral-800 px-2 py-1 rounded">Swap</code> transaction to complete the exchange.
           </p>
           <p className="mb-4">
@@ -293,7 +295,7 @@ function send(address receiver, uint amount) public {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">Buy Order Transaction</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">Buy Order Transaction</h3>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">
             A buyer creates a <code className="bg-neutral-800 px-2 py-1 rounded">Buy Order</code> transaction. The transaction spends <code className="bg-neutral-800 px-2 py-1 rounded">E</code> amount of ERGs (which we will write <code className="bg-neutral-800 px-2 py-1 rounded">E: ERG</code>) from one or more boxes in the <code className="bg-neutral-800 px-2 py-1 rounded">pk(buyer)</code> wallet. The transaction creates a <code className="bg-neutral-800 px-2 py-1 rounded">bid</code> box with <code className="bg-neutral-800 px-2 py-1 rounded">ergAmt: ERG</code> protected by the <code className="bg-neutral-800 px-2 py-1 rounded">buyOrder</code> script. The <code className="bg-neutral-800 px-2 py-1 rounded">buyOrder</code> script is synthesized from the specification (see below at <strong>"From Diagrams To ErgoScript Contracts"</strong>) either manually or automatically by a tool. Even though we don't need to define the <code className="bg-neutral-800 px-2 py-1 rounded">buyOrder</code> script explicitly during design, at run time, the <code className="bg-neutral-800 px-2 py-1 rounded">bid</code> box must contain the <code className="bg-neutral-800 px-2 py-1 rounded">buyOrder</code> script as the guarding proposition (which checks the box spending conditions); otherwise, the conditions specified in the diagram will not be checked.
@@ -303,7 +305,7 @@ function send(address receiver, uint amount) public {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">Cancel Buy, Cancel Sell Transactions</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">Cancel Buy, Cancel Sell Transactions</h3>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">
             At any time, the <code className="bg-neutral-800 px-2 py-1 rounded">buyer</code> can cancel the order by sending a <code className="bg-neutral-800 px-2 py-1 rounded">CancelBuy</code> transaction. The transaction must satisfy the guarding <code className="bg-neutral-800 px-2 py-1 rounded">buyOrder</code> contract that protects the <code className="bg-neutral-800 px-2 py-1 rounded">bid</code> box.
@@ -313,14 +315,14 @@ function send(address receiver, uint amount) public {
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">Sell Order Transaction</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">Sell Order Transaction</h3>
         <div className="text-gray-300 mb-6">
           <p>
             The <code className="bg-neutral-800 px-2 py-1 rounded">Sell Order</code> transaction is similar to the <code className="bg-neutral-800 px-2 py-1 rounded">BuyOrder</code> in that it deals with tokens in addition to ERGs. The transaction spends <code className="bg-neutral-800 px-2 py-1 rounded">E: ERG</code> and <code className="bg-neutral-800 px-2 py-1 rounded">T: TID</code> tokens from the seller's wallet (specified as the <code className="bg-neutral-800 px-2 py-1 rounded">pk(seller)</code> contract). The two outputs are <code className="bg-neutral-800 px-2 py-1 rounded">ask</code> and <code className="bg-neutral-800 px-2 py-1 rounded">change</code>. The <code className="bg-neutral-800 px-2 py-1 rounded">change</code> box is a standard box to balance transactions. The <code className="bg-neutral-800 px-2 py-1 rounded">ask</code> box keeps <code className="bg-neutral-800 px-2 py-1 rounded">tAmt: TID</code> tokens for the exchange and <code className="bg-neutral-800 px-2 py-1 rounded">minErg: ERG</code> - the minimum amount of ERGs required in every box.
           </p>
         </div>
 
-        <h5 className="text-lg font-bold text-orange-400 mb-4">Swap Transaction</h5>
+        <h3 className="text-lg font-bold text-orange-400 mb-4">Swap Transaction</h3>
         <div className="text-gray-300 mb-8">
           <p className="mb-4">
             This is a key transaction in the DEX dApp scenario. The transaction has several spending conditions on the input boxes, and those conditions are included in the <code className="bg-neutral-800 px-2 py-1 rounded">buyOrder</code> and <code className="bg-neutral-800 px-2 py-1 rounded">sellOrder</code> scripts, which are verified when the transaction is added to the blockchain. However, on the diagram, those conditions are not specified in the <code className="bg-neutral-800 px-2 py-1 rounded">bid</code> and <code className="bg-neutral-800 px-2 py-1 rounded">ask</code> boxes; they are instead defined in the output boxes of the transaction.

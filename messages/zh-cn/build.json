@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "在 Ergo 上开发",
+    "breadcrumb": "开发",
+    "description": "运行给 AI 智能体付款的例子，在浏览器里编写合约，并找到 Ergo 区块链的测试币、工具和文档。",
+    "intro": "从给智能体付款的例子开始，或者直接去看工具。",
+    "quickstart": "在你的电脑上完整跑一遍付费工作，附合约和测试。",
+    "playground": "编写合约并在浏览器里编译，不用安装任何东西。",
+    "patterns": "带说明的简短合约：时间锁、共享钱包、拍卖等。",
+    "tools": "测试币，查看地址、盒子和交易，以及哈希计算。",
+    "docs": "盒子、交易和合约语言是怎样工作的。"
+  },
   "buildPage": {
     "hero": {
       "tag": "技术架构",
-      "titleStart": "Agent 支付栈：",
-      "titleHighlight": "参考架构",
-      "description": "四个链上原语。三种可组合流程。构建 Ergo 上 Agent 对 Agent 支付所需的一切——从单次 API 调用到完整的社区货币。",
+      "titleStart": "智能体之间的信用：",
+      "titleHighlight": "可以怎样实现",
+      "description": "一个带代码的设想：储备保管资金，票据承诺其中一部分，合约检查条件。这是测试网上的原型，还不能用于真钱。",
       "ctaChainCash": "ChainCash 代码库",
       "ctaCodeExamples": "代码示例",
-      "ctaLiveDemos": "在线演示"
+      "ctaLiveDemos": "测试网演示"
     },
     "breadcrumbs": {
       "agentEconomy": "Agent 经济",
-      "agentPayments": "Agent 支付"
+      "agentPayments": "智能体之间的信用"
     },
     "primitives": {
       "sectionLabel": "四个核心原语",
@@ -35,7 +46,7 @@
           "持有人票据——不需要身份",
           "点对点可转让",
           "可从 Reserve 合约赎回",
-          "可以任何代币计价"
+          "以受支持的资产计价"
         ]
       },
       "tracker": {
@@ -64,7 +75,7 @@
     "flows": {
       "sectionLabel": "示例流程",
       "heading": "三种可组合流程",
-      "seeLiveDemo": "查看在线演示",
+      "seeLiveDemo": "查看测试网演示",
       "apiCall": {
         "title": "流程 A：Agent 购买 API 调用",
         "description": "一次调用。一个证明。无需持久账户。",
@@ -88,24 +99,24 @@
         ]
       },
       "credit": {
-        "title": "流程 B：Agent 信用支付",
-        "description": "部署 Reserve。发行 Note。Tracker 监控。",
+        "title": "流程 B：Agent 向子 Agent 发放信用",
+        "description": "储备已部署。有额度限制的票据已发行。追踪器监控中。",
         "steps": [
           {
             "label": "部署 Reserve",
             "detail": "在 Reserve 合约中锁定 ERG 并设定信用额度"
           },
           {
-            "label": "发行 Note",
-            "detail": "针对 Reserve 创建 Note，上限为信用额度"
+            "label": "发行有额度限制的 Note",
+            "detail": "在信用额度内以 Reserve 为担保创建可兑付的 Note"
           },
           {
-            "label": "Agent 使用 Note",
-            "detail": "Note 转给提供者，Tracker 更新"
+            "label": "子 Agent 使用 Note",
+            "detail": "Note 只在策略范围内转给服务提供方"
           },
           {
-            "label": "自动结算",
-            "detail": "达到阈值时，Reserve 自动结算未偿 Note"
+            "label": "经验证的结算",
+            "detail": "Reserve 只按明确的兑付规则结清未兑付的 Note"
           }
         ]
       },
@@ -138,10 +149,10 @@
       "recommended": "推荐",
       "docs": "文档",
       "fleetSdk": {
-        "desc": "在浏览器或 Node.js 中构建交易。Agent 支付的最佳起点。"
+        "desc": "在浏览器或 Node.js 中构建交易。这是开始结算自主工作的最佳起点。"
       },
       "sigmaRust": {
-        "desc": "高性能签名和序列化。适合生产环境的 Agent 基础设施。"
+        "desc": "为高级集成提供高性能的签名和序列化。处理真实资金前，请采用经审计的托管方式和策略控制。"
       },
       "appKit": {
         "desc": "功能齐全的后端服务 SDK，适用于机器人和服务端 Agent。"
@@ -151,10 +162,10 @@
       }
     },
     "status": {
-      "sectionLabel": "已上线",
+      "sectionLabel": "状态",
       "heading": "技术栈状态",
-      "description": "五个层级已上线。两个是开放问题。加入 GitHub 讨论——这些是 Agent 货币领域最有趣的未解问题。",
-      "legendLive": "已在 mainnet / testnet 上线",
+      "description": "Ergo 主网提供基础结算层。除非某个实现已通过审计并明确标示为可用于生产环境，否则 Accord、ChainCash/Basis 和 Note/Reserve/Tracker 参考流程都以测试网为先。",
+      "legendLive": "可用的基础工具",
       "legendSoon": "即将推出",
       "legendOpen": "开放研究问题",
       "live": "已上线",
@@ -164,7 +175,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "ChainCash 服务器（Note + Reserve）",
+      "chainCash": "ChainCash 原型（票据 + 储备）",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "agent-economy-starter 代码库",
       "identityLayer": "Agent 身份层"
@@ -180,53 +191,53 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "用任何代币支付手续费——Agent 的关键功能"
+        "desc": "在有 Babel 盒子或兑换路径时，用受支持的代币支付手续费，这对智能体的使用体验很重要"
       }
     },
     "cta": {
       "title": "正在构建 Agent？联系我们。",
-      "description": "预约设计会议、获取代码审查或加入构建者名单。我们将在24小时内回复。"
+      "description": "预约设计讨论、获取代码审查，或加入开发者名单。我们会回复具体的下一步。"
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "构建",
-    "breadcrumbQuickstart": "快速入门",
-    "badge": "10分钟以内",
-    "heroTitle1": "第一笔 Agent 支付",
-    "heroTitle2": "在 Ergo testnet 上。",
-    "heroDescription": "无需理论。无需繁琐设置。一个 npm 包、30行代码、一条命令——即可在 Ergo testnet explorer 上看到真实交易。",
-    "prerequisitesTitle": "前提条件",
-    "prereq1": "已安装 Node.js 18+",
-    "prereq2": "一个 testnet 地址（在 Nautilus wallet → Settings → Testnet mode 中创建）",
-    "prereq3": "从 testnet.ergofaucet.org 获取 testnet ERG",
-    "prereq4": "5分钟不受干扰的时间",
-    "copied": "已复制",
+    "seo": {
+      "title": "快速开始：一项付费的 AI 智能体工作",
+      "description": "下载例子，不用钱包就能运行，看看合约，再用免费的测试币在 Ergo 测试网上重做一遍。"
+    },
+    "breadcrumb": "快速开始",
+    "title": "在你的电脑上运行整个流程",
+    "intro": "你会看到一项通过验收并付款的工作，和一项错过期限的工作。需要 Node.js 20 或更新版本，不需要钱包，也不需要币。",
     "copy": "复制",
-    "step1Title": "安装 Fleet SDK",
-    "step1Time": "30秒",
-    "step1Note": "Fleet SDK 是 Ergo 官方的 TypeScript/JS SDK。支持 Node.js 和浏览器。",
-    "step2Title": "创建 agent-pay.js",
-    "step2Time": "2分钟",
-    "step2Note": "此脚本获取你的 testnet UTxO，构建交易，并输出未签名的 TX 对象。",
-    "step3Title": "运行脚本",
-    "step3Time": "10秒",
-    "step3Note": "你将看到未签名交易的 JSON。使用 Nautilus（浏览器）或服务端密钥签名，然后 POST 到 /api/v1/transactions。",
-    "step4Title": "添加 Note（Agent 支付）",
-    "step4Time": "5分钟",
-    "step4Note": "这扩展了基本 TX 以创建 Note —— 一种带有 task hash 寄存器的持有人票据。接收方通过 Reserve 兑换。",
-    "explorerTitle": "在 Explorer 上查看你的 TX",
-    "explorerDescription": "提交后，你的交易将出现在 Ergo testnet explorer 上。在以下地址粘贴你的 TX ID：",
-    "whatsNextTitle": "下一步",
-    "nextCard1Title": "Agent Payments 架构",
-    "nextCard1Desc": "Reserve、Note、Tracker、Acceptance Predicate —— 完整技术参考",
-    "nextCard2Title": "7步指南",
-    "nextCard2Desc": "从环境配置到 mainnet 部署——完整的构建者指南",
-    "nextCard3Title": "在线演示",
-    "nextCard3Desc": "查看 Ergo testnet 上运行的 Agent 支付流程，开源",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "开源示例：基本支付、Note IOU、Acceptance Predicate",
-    "readMore": "了解更多",
-    "ctaTitle": "准备深入了解？",
-    "ctaDescription": "快速入门让你开始行动。完整架构参考和7步指南正在等你。"
+    "copied": "已复制",
+    "run": {
+      "title": "1. 下载并运行",
+      "text": "例子是本站代码里的一个小文件夹。",
+      "output": "你会看到："
+    },
+    "contract": {
+      "title": "2. 看看合约",
+      "text": "决定这笔钱去向的就是这 {lines} 行。文件夹里的其他内容只负责构造交易和收集签名。",
+      "tests": "每条规则都有测试。改动合约里的某处，再运行一遍："
+    },
+    "testnet": {
+      "title": "3. 在测试网上做一遍",
+      "text": "同样的工作，在 Ergo 的公开测试网上进行。例子会自己生成密钥，告诉你去哪里领免费的测试币，并给出每笔交易的链接。每隔几分钟出一个新区块，所以大约需要 20 分钟，多半是在等待。",
+      "late": "下面是一项没有人认可的工作："
+    },
+    "use": {
+      "title": "4. 用到你的项目里",
+      "lock": "客户存入钱：",
+      "check": "智能体开始之前核对合约：",
+      "accept": "两位审核人认可成果。各人在自己的电脑上签名，他们互相发送的内容里没有密钥："
+    },
+    "warning": {
+      "title": "使用真钱之前",
+      "text": "合约有测试，但没有经过独立审计。放入真钱之前，请先找人审计。"
+    },
+    "next": {
+      "playground": "在试验场里修改合约",
+      "patterns": "更多合约示例",
+      "status": "现在能用什么"
+    }
   }
 }

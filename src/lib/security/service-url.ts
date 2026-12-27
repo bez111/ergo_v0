@@ -30,7 +30,7 @@ export function parseServiceUrl(raw: string, policy: ServiceUrlPolicy = {}): URL
   return url
 }
 
-export function isPrivateHostname(hostname: string): boolean {
+function isPrivateHostname(hostname: string): boolean {
   const host = hostname.replace(/^\[|\]$/g, "").toLowerCase()
   if (host === "localhost" || host === "::1" || host === "0:0:0:0:0:0:0:1") return true
   if (host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) return true

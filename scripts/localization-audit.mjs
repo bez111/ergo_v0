@@ -7,10 +7,7 @@ const messagesDir = path.join(process.cwd(), "messages")
 const sourceLocale = "en"
 const ignoredExtraNamespaces = new Set()
 const localeMatrixFiles = [
-  { file: "src/i18n/request.ts", label: "request.locales", pattern: /export const locales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
-  { file: "src/i18n/routing.ts", label: "routing.locales", pattern: /const locales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
-  { file: "src/lib/sitemap-utils.ts", label: "sitemap.locales", pattern: /export const sitemapLocales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
-  { file: "src/lib/i18n-seo.ts", label: "i18n-seo.locales", pattern: /export const locales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
+  { file: "src/i18n/locales.ts", label: "locales", pattern: /export const locales\s*=\s*\[([\s\S]*?)\]\s*as const/ },
 ]
 const sourceFragmentPatterns = [
   /['"]\s*,\s*(href|item|label|ctaLink|target|rel|className|author|stat|color)\s*:/,

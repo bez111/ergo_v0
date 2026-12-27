@@ -1,23 +1,10 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Zap, 
-  Target, 
-  Grid3X3, 
-  Users, 
-  Shield, 
-  Twitter, 
-  Github, 
-  ExternalLink,
-  ChevronRight,
-  GitBranch,
-  Globe,
-  Cpu
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Zap, Target, Grid3X3, Users, Shield, Twitter, Github, ChevronRight, GitBranch, Cpu } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/machina")
 
 export default function MachinaPage() {
   return (

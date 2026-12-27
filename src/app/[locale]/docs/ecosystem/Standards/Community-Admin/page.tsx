@@ -1,6 +1,8 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+
+export const metadata = docsMetadata("/docs/ecosystem/Standards/Community-Admin")
 
 export default function CommunityAdminPage() {
   return (

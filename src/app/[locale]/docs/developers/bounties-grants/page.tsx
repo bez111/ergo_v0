@@ -1,12 +1,12 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  Gift, 
-  Mail, 
-  BookOpen, 
-  Code2, 
+import {
+  Gift,
+  Mail,
+  BookOpen,
+  Code2,
   ExternalLink,
   Target,
   Users,
@@ -18,8 +18,10 @@ import {
   Shield,
   ChevronRight,
   GraduationCap,
-  Zap
+  Zap,
 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/bounties-grants")
 
 export default function BountiesPage() {
   return (
@@ -39,7 +41,7 @@ export default function BountiesPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 opacity-50"></div>
         <div className="relative z-10">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl mb-4 shadow-lg shadow-purple-500/20">
+            <div className="inline-flex items-center justify-center w-16 h-16 shrink-0 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl mb-4 shadow-lg shadow-purple-500/20">
               <GraduationCap className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent mb-2">
@@ -53,7 +55,7 @@ export default function BountiesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="group bg-gradient-to-br from-blue-500/10 to-blue-600/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <BookOpen className="w-5 h-5 text-blue-400" />
                 </div>
                 <h3 className="font-bold text-lg text-blue-300">ErgoHack</h3>
@@ -65,7 +67,7 @@ export default function BountiesPage() {
 
             <div className="group bg-gradient-to-br from-green-500/10 to-green-600/5 backdrop-blur-sm border border-green-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Users className="w-5 h-5 text-green-400" />
                 </div>
                 <h3 className="font-bold text-lg text-green-300">Developer Bootcamp</h3>
@@ -77,7 +79,7 @@ export default function BountiesPage() {
 
             <div className="group bg-gradient-to-br from-orange-500/10 to-orange-600/5 backdrop-blur-sm border border-orange-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-orange-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Terminal className="w-5 h-5 text-orange-400" />
                 </div>
                 <h3 className="font-bold text-lg text-orange-300">Research Fellowship</h3>
@@ -89,7 +91,7 @@ export default function BountiesPage() {
 
             <div className="group bg-gradient-to-br from-cyan-500/10 to-cyan-600/5 backdrop-blur-sm border border-cyan-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Lightbulb className="w-5 h-5 text-cyan-400" />
                 </div>
                 <h3 className="font-bold text-lg text-cyan-300">Innovation Grants</h3>
@@ -107,7 +109,7 @@ export default function BountiesPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/5 to-orange-500/5 opacity-50"></div>
         <div className="relative z-10">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl mb-4 shadow-lg shadow-yellow-500/20">
+            <div className="inline-flex items-center justify-center w-16 h-16 shrink-0 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl mb-4 shadow-lg shadow-yellow-500/20">
               <Code2 className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-3xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text text-transparent mb-2">
@@ -121,7 +123,7 @@ export default function BountiesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="group bg-gradient-to-br from-red-500/10 to-red-600/5 backdrop-blur-sm border border-red-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-red-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-red-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Shield className="w-5 h-5 text-red-400" />
                 </div>
                 <h3 className="font-bold text-lg text-red-300">Security Audits</h3>
@@ -133,7 +135,7 @@ export default function BountiesPage() {
 
             <div className="group bg-gradient-to-br from-blue-500/10 to-blue-600/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Database className="w-5 h-5 text-blue-400" />
                 </div>
                 <h3 className="font-bold text-lg text-blue-300">Indexer Development</h3>
@@ -145,7 +147,7 @@ export default function BountiesPage() {
 
             <div className="group bg-gradient-to-br from-green-500/10 to-green-600/5 backdrop-blur-sm border border-green-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Globe className="w-5 h-5 text-green-400" />
                 </div>
                 <h3 className="font-bold text-lg text-green-300">SDK Improvements</h3>
@@ -157,7 +159,7 @@ export default function BountiesPage() {
 
             <div className="group bg-gradient-to-br from-purple-500/10 to-purple-600/5 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Network className="w-5 h-5 text-purple-400" />
                 </div>
                 <h3 className="font-bold text-lg text-purple-300">Protocol Research</h3>
@@ -169,7 +171,7 @@ export default function BountiesPage() {
 
             <div className="group bg-gradient-to-br from-pink-500/10 to-pink-600/5 backdrop-blur-sm border border-pink-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-pink-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <BookOpen className="w-5 h-5 text-pink-400" />
                 </div>
                 <h3 className="font-bold text-lg text-pink-300">Documentation</h3>
@@ -181,7 +183,7 @@ export default function BountiesPage() {
 
             <div className="group bg-gradient-to-br from-cyan-500/10 to-cyan-600/5 backdrop-blur-sm border border-cyan-500/20 rounded-xl p-6 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300 hover:scale-105 cursor-pointer">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Zap className="w-5 h-5 text-cyan-400" />
                 </div>
                 <h3 className="font-bold text-lg text-cyan-300">Tool Development</h3>
@@ -199,7 +201,7 @@ export default function BountiesPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 to-purple-500/5 opacity-50"></div>
         <div className="relative z-10">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-2xl mb-4 shadow-lg shadow-indigo-500/20">
+            <div className="inline-flex items-center justify-center w-16 h-16 shrink-0 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-2xl mb-4 shadow-lg shadow-indigo-500/20">
               <Target className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-3xl font-bold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
@@ -212,7 +214,7 @@ export default function BountiesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="text-center">
-              <div className="inline-flex items-center justify-center w-12 h-12 bg-indigo-500/20 rounded-xl mb-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 shrink-0 bg-indigo-500/20 rounded-xl mb-4">
                 <span className="text-2xl font-bold text-indigo-400">1</span>
               </div>
               <h3 className="font-bold text-lg text-indigo-300 mb-2">Choose Your Path</h3>
@@ -222,7 +224,7 @@ export default function BountiesPage() {
             </div>
 
             <div className="text-center">
-              <div className="inline-flex items-center justify-center w-12 h-12 bg-purple-500/20 rounded-xl mb-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 shrink-0 bg-purple-500/20 rounded-xl mb-4">
                 <span className="text-2xl font-bold text-purple-400">2</span>
               </div>
               <h3 className="font-bold text-lg text-purple-300 mb-2">Submit Proposal</h3>
@@ -232,7 +234,7 @@ export default function BountiesPage() {
             </div>
 
             <div className="text-center">
-              <div className="inline-flex items-center justify-center w-12 h-12 bg-pink-500/20 rounded-xl mb-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 shrink-0 bg-pink-500/20 rounded-xl mb-4">
                 <span className="text-2xl font-bold text-pink-400">3</span>
               </div>
               <h3 className="font-bold text-lg text-pink-300 mb-2">Start Building</h3>
@@ -268,7 +270,7 @@ export default function BountiesPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-teal-500/5 opacity-50"></div>
         <div className="relative z-10">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl mb-4 shadow-lg shadow-emerald-500/20">
+            <div className="inline-flex items-center justify-center w-16 h-16 shrink-0 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl mb-4 shadow-lg shadow-emerald-500/20">
               <Users className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-3xl font-bold bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent mb-2">
@@ -282,7 +284,7 @@ export default function BountiesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-gradient-to-br from-emerald-500/10 to-emerald-600/5 backdrop-blur-sm border border-emerald-500/20 rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-emerald-500/20 rounded-lg flex items-center justify-center">
                   <Users className="w-5 h-5 text-emerald-400" />
                 </div>
                 <h3 className="font-bold text-lg text-emerald-300">Discord Community</h3>
@@ -300,7 +302,7 @@ export default function BountiesPage() {
 
             <div className="bg-gradient-to-br from-teal-500/10 to-teal-600/5 backdrop-blur-sm border border-teal-500/20 rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-teal-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 shrink-0 bg-teal-500/20 rounded-lg flex items-center justify-center">
                   <BookOpen className="w-5 h-5 text-teal-400" />
                 </div>
                 <h3 className="font-bold text-lg text-teal-300">Developer Resources</h3>

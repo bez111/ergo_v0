@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "在 Ergo 上開發",
+    "breadcrumb": "開發",
+    "description": "執行付款給 AI 代理的範例，在瀏覽器裡撰寫合約，並找到 Ergo 區塊鏈的測試幣、工具和文件。",
+    "intro": "從付款給代理的範例開始，或直接去看工具。",
+    "quickstart": "在你的電腦上完整跑一遍付費工作，附合約和測試。",
+    "playground": "撰寫合約並在瀏覽器裡編譯，不用安裝任何東西。",
+    "patterns": "附說明的簡短合約：時間鎖、共享錢包、拍賣等。",
+    "tools": "測試幣，查看地址、盒子和交易，以及雜湊計算。",
+    "docs": "盒子、交易和合約語言是怎樣運作的。"
+  },
   "buildPage": {
     "hero": {
       "tag": "技術架構",
-      "titleStart": "代理支付堆疊：",
-      "titleHighlight": "參考架構",
-      "description": "四個鏈上原語。三個可組合流程。從單一API呼叫到完整的社區貨幣，在Ergo上建構代理對代理支付所需的一切。",
+      "titleStart": "代理之間的信用：",
+      "titleHighlight": "可以怎樣實現",
+      "description": "一個附程式碼的構想：儲備保管資金，票據承諾其中一部分，合約檢查條件。這是測試網路上的原型，還不能用於真錢。",
       "ctaChainCash": "ChainCash儲存庫",
       "ctaCodeExamples": "程式碼範例",
-      "ctaLiveDemos": "即時演示"
+      "ctaLiveDemos": "測試網演示"
     },
     "breadcrumbs": {
       "agentEconomy": "代理經濟",
-      "agentPayments": "代理支付"
+      "agentPayments": "代理之間的信用"
     },
     "primitives": {
       "sectionLabel": "四個原語",
@@ -35,7 +46,7 @@
           "不記名工具——無需身份",
           "點對點可轉移",
           "可對Reserve合約贖回",
-          "以任何代幣計價"
+          "以受支援的資產計價"
         ]
       },
       "tracker": {
@@ -64,7 +75,7 @@
     "flows": {
       "sectionLabel": "範例流程",
       "heading": "三個可組合流程",
-      "seeLiveDemo": "查看即時演示",
+      "seeLiveDemo": "查看測試網演示",
       "apiCall": {
         "title": "流程A：代理購買API呼叫",
         "description": "一次呼叫。一個證明。無需持久帳戶。",
@@ -88,24 +99,24 @@
         ]
       },
       "credit": {
-        "title": "流程B：代理以信用支付",
-        "description": "部署Reserve。發行Note。Tracker監控。",
+        "title": "流程B：代理向子代理發放信用",
+        "description": "準備金已部署。有額度限制的票據已發行。追蹤器監控中。",
         "steps": [
           {
             "label": "部署Reserve",
             "detail": "將ERG鎖定在帶信用限額的Reserve合約中"
           },
           {
-            "label": "發行Note",
-            "detail": "在信用限額內對Reserve建立Note"
+            "label": "發行有額度限制的Note",
+            "detail": "在信用限額內以Reserve為擔保建立可兌付的Note"
           },
           {
-            "label": "代理使用Note",
-            "detail": "Note轉移給提供者，Tracker更新"
+            "label": "子代理使用Note",
+            "detail": "Note只在策略範圍內轉給服務提供者"
           },
           {
-            "label": "自動結算",
-            "detail": "達到閾值時，Reserve結算未清Note"
+            "label": "經驗證的結算",
+            "detail": "Reserve只依明確的兌付規則結清未兌付的Note"
           }
         ]
       },
@@ -138,10 +149,10 @@
       "recommended": "推薦",
       "docs": "文件",
       "fleetSdk": {
-        "desc": "在瀏覽器或Node.js中建構交易。代理支付的最佳起點。"
+        "desc": "在瀏覽器或 Node.js 中建構交易。這是開始結算自主工作的最佳起點。"
       },
       "sigmaRust": {
-        "desc": "高效能簽名和序列化。適合生產環境的代理基礎設施。"
+        "desc": "為進階整合提供高效能的簽名和序列化。處理真實資金前，請採用經稽核的託管方式和策略控管。"
       },
       "appKit": {
         "desc": "用於後端服務、機器人和伺服器端代理的全功能SDK。"
@@ -151,10 +162,10 @@
       }
     },
     "status": {
-      "sectionLabel": "目前狀態",
+      "sectionLabel": "狀態",
       "heading": "堆疊狀態",
-      "description": "五個層級已上線。兩個是開放問題。加入GitHub上的討論——這些是代理貨幣中最有趣的未解決問題。",
-      "legendLive": "在mainnet / testnet上運行",
+      "description": "Ergo 主網提供基礎結算層。除非某個實作已通過稽核並明確標示為可用於正式環境，否則 Accord、ChainCash/Basis 和 Note/Reserve/Tracker 參考流程都以測試網為先。",
+      "legendLive": "可用的基礎工具",
       "legendSoon": "即將推出",
       "legendOpen": "開放研究問題",
       "live": "運行中",
@@ -164,7 +175,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "ChainCash伺服器（Note + Reserve）",
+      "chainCash": "ChainCash 原型（票據 + 儲備）",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "agent-economy-starter儲存庫",
       "identityLayer": "代理身份層"
@@ -180,53 +191,53 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "用任何代幣支付手續費——對代理至關重要"
+        "desc": "在有 Babel 盒子或兌換路徑時，以受支援的代幣支付手續費，這對代理人的使用體驗很重要"
       }
     },
     "cta": {
       "title": "正在建構代理？與我們聯繫。",
-      "description": "預約設計會議、獲取程式碼審查或加入建構者名單。我們將在24小時內回覆。"
+      "description": "預約設計討論、取得程式碼審查，或加入開發者名單。我們會回覆具體的下一步。"
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "建構",
-    "breadcrumbQuickstart": "快速開始",
-    "badge": "不到10分鐘",
-    "heroTitle1": "第一筆代理支付",
-    "heroTitle2": "在Ergo testnet上。",
-    "heroDescription": "沒有理論。沒有設定儀式。一個npm套件，30行程式碼，一個命令——您就能在Ergo testnet瀏覽器上看到真實交易。",
-    "prerequisitesTitle": "先決條件",
-    "prereq1": "已安裝Node.js 18+",
-    "prereq2": "一個testnet地址（在Nautilus錢包→設定→testnet模式中建立）",
-    "prereq3": "從testnet.ergofaucet.org獲取testnet ERG",
-    "prereq4": "5分鐘不間斷的專注時間",
-    "copied": "已複製",
+    "seo": {
+      "title": "快速開始：一項付費的 AI 代理工作",
+      "description": "下載範例，不用錢包就能執行，看看合約，再用免費的測試幣在 Ergo 測試網路上重做一遍。"
+    },
+    "breadcrumb": "快速開始",
+    "title": "在你的電腦上執行整個流程",
+    "intro": "你會看到一項通過驗收並付款的工作，和一項錯過期限的工作。需要 Node.js 20 或更新版本，不需要錢包，也不需要幣。",
     "copy": "複製",
-    "step1Title": "安裝Fleet SDK",
-    "step1Time": "30秒",
-    "step1Note": "Fleet SDK是Ergo的官方TypeScript/JS SDK。可在Node.js和瀏覽器中使用。",
-    "step2Title": "建立agent-pay.js",
-    "step2Time": "2分鐘",
-    "step2Note": "此腳本獲取您的testnet UTxO，建構交易，並輸出未簽名的TX物件。",
-    "step3Title": "執行腳本",
-    "step3Time": "10秒",
-    "step3Note": "您將看到未簽名的交易JSON。使用Nautilus（瀏覽器）或伺服器端金鑰簽名，然後POST到/api/v1/transactions。",
-    "step4Title": "新增Note（代理支付）",
-    "step4Time": "5分鐘",
-    "step4Note": "這擴展了基本TX以建立Note——一個帶有任務雜湊暫存器的不記名工具。接收者對Reserve贖回。",
-    "explorerTitle": "在瀏覽器中查看您的TX",
-    "explorerDescription": "提交後，您的交易會出現在Ergo testnet瀏覽器上。將您的TX ID貼到：",
-    "whatsNextTitle": "下一步",
-    "nextCard1Title": "代理支付架構",
-    "nextCard1Desc": "Reserve、Note、Tracker、Acceptance Predicate——完整的技術參考",
-    "nextCard2Title": "7步驟Playbook",
-    "nextCard2Desc": "從環境設定到mainnet部署——完整的建構者指南",
-    "nextCard3Title": "即時演示",
-    "nextCard3Desc": "在Ergo testnet上查看運行中的代理支付流程，開源",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "開源範例：基本支付、Note IOU、Acceptance Predicate",
-    "readMore": "閱讀更多",
-    "ctaTitle": "準備深入了解？",
-    "ctaDescription": "快速開始讓您動起來。完整的架構參考和7步驟Playbook正等著您。"
+    "copied": "已複製",
+    "run": {
+      "title": "1. 下載並執行",
+      "text": "範例是本站程式碼裡的一個小資料夾。",
+      "output": "你會看到："
+    },
+    "contract": {
+      "title": "2. 看看合約",
+      "text": "決定這筆錢去向的就是這 {lines} 行。資料夾裡的其他內容只負責建立交易和收集簽章。",
+      "tests": "每條規則都有測試。改動合約裡的某處，再執行一遍："
+    },
+    "testnet": {
+      "title": "3. 在測試網路上做一遍",
+      "text": "同樣的工作，在 Ergo 的公開測試網路上進行。範例會自己產生金鑰，告訴你去哪裡領免費的測試幣，並給出每筆交易的連結。每隔幾分鐘出一個新區塊，所以大約需要 20 分鐘，多半是在等待。",
+      "late": "下面是一項沒有人認可的工作："
+    },
+    "use": {
+      "title": "4. 用到你的專案裡",
+      "lock": "客戶存入錢：",
+      "check": "代理開始之前核對合約：",
+      "accept": "兩位審核人認可成果。各人在自己的電腦上簽章，他們互相傳送的內容裡沒有金鑰："
+    },
+    "warning": {
+      "title": "使用真錢之前",
+      "text": "合約有測試，但沒有經過獨立稽核。放入真錢之前，請先找人稽核。"
+    },
+    "next": {
+      "playground": "在試驗場裡修改合約",
+      "patterns": "更多合約範例",
+      "status": "現在能用什麼"
+    }
   }
 }

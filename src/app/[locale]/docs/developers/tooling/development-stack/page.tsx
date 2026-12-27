@@ -1,9 +1,18 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import React from "react";
 import { Link } from "@/i18n/navigation";
-import { Server, Globe, Monitor, Smartphone, Key, User, Wrench, BookOpen, Rocket, Package, Box, MessageCircle, HelpCircle, TestTube, Link2, Users, Cpu, Code, Layers, FileText, Database, Zap, FileQuestion, ExternalLink } from "lucide-react";
+import {
+Server,
+Globe,
+Monitor,
+Smartphone,Wrench,
+BookOpen,
+Rocket,
+Cpu,
+Code,ExternalLink
+} from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/development-stack")
 
 interface DevStackCardItem {
   title: string;
@@ -18,34 +27,6 @@ interface DevStackSimpleListItem {
   url: string;
   content?: React.ReactNode;
 }
-
-// --- Development Stack Cards ---
-const justGettingStartedCards = [
-  {
-    title: "Introduction",
-    content: "Overview of Ergo development and ecosystem.",
-    icon: <BookOpen className="w-10 h-10 text-cyan-400" />,
-    url: "/docs/developers/tooling"
-  },
-  {
-    title: "Beginner",
-    content: "Just testing the waters? Not sure where to start?",
-    icon: <User className="w-10 h-10 text-cyan-400" />,
-    url: "/docs/developers/tooling/beginner"
-  },
-  {
-    title: "Starter Tutorial",
-    content: "Step-by-step guide for your first Ergo dApp.",
-    icon: <Rocket className="w-10 h-10 text-orange-400" />,
-    url: "/docs/developers/tooling/starter-tutorial"
-  },
-  {
-    title: "Basics Tutorial",
-    content: "Generate keys and address, send and receive payments.",
-    icon: <Key className="w-10 h-10 text-yellow-400" />,
-    url: "/docs/developers/tooling/basics-tutorial"
-  },
-];
 const frameworksToolsCards = [
   {
     title: "Starter Tutorial",
@@ -103,7 +84,6 @@ function Card({ title, content, icon, url }: { title: string; content: string; i
 }
 // --- Introduction Data (from introduction/page.tsx) ---
 const resourcesCards: DevStackCardItem[] = [];
-const baseResources = resourcesCards.filter(x => x.title !== "Sigmaverse" && x.title !== "Come chat!");
 const communityCards = [
   ...resourcesCards.filter(x => x.title === "Sigmaverse" || x.title === "Come chat!"),
   {
@@ -121,13 +101,6 @@ const communityCards = [
     external: true
   }
 ];
-const scriptsTools = [
-  { title: "Miner rewards script", url: "https://github.com/lorien/ergotools", content: "Find unspent miner rewards and form withdrawal transactions." },
-  { title: "Ergo P2S Playground", url: "https://wallet.plutomonkey.com/p2s/?source=dHJ1ZQ==", content: "Web tool to get addresses for custom scripts." },
-  { title: "ergo-monitoring", url: "https://github.com/SabaunT/ergo-monitoring", content: "Debug service for blockchain state and monitoring." },
-  { title: "Transaction builder", url: "https://thierrym1212.github.io/txbuilder/", content: <><span>UI for composing, editing, and signing Ergo JSON transactions. </span><a href="https://github.com/ThierryM1212/transaction-builder/" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://youtu.be/0VhfY7osT2k" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Video</a></> },
-  { title: "ergo-puppet", url: "https://github.com/dav009/ergo-puppet", content: "Automation and testing tool for Ergo dApps." }
-];
 const testVectors = [
   { title: "Ergo transaction serialization", url: "https://git.io/fjqwX" },
   { title: "Signature scheme", url: "https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/interpreter/shared/src/test/scala/sigmastate/crypto/SigningSpecification.scala" }
@@ -142,44 +115,6 @@ const analysisTools = [
   { title: "Ergo Tokenautics", url: "https://github.com/babygrenade/ergo-tokenautics" },
   { title: "Tidy Ergo", url: "https://github.com/Eeysirhc/tidyergo" },
   { title: "Ergo Analytics", url: "https://github.com/gsblabsio/ergo-analytics" }
-];
-const overviewArticles = [
-  { title: "Blockchain for Beginners: What is a Blockchain?", url: "https://medium.com/@ergoplatform/blockchain-for-beginners-what-is-a-blockchain-23f3b66f7c62", external: true },
-  { title: "Finding Freedom with Ergo", url: "https://sujectiveobjectivity.substack.com/p/finding-freedom-with-ergo", external: true },
-  { title: "ERGO Deep Dive: The Road to Top 10 Cryptocurrency", url: "https://thecryptodrip.com/ergo-deep-dive/", external: true }
-];
-const devArticles = [
-  { title: "Learning blockchains like Cardano and Ergo", url: "https://www.youtube.com/watch?v=HDn49bToTMI", external: true },
-  { title: "Side tooling for building dApps on Ergo", url: "https://dav009.medium.com/ergo-101-side-tooling-for-building-dapps-on-ergo-c71889d60826", external: true },
-  { title: "DeCo Education: DApp Components - Backend", url: "https://deco-education.github.io/deco-docs/docs/into-the-woods/trail2-ergo-coding/dapp-components", external: true }
-];
-const courses = [
-  {
-    title: "DeCo Laymens Course",
-    content: "A beginner-friendly video course introducing the core concepts of Ergo, its unique features, and how to get started as a developer. Perfect for those new to blockchain or Ergo.",
-    url: "https://www.youtube.com/watch?v=SAWeW6wajEw&list=PLopsKGshj0B6C1mg6RpDsj0rhYxam3_RZ",
-    external: true
-  },
-  {
-    title: "Ergo Blockchain Crash Course",
-    content: "A comprehensive video series covering the fundamentals of the Ergo blockchain, its architecture, consensus, and practical use cases. Great for developers and enthusiasts alike.",
-    url: "https://www.youtube.com/playlist?list=PL8-KVrs6vXLTVXGwmYXjOBRx3VymB4Vm2",
-    external: true
-  },
-  {
-    title: "DeCo Intro Lessons",
-    content: "Step-by-step lessons guiding you through building your first mobile dApp on Android or iOS using Ergo tools and best practices. Includes hands-on examples and explanations.",
-    url: "https://www.youtube.com/watch?v=qR0_k7VH6KI&list=PLopsKGshj0B4BpMoSMh5hQk8gVfWk-si6",
-    external: true
-  }
-];
-const frameworks = [
-  { title: "AppKit", content: "JVM-based SDK for building Ergo dApps in Scala, Java, or Kotlin. Provides full blockchain and transaction access.", icon: <Cpu className="w-8 h-8 text-blue-400" />, url: "/docs/developers/tooling/frameworks/appkit" },
-  { title: "Fleet", content: "Modern TypeScript/JavaScript library for creating and signing Ergo transactions in web and Node.js apps.", icon: <Code className="w-8 h-8 text-green-400" />, url: "/docs/developers/tooling/fleet" },
-  { title: "Mosaik", content: "JSON-based UI framework for building cross-platform dApps, rendered natively in supported wallets.", icon: <Layers className="w-8 h-8 text-orange-400" />, url: "/docs/developers/tooling/mosaik" },
-  { title: "Headless dApp Framework", content: "Rust toolkit for building backend-only (headless) dApps and off-chain logic.", icon: <Wrench className="w-8 h-8 text-yellow-400" />, url: "/docs/developers/tooling/frameworks/headless-dapp-framework" },
-  { title: "RustKit", content: "(WIP) High-level Rust library for composing and signing Ergo transactions, built on sigma-rust.", icon: <Wrench className="w-8 h-8 text-yellow-400" />, url: "/docs/developers/tooling/rustkit" },
-  { title: "JDE", content: "JSON dApp Environment: a lightweight environment for running JSON-based dApps.", icon: <FileText className="w-8 h-8 text-cyan-400" />, url: "/docs/developers/tooling/jde" }
 ];
 const interpreters = [
   { title: "sigmastate-interpreter", content: "Reference JVM implementation of ErgoScript and ErgoTree, used in the core node and AppKit.", icon: <Cpu className="w-8 h-8 text-blue-400" />, url: "/docs/developers/tooling/programming-languages/jvm" },

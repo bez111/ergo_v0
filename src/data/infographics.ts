@@ -1184,9 +1184,9 @@ export const infographics: InfographicMeta[] = [
     slug: "ergo-vs-avalanche-funding-story-and-power-structure",
     title: "Ergo vs Avalanche: Funding Story and Power Structure",
     shortDescription:
-      "Infographic comparing Ergo’s $0 VC, 100% mined distribution with Avalanche’s hundreds of millions in venture funding, and how that shapes consensus, control and incentives.",
+      "Infographic comparing Ergo’s launch without venture capital with Avalanche’s hundreds of millions in venture funding, and how that shapes consensus, control and incentives.",
     subtitle:
-      "$0 VC and 100% mined vs hundreds of millions in venture funding.",
+      "$0 from VCs vs hundreds of millions in venture funding.",
     category: "comparisons-matrices",
     level: "intermediate",
     tags: [
@@ -1211,11 +1211,11 @@ export const infographics: InfographicMeta[] = [
     seoTitle:
       "Ergo vs Avalanche: $0 VC Fair Launch vs $290M+ in Venture Funding",
     seoDescription:
-      "Visual comparison of Ergo and Avalanche, contrasting Ergo’s 100% mined, no-VC launch with Avalanche’s VC- and institution-funded model, and how this impacts consensus, control and long-term incentives.",
+      "Visual comparison of Ergo and Avalanche, contrasting Ergo’s launch without venture capital with Avalanche’s VC- and institution-funded model, and how this impacts consensus, control and long-term incentives.",
 
     aboutContent: [
       "This infographic focuses on the capital and governance stories behind Ergo and Avalanche rather than just raw tech specs.",
-      "Ergo is presented as a fair-launch PoW chain with 0 VC funding, 0 premine and 100% mined distribution, emphasizing community-driven security and alignment with long-term users and miners.",
+      "Ergo is presented as a fair-launch PoW chain with no VC funding and no premine, emphasizing community-driven security and alignment with long-term users and miners.",
       "Avalanche is shown as a PoS ecosystem that has raised over $290M from VCs and institutions, with validator sets and staking power shaped by large early investors and ongoing capital flows.",
     ],
     keyPoints: [
@@ -2932,99 +2932,3 @@ export const infographics: InfographicMeta[] = [
 ];
 
 // Helper functions for filtering and sorting
-export function filterInfographics(
-  infographics: InfographicMeta[],
-  filters: {
-    category?: string;
-    level?: string;
-    search?: string;
-    sort?: string;
-  }
-): InfographicMeta[] {
-  let filtered = [...infographics];
-
-  // Filter by category
-  if (filters.category && filters.category !== 'all') {
-    filtered = filtered.filter(item => item.category === filters.category);
-  }
-
-  // Filter by level
-  if (filters.level && filters.level !== 'all') {
-    filtered = filtered.filter(item => item.level === filters.level);
-  }
-
-  // Filter by search
-  if (filters.search) {
-    const searchLower = filters.search.toLowerCase();
-    filtered = filtered.filter(item => 
-      item.title.toLowerCase().includes(searchLower) ||
-      item.shortDescription.toLowerCase().includes(searchLower) ||
-      item.tags.some(tag => tag.toLowerCase().includes(searchLower))
-    );
-  }
-
-  // Sort
-  switch (filters.sort) {
-    case 'alphabetical': {
-      filtered.sort((a, b) => a.title.localeCompare(b.title));
-      break;
-    }
-    case 'popular': {
-      // Curated popularity: comparisons & narratives first, then core tech
-      const categoryPriority: Record<string, number> = {
-        // 1) High-level Ergo positioning & intro
-        'ergo-overview': 4,
-        // 2) Narratives vs VC / banking etc.
-        'vc-chains-narratives': 3,
-        // 3) Comparisons with other L1s, CBDCs, etc.
-        'comparisons-matrices': 2,
-        // 4) Deeper technical infographics
-        'consensus-mining': 1,
-        'eutxo-smart-contracts': 1,
-        'storage-rent-economics': 1,
-        'privacy-sigma': 1,
-        'nipopows-light-clients': 1,
-        'dev-tooling': 1,
-        'scalability-performance': 1,
-        'scalability-settlement': 1,
-      };
-
-      const levelPriority: Record<string, number> = {
-        beginner: 3,
-        intermediate: 2,
-        advanced: 1,
-      };
-
-      filtered.sort((a, b) => {
-        const catA = categoryPriority[a.category] ?? 0;
-        const catB = categoryPriority[b.category] ?? 0;
-        if (catA !== catB) return catB - catA; // higher priority first
-
-        const lvlA = levelPriority[a.level] ?? 0;
-        const lvlB = levelPriority[b.level] ?? 0;
-        if (lvlA !== lvlB) return lvlB - lvlA; // beginner before advanced
-
-        // Newer first inside same bucket
-        return new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime();
-      });
-      break;
-    }
-    case 'newest':
-    default: {
-      filtered.sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
-      break;
-    }
-  }
-
-  return filtered;
-}
-
-export function getInfographicBySlug(slug: string): InfographicMeta | undefined {
-  return infographics.find(item => item.slug === slug);
-}
-
-export function getRelatedInfographics(current: InfographicMeta, limit: number = 3): InfographicMeta[] {
-  return infographics
-    .filter(item => item.slug !== current.slug && item.category === current.category)
-    .slice(0, limit);
-}

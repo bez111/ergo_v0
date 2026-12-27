@@ -1,17 +1,10 @@
 {
   "wallet": {
     "title": "Portefeuilles",
-    "subtitle": "Sécurisez vos ERG",
     "description": "Portefeuilles sécurisés pour Ergo",
-    "download": "Télécharger",
-    "webWallet": "Portefeuille web",
-    "mobileWallet": "Portefeuille mobile",
-    "desktopWallet": "Portefeuille bureau",
-    "hardwareWallet": "Portefeuille matériel",
     "seo": {
-      "title": "Portefeuilles — Stockage sécurisé des ERG | Ergo Platform",
+      "title": "Portefeuilles — Stockage sécurisé des ERG",
       "description": "Trouvez les meilleurs portefeuilles Ergo pour stocker et transférer vos ERG en toute sécurité.",
-      "keywords": "portefeuille Ergo, stockage ERG, Nautilus, SAFEW, portefeuille mobile",
       "ogTitle": "Portefeuilles Ergo — Stockage sécurisé des ERG",
       "ogDescription": "Trouvez les meilleurs portefeuilles Ergo pour stocker et transférer vos ERG en toute sécurité.",
       "twitterTitle": "Portefeuilles Ergo — Stockage sécurisé des ERG",
@@ -19,49 +12,21 @@
     },
     "types": {
       "mobile": {
-        "title": "Portefeuilles mobiles",
         "description": "Portefeuilles pour iOS et Android"
       },
       "desktop": {
-        "title": "Portefeuilles bureau",
         "description": "Portefeuilles pour Windows, Mac et Linux"
       },
       "hardware": {
-        "title": "Portefeuilles matériels",
         "description": "Solutions de stockage à froid"
       },
       "web": {
-        "title": "Portefeuilles web",
         "description": "Portefeuilles basés sur le navigateur"
       }
     },
-    "features": {
-      "security": "Sécurité",
-      "usability": "Facilité d'utilisation",
-      "features": "Fonctionnalités",
-      "platforms": "Plateformes"
-    },
     "recommended": {
-      "title": "Portefeuilles recommandés",
       "description": "Nos meilleurs choix pour différents cas d'usage"
     },
-    "security_first": "Sécurité en priorité",
-    "desktop_mobile_mobile_browser_extension_browser": "Desktop\",\n  mobile: \"Mobile\",\n  \"browser-extension\": \"Browser",
-    "hardware_paper_paper_node_node": "Hardware\",\n  paper: \"paper\",\n  node: \"node",
-    "chrome_firefox_android_ios": "Chrome\", \"Firefox\", \"Android\", \"iOS",
-    "windows_macos_linux": "Windows\", \"macOS\", \"Linux",
-    "full_node_integration_enhanced_privacy": "Full Node Integration\", \"Enhanced Privacy\", \"Offline Vault\", \"Token Management",
-    "desktop_isofficial_true_isrecommended_true": "Desktop\",\n    isOfficial: true,\n    isRecommended: true,\n    websiteUrl: \"https://satergo.com/",
-    "ergomixer_privacy_quick_setup_no_download_required": "ErgoMixer Privacy\", \"Quick Setup\", \"No Download Required",
-    "browser_websiteurl_https_safew_org": "Browser\",\n    websiteUrl: \"https://safew.org/",
-    "multi_signature_mobile_first_user_friendly": "Multi-Signature\", \"Mobile-first\", \"User-friendly",
-    "cold_storage_physical_confirmation_recovery_phrase": "Cold Storage\", \"Physical Confirmation\", \"Recovery Phrase",
-    "hardware_websiteurl_https_www_ledger_com": "Hardware\",\n    websiteUrl: \"https://www.ledger.com/",
-    "cold_storage_no_internet_required_printable_keys": "Cold Storage\", \"No Internet Required\", \"Printable Keys",
-    "full_node_integration_cli_api_access_cold_storage": "Full Node Integration\", \"CLI/API Access\", \"Cold Storage",
-    "offline_key_generation_and_storage": "Génération et stockage de clés hors ligne pour une sécurité maximale.",
-    "offer_price": "Offer',\n            price:",
-    "aggregaterating_ratingvalue": "AggregateRating',\n            ratingValue:",
     "schema": {
       "name": "Portefeuilles Ergo",
       "description": "Collection de portefeuilles sécurisés pour la blockchain Ergo",
@@ -99,29 +64,13 @@
           "answer": "Nautilus est un choix populaire pour les NFT Ergo grâce aux intégrations avec les places de marché (ex. SkyHarbor). SAFEW supporte également les NFT avec un visualiseur de tokens avancé."
         }
       ]
-    },
-    "ui": {
-      "features": "Fonctionnalités",
-      "visitWebsite": "Visiter le site",
-      "download": "Télécharger",
-      "securityTitle": "Sécurité en priorité",
-      "securityNote": "Téléchargez toujours les portefeuilles depuis les sources officielles et vérifiez les checksums pour une sécurité maximale.",
-      "platforms": "Plateformes",
-      "users": "Utilisateurs",
-      "rating": "Note",
-      "recommended": "Recommandé",
-      "official": "Officiel",
-      "allWallets": "Tous les portefeuilles",
-      "filterBy": "Filtrer par :",
-      "searchWallets": "Rechercher des portefeuilles...",
-      "noWalletsFound": "Aucun portefeuille trouvé correspondant à vos critères."
     }
   },
   "walletClient": {
     "hero": {
       "title": "Ergo",
       "titleHighlight": "Portefeuilles",
-      "subtitle": "Sécurisez vos ERG avec des portefeuilles prêts à l'emploi",
+      "subtitle": "Sécurisez vos ERG avec des portefeuilles éprouvés et sans dépositaire",
       "description": "Des extensions de navigateur aux appareils matériels — choisissez le portefeuille parfait pour vos besoins en sécurité. Tous les portefeuilles sont non-custodial, vous donnant le contrôle total de vos fonds."
     },
     "quickStart": {
@@ -151,11 +100,10 @@
     },
     "allWallets": {
       "title": "Tous les portefeuilles",
-      "subtitle": "options sécurisées pour stocker vos ERG"
+      "subtitle": "{count, plural, one {# option sécurisée} other {# options sécurisées}} pour conserver vos ERG"
     },
     "labels": {
       "recommended": "Recommandé",
-      "loading": "Chargement des portefeuilles...",
       "download": "Télécharger",
       "visit": "Visiter",
       "securityLevels": {
@@ -168,11 +116,19 @@
         "cold": "Froid",
         "hybrid": "Hybride"
       },
-      "verified": "Vérifié le"
+      "verified": "Vérifié le",
+      "categories": {
+        "browser": "Navigateur",
+        "desktop": "Ordinateur",
+        "mobile": "Mobile",
+        "hardware": "Matériel",
+        "paper": "Papier"
+      },
+      "phishingWarning": "Vérifiez l’adresse du site avant d’installer ou de connecter quoi que ce soit : les fausses pages de portefeuilles sont fréquentes."
     },
     "whatsNext": {
       "title": "Et",
-      "titleHighlight": "ensuite ?",
+      "titleHighlight": "ensuite",
       "subtitle": "Maintenant que vous avez un portefeuille, obtenez des ERG et explorez l'écosystème",
       "getErg": {
         "title": "Obtenir des ERG",
@@ -192,128 +148,32 @@
     "wallets": {
       "nautilus": {
         "name": "Nautilus Wallet",
-        "description": "Portefeuille extension de navigateur riche en fonctionnalités avec connectivité dApp et fonctionnalités DeFi avancées",
-        "features": [
-          "Intégration dApp",
-          "Support portefeuille matériel",
-          "Multi-signature",
-          "Gestion de tokens",
-          "Prêt pour la DeFi"
-        ]
+        "description": "Portefeuille extension de navigateur riche en fonctionnalités avec connectivité dApp et fonctionnalités DeFi avancées"
       },
       "satergo": {
         "name": "Satergo Wallet",
-        "description": "Portefeuille bureau avec intégration de nœud complet et fonctionnalités de confidentialité avancées",
-        "features": [
-          "Nœud complet",
-          "Intégration ErgoMixer",
-          "Confidentialité avancée",
-          "Multi-comptes",
-          "Stockage à froid"
-        ]
+        "description": "Portefeuille bureau avec intégration de nœud complet et fonctionnalités de confidentialité avancées"
       },
       "ergo-wallet-android": {
         "name": "Ergo Wallet (Android)",
-        "description": "Portefeuille mobile officiel pour Android avec scan QR et interface simple",
-        "features": [
-          "Scan QR",
-          "Interface simple",
-          "Sauvegarde & Restauration",
-          "Multilingue",
-          "Signature hors ligne"
-        ]
+        "description": "Portefeuille mobile officiel pour Android avec scan QR et interface simple"
       },
       "ergo-wallet-ios": {
         "name": "Ergo Wallet (iOS)",
-        "description": "Portefeuille mobile officiel pour iOS avec design intuitif et stockage sécurisé",
-        "features": [
-          "Touch ID",
-          "Face ID",
-          "Sauvegarde iCloud",
-          "Interface simple",
-          "Secure Enclave"
-        ]
+        "description": "Portefeuille mobile officiel pour iOS avec design intuitif et stockage sécurisé"
       },
       "safew": {
         "name": "SAFEW",
-        "description": "Simple And Fast Ergo Wallet — portefeuille bureau léger avec fonctionnalités essentielles",
-        "features": [
-          "Léger",
-          "Synchronisation rapide",
-          "Comptes multiples",
-          "Support tokens",
-          "Interface simple"
-        ]
+        "description": "Simple And Fast Ergo Wallet — portefeuille bureau léger avec fonctionnalités essentielles"
       },
       "ledger": {
         "name": "Ledger Hardware Wallet",
-        "description": "Solution de stockage à froid avec support Ergo pour une sécurité maximale",
-        "features": [
-          "Stockage à froid",
-          "Sécurité matérielle",
-          "Protection PIN",
-          "Phrase de récupération",
-          "Signature hors ligne"
-        ]
+        "description": "Solution de stockage à froid avec support Ergo pour une sécurité maximale"
       },
       "ergo-paper-wallet": {
         "name": "Ergo Paper Wallet",
-        "description": "Générez des portefeuilles papier sécurisés pour le stockage à froid d'ERG",
-        "features": [
-          "Génération hors ligne",
-          "Stockage à froid",
-          "Sans inscription",
-          "Open Source",
-          "Sécurité maximale"
-        ]
+        "description": "Générez des portefeuilles papier sécurisés pour le stockage à froid d'ERG"
       }
-    },
-    "categories": {
-      "Desktop": "Bureau",
-      "Mobile": "Mobile",
-      "Browser": "Navigateur",
-      "Hardware": "Matériel",
-      "Paper": "Papier"
-    },
-    "securityLevels": {
-      "High": "Élevée",
-      "Very High": "Très élevée",
-      "Maximum": "Maximale"
-    },
-    "walletTypes": {
-      "Hot": "Chaud",
-      "Cold": "Froid",
-      "Hybrid": "Hybride"
-    }
-  },
-  "walletsData": {
-    "nautilus": {
-      "description": "Portefeuille extension de navigateur riche en fonctionnalités avec connectivité dApp et fonctionnalités DeFi avancées",
-      "name": "Nautilus Wallet"
-    },
-    "satergo": {
-      "description": "Portefeuille bureau avec intégration de nœud complet et fonctionnalités de confidentialité avancées",
-      "name": "Satergo Wallet"
-    },
-    "ergo-wallet-android": {
-      "description": "Portefeuille mobile officiel pour Android avec scan QR et interface simple",
-      "name": "Ergo Wallet (Android)"
-    },
-    "ergo-wallet-ios": {
-      "description": "Portefeuille mobile officiel pour iOS avec design intuitif et stockage sécurisé",
-      "name": "Ergo Wallet (iOS)"
-    },
-    "safew": {
-      "description": "Simple And Fast Ergo Wallet — portefeuille bureau léger avec fonctionnalités essentielles",
-      "name": "SAFEW"
-    },
-    "ledger": {
-      "description": "Solution de stockage à froid avec support Ergo pour une sécurité maximale",
-      "name": "Ledger Hardware Wallet"
-    },
-    "ergo-paper-wallet": {
-      "description": "Générez des portefeuilles papier sécurisés pour le stockage à froid d'ERG",
-      "name": "Ergo Paper Wallet"
     }
   }
 }

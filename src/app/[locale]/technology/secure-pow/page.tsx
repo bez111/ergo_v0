@@ -1,36 +1,20 @@
-"use client"
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+ 
 
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Card,CardContent,CardDescription,CardHeader,CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { FadeIn } from "@/components/animations/fade-in"
-import { Shield, Cpu, Zap, Users, CheckCircle, TrendingUp, ChevronDown, Pickaxe, BookOpen } from "lucide-react"
+import { Shield,Cpu,Zap,Users,CheckCircle } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { useState } from "react"
-import { SchemaOrg } from "@/components/seo/schema-org"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
-import { RelatedTechnologies, WhatsNextCTA, RelatedBlogPostsForTechnology } from "@/components/technology"
+import { FaqList } from "@/components/faq-list"
+import { METRICS_VERIFIED_AT,networkMetrics } from "@/lib/network-metrics"
 
 export default function SecurePowPage() {
   const t = useTranslations("technology.securePow")
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
+  const tSnapshot = useTranslations("developersPage.networkHealth")
+  const tMiners = useTranslations("minersPage.metrics")
   const exampleCmd = t("exampleCommand")
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.08, when: "beforeChildren" } },
-  }
-  const itemVariants = {
-    hidden: { opacity: 0, y: 8 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.25 } },
-  }
 
   const features = [
     {
@@ -54,10 +38,10 @@ export default function SecurePowPage() {
   ]
 
   const networkStats = [
-    { label: t("networkStats.hashrate.label"), value: t("networkStats.hashrate.value"), change: t("networkStats.hashrate.change") },
-    { label: t("networkStats.miners.label"), value: t("networkStats.miners.value"), change: t("networkStats.miners.change") },
-    { label: t("networkStats.blockTime.label"), value: t("networkStats.blockTime.value"), change: t("networkStats.blockTime.change") },
-    { label: t("networkStats.difficulty.label"), value: t("networkStats.difficulty.value"), change: t("networkStats.difficulty.change") },
+    { label: t("networkStats.hashrate.label"), value: `${networkMetrics.hashrate.value} ${networkMetrics.hashrate.unit}` },
+    { label: t("networkStats.blockTime.label"), value: t("networkStats.blockTime.value") },
+    { label: t("networkStats.difficulty.label"), value: `${networkMetrics.difficulty.value} ${networkMetrics.difficulty.unit}` },
+    { label: tMiners("blockReward.label"), value: `${networkMetrics.blockReward.value} ${networkMetrics.blockReward.unit}` },
   ]
 
   const benefits = [
@@ -124,99 +108,7 @@ export default function SecurePowPage() {
 
   return (
     <>
-      <SchemaOrg
-        type="FAQPage"
-        data={{
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: { "@type": "Answer", text: f.answer },
-          })),
-        }}
-      />
-      <SchemaOrg
-        type="BreadcrumbList"
-        data={{
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Technology", item: "https://www.ergoblockchain.org/technology" },
-            { "@type": "ListItem", position: 2, name: "Secure PoW", item: "https://www.ergoblockchain.org/technology/secure-pow" },
-          ],
-        }}
-      />
-      <SchemaOrg
-        type="TechArticle"
-        data={{
-          "@type": "TechArticle",
-          headline: t("seo.title"),
-          description: t("seo.description"),
-          image: "https://www.ergoblockchain.org/og/autolykos-proof-of-work.jpg",
-          datePublished: "2025-08-10",
-          dateModified: "2025-08-10",
-          author: { "@type": "Organization", name: "ergoblockchain.org", url: "https://www.ergoblockchain.org" },
-          publisher: {
-            "@type": "Organization",
-            name: "ergoblockchain.org",
-            url: "https://www.ergoblockchain.org",
-            logo: { "@type": "ImageObject", url: "https://www.ergoblockchain.org/favicon.ico" },
-          },
-          mainEntityOfPage: "https://www.ergoblockchain.org/technology/secure-pow",
-        }}
-      />
-      <SchemaOrg
-        type="HowTo"
-        data={{
-          "@type": "HowTo",
-          name: t("howTo.title"),
-          description: t("howTo.description"),
-          totalTime: "PT30M",
-          estimatedCost: { "@type": "MonetaryAmount", currency: "USD", value: "0" },
-          image: "https://www.ergoblockchain.org/og/autolykos-proof-of-work.jpg",
-          tool: [
-            { "@type": "HowToTool", name: t("howTo.tools.gpu") },
-            { "@type": "HowToTool", name: t("howTo.tools.minerSoftware") },
-          ],
-          supply: [
-            { "@type": "HowToSupply", name: t("howTo.supplies.walletAddress") },
-            { "@type": "HowToSupply", name: t("howTo.supplies.poolUrl") },
-          ],
-          step: [
-            {
-              "@type": "HowToStep",
-              position: 1,
-              name: t("howTo.steps.installWallet.title"),
-              text: t("howTo.steps.installWallet.description"),
-            },
-            {
-              "@type": "HowToStep",
-              position: 2,
-              name: t("howTo.steps.pickMiner.title"),
-              text: t("howTo.steps.pickMiner.description"),
-            },
-            {
-              "@type": "HowToStep",
-              position: 3,
-              name: t("howTo.steps.choosePool.title"),
-              text: t("howTo.steps.choosePool.description"),
-            },
-            {
-              "@type": "HowToStep",
-              position: 4,
-              name: t("howTo.steps.launchMiner.title"),
-              text: t("howTo.steps.launchMiner.description"),
-            },
-            {
-              "@type": "HowToStep",
-              position: 5,
-              name: t("howTo.steps.testStability.title"),
-              text: t("howTo.steps.testStability.description"),
-            },
-          ],
-        }}
-      />
-      
-      <BackgroundWrapper>
+<BackgroundWrapper>
         <div className="min-h-screen text-white">
         {/* Breadcrumbs */}
         <div className="sr-only">
@@ -231,13 +123,13 @@ export default function SecurePowPage() {
 
         <div className="container mx-auto px-4 py-16 relative z-10">
           {/* Network Statistics */}
-          <FadeIn delay={0.2}>
+          <div>
             <div className="max-w-7xl mx-auto mb-16">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div>
                   <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white">{t("title")}</h1>
                   <p className="text-lg text-neutral-400 mb-8 max-w-2xl leading-relaxed">
-                    Ergo uses Autolykos v2 — a memory-hard, GPU-friendly Proof-of-Work that keeps mining decentralized and accessible.
+                    {t("description.main")}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4">
                     <Button asChild className="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-6 py-3 rounded-xl">
@@ -256,25 +148,22 @@ export default function SecurePowPage() {
                   <div className="relative z-10">
                     <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                       <CardContent className="p-0">
-                        <h3 className="text-2xl font-bold mb-6 text-center text-white">
-                          {t("networkStats.title")}
-                        </h3>
+                        <h2 className="text-2xl font-bold mb-6 text-center text-white">
+                          {tSnapshot("snapshotTitle")}
+                        </h2>
                         <div className="grid grid-cols-2 gap-4">
-                          {networkStats.map((stat, index) => (
+                          {networkStats.map((stat) => (
                             <div
                               key={stat.label}
                               className="text-center p-4 bg-neutral-900/60 rounded-lg"
                             >
                               <div className="text-xl font-bold text-orange-400 mb-1">{stat.value}</div>
-                              <div className="text-xs text-neutral-400 mb-2">{stat.label}</div>
-                              <Badge variant={stat.change.includes("+") ? "default" : "secondary"} className="text-xs">
-                                {stat.change}
-                              </Badge>
+                              <div className="text-xs text-neutral-400">{stat.label}</div>
                             </div>
                           ))}
                         </div>
-                        <p className="text-xs text-neutral-500 mt-4 text-center">
-                          {t("networkStats.note")}
+                        <p className="text-xs text-neutral-400 mt-4 text-center">
+                          {tSnapshot("recorded")} <time dateTime={METRICS_VERIFIED_AT}>{METRICS_VERIFIED_AT}</time>
                         </p>
                       </CardContent>
                     </div>
@@ -282,16 +171,16 @@ export default function SecurePowPage() {
                 </div>
               </div>
             </div>
-          </FadeIn>
+          </div>
 
           {/* Key Features */}
-          <FadeIn delay={0.4}>
+          <div>
             <div className="max-w-6xl mx-auto mb-16">
               <h2 className="text-4xl font-bold text-center mb-10 md:mb-12 text-white">
                 {t("whyPoW.title")}
               </h2>
               <div className="grid md:grid-cols-3 gap-8">
-                {features.map((feature, index) => (
+                {features.map((feature) => (
                   <div
                     key={feature.title}
                     className="group"
@@ -313,16 +202,16 @@ export default function SecurePowPage() {
                 ))}
               </div>
             </div>
-          </FadeIn>
+          </div>
 
           {/* What is Autolykos v2 */}
-          <FadeIn delay={0.6}>
+          <div>
             <div id="what-is-autolykos" className="space-y-8 mb-16">
               <Card className="bg-black border border-white/10 backdrop-blur-sm rounded-3xl overflow-hidden relative group hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <CardHeader className="relative z-10 pb-3">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                       <Cpu className="w-6 h-6 text-orange-400" />
                     </div>
                     <CardTitle className="text-2xl font-bold text-white">
@@ -341,7 +230,7 @@ export default function SecurePowPage() {
                     <div className="space-y-3">
                       {algorithmFeatures.map((feature, index) => (
                         <div key={index} className="flex items-center gap-3 p-3 bg-black/60 rounded-lg border border-white/20">
-                          <div className="w-8 h-8 bg-orange-500/20 rounded-full flex items-center justify-center">
+                          <div className="w-8 h-8 shrink-0 bg-orange-500/20 rounded-full flex items-center justify-center">
                             <Cpu className="w-4 h-4 text-orange-400" />
                           </div>
                           <span className="text-sm font-medium text-white">{feature}</span>
@@ -351,7 +240,7 @@ export default function SecurePowPage() {
                     <div className="space-y-3">
                       {algorithmBenefits.map((benefit, index) => (
                         <div key={index} className="flex items-center gap-3 p-3 bg-black/60 rounded-lg border border-white/20">
-                          <div className="w-8 h-8 bg-orange-500/20 rounded-full flex items-center justify-center">
+                          <div className="w-8 h-8 shrink-0 bg-orange-500/20 rounded-full flex items-center justify-center">
                             {index === 0 ? <Cpu className="w-4 h-4 text-orange-400" /> : 
                              index === 1 ? <Shield className="w-4 h-4 text-orange-400" /> : 
                              <Users className="w-4 h-4 text-orange-400" />}
@@ -368,7 +257,7 @@ export default function SecurePowPage() {
                 <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <CardHeader className="relative z-10 pb-3">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                       <Shield className="w-6 h-6 text-green-400" />
                     </div>
                     <CardTitle className="text-2xl font-bold text-white">
@@ -378,7 +267,7 @@ export default function SecurePowPage() {
                 </CardHeader>
                 <CardContent className="relative z-10">
                   <div className="grid md:grid-cols-2 gap-4 mb-6">
-                    {benefits.map((benefit, index) => (
+                    {benefits.map((benefit) => (
                       <div
                         key={benefit}
                         className="flex items-start gap-3 p-4 bg-black/60 rounded-lg border border-white/20 hover:bg-black/70 hover:border-orange-400/40 transition-colors"
@@ -392,7 +281,7 @@ export default function SecurePowPage() {
                   </div>
                   <div className="bg-black/60 rounded-lg p-6 border border-white/20">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-8 h-8 bg-red-500/20 rounded-lg flex items-center justify-center">
+                      <div className="w-8 h-8 shrink-0 bg-red-500/20 rounded-lg flex items-center justify-center">
                         <Shield className="w-5 h-5 text-red-400" />
                       </div>
                       <h4 className="text-lg font-semibold text-white">{t("threatModel.title")}</h4>
@@ -409,49 +298,10 @@ export default function SecurePowPage() {
                 </CardContent>
               </Card>
             </div>
-          </FadeIn>
-
-          {/* Mining Progress */}
-          <FadeIn delay={0.8}>
-            <Card className="mb-16 bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-              <CardHeader>
-                <CardTitle className="text-xl text-white flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-orange-400" aria-hidden="true" />
-                  {t("miningDecentralization.title")}
-                </CardTitle>
-                <CardDescription>{t("miningDecentralization.description")}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="space-y-4">
-                  <div className="flex justify-between text-sm">
-                    <span>{t("miningDecentralization.topPools")}</span>
-                    <span>45%</span>
-                  </div>
-                  <Progress value={45} className="h-2" />
-                </div>
-                <div className="space-y-4">
-                  <div className="flex justify-between text-sm">
-                    <span>{t("miningDecentralization.soloMiners")}</span>
-                    <span>25%</span>
-                  </div>
-                  <Progress value={25} className="h-2" />
-                </div>
-                <div className="space-y-4">
-                  <div className="flex justify-between text-sm">
-                    <span>{t("miningDecentralization.smallPools")}</span>
-                    <span>30%</span>
-                  </div>
-                  <Progress value={30} className="h-2" />
-                </div>
-                <p className="text-sm text-neutral-400 mt-4">
-                  {t("miningDecentralization.healthyNote")}
-                </p>
-              </CardContent>
-            </Card>
-          </FadeIn>
+          </div>
 
           {/* Quick Start */}
-          <FadeIn delay={0.85}>
+          <div>
             <div id="quick-start" className="max-w-5xl mx-auto mb-16">
               <Card className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                 <CardHeader>
@@ -459,48 +309,28 @@ export default function SecurePowPage() {
                   <CardDescription>{t("quickStart.description")}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <motion.ol
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, margin: "-20%" }}
-                    className="list-decimal list-inside space-y-2 text-sm text-neutral-300 motion-reduce:transform-none motion-reduce:transition-none"
-                  >
+                  <ol data-reveal className="list-decimal list-inside space-y-2 text-sm text-neutral-300 motion-reduce:transform-none motion-reduce:transition-none">
                     {quickStartSteps.map((step, index) => (
-                      <motion.li
-                        key={index}
-                        variants={itemVariants}
-                        className="rounded px-1 -mx-1 hover:bg-neutral-800/30 transition-colors"
-                      >
+                      <li key={index} className="rounded px-1 -mx-1 hover:bg-neutral-800/30 transition-colors">
                         {step}
-                      </motion.li>
+                      </li>
                     ))}
-                  </motion.ol>
+                  </ol>
                   <div className="mt-4 text-sm text-neutral-300">
                     <p className="font-semibold mb-2">{t("quickStart.pitfallsTitle")}</p>
-                    <motion.ul
-                      variants={containerVariants}
-                      initial="hidden"
-                      whileInView="show"
-                      viewport={{ once: true, margin: "-20%" }}
-                      className="list-disc list-inside space-y-1 motion-reduce:transform-none motion-reduce:transition-none"
-                    >
+                    <ul data-reveal className="list-disc list-inside space-y-1 motion-reduce:transform-none motion-reduce:transition-none">
                       {commonPitfalls.map((pitfall, index) => (
-                        <motion.li
-                          key={index}
-                          variants={itemVariants}
-                          className="rounded px-1 -mx-1 hover:bg-neutral-800/30 transition-colors"
-                        >
+                        <li key={index} className="rounded px-1 -mx-1 hover:bg-neutral-800/30 transition-colors">
                           {pitfall}
-                        </motion.li>
+                        </li>
                       ))}
-                    </motion.ul>
+                    </ul>
                   </div>
                   <div className="mt-4">
                     <div className="mb-2">
                       <span className="text-xs text-neutral-400">{t("quickStart.sampleCommand")}</span>
                     </div>
-                    <pre className="bg-neutral-950/80 p-3 rounded-lg text-sm font-mono text-neutral-200 overflow-x-auto"><code>{exampleCmd}</code></pre>
+                    <pre tabIndex={0} className="bg-neutral-950/80 p-3 rounded-lg text-sm font-mono text-neutral-200 overflow-x-auto"><code>{exampleCmd}</code></pre>
                   </div>
                   <div className="mt-4">
                     <Button asChild variant="outline" className="border-neutral-700 text-neutral-300 hover:bg-neutral-900/60 rounded-xl">
@@ -510,59 +340,21 @@ export default function SecurePowPage() {
                 </CardContent>
               </Card>
             </div>
-          </FadeIn>
+          </div>
 
           {/* FAQ Section */}
-          <FadeIn delay={0.9}>
+          <div>
             <div id="faq" className="max-w-4xl mx-auto mb-16">
               <h2 className="text-4xl font-bold text-center mb-10 md:mb-12 text-white">
                 {t("faq.title")}
               </h2>
 
               <div className="space-y-4">
-                {faqs.map((faq, index) => (
-                  <Card
-                    key={index}
-                    className="bg-black/80 border border-white/10 rounded-3xl backdrop-blur-sm hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300"
-                  >
-                    <Collapsible
-                      open={openFAQ === index}
-                      onOpenChange={(open) => setOpenFAQ(open ? index : null)}
-                    >
-                      <CollapsibleTrigger asChild>
-                        <button className="w-full">
-                        <CardContent className="p-6 flex items-center justify-between hover:bg-neutral-800/30 transition-colors">
-                          <h3 className="text-lg font-semibold text-left text-white">{faq.question}</h3>
-                          <ChevronDown
-                            className={`w-5 h-5 text-neutral-400 transition-transform ${openFAQ === index ? "rotate-180" : ""}`}
-                            aria-hidden="true"
-                          />
-                        </CardContent>
-                        </button>
-                      </CollapsibleTrigger>
-                      <CollapsibleContent>
-                        <CardContent className="px-6 pb-6 pt-0">
-                          <p className="text-neutral-300 leading-relaxed">{faq.answer}</p>
-                        </CardContent>
-                      </CollapsibleContent>
-                    </Collapsible>
-                  </Card>
-                ))}
+                <FaqList items={faqs} />
               </div>
             </div>
-          </FadeIn>
+          </div>
 
-          {/* Related Technologies - Data-driven */}
-          <RelatedTechnologies 
-            currentSlug="secure-pow"
-            title="Related Technologies"
-          />
-
-          {/* Related Blog Articles - lightweight */}
-          <RelatedBlogPostsForTechnology currentSlug="secure-pow" />
-
-          {/* What's Next - CTA Section */}
-          <WhatsNextCTA currentSlug="secure-pow" />
         </div>
         </div>
       </BackgroundWrapper>

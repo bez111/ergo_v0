@@ -245,7 +245,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     
     shortDefinition: "Ergo's memory-hard, ASIC-resistant Proof-of-Work mining algorithm designed to keep mining accessible to consumer GPUs.",
     
-    definition: "Autolykos is Ergo's Proof-of-Work consensus algorithm, currently in version 2. It's memory-hard (requiring ~2.5GB RAM), making ASIC development economically unfeasible while remaining efficient on consumer GPUs. This design promotes mining decentralization by preventing hardware monopolies.",
+    definition: "Autolykos is Ergo's Proof-of-Work consensus algorithm, currently in version 2. It's memory-hard (its table grows with block height and takes about 7.5GB in late 2026), making ASIC development economically unfeasible while remaining efficient on consumer GPUs. This design promotes mining decentralization by preventing hardware monopolies.",
     
     keywords: [
       "autolykos",
@@ -257,7 +257,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     ],
     
     keyPoints: [
-      "Memory-hard: requires ~2.5GB GPU RAM",
+      "Memory-hard: requires ~7.5GB GPU RAM",
       "ASIC-resistant by economic design, not algorithm obscurity",
       "GPU-friendly: efficient on consumer graphics cards",
       "Autolykos v2: removed pool resistance, enabling traditional pools",
@@ -265,7 +265,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Difficulty adjustment every epoch",
     ],
     
-    technicalDetails: "Autolykos v2 uses a memory-hard function based on Blake2b256 hashing with a large lookup table (~2.5GB). Miners must find a nonce where hash(block_header || nonce || solution) meets difficulty. The solution requires accessing random table elements, making memory bandwidth the bottleneck rather than raw compute.",
+    technicalDetails: "Autolykos v2 uses a memory-hard function based on Blake2b256 hashing with a large lookup table (~7.5GB). Miners must find a nonce where hash(block_header || nonce || solution) meets difficulty. The solution requires accessing random table elements, making memory bandwidth the bottleneck rather than raw compute.",
     
     useCases: [
       "Solo mining with consumer GPUs",
@@ -279,15 +279,15 @@ export const glossaryTerms: GlossaryTerm[] = [
     faq: [
       {
         question: "What is Autolykos?",
-        answer: "Autolykos is Ergo's Proof-of-Work mining algorithm. It's memory-hard (needs ~2.5GB GPU RAM), making ASIC development uneconomical while remaining efficient on consumer GPUs. This keeps mining decentralized and accessible.",
+        answer: "Autolykos is Ergo's Proof-of-Work mining algorithm. It's memory-hard (needs ~7.5GB GPU RAM), making ASIC development uneconomical while remaining efficient on consumer GPUs. This keeps mining decentralized and accessible.",
       },
       {
         question: "Can I mine Ergo with my GPU?",
-        answer: "Yes! Autolykos is designed for GPU mining. Any graphics card with 3GB+ VRAM can mine ERG. Popular choices include NVIDIA RTX series and AMD RX cards. You can solo mine or join a pool.",
+        answer: "Yes! Autolykos is designed for GPU mining. Any graphics card with 8GB+ VRAM can mine ERG. Popular choices include NVIDIA RTX series and AMD RX cards. You can solo mine or join a pool.",
       },
       {
         question: "Is Autolykos truly ASIC-resistant?",
-        answer: "Autolykos is ASIC-resistant by economic design. The memory requirements (~2.5GB) make specialized hardware development expensive with minimal advantage over GPUs. Unlike algorithm-obscurity approaches, this resistance is sustainable.",
+        answer: "Autolykos is ASIC-resistant by economic design. The memory requirements (~7.5GB) make specialized hardware development expensive with minimal advantage over GPUs. Unlike algorithm-obscurity approaches, this resistance is sustainable.",
       },
     ],
     
@@ -327,7 +327,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Keeps full node requirements manageable",
     ],
     
-    technicalDetails: "After 1,051,200 blocks (~4 years), a box's storage rent equals 0.14 ERG per 1KB of box size. Miners can include a 'storage rent collection' transaction that either: (1) reduces the box value by the rent amount, or (2) if value < rent, claims the entire box. Users can reset the timer by moving their funds.",
+    technicalDetails: "After 1,051,200 blocks (~4 years), a box owes storage rent of 0.00125 ERG per byte: about 0.14 ERG for a simple box, 1.25 ERG per 1,000 bytes. Miners can include a 'storage rent collection' transaction that either: (1) reduces the box value by the rent amount, or (2) if value < rent, claims the entire box. Users can reset the timer by moving their funds.",
     
     useCases: [
       "Automatic dust cleanup (tiny UTXOs)",
@@ -345,7 +345,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       },
       {
         question: "Will I lose my ERG to Storage Rent?",
-        answer: "Only if you don't touch your funds for ~4 years AND don't have enough to cover the tiny rent (~0.14 ERG per KB). Simply moving your funds resets the timer. Active users are unaffected.",
+        answer: "Only if you don't touch your funds for ~4 years AND don't have enough to cover the tiny rent (~0.14 ERG for a simple box). Simply moving your funds resets the timer. Active users are unaffected.",
       },
       {
         question: "Why does Ergo need Storage Rent?",
@@ -494,9 +494,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     slug: "fair-launch",
     term: "Fair Launch",
     
-    shortDefinition: "A cryptocurrency launch with no pre-mine, no ICO, and no insider allocation - all coins are earned through mining from day one.",
+    shortDefinition: "A cryptocurrency launch with no pre-mine, no ICO and no allocation sold to investors: mining is open to everyone from the first block.",
     
-    definition: "Fair Launch refers to a cryptocurrency's distribution model where there's no pre-mine (coins created before public launch), no ICO/private sale (coins sold to investors), and no team allocation. All coins are distributed through the same mechanism available to everyone - typically mining. Ergo and Bitcoin are examples of fair-launched cryptocurrencies.",
+    definition: "Fair Launch refers to a cryptocurrency's distribution model where there's no pre-mine (coins created before public launch), no ICO/private sale (coins sold to investors), and no team allocation. New coins are issued block by block through a mechanism open to everyone - typically mining. Bitcoin and Ergo launched this way; on Ergo, 4.43% of the supply was also paid to a treasury during the first 2.5 years.",
     
     keywords: [
       "fair launch",
@@ -511,12 +511,12 @@ export const glossaryTerms: GlossaryTerm[] = [
       "No pre-mine: zero coins created before launch",
       "No ICO: no private/public token sales",
       "No team/VC allocation: founders mine like everyone else",
-      "All ERG earned through Proof-of-Work mining",
+      "95.57% of the supply goes to miners, 4.43% went to a treasury",
       "Aligns with Bitcoin's distribution model",
       "Maximizes decentralization from day one",
     ],
     
-    technicalDetails: "Ergo launched on July 1, 2019 with block #1. The treasury receives 7.5% of block rewards (decreasing over time) for ecosystem development, but this is transparent, on-chain, and community-governed - not a pre-mine or founder allocation.",
+    technicalDetails: "Ergo launched on July 1, 2019 with block #1. The genesis state held 1 ERG as proof of no premine, a contract with the miners' rewards and a treasury contract with 4,330,791.5 ERG (4.43% of the supply). The treasury contract released its coins gradually over the first 2.5 years, never more than 10% of the circulating supply.",
     
     useCases: [
       "Ensuring no insider advantage",
@@ -530,11 +530,11 @@ export const glossaryTerms: GlossaryTerm[] = [
     faq: [
       {
         question: "What is a fair launch?",
-        answer: "A fair launch means no pre-mine, no ICO, and no insider allocation. All coins are distributed through the same mechanism (mining) available to everyone from day one. Ergo and Bitcoin are fair-launched.",
+        answer: "A fair launch means no pre-mine, no ICO, and no insider allocation. Mining is open to everyone from the first block. Bitcoin and Ergo launched this way.",
       },
       {
         question: "Did Ergo have an ICO or pre-mine?",
-        answer: "No. Ergo had zero coins at launch. All ERG has been mined through Proof-of-Work since block #1 on July 1, 2019. The treasury (7.5% of rewards) is transparent and on-chain, not a pre-mine.",
+        answer: "No. Mining was open to everyone from block #1 on July 1, 2019, and the genesis block contains a proof that no coins were mined before. A treasury contract held 4.43% of the supply and released it over the first 2.5 years.",
       },
       {
         question: "Why does fair launch matter?",
@@ -951,7 +951,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Decentralized fee abstraction",
     ],
     
-    technicalDetails: "Babel Fees work through a two-step process: users create a transaction paying in tokens, fee providers see these requests and submit the actual transaction (paying ERG fees) while receiving the offered tokens. This creates a decentralized marketplace for fee payment.",
+    technicalDetails: "EIP-31 describes the standard. A liquidity provider locks ERG in a Babel box and sets a price for one token. A wallet adds this box to the transaction, puts tokens into it, and takes out the ERG for the fee. The contract checks the price, and the miner is paid in ERG as usual.",
     
     useCases: [
       "New users without ERG can transact",
@@ -979,7 +979,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     
     category: "economics",
     difficulty: "intermediate",
-    docsUrl: "/use/babel-fees",
+    docsUrl: "/technology/babel-fees",
     publishDate: "2025-01-01",
     updatedDate: "2025-11-26",
   },
@@ -1243,7 +1243,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     
     shortDefinition: "Venture Capital-funded blockchains with insider token allocations, contrasted with Ergo's fair launch model.",
     
-    definition: "VC chains are blockchain projects funded by venture capital with significant token allocations to insiders (founders, investors, advisors). Typically 40-60% of tokens go to insiders before public launch. Ergo represents the opposite: a fair launch with no ICO, no premine, and all ERG distributed through mining.",
+    definition: "VC chains are blockchain projects funded by venture capital with significant token allocations to insiders (founders, investors, advisors). Typically 40-60% of tokens go to insiders before public launch. Ergo represents the opposite: a fair launch with no ICO and no premine: 95.57% of the supply goes to miners, and 4.43% went to a treasury over the first 2.5 years.",
     
     keywords: [
       "vc chain",
@@ -1258,12 +1258,12 @@ export const glossaryTerms: GlossaryTerm[] = [
       "40-60% tokens to insiders typical",
       "Private sales before public launch",
       "VC influence on project direction",
-      "Ergo: 0% insider allocation",
+      "Ergo: no allocation sold to investors",
       "Fair launch = no premine, no ICO",
-      "All ERG earned through mining",
+      "95.57% of ERG goes to miners",
     ],
     
-    technicalDetails: "VC chains typically have vesting schedules that release insider tokens over time, but the initial distribution is fundamentally unequal. Ergo's emission schedule started at 0 with all ERG mined through Autolykos PoW. The treasury (7.5% of rewards) is transparent and community-governed.",
+    technicalDetails: "VC chains typically have vesting schedules that release insider tokens over time, but the initial distribution is fundamentally unequal. ERG is issued block by block: 95.57% goes to miners through Autolykos PoW, and 4.43% went to a treasury contract that paid out over the first 2.5 years.",
     
     useCases: [
       "Understanding token distribution models",
@@ -1285,7 +1285,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       },
       {
         question: "How is Ergo different?",
-        answer: "Ergo had a fair launch: no ICO, no premine, no insider allocation. All ERG is mined through PoW. The transparent treasury (7.5% of rewards) is community-governed.",
+        answer: "Ergo had no ICO, no premine and no allocation sold to investors. 95.57% of the supply goes to miners; a treasury received 4.43% over the first 2.5 years.",
       },
     ],
     
@@ -1325,7 +1325,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Proven security model (Bitcoin)",
     ],
     
-    technicalDetails: "In PoW, miners hash block headers until finding a value below the difficulty target. This requires significant computation but verification is instant. Ergo's Autolykos adds memory-hardness (~2.5GB), making ASICs uneconomical while remaining efficient on consumer GPUs.",
+    technicalDetails: "In PoW, miners hash block headers until finding a value below the difficulty target. This requires significant computation but verification is instant. Ergo's Autolykos adds memory-hardness (~7.5GB), making ASICs uneconomical while remaining efficient on consumer GPUs.",
     
     useCases: [
       "Securing the Ergo blockchain",
@@ -1700,7 +1700,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "No sudden halving shocks",
     ],
     
-    technicalDetails: "Ergo's emission started at 75 ERG/block, decreasing by 3 ERG every 3 months after the first 2 years. Treasury receives 7.5% of block rewards (decreasing over time). After primary emission ends (~8 years), storage rent provides ongoing miner revenue from dormant UTXOs.",
+    technicalDetails: "Emission started at 75 ERG per block and falls by 3 ERG every 3 months after the first 2 years. It was first planned to end around 2027. EIP-27, a soft fork of 2022, sets part of each reward aside in a contract and pays it out later, so rewards last until about 2045. After that, transaction fees and storage rent pay the miners.",
     
     useCases: [
       "Understanding ERG supply dynamics",
@@ -1714,7 +1714,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     faq: [
       {
         question: "What is Ergo's emission schedule?",
-        answer: "Ergo started at 75 ERG per block, decreasing gradually over ~8 years. Maximum supply is ~97.74 million ERG. Storage rent provides ongoing miner rewards after primary emission.",
+        answer: "Ergo started at 75 ERG per block, and the reward falls in small steps. Since EIP-27 in 2022, rewards last until about 2045. The maximum supply is about 97.74 million ERG. After emission, miners earn transaction fees and storage rent.",
       },
       {
         question: "How is this different from Bitcoin?",
@@ -2221,7 +2221,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     slug: "rosen-bridge",
     term: "Rosen Bridge",
     shortDefinition: "Ergo's decentralized bridge for transferring assets between Ergo and other blockchains.",
-    definition: "Rosen Bridge enables trustless cross-chain transfers using a network of watchers and guards. Unlike centralized bridges, Rosen uses multi-signature security and economic incentives to ensure honest operation. It currently supports transfers between Ergo, Cardano, Bitcoin, and Ethereum.",
+    definition: "Rosen Bridge moves assets between Ergo and other blockchains with two groups of participants. Watchers report deposits, and a federated group of guards checks the reports and signs the payouts together. Both lock collateral that they lose if they misbehave. No single party can move the funds, but the bridge relies on the majority of its guards being honest. It currently supports transfers between Ergo, Cardano, Bitcoin, and Ethereum.",
     keywords: ["rosen bridge", "cross-chain bridge", "ergo bridge", "cardano bridge", "interoperability", "wrapped tokens"],
     keyPoints: [
       "Decentralized bridge architecture",
@@ -2239,7 +2239,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     ],
     relatedTags: ["Rosen Bridge", "cross-chain", "bridge", "interoperability", "wrapped tokens"],
     faq: [
-      { question: "Is Rosen Bridge safe?", answer: "It uses decentralized watchers/guards with multi-sig security. While no bridge is risk-free, Rosen's design minimizes trust assumptions." },
+      { question: "Is Rosen Bridge safe?", answer: "No bridge is risk-free. Rosen has no single custodian: guards sign transfers together and lose their collateral if they cheat. It is safe while the majority of guards is honest, so bridge only what you can afford to put at risk." },
       { question: "What chains does Rosen support?", answer: "Currently Ergo, Cardano, Bitcoin, and Ethereum, with more chains planned." },
     ],
     category: "scalability",
@@ -2406,7 +2406,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     ],
     relatedTags: ["GPU mining", "Autolykos", "ASIC resistance", "mining"],
     faq: [
-      { question: "What GPUs work best for Ergo?", answer: "GPUs with 4GB+ VRAM. Both NVIDIA and AMD cards work well. Higher memory bandwidth generally means better performance." },
+      { question: "What GPUs work best for Ergo?", answer: "GPUs with 8GB+ VRAM. Both NVIDIA and AMD cards work well. Higher memory bandwidth generally means better performance." },
       { question: "Is Ergo mining profitable?", answer: "Depends on electricity costs, hardware, and ERG price. Use mining calculators to estimate based on your specific situation." },
     ],
     category: "mining",
@@ -2682,13 +2682,13 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Provides grants to developers",
       "Facilitates partnerships",
       "Does NOT control protocol",
-      "Funded by small treasury allocation",
+      "Funded by a treasury of 4.43% of the supply",
       "Community-accountable",
     ],
     relatedTags: ["Ergo Foundation", "ecosystem", "grants", "development"],
     faq: [
       { question: "Does the Ergo Foundation control Ergo?", answer: "No. The Foundation supports development but doesn't control the protocol. Miners and community govern Ergo." },
-      { question: "How is the Foundation funded?", answer: "A small portion of block rewards went to treasury during emission. The Foundation manages these funds transparently." },
+      { question: "How is the Foundation funded?", answer: "A contract paid it 4.43% of the total supply over the first 2.5 years after launch. The balances can be checked on-chain." },
     ],
     category: "general",
     difficulty: "beginner",
@@ -2824,7 +2824,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Different algorithms suit different hardware (GPU vs ASIC)",
     ],
     
-    technicalDetails: "Ergo's Autolykos 2 algorithm requires miners to solve memory-hard puzzles using GPU VRAM (minimum 4GB). It uses Blake2b256 for hashing and requires significant memory bandwidth, making ASIC development economically impractical. The algorithm adjusts difficulty every epoch to maintain ~2 minute block times. For cryptographic operations, Ergo uses Sigma protocols built on discrete logarithm assumptions.",
+    technicalDetails: "Ergo's Autolykos 2 algorithm requires miners to solve memory-hard puzzles using GPU VRAM (minimum 8GB). It uses Blake2b256 for hashing and requires significant memory bandwidth, making ASIC development economically impractical. The algorithm adjusts difficulty every epoch to maintain ~2 minute block times. For cryptographic operations, Ergo uses Sigma protocols built on discrete logarithm assumptions.",
     
     useCases: [
       "Understanding how Ergo mining works",
@@ -2838,7 +2838,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     faq: [
       {
         question: "What algorithm does Ergo use for mining?",
-        answer: "Ergo uses Autolykos 2, a memory-hard Proof-of-Work algorithm designed for GPU mining. It requires 4GB+ VRAM and is resistant to ASIC mining, promoting decentralization by allowing anyone with a consumer GPU to participate.",
+        answer: "Ergo uses Autolykos 2, a memory-hard Proof-of-Work algorithm designed for GPU mining. It requires 8GB+ VRAM and is resistant to ASIC mining, promoting decentralization by allowing anyone with a consumer GPU to participate.",
       },
       {
         question: "Why does the mining algorithm matter?",
@@ -3134,7 +3134,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "GPU mining promotes decentralization and accessibility",
     ],
     
-    technicalDetails: "ASICs achieve high efficiency by implementing mining algorithms directly in silicon, eliminating the overhead of general-purpose computing. However, this specialization means ASICs become worthless if the algorithm changes or the coin becomes unprofitable. Ergo's Autolykos 2 algorithm uses memory-hard computations requiring 2.5GB+ VRAM, making ASIC development economically impractical while remaining efficient on consumer GPUs.",
+    technicalDetails: "ASICs achieve high efficiency by implementing mining algorithms directly in silicon, eliminating the overhead of general-purpose computing. However, this specialization means ASICs become worthless if the algorithm changes or the coin becomes unprofitable. Ergo's Autolykos 2 algorithm uses memory-hard computations requiring about 7.5GB of VRAM and growing, making ASIC development economically impractical while remaining efficient on consumer GPUs.",
     
     useCases: [
       "Bitcoin mining (SHA-256 ASICs dominate)",
@@ -4991,7 +4991,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "Level playing field from day one",
     ],
     
-    technicalDetails: "Ergo's fair competition mechanisms: 1) Genesis block had no pre-mined coins - all ERG comes from mining, 2) Autolykos algorithm resists ASIC advantages, 3) eUTXO model reduces common MEV extraction patterns that plague account-based DeFi, 4) Permissionless - anyone can mine, build, or participate, 5) Transparent development on GitHub.",
+    technicalDetails: "Ergo's fair competition mechanisms: 1) No pre-mined coins: 95.57% of the supply goes to miners, 4.43% went to a treasury over the first 2.5 years, 2) Autolykos algorithm resists ASIC advantages, 3) eUTXO model reduces common MEV extraction patterns that plague account-based DeFi, 4) Permissionless - anyone can mine, build, or participate, 5) Transparent development on GitHub.",
     
     useCases: [
       "Evaluating blockchain fairness and decentralization",
@@ -5005,7 +5005,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     faq: [
       {
         question: "What is a fair launch?",
-        answer: "A fair launch means no pre-mine, no ICO, no private sales to VCs - everyone has equal opportunity to acquire tokens through mining or purchase. Ergo had a fair launch with all ERG distributed through mining.",
+        answer: "A fair launch means no pre-mine, no ICO, no private sales to VCs - everyone has equal opportunity to acquire tokens through mining or purchase. On Ergo, mining was open to everyone from the first block.",
       },
       {
         question: "Why does fair competition matter?",
@@ -5030,9 +5030,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     slug: "farming",
     term: "Farming",
     
-    shortDefinition: "A process in which cryptocurrency holders provide liquidity to DeFi protocols and receive rewards in return.",
+    shortDefinition: "The short name for yield farming: supplying liquidity to a DeFi protocol in exchange for rewards.",
     
-    definition: "A process in which cryptocurrency holders provide liquidity to DeFi protocols and receive rewards in return.",
+    definition: "The short name for yield farming: supplying liquidity to a DeFi protocol in exchange for rewards.",
     
     keywords: ["farming","defi"],
     
@@ -5041,7 +5041,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     faq: [
       {
         question: "What is Farming?",
-        answer: "A process in which cryptocurrency holders provide liquidity to DeFi protocols and receive rewards in return.",
+        answer: "The short name for yield farming: supplying liquidity to a DeFi protocol in exchange for rewards.",
       },
     ],
     
@@ -5220,7 +5220,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       "All subsequent blocks trace their ancestry to genesis",
     ],
     
-    technicalDetails: "Ergo's genesis block (height 0) was created on July 1, 2019 at 12:00:00 UTC. Unlike Bitcoin's genesis block which had 50 BTC, Ergo's genesis contained no coins - all ERG entered circulation through mining. The block established initial difficulty, protocol parameters, and the emission schedule. The genesis block hash serves as a unique identifier for the Ergo mainnet, distinguishing it from testnet.",
+    technicalDetails: "Ergo's genesis block (height 0) was created on July 1, 2019 at 12:00:00 UTC. Ergo's genesis state consists of three boxes: one with 1 ERG that proves there was no premine, one with the miners' rewards, and one with the treasury (4.43% of the supply). The last two release their coins gradually. The block established initial difficulty, protocol parameters, and the emission schedule. The genesis block hash serves as a unique identifier for the Ergo mainnet, distinguishing it from testnet.",
     
     useCases: [
       "Verifying you're connected to the correct network (mainnet vs testnet)",
@@ -5238,11 +5238,11 @@ export const glossaryTerms: GlossaryTerm[] = [
       },
       {
         question: "When was Ergo's genesis block created?",
-        answer: "Ergo's genesis block was created on July 1, 2019 at 12:00:00 UTC, marking the launch of the Ergo mainnet. Unlike many projects, Ergo had a fair launch with no pre-mine - all ERG entered circulation through mining.",
+        answer: "Ergo's genesis block was created on July 1, 2019 at 12:00:00 UTC, marking the launch of the Ergo mainnet. There was no pre-mine: anyone could mine from the first block.",
       },
       {
         question: "Did Ergo have a pre-mine in the genesis block?",
-        answer: "No, Ergo had no pre-mine. The genesis block contained 0 ERG. All coins enter circulation through the emission schedule via mining rewards, ensuring fair distribution from day one.",
+        answer: "No. The genesis state locks the future supply in contracts instead of giving coins to anyone: 95.57% is released to miners block by block, and 4.43% was released to a treasury over the first 2.5 years.",
       },
     ],
     
@@ -6550,20 +6550,20 @@ export const glossaryTerms: GlossaryTerm[] = [
     
     shortDefinition: "A mining algorithm that requires significant memory (RAM/VRAM) to solve, making ASIC development economically impractical and promoting GPU mining decentralization.",
     
-    definition: "Memory-hard Proof of Work algorithms are designed to require substantial memory bandwidth and capacity to solve mining puzzles, rather than just raw computational power. This makes developing specialized ASIC hardware economically impractical because memory chips are expensive and don't benefit from the same efficiency gains as logic circuits. Ergo's Autolykos 2 is a memory-hard algorithm requiring 4GB+ GPU VRAM, ensuring that consumer graphics cards can mine competitively and preventing the centralization seen in ASIC-dominated networks like Bitcoin.",
+    definition: "Memory-hard Proof of Work algorithms are designed to require substantial memory bandwidth and capacity to solve mining puzzles, rather than just raw computational power. This makes developing specialized ASIC hardware economically impractical because memory chips are expensive and don't benefit from the same efficiency gains as logic circuits. Ergo's Autolykos 2 is a memory-hard algorithm requiring 8GB+ GPU VRAM, ensuring that consumer graphics cards can mine competitively and preventing the centralization seen in ASIC-dominated networks like Bitcoin.",
     
     keywords: ["memory-hard", "memory-hard mining", "asic resistance", "autolykos", "gpu mining", "vram", "decentralization", "proof of work"],
     
     keyPoints: [
       "Requires significant memory (VRAM) to mine",
       "Makes ASIC development economically impractical",
-      "Ergo's Autolykos 2 requires 4GB+ GPU VRAM",
+      "Ergo's Autolykos 2 requires 8GB+ GPU VRAM",
       "Promotes decentralization through GPU mining",
       "Memory bandwidth is the bottleneck, not compute",
       "Prevents mining centralization by large ASIC farms",
     ],
     
-    technicalDetails: "Memory-hard algorithms force miners to store and access large datasets in memory during puzzle solving. Autolykos 2 uses a table of ~2GB that must be stored in GPU VRAM and accessed randomly during mining. Since memory bandwidth doesn't scale as efficiently as compute in ASICs, the cost advantage of specialized hardware is eliminated. The algorithm also uses Blake2b hashing and requires solving equations that depend on the memory table contents.",
+    technicalDetails: "Memory-hard algorithms force miners to store and access large datasets in memory during puzzle solving. Autolykos 2 uses a table that grows with block height (about 7.5GB in late 2026), must be stored in GPU VRAM and accessed randomly during mining. Since memory bandwidth doesn't scale as efficiently as compute in ASICs, the cost advantage of specialized hardware is eliminated. The algorithm also uses Blake2b hashing and requires solving equations that depend on the memory table contents.",
     
     useCases: [
       "Understanding why Ergo is ASIC-resistant",
@@ -6585,7 +6585,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       },
       {
         question: "How much VRAM do I need to mine Ergo?",
-        answer: "Ergo's Autolykos 2 algorithm requires a minimum of 4GB GPU VRAM. GPUs with 6GB or more are recommended for optimal performance. Both AMD and NVIDIA GPUs work well.",
+        answer: "Ergo's Autolykos 2 algorithm requires a minimum of 8GB GPU VRAM. GPUs with 10GB or more are recommended for optimal performance. Both AMD and NVIDIA GPUs work well.",
       },
     ],
     
@@ -6687,7 +6687,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     keyPoints: [
       "Secure the network by contributing hash power",
       "Earn ERG through block rewards and transaction fees",
-      "GPU mining with 4GB+ VRAM (ASIC-resistant)",
+      "GPU mining with 8GB+ VRAM (ASIC-resistant)",
       "Can mine solo or join mining pools",
       "Current block reward: 3 ERG, plus tx fees and storage rent",
       "Play a key role in Ergo's decentralization",
@@ -6712,7 +6712,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       },
       {
         question: "What do I need to mine Ergo?",
-        answer: "You need a GPU with 4GB+ VRAM (AMD or NVIDIA), mining software, an Ergo wallet address, and optionally a mining pool. Autolykos is designed to keep GPU mining viable, but profitability depends on hardware, electricity, network difficulty, pool fees, and ERG price.",
+        answer: "You need a GPU with 8GB+ VRAM (AMD or NVIDIA), mining software, an Ergo wallet address, and optionally a mining pool. Autolykos is designed to keep GPU mining viable, but profitability depends on hardware, electricity, network difficulty, pool fees, and ERG price.",
       },
       {
         question: "How much can Ergo miners earn?",
@@ -9324,27 +9324,6 @@ export function getTermBySlug(slug: string): GlossaryTerm | undefined {
   return glossaryTerms.find(t => t.slug === slug);
 }
 
-export function getAllTermSlugs(): string[] {
-  return glossaryTerms.map(t => t.slug);
-}
-
-export function getTermsByCategory(category: GlossaryTerm['category']): GlossaryTerm[] {
-  return glossaryTerms.filter(t => t.category === category);
-}
-
-export function getTermsByDifficulty(difficulty: GlossaryTerm['difficulty']): GlossaryTerm[] {
-  return glossaryTerms.filter(t => t.difficulty === difficulty);
-}
-
-export function searchTerms(query: string): GlossaryTerm[] {
-  const q = query.toLowerCase();
-  return glossaryTerms.filter(t => 
-    t.term.toLowerCase().includes(q) ||
-    t.shortDefinition.toLowerCase().includes(q) ||
-    t.keywords.some(k => k.toLowerCase().includes(q))
-  );
-}
-
 // Category metadata
 export const glossaryCategories = {
   'consensus': { name: 'Consensus & Mining', icon: 'Cpu', color: 'orange' },
@@ -9355,3 +9334,5 @@ export const glossaryCategories = {
   'mining': { name: 'Mining', icon: 'Pickaxe', color: 'orange' },
   'general': { name: 'General', icon: 'BookOpen', color: 'gray' },
 } as const;
+
+export type GlossaryCategory = (typeof glossaryCategories)[keyof typeof glossaryCategories];

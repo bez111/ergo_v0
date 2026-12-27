@@ -1,62 +1,26 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import { 
-  ChevronRight,
-  ExternalLink,
-  Code,
-  Settings,
-  Database,
-  Server,
-  GitBranch,
-  Package,
-  Download,
-  Globe,
-  FileText,
-  Info,
-  AlertTriangle,
-  CheckCircle,
-  Activity,
-  Cpu,
-  Clock,
-  Shield,
-  Smartphone,
-  Network,
-  ChevronDown,
-  ChevronUp,
-  Zap,
-  Terminal,
-  Database as DatabaseIcon,
-  Wrench,
-  Play,
-  Search
+import {
+ChevronRight,
+Settings,
+Database,
+Package,
+Download,
+Info,
+AlertTriangle,
+CheckCircle,
+Cpu,
+Database as DatabaseIcon,
+Wrench,
+Play,
+Search,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/explorer/pi-explorer")
 
 export default function PiExplorerPage() {
-  const [openSections, setOpenSections] = useState<{[key: string]: boolean}>({
-    intro: false,
-    prerequisites: false,
-    preparation: false,
-    java: false,
-    sbt: false,
-    download: false,
-    postgresql: false,
-    schema: false,
-    config: false,
-    launch: false,
-    validate: false
-  });
-
-  const toggleSection = (section: string) => {
-    setOpenSections(prev => ({
-      ...prev,
-      [section]: !prev[section]
-    }));
-  };
-
   return (
     <div className="text-white">
       {/* Hero Section */}

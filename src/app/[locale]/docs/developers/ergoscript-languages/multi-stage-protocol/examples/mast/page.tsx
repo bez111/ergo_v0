@@ -1,24 +1,14 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, TreePine, Copy, Check } from "lucide-react";
-import { InlineMath } from "react-katex";
+import { ArrowLeft, TreePine } from "lucide-react";
 import "katex/dist/katex.min.css";
 
-export default function MASTPage() {
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/examples/mast")
 
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    });
-  };
+export default function MASTPage() {
 
   return (
     <div className="space-y-8">
@@ -156,7 +146,7 @@ export default function MASTPage() {
         <section className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700">
           <h2 className="text-2xl font-bold text-cyan-400 mb-4">Comparison: Traditional vs. MAST Execution</h2>
           <div className="text-gray-300 space-y-4">
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full border-collapse border border-neutral-700">
                 <thead>
                   <tr className="bg-neutral-800">
@@ -210,7 +200,7 @@ export default function MASTPage() {
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`{
   // Merkle root of all possible spending conditions (calculated off-chain)
@@ -272,8 +262,7 @@ def verifyMerkleProof(root: Coll[Byte], leaf: Coll[Byte], proof: Coll[Coll[Byte]
 }`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`{
+              <CopyButton text={`{
   // Merkle root of all possible spending conditions (calculated off-chain)
   // This would typically be embedded as a constant in the script
   val merkleRoot = SELF.R4[Coll[Byte]].get // Example: Get root from R4
@@ -330,16 +319,7 @@ def verifyMerkleProof(root: Coll[Byte], leaf: Coll[Byte], proof: Coll[Coll[Byte]
       // Check if the calculated root matches the expected root
       currentHash == root
   }
-}`, 'mastScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['mastScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+}`} className="absolute right-2 top-2" />
             </div>
             
             <p className="text-sm text-gray-400 italic">
@@ -357,7 +337,7 @@ def verifyMerkleProof(root: Coll[Byte], leaf: Coll[Byte], proof: Coll[Coll[Byte]
             
             <h3 className="text-xl font-bold text-orange-400 mb-4">1. Define & Compile Conditions</h3>
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// Using Ergo's AppKit (Scala Example)
 import org.ergoplatform.appkit._
@@ -378,8 +358,7 @@ val bobBytes = ctx.compileContract(ConstantsBuilder.create().item("bobPk", bobPk
 val timelockBytes = ctx.compileContract(ConstantsBuilder.empty(), timelockScript).getErgoTree.bytes`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// Using Ergo's AppKit (Scala Example)
+              <CopyButton text={`// Using Ergo's AppKit (Scala Example)
 import org.ergoplatform.appkit._
 import scorex.crypto.hash.Blake2b256
 import scorex.utils.ByteArray
@@ -395,21 +374,12 @@ val timelockScript = s"{ HEIGHT > 100000 }"
 // Compile scripts to ErgoTree bytes using BlockchainContext (ctx)
 val aliceBytes = ctx.compileContract(ConstantsBuilder.create().item("alicePk", alicePk).build(), aliceSpendScript).getErgoTree.bytes
 val bobBytes = ctx.compileContract(ConstantsBuilder.create().item("bobPk", bobPk).build(), bobSpendScript).getErgoTree.bytes
-val timelockBytes = ctx.compileContract(ConstantsBuilder.empty(), timelockScript).getErgoTree.bytes`, 'defineConditions')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['defineConditions'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+val timelockBytes = ctx.compileContract(ConstantsBuilder.empty(), timelockScript).getErgoTree.bytes`} className="absolute right-2 top-2" />
             </div>
 
             <h3 className="text-xl font-bold text-orange-400 mb-4">2. Build Merkle Tree</h3>
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// Hash each condition's ErgoTree bytes
 val hashAlice = Blake2b256.hash(aliceBytes)
@@ -422,8 +392,7 @@ val hashTimelock = Blake2b256.hash(timelockBytes)
 val merkleRoot: Array[Byte] = ??? // Calculate the root hash`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// Hash each condition's ErgoTree bytes
+              <CopyButton text={`// Hash each condition's ErgoTree bytes
 val hashAlice = Blake2b256.hash(aliceBytes)
 val hashBob = Blake2b256.hash(bobBytes)
 val hashTimelock = Blake2b256.hash(timelockBytes)
@@ -431,21 +400,12 @@ val hashTimelock = Blake2b256.hash(timelockBytes)
 // Use a Merkle Tree library (conceptual - replace with actual library usage)
 // Example: val tree = MerkleTree.build(Seq(hashAlice, hashBob, hashTimelock))
 // val merkleRoot: Array[Byte] = tree.rootHash 
-val merkleRoot: Array[Byte] = ??? // Calculate the root hash`, 'buildTree')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['buildTree'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+val merkleRoot: Array[Byte] = ??? // Calculate the root hash`} className="absolute right-2 top-2" />
             </div>
 
             <h3 className="text-xl font-bold text-orange-400 mb-4">3. Create MAST Box</h3>
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// Embed the Merkle Root, e.g., in R4
 val mastContract = ctx.compileContract(ConstantsBuilder.empty(), """
@@ -465,8 +425,7 @@ val outBox = txBuilder.outBoxBuilder()
   .build()`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// Embed the Merkle Root, e.g., in R4
+              <CopyButton text={`// Embed the Merkle Root, e.g., in R4
 val mastContract = ctx.compileContract(ConstantsBuilder.empty(), """
   {
     val expectedRoot = SELF.R4[Coll[Byte]].get 
@@ -481,21 +440,12 @@ val outBox = txBuilder.outBoxBuilder()
   .value(boxValue)
   .contract(mastContract)
   .registers(ErgoValue.of(merkleRoot)) // Store root in R4
-  .build()`, 'createBox')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['createBox'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+  .build()`} className="absolute right-2 top-2" />
             </div>
 
             <h3 className="text-xl font-bold text-orange-400 mb-4">4. Spending Transaction (Off-Chain Prep)</h3>
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// When spending using Alice's condition:
 val chosenConditionBytes = aliceBytes
@@ -523,8 +473,7 @@ val unsignedTx = txBuilder
 val signedTx = prover.sign(unsignedTx)`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// When spending using Alice's condition:
+              <CopyButton text={`// When spending using Alice's condition:
 val chosenConditionBytes = aliceBytes
 // val proof = tree.getProofForLeaf(hashAlice) // Generate Merkle proof (hashes and positions)
 val proofHashes: Seq[Array[Byte]] = ??? 
@@ -547,16 +496,7 @@ val unsignedTx = txBuilder
     .build()
 
 // Sign the transaction (requires Alice's key for the executed script)
-val signedTx = prover.sign(unsignedTx)`, 'spendingTx')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['spendingTx'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+val signedTx = prover.sign(unsignedTx)`} className="absolute right-2 top-2" />
             </div>
           </div>
         </section>

@@ -1,32 +1,18 @@
-import type { Metadata } from "next"
-import { headers } from "next/headers"
-import { docsPathHeader } from "@/i18n/routing"
-import { shouldNoIndex } from "@/lib/seo/noindex-config"
-import documents from "@/lib/seo/docs-metadata.json"
-import { getCanonicalUrl } from "@/lib/seo/metadata"
-import { DocsLayoutClient } from "./DocsLayoutClient"
+import { getTranslations } from "next-intl/server"
+import SidebarMenu from "@/components/SidebarMenu"
+import { getLocalizedMenuData } from "./menuData"
 
-export const dynamic = "force-dynamic"
-
-export async function generateMetadata(): Promise<Metadata> {
-  const pathname = (await headers()).get(docsPathHeader)
-  if (!pathname) return {}
-  const doc = documents[pathname as keyof typeof documents]
-  const canonical = getCanonicalUrl(pathname, "en")
-  return {
-    alternates: { canonical },
-    robots: { index: !shouldNoIndex(pathname), follow: true },
-    ...(doc && {
-      title: { absolute: `${doc.title} | Ergo Documentation` },
-      description: doc.description,
-      openGraph: { type: "article", title: doc.title, description: doc.description, url: canonical,
-        siteName: "Ergo Platform", locale: "en_US", images: ["/og/hubs/developers.jpg"] },
-      twitter: { card: "summary_large_image", title: doc.title, description: doc.description, images: ["/og/hubs/developers.jpg"] },
-    }),
-  }
-}
-
+/** Documentation exists in English only, whatever language the rest of the site is in. */
 export default async function DocsLayout({ children }: { children: React.ReactNode }) {
-  const initialPath = (await headers()).get(docsPathHeader) || "/docs"
-  return <DocsLayoutClient initialPath={initialPath}>{children}</DocsLayoutClient>
+  const menu = getLocalizedMenuData(await getTranslations({ locale: "en" }))
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <div className="container mx-auto grid min-w-0 gap-8 px-4 pb-12 pt-24 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <SidebarMenu menu={menu} />
+        <div lang="en" className="prose prose-invert prose-lg w-full min-w-0 max-w-full underline-offset-2 prose-headings:font-bold prose-headings:text-white prose-a:text-orange-400 lg:max-w-3xl [&_li_a]:underline [&_p_a]:underline">
+          {children}
+        </div>
+      </div>
+    </div>
+  )
 }

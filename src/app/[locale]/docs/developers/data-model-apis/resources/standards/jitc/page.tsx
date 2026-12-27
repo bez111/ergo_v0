@@ -1,10 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Clock, Zap, Cpu, TrendingUp, Shield, FileText, ExternalLink, Calculator, Layers } from "lucide-react";
+import { ArrowLeft, Clock, Zap, Cpu, TrendingUp, Shield, Calculator, Layers } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/resources/standards/jitc")
 
 export default function JITCPage() {
   return (
@@ -15,17 +15,15 @@ export default function JITCPage() {
       </h1>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/resources/standards" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/resources/standards" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Standards</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* Introduction */}
       <div className="bg-purple-400/10 border border-purple-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
             <Calculator className="w-6 h-6 text-purple-400" />
           </div>
           <h2 className="text-2xl font-bold text-purple-400">Introduction</h2>
@@ -53,7 +51,7 @@ export default function JITCPage() {
       {/* Historical Context */}
       <div className="bg-pink-400/10 border border-pink-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-pink-500/20 rounded-lg flex items-center justify-center">
             <Clock className="w-6 h-6 text-pink-400" />
           </div>
           <h2 className="text-2xl font-bold text-pink-400">Historical Context</h2>
@@ -86,7 +84,7 @@ export default function JITCPage() {
       {/* Hybrid Costing Model */}
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
             <Layers className="w-6 h-6 text-blue-400" />
           </div>
           <h2 className="text-2xl font-bold text-blue-400">Ergo Protocol Reference Client 5.0.0 and Hybrid Costing</h2>
@@ -105,7 +103,7 @@ export default function JITCPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold">1</div>
+                <div className="w-6 h-6 shrink-0 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold">1</div>
                 <h4 className="text-lg font-semibold text-blue-300">Reduction Stage (JIT Costing)</h4>
               </div>
               <p className="text-gray-300 text-sm">
@@ -114,7 +112,7 @@ export default function JITCPage() {
             </div>
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold">2</div>
+                <div className="w-6 h-6 shrink-0 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold">2</div>
                 <h4 className="text-lg font-semibold text-blue-300">Cryptographic Verification Stage (AOT Costing)</h4>
               </div>
               <p className="text-gray-300 text-sm">
@@ -128,7 +126,7 @@ export default function JITCPage() {
       {/* Cost Aggregation */}
       <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
             <Zap className="w-6 h-6 text-green-400" />
           </div>
           <h2 className="text-2xl font-bold text-green-400">Cost Aggregation and Block Validation</h2>
@@ -150,7 +148,7 @@ export default function JITCPage() {
       {/* Benefits */}
       <div className="bg-teal-400/10 border border-teal-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-teal-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-teal-500/20 rounded-lg flex items-center justify-center">
             <TrendingUp className="w-6 h-6 text-teal-400" />
           </div>
           <h2 className="text-2xl font-bold text-teal-400">Benefits of Hybrid Costing</h2>
@@ -189,7 +187,7 @@ export default function JITCPage() {
       {/* Technical Details */}
       <div className="bg-indigo-400/10 border border-indigo-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-indigo-500/20 rounded-lg flex items-center justify-center">
             <Cpu className="w-6 h-6 text-indigo-400" />
           </div>
           <h2 className="text-2xl font-bold text-indigo-400">Technical Implementation</h2>
@@ -231,10 +229,10 @@ export default function JITCPage() {
           <div>
             <h3 className="text-lg font-semibold mb-3 text-gray-300">Related Topics</h3>
             <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
-              <li><a href="/docs/developers/data-model-apis/composing/wallet-interaction/fees" className="text-orange-400 hover:underline">Transaction Fees</a></li>
-              <li><a href="/docs/developers/data-model-apis/composing" className="text-orange-400 hover:underline">Transaction Composition</a></li>
-              <li><a href="/docs/developers/ergoscript-languages" className="text-orange-400 hover:underline">ErgoScript Languages</a></li>
-              <li><a href="/docs/introduction/roadmap/scaling-roadmap" className="text-orange-400 hover:underline">Scaling Solutions</a></li>
+              <li><Link href="/docs/developers/data-model-apis/composing/wallet-interaction/fees" className="text-orange-400 hover:underline">Transaction Fees</Link></li>
+              <li><Link href="/docs/developers/data-model-apis/composing" className="text-orange-400 hover:underline">Transaction Composition</Link></li>
+              <li><Link href="/docs/developers/ergoscript-languages" className="text-orange-400 hover:underline">ErgoScript Languages</Link></li>
+              <li><Link href="/docs/introduction/roadmap/scaling-roadmap" className="text-orange-400 hover:underline">Scaling Solutions</Link></li>
             </ul>
           </div>
         </div>
@@ -243,7 +241,7 @@ export default function JITCPage() {
       {/* Key Features Summary */}
       <div className="bg-yellow-400/10 border border-yellow-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-yellow-500/20 rounded-lg flex items-center justify-center">
             <Shield className="w-6 h-6 text-yellow-400" />
           </div>
           <h2 className="text-2xl font-bold text-yellow-400">Key Features Summary</h2>

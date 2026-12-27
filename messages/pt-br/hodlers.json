@@ -11,7 +11,7 @@
       "hodlers": "Para Hodlers"
     },
     "seo": {
-      "title": "Deter ERG — Dinheiro sólido sem pré-mineração | Ergo",
+      "title": "Deter ERG — Dinheiro sólido sem pré-mineração",
       "description": "Por que deter ERG? Oferta fixa (97,7M), lançamento justo, sem controle de VC. Segurança Bitcoin + smart contracts + privacidade opcional. Carteiras, tokenomics e muito mais.",
       "keywords": [
         "deter ERG",
@@ -30,21 +30,12 @@
       "networkHashrate": {
         "label": "Hashrate da rede"
       },
-      "activeAddresses": {
-        "label": "Endereços ativos"
-      },
-      "defiTvl": {
-        "label": "TVL DeFi"
-      },
       "ergSupply": {
         "label": "Oferta ERG",
         "trend": "{remaining}M restantes"
       },
       "avgBlockTime": {
         "label": "Tempo médio de bloco"
-      },
-      "activeNodes": {
-        "label": "Nós ativos"
       }
     },
     "heroComparisons": [
@@ -55,7 +46,7 @@
       },
       {
         "title": "Lançamento justo",
-        "ergo": "0% pré-mineração. 0% alocação de VC. 100% distribuição justa.",
+        "ergo": "0% de pré-mineração. 0% para fundos de VC. 4,43% de tesouraria, pagos nos primeiros 2,5 anos.",
         "others": "BTC: Justo / ETH: 70M pré-minerados"
       },
       {
@@ -89,7 +80,6 @@
     "comparison": {
       "title": "Como ERG se compara",
       "headers": {
-        "criterion": "Critério",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "monero": "Monero",
@@ -192,11 +182,8 @@
             "text": "Sem pré-mineração"
           }
         }
-      ]
-    },
-    "liveMetrics": {
-      "title": "Saúde da rede em tempo real",
-      "subtitle": "Dados on-chain ao vivo (atualizados em tempo real)"
+      ],
+      "note": "Se você gosta do BTC pela segurança, do ETH pela programabilidade e do XMR pela privacidade, a Ergo reúne essas propriedades em uma única rede PoW de lançamento justo."
     },
     "useCasesSection": {
       "title": "O que posso fazer de concreto com Ergo?",
@@ -241,7 +228,9 @@
       "interestedInMining": {
         "title": "Interessado em mineração?",
         "description": "Ganhe ERG protegendo a rede com sua GPU"
-      }
+      },
+      "text": "Pronto para começar? Escolha o que mais interessa a você",
+      "mining": "Explorar a mineração"
     },
     "faq": {
       "title": "FAQ para Hodlers",
@@ -249,18 +238,6 @@
         "0": {
           "question": "O que torna ERG diferente do Bitcoin?",
           "answer": "ERG estende o modelo de segurança do Bitcoin com smart contracts, privacidade opcional e storage rent para sustentabilidade de longo prazo. Mesma segurança PoW, mais funcionalidade."
-        },
-        "1": {
-          "question": "ERG é um bom investimento de longo prazo?",
-          "answer": "ERG tem fundamentos sólidos: oferta fixa, lançamento justo, utilidade real por meio de DeFi. Sempre faça sua própria pesquisa e nunca invista mais do que pode perder."
-        },
-        "2": {
-          "question": "Como armazenar ERG com segurança?",
-          "answer": "Use a carteira Nautilus para conveniência ou a carteira hardware Ledger para máxima segurança. Nunca compartilhe sua frase semente."
-        },
-        "3": {
-          "question": "Posso ganhar rendimento com meus ERG?",
-          "answer": "Yes, but verify current protocol status first. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, ErgoPad is not currently operating, and DeFi positions remain funds-at-risk software."
         },
         "4": {
           "question": "Ergo é um título ou uma commodity?",
@@ -272,7 +249,7 @@
         },
         "6": {
           "question": "O que acontece quando as recompensas de mineração terminam?",
-          "answer": "Ergo tem um cronograma de emissão de 8 anos encerrando por volta de 2027. Depois disso, os mineradores são incentivados por taxas de transação e um mecanismo de storage rent que recicla moedas perdidas. Isso cria segurança sustentável de longo prazo sem inflação."
+          "answer": "No início, a emissão deveria terminar por volta de 2027. Em 2022, o soft fork EIP-27 distribuiu as recompensas até por volta de 2045 sem aumentar a oferta. Depois disso, os mineradores recebem taxas de transação e aluguel de armazenamento, então não é preciso inflação permanente."
         },
         "7": {
           "question": "Onde posso comprar e armazenar ERG?",
@@ -280,76 +257,57 @@
         },
         "8": {
           "question": "O uso da privacidade do Ergo é legal?",
-          "answer": "Os recursos de privacidade do Ergo são opcionais e projetados para casos de uso legítimos, como confidencialidade empresarial e privacidade financeira pessoal. Sempre verifique as regulamentações locais. A tecnologia em si é semelhante a outras criptomoedas que preservam a privacidade e ferramentas de conformidade estão disponíveis para instituições."
+          "answer": "A privacidade na Ergo é opcional e permite divulgação seletiva. A conformidade legal de fato depende da jurisdição, da implementação e do prestador do serviço."
         }
       }
-    }
-  },
-  "holdersData": {
-    "mining-access": {
-      "title": "Acesso à mineração"
     },
-    "fair-launch": {
-      "title": "Lançamento justo"
+    "path": {
+      "eyebrow": "Caminho para a liberdade",
+      "title": "Mantenha o controle depois do primeiro clique.",
+      "text": "Um caminho prático para quem quer guardar as próprias chaves, ter privacidade opcional e acesso sem bancos nem intermediários.",
+      "wallet": {
+        "label": "Escolha uma carteira",
+        "text": "Comece guardando suas próprias chaves antes de mover fundos ou testar aplicativos."
+      },
+      "privacy": {
+        "label": "Entenda a privacidade",
+        "text": "Ferramentas de privacidade opcionais, suas limitações e o básico de segurança."
+      },
+      "erg": {
+        "label": "Obtenha ERG",
+        "text": "Formas práticas de obter ERG e usar a rede."
+      },
+      "compare": {
+        "label": "Compare modelos",
+        "text": "Por que lançamento justo, PoW e eUTXO importam para a liberdade financeira."
+      }
     },
-    "long-term-security": {
-      "title": "Segurança de longo prazo"
+    "special": {
+      "title": "O que torna a Ergo especial?",
+      "text": "Quatro princípios que diferenciam a Ergo de outras blockchains"
     },
-    "sound-money": {
-      "title": "Dinheiro sólido",
-      "description": "Oferta máxima de 97,7M. Sem inflação. Sem VCs despejando tokens em você. Segurança Proof-of-Work comprovada desde 2019."
+    "actions": {
+      "nautilus": "Baixar a Nautilus Wallet",
+      "hardware": "Guia de carteiras de hardware",
+      "rosen": "Abrir a Rosen Bridge",
+      "defi": "Explorar o ecossistema DeFi",
+      "privacy": "Tutorial de privacidade",
+      "mixer": "Guia do ErgoMixer",
+      "mining": "Guia para começar a minerar",
+      "node": "Executar um nó"
     },
-    "smart-contracts": {
-      "title": "Smart contracts",
-      "description": "DeFi, DEXs, stablecoins que realmente funcionam. Dinheiro programável com segurança no nível do Bitcoin."
+    "related": {
+      "title": "Saiba mais",
+      "text": "Os princípios de dinheiro sólido e o tokenomics da Ergo"
     },
-    "programmable-privacy": {
-      "title": "Privacidade programável",
-      "description": "Esconda o que quiser. Mostre o que precisar. Privacidade opcional sem configuração confiável ou backdoors."
+    "newsletter": {
+      "title": "Fique por dentro da Ergo",
+      "text": "Notícias, atualizações e conteúdo educativo sobre a blockchain Ergo no seu e-mail"
     },
-    "fair-accessible": {
-      "title": "Justo e acessível",
-      "description": "Zero pré-mineração. Zero alocação de VC. Zero controle corporativo. 100% liderado pela comunidade desde o primeiro dia."
-    },
-    "store-value": {
-      "title": "Armazenar valor a longo prazo",
-      "description": "Carteiras cold storage com suporte a hardware"
-    },
-    "use-defi": {
-      "title": "Usar protocolos DeFi",
-      "description": "Bridge cross-chain para Ergo, Cardano e outras blockchains"
-    },
-    "private-transactions": {
-      "title": "Enviar transações privadas",
-      "description": "Privacidade opcional para transferências sensíveis"
-    },
-    "support-network": {
-      "title": "Apoiar a rede",
-      "description": "Mineração, operação de nós, participação da comunidade"
-    },
-    "security-commodity": {
-      "question": "Ergo é um título ou uma commodity?",
-      "answer": "Ergo foi lançado de forma justa em 2019 sem pré-mineração, ICO ou financiamento de VC. Como Bitcoin, é"
-    },
-    "different-from-bitcoin": {
-      "question": "Como Ergo é diferente do Bitcoin?",
-      "answer": "Ergo compartilha com o Bitcoin"
-    },
-    "who-controls": {
-      "question": "Quem controla o projeto Ergo?",
-      "answer": "Nenhuma entidade única controla o Ergo. É"
-    },
-    "mining-rewards-end": {
-      "question": "O que acontece quando as recompensas de mineração terminam?",
-      "answer": "Ergo tem um cronograma de emissão de 8 anos encerrando por volta de 2027. Depois disso, os mineradores são incentivados por taxas de transação e um <a href=\\"
-    },
-    "buy-store": {
-      "question": "Onde posso comprar e armazenar ERG?",
-      "answer": "ERG está disponível nas principais exchanges como <a href=\\"
-    },
-    "privacy-legal": {
-      "question": "A privacidade do Ergo é",
-      "answer": "Ergo"
+    "snapshot": {
+      "title": "Estado da rede",
+      "note": "Verificado manualmente, não são dados ao vivo.",
+      "verified": "Verificado em {date} com {source}."
     }
   }
 }

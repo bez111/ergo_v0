@@ -1,8 +1,9 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Layers } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/programming-languages/jvm")
 
 interface JvmCardItem {
   title: string;
@@ -47,7 +48,7 @@ export default function JVMPage() {
               href={item.url}
               className="text-cyan-400 font-semibold mt-auto underline hover:text-orange-400 transition-colors"
             >
-              Learn more
+              Learn more<span className="sr-only">: {item.title}</span>
             </a>
           </div>
         ))}

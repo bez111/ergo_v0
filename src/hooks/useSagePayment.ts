@@ -60,7 +60,7 @@ interface VerifyResponse {
 export function useSagePayment() {
   const [state, setState] = useState<PaymentState>(initial)
 
-  const requestQuote = useCallback(async (question: string) => {
+  const requestQuote = useCallback(async (question: string, history: { role: string; content: string }[]) => {
     setState({ ...initial, status: "requesting_quote" })
     try {
       const original = await loadBuyerQuote(question)
@@ -71,7 +71,7 @@ export function useSagePayment() {
       const res = await fetch("/api/sage/quote", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ question, history }),
       })
       if (!res.ok) {
         const text = await res.text().catch(() => "")
@@ -81,8 +81,8 @@ export function useSagePayment() {
       }
       const body = (await res.json()) as QuoteResponse
       if (!body.premium || !body.quote) {
-        // Free question — caller should fall back to a normal chat send.
-        setState({ ...initial })
+        // Going back to "idle" here would make the widget ask for a quote again, without end.
+        setState({ ...initial, status: "error", error: "This question has no price. Go back and send it again." })
         return null
       }
       await saveBuyerQuote(question, body.quote)

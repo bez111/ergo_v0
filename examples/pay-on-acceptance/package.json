@@ -1,0 +1,29 @@
+{
+  "name": "pay-on-acceptance",
+  "description": "Pay an AI agent only when the work is accepted: a contract on the Ergo blockchain, with tests.",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node demo.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "testnet": "node testnet.mjs",
+    "record": "node record.mjs"
+  },
+  "dependencies": {
+    "@fleet-sdk/core": "0.12.0",
+    "@fleet-sdk/crypto": "0.11.0",
+    "@fleet-sdk/wallet": "0.12.0",
+    "ergo-lib-wasm-nodejs": "0.28.0"
+  },
+  "devDependencies": {
+    "@fleet-sdk/compiler": "0.12.0",
+    "@fleet-sdk/mock-chain": "0.12.0"
+  },
+  "overrides": {
+    "diff": "^8.0.3"
+  }
+}

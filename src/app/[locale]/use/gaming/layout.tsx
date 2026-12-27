@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { createTechArticleSchema, createFAQSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 // Layout with Schemas
-export default function GamingLayout({ children }: { children: React.ReactNode }) {
+export default function GamingLayout({ children }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const schemas = [
     createTechArticleSchema(`/use/${SEO.slug}`, {
       headline: "Blockchain Gaming on Ergo",
@@ -51,16 +50,6 @@ export default function GamingLayout({ children }: { children: React.ReactNode }
         { name: "Play-to-earn" },
       ],
     }),
-    createFAQSchema([
-      {
-        question: "What games are built on Ergo?",
-        answer: "Ergo hosts various blockchain games with NFT integration, including collectible card games, strategy games, and play-to-earn experiences."
-      },
-      {
-        question: "How do NFTs work in Ergo games?",
-        answer: "Game assets are minted as native Ergo tokens, giving players true ownership that can be traded, sold, or used across compatible games."
-      }
-    ]),
   ]
 
   return (

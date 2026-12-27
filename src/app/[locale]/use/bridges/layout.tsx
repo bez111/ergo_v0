@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { createTechArticleSchema, createFAQSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
@@ -37,11 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 // Layout with Schemas
-export default function BridgesLayout({ children }: { children: React.ReactNode }) {
+export default function BridgesLayout({ children }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const schemas = [
     createTechArticleSchema(`/use/${SEO.slug}`, {
       headline: "Cross-Chain Bridges on Ergo",
-      description: "Connect Ergo to other blockchains with trustless bridges powered by NIPoPoWs. Transfer assets securely across chains.",
+      description: "How Rosen Bridge moves assets between Ergo and other blockchains, who confirms the transfers, and which risks remain.",
       image: SEO.ogImage,
       datePublished: "2024-01-01",
       keywords: ["Rosen Bridge", "cross-chain", "NIPoPoWs", "interoperability"],
@@ -51,16 +50,6 @@ export default function BridgesLayout({ children }: { children: React.ReactNode 
         { name: "Blockchain interoperability" },
       ],
     }),
-    createFAQSchema([
-      {
-        question: "What is the Rosen Bridge?",
-        answer: "Rosen Bridge is a trustless cross-chain bridge connecting Ergo to other blockchains like Cardano and Ethereum, enabled by NIPoPoW technology."
-      },
-      {
-        question: "How secure are Ergo bridges?",
-        answer: "Ergo bridges use NIPoPoWs for trustless verification, meaning you don't need to trust third parties. The cryptographic proofs ensure security."
-      }
-    ]),
   ]
 
   return (

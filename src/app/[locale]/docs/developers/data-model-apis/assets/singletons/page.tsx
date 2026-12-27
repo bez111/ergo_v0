@@ -1,8 +1,9 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, Coins, Database, Info } from 'lucide-react';
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Coins, Database, Info, ExternalLink } from 'lucide-react';
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/singletons")
 
 export default function SingletonsPage() {
   return (
@@ -10,7 +11,7 @@ export default function SingletonsPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
             <Coins className="w-8 h-8 text-orange-400" />
           </div>
           <div>
@@ -57,7 +58,7 @@ export default function SingletonsPage() {
             Oracle Example
           </h2>
           <p className="text-gray-300 mb-4">
-            One specific example of a singular token is an <Link href="/docs/developers/data-model-apis/assets/singletons" className="text-cyan-400 hover:underline">oracle</Link>. For instance, a token can be created to act as an ERG/EUR exchange rates oracle.
+            One specific example of a singular token is an <Link href="/docs/ecosystem/infrastructure/oracles" className="text-cyan-400 hover:underline">oracle</Link>. For instance, a token can be created to act as an ERG/EUR exchange rates oracle.
           </p>
           <p className="text-gray-300 mb-6">
             A box that contains this token would encode the exchange rate in a specific register. Since the oracle is a long-lived account, contracts can know the oracle token identifier beforehand and refer to it.
@@ -67,7 +68,7 @@ export default function SingletonsPage() {
             <div className="flex items-start gap-3">
               <Info className="w-5 h-5 text-blue-400 mt-1" />
               <div>
-                <h4 className="text-lg font-semibold text-blue-400 mb-2">Key Benefits</h4>
+                <h3 className="text-lg font-semibold text-blue-400 mb-2">Key Benefits</h3>
                 <ul className="list-disc list-inside space-y-2 text-gray-300">
                   <li>Long-lived accounts in UTXO model</li>
                   <li>Controlled state transitions</li>

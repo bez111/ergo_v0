@@ -1,6 +1,5 @@
 import docs from "@/lib/seo/docs-metadata.json"
 import { NextResponse } from 'next/server'
-import { translatedDeveloperRoutes } from '@/lib/seo/metadata'
 import { generateCanonicalSitemap, sitemapHeaders, filterIndexablePages } from '@/lib/sitemap-utils'
 
 export async function GET() {
@@ -11,18 +10,6 @@ export async function GET() {
     { url: '/hodlers', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/developers', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/technology', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/technology/privacy-features', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/ergoscript', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/eutxo-model', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/nipopows', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/storage-rent', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/oracle-pools', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/native-tokens', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/secure-pow', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/babel-fees', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/subblocks', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/velvet-forks', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/technology/adaptive-emission', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/ecosystem', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/ergo-watch', priority: 0.8, changefreq: 'daily' as const },
     { url: '/ergo-watch/agents', priority: 0.8, changefreq: 'hourly' as const },
@@ -47,29 +34,20 @@ export async function GET() {
     { url: '/questions', priority: 0.9, changefreq: 'daily' as const },
     { url: '/topics', priority: 0.9, changefreq: 'daily' as const },
     { url: '/agents', priority: 0.95, changefreq: 'weekly' as const },
-    { url: '/agents/registry', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/agents/reputation', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/agents/publish', priority: 0.85, changefreq: 'weekly' as const },
-    { url: '/agents/onboarding', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/jobs', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/jobs/accept', priority: 0.85, changefreq: 'weekly' as const },
-    { url: '/jobs/quote', priority: 0.85, changefreq: 'weekly' as const },
     { url: '/build/ergo-connect', priority: 0.85, changefreq: 'weekly' as const },
     // Agent Economy & Build
     { url: '/agent-economy', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/agent-economy/start', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/agent-economy/clearing', priority: 0.9, changefreq: 'weekly' as const },
-    { url: '/agent-economy/interop', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/agent-economy/live', priority: 0.9, changefreq: 'hourly' as const },
     { url: '/agent-economy/first-receipt', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/agent-economy/launch-kit', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/agent-economy/proofs', priority: 0.9, changefreq: 'hourly' as const },
-    { url: '/agent-economy/roadmap', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/agent-economy/trust', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/agent-economy/review-pack', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/agent-economy/wallet-agent', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/agent-economy/sage-widget', priority: 0.8, changefreq: 'weekly' as const },
-    { url: '/agent-economy/vs', priority: 0.8, changefreq: 'monthly' as const },
+    { url: '/agent-economy/vs', priority: 0.9, changefreq: 'monthly' as const },
+    { url: '/agent-economy/projects', priority: 0.9, changefreq: 'monthly' as const },
+    { url: '/agent-economy/status', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/demos', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/demos/x402-accord-gateway', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/demos/mcp-paid-tool', priority: 0.8, changefreq: 'weekly' as const },
@@ -80,7 +58,7 @@ export async function GET() {
     { url: '/build/agent-payments/quickstart', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/build/agent-payments/policy-playground', priority: 0.7, changefreq: 'weekly' as const },
     { url: '/build/agent-payments/wallet-agent-runner', priority: 0.7, changefreq: 'weekly' as const },
-    { url: '/build/quickstart', priority: 0.8, changefreq: 'weekly' as const },
+    { url: '/build/quickstart', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/build/playground', priority: 0.8, changefreq: 'weekly' as const },
     { url: '/build/services', priority: 0.8, changefreq: 'weekly' as const },
     // Press + annual report
@@ -93,7 +71,7 @@ export async function GET() {
     { url: '/legal/security', priority: 0.4, changefreq: 'yearly' as const },
   ]
 
-  const sitemap = generateCanonicalSitemap(filterIndexablePages(staticPages), translatedDeveloperRoutes)
+  const sitemap = generateCanonicalSitemap(filterIndexablePages(staticPages))
 
   return new NextResponse(sitemap, { headers: sitemapHeaders })
 }

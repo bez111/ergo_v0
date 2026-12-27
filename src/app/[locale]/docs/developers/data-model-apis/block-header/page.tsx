@@ -1,15 +1,14 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { FileText, Network, Shield, Server, Hash, Clock, Layers, Vote, Package, Database } from "lucide-react";
+import { Network, Package, Database } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/block-header")
 
 export default function BlockHeaderPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-
 
       <h1 className="text-4xl font-bold bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent mb-6 leading-tight pb-1">
         Block Header

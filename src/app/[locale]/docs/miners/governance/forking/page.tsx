@@ -1,8 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react"
+import { docsMetadata } from "@/lib/seo/docs-metadata"
 import { Link } from "@/i18n/navigation"
 import { GitBranch, ArrowRight, ArrowLeft } from "lucide-react"
+
+export const metadata = docsMetadata("/docs/miners/governance/forking")
 
 export default function ForkingPage() {
   return (
@@ -33,7 +35,7 @@ export default function ForkingPage() {
             </div>
             <div className="flex-1">
               <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-brand-primary-400 transition-colors">Velvet Forks</h3>
-              <p className="text-sm text-gray-500 mb-1">Minority‑upgrade fork enabling gradual deployment via NiPoPoW interlinks; stays compatible with non‑upgraded nodes.</p>
+              <p className="text-sm text-gray-400 mb-1">Minority‑upgrade fork enabling gradual deployment via NiPoPoW interlinks; stays compatible with non‑upgraded nodes.</p>
               <div className="mt-2 text-right">
                 <span className="inline-flex items-center gap-1 text-brand-primary-400 opacity-0 group-hover:opacity-100 transition-opacity text-sm">Learn more <ArrowRight className="w-4 h-4" /></span>
               </div>
@@ -49,7 +51,7 @@ export default function ForkingPage() {
             </div>
             <div className="flex-1">
               <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-brand-primary-400 transition-colors">Soft Forks</h3>
-              <p className="text-sm text-gray-500 mb-1">Requires a subset of nodes; miner‑enforced via protocol rules (e.g., EIP‑37 re‑emission) and activatable with 90% miner support.</p>
+              <p className="text-sm text-gray-400 mb-1">Requires a subset of nodes; miner‑enforced via protocol rules (e.g., EIP‑37 re‑emission) and activatable with 90% miner support.</p>
               <div className="mt-2 text-right">
                 <span className="inline-flex items-center gap-1 text-brand-primary-400 opacity-0 group-hover:opacity-100 transition-opacity text-sm">Learn more <ArrowRight className="w-4 h-4" /></span>
               </div>
@@ -65,7 +67,7 @@ export default function ForkingPage() {
             </div>
             <div className="flex-1">
               <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-brand-primary-400 transition-colors">Hard Forks</h3>
-              <p className="text-sm text-gray-500 mb-1">Requires all nodes to upgrade; used only when backward‑compatible approaches are insufficient.</p>
+              <p className="text-sm text-gray-400 mb-1">Requires all nodes to upgrade; used only when backward‑compatible approaches are insufficient.</p>
               <div className="mt-2 text-right">
                 <span className="inline-flex items-center gap-1 text-brand-primary-400 opacity-0 group-hover:opacity-100 transition-opacity text-sm">Learn more <ArrowRight className="w-4 h-4" /></span>
               </div>

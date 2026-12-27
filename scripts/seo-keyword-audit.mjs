@@ -6,10 +6,9 @@ const FILES = [
   "src/app/_components/site-document.tsx",
   "src/app/llms.txt/route.ts",
   "src/app/[locale]/agents/page.tsx",
-  "src/app/[locale]/agent-economy/first-receipt/page.tsx",
+  "src/app/[locale]/agent-economy/vs/page.tsx",
   "src/lib/agent-economy/agent-discovery.ts",
-  "src/app/api/search-index/route.ts",
-  "src/app/api/search.json/route.ts",
+  "src/lib/site-search/index.ts",
 ]
 
 const REQUIRED_KEYWORDS = [
@@ -29,23 +28,17 @@ const REQUIRED_KEYWORDS = [
   "Oracle Pools",
   "fair launch",
   "no premine",
-  // New strategic category.
-  "autonomous work clearing",
-  "autonomous work settlement",
-  "public proof surface",
-  "verifiable receipts",
-  "receipt bundles",
-  "programmable credit",
-  "task-conditioned",
-  "wallet policy",
-  "audit-gated",
-  "agent-discoverable",
-  "capability manifest",
+  // What this site is about.
+  "pay an AI agent",
+  "two of three reviewers",
+  "accepted",
+  "deadline",
+  "escrow",
+  "x402",
+  "ERC-8183",
   "MCP",
   "OpenAPI",
   "llms.txt",
-  "x402",
-  "AP2",
 ]
 
 const text = (

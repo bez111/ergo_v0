@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/blockchain-context")
 
 export default function BlockchainContextPage() {
   return (
@@ -59,12 +27,12 @@ export default function BlockchainContextPage() {
           The Blockchain Context represents data taken from the transaction and the state of the blockchain. The data for the blockchain context is stored in the global object <code className="bg-neutral-800 px-1 rounded">CONTEXT</code>. <code className="bg-neutral-800 px-1 rounded">CONTEXT</code>, therefore, contains the main entities that you will interact with to manipulate your contract's spending conditions.
         </div>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">HEIGHT</h3>
+        <h2 className="text-xl font-bold text-cyan-400 mb-3">HEIGHT</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
           An integer representing the height of the block currently being validated by miners. This value can be accessed using <code className="bg-neutral-800 px-1 rounded">HEIGHT</code>.
         </div>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">SELF</h3>
+        <h2 className="text-xl font-bold text-cyan-400 mb-3">SELF</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
           <code className="bg-neutral-800 px-1 rounded">SELF</code> represents the current eUTXO input box which holds the ErgoScript contract. The <code className="bg-neutral-800 px-1 rounded">SELF</code> box is of type <code className="bg-neutral-800 px-1 rounded">Box</code>, containing information relevant to the specified eUTXO, such as:
         </div>
@@ -76,34 +44,34 @@ export default function BlockchainContextPage() {
           <li>The box registers</li>
         </ul>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">INPUTS</h3>
+        <h2 className="text-xl font-bold text-cyan-400 mb-3">INPUTS</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
           The eUTXOs used as input boxes to be spent in the transaction. These boxes are stored in a collection and can be accessed using the object called <code className="bg-neutral-800 px-1 rounded">INPUTS</code>. The <code className="bg-neutral-800 px-1 rounded">SELF</code> box is part of this input box collection.
         </div>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">Data Inputs</h3>
+        <h2 className="text-xl font-bold text-cyan-400 mb-3">Data Inputs</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
           Data inputs are input eUTXOs that are not spent in the transaction. They serve as 'read-only' boxes, usually holding information necessary for the spending conditions of the contract. Data inputs can be accessed using <code className="bg-neutral-800 px-1 rounded">CONTEXT.dataInputs</code>.
         </div>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">OUTPUTS</h3>
+        <h2 className="text-xl font-bold text-cyan-400 mb-3">OUTPUTS</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
           The output box eUTXOs that will be created by the transaction. This collection can be accessed using the <code className="bg-neutral-800 px-1 rounded">OUTPUTS</code> object.
         </div>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">Headers</h3>
+        <h2 className="text-xl font-bold text-cyan-400 mb-3">Headers</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
           Block headers are available through the <code className="bg-neutral-800 px-1 rounded">CONTEXT.headers</code> function. The <code className="bg-neutral-800 px-1 rounded">headers</code> function returns a collection holding the last 10 block headers preceding the current <code className="bg-neutral-800 px-1 rounded">HEIGHT</code>. Using this function allows your contract to gain insight into the most recent blocks before the current transaction's execution context. Each <code className="bg-neutral-800 px-1 rounded">Header</code> object in the collection returned by <code className="bg-neutral-800 px-1 rounded">headers</code> holds various information, much of which pertains to the block miner, such as the miner's public key (PK), the nonce used to find the block, and the votes the miner submitted when the block was mined.
         </div>
 
-        <h3 className="text-xl font-bold text-cyan-400 mb-3">Pre-Headers</h3>
+        <h2 className="text-xl font-bold text-cyan-400 mb-3">Pre-Headers</h2>
         <div className="text-gray-300 mb-6 max-w-2xl">
           The <code className="bg-neutral-800 px-1 rounded">CONTEXT.preHeader</code> function gives your contract access to the <code className="bg-neutral-800 px-1 rounded">PreHeader</code>. The <code className="bg-neutral-800 px-1 rounded">PreHeader</code> object represents all the information available to miners attempting to find the next block. Because each block miner must insert their own information to properly mine a block, the data contained within each <code className="bg-neutral-800 px-1 rounded">PreHeader</code> object varies depending on who mines the block. This means your contract could execute differently depending on who mines the block containing the transaction that spends your contract's box.
         </div>
 
         <h2 className="text-2xl font-bold text-cyan-400 mb-4">Example</h2>
 
-        <CodeBlock>{`{
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`{
 	// Focus on how we are accessing this data and using it in our contract
 
 	// Checking if the id of our first input box is the same as the id of our output box

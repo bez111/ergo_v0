@@ -27,15 +27,10 @@
  *    }
  * 
  * 2. Only include fields that should be translated
- *    Technical fields (slug, color, matrixRows) remain from the original
+ *    Technical fields (slug, color) remain from the original
  */
 
-import {
-type ComparisonData,
-type ComparisonRow,
-comparisons,
-getComparisonBySlug as getOriginalComparisonBySlug
-} from './comparisons'
+import { type ComparisonData, type ComparisonRow } from './comparisons'
 
 export interface ComparisonTranslation {
   seoTitle?: string
@@ -57,7 +52,8 @@ export interface ComparisonTranslation {
     question: string
     answer: string
   }>
-  matrixRows?: ComparisonRow[]
+  /** In the order of the English rows. */
+  matrixRows?: Pick<ComparisonRow, "feature" | "ergo" | "competitor">[]
 }
 
 export type ComparisonTranslations = Record<string, ComparisonTranslation>
@@ -102,41 +98,10 @@ export function getLocalizedComparison(
     },
     sections: mergedSections,
     faq: translation.faq || comparison.faq,
-    matrixRows: translation.matrixRows || comparison.matrixRows,
+    matrixRows: comparison.matrixRows.map((row, index) => ({ ...row, ...translation.matrixRows?.[index] })),
   }
 }
 
-/**
- * Get all comparisons with localization applied
- */
-export function getLocalizedComparisons(
-  translations?: ComparisonTranslations
-): ComparisonData[] {
-  return comparisons.map(comparison => getLocalizedComparison(comparison, translations))
-}
-
-/**
- * Get a single comparison by slug with localization
- */
-export function getLocalizedComparisonBySlug(
-  slug: string,
-  translations?: ComparisonTranslations
-): ComparisonData | undefined {
-  const comparison = getOriginalComparisonBySlug(slug)
-  if (!comparison) return undefined
-  return getLocalizedComparison(comparison, translations)
-}
-
-/**
- * Get other comparisons (for navigation) with localization
- */
-export function getOtherLocalizedComparisons(
-  currentSlug: string,
-  translations?: ComparisonTranslations
-): ComparisonData[] {
-  return getLocalizedComparisons(translations).filter(c => c.slug !== currentSlug)
-}
-
 // Re-export for convenience
-export { comparisons,getComparisonBySlug,type ComparisonData,type ComparisonRow } from './comparisons'
+export { type ComparisonData, type ComparisonRow } from './comparisons'
 

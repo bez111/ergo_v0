@@ -1,4 +1,6 @@
-import React from "react"
+import { docsMetadata } from "@/lib/seo/docs-metadata"
+
+export const metadata = docsMetadata("/docs/miners/Miner-Tooling/lithos")
 
 export default function LithosPage() {
   return (

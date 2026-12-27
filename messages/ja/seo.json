@@ -1,52 +1,23 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — 自律的な仕事のための Public Proof Surface",
-    "defaultDescription": "Ergoは、自律的な仕事のためのPoW/eUTXO清算レイヤー兼public proof surfaceです。プログラム可能な受諾ルール、receipt bundle、wallet policy、DeFi、監査ゲート付き settlement を扱います。",
+    "defaultTitle": "Ergoブロックチェーン：AIエージェントへの支払いと開かれたお金",
+    "defaultDescription": "AIエージェントには、承認された成果にだけ支払う。Ergoブロックチェーンの仕組み、コントラクト、ウォレット、マイニングの案内もあります。",
     "keywords": "自律的な仕事の清算, public proof surface, 検証可能なreceipt, wallet policy, agent economy, agentic blockchain, blockchain for AI agents, ergo blockchain, 暗号通貨, DeFi, スマートコントラクト, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
-        "title": "Ergo — 自律的な仕事が支払われ、証明され、清算される場所",
-        "description": "自律的な仕事のためのPoW/eUTXO清算レイヤー兼public proof surface。見積もり、プログラム可能な受諾、receipt bundle、wallet policy、監査ゲート付き settlement を提供します。",
-        "keywords": "agentic blockchain, エージェンティックブロックチェーン, blockchain for AI agents, AIエージェントブロックチェーン, autonomous AI payments blockchain, 自律型AI決済, AI agent payments, AIエージェント決済, ergo blockchain, Ergoブロックチェーン, decentralized finance, 分散型金融, MEV resistant blockchain, MEV耐性ブロックチェーン, eUTXO model, eUTXOモデル, censorship resistant money, 検閲耐性通貨, ASIC resistant mining, ASIC耐性マイニング, fair launch cryptocurrency, フェアローンチ暗号通貨, programmable money, プログラマブルマネー, financial sovereignty, 金融主権, cypherpunk blockchain, サイファーパンクブロックチェーン, DeFi, privacy, プライバシー, sound money, 健全な通貨, ergo agent economy, Ergoエージェントエコノミー",
+        "title": "AIエージェントへの支払いは、成果が承認されてから | Ergoブロックチェーン",
+        "description": "お金はErgoブロックチェーン上のコントラクトで待っています。審査員3人のうち2人が成果を認めると、エージェントに支払われます。期限が過ぎれば、あなたに戻ります。",
+        "keywords": "AIエージェントへの支払い, AIエージェント決済, エージェント向けエスクロー, 承認後の支払い, 審査員つきコントラクト, x402, ERC-8183, Ergoブロックチェーン, ErgoScript",
         "og": {
-          "title": "Ergo — 自律的な仕事のための Public Proof Surface",
-          "description": "PoW + eUTXO + ErgoScriptにより、プログラム可能なクレジット、検証可能なreceipt、wallet policy、監査ゲート付きagent settlementを実現します。",
+          "title": "AIエージェントへの支払いは、成果が承認されてから",
+          "description": "Ergoブロックチェーン上のコントラクトが、審査員3人のうち2人が成果を認めるまでお金を預かります。",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — 自律的な仕事のための Public Proof Surface"
+          "imageAlt": "AIエージェントへの支払いは、成果が承認されてから。Ergoブロックチェーン。"
         },
         "twitter": {
-          "title": "Ergo — 自律的な仕事のための Public Proof Surface",
-          "description": "自律的な仕事のsettlementのためのPoW + eUTXO。プログラム可能なクレジット、receipt bundle、wallet policy、監査ゲート付きmainnet claim。"
-        },
-        "heroImageAlt": "Ergo Platform — 自律的な仕事のための Public Proof Surface"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "Ergoとは何ですか？",
-            "answer": "Ergoは、プログラマブルで検閲耐性のある通貨のための、安全なオープンソースのプルーフ・オブ・ワーク（PoW）ブロックチェーンです。eUTXOモデルを採用し、ビットコインのセキュリティとスマートコントラクト機能を組み合わせ、オプションのプライバシー機能と予測可能な低手数料（約$0.01）を提供します。"
-          },
-          {
-            "question": "ERGの購入方法は？",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "Ergoは良い投資対象ですか？",
-            "answer": "Ergoの総供給量は9,770万ERGで固定されており、プレマインなし、フェアローンチです。独自技術（eUTXO、Sigma Protocols）を持つPoWブロックチェーンです。他の暗号通貨と同様に、自己調査を行い、損失を許容できる範囲でのみ投資してください。"
-          },
-          {
-            "question": "なぜErgoは自律的な仕事のsettlementに適しているのですか？",
-            "answer": "ErgoのeUTXOモデルは決定論的なコストを提供し、ErgoScriptは受諾ルールをコード化でき、Babel Feesはネイティブトークンの事前準備を減らします。receipt workflowは支払い、検証、settlementを結びます。現在のagent-economy stackは、audit gateが開くまでtestnet-firstです。"
-          },
-          {
-            "question": "Ergoを始めるには？",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "Ergoに対応しているウォレットは？",
-            "answer": "主なErgoウォレットには、Nautilus（ブラウザ拡張機能）、SAFEW（高機能ウェブウォレット）、Ergo Mobileウォレット（iOS/Android）、Terminus（モバイル）、Satergo（デスクトップ）があります。Ledger連携によるハードウェアウォレットもサポートされています。"
-          }
-        ]
+          "title": "AIエージェントへの支払いは、成果が承認されてから",
+          "description": "Ergoブロックチェーン上のコントラクトが、審査員3人のうち2人が成果を認めるまでお金を預かります。"
+        }
       }
     }
   },
@@ -66,15 +37,23 @@
     "faq": "よくある質問",
     "playbooks": "プレイブック",
     "patterns": "開発パターン",
-    "github": "GitHub",
     "grants": "グラント",
     "blog": "ブログ",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "無断複製・転載を禁じます。",
-    "copyright": "© {{year}} ERGO PLATFORM. 無断複製・転載を禁じます。",
     "openSource": "ERGOはオープンソースプロジェクトです。",
-    "contributeOnGithub": "GITHUBでコントリビュート"
+    "contributeOnGithub": "GITHUBでコントリビュート",
+    "tagline": "このサイトは、Ergoブロックチェーンを使ったAIエージェントへの支払いを扱っています。ウォレット、取引所、ニュースは、Ergoのメインサイト<main>ergoplatform.org</main>にあります。",
+    "socials": "SNSのErgo",
+    "label": "サイトのフッター",
+    "build": "開発",
+    "agents": "エージェント",
+    "demos": "デモ",
+    "legal": "法的情報",
+    "terms": "利用条件",
+    "risk": "リスク",
+    "security": "セキュリティ",
+    "officialDomains": "公式ドメイン",
+    "agentsTitle": "エージェントへの支払い",
+    "aboutErgo": "Ergoについて",
+    "thisSite": "このサイト"
   }
 }

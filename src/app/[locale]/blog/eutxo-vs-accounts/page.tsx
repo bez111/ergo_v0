@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { EutxoVsAccountsClient } from "./EutxoVsAccountsClient"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 const origin = siteConfig.siteUrl
@@ -18,15 +18,6 @@ const SEO = {
     "deterministic execution", "sigma protocols", "defi security"
   ],
 }
-
-// FAQ Content
-const FAQ_ITEMS = [
-  { question: "What is the core difference between eUTXO and accounts?", answer: "eUTXO targets specific boxes with immutable code per box and explicit state transitions; accounts update a global mutable state. eUTXO reduces cross-contract interference and enables safe parallelism on disjoint boxes." },
-  { question: "Is eUTXO private by default?", answer: "No. Privacy is optional but powerful: Sigma protocols enable confidential yet auditable flows (mixing, ring/threshold proofs, selective disclosure)." },
-  { question: "How does composability work without global state?", answer: "Through explicit patterns (singleton/state boxes), off-chain transaction builders, and well-defined invariants. Composition is more explicit, outcomes more predictable." },
-  { question: "Why does parallelism improve on eUTXO?", answer: "Independent transactions that spend different boxes do not contend on a shared ledger cell; conflicts localize to specific boxes instead of rippling across a global state." },
-  { question: "Where should developers start?", answer: "Begin with the eUTXO intro, ErgoScript examples, and try the eUTXO visualizer to understand explicit state transitions." }
-]
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -64,11 +55,6 @@ export default function EutxoVsAccountsPage() {
       keywords: SEO.keywords,
       proficiencyLevel: "Intermediate",
     }),
-    createBreadcrumbSchema([
-      { name: "Blog", href: "/blog" },
-      { name: "eUTXO vs Accounts", href: "/blog/eutxo-vs-accounts" },
-    ], false),
-    createFAQSchema(FAQ_ITEMS),
   ]
 
   return (

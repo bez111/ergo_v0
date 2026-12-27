@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { setRequestLocale } from "next-intl/server"
 import { DemoDetailPage } from "../_components/demo-detail-page"
 import { getAgentDemo } from "../_data"
 import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
@@ -28,6 +29,7 @@ export async function generateMetadata({
   }
 }
 
-export default function McpPaidToolDemoPage() {
+export default async function McpPaidToolDemoPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   return <DemoDetailPage demo={demo} />
 }

@@ -1,20 +1,10 @@
 "use client"
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
+/* eslint-disable react/no-unescaped-entities */
 
-import React, { useState } from "react"
-import { motion } from "framer-motion"
-import { 
-  CheckCircle, 
-  Target, 
-  Users, 
-  MessageSquare, 
-  TrendingUp,
-  Globe,
-  ExternalLink,
-  ChevronDown,
-  ArrowRight
-} from "lucide-react"
+import { Link } from "@/i18n/navigation"
+import { useState } from "react"
+import { CheckCircle, Target, Users, MessageSquare, TrendingUp, Globe, ExternalLink, ChevronDown, ArrowRight } from "lucide-react"
 
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -24,10 +14,10 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { coreChannels, guideSteps, faqsData, additionalPlatforms } from "./marketing-guide.data"
+import { FaqItem } from "@/components/faq-item"
 
 export function MarketingGuideClient() {
   const [openSections, setOpenSections] = useState<string[]>(['why-matters'])
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
   const [expandedCategories, setExpandedCategories] = useState<string[]>([])
 
   const breadcrumbItems = [
@@ -42,7 +32,6 @@ export function MarketingGuideClient() {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
-
 
   const toggleCategory = (categoryTitle: string) => {
     setExpandedCategories(prev => 
@@ -59,12 +48,7 @@ export function MarketingGuideClient() {
         <Breadcrumbs items={[...breadcrumbItems, { name: "Marketing Guide", href: "/start/community/marketing" }]} variant="hidden" />
         
         {/* Hero Section */}
-        <motion.section 
-          initial={{ opacity: 0, y: 30 }} 
-            animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }} 
-          className="pt-28 pb-10 px-4"
-        >
+        <section className="pt-28 pb-10 px-4">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -91,21 +75,17 @@ export function MarketingGuideClient() {
                     </a>
                   </Button>
                   <Button asChild variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 px-6 py-3 rounded-xl">
-                    <a 
+                    <Link 
                       href="/infographics"
                       aria-label="Open Ergo infographics hub"
                       title="Open Ergo infographics hub"
                     >
                       Explore Infographics
-                    </a>
+                    </Link>
                   </Button>
                 </div>
                       </div>
-                      <motion.div
-                className="relative z-10" 
-                whileHover={{ scale: 1.02 }} 
-                transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              >
+                      <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                 <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                   <h3 className="text-2xl font-bold mb-6 text-center text-white">Core Channels</h3>
                   <div className="grid grid-cols-1 gap-4">
@@ -135,35 +115,19 @@ export function MarketingGuideClient() {
                     ))}
                           </div>
                         </div>
-              </motion.div>
+              </div>
                       </div>
                     </div>
-        </motion.section>
+        </section>
 
         {/* Quick TL;DR Section */}
-        <motion.section 
-          className="py-12 px-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
+        <section className="py-12 px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-8 text-white">
               Get Started in 3 Steps
             </h2>
-            <motion.div 
-              initial="hidden" 
-              animate="visible" 
-              variants={{ 
-                hidden: { opacity: 0, y: 24 }, 
-                visible: { opacity: 1, y: 0, transition: { staggerChildren: 0.07 } } 
-              }} 
-              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 items-stretch"
-            >
-              <motion.div 
-                variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }} 
-                className="relative h-full"
-              >
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 items-stretch">
+              <div className="relative h-full">
                 <Card className="relative bg-black/80 border border-white/10 rounded-3xl transition-all duration-300 hover:bg-black/90 hover:border-orange-400/40 h-full flex flex-col cursor-pointer group">
                   <CardContent className="p-8 flex-1 flex flex-col">
                     <div className="flex items-center gap-3 mb-3">
@@ -183,12 +147,9 @@ export function MarketingGuideClient() {
                     </div>
                   </CardContent>
                 </Card>
-          </motion.div>
+          </div>
 
-          <motion.div
-                variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }} 
-                className="relative h-full"
-              >
+          <div className="relative h-full">
                 <Card className="relative bg-black/80 border border-white/10 rounded-3xl transition-all duration-300 hover:bg-black/90 hover:border-orange-400/40 h-full flex flex-col cursor-pointer group">
                   <CardContent className="p-8 flex-1 flex flex-col">
                     <div className="flex items-center gap-3 mb-3">
@@ -208,12 +169,9 @@ export function MarketingGuideClient() {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
 
-              <motion.div 
-                variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }} 
-                className="relative h-full"
-              >
+              <div className="relative h-full">
                 <Card className="relative bg-black/80 border border-white/10 rounded-3xl transition-all duration-300 hover:bg-black/90 hover:border-orange-400/40 h-full flex flex-col cursor-pointer group">
                   <CardContent className="p-8 flex-1 flex flex-col">
                     <div className="flex items-center gap-3 mb-3">
@@ -233,18 +191,13 @@ export function MarketingGuideClient() {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
-          </motion.div>
+              </div>
           </div>
-        </motion.section>
+          </div>
+        </section>
 
         {/* On This Page Navigation */}
-        <motion.section 
-          className="py-8 px-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
+        <section className="py-8 px-4">
           <div className="max-w-6xl mx-auto">
             <div className="bg-black/60 border border-white/10 rounded-2xl p-6">
               <h3 className="text-lg font-semibold text-white mb-4">On this page:</h3>
@@ -256,7 +209,7 @@ export function MarketingGuideClient() {
                       className="px-3 py-2 rounded-full border border-white/10 hover:border-orange-400/50 hover:text-orange-300 text-neutral-400 transition-all duration-300 flex items-center gap-2"
                       aria-label={`Jump to ${step.title}`}
                     >
-                      <span className="w-5 h-5 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xs font-bold">
+                      <span className="w-5 h-5 shrink-0 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xs font-bold">
                         {index + 1}
                       </span>
                       {step.title}
@@ -266,7 +219,7 @@ export function MarketingGuideClient() {
               </ul>
             </div>
                       </div>
-        </motion.section>
+        </section>
 
         {/* Step-by-Step Guide */}
         <div className="py-14 px-4 max-w-6xl mx-auto">
@@ -717,28 +670,8 @@ export function MarketingGuideClient() {
             Frequently Asked Questions
           </h2>
           <div className="space-y-4">
-            {faqsData.map((faq, index) => (
-              <Card key={faq.id} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl">
-                <Collapsible 
-                  open={openFAQ === index} 
-                  onOpenChange={(open) => setOpenFAQ(open ? index : null)}
-                >
-                  <CollapsibleTrigger asChild>
-                    <button className="w-full" aria-label={`Toggle FAQ: ${faq.q}`}>
-                      <CardContent className="p-6 flex items-center justify-between hover:bg-black/70 transition-colors">
-                        <h3 className="text-lg font-semibold text-left text-white">{faq.q}</h3>
-                        <ChevronDown 
-                          className={`w-5 h-5 text-neutral-400 transition-transform ${
-                            openFAQ === index ? "rotate-180" : ""
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </CardContent>
-                    </button>
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                    <CardContent className="px-6 pb-6 pt-0">
-                      <div className="text-neutral-300 leading-relaxed">
+            {faqsData.map((faq) => (
+              <FaqItem key={faq.id} question={faq.q}>
                         <p className="mb-4">{faq.a}</p>
                         {faq.links && (
                           <div className="space-y-2">
@@ -759,11 +692,7 @@ export function MarketingGuideClient() {
                             </div>
                         </div>
                         )}
-                    </div>
-                  </CardContent>
-              </CollapsibleContent>
-            </Collapsible>
-              </Card>
+                    </FaqItem>
             ))}
           </div>
         </section>
@@ -786,7 +715,7 @@ export function MarketingGuideClient() {
                 aria-label="Join Marketing Discord - Opens in new tab"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <Users className="w-6 h-6 text-orange-400" aria-hidden="true" />
                   </div>
                   <div className="flex-1">
@@ -812,7 +741,7 @@ export function MarketingGuideClient() {
                 aria-label="Get Source Content - Opens blog in new tab"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <Globe className="w-6 h-6 text-orange-400" aria-hidden="true" />
                   </div>
                   <div className="flex-1">

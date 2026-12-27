@@ -1,10 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ChevronLeft, AlertTriangle, Info, Terminal, ExternalLink } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ChevronLeft, AlertTriangle, Info } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/testnet/cpu-mining")
 
 const conf = `ergo {
   networkType = "testnet"

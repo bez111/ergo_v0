@@ -4,6 +4,7 @@ import { MarkdownBlogPost } from "@/components/blog/markdown-blog-post"
 import type { ArticleFrontMatter } from "@/components/blog/markdown-blog-post"
 import { siteConfig } from "@/config/site-config"
 import { getBlogCmsArticle } from "@/lib/blog-cms/storage"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo/share-image"
 
 export const revalidate = 300
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: BlogCmsPageProps): Promise<Me
 
   const title = String(article.frontMatter.seo_title ?? article.entry.title)
   const description = String(article.frontMatter.meta_description ?? article.entry.excerpt)
-  const image = article.entry.hero?.jpgUrl ?? "/og/blog.svg"
+  const image = article.entry.hero?.jpgUrl ?? DEFAULT_SHARE_IMAGE
   const canonical = `${siteConfig.siteUrl}/blog/${article.entry.slug}`
 
   return {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: BlogCmsPageProps): Promise<Me
     alternates: { canonical },
     openGraph: {
       type: "article",
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       url: canonical,
       title,
       description,
@@ -67,7 +68,7 @@ export default async function BlogCmsArticlePage({ params }: BlogCmsPageProps) {
     <MarkdownBlogPost
       slug={slug}
       locale={locale}
-      heroImage={article.entry.hero?.jpgUrl ?? "/og/blog.svg"}
+      heroImage={article.entry.hero?.jpgUrl ?? DEFAULT_SHARE_IMAGE}
       article={{ frontMatter: article.frontMatter as ArticleFrontMatter, body: article.body }}
       trusted={false}
     />

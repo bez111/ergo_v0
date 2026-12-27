@@ -1,6 +1,6 @@
 'use client'
 
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Home, RefreshCw } from "lucide-react"
 
 export default function Error({
@@ -31,7 +31,7 @@ export default function Error({
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={() => reset()}
-              className="inline-flex items-center justify-center gap-2 bg-orange-500 text-white hover:bg-orange-600 font-mono uppercase tracking-wider border-2 border-orange-500 px-6 py-3 rounded-md transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-orange-500 text-black hover:bg-orange-600 font-mono uppercase tracking-wider border-2 border-orange-500 px-6 py-3 rounded-md transition-colors"
             >
               <RefreshCw className="w-4 h-4" />
               Try Again

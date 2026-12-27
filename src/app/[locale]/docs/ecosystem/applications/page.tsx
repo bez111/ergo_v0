@@ -1,15 +1,10 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import {
-  Store,
-  PawPrint,
-  Globe,
-  ChevronRight
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Store, Globe } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/applications")
 
 const applications = [
   {
@@ -55,10 +50,10 @@ export default function ApplicationsPage() {
             className="group bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[180px] cursor-pointer relative"
           >
             <div>
-              <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+              <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
                 <app.icon className={`w-6 h-6 ${app.color}`} />
                 {app.title}
-              </h3>
+              </h2>
               <p className="text-gray-300 leading-relaxed mb-4">
                 {app.description}
               </p>

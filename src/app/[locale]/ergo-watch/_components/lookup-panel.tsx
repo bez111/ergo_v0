@@ -64,7 +64,7 @@ export function ErgoWatchLookupPanel() {
         onChange={(event) => setQuery(event.target.value)}
         placeholder={t("input")}
         aria-label={t("input")}
-        className="mb-4 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 font-mono text-sm text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-orange-500/40"
+        className="mb-4 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 font-mono text-sm text-white outline-none transition-colors placeholder:text-neutral-400 focus:border-orange-500/40"
       />
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -72,10 +72,10 @@ export function ErgoWatchLookupPanel() {
           disabled ? (
             <div
               key={link.label}
-              className="rounded-2xl border border-white/8 bg-white/[0.03] p-4 opacity-55"
+              className="rounded-2xl border border-white/8 bg-white/[0.03] p-4"
             >
               <p className="font-bold text-white">{link.label}</p>
-              <p className="mt-1 text-sm leading-relaxed text-neutral-500">{link.body}</p>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-400">{link.body}</p>
             </div>
           ) : (
             <a

@@ -1,52 +1,23 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — Özerk çalışma için public proof surface",
-    "defaultDescription": "Ergo, özerk çalışma için PoW/eUTXO clearing katmanı ve public proof surface sunar: programlanabilir kabul kuralları, receipt bundle'ları, wallet policy, DeFi ve audit-gated settlement.",
+    "defaultTitle": "Ergo blokzinciri: yapay zekâ ajanlarına ödeme ve açık para",
+    "defaultDescription": "Yapay zekâ ajanlarına yalnızca kabul edilen iş için ödeyin ve Ergo blokzincirini tanıyın: sözleşmeler, cüzdanlar, madencilik ve kılavuzlar.",
     "keywords": "özerk çalışma settlement, public proof surface, doğrulanabilir receipt, wallet policy, agent economy, agentic blockchain, AI ajanlar için blok zinciri, ergo blok zinciri, kripto para, DeFi, akıllı sözleşmeler, Ergo, eUTXO, proof of work",
     "home": {
       "meta": {
-        "title": "Ergo — Özerk çalışmanın ödendiği, kanıtlandığı ve sonuçlandırıldığı yer",
-        "description": "Özerk çalışma için PoW/eUTXO clearing katmanı ve public proof surface: teklifler, programlanabilir kabul, receipt bundle'ları, wallet policy ve audit-gated settlement.",
-        "keywords": "ajanlık blok zinciri, agentic blockchain, AI ajanlar için blok zinciri, blockchain for AI agents, özerk AI ödeme blok zinciri, autonomous AI payments blockchain, AI ajan ödemeleri, AI agent payments, ergo blok zinciri, ergo blockchain, merkeziyetsiz finans, decentralized finance, MEV dirençli blok zinciri, MEV resistant blockchain, eUTXO modeli, eUTXO model, sansüre dirençli para, censorship resistant money, ASIC dirençli madencilik, ASIC resistant mining, adil başlangıç kripto parası, fair launch cryptocurrency, programlanabilir para, programmable money, finansal egemenlik, financial sovereignty, cypherpunk blok zinciri, cypherpunk blockchain, DeFi, gizlilik, privacy, sağlam para, sound money, ergo agent economy",
+        "title": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin | Ergo blokzinciri",
+        "description": "Para, Ergo blokzincirindeki bir sözleşmede bekler. Üç denetçiden ikisi sonucu kabul edince ajana ödenir. Son tarih geçerse parayı geri alırsınız.",
+        "keywords": "yapay zekâ ajanına ödeme, ajan ödemeleri, ajanlar için emanet, kabulden sonra ödeme, denetçili sözleşme, x402, ERC-8183, Ergo blokzinciri, ErgoScript",
         "og": {
-          "title": "Ergo — Özerk çalışma için public proof surface",
-          "description": "Programlanabilir kredi, doğrulanabilir receipt'ler, wallet policy ve audit-gated ajan settlement için PoW + eUTXO + ErgoScript.",
+          "title": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin",
+          "description": "Ergo blokzincirindeki bir sözleşme, üç denetçiden ikisi sonucu kabul edene kadar parayı tutar.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Özerk çalışma için public proof surface"
+          "imageAlt": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin. Ergo blokzinciri."
         },
         "twitter": {
-          "title": "Ergo — Özerk çalışma için public proof surface",
-          "description": "Özerk çalışma settlement için PoW + eUTXO: programlanabilir kredi, receipt bundle'ları, wallet policy ve audit-gated mainnet claim'leri."
-        },
-        "heroImageAlt": "Ergo Platform — Özerk çalışma için public proof surface"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "Ergo nedir?",
-            "answer": "Ergo, programlanabilir ve sansüre dirençli para için güvenli, açık kaynaklı bir İş Kanıtı (Proof-of-Work) blok zinciridir. Bitcoin'in güvenliğini akıllı sözleşme yetenekleriyle, isteğe bağlı gizlilikle ve öngörülebilir düşük ücretlerle (~$0,01) birleştiren eUTXO modelini kullanır."
-          },
-          {
-            "question": "ERG nasıl satın alınır?",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet, then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Ergo iyi bir yatırım mıdır?",
-            "answer": "Ergo, ön madenciliği ve adil başlangıcı olmayan 97,7 milyon ERG sabit arzına sahiptir. Benzersiz teknolojiye (eUTXO, Sigma Protocols) sahip bir İş Kanıtı blok zinciridir. Her kripto parada olduğu gibi, kendi araştırmanızı yapın ve kaybetmeyi göze alabileceğiniz kadar yatırım yapın."
-          },
-          {
-            "question": "Ergo özerk çalışma settlement için neden güçlü bir uyum sağlar?",
-            "answer": "Ergo'nun eUTXO modeli deterministik maliyetler sunar, ErgoScript kabul kurallarını kodlayabilir, Babel Fees native token ön yükleme ihtiyacını azaltır ve receipt workflow'ları ödeme, doğrulama ve settlement'ı birbirine bağlar. Mevcut agent-economy stack'i audit gate'ler açılana kadar testnet-first kalır."
-          },
-          {
-            "question": "Ergo'ya nasıl başlanır?",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "Ergo'yu hangi cüzdanlar destekler?",
-            "answer": "Popüler Ergo cüzdanları arasında Nautilus (tarayıcı uzantısı), SAFEW (tam özellikli web cüzdanı), Ergo Mobil Cüzdanı (iOS/Android), Terminus (mobil) ve Satergo (masaüstü) bulunur. Ledger entegrasyonu aracılığıyla donanım cüzdan desteği de mevcuttur."
-          }
-        ]
+          "title": "Yapay zekâ ajanına yalnızca iş kabul edilince ödeyin",
+          "description": "Ergo blokzincirindeki bir sözleşme, üç denetçiden ikisi sonucu kabul edene kadar parayı tutar."
+        }
       }
     }
   },
@@ -66,15 +37,23 @@
     "faq": "SSS",
     "playbooks": "Kılavuzlar",
     "patterns": "Geliştirici Kalıpları",
-    "github": "GitHub",
     "grants": "Hibeler",
     "blog": "Blog",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "TÜM HAKLAR SAKLIDIR.",
-    "copyright": "© {{year}} ERGO PLATFORM. TÜM HAKLAR SAKLIDIR.",
     "openSource": "ERGO AÇIK KAYNAK BİR PROJEDİR.",
-    "contributeOnGithub": "GITHUB'DA KATKI SAĞLA"
+    "contributeOnGithub": "GITHUB'DA KATKI SAĞLA",
+    "tagline": "Bu site, Ergo blokzincirinde yapay zekâ ajanlarına nasıl ödeme yapılacağını anlatır. Cüzdanların, borsaların ve haberlerin bulunduğu ana Ergo sitesi <main>ergoplatform.org</main> adresindedir.",
+    "socials": "Sosyal ağlarda Ergo",
+    "label": "Site alt bilgisi",
+    "build": "Geliştirme",
+    "agents": "Ajanlar",
+    "demos": "Demolar",
+    "legal": "Yasal bilgiler",
+    "terms": "Koşullar",
+    "risk": "Riskler",
+    "security": "Güvenlik",
+    "officialDomains": "Resmî alan adları",
+    "agentsTitle": "Ajanlara ödeme",
+    "aboutErgo": "Ergo hakkında",
+    "thisSite": "Bu site"
   }
 }

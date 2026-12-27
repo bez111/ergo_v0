@@ -1,88 +1,37 @@
-"use client";
+"use client"
 
-/* eslint-disable react-hooks/set-state-in-effect */
+import { useCallback, useState } from "react"
 
-import { useState, useEffect } from 'react';
+const KEY = "searchHistory"
+const LIMIT = 10
 
-export interface SearchHistoryItem {
-  query: string;
-  timestamp: number;
-  pinned: boolean;
+/** Earlier versions stored objects, or strings, under the same key. */
+function read(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]")
+    if (!Array.isArray(saved)) return []
+    const queries = saved.map((entry) => (typeof entry === "string" ? entry : entry?.query))
+    return [...new Set(queries.filter((query): query is string => typeof query === "string" && query.trim() !== ""))].slice(0, LIMIT)
+  } catch {
+    return []
+  }
 }
 
+/** Recent searches in this browser. Use it in client-only components: the first render reads storage. */
 export function useSearchHistory() {
-  const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>([]);
+  const [searchHistory, setSearchHistory] = useState(read)
 
-  // Загружаем историю из localStorage при инициализации
-  useEffect(() => {
-    const saved = localStorage.getItem('searchHistory');
-    if (saved) {
-      try {
-        setSearchHistory(JSON.parse(saved));
-      } catch (e) {
-        console.error('Failed to parse search history:', e);
-      }
+  const save = useCallback((next: string[]) => {
+    setSearchHistory(next)
+    try {
+      if (next.length) localStorage.setItem(KEY, JSON.stringify(next))
+      else localStorage.removeItem(KEY)
+    } catch {
+      // Private browsing or a full storage: the list still works until the page closes.
     }
-  }, []);
+  }, [])
 
-  // Сохраняем историю в localStorage
-  const addToHistory = (query: string) => {
-    if (!query.trim()) return;
-    
-    const newItem: SearchHistoryItem = {
-      query: query.trim(),
-      timestamp: Date.now(),
-      pinned: false
-    };
-    
-    const newHistory = [
-      newItem,
-      ...searchHistory.filter(item => item.query !== query.trim())
-    ].slice(0, 20); // Ограничиваем 20 последними запросами
-    
-    setSearchHistory(newHistory);
-    localStorage.setItem('searchHistory', JSON.stringify(newHistory));
-  };
-
-  const togglePinned = (query: string) => {
-    const newHistory = searchHistory.map(item => 
-      item.query === query 
-        ? { ...item, pinned: !item.pinned }
-        : item
-    );
-    
-    setSearchHistory(newHistory);
-    localStorage.setItem('searchHistory', JSON.stringify(newHistory));
-  };
-
-  const removeFromHistory = (query: string) => {
-    const newHistory = searchHistory.filter(item => item.query !== query);
-    setSearchHistory(newHistory);
-    localStorage.setItem('searchHistory', JSON.stringify(newHistory));
-  };
-
-  const clearHistory = () => {
-    setSearchHistory([]);
-    localStorage.removeItem('searchHistory');
-  };
-
-  const getPinnedSearches = () => {
-    return searchHistory.filter(item => item.pinned);
-  };
-
-  const getRecentSearches = () => {
-    return searchHistory
-      .filter(item => !item.pinned)
-      .slice(0, 10);
-  };
-
-  return {
-    searchHistory,
-    addToHistory,
-    togglePinned,
-    removeFromHistory,
-    clearHistory,
-    getPinnedSearches,
-    getRecentSearches
-  };
-} 
+  const addToHistory = useCallback((query: string) => save([query, ...read().filter((item) => item !== query)].slice(0, LIMIT)), [save])
+  const clearHistory = useCallback(() => save([]), [save])
+  return { searchHistory, addToHistory, clearHistory }
+}

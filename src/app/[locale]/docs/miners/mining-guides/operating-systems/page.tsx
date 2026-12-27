@@ -1,11 +1,7 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { 
-  Monitor, 
-  Cpu, 
-  Shield, 
-  ExternalLink, 
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Shield,
   ArrowLeft,
   CheckCircle,
   Star,
@@ -15,9 +11,11 @@ import {
   Target,
   BarChart3,
   Zap,
-  HardDrive
+  HardDrive,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/mining-guides/operating-systems")
 
 export default function OperatingSystemsPage() {
   const operatingSystems = [
@@ -153,7 +151,7 @@ export default function OperatingSystemsPage() {
                   <div className="flex items-center gap-3">
                     <h3 className={`text-xl font-bold ${os.color}`}>{os.name}</h3>
                     {os.recommended && (
-                      <span className="bg-green-600 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                      <span className="bg-green-700 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
                         <Star className="w-3 h-3" />
                         Recommended
                       </span>
@@ -185,7 +183,7 @@ export default function OperatingSystemsPage() {
                     <ul className="space-y-1">
                       {os.cons.map((con, i) => (
                         <li key={i} className="flex items-center gap-2 text-sm text-gray-300">
-                          <div className="w-4 h-4 border border-red-400 rounded-full flex items-center justify-center">
+                          <div className="w-4 h-4 shrink-0 border border-red-400 rounded-full flex items-center justify-center">
                             <div className="w-2 h-2 bg-red-400 rounded-full"></div>
                           </div>
                           {con}
@@ -256,19 +254,19 @@ export default function OperatingSystemsPage() {
               <h3 className="text-lg font-semibold text-white mb-4">Getting Started</h3>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 bg-orange-600 rounded-full flex items-center justify-center text-white text-sm font-bold">1</div>
+                  <div className="w-6 h-6 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black text-sm font-bold">1</div>
                   <span className="text-gray-300">Create HiveOS account</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 bg-orange-600 rounded-full flex items-center justify-center text-white text-sm font-bold">2</div>
+                  <div className="w-6 h-6 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black text-sm font-bold">2</div>
                   <span className="text-gray-300">Download and flash image</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 bg-orange-600 rounded-full flex items-center justify-center text-white text-sm font-bold">3</div>
+                  <div className="w-6 h-6 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black text-sm font-bold">3</div>
                   <span className="text-gray-300">Configure farm and workers</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 bg-orange-600 rounded-full flex items-center justify-center text-white text-sm font-bold">4</div>
+                  <div className="w-6 h-6 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black text-sm font-bold">4</div>
                   <span className="text-gray-300">Start mining</span>
                 </div>
               </div>
@@ -281,7 +279,7 @@ export default function OperatingSystemsPage() {
       <div className="mb-12">
         <div className="bg-gradient-to-r from-cyan-900/20 to-cyan-800/20 border border-cyan-700/30 rounded-xl p-8">
           <h2 className="text-2xl font-bold text-cyan-400 mb-6">Cost Comparison</h2>
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-700">

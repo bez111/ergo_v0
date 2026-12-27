@@ -2,7 +2,7 @@
   "compare": {
     "page": {
       "seo": {
-        "title": "Ergo vs Bitcoin, Ethereum, Cardano — 全面对比 | Ergo",
+        "title": "Ergo vs Bitcoin, Ethereum, Cardano — 全面对比",
         "description": "将 Ergo 与 Bitcoin、Ethereum、Cardano、Monero 等进行比较。共识机制、智能合约、隐私与代币经济的横向分析。",
         "keywords": "Ergo 对比, Ergo vs Bitcoin, Ergo vs Ethereum, 区块链对比, Ergo vs Cardano, Ergo vs Monero, 加密货币对比, 最佳区块链"
       },
@@ -18,7 +18,7 @@
           "items": [
             {
               "question": "Ergo 比 Ethereum 更好吗？",
-              "answer": "Ergo 与 Ethereum 用途不同。Ergo 采用 eUTXO 模型，具有 MEV 抗性（无抢先交易），手续费可预测（约 $0.01），在 DeFi 方面更为安全。Ethereum 生态更大，开发者更多。对于希望公平、可预测交易且不受 MEV 提取影响的用户，Ergo 是更好的选择。"
+              "answer": "Ergo 与 Ethereum 的用途不同。Ergo 采用 eUTXO 模型，具备较强的 MEV 抗性和可预测的费用；Ethereum 则拥有更大的生态系统和更多开发者。如果你想要更公平、更可预测、较少受常见抢先交易影响的 DeFi，Ergo 会很有吸引力。"
             },
             {
               "question": "Ergo 与 Cardano 有何不同？",
@@ -34,7 +34,7 @@
             },
             {
               "question": "Ergo 的隐私性比 Monero 更强吗？",
-              "answer": "Ergo 的隐私是可选的，并可支持选择性披露工作流。实际法律合规取决于司法辖区、具体实现，以及协议周边的服务提供者。"
+              "answer": "Ergo 通过 Sigma 协议和 ErgoMixer 提供可选的隐私，Monero 的隐私则是强制的。Ergo 可以支持选择性披露，但法律合规性取决于司法管辖区、实现方式和服务提供商。追求最大匿名性时 Monero 更合适；需要结合智能合约的可编程隐私时，Ergo 更合适。"
             }
           ]
         }
@@ -70,152 +70,49 @@
       "securityFirst": "安全优先",
       "securityFirstDesc": "Ergo 的 eUTXO 模型消除了影响基于账户的链的整类漏洞。",
       "fairLaunch": "公平启动",
-      "fairLaunchDesc": "无 ICO、无预挖、无风险投资分配。所有 ERG 均通过挖矿获得，与 Bitcoin 一样。",
+      "fairLaunchDesc": "没有 ICO、没有预挖、没有投资者配额：95.57% 给矿工，4.43% 给国库。",
       "programmablePrivacy": "可编程隐私",
       "programmablePrivacyDesc": "Sigma 协议实现了无需可信设置的零知识证明，内置于核心协议中。",
       "readyToBuild": "准备在 Ergo 上构建了吗？",
       "readyToBuildDesc": "加入构建者社区，共同创造去中心化金融的未来。",
       "startBuilding": "开始构建",
       "exploreEcosystem": "探索生态系统"
-    },
-    "detail": {
-      "seo": {
-        "notFound": {
-          "title": "未找到对比页",
-          "description": "请求的对比页面不存在。"
-        },
-        "imageAltTemplate": "Ergo vs {name} 对比"
-      },
-      "allComparisons": "所有对比",
-      "featureComparison": "功能对比",
-      "deepDive": "深度解析",
-      "ergoAdvantage": "Ergo 优势",
-      "relatedInfographics": "相关信息图",
-      "faq": "常见问题",
-      "moreComparisons": "更多对比",
-      "readyToExperience": "准备体验 Ergo 了吗？",
-      "readyToExperienceDesc": "加入成千上万选择去中心化、安全性和财务自由的用户。",
-      "getWallet": "获取钱包",
-      "startBuilding": "开始构建",
-      "lastUpdated": "最后更新"
-    },
-    "features": {
-      "consensus": "共识机制",
-      "stateModel": "状态模型",
-      "smartContracts": "智能合约",
-      "privacy": "隐私",
-      "sustainability": "可持续性",
-      "lightClients": "轻客户端",
-      "miningAlgorithm": "挖矿算法",
-      "blockTime": "出块时间",
-      "launchModel": "启动模式",
-      "networkEffect": "网络效应"
     }
   },
   "comparePageClient": {
-    "breadcrumbTitle": "Ergo vs {name}",
     "heroVs": "vs",
     "heroTitle": "Ergo vs",
     "sections": {
       "featureComparison": "功能",
-      "featureComparisonHighlight": "对比",
-      "feature": "功能",
-      "advantageNote": "表示在该类别中的优势。最后更新：",
-      "deepDive": "深度",
-      "deepDiveHighlight": "解析",
+      "featureComparisonHighlight": "比较",
+      "advantageNote": "表示在该类别中具有优势。最后更新：",
+      "deepDive": "深入",
+      "deepDiveHighlight": "分析",
       "ergoAdvantage": "Ergo 优势",
       "relatedArticles": "相关",
       "relatedArticlesHighlight": "文章",
-      "minRead": "分钟阅读",
       "relatedInfographics": "相关",
       "relatedInfographicsHighlight": "信息图",
       "faq": "常见",
       "faqHighlight": "问题",
       "moreComparisons": "更多",
-      "moreComparisonsHighlight": "对比"
+      "moreComparisonsHighlight": "比较"
     },
     "cta": {
-      "title": "准备体验 Ergo 了吗？",
-      "description": "加入成千上万选择去中心化、安全性和财务自由的用户。",
+      "title": "准备好体验 Ergo 了吗？",
+      "description": "加入数千位选择去中心化、安全性和财务自由的用户。",
       "getWallet": "获取钱包",
-      "startBuilding": "开始构建"
-    }
-  },
-  "comparisonsData": {
-    "bitcoin": {
-      "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025：智能合约、隐私与可持续性对比",
-      "seoDescription": "Ergo 与 Bitcoin 的完整对比：eUTXO 智能合约 vs 简单 UTXO、Sigma 协议隐私、存储租金可持续性以及 NiPoPoWs 轻客户端。"
-    },
-    "ethereum": {
-      "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025：eUTXO vs 账户模型、PoW vs PoS 对比",
-      "seoDescription": "Ergo 与 Ethereum 的完整对比：eUTXO vs 账户模型、可预测手续费、无重入攻击、PoW 安全性以及 Sigma 协议原生隐私。"
-    },
-    "cardano": {
-      "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025：eUTXO 同根异枝，理念各异",
-      "seoDescription": "对比 Ergo 与 Cardano：两者均使用 eUTXO，但 Ergo 采用 PoW 共识、存储租金、公平启动以及原生 Sigma 协议隐私。"
-    },
-    "monero": {
-      "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025：隐私方案对比",
-      "seoDescription": "对比 Ergo 与 Monero 的隐私方案：Sigma 协议 vs 环签名、可选隐私 vs 强制隐私、智能合约以及监管考量。"
-    },
-    "zcash": {
-      "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025：Sigma 协议 vs zk-SNARKs 隐私对比",
-      "seoDescription": "对比 Ergo 与 Zcash：Sigma 协议 vs zk-SNARKs、无需可信设置、智能合约、公平启动 vs 创始人奖励。"
-    },
-    "solana": {
-      "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025：去中心化 vs 速度的权衡",
-      "seoDescription": "对比 Ergo 与 Solana：PoW vs PoS、去中心化 vs TPS、公平启动 vs 风险投资，以及可持续性方案。"
-    },
-    "cbdc": {
-      "name": "央行数字货币",
-      "seoTitle": "Ergo vs 央行数字货币 2025：去中心化货币 vs 中央银行数字货币",
-      "seoDescription": "对比 Ergo 区块链与央行数字货币：隐私、抗审查性、可编程货币以及金融自由。"
-    },
-    "vc-chains": {
-      "name": "风险投资支持的链",
-      "seoTitle": "Ergo vs 风险投资区块链 2025：公平启动 vs 内部人分配",
-      "seoDescription": "对比 Ergo 的公平启动与风险投资支持的区块链：代币分配、治理、激励对齐以及长期可持续性。"
-    },
-    "kaspa": {
-      "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025：智能合约、可持续性与 PoW 对比",
-      "seoDescription": "Ergo vs Kaspa 对比：eUTXO 智能合约 vs 纯支付、存储租金 vs 无租金、隐私功能以及长期可持续性。"
-    },
-    "ravencoin": {
-      "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025：智能合约、隐私与代币功能对比",
-      "seoDescription": "Ergo vs Ravencoin 对比：eUTXO 智能合约 vs 以资产为核心的脚本、隐私功能、DeFi 能力以及可持续性。"
-    },
-    "litecoin": {
-      "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025：智能合约、隐私与功能对比",
-      "seoDescription": "Ergo vs Litecoin 对比：eUTXO 智能合约 vs 简单支付、Sigma 协议 vs MWEB 隐私以及 DeFi 能力。"
-    },
-    "avalanche": {
-      "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025：公平启动 PoW vs 风险投资支持 PoS 对比",
-      "seoDescription": "Ergo vs Avalanche 对比：公平启动 vs 风险投资、抗 ASIC PoW vs PoS、eUTXO vs 账户模型，以及真正的去中心化。"
-    },
-    "algorand": {
-      "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025：去中心化 PoW vs 企业级 PoS 对比",
-      "seoDescription": "Ergo vs Algorand 对比：草根 PoW vs MIT 支持的 PoS、公平启动 vs 基金会控制，以及真正的去中心化 vs 企业区块链。"
+      "startBuilding": "开始建构"
     }
   },
   "comparisonItems": {
     "bitcoin": {
       "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025：智能合约、隐私与可持续性对比",
+      "seoTitle": "Ergo vs Bitcoin：智能合约、隐私与可持续性对比",
       "seoDescription": "Ergo 与 Bitcoin 的完整对比：eUTXO 智能合约 vs 简单 UTXO、Sigma 协议隐私、存储租金可持续性以及 NiPoPoWs 轻客户端。",
       "summary": {
-        "headline": "Bitcoin",
-        "subheadline": "Ergo 扩展 Bitcoin",
+        "headline": "Bitcoin 的安全模型，加上智能合约的能力",
+        "subheadline": "Ergo 在 Bitcoin 久经考验的 UTXO 安全性之上，增加了可编程智能合约、原生隐私和长期可持续性。",
         "points": [
           {
             "title": "可编程的 eUTXO",
@@ -227,7 +124,7 @@
           },
           {
             "title": "长期可持续性",
-            "description": "存储租金确保矿工在区块奖励之外仍有收入，解决 Bitcoin 的安全预算问题"
+            "description": "存储租金从休眠的 UTXO 中收取费用，为矿工带来区块奖励之外的收入。它响应了长期安全预算的担忧，但结果仍取决于采用程度和手续费市场。"
           },
           {
             "title": "无需信任的轻客户端",
@@ -238,7 +135,7 @@
       "sections": [
         {
           "title": "智能合约能力",
-          "content": "Bitcoin",
+          "content": "Bitcoin 的 Script 语言被有意限制为简单的花费条件。简单带来安全，却无法支持复杂的 DeFi 应用。ErgoScript 是一种强大的、在一定限制内图灵完备的语言，既能实现复杂的智能合约，又保留了 UTXO 模型的安全优势。",
           "ergoAdvantage": "完整的 DeFi 能力：DEX、借贷协议、稳定币、DAO 等——全部基于 UTXO 的 L1 实现。"
         },
         {
@@ -248,18 +145,18 @@
         },
         {
           "title": "长期安全预算",
-          "content": "Bitcoin",
-          "ergoAdvantage": "协议层面对 Bitcoin 尚未解决的安全预算问题提供了解决方案。"
+          "content": "Bitcoin 的区块奖励每 4 年减半，最终将完全依赖交易手续费，矿工的长期激励因此存在疑问。Ergo 的存储租金从休眠的 UTXO 中收取费用，在发行奖励和手续费之外，为矿工增加了协议层面的收入。",
+          "ergoAdvantage": "一种协议层面的机制（存储租金），用于应对长期安全预算问题；长期结果仍取决于采用程度、手续费市场和矿工行为。"
         }
       ],
       "faq": [
         {
           "question": "Ergo 与 Bitcoin 有何不同？",
-          "answer": "在共享 Bitcoin"
+          "answer": "Ergo 与 Bitcoin 共享 UTXO 模型和 PoW 共识，并增加了基于 ErgoScript 的可编程智能合约、基于 Sigma 协议的原生隐私、保障长期可持续性的存储租金，以及用于免信任轻客户端的 NiPoPoWs。"
         },
         {
           "question": "Ergo 比 Bitcoin 更具隐私性吗？",
-          "answer": "是的。Ergo 拥有原生 Sigma 协议，可在 L1 实现零知识证明，而 Bitcoin 需要外部工具或 L2 解决方案来实现隐私。Ergo"
+          "answer": "是的。Ergo 拥有原生的 Sigma 协议，可在 L1 上实现零知识证明；而 Bitcoin 需要外部工具或 L2 方案才能获得隐私。Ergo 的隐私是可选的，并支持选择性披露。"
         },
         {
           "question": "Ergo 能做到 Bitcoin 能做的一切吗？",
@@ -269,23 +166,80 @@
           "question": "Ergo 是 Bitcoin 的分叉吗？",
           "answer": "不是。Ergo 是从零开始构建的，拥有自己的代码库，但在哲学上与 Bitcoin 一脉相承：公平启动、PoW 共识、UTXO 模型和密码朋克价值观。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "PoW（Autolykos v2，适合 GPU）",
+          "competitor": "PoW（SHA-256，以 ASIC 为主）"
+        },
+        {
+          "feature": "发行与分配",
+          "ergo": "公平发行：无 ICO、无预挖、无创投",
+          "competitor": "公平发行：无 ICO、无预挖"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程的 UTXO）",
+          "competitor": "UTXO（有限的脚本）"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript 与 Sigma 协议",
+          "competitor": "Bitcoin Script（非常有限）"
+        },
+        {
+          "feature": "L1 隐私",
+          "ergo": "可编程隐私（Sigma 协议）",
+          "competitor": "L1 上没有（假名制）"
+        },
+        {
+          "feature": "存储租金",
+          "ergo": "对不活跃的盒子收费（4 年后）",
+          "competitor": "没有（状态无限增长）"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "设计时已考量（eUTXO 与本地排序）",
+          "competitor": "MEV 低（交易简单）"
+        },
+        {
+          "feature": "手续费与最终性",
+          "ergo": "手续费约 0.01 美元；区块约 2 分钟；机率性 PoW 结算",
+          "competitor": "手续费浮动；区块约 10 分钟；6 次确认"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任，证明约 1 MB）",
+          "competitor": "SPV（需要信任）"
+        },
+        {
+          "feature": "抗审查",
+          "ergo": "强（PoW，没有可施压的验证者）",
+          "competitor": "强（PoW，网络庞大）"
+        },
+        {
+          "feature": "原生资产",
+          "ergo": "L1 原生代币（无需封装合约）",
+          "competitor": "有限（Ordinals、Runes）"
+        }
       ]
     },
     "ethereum": {
       "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025：eUTXO vs 账户模型、PoW vs PoS 对比",
-      "seoDescription": "Ergo 与 Ethereum 的完整对比：eUTXO vs 账户模型、可预测手续费、无重入攻击、PoW 安全性以及 Sigma 协议原生隐私。",
+      "seoTitle": "Ergo vs Ethereum：eUTXO vs 账户模型、PoW vs PoS 对比",
+      "seoDescription": "Ergo 与 Ethereum 的完整对比：eUTXO 与账户模型、可预测的费用、在构造上没有协议层重入、PoW 安全性，以及由 Sigma 协议实现的原生隐私。",
       "summary": {
-        "headline": "可预测、安全且真正去中心化",
-        "subheadline": "Ergo 提供与 Ethereum 同等的可编程性，同时避免安全隐患、不可预测的手续费和中心化风险。",
+        "headline": "可预测、安全、去中心化",
+        "subheadline": "Ergo 以不同的取舍提供 Ethereum 级别的可编程性：确定性的费用、在构造上没有重入，以及 PoW 安全模型。哪条链合适，取决于你最看重什么。",
         "points": [
           {
-            "title": "无重入攻击",
-            "description": "eUTXO 模型从根本上消除了困扰 Ethereum 的整类智能合约漏洞"
+            "title": "在构造上没有重入",
+            "description": "eUTXO 模型消除了重入漏洞这一类问题，而基于账户的虚拟机必须在应用代码中加以防范。"
           },
           {
             "title": "可预测手续费",
-            "description": "无 Gas 竞价或 MEV 提取——手续费稳定且可预测"
+            "description": "没有 EVM 式的 gas 竞价；费用稳定且可预测，MEV 的空间更小"
           },
           {
             "title": "真正的去中心化",
@@ -300,24 +254,24 @@
       "sections": [
         {
           "title": "安全模型",
-          "content": "Ethereum",
+          "content": "Ethereum 的账户模型使用可变的全局状态，重入攻击、闪电贷攻击等漏洞已造成数十亿美元损失。Ergo 的 eUTXO 模型从设计上杜绝了这些攻击途径：每个 UTXO 都以原子方式被消费，不存在可被操纵的共享状态。",
           "ergoAdvantage": "不可能发生 DAO 黑客攻击，不可能出现重入漏洞。安全源于设计，而非谨慎编码。"
         },
         {
           "title": "手续费经济学",
-          "content": "Ethereum",
+          "content": "Ethereum 的 gas 拍卖模式使手续费难以预测，网络拥堵时尤其如此。MEV 提取（三明治攻击、抢跑交易）进一步加重了用户负担。Ergo 的手续费模型可预测，其考虑 MEV 的本地交易排序设计减少了提取机会。",
           "ergoAdvantage": "交易前即可知晓手续费。不会有意外的 Gas 峰值或 MEV 税。"
         },
         {
           "title": "共识与去中心化",
-          "content": "Ethereum",
+          "content": "Ethereum 转向 PoS 后，权力集中到大型质押者手中，并带来了新的审查途径（验证者遵守 OFAC 规定）。Ergo 采用对 GPU 友好的 Autolykos PoW，让挖矿保持开放，并具有更强的抗审查能力。",
           "ergoAdvantage": "真正的无许可共识参与。无最低质押要求，无验证者卡特尔。"
         }
       ],
       "faq": [
         {
           "question": "Ergo 相比 Ethereum 有哪些优势？",
-          "answer": "Ergo 提供无 MEV 提取的可预测手续费，从设计上消除重入攻击，通过 Sigma 协议提供原生隐私，维持 PoW 去中心化，并拥有一流的原生代币而无需包装合约。"
+          "answer": "Ergo 提供可预测的费用、较强的 MEV 抗性、没有协议层重入、由 Sigma 协议实现的原生隐私、PoW 去中心化，以及无需包装合约的原生代币。"
         },
         {
           "question": "Ergo 能运行 Ethereum DApp 吗？",
@@ -329,13 +283,70 @@
         },
         {
           "question": "Ergo 比 Ethereum 更快吗？",
-          "answer": "Ergo 约 2 分钟出块 vs Ethereum"
+          "answer": "Ergo 的出块时间约为 2 分钟，Ethereum 约为 12 秒。但 Ergo 的 UTXO 模型支持并行验证，即将推出的子区块技术也将大幅缩短确认时间。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "PoW（Autolykos v2，适合 GPU）",
+          "competitor": "PoS (Beacon/Gasper)"
+        },
+        {
+          "feature": "发行与分配",
+          "ergo": "公平发行：无 ICO、无预挖、无创投",
+          "competitor": "ICO 与预挖"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程的 UTXO）",
+          "competitor": "账户模型（全局状态）"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript 与 Sigma 协议",
+          "competitor": "Solidity/Vyper（EVM，图灵完备）"
+        },
+        {
+          "feature": "L1 隐私",
+          "ergo": "可编程隐私（Sigma 协议）",
+          "competitor": "L1 上没有（账户透明）"
+        },
+        {
+          "feature": "存储租金",
+          "ergo": "对不活跃的盒子收费（4 年后）",
+          "competitor": "没有（状态无限增长）"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "设计时已考量（eUTXO 与本地排序）",
+          "competitor": "MEV 高（三明治攻击、抢先交易）"
+        },
+        {
+          "feature": "手续费与最终性",
+          "ergo": "手续费约 0.01 美元；区块约 2 分钟；机率性 PoW 结算",
+          "competitor": "L1 手续费高；每个 slot 约 12 秒；最终性约 15 分钟"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任，证明约 1 MB）",
+          "competitor": "轻量同步（需要可信节点）"
+        },
+        {
+          "feature": "抗审查",
+          "ergo": "强（PoW，没有可施压的验证者）",
+          "competitor": "较弱（验证者遵守 OFAC）"
+        },
+        {
+          "feature": "原生资产",
+          "ergo": "L1 原生代币（无需封装合约）",
+          "competitor": "ERC-20/721 合约（封装）"
         }
       ]
     },
     "cardano": {
       "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025：eUTXO 同根异枝，理念各异",
+      "seoTitle": "Ergo vs Cardano：eUTXO 同根异枝，理念各异",
       "seoDescription": "对比 Ergo 与 Cardano：两者均使用 eUTXO，但 Ergo 采用 PoW 共识、存储租金、公平启动以及原生 Sigma 协议隐私。",
       "summary": {
         "headline": "eUTXO 同根，DNA 各异",
@@ -347,7 +358,7 @@
           },
           {
             "title": "公平启动",
-            "description": "无 ICO、无预挖、无风险投资分配——Ergo"
+            "description": "没有 ICO、没有预挖、没有投资者配额：95.57% 给矿工，4.43% 给国库"
           },
           {
             "title": "存储租金",
@@ -355,7 +366,7 @@
           },
           {
             "title": "原生隐私",
-            "description": "内置 Sigma 协议 vs Cardano"
+            "description": "内置 Sigma 协议，而 Cardano 仍在规划 Midnight 侧链"
           }
         ]
       },
@@ -367,7 +378,7 @@
         },
         {
           "title": "代币分配",
-          "content": "Cardano 进行了 ICO 并设有基金会分配。Ergo 没有 ICO、没有预挖、没有风险投资方。所有 ERG 均通过挖矿获得，类似于 Bitcoin",
+          "content": "Cardano 有过 ICO 和基金会分配。Ergo 没有 ICO、没有预挖，也没有创投投资者。ERG 随每个区块发行：95.57% 给矿工，4.43% 在最初 2.5 年拨给国库。",
           "ergoAdvantage": "无内部人优势。从第一天起人人平等竞争。"
         },
         {
@@ -383,17 +394,74 @@
         },
         {
           "question": "Ergo 与 Cardano 有历史渊源吗？",
-          "answer": "是的。Alex Chepurnoy（Ergo"
+          "answer": "是的，两者有历史渊源。Ergo 创始人 Alex Chepurnoy 曾是 Cardano 开发公司 IOHK 的核心开发者。两个项目都重视学术严谨性，但做出了不同的设计选择。"
         },
         {
           "question": "在 DeFi 方面，Ergo 和 Cardano 哪个更好？",
-          "answer": "Both support DeFi on eUTXO. Ergo has pioneering references such as ErgoDEX/Spectrum and SigmaUSD, while Cardano has a larger live DeFi ecosystem. The better choice depends on whether you value Ergo PoW/fair-launch design and smaller experimental surface or Cardano larger liquidity and app count."
+          "answer": "两者都支持 eUTXO 上的 DeFi。Ergo 有 ErgoDEX、SigmaUSD 等先驱实现；Cardano 的生态系统更大，项目也更多。PoW 和存储租金让 Ergo 具有不同的安全性与可持续性。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "PoW（Autolykos v2，适合 GPU）",
+          "competitor": "PoS (Ouroboros)"
+        },
+        {
+          "feature": "发行与分配",
+          "ergo": "公平发行：无 ICO、无预挖、无创投",
+          "competitor": "ICO 与基金会配额"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程的 UTXO）",
+          "competitor": "eUTXO (Plutus)"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript 与 Sigma 协议",
+          "competitor": "Plutus/Aiken (eUTXO)"
+        },
+        {
+          "feature": "L1 隐私",
+          "ergo": "可编程隐私（Sigma 协议）",
+          "competitor": "L1 上没有（计划推出侧链 Midnight）"
+        },
+        {
+          "feature": "存储租金",
+          "ergo": "对不活跃的盒子收费（4 年后）",
+          "competitor": "没有"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "设计时已考量（eUTXO 与本地排序）",
+          "competitor": "MEV 较低（得益于 eUTXO）"
+        },
+        {
+          "feature": "手续费与最终性",
+          "ergo": "手续费约 0.01 美元；区块约 2 分钟；机率性 PoW 结算",
+          "competitor": "手续费低；区块约 20 秒"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任，证明约 1 MB）",
+          "competitor": "Mithril（不同的做法）"
+        },
+        {
+          "feature": "抗审查",
+          "ergo": "强（PoW，没有可施压的验证者）",
+          "competitor": "中等（PoS，质押池）"
+        },
+        {
+          "feature": "原生资产",
+          "ergo": "L1 原生代币（无需封装合约）",
+          "competitor": "原生资产（与 Ergo 类似）"
         }
       ]
     },
     "monero": {
       "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025：隐私方案对比",
+      "seoTitle": "Ergo vs Monero：隐私方案对比",
       "seoDescription": "对比 Ergo 与 Monero 的隐私方案：Sigma 协议 vs 环签名、可选隐私 vs 强制隐私、智能合约以及监管考量。",
       "summary": {
         "headline": "隐私：强制 vs 可编程",
@@ -401,11 +469,11 @@
         "points": [
           {
             "title": "可编程隐私",
-            "description": "Ergo"
+            "description": "Ergo 的 Sigma 协议支持选择性披露：只证明需要证明的内容，无需公开一切"
           },
           {
             "title": "智能合约",
-            "description": "Monero 所不具备的完整 DeFi 能力"
+            "description": "Monero 的隐私模型所不支持的完整 DeFi 能力"
           },
           {
             "title": "监管灵活性",
@@ -425,19 +493,19 @@
         },
         {
           "title": "智能合约能力",
-          "content": "Monero",
+          "content": "Monero 的隐私模型（环签名、隐身地址）与复杂的智能合约不兼容。Ergo 的 Sigma 协议在 eUTXO 模型内运行，可实现私密的 DeFi 应用。",
           "ergoAdvantage": "私密 DEX、借贷协议和稳定币在 Ergo 上可以实现，但在 Monero 上无法实现。"
         },
         {
           "title": "监管环境",
-          "content": "由于对强制隐私币的监管压力，Monero 已被许多交易所下架。Ergo",
+          "content": "由于强制隐私币面临监管压力，Monero 已被许多交易所下架。Ergo 的可选隐私模型更加灵活，同时在需要时仍能提供强隐私。",
           "ergoAdvantage": "在维持隐私能力的同时，对有需求的用户保持更好的交易所可访问性。"
         }
       ],
       "faq": [
         {
           "question": "Ergo 是像 Monero 那样的隐私币吗？",
-          "answer": "Ergo 通过 Sigma 协议具备强大的隐私能力，但隐私是可选的而非强制性的。这使用户拥有选择权，并支持 Monero 无法实现的智能合约"
+          "answer": "Ergo 通过 Sigma 协议提供强大的隐私能力，但隐私是可选而非强制的。用户因此拥有选择权，也能使用 Monero 无法支持的智能合约。"
         },
         {
           "question": "Ergo 和 Monero 哪个更私密？",
@@ -447,27 +515,84 @@
           "question": "Ergo 可以用于私密交易吗？",
           "answer": "可以。ErgoMixer 和 Sigma 协议支持私密交易。区别在于 Ergo 用户可以选择何时使用隐私功能，而非被强制执行。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "PoW（Autolykos v2，适合 GPU）",
+          "competitor": "PoW（RandomX，适合 CPU）"
+        },
+        {
+          "feature": "发行与分配",
+          "ergo": "公平发行：无 ICO、无预挖、无创投",
+          "competitor": "公平发行：无预挖"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程的 UTXO）",
+          "competitor": "UTXO（环签名）"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript 与 Sigma 协议",
+          "competitor": "没有（专注隐私）"
+        },
+        {
+          "feature": "L1 隐私",
+          "ergo": "可编程隐私（Sigma 协议）",
+          "competitor": "默认隐私（环签名）"
+        },
+        {
+          "feature": "存储租金",
+          "ergo": "对不活跃的盒子收费（4 年后）",
+          "competitor": "没有"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "设计时已考量（eUTXO 与本地排序）",
+          "competitor": "MEV 低（没有 DeFi）"
+        },
+        {
+          "feature": "手续费与最终性",
+          "ergo": "手续费约 0.01 美元；区块约 2 分钟；机率性 PoW 结算",
+          "competitor": "手续费低；区块约 2 分钟"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任，证明约 1 MB）",
+          "competitor": "远端节点（需要信任）"
+        },
+        {
+          "feature": "抗审查",
+          "ergo": "强（PoW，没有可施压的验证者）",
+          "competitor": "强（PoW 与隐私）"
+        },
+        {
+          "feature": "原生资产",
+          "ergo": "L1 原生代币（无需封装合约）",
+          "competitor": "没有（仅 XMR）"
+        }
       ]
     },
     "zcash": {
       "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025：Sigma 协议 vs zk-SNARKs 隐私对比",
+      "seoTitle": "Ergo vs Zcash：Sigma 协议 vs zk-SNARKs 隐私对比",
       "seoDescription": "对比 Ergo 与 Zcash：Sigma 协议 vs zk-SNARKs、无需可信设置、智能合约、公平启动 vs 创始人奖励。",
       "summary": {
         "headline": "无需可信设置的零知识",
-        "subheadline": "两者都支持零知识证明，但 Ergo",
+        "subheadline": "两者都支持零知识证明，但 Ergo 的 Sigma 协议不需要可信设置仪式。",
         "points": [
           {
             "title": "无需可信设置",
-            "description": "Sigma 协议不"
+            "description": "Sigma 协议不需要可能被攻破的可信设置仪式"
           },
           {
             "title": "智能合约",
-            "description": "完整的 DeFi 能力 vs Zcash"
+            "description": "完整的 DeFi 能力，对比 Zcash 有限的可编程性"
           },
           {
             "title": "公平启动",
-            "description": "无创始人奖励或开发税——所有代币通过挖矿获得"
+            "description": "没有 ICO、没有预挖、没有投资者配额：95.57% 给矿工，4.43% 给国库"
           },
           {
             "title": "可组合隐私",
@@ -478,29 +603,86 @@
       "sections": [
         {
           "title": "可信设置问题",
-          "content": "Zcash",
+          "content": "Zcash 的 zk-SNARKs 需要可信设置仪式。如果有参与者保留了自己的秘密，就可以无限制地造币。尽管 Zcash 举行过多次仪式，风险依然存在。Ergo 的 Sigma 协议不需要可信设置。",
           "ergoAdvantage": "无需仪式信任假设的数学安全性。"
         },
         {
           "title": "代币经济学",
-          "content": "Zcash 有 20%",
+          "content": "Zcash 在最初四年将 20% 的区块奖励分给创始人和投资者，之后拨给开发基金。Ergo 没有 ICO，也没有预挖。ERG 随每个区块发行：95.57% 给矿工，4.43% 在最初 2.5 年拨给国库。",
           "ergoAdvantage": "激励对齐，无内部人优势。"
         }
       ],
       "faq": [
         {
-          "question": "Ergo 如何",
+          "question": "Ergo 的隐私与 Zcash 有何不同？",
           "answer": "Ergo 使用 Sigma 协议（无需可信设置），而 Zcash 使用 zk-SNARKs（需要可信设置）。Ergo 还拥有完整的智能合约，而 Zcash 仅限于转账。"
         },
         {
           "question": "哪个隐私技术更好？",
-          "answer": "两者在密码学上都是可靠的。zk-SNARKs 生成更小的证明但需要可信设置。Sigma 协议无设置风险但证明更大。Ergo"
+          "answer": "两者在密码学上都是可靠的。zk-SNARKs 的证明更小，但需要可信设置。Sigma 协议没有设置风险，但证明更大。Ergo 的优势在于与智能合约的集成。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "PoW（Autolykos v2，适合 GPU）",
+          "competitor": "PoW (Equihash, ASIC)"
+        },
+        {
+          "feature": "发行与分配",
+          "ergo": "公平发行：无 ICO、无预挖、无创投",
+          "competitor": "20% 创办人奖励"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程的 UTXO）",
+          "competitor": "UTXO 与屏蔽池"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript 与 Sigma 协议",
+          "competitor": "有限的脚本"
+        },
+        {
+          "feature": "L1 隐私",
+          "ergo": "可编程隐私（Sigma 协议）",
+          "competitor": "可选的屏蔽池"
+        },
+        {
+          "feature": "存储租金",
+          "ergo": "对不活跃的盒子收费（4 年后）",
+          "competitor": "没有"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "设计时已考量（eUTXO 与本地排序）",
+          "competitor": "MEV 低（DeFi 很少）"
+        },
+        {
+          "feature": "手续费与最终性",
+          "ergo": "手续费约 0.01 美元；区块约 2 分钟；机率性 PoW 结算",
+          "competitor": "手续费低；区块约 75 秒"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任，证明约 1 MB）",
+          "competitor": "轻钱包（需要信任）"
+        },
+        {
+          "feature": "抗审查",
+          "ergo": "强（PoW，没有可施压的验证者）",
+          "competitor": "中等（PoW，但网络较小）"
+        },
+        {
+          "feature": "原生资产",
+          "ergo": "L1 原生代币（无需封装合约）",
+          "competitor": "没有（仅 ZEC）"
         }
       ]
     },
     "solana": {
       "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025：去中心化 vs 速度的权衡",
+      "seoTitle": "Ergo vs Solana：去中心化 vs 速度的权衡",
       "seoDescription": "对比 Ergo 与 Solana：PoW vs PoS、去中心化 vs TPS、公平启动 vs 风险投资，以及可持续性方案。",
       "summary": {
         "headline": "去中心化优先于速度表演",
@@ -516,7 +698,7 @@
           },
           {
             "title": "网络稳定性",
-            "description": "无中断 vs Solana"
+            "description": "没有停机，而 Solana 的网络经常中断"
           },
           {
             "title": "可持续安全性",
@@ -527,12 +709,12 @@
       "sections": [
         {
           "title": "去中心化现实",
-          "content": "Solana",
+          "content": "Solana 的高吞吐量需要昂贵的硬件（5 万美元以上），使验证者局限于资金雄厚的机构。Ergo 的 GPU 挖矿让任何拥有普通硬件的人都能参与共识。",
           "ergoAdvantage": "真正的去中心化意味着任何人都可以运行节点和挖矿，而不仅限于资金充足的验证者。"
         },
         {
           "title": "代币分配",
-          "content": "Solana 获得了大量风险投资资金和内部人分配。近 50% 的代币在公开可用前流向内部人。Ergo 没有 ICO、没有预挖、没有风险投资——所有代币均通过挖矿获得。",
+          "content": "Solana 拥有大量的风投资金和内部人分配。在公开可用之前，近 50% 的代币流向了内部人。Ergo 没有 ICO、无预挖、无风投。ERG 随每个区块发行：95.57% 给矿工，4.43% 在最初 2.5 年拨给国库。",
           "ergoAdvantage": "无内部人优势。从第一天起公平竞争。"
         },
         {
@@ -544,17 +726,74 @@
       "faq": [
         {
           "question": "为什么 Ergo 比 Solana 慢？",
-          "answer": "Ergo 将安全性和去中心化置于原始速度之上。Solana"
+          "answer": "Ergo 把安全和去中心化放在单纯的速度之前。Solana 的速度伴随着代价：昂贵的验证者要求、网络中断，以及中心化隐忧。"
         },
         {
           "question": "Solana 比 Ergo 更去中心化吗？",
-          "answer": "不。Solana"
+          "answer": "并非如此。Solana 的高硬件要求使验证者集中在资金雄厚的机构手中。Ergo 的 GPU 挖矿允许更广泛的参与。真正的去中心化不在于验证者的数量，而在于是否人人可及。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "PoW（Autolykos v2，适合 GPU）",
+          "competitor": "PoS 与 Proof of History"
+        },
+        {
+          "feature": "发行与分配",
+          "ergo": "公平发行：无 ICO、无预挖、无创投",
+          "competitor": "创投资助，内部人士配额大"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程的 UTXO）",
+          "competitor": "账户模型（并行的 Sealevel）"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript 与 Sigma 协议",
+          "competitor": "Rust/C (SVM)"
+        },
+        {
+          "feature": "L1 隐私",
+          "ergo": "可编程隐私（Sigma 协议）",
+          "competitor": "L1 上没有"
+        },
+        {
+          "feature": "存储租金",
+          "ergo": "对不活跃的盒子收费（4 年后）",
+          "competitor": "账户租金（不同模型）"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "设计时已考量（eUTXO 与本地排序）",
+          "competitor": "MEV 高（优先费、Jito）"
+        },
+        {
+          "feature": "手续费与最终性",
+          "ergo": "手续费约 0.01 美元；区块约 2 分钟；机率性 PoW 结算",
+          "competitor": "手续费极低；不到 1 秒；最终性快"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任，证明约 1 MB）",
+          "competitor": "需要可信的 RPC"
+        },
+        {
+          "feature": "抗审查",
+          "ergo": "强（PoW，没有可施压的验证者）",
+          "competitor": "较弱（验证者集中）"
+        },
+        {
+          "feature": "原生资产",
+          "ergo": "L1 原生代币（无需封装合约）",
+          "competitor": "SPL 代币（通过程序）"
         }
       ]
     },
     "cbdc": {
       "name": "央行数字货币",
-      "seoTitle": "Ergo vs 央行数字货币 2025：去中心化货币 vs 中央银行数字货币",
+      "seoTitle": "Ergo vs 央行数字货币：去中心化货币 vs 中央银行数字货币",
       "seoDescription": "对比 Ergo 区块链与央行数字货币：隐私、抗审查性、可编程货币以及金融自由。",
       "summary": {
         "headline": "无主之钱 vs 可编程控制",
@@ -570,7 +809,7 @@
           },
           {
             "title": "无到期日",
-            "description": "您的货币不会"
+            "description": "您的资金不会过期，而不是带有可编程的有效期"
           },
           {
             "title": "自我托管",
@@ -581,12 +820,12 @@
       "sections": [
         {
           "title": "监控 vs 隐私",
-          "content": "央行数字货币使中央银行对每笔交易拥有完全可见性。它们可以追踪、分析和分析所有消费行为。Ergo",
+          "content": "CBDC 让中央银行能够完全看到每一笔交易，可以跟踪、分析和刻画所有消费。Ergo 的 Sigma 协议支持隐私，只有在用户选择时才进行选择性披露。",
           "ergoAdvantage": "金融隐私是基本人权。Ergo 保护它；央行数字货币消除它。"
         },
         {
           "title": "可编程控制",
-          "content": "央行数字货币可以设置消费限制、到期日、地理限制和批准商家列表。您的货币成为控制工具。Ergo",
+          "content": "CBDC 可以被编入消费限制、有效期、地域限制和获批商户名单，您的钱会变成控制工具。Ergo 的可编程性服务于用户，而非当局。",
           "ergoAdvantage": "赋权用户的智能合约，而非限制用户。"
         },
         {
@@ -598,7 +837,7 @@
       "faq": [
         {
           "question": "我为什么要关心央行数字货币？",
-          "answer": "央行数字货币赋予政府对货币前所未有的控制权：监控所有交易、冻结账户的能力、可编程限制以及潜在的负利率。它们"
+          "answer": "CBDC 让政府对货币拥有前所未有的控制权：监视所有交易、冻结账户、可编程限制，以及可能的负利率。它们与金融自由背道而驰。"
         },
         {
           "question": "Ergo 如何防范央行数字货币式的控制？",
@@ -608,19 +847,76 @@
           "question": "Ergo 和央行数字货币能共存吗？",
           "answer": "可以，但它们服务于相反的目的。央行数字货币是控制工具；Ergo 是自由工具。随着央行数字货币的推出，像 Ergo 这样的替代品在保护金融自主权方面变得更加重要。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "PoW（Autolykos v2，适合 GPU）",
+          "competitor": "中心化（许可制）"
+        },
+        {
+          "feature": "发行与分配",
+          "ergo": "公平发行：无 ICO、无预挖、无创投",
+          "competitor": "100% 由中央银行控制"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程的 UTXO）",
+          "competitor": "账户（中心化账本）"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript 与 Sigma 协议",
+          "competitor": "可编程的限制"
+        },
+        {
+          "feature": "L1 隐私",
+          "ergo": "可编程隐私（Sigma 协议）",
+          "competitor": "全面监控"
+        },
+        {
+          "feature": "存储租金",
+          "ergo": "对不活跃的盒子收费（4 年后）",
+          "competitor": "不适用（中心化）"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "设计时已考量（eUTXO 与本地排序）",
+          "competitor": "不适用（没有开放市场）"
+        },
+        {
+          "feature": "手续费与最终性",
+          "ergo": "手续费约 0.01 美元；区块约 2 分钟；机率性 PoW 结算",
+          "competitor": "没有手续费（但完全受控）"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任，证明约 1 MB）",
+          "competitor": "不适用（中心化）"
+        },
+        {
+          "feature": "抗审查",
+          "ergo": "强（PoW，没有可施压的验证者）",
+          "competitor": "没有（可完全审查）"
+        },
+        {
+          "feature": "原生资产",
+          "ergo": "L1 原生代币（无需封装合约）",
+          "competitor": "仅单一货币"
+        }
       ]
     },
     "vc-chains": {
       "name": "风险投资支持的链",
-      "seoTitle": "Ergo vs 风险投资区块链 2025：公平启动 vs 内部人分配",
-      "seoDescription": "Compare Ergo",
+      "seoTitle": "Ergo vs 风险投资区块链：公平启动 vs 内部人分配",
+      "seoDescription": "将 Ergo 的公平启动与风投支持的区块链进行比较：代币分配、治理、激励一致性和长期可持续性。",
       "summary": {
         "headline": "为用户而建，而非为投资者",
         "subheadline": "风险投资链为投资者回报优化。Ergo 为用户赋权优化。",
         "points": [
           {
             "title": "公平分配",
-            "description": "所有 ERG 均通过挖矿获得——无内部人分配、无 ICO、无预挖"
+            "description": "没有 ICO、没有预挖、没有投资者配额：95.57% 给矿工，4.43% 给国库"
           },
           {
             "title": "激励对齐",
@@ -639,42 +935,99 @@
       "sections": [
         {
           "title": "代币分配",
-          "content": "典型的风险投资链将 40-60% 的代币分配给内部人：创始人、团队、顾问和风险投资方。这些代币随时间解锁，造成持续的抛售压力。Ergo 零内部人分配——所有 ERG 均通过 PoW 挖矿获得。",
+          "content": "典型的风投链将 40-60% 的代币分配给内部人：创始人、团队、顾问和风投。这些代币随时间解锁，造成持续的抛售压力。Ergo 没有给投资者的配额。ERG 随每个区块发行：95.57% 给矿工，4.43% 在最初 2.5 年拨给国库。",
           "ergoAdvantage": "无代币解锁，无内部人抛售。供应量可预测且公平。"
         },
         {
           "title": "激励对齐",
-          "content": "风险投资支持的项目必须向投资者提供回报。这往往意味着将代币价格置于技术之上、匆忙上市或偏离最初愿景。Ergo",
+          "content": "风投支持的项目必须为投资者带来回报。这往往意味着把代币价格置于技术之上、仓促上市，或偏离最初的愿景。Ergo 的利益相关者只有用户和矿工。",
           "ergoAdvantage": "开发专注于技术和用户，而非投资者回报。"
         },
         {
           "title": "治理现实",
-          "content": "尽管",
+          "content": "尽管宣称“去中心化治理”，风投链通常由持有大量代币的基金会控制。Ergo 的治理源于社区共识和矿工信号。",
           "ergoAdvantage": "决策中的真正去中心化，而非表演。"
         }
       ],
       "faq": [
         {
-          "question": "什么",
+          "question": "风投支持的区块链有什么问题？",
           "answer": "风险投资造成激励错位：项目必须提供投资者回报，导致代币抛售、仓促开发以及由大股东而非用户控制的治理。"
         },
         {
           "question": "Ergo 在没有风险投资的情况下如何获得资金？",
-          "answer": "Ergo 拥有由部分区块奖励资助的国库（类似于 Zcash"
+          "answer": "Ergo Foundation 获得总供应量的 4.43%，由合约在最初 2.5 年内逐步释放。这些拨款已经结束，也没有任何投资者持有保留份额。"
         },
         {
           "question": "公平启动为什么重要？",
           "answer": "公平启动意味着从第一天起人人平等竞争。没有内部人以比您更低的价格获得代币。这创造了真正的去中心化和一致的社区激励。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "PoW（Autolykos v2，适合 GPU）",
+          "competitor": "PoS 与 DPoS 变体"
+        },
+        {
+          "feature": "发行与分配",
+          "ergo": "公平发行：无 ICO、无预挖、无创投",
+          "competitor": "内部人士与创投占 40–60%"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程的 UTXO）",
+          "competitor": "账户模型（多种）"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript 与 Sigma 协议",
+          "competitor": "通常兼容 EVM"
+        },
+        {
+          "feature": "L1 隐私",
+          "ergo": "可编程隐私（Sigma 协议）",
+          "competitor": "通常没有"
+        },
+        {
+          "feature": "存储租金",
+          "ergo": "对不活跃的盒子收费（4 年后）",
+          "competitor": "通常没有"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "设计时已考量（eUTXO 与本地排序）",
+          "competitor": "通常 MEV 高"
+        },
+        {
+          "feature": "手续费与最终性",
+          "ergo": "手续费约 0.01 美元；区块约 2 分钟；机率性 PoW 结算",
+          "competitor": "浮动；初期常有补贴"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任，证明约 1 MB）",
+          "competitor": "通常需要信任"
+        },
+        {
+          "feature": "抗审查",
+          "ergo": "强（PoW，没有可施压的验证者）",
+          "competitor": "弱（验证者常常中心化）"
+        },
+        {
+          "feature": "原生资产",
+          "ergo": "L1 原生代币（无需封装合约）",
+          "competitor": "通常为 ERC-20 形式"
+        }
       ]
     },
     "kaspa": {
       "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025：智能合约、可持续性与 PoW 对比",
+      "seoTitle": "Ergo vs Kaspa：智能合约、可持续性与 PoW 对比",
       "seoDescription": "Ergo vs Kaspa 对比：eUTXO 智能合约 vs 纯支付、存储租金 vs 无租金、隐私功能以及长期可持续性。",
       "summary": {
         "headline": "智能合约 PoW vs 速度优先 PoW",
-        "subheadline": "两者都是公平启动的 PoW 链，但 Ergo 增加了 Kaspa 所缺乏的智能合约、隐私和可持续性功能。",
+        "subheadline": "两者都是公平启动的 PoW 链。Ergo 优先考虑智能合约、原生隐私和存储租金；Kaspa 优先考虑通过 blockDAG 实现快速确认。不同用途，不同取舍。",
         "points": [
           {
             "title": "智能合约",
@@ -702,24 +1055,24 @@
         },
         {
           "title": "挖矿可及性",
-          "content": "Ergo",
+          "content": "Ergo 的 Autolykos 属于内存困难型算法，具有抗 ASIC 特性，让 GPU 用户也能参与挖矿。Kaspa 的 kHeavyHash 已经出现 ASIC，可能导致挖矿中心化。",
           "ergoAdvantage": "GPU 挖矿依然可行，促进去中心化。"
         },
         {
           "title": "长期可持续性",
-          "content": "两条链最终都会耗尽区块奖励。Ergo",
+          "content": "两条链的区块奖励最终都会耗尽。Ergo 的存储租金从未使用的 UTXO 中为矿工提供额外收入，而 Kaspa 只能完全依赖交易手续费。",
           "ergoAdvantage": "存储租金确保可持续的安全预算。"
         },
         {
           "title": "速度 vs 安全权衡",
-          "content": "Kaspa",
+          "content": "Kaspa 的 BlockDAG 实现了约 1 秒的出块，但需要复杂的共识。Ergo 约 2 分钟的区块更简单，安全性久经验证，NiPoPoWs 还能实现快速验证。",
           "ergoAdvantage": "更简单、经过验证的设计，具备轻客户端支持。"
         }
       ],
       "faq": [
         {
           "question": "Kaspa 比 Ergo 更快吗？",
-          "answer": "Kaspa 出块时间更快（约 1 秒 vs 约 2 分钟），但 Ergo"
+          "answer": "Kaspa 的出块时间更短（约 1 秒对约 2 分钟），但 Ergo 的 NiPoPoWs 可实现快速验证。在 DeFi 方面，Ergo 的 eUTXO 模型支持原子交换，最终结算仍以 PoW 确认为准。"
         },
         {
           "question": "Kaspa 有智能合约吗？",
@@ -731,17 +1084,64 @@
         },
         {
           "question": "哪个拥有更好的长期经济学？",
-          "answer": "Ergo"
+          "answer": "Ergo 的存储租金在发行结束后为矿工提供额外的收入来源。Kaspa 在发行结束后主要依赖交易手续费，因此两种模式都取决于实际使用量和手续费市场。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "Autolykos PoW（抗 ASIC）",
+          "competitor": "kHeavyHash PoW（适合 ASIC）"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "完整支持（ErgoScript）",
+          "competitor": "没有（规划中）"
+        },
+        {
+          "feature": "出块时间",
+          "ergo": "约 2 分钟",
+          "competitor": "约 1 秒"
+        },
+        {
+          "feature": "隐私",
+          "ergo": "Sigma 协议、ErgoMixer",
+          "competitor": "没有"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO（可编程）",
+          "competitor": "UTXO（简单）"
+        },
+        {
+          "feature": "长期安全",
+          "ergo": "存储租金与手续费",
+          "competitor": "仅手续费"
+        },
+        {
+          "feature": "轻客户端",
+          "ergo": "NiPoPoW（无需信任）",
+          "competitor": "SPV（需要信任）"
+        },
+        {
+          "feature": "公平发行",
+          "ergo": "是（无预挖）",
+          "competitor": "是（无预挖）"
+        },
+        {
+          "feature": "DeFi 生态系统",
+          "ergo": "有（SigmaUSD、预言机池）",
+          "competitor": "没有"
         }
       ]
     },
     "ravencoin": {
       "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025：智能合约、隐私与代币功能对比",
+      "seoTitle": "Ergo vs Ravencoin：智能合约、隐私与代币功能对比",
       "seoDescription": "Ergo vs Ravencoin 对比：eUTXO 智能合约 vs 以资产为核心的脚本、隐私功能、DeFi 能力以及可持续性。",
       "summary": {
         "headline": "完整 DeFi 平台 vs 资产专注链",
-        "subheadline": "两者都在 PoW 上支持原生代币，但 Ergo 增加了 Ravencoin 无法实现的智能合约、隐私和 DeFi",
+        "subheadline": "两者都在 PoW 上支持原生代币。Ravencoin 专注于资产发行和转移；Ergo 在同样的 PoW + UTXO 基础上，增加了基于 ErgoScript 的可编程智能合约、原生隐私和 DeFi 技术栈。",
         "points": [
           {
             "title": "智能合约",
@@ -764,7 +1164,7 @@
       "sections": [
         {
           "title": "智能合约能力",
-          "content": "Ravencoin 专门为资产发行而设计，脚本功能有限。Ergo",
+          "content": "Ravencoin 专为资产发行而设计，脚本能力有限。ErgoScript 可实现复杂的 DeFi：DEX、稳定币、借贷协议等。如果您需要的不只是代币转账，Ergo 才是合适的选择。",
           "ergoAdvantage": "完整的 DeFi 能力 vs 简单的资产转账。"
         },
         {
@@ -779,7 +1179,7 @@
         },
         {
           "title": "长期可行性",
-          "content": "两者都面临排放后挑战。Ergo",
+          "content": "两者都面临发行结束后的挑战。Ergo 的存储租金在交易手续费之外，为矿工增加了协议层面的收入。Ravencoin 在发行结束后依赖交易手续费，其长期安全取决于持续的手续费需求。",
           "ergoAdvantage": "存储租金确保长期安全预算。"
         }
       ],
@@ -794,21 +1194,68 @@
         },
         {
           "question": "Ravencoin 能做 DeFi 吗？",
-          "answer": "不能。Ravencoin"
+          "answer": "不能。Ravencoin 的脚本仅限于资产操作。要实现 DEX、稳定币或借贷，需要 Ergo 的智能合约。"
         },
         {
           "question": "哪个拥有更大的社区？",
           "answer": "Ravencoin 存在时间更长，市值更大。Ergo 拥有更技术活跃的社区，正在构建 DeFi 和工具。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "Autolykos PoW",
+          "competitor": "KAWPOW PoW"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "完整（ErgoScript）",
+          "competitor": "有限（资产脚本）"
+        },
+        {
+          "feature": "代币",
+          "ergo": "通用与代币",
+          "competitor": "专注发行资产"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "活跃的生态系统",
+          "competitor": "没有"
+        },
+        {
+          "feature": "隐私",
+          "ergo": "Sigma 协议、ErgoMixer",
+          "competitor": "没有"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO",
+          "competitor": "UTXO 与资产层"
+        },
+        {
+          "feature": "长期安全",
+          "ergo": "存储租金",
+          "competitor": "仅手续费"
+        },
+        {
+          "feature": "公平发行",
+          "ergo": "是",
+          "competitor": "是"
+        },
+        {
+          "feature": "消息",
+          "ergo": "通过合约",
+          "competitor": "内置消息功能"
+        }
       ]
     },
     "litecoin": {
       "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025：智能合约、隐私与功能对比",
+      "seoTitle": "Ergo vs Litecoin：智能合约、隐私与功能对比",
       "seoDescription": "Ergo vs Litecoin 对比：eUTXO 智能合约 vs 简单支付、Sigma 协议 vs MWEB 隐私以及 DeFi 能力。",
       "summary": {
         "headline": "现代智能合约 PoW vs 经典支付币",
-        "subheadline": "Litecoin 是数字银，对标 Bitcoin",
+        "subheadline": "Litecoin 是相对于 Bitcoin 黄金的数字白银。Ergo 则是具备完整 DeFi 能力的可编程货币。",
         "points": [
           {
             "title": "智能合约",
@@ -831,12 +1278,12 @@
       "sections": [
         {
           "title": "目的与愿景",
-          "content": "Litecoin 创建为",
+          "content": "Litecoin 的定位是“相对于 Bitcoin 黄金的白银”——更快、更轻的支付型 Bitcoin。Ergo 则从零构建，以智能合约、隐私和可持续性为核心功能。愿景不同，能力也不同。",
           "ergoAdvantage": "从第一天起就为 DeFi 和可编程货币而构建。"
         },
         {
           "title": "智能合约能力",
-          "content": "Litecoin 拥有类似 Bitcoin 的脚本——适用于基本多签但不适用于 DeFi。Ergo",
+          "content": "Litecoin 的脚本与 Bitcoin 类似，适合基本的多重签名，但不适合 DeFi。ErgoScript 可实现 DEX、稳定币、借贷和复杂的金融应用。",
           "ergoAdvantage": "完整的 DeFi 能力 vs 仅限支付功能。"
         },
         {
@@ -846,40 +1293,87 @@
         },
         {
           "title": "挖矿去中心化",
-          "content": "Litecoin 挖矿由 ASIC 主导，集中算力。Ergo",
+          "content": "Litecoin 挖矿由 ASIC 主导，算力因此集中。Ergo 的 Autolykos 对 GPU 友好，让个人也能参与挖矿。",
           "ergoAdvantage": "更去中心化的挖矿参与。"
         }
       ],
       "faq": [
         {
           "question": "Litecoin 比 Ergo 更快吗？",
-          "answer": "略快——2.5 分钟 vs 2 分钟出块。但对于 DeFi，Ergo"
+          "answer": "略快一些：2.5 分钟对 2 分钟。但在 DeFi 中，Ergo 的原子交换保证一笔交易要么全部完成，要么完全不发生。速度本身并不决定实用性。"
         },
         {
           "question": "哪个隐私更好？",
-          "answer": "方案不同。Litecoin 使用 MWEB（MimbleWimble），Ergo 使用 Sigma 协议。Ergo"
+          "answer": "方法不同。Litecoin 使用 MWEB（MimbleWimble），Ergo 使用 Sigma 协议。Ergo 的方法与智能合约结合得更好。"
         },
         {
           "question": "我可以在 Litecoin 上做 DeFi 吗？",
-          "answer": "不能。Litecoin"
+          "answer": "不能。Litecoin 的脚本限制太多。要实现 DEX、稳定币或借贷，需要 Ergo 的智能合约。"
         },
         {
           "question": "哪个更去中心化？",
           "answer": "Ergo，因为采用抗 ASIC 挖矿。Litecoin 挖矿被 ASIC 农场主导，而 Ergo 仍可 GPU 挖矿。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "Autolykos PoW（抗 ASIC）",
+          "competitor": "Scrypt PoW（以 ASIC 为主）"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "完整（ErgoScript）",
+          "competitor": "有限（类似 Bitcoin）"
+        },
+        {
+          "feature": "隐私",
+          "ergo": "Sigma 协议、ErgoMixer",
+          "competitor": "MWEB（可选）"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "活跃的生态系统",
+          "competitor": "没有"
+        },
+        {
+          "feature": "出块时间",
+          "ergo": "约 2 分钟",
+          "competitor": "约 2.5 分钟"
+        },
+        {
+          "feature": "状态模型",
+          "ergo": "eUTXO",
+          "competitor": "UTXO"
+        },
+        {
+          "feature": "长期安全",
+          "ergo": "存储租金",
+          "competitor": "仅手续费"
+        },
+        {
+          "feature": "普及程度",
+          "ergo": "成长中",
+          "competitor": "已成熟"
+        },
+        {
+          "feature": "公平发行",
+          "ergo": "是",
+          "competitor": "是（早期挖矿）"
+        }
       ]
     },
     "avalanche": {
       "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025：公平启动 PoW vs 风险投资支持 PoS 对比",
+      "seoTitle": "Ergo vs Avalanche：公平启动 PoW vs 风险投资支持 PoS 对比",
       "seoDescription": "Ergo vs Avalanche 对比：公平启动 vs 风险投资、抗 ASIC PoW vs PoS、eUTXO vs 账户模型，以及真正的去中心化。",
       "summary": {
         "headline": "草根 PoW vs 风险投资支持 PoS",
-        "subheadline": "Avalanche 通过风险投资融资 2.9 亿美元以上并进行内部人分配。Ergo 零预挖、零风险投资——从第 1 个区块起公平挖矿。",
+        "subheadline": "Avalanche 从创投筹集了超过 2.9 亿美元，并为内部人士保留配额。Ergo 没有预挖，也没有创投资金：从第 1 个区块起任何人都能挖矿。",
         "points": [
           {
             "title": "代币分配",
-            "description": "Ergo：100% 挖矿，无预挖。Avalanche：50% 流向内部人/团队/基金会"
+            "description": "Ergo：95.57% 给矿工，4.43% 给国库。Avalanche：约 50% 给团队、基金会和投资者"
           },
           {
             "title": "共识机制",
@@ -891,54 +1385,106 @@
           },
           {
             "title": "MEV 保护",
-            "description": "Ergo：设计上无抢先交易。Avalanche：MEV 提取是可能的"
+            "description": "Ergo：设计上减少抢先交易的空间。Avalanche：可能发生 MEV 提取"
           }
         ]
       },
       "sections": [
         {
           "title": "代币分配与公平性",
-          "content": "Avalanche 进行了多轮融资，从包括 Andreessen Horowitz、Polychain 和 Three Arrows Capital 在内的风险投资方筹集了超过 2.9 亿美元。约 50% 的代币流向团队、基金会和投资者。Ergo 零预挖、零 ICO——每一枚 ERG 都通过 PoW 挖矿获得，确保无内部人优势。",
+          "content": "Avalanche 进行了多轮融资，从包括 Andreessen Horowitz、Polychain 和 Three Arrows Capital 在内的风投筹集了超过 2.9 亿美元。约 50% 的代币流向了团队、基金会和投资者。Ergo 没有 ICO，也没有预挖。ERG 随每个区块发行：95.57% 给矿工，4.43% 在最初 2.5 年拨给国库。",
           "ergoAdvantage": "真正的公平启动，无内部人分配或风险投资影响。"
         },
         {
           "title": "共识与抗审查性",
-          "content": "Avalanche 使用权益证明，验证者必须质押 2000 AVAX（价值 $50,000+）。这造成了准入壁垒，且验证者是可识别的，使其成为监管压力的目标。Ergo",
+          "content": "Avalanche 采用权益证明，验证者必须质押 2,000 AVAX（价值 5 万美元以上）。这形成了准入门槛，而且验证者身份可被识别，容易成为监管施压的对象。Ergo 的 PoW 允许任何拥有 GPU 的人匿名挖矿。",
           "ergoAdvantage": "无许可、匿名地参与共识。"
         },
         {
           "title": "MEV 与抢先交易",
-          "content": "Avalanche",
-          "ergoAdvantage": "无 MEV 提取意味着对用户更公平的交易。"
+          "content": "Avalanche 的账户模型和快速最终性使 MEV 提取成为可能——验证者和机器人可以抢在用户交易之前获利。Ergo 的 eUTXO 模型中，交易的输入和输出都是明确的，因此常见的抢跑手法更难实施。",
+          "ergoAdvantage": "较强的 MEV 抗性，意味着用户能更公平地交易。"
         },
         {
           "title": "智能合约模型",
-          "content": "Avalanche 使用带有 Solidity 的 EVM——对开发者熟悉，但存在已知问题（重入、MEV）。Ergo",
+          "content": "Avalanche 使用 EVM 和 Solidity：开发者很熟悉，但存在已知问题（重入、MEV）。基于 eUTXO 的 ErgoScript 有所不同，却具有独特优势：确定性执行、并行处理，并且从结构上不存在协议层面的重入。",
           "ergoAdvantage": "更安全的智能合约执行模型。"
         }
       ],
       "faq": [
         {
           "question": "Avalanche 比 Ergo 更快吗？",
-          "answer": "是的，Avalanche 约 1 秒终结性 vs Ergo"
+          "answer": "是的，Avalanche 的最终性约为 1 秒，Ergo 约为 10 分钟。但这种速度伴随着代价：PoS 中心化、易受 MEV 影响，以及较弱的抗审查能力。"
         },
         {
           "question": "风险投资资金为什么重要？",
-          "answer": "风险投资支持的链有以低价获得代币的内部人，可能对开发产生影响。这造成了激励错位。Ergo"
+          "answer": "风投支持的链存在内部人士，他们以低价获得代币，并可能影响开发，由此造成激励错位。Ergo 的公平启动意味着没有人享有特权。"
         },
         {
           "question": "我能在两者上构建相同的应用吗？",
-          "answer": "类似的应用，不同的方案。Avalanche 使用 Solidity/EVM，Ergo 使用 ErgoScript/eUTXO。Ergo"
+          "answer": "应用相似，方法不同。Avalanche 使用 Solidity/EVM，Ergo 使用 ErgoScript/eUTXO。Ergo 的模型大幅减少了常见的 MEV 模式，并消除了影响 EVM 链的协议层重入问题。"
         },
         {
           "question": "哪个更去中心化？",
           "answer": "Ergo。任何人都可以匿名使用 GPU 挖矿。Avalanche 需要质押 $50K+ 且验证者是可识别的，使其成为监管目标。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "Autolykos PoW",
+          "competitor": "Avalanche PoS"
+        },
+        {
+          "feature": "代币分配",
+          "ergo": "95.57% 给矿工，4.43% 给国库",
+          "competitor": "约 50% 分配给内部人士"
+        },
+        {
+          "feature": "创投资金",
+          "ergo": "没有",
+          "competitor": "募资超过 2.9 亿美元"
+        },
+        {
+          "feature": "验证者要求",
+          "ergo": "GPU（任何型号）",
+          "competitor": "2000 AVAX (~$50K)"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "Solidity (EVM)"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "抗性强",
+          "competitor": "存在"
+        },
+        {
+          "feature": "隐私",
+          "ergo": "Sigma 协议",
+          "competitor": "没有内置"
+        },
+        {
+          "feature": "TPS（宣称）",
+          "ergo": "约 47（通过 L2 扩展）",
+          "competitor": "4500+"
+        },
+        {
+          "feature": "最终性",
+          "ergo": "约 10 分钟（机率性）",
+          "competitor": "约 1 秒"
+        },
+        {
+          "feature": "去中心化",
+          "ergo": "数千名矿工",
+          "competitor": "约 1200 名验证者"
+        }
       ]
     },
     "algorand": {
       "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025：去中心化 PoW vs 企业级 PoS 对比",
+      "seoTitle": "Ergo vs Algorand：去中心化 PoW vs 企业级 PoS 对比",
       "seoDescription": "Ergo vs Algorand 对比：草根 PoW vs MIT 支持的 PoS、公平启动 vs 基金会控制，以及真正的去中心化 vs 企业区块链。",
       "summary": {
         "headline": "密码朋克 PoW vs 企业级 PoS",
@@ -950,7 +1496,7 @@
           },
           {
             "title": "代币分配",
-            "description": "Ergo：100% 挖矿。Algorand：基金会控制数十亿 ALGO"
+            "description": "Ergo：95.57% 给矿工，4.43% 给国库。Algorand：基金会控制数十亿 ALGO"
           },
           {
             "title": "共识机制",
@@ -958,29 +1504,29 @@
           },
           {
             "title": "理念",
-            "description": "Ergo：密码朋克、隐私、抗审查性和金融主权。Algorand：更偏向企业采用和基金会主导的生态系统。"
+            "description": "Ergo：密码朋克，注重隐私。Algorand：面向企业和机构"
           }
         ]
       },
       "sections": [
         {
           "title": "中心化问题",
-          "content": "Algorand",
+          "content": "Algorand 网络依靠基金会运营的中继节点传播区块。任何人都可以运行参与节点，但中继基础设施是中心化的。基金会还控制着数十亿枚 ALGO 代币，对生态系统影响巨大。Ergo 没有这样的中心控制点。",
           "ergoAdvantage": "完全去中心化，无基金会控制的基础设施。"
         },
         {
           "title": "代币分配",
-          "content": "Algorand",
+          "content": "Algorand 的代币经济包括基金会储备、生态基金和受控的释放计划，全部由中心化实体管理。Ergo 的供应通过挖矿进入流通，没有预挖，也没有分配给投资者；4.43% 的国库资金来自区块奖励。",
           "ergoAdvantage": "公平分配，无中央实体控制供应量。"
         },
         {
           "title": "哲学方案",
-          "content": "Algorand 凭借合规友好功能和 MIT 学术背书，将自身定位于企业采用。Ergo 拥抱密码朋克价值观：隐私、抗审查性和金融主权。不同的目标受众，不同的设计决策。",
+          "content": "Algorand 以面向机构的功能和 MIT 的学术背景推动企业采用。Ergo 秉持密码朋克价值观：隐私、抗审查和金融主权。目标用户不同，设计决策也不同。",
           "ergoAdvantage": "为个人自由而构建，而非企业合规。"
         },
         {
           "title": "智能合约能力",
-          "content": "Algorand 使用 TEAL（交易执行审批语言）和 PyTeal。Ergo 使用 ErgoScript。两者都有能力但各有不同。Ergo",
+          "content": "Algorand 使用 TEAL（Transaction Execution Approval Language）和 PyTeal，Ergo 使用 ErgoScript。两者都很强大，但各不相同。Ergo 的 eUTXO 模型为 DeFi 提供了独特优势：无重入、确定性执行、并行处理。",
           "ergoAdvantage": "eUTXO 模型对金融应用更安全。"
         }
       ],
@@ -991,7 +1537,7 @@
         },
         {
           "question": "哪个更快？",
-          "answer": "Algorand 约 4 秒终结性 vs Ergo"
+          "answer": "Algorand 的最终性约为 4 秒，Ergo 约为 10 分钟。但 Algorand 是通过中心化的中继节点和 PoS 实现的，它们基于不同的安全假设。"
         },
         {
           "question": "两者都能做 DeFi 吗？",
@@ -999,11 +1545,63 @@
         },
         {
           "question": "哪个在隐私方面更好？",
-          "answer": "Ergo 的隐私是可选的，并可支持选择性披露工作流。实际法律合规取决于司法辖区、具体实现，以及协议周边的服务提供者。"
+          "answer": "Ergo。Sigma 协议在 L1 上实现零知识证明。Algorand 没有可相提并论的原生隐私层，主要面向企业和机构用途。"
         },
         {
           "question": "为什么选择 Ergo 而非 Algorand？",
           "answer": "如果您重视真正的去中心化、隐私、公平分配和密码朋克原则，而非速度和企业采用，Ergo 与这些价值观更为契合。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共识",
+          "ergo": "Autolykos PoW",
+          "competitor": "Pure PoS"
+        },
+        {
+          "feature": "代币分配",
+          "ergo": "95.57% 给矿工，4.43% 给国库",
+          "competitor": "由基金会控制"
+        },
+        {
+          "feature": "治理",
+          "ergo": "社区",
+          "competitor": "由基金会主导"
+        },
+        {
+          "feature": "中继节点",
+          "ergo": "不需要",
+          "competitor": "由基金会运营"
+        },
+        {
+          "feature": "智能合约",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "TEAL/PyTeal"
+        },
+        {
+          "feature": "隐私",
+          "ergo": "Sigma 协议",
+          "competitor": "没有内置"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "设计上具抗性",
+          "competitor": "因随机性而有限"
+        },
+        {
+          "feature": "TPS",
+          "ergo": "约 47（通过 L2 扩展）",
+          "competitor": "~1000"
+        },
+        {
+          "feature": "最终性",
+          "ergo": "约 10 分钟",
+          "competitor": "约 4 秒"
+        },
+        {
+          "feature": "理念",
+          "ergo": "密码庞克",
+          "competitor": "企业"
         }
       ]
     }

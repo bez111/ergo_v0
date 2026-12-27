@@ -14,7 +14,7 @@ export function isValidReceiptLookupId(id: string): boolean {
   return ID_RE.test(id)
 }
 
-export function receiptBlobPath(id: string): string {
+function receiptBlobPath(id: string): string {
   return `${RECEIPT_PREFIX}/${encodeURIComponent(id)}.json`
 }
 

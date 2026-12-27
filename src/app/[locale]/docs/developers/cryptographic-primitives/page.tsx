@@ -1,18 +1,19 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-import React from "react";
-import { ArrowLeft, Shield, KeyRound, Eye, Database } from "lucide-react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Shield, KeyRound, Eye, Database } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { BlockMath, InlineMath } from "react-katex";
+import { BlockMath, InlineMath } from "@/components/math";
 import "katex/dist/katex.min.css";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives")
 
 export default function CryptographicPrimitivesPage() {
   return (
     <>
       <Tabs defaultValue="cryptographic" className="w-full max-w-full min-w-0">
-        <TabsList className="scroll-shadow-x scrollbar-hide mb-8 flex h-auto w-full max-w-full justify-start gap-1 overflow-x-auto bg-neutral-900/50 border border-neutral-700/50 sm:grid sm:h-10 sm:grid-cols-4 sm:overflow-visible sm:bg-neutral-900/50">
+        <TabsList className="scroll-shadow-x scrollbar-hide mb-8 flex w-full max-w-full justify-start gap-1 overflow-x-auto bg-neutral-900/50 border border-neutral-700/50">
           <TabsTrigger value="cryptographic" className="flex shrink-0 items-center gap-2 justify-center">
             <Shield className="w-4 h-4" /> Cryptographic
           </TabsTrigger>
@@ -57,7 +58,7 @@ export default function CryptographicPrimitivesPage() {
           </ul>
 
           <p className="text-gray-300 mb-6">
-            For more details on cryptographic functions in ErgoScript, see <a href="/docs/developers/ergoscript-languages/global-functions#cryptographic-functions" className="text-orange-400 hover:text-orange-300">ErgoScript Cryptographic Functions</a>.
+            For more details on cryptographic functions in ErgoScript, see <Link href="/docs/developers/ergoscript-languages/global-functions#cryptographic-functions" className="text-orange-400 hover:text-orange-300">ErgoScript Cryptographic Functions</Link>.
           </p>
 
           <hr className="border-neutral-700 my-8" />
@@ -71,7 +72,7 @@ export default function CryptographicPrimitivesPage() {
           <h3 className="text-2xl font-bold mb-4 text-white">How Sigma Protocols Work</h3>
 
           <p className="text-gray-300 mb-4">
-            At their core, <a href="/docs/developers/cryptographic-primitives" className="text-orange-400 hover:text-orange-300">Sigma protocols</a> provide a secure way to prove the following properties:
+            At their core, <Link href="/docs/developers/ergoscript-languages/sigma-propositions" className="text-orange-400 hover:text-orange-300">Sigma protocols</Link> provide a secure way to prove the following properties:
           </p>
 
           <ol className="list-decimal list-inside space-y-2 text-gray-300 mb-6 ml-4">
@@ -200,7 +201,7 @@ export default function CryptographicPrimitivesPage() {
           </ul>
 
           <p className="text-gray-300 mb-6">
-            For a deep dive into Diffie-Hellman Tuples, refer to <a href="/docs/developers/cryptographic-primitives/diffie" className="text-orange-400 hover:text-orange-300">Diffie</a>.
+            For a deep dive into Diffie-Hellman Tuples, refer to <Link href="/docs/developers/cryptographic-primitives/diffie" className="text-orange-400 hover:text-orange-300">Diffie</Link>.
           </p>
 
           <hr className="border-neutral-700 my-8" />
@@ -228,7 +229,7 @@ export default function CryptographicPrimitivesPage() {
           </p>
 
           <p className="text-gray-300 mb-6">
-            Learn more about Merkle trees <a href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-orange-400 hover:text-orange-300">here</a>.
+            Learn more about Merkle trees <Link href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-orange-400 hover:text-orange-300">here</Link>.
           </p>
 
           <hr className="border-neutral-700 my-8" />
@@ -300,7 +301,7 @@ export default function CryptographicPrimitivesPage() {
             </p>
 
             <p className="text-gray-300 mb-6">
-              Conceptually, Σ-proofs are generalizations of <Link href="/docs/developers/cryptographic-primitives" className="text-orange-400 hover:text-orange-300">digital signatures</Link>. The <strong><Link href="/docs/developers/cryptographic-primitives/schnorr" className="text-orange-400 hover:text-orange-300">Schnorr signature scheme</Link></strong> is the canonical example of a Σ-proof: it allows the recipient to prove knowledge of a secret (<Link href="/docs/developers/data-model-apis/discrete" className="text-orange-400 hover:text-orange-300">discrete logarithm</Link>) without revealing it. Σ-proofs in Ergo extend this concept, allowing the creation of more complex cryptographic protocols like <strong><Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-orange-400 hover:text-orange-300">multi-signature</Link></strong>, <strong><Link href="/docs/developers/cryptographic-primitives/other-signatures/ring" className="text-orange-400 hover:text-orange-300">ring signatures</Link></strong>, and <strong><Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-orange-400 hover:text-orange-300">threshold signatures</Link></strong>.
+              Conceptually, Σ-proofs are generalizations of <Link href="/docs/developers/cryptographic-primitives/schnorr" className="text-orange-400 hover:text-orange-300">digital signatures</Link>. The <strong><Link href="/docs/developers/cryptographic-primitives/schnorr" className="text-orange-400 hover:text-orange-300">Schnorr signature scheme</Link></strong> is the canonical example of a Σ-proof: it allows the recipient to prove knowledge of a secret (<Link href="/docs/developers/data-model-apis/discrete" className="text-orange-400 hover:text-orange-300">discrete logarithm</Link>) without revealing it. Σ-proofs in Ergo extend this concept, allowing the creation of more complex cryptographic protocols like <strong><Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-orange-400 hover:text-orange-300">multi-signature</Link></strong>, <strong><Link href="/docs/developers/cryptographic-primitives/other-signatures/ring" className="text-orange-400 hover:text-orange-300">ring signatures</Link></strong>, and <strong><Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-orange-400 hover:text-orange-300">threshold signatures</Link></strong>.
             </p>
 
             <h3 className="text-2xl font-bold mb-4 text-white">Elementary Σ-Protocols in ErgoScript</h3>
@@ -365,7 +366,7 @@ val thresholdScript = s"""
 
             <h4 className="text-xl font-bold mb-4 text-white">1. Multi-Signature Wallets</h4>
             <p className="text-gray-300 mb-4">
-              <Link href="/docs/developers/cryptographic-primitives" className="text-orange-400 hover:text-orange-300">Multi-signature wallets</Link> are a natural use case for Σ-protocols, where multiple parties are required to authorize a transaction. Σ-protocols allow you to set up flexible conditions such as requiring two out of three signatures, or even more complex schemes involving multiple participants.
+              <Link href="/docs/developers/infrastructure/wallets/multisig" className="text-orange-400 hover:text-orange-300">Multi-signature wallets</Link> are a natural use case for Σ-protocols, where multiple parties are required to authorize a transaction. Σ-protocols allow you to set up flexible conditions such as requiring two out of three signatures, or even more complex schemes involving multiple participants.
             </p>
 
             <h4 className="text-xl font-bold mb-4 text-white">2. Ring Signatures for Privacy</h4>
@@ -375,17 +376,17 @@ val thresholdScript = s"""
 
             <h4 className="text-xl font-bold mb-4 text-white">3. Threshold Signatures</h4>
             <p className="text-gray-300 mb-4">
-              <Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-orange-400 hover:text-orange-300">Threshold signatures</Link> are critical for decentralized control. For example, a corporate <Link href="/docs/developers/cryptographic-primitives" className="text-orange-400 hover:text-orange-300">wallet</Link> could be protected by a 3-out-of-5 signature scheme, ensuring that no single party can unilaterally control the funds.
+              <Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-orange-400 hover:text-orange-300">Threshold signatures</Link> are critical for decentralized control. For example, a corporate <Link href="/docs/developers/infrastructure/wallets/multisig" className="text-orange-400 hover:text-orange-300">wallet</Link> could be protected by a 3-out-of-5 signature scheme, ensuring that no single party can unilaterally control the funds.
             </p>
 
             <h4 className="text-xl font-bold mb-4 text-white">4. Time-Locked Conditions</h4>
             <p className="text-gray-300 mb-4">
-              Σ-protocols can be combined with time-locked conditions. For instance, you can construct a contract that allows a transaction to be spent if either a ring signature is provided by a set of participants <strong>before</strong> a certain <Link href="/docs/developers/cryptographic-primitives" className="text-orange-400 hover:text-orange-300">block height</Link>, or the funds can be refunded by a single party <strong>after</strong> the block height has passed.
+              Σ-protocols can be combined with time-locked conditions. For instance, you can construct a contract that allows a transaction to be spent if either a ring signature is provided by a set of participants <strong>before</strong> a certain <Link href="/docs/developers/ergoscript-languages/blockchain-context" className="text-orange-400 hover:text-orange-300">block height</Link>, or the funds can be refunded by a single party <strong>after</strong> the block height has passed.
             </p>
 
             <h4 className="text-xl font-bold mb-4 text-white">5. Decentralized Mixers</h4>
             <p className="text-gray-300 mb-6">
-              <strong><Link href="/docs/ecosystem/privacy/ergomixer" className="text-orange-400 hover:text-orange-300">ErgoMixer</Link></strong> is an advanced, non-custodial token <Link href="/docs/ecosystem/privacy/ergomixer" className="text-orange-400 hover:text-orange-300">mixer</Link> based on Σ-protocols. It leverages ring signatures and <Link href="/technology/privacy-features" className="text-orange-400 hover:text-orange-300">zero-knowledge proofs</Link> to provide enhanced privacy while ensuring that no third party is needed to manage or approve the mixing process. <Link href="/docs/developers/cryptographic-primitives/zerojoin" className="text-orange-400 hover:text-orange-300">SigmaJoin</Link>, an <Link href="/docs/developers/cryptographic-primitives" className="text-orange-400 hover:text-orange-300">off-chain</Link> implementation concept related to ErgoMixer, further extends the idea of trustless and decentralized privacy mechanisms.
+              <strong><Link href="/docs/ecosystem/privacy/ergomixer" className="text-orange-400 hover:text-orange-300">ErgoMixer</Link></strong> is an advanced, non-custodial token <Link href="/docs/ecosystem/privacy/ergomixer" className="text-orange-400 hover:text-orange-300">mixer</Link> based on Σ-protocols. It leverages ring signatures and <Link href="/technology/privacy-features" className="text-orange-400 hover:text-orange-300">zero-knowledge proofs</Link> to provide enhanced privacy while ensuring that no third party is needed to manage or approve the mixing process. <Link href="/docs/developers/cryptographic-primitives/zerojoin" className="text-orange-400 hover:text-orange-300">SigmaJoin</Link>, an <Link href="/docs/developers/infrastructure/offchain" className="text-orange-400 hover:text-orange-300">off-chain</Link> implementation concept related to ErgoMixer, further extends the idea of trustless and decentralized privacy mechanisms.
             </p>
 
             <hr className="border-neutral-700 my-8" />
@@ -522,16 +523,16 @@ val thresholdScript = s"""
             
             <div className="space-y-4 mb-6">
               <div className="bg-neutral-900/50 rounded-lg p-4">
-                <h5 className="font-semibold text-purple-400 mb-2">1. Discrete Logarithm Proofs</h5>
+                <h4 className="font-semibold text-purple-400 mb-2">1. Discrete Logarithm Proofs</h4>
                 <ul className="text-sm text-gray-300 space-y-1">
                   <li>• Prove knowledge of a secret key without revealing it</li>
-                  <li>• Fundamental to <a href="/docs/developers/cryptographic-primitives/schnorr" className="text-blue-400 hover:text-blue-300 underline">Schnorr signature verification</a></li>
-                  <li>• Implemented using <code className="bg-neutral-800 px-2 py-1 rounded">proveDlog()</code> predicate in <a href="/docs/developers/ergoscript-languages" className="text-blue-400 hover:text-blue-300 underline">ErgoScript</a></li>
+                  <li>• Fundamental to <Link href="/docs/developers/cryptographic-primitives/schnorr" className="text-blue-400 hover:text-blue-300 underline">Schnorr signature verification</Link></li>
+                  <li>• Implemented using <code className="bg-neutral-800 px-2 py-1 rounded">proveDlog()</code> predicate in <Link href="/docs/developers/ergoscript-languages" className="text-blue-400 hover:text-blue-300 underline">ErgoScript</Link></li>
                 </ul>
               </div>
               
               <div className="bg-neutral-900/50 rounded-lg p-4">
-                <h5 className="font-semibold text-purple-400 mb-2">2. Diffie-Hellman Tuple Proofs</h5>
+                <h4 className="font-semibold text-purple-400 mb-2">2. Diffie-Hellman Tuple Proofs</h4>
                 <ul className="text-sm text-gray-300 space-y-1">
                   <li>• Prove equality of discrete logarithms across different generators</li>
                   <li>• Enables privacy-preserving key exchange and contract designs</li>
@@ -587,7 +588,7 @@ val thresholdProof = prove {
                 <ul className="text-sm text-gray-300 space-y-1">
                   <li>• Prove one of multiple possible signers without revealing the exact signer</li>
                   <li>• Enables anonymous transactions</li>
-                  <li>• Detailed in <a href="/docs/developers/cryptographic-primitives/other-signatures/ring" className="text-blue-400 hover:text-blue-300 underline">Ring Signatures</a> documentation</li>
+                  <li>• Detailed in <Link href="/docs/developers/cryptographic-primitives/other-signatures/ring" className="text-blue-400 hover:text-blue-300 underline">Ring Signatures</Link> documentation</li>
                 </ul>
               </div>
               
@@ -596,7 +597,7 @@ val thresholdProof = prove {
                 <ul className="text-sm text-gray-300 space-y-1">
                   <li>• Require k-out-of-n participants to sign</li>
                   <li>• Supports multi-party computational scenarios</li>
-                  <li>• Explored in <a href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-blue-400 hover:text-blue-300 underline">Threshold Signatures</a> documentation</li>
+                  <li>• Explored in <Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-blue-400 hover:text-blue-300 underline">Threshold Signatures</Link> documentation</li>
                 </ul>
               </div>
               
@@ -618,7 +619,7 @@ val thresholdProof = prove {
               <li>• Uses ring signatures and Diffie-Hellman tuples</li>
               <li>• Restores fungibility of digital tokens</li>
               <li>• Provides non-interactive, trustless mixing</li>
-              <li>• Detailed in <a href="/docs/ecosystem/privacy/ergomixer" className="text-blue-400 hover:text-blue-300 underline">Mixer Protocol</a> documentation</li>
+              <li>• Detailed in <Link href="/docs/ecosystem/privacy/ergomixer" className="text-blue-400 hover:text-blue-300 underline">Mixer Protocol</Link> documentation</li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">Security Considerations</h3>
@@ -631,10 +632,10 @@ val thresholdProof = prove {
 
             <h3 className="text-2xl font-bold mb-4 text-white">Related Cryptographic Concepts</h3>
             <ul className="text-gray-300 space-y-2 ml-4 mb-6">
-              <li>• <a href="/docs/developers/data-model-apis/discrete" className="text-blue-400 hover:text-blue-300 underline">Discrete Logarithm Proofs</a></li>
-              <li>• <a href="/docs/developers/cryptographic-primitives/other-signatures/ring" className="text-blue-400 hover:text-blue-300 underline">Ring Signatures</a></li>
-              <li>• <a href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-blue-400 hover:text-blue-300 underline">Threshold Signatures</a></li>
-              <li>• <a href="/technology/privacy-features" className="text-blue-400 hover:text-blue-300 underline">Sigma Protocols</a></li>
+              <li>• <Link href="/docs/developers/data-model-apis/discrete" className="text-blue-400 hover:text-blue-300 underline">Discrete Logarithm Proofs</Link></li>
+              <li>• <Link href="/docs/developers/cryptographic-primitives/other-signatures/ring" className="text-blue-400 hover:text-blue-300 underline">Ring Signatures</Link></li>
+              <li>• <Link href="/docs/developers/cryptographic-primitives/other-signatures/threshold" className="text-blue-400 hover:text-blue-300 underline">Threshold Signatures</Link></li>
+              <li>• <Link href="/technology/privacy-features" className="text-blue-400 hover:text-blue-300 underline">Sigma Protocols</Link></li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">Future Research Directions</h3>
@@ -658,8 +659,8 @@ val thresholdProof = prove {
 
             <h3 className="text-2xl font-bold mb-4 text-white">References</h3>
             <ul className="text-gray-300 space-y-2 ml-4 mb-6">
-              <li>• <a href="/technology/privacy-features" className="text-blue-400 hover:text-blue-300 underline">Sigma Protocols Overview</a></li>
-              <li>• <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">Cryptographic Foundations</a></li>
+              <li>• <Link href="/technology/privacy-features" className="text-blue-400 hover:text-blue-300 underline">Sigma Protocols Overview</Link></li>
+              <li>• Cryptographic Foundations</li>
               <li>• Zero-Knowledge Proofs in Ergo (this tab)</li>
               <li>• Academic Papers:</li>
               <ul className="ml-8 space-y-1">
@@ -732,7 +733,7 @@ val thresholdProof = prove {
                   <li>In applications like off-chain code and distributed systems managing the Plasma infrastructure, where privacy-preserving transactions need to verify inclusion or exclusion of certain elements without revealing all details.</li>
                 </ul>
               </li>
-              <li><strong>Documentation Reference</strong>: <a href="/docs/developers/cryptographic-primitives/avl" className="text-blue-400 hover:text-blue-300 underline">AVL Trees in Ergo</a>, <a href="/docs/developers/cryptographic-primitives/avl" className="text-blue-400 hover:text-blue-300 underline">Plasma</a></li>
+              <li><strong>Documentation Reference</strong>: <Link href="/docs/developers/cryptographic-primitives/avl" className="text-blue-400 hover:text-blue-300 underline">AVL Trees in Ergo</Link>, <Link href="/docs/developers/cryptographic-primitives/avl" className="text-blue-400 hover:text-blue-300 underline">Plasma</Link></li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">2. Merkle Trees</h3>
@@ -740,13 +741,13 @@ val thresholdProof = prove {
               <li><strong>Purpose</strong>: Merkle Trees are a fundamental data structure in the Ergo blockchain, ensuring the integrity and authenticity of data. They play a crucial role in various blockchain operations, from verifying transactions within blocks to securing additional metadata in the Extension Block.</li>
               <li><strong>Usage</strong>:
                 <ul className="ml-4 space-y-1">
-                  <li>In the construction of the <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">Transaction Merkle Tree</a>, combining all transactions and their corresponding spending proofs into a single Merkle Tree.</li>
-                  <li>In the <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">Extension Block Merkle Tree</a>, securing key-value data like miner votes and protocol parameters.</li>
-                  <li>In creating <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">Merkle Batch Proofs</a>, allowing efficient validation of the integrity and authenticity of data transactions.</li>
+                  <li>In the construction of the <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Transaction Merkle Tree</Link>, combining all transactions and their corresponding spending proofs into a single Merkle Tree.</li>
+                  <li>In the <Link href="/docs/developers/cryptographic-primitives/merkle-tree/extension-block" className="text-blue-400 hover:text-blue-300 underline">Extension Block Merkle Tree</Link>, securing key-value data like miner votes and protocol parameters.</li>
+                  <li>In creating <Link href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs" className="text-blue-400 hover:text-blue-300 underline">Merkle Batch Proofs</Link>, allowing efficient validation of the integrity and authenticity of data transactions.</li>
                   <li>In generating compact proofs of state transitions, enabling lightweight clients to securely participate in the network.</li>
                 </ul>
               </li>
-              <li><strong>Documentation Reference</strong>: <a href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle Trees in Ergo</a></li>
+              <li><strong>Documentation Reference</strong>: <Link href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Merkle Trees in Ergo</Link></li>
             </ul>
 
 
@@ -761,7 +762,7 @@ val thresholdProof = prove {
                   <li>Potential future integration with Merkle Trees (MT) or Sparse Merkle Trees (SMT) to enable working with Ergo transactions and the extension block database directly from ErgoScript.</li>
                 </ul>
               </li>
-              <li><strong>Documentation Reference</strong>: <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">ErgoTree</a></li>
+              <li><strong>Documentation Reference</strong>: <Link href="/docs/developers/ergoscript-languages/ergoscript-vs-ergotree" className="text-blue-400 hover:text-blue-300 underline">ErgoTree</Link></li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">4. Context Data Structures</h3>
@@ -773,7 +774,7 @@ val thresholdProof = prove {
                   <li>In enabling the contextual flexibility of ErgoScripts.</li>
                 </ul>
               </li>
-              <li><strong>Documentation Reference</strong>: <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">Context Data Structures</a></li>
+              <li><strong>Documentation Reference</strong>: <Link href="/docs/developers/ergoscript-languages/blockchain-context" className="text-blue-400 hover:text-blue-300 underline">Context Data Structures</Link></li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">5. Proof of Proof-of-Work (PoPow) Data Structures</h3>
@@ -785,7 +786,7 @@ val thresholdProof = prove {
                   <li>In enabling lightweight clients to participate in the network with minimal data requirements.</li>
                 </ul>
               </li>
-              <li><strong>Documentation Reference</strong>: <a href="/docs/developers/cryptographic-primitives/popow" className="text-blue-400 hover:text-blue-300 underline">PoPow Data Structures</a></li>
+              <li><strong>Documentation Reference</strong>: <Link href="/docs/developers/cryptographic-primitives/popow" className="text-blue-400 hover:text-blue-300 underline">PoPow Data Structures</Link></li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">6. Box Data Structures</h3>
@@ -797,7 +798,7 @@ val thresholdProof = prove {
                   <li>In defining conditions for transaction execution within the blockchain.</li>
                 </ul>
               </li>
-              <li><strong>Documentation Reference</strong>: <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">Box Format</a></li>
+              <li><strong>Documentation Reference</strong>: <Link href="/docs/developers/box" className="text-blue-400 hover:text-blue-300 underline">Box Format</Link></li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">7. Transaction Data Structures</h3>
@@ -809,7 +810,7 @@ val thresholdProof = prove {
                   <li>In ensuring the integrity and validity of transactions through the blockchain.</li>
                 </ul>
               </li>
-              <li><strong>Documentation Reference</strong>: <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">Transaction Format</a></li>
+              <li><strong>Documentation Reference</strong>: <Link href="/docs/developers/data-model-apis/composing" className="text-blue-400 hover:text-blue-300 underline">Transaction Format</Link></li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">8. Interlink Vectors</h3>
@@ -820,7 +821,7 @@ val thresholdProof = prove {
                   <li>In the implementation of PoPow protocols for verifying blockchain headers.</li>
                 </ul>
               </li>
-              <li><strong>Documentation Reference</strong>: <a href="/docs/developers/cryptographic-primitives/interlink-vectors" className="text-blue-400 hover:text-blue-300 underline">Interlink Vectors</a></li>
+              <li><strong>Documentation Reference</strong>: <Link href="/docs/developers/cryptographic-primitives/interlink-vectors" className="text-blue-400 hover:text-blue-300 underline">Interlink Vectors</Link></li>
             </ul>
 
             <h3 className="text-2xl font-bold mb-4 text-white">Potential Additional Data Structures</h3>

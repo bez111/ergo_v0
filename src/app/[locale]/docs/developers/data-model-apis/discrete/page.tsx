@@ -1,10 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { Lock, Key, Sigma, Users, BookOpen, Code, CheckCircle } from "lucide-react";
+import { Lock, Key, Sigma, Users, BookOpen, CheckCircle } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/discrete")
 
 export default function DlogProofsPage() {
   return (
@@ -74,7 +74,7 @@ export default function DlogProofsPage() {
           In ErgoScript, discrete logarithm proofs are implemented using the <code>proveDlog()</code> predicate, which returns true if a valid proof of knowledge can be provided.
         </p>
         <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 my-4">
-          <pre className="bg-neutral-800 rounded p-3 text-sm text-gray-200 overflow-x-auto">
+          <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm text-gray-200 overflow-x-auto">
 {`// DLog-based signature verification
 val pubKey = ...  // Public key point
 val signature = ...  // Signature proof

@@ -1,30 +1,25 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { 
-  Server, 
-  Users, 
-  Settings, 
-  ExternalLink, 
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Server,
+  Users,
+  Settings,
+  ExternalLink,
   ArrowLeft,
   CheckCircle,
   AlertTriangle,
-  Download,
   ChevronRight,
   Target,
   Shield,
   DollarSign,
-  Zap,
   Code,
-  Terminal,
-  HardDrive,
   Network,
-  Clock,
   TrendingUp,
   Database,
-  Globe
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/mining-guides/host-a-pool")
 
 export default function HostAPoolPage() {
   const poolRequirements = [
@@ -269,7 +264,7 @@ export default function HostAPoolPage() {
                   <h3 className="font-semibold text-white">{requirement.title}</h3>
                   <span className={`text-xs px-2 py-1 rounded-full ${
                     requirement.importance === 'Critical' ? 'bg-red-600 text-white' :
-                    requirement.importance === 'High' ? 'bg-orange-600 text-white' :
+                    requirement.importance === 'High' ? 'bg-orange-500 text-black' :
                     'bg-yellow-600 text-black'
                   }`}>
                     {requirement.importance}
@@ -289,11 +284,11 @@ export default function HostAPoolPage() {
           <div className="space-y-6">
             {poolSoftware.map((software, index) => (
               <div key={index} className="bg-gray-900/50 border border-gray-700 rounded-lg p-6">
-                <div className="flex items-start justify-between mb-4">
+                <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
                   <div className="flex items-center gap-3">
                     <h3 className="text-xl font-bold text-white">{software.name}</h3>
                     {software.recommended && (
-                      <span className="bg-green-600 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                      <span className="bg-green-700 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
                         <CheckCircle className="w-3 h-3" />
                         Recommended
                       </span>
@@ -301,8 +296,8 @@ export default function HostAPoolPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`text-xs px-2 py-1 rounded-full ${
-                      software.difficulty === 'Advanced' ? 'bg-orange-600 text-white' :
-                      'bg-red-600 text-white'
+                      software.difficulty === 'Advanced' ? 'bg-orange-600 text-black' :
+                      'bg-red-700 text-white'
                     }`}>
                       {software.difficulty}
                     </span>
@@ -349,7 +344,7 @@ export default function HostAPoolPage() {
             {setupSteps.map((step, index) => (
               <div key={index} className="bg-gray-900/50 border border-gray-700 rounded-lg p-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">
+                  <div className="w-8 h-8 shrink-0 bg-green-700 rounded-full flex items-center justify-center text-white font-bold">
                     {step.step}
                   </div>
                   <div className="flex-1">

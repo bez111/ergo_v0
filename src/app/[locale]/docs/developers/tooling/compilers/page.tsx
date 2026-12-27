@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Cpu, Code, Settings, Terminal, GitBranch, Zap } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/compilers")
 
 export default function CompilersPage() {
   const compilerSections = [

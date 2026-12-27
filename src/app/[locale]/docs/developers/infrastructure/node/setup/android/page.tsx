@@ -1,28 +1,21 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  ArrowLeft, 
-  Smartphone, 
-  Terminal, 
-  Info, 
-  AlertTriangle, 
-  CheckCircle, 
-  Settings, 
+import {
+  Info,
+  AlertTriangle,
+  CheckCircle,
   ExternalLink,
   ChevronRight,
-  Cpu,
   Database,
   Zap,
   Shield,
-  Users,
-  Globe,
   GitBranch,
-  Brain
+  Brain,
 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/android")
 
 export default function AndroidSetupPage() {
   return (
@@ -67,14 +60,14 @@ export default function AndroidSetupPage() {
         </p>
         <ol className="list-decimal list-inside text-gray-300 text-base space-y-2 mb-4">
           <li>
-            <b><a href="/docs/developers/infrastructure/node/setup/android/termux-digest" className="text-cyan-400 hover:underline">Direct Termux Setup (Digest Mode)</a>:</b> <span className="text-sm">Recommended for most users. Runs the node directly within Termux. Best suited for the resource-efficient <code className="bg-neutral-800 px-1 rounded">stateType="digest"</code> mode. Simpler setup process.</span>
+            <b><Link href="/docs/developers/infrastructure/node/setup/android/termux-digest" className="text-cyan-400 hover:underline">Direct Termux Setup (Digest Mode)</Link>:</b> <span className="text-sm">Recommended for most users. Runs the node directly within Termux. Best suited for the resource-efficient <code className="bg-neutral-800 px-1 rounded">stateType="digest"</code> mode. Simpler setup process.</span>
           </li>
           <li>
-            <b><a href="/docs/developers/infrastructure/node/setup/android/proot-rocksdb" className="text-cyan-400 hover:underline">Arch Linux via proot (RocksDB/UTXO Mode)</a>:</b> <span className="text-sm">Advanced method. Required if you need to run <code className="bg-neutral-800 px-1 rounded">stateType="utxo"</code> (RocksDB) or encounter database compatibility issues. Involves running an Arch Linux environment within Termux to provide <code>glibc</code> compatibility for RocksDB. More complex setup and higher resource usage.</span>
+            <b><Link href="/docs/developers/infrastructure/node/setup/android/proot-rocksdb" className="text-cyan-400 hover:underline">Arch Linux via proot (RocksDB/UTXO Mode)</Link>:</b> <span className="text-sm">Advanced method. Required if you need to run <code className="bg-neutral-800 px-1 rounded">stateType="utxo"</code> (RocksDB) or encounter database compatibility issues. Involves running an Arch Linux environment within Termux to provide <code>glibc</code> compatibility for RocksDB. More complex setup and higher resource usage.</span>
           </li>
         </ol>
         <div className="bg-cyan-400/10 border border-cyan-400/30 rounded-lg p-4 mt-4">
-          <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2"><Info className="w-5 h-5 text-cyan-400" /> One-Click App Attempt</h4>
+          <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2"><Info className="w-5 h-5 text-cyan-400" /> One-Click App Attempt</h3>
           <p className="text-gray-300 text-sm mb-2"> <a href="https://github.com/rustinmyeye/ErgoNodeAndroid" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ErgoNodeAndroid</a> is a community project attempting a one-click Ergo node app for Android, based on Termux scripts. It typically sets up a stateless/digest node. You may explore this as an alternative to manual setup.</p>
         </div>
       </div>
@@ -186,7 +179,7 @@ export default function AndroidSetupPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition-colors cursor-pointer"
           >
-            <h4 className="font-bold text-orange-400 mb-2">For Beginners</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Beginners</h3>
             <p className="text-gray-300 text-sm">Use the one-click script or direct Termux setup for digest mode with minimal resource usage.</p>
           </a>
           <a 
@@ -195,7 +188,7 @@ export default function AndroidSetupPage() {
             rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition-colors cursor-pointer"
           >
-            <h4 className="font-bold text-orange-400 mb-2">For Advanced Users</h4>
+            <h3 className="font-bold text-orange-400 mb-2">For Advanced Users</h3>
             <p className="text-gray-300 text-sm">Set up Arch Linux via proot for full UTXO mode with RocksDB support and complete node functionality.</p>
           </a>
         </div>
@@ -211,7 +204,7 @@ export default function AndroidSetupPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-green-400 mb-2">Digest Mode</h4>
+            <h3 className="font-bold text-green-400 mb-2">Digest Mode</h3>
             <p className="text-gray-300 text-sm mb-2">Typically settles around ~3GB after sync with bootstrapping and moderate <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-300">blocksToKeep</code>.</p>
             <ul className="text-gray-400 text-xs space-y-1">
               <li>• Initial: 5-10GB recommended</li>
@@ -220,7 +213,7 @@ export default function AndroidSetupPage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">UTXO Mode</h4>
+            <h3 className="font-bold text-orange-400 mb-2">UTXO Mode</h3>
             <p className="text-gray-300 text-sm mb-2">Requires significantly more storage (tens of GBs) due to storing the UTXO set state.</p>
             <ul className="text-gray-400 text-xs space-y-1">
               <li>• 30GB+ depending on pruning</li>
@@ -240,21 +233,21 @@ export default function AndroidSetupPage() {
         <div className="grid md:grid-cols-2 gap-6">
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Keyboard</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Keyboard</h3>
               <p className="text-gray-300 text-sm">Consider installing Hacker's Keyboard from F-Droid if your default keyboard doesn't work well in Termux.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Background Operation</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Background Operation</h3>
               <p className="text-gray-300 text-sm">Install tmux to run the node in a background session that persists even if you close Termux.</p>
             </div>
           </div>
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Port Forwarding</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Port Forwarding</h3>
               <p className="text-gray-300 text-sm">Configure port forwarding for TCP port 9030 on your router to make your node reachable by external peers.</p>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2">Wallet Connection</h4>
+              <h3 className="font-bold text-orange-400 mb-2">Wallet Connection</h3>
               <p className="text-gray-300 text-sm">Change Ergo Wallet App node setting to <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-300">http://127.0.0.1:9053</code> to connect to your local node.</p>
             </div>
           </div>
@@ -269,7 +262,7 @@ export default function AndroidSetupPage() {
         <p className="text-gray-300 mb-4">If the node fails to start, check these common issues:</p>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-red-400 mb-2">Java Issues</h4>
+            <h3 className="font-bold text-red-400 mb-2">Java Issues</h3>
             <ul className="text-gray-300 text-sm space-y-1">
               <li>• Correct Java version installed</li>
               <li>• Check with <code className="bg-neutral-800 px-1 rounded text-cyan-300">java --version</code></li>
@@ -277,7 +270,7 @@ export default function AndroidSetupPage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-red-400 mb-2">Configuration Issues</h4>
+            <h3 className="font-bold text-red-400 mb-2">Configuration Issues</h3>
             <ul className="text-gray-300 text-sm space-y-1">
               <li>• Correct Ergo node JAR file</li>
               <li>• Syntax errors in <code className="bg-neutral-800 px-1 rounded text-cyan-300">ergo.conf</code></li>
@@ -291,17 +284,17 @@ export default function AndroidSetupPage() {
       <div className="grid md:grid-cols-3 gap-4 mb-8">
         <a href="https://github.com/ccgarant/ergo-full-node-raspi" target="_blank" rel="noopener noreferrer"
           className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-          <h4 className="font-bold text-orange-400 mb-2">Comprehensive Guide</h4>
+          <h3 className="font-bold text-orange-400 mb-2">Comprehensive Guide</h3>
           <p className="text-gray-300 text-sm">Step-by-step tutorial for running an Ergo full node on a headless Raspberry Pi.</p>
         </a>
         <a href="https://github.com/ergoplatform/ergo/wiki/Set-up-a-full-node" target="_blank" rel="noopener noreferrer"
           className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-          <h4 className="font-bold text-orange-400 mb-2">Manual Setup</h4>
+          <h3 className="font-bold text-orange-400 mb-2">Manual Setup</h3>
           <p className="text-gray-300 text-sm">Official step-by-step guide for setting up a full node manually.</p>
         </a>
         <a href="https://youtu.be/yDqhlgz0244" target="_blank" rel="noopener noreferrer"
           className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-          <h4 className="font-bold text-orange-400 mb-2">Video Tutorial</h4>
+          <h3 className="font-bold text-orange-400 mb-2">Video Tutorial</h3>
           <p className="text-gray-300 text-sm">Visual guide for setting up an Ergo Node on a Raspberry Pi.</p>
         </a>
       </div>

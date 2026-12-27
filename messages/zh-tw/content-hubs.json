@@ -3,15 +3,15 @@
   "topicsData": {
     "ergo-defi": {
       "title": "Ergo 上的 DeFi",
-      "subtitle": "去中心化金融，無 MEV，無需許可",
-      "heroStatement": "真正為用戶服務的 DeFi，而非剝削者。",
-      "introduction": "Ergo 對 DeFi 的方法與 Ethereum 等基於帳戶的鏈有根本性的不同。建立在 eUTXO 模型之上，Ergo 消除了困擾傳統 DeFi 的整類漏洞：無搶先交易、無三明治攻擊、無 MEV 提取。每筆交易的成本在發送前即可知曉。每筆交易都會按預期執行。這不只是小改進——這是一種結構性優勢，使 DeFi 真正對普通人可用，而不僅僅是擁有 MEV 機器人的複雜交易者。",
-      "whatMakesUnique": "當 Ethereum DeFi 已成為用戶被 MEV 提取者追捕的「黑暗森林」時，Ergo 的 eUTXO 模型創造了一個從根本上更公平的環境。交易引用特定的盒子（UTXOs），使重新排序攻擊不切實際。預言機池提供去中心化的價格饋送，無單一故障點。而且因為 Ergo 是具有公平發行的 PoW，沒有風投集團控制治理或從協議中提取價值。",
+      "subtitle": "具有較強 MEV 抗性且開放存取的去中心化金融",
+      "heroStatement": "為使用者設計的 DeFi，而不是為榨取者。",
+      "introduction": "Ergo 的 DeFi 思路與 Ethereum 等帳戶型鏈有根本差異。eUTXO 模型減少了幾種常見的 DeFi 問題：盒子讓狀態明確可見，簽名前更容易判斷交易的影響，三明治攻擊等常見的 MEV 手法也更難執行。費用通常在提交前就能知道，但 dApp 設計、預言機設計和記憶體池行為仍然重要。這不是魔法護盾，而是建構更公平 DeFi 的結構性優勢。",
+      "whatMakesUnique": "在帳戶模型的 DeFi 中，使用者常常暴露在全域狀態的排序博弈之下。Ergo 的 eUTXO 模型創造了更易分析的環境：交易引用特定的盒子（UTXO），縮小了常見重新排序攻擊的空間。預言機池提供去中心化的價格資料，不依賴單一發布者。而且 Ergo 是公平啟動的 PoW 鏈，既沒有 VC 配額，也沒有驗證者治理層控制基礎協議。",
       "keyDifferentiators": [
-        "無 MEV 提取：交易在設計上不能被搶先交易或夾擊",
-        "可預測費用：發送前確切知道您將支付的金額（約 $0.01）",
+        "設計上考慮 MEV：eUTXO 減少常見的搶先交易和三明治攻擊，但 dApp 和記憶體池的設計仍然重要",
+        "可預測的費用：簽名前就能看到費用，一般的簡單交易成本很低",
         "確定性執行：交易要麼完全成功，要麼完全失敗",
-        "去中心化預言機：預言機池提供無需信任的價格饋送",
+        "去中心化預言機：預言機池降低對單一資料發布者的依賴",
         "公平發行：無 VC 分配，無內部人優勢"
       ],
       "sections": [
@@ -39,32 +39,26 @@
       "keyTerms": [
         {
           "term": "eUTXO",
-          "slug": "eutxo",
           "shortDefinition": "擴展 UTXO 模型，在保持類 Bitcoin 安全性的同時啟用智能合約"
         },
         {
           "term": "MEV 抗性",
-          "slug": "mev-resistance",
           "shortDefinition": "針對搶先交易和三明治攻擊的結構性保護"
         },
         {
           "term": "預言機池",
-          "slug": "oracle-pools",
           "shortDefinition": "將鏈下數據帶到智能合約的去中心化系統"
         },
         {
           "term": "SigmaUSD",
-          "slug": "sigmausd",
           "shortDefinition": "由 ERG 儲備支持的算法穩定幣"
         },
         {
           "term": "Babel 費用",
-          "slug": "babel-fees",
-          "shortDefinition": "使用任何代幣支付交易費用，而非僅限 ERG"
+          "shortDefinition": "以可兌換成 ERG 的受支援代幣支付手續費，礦工收到的仍是 ERG"
         },
         {
           "term": "盒子",
-          "slug": "boxes",
           "shortDefinition": "保存價值、代幣和智能合約數據的 eUTXO 容器"
         }
       ]
@@ -72,8 +66,8 @@
     "ergo-privacy": {
       "title": "Ergo 上的隱私",
       "subtitle": "使用 Sigma 協議的可程式化隱私",
-      "heroStatement": "隱私不是關於隱藏。它",
-      "introduction": "Ergo 對區塊鏈隱私採取獨特方式：可選的、可程式化的和可證明的。與隱藏一切的強制隱私幣不同，Ergo 的 Sigma 協議讓您可以在不揭露數據本身的情況下證明關於您數據的事情。您可以在不顯示出生日期的情況下證明您已年滿 18 歲。在不揭露餘額的情況下證明您有足夠的資金。在不識別自己的情況下證明群組成員資格。這是在現實世界中有效的隱私——有時您需要在保護詳細信息的同時證明合規性。",
+      "heroStatement": "隱私不是隱藏，而是掌控。",
+      "introduction": "Ergo 對隱私有自己的做法：可選、可程式化、可證明。與隱藏一切的鏈不同，Sigma 協議讓你在不公開資料本身的情況下證明關於資料的陳述，例如年齡範圍、餘額是否足夠，或是否屬於某個群組。這有助於選擇性揭露，但實際的法律合規性取決於司法管轄區、實作方式和相關服務提供者。",
       "whatMakesUnique": "大多數隱私解決方案強制二元選擇：完全透明或完全不透明。Ergo 的 Sigma 協議實現選擇性披露——確切揭露所需的內容，不多也不少。這不僅僅是學術密碼學；它作為一等原語內置於 ErgoScript 中。每個智能合約都可以包含零知識證明。ErgoMixer 提供非互動式、非託管混幣。而且因為隱私是可選的，Ergo 對受監管實體保持可訪問性，同時賦予個人權力。",
       "keyDifferentiators": [
         "Sigma 協議：每個智能合約中的原生零知識證明",
@@ -107,27 +101,22 @@
       "keyTerms": [
         {
           "term": "Sigma 協議",
-          "slug": "sigma-protocols",
           "shortDefinition": "用於在不揭露數據的情況下證明陳述的零知識證明系統"
         },
         {
           "term": "ErgoMixer",
-          "slug": "ergomixer",
           "shortDefinition": "非互動式、非託管代幣混幣服務"
         },
         {
           "term": "零知識證明",
-          "slug": "zero-knowledge-proofs",
           "shortDefinition": "除了陳述的真實性之外不揭露任何內容的密碼學證明"
         },
         {
           "term": "選擇性披露",
-          "slug": "selective-disclosure",
           "shortDefinition": "只揭露特定數據，同時保持其餘部分私密"
         },
         {
           "term": "環簽名",
-          "slug": "ring-signatures",
           "shortDefinition": "在不識別簽名者的情況下證明群組成員資格的簽名"
         }
       ]
@@ -137,11 +126,11 @@
       "subtitle": "公平、可訪問、抗 ASIC 的工作量證明",
       "heroStatement": "無主人的挖礦。人人可用的工作量證明。",
       "introduction": "Ergo 的 Autolykos 算法代表回歸 Bitcoin 的原始願景：使用消費者硬件的普通人可以訪問的挖礦。與 Bitcoin 的 ASIC 主導挖礦或 Ethereum 轉向 PoS 不同，Ergo 保持 GPU 友好、內存難的工作量證明。這不是懷舊——這是去中心化的刻意設計選擇。當任何人都可以用遊戲電腦挖礦時，沒有任何單一實體可以主導算力。當挖礦分散時，抗審查性是真實的。",
-      "whatMakesUnique": "Autolykos v2 是內存難的，需要大量 RAM，使 ASIC 開發在經濟上不可行。該算法由密碼學家設計，而非事後考慮。儲存租金在發行結束後提供可持續的礦工收入——解決了 Bitcoin 的長期安全預算問題。而且 Ergo 的公平發行意味著礦工不是在與風投資助的內部人競爭；每個人都從零開始。",
+      "whatMakesUnique": "Autolykos v2 需要大量記憶體，讓開發 ASIC 變得不划算。這個演算法由密碼學家設計，不是事後加上的。儲存租金從長期未動用的 UTXO 收回費用，在發行獎勵和交易費之外，為礦工增加一項協議層的收入。它回應了長期安全預算的問題，但最終結果仍取決於採用程度、費用市場和礦工行為。此外，Ergo 公平啟動，礦工無須與 VC 資助的內部人士競爭，大家都從零開始。",
       "keyDifferentiators": [
         "抗 ASIC：Autolykos 保持 GPU 礦工的挖礦可訪問性",
         "內存難：需要 RAM，而不僅僅是原始算力",
-        "儲存租金：區塊獎勵結束後的可持續礦工收入",
+        "儲存租金：發行結束後，礦工在協議層的額外收入來源；長期結果取決於採用程度和費用市場",
         "公平發行：任何人都沒有預挖優勢",
         "礦池挖礦：Autolykos v2 啟用礦池參與"
       ],
@@ -169,23 +158,23 @@
       ],
       "keyTerms": [
         {
+          "term": "Autolykos",
+          "shortDefinition": "Ergo 的工作量證明演算法：需要大量記憶體，並能抵抗 ASIC"
+        },
+        {
           "term": "儲存租金",
-          "slug": "storage-rent",
           "shortDefinition": "提供可持續礦工收入的費用機制"
         },
         {
           "term": "工作量證明",
-          "slug": "proof-of-work",
           "shortDefinition": "礦工消耗能量以保護網路的共識機制"
         },
         {
           "term": "發行計劃",
-          "slug": "emission-schedule",
           "shortDefinition": "通過挖礦預定發行新 ERG"
         },
         {
           "term": "內存難",
-          "slug": "memory-hard",
           "shortDefinition": "需要大量 RAM 的算法，抵抗 ASIC 優化"
         }
       ]
@@ -194,10 +183,10 @@
       "title": "Ergo 技術",
       "subtitle": "研究驅動的現實世界創新",
       "heroStatement": "解決真實問題的技術，而非炒作周期。",
-      "introduction": "Ergo 的技術棧代表了多年學術研究轉化為實際區塊鏈創新的成果。每個主要組件——eUTXO、ErgoScript、NiPoPoWs、Sigma 協議——都來自同行評審的密碼學研究。這不是為了技術而技術；每項創新都解決了特定問題。eUTXO 消除了 MEV 並啟用並行處理。NiPoPoWs 將區塊鏈證明從千兆字節壓縮到千字節。Sigma 協議將零知識證明帶到每個智能合約。結果是一個同時比競爭對手更安全、更可擴展和更私密的區塊鏈。",
+      "introduction": "Ergo 的技術是多年學術研究轉化而成的實用創新。每個主要元件（eUTXO、ErgoScript、NiPoPoWs、Sigma 協議）都來自經同儕審查的密碼學研究。這不是為技術而技術，每項創新都解決具體的問題。eUTXO 減少常見的 MEV 手法並支援平行處理。NiPoPoWs 把區塊鏈證明從 GB 壓縮到 KB。Sigma 協議為智能合約帶來零知識證明。最終成果是一條為安全性、可擴展性和可選隱私而設計的區塊鏈。",
       "whatMakesUnique": "大多數區塊鏈複製 Ethereum 的帳戶模型或 Bitcoin 的簡單腳本。Ergo 走了一條不同的路：用豐富的智能合約能力擴展 Bitcoin 的 UTXO 模型，同時保持其安全屬性。ErgoScript 是一種函數式語言，而非像 Solidity 那樣的命令式語言——這使合約更容易驗證且更難利用。NiPoPoWs 使真正無需信任的輕客戶端和高效的跨鏈橋成為可能。這些不是增量改進；它們是架構優勢。",
       "keyDifferentiators": [
-        "eUTXO：具有 Bitcoin 級別安全保證的智能合約",
+        "eUTXO：建立在 Bitcoin 式 UTXO 安全模型上的智能合約",
         "ErgoScript：函數式、可驗證的智能合約語言",
         "NiPoPoWs：輕客戶端的對數證明壓縮",
         "Sigma 協議：原生零知識證明",
@@ -228,32 +217,26 @@
       "keyTerms": [
         {
           "term": "eUTXO",
-          "slug": "eutxo",
           "shortDefinition": "結合 Bitcoin 安全性和智能合約靈活性的擴展 UTXO 模型"
         },
         {
           "term": "ErgoScript",
-          "slug": "ergoscript",
           "shortDefinition": "具有原生 Sigma 協議支持的函數式智能合約語言"
         },
         {
           "term": "NiPoPoWs",
-          "slug": "nipopows",
           "shortDefinition": "將區塊鏈歷史壓縮到千字節的證明"
         },
         {
           "term": "盒子",
-          "slug": "boxes",
           "shortDefinition": "保存價值、代幣和合約數據的 eUTXO 容器"
         },
         {
           "term": "子塊",
-          "slug": "subblocks",
           "shortDefinition": "用於更快交易確認的技術"
         },
         {
           "term": "絲絨分叉",
-          "slug": "velvet-forks",
           "shortDefinition": "無需硬分叉的軟協議升級"
         }
       ]
@@ -262,7 +245,7 @@
       "title": "Ergo 哲學",
       "subtitle": "密碼朋克的金融自由價值觀",
       "heroStatement": "無主人的貨幣。無需許可的金融。",
-      "introduction": "Ergo 不僅僅是一個區塊鏈——它是關於加密貨幣應該是什麼的宣言。在大多數「加密」項目由風投支持、預挖且為提取而設計的世界中，Ergo 代表回歸第一性原則。無預挖。無 ICO。無 VC 分配。100% 的 ERG 來自挖礦，就像 Bitcoin 一樣。這不是理想主義；這是真正去中心化的基礎。當沒有內部人群體控制大多數代幣時，治理才是真正去中心化的。當沒有 VC 退出需要資助時，開發服務於用戶，而非投資者。",
+      "introduction": "Ergo 不只是一條區塊鏈，更是對加密貨幣應有樣貌的主張。許多專案由 VC 出資、預先挖礦，並圍繞內部人士的配額設計，而 Ergo 回歸基本原則。沒有預挖。沒有 ICO。沒有 VC 配額。ERG 隨每個區塊發行：95.57% 給礦工，4.43% 在最初 2.5 年撥給國庫。這消除了內部人士手中的大量存貨，讓去中心化有更穩固的起點。長期治理仍取決於開放參與，但啟動時並沒有為內部人士保留過半的代幣。",
       "whatMakesUnique": "Ergo 由記得 Bitcoin 為何被創造的人建立：提供一個替代服務於有權勢者而犧牲其他所有人的金融系統的選擇。Ergo 宣言闡明了為普通人提供金融工具的願景，而不僅僅是複雜的交易者或富有的投資者。隱私是一種權利，而不是一個可以被監管掉的功能。自我托管是默認，而不是一個選項。技術設計為保持可訪問性——抗 ASIC 挖礦、輕客戶端、低費用——使參與不僅限於有資源的人。",
       "keyDifferentiators": [
         "公平發行：無預挖、無 ICO、無 VC 分配",
@@ -291,27 +274,22 @@
       "keyTerms": [
         {
           "term": "公平發行",
-          "slug": "fair-launch",
-          "shortDefinition": "無預挖、無 ICO、無內部人分配——100% 挖礦"
+          "shortDefinition": "沒有預挖、沒有 ICO、沒有投資者配額"
         },
         {
           "term": "密碼朋克",
-          "slug": "cypherpunk",
           "shortDefinition": "倡導隱私和密碼學進行社會變革的運動"
         },
         {
           "term": "自我托管",
-          "slug": "self-custody",
           "shortDefinition": "持有自己的密鑰，控制自己的資產"
         },
         {
           "term": "抗審查",
-          "slug": "censorship-resistance",
           "shortDefinition": "無需任何機構許可即可交易的能力"
         },
         {
           "term": "金融主權",
-          "slug": "financial-sovereignty",
           "shortDefinition": "對您的金融生活的完全控制"
         }
       ]
@@ -354,23 +332,19 @@
       "keyTerms": [
         {
           "term": "儲存租金",
-          "slug": "storage-rent",
           "shortDefinition": "對休眠盒子收取的費用，提供可持續礦工收入"
         },
         {
           "term": "發行計劃",
-          "slug": "emission-schedule",
           "shortDefinition": "通過挖礦預定發行新 ERG"
         },
         {
           "term": "狀態膨脹",
-          "slug": "state-bloat",
           "shortDefinition": "使節點昂貴的區塊鏈狀態增長"
         },
         {
           "term": "自適應發行",
-          "slug": "adaptive-emission",
-          "shortDefinition": "根據條件動態調整區塊獎勵"
+          "shortDefinition": "固定的供應量、持續到 2045 年左右的獎勵，以及由礦工投票決定的網路參數"
         }
       ]
     }
@@ -384,98 +358,22 @@
       "subtitle": "尋找關於 Ergo 區塊鏈常見問題的專家解答。每個解答均鏈接到深度資源以供進一步學習。",
       "searchPlaceholder": "搜尋問題..."
     },
-    "filters": {
-      "categories": [
-        {
-          "id": "all",
-          "label": "所有問題"
-        },
-        {
-          "id": "DeFi",
-          "label": "DeFi 與交易"
-        },
-        {
-          "id": "Privacy",
-          "label": "隱私"
-        },
-        {
-          "id": "Mining",
-          "label": "挖礦"
-        },
-        {
-          "id": "Technology",
-          "label": "技術"
-        },
-        {
-          "id": "Philosophy",
-          "label": "哲學與自由"
-        },
-        {
-          "id": "Getting Started",
-          "label": "入門"
-        }
-      ],
-      "personas": [
-        {
-          "id": "all",
-          "label": "所有人"
-        },
-        {
-          "id": "builder",
-          "label": "建設者"
-        },
-        {
-          "id": "miner",
-          "label": "礦工"
-        },
-        {
-          "id": "investor",
-          "label": "投資者"
-        },
-        {
-          "id": "freedom_seeker",
-          "label": "自由尋求者"
-        },
-        {
-          "id": "cypherpunk",
-          "label": "密碼朋克"
-        },
-        {
-          "id": "general",
-          "label": "一般"
-        }
-      ]
-    },
     "aria": {
-      "filtersGroup": "篩選問題",
-      "categoryFilter": "類別篩選",
-      "filterByCategory": "按 {category} 篩選",
-      "mostPopularList": "最受歡迎的問題",
-      "filteredList": "篩選後的問題"
+      "categoryFilter": "類別篩選"
     },
     "featured": {
       "title": "最受歡迎的問題"
     },
     "results": {
-      "questionsFound": "個問題",
-      "questionsFoundPlural": "個問題",
-      "found": "找到"
+      "count": "{count, plural, other {找到 # 個問題}}"
     },
     "noResults": {
       "message": "沒有與您的搜尋相符的問題。",
       "clearFilters": "清除篩選"
     },
     "category": {
-      "questions": "個問題",
-      "showLess": "顯示較少",
-      "showAll": "顯示全部"
-    },
-    "intent": {
-      "how_to": "操作指南",
-      "what_is": "解釋說明",
-      "compare": "比較",
-      "problem": "解決方案",
-      "philosophy": "哲學"
+      "questions": "{count, plural, other {# 個問題}}",
+      "showLess": "顯示較少"
     },
     "cta": {
       "title": "找不到您的問題？",
@@ -489,24 +387,11 @@
       "title": "Ergo 問答中心：您的區塊鏈問題解答",
       "description": "尋找關於 Ergo 區塊鏈常見問題的解答：DeFi、隱私、挖礦、技術和入門。專家解答和深度資源。",
       "keywords": "Ergo 常見問題, Ergo 問題, eUTXO 解釋, Ergo DeFi, Ergo 挖礦, Ergo 隱私, 區塊鏈問題"
-    },
-    "schema": {
-      "itemList": {
-        "name": "Ergo 問答目錄",
-        "description": "Ergo 區塊鏈常見問題的全面解答"
-      },
-      "collection": {
-        "name": "Ergo 問答中心",
-        "description": "Ergo 區塊鏈問題的專家解答"
-      },
-      "breadcrumbs": {
-        "questions": "問答中心"
-      }
     }
   },
   "topicsPage": {
     "seo": {
-      "title": "Ergo 主題 — DeFi、隱私、挖礦等 | Ergo",
+      "title": "Ergo 主題 — DeFi、隱私、挖礦等",
       "description": "按主題探索 Ergo。深度探討 DeFi、隱私、挖礦、eUTXO、智能合約。精選資源、指南和資訊圖表。",
       "keywords": "Ergo 主題, Ergo DeFi, Ergo 隱私, Ergo 挖礦, eUTXO 指南, 區塊鏈主題, 加密貨幣知識中心"
     },
@@ -525,12 +410,11 @@
       "faq": {
         "items": [
           {
-            "question": "我可以學習哪些關於 Ergo 的主題？",
-            "answer": "Ergo 主題包括 DeFi、隱私與 Sigma 協議、挖礦與 Autolykos、智能合約與 ErgoScript、治理與 DAO，以及跨鏈橋。"
+            "question": "我可以學習哪些關於 Ergo 的主題？"
           },
           {
             "question": "我應該從哪裡開始學習 Ergo？",
-            "answer": "從 eUTXO 模型主題開始了解 Ergo 的基礎，然後根據您的興趣探索 DeFi 或隱私。"
+            "answer": "先從技術主題了解 Ergo 的運作方式，再依興趣深入 DeFi 或隱私。"
           },
           {
             "question": "Ergo 與 Ethereum 有何不同？",
@@ -545,36 +429,34 @@
       "title": "按",
       "titleHighlight": "主題",
       "subtitle": "深度探討 Ergo 的每個主要部分。每個主題中心匯集了指南、文件、資訊圖表、術語表術語和實用手冊。",
-      "topicHubs": "主題中心",
+      "topicHubs": "{count, plural, other {# 個主題中心}}",
       "comprehensiveCoverage": "全面覆蓋"
     },
     "search": {
-      "placeholder": "Search topics by name, keyword, or concept...",
-      "ariaLabel": "Search topics",
-      "clearLabel": "Clear search",
-      "showing": "Showing {filtered} of {total} topics",
-      "showingFor": "Showing {filtered} of {total} topics for \"{query}\""
+      "placeholder": "依名稱、關鍵字或概念搜尋主題…",
+      "ariaLabel": "搜尋主題",
+      "clearLabel": "清除搜尋",
+      "showing": "顯示 {total} 個主題中的 {filtered} 個",
+      "showingFor": "「{query}」的搜尋結果：{total} 個主題中的 {filtered} 個"
     },
     "filters": {
-      "all": "All",
+      "all": "全部",
       "defi": "DeFi",
-      "privacy": "Privacy",
-      "mining": "Mining",
-      "technology": "Technology",
-      "philosophy": "Philosophy",
-      "sustainability": "Sustainability"
+      "privacy": "隱私",
+      "mining": "挖礦",
+      "technology": "技術",
+      "philosophy": "理念",
+      "sustainability": "永續性"
     },
     "card": {
-      "keyTerms": "個關鍵術語",
-      "guidesAndDocs": "指南與文件",
-      "articles": "篇文章",
-      "infographics": "個資訊圖表",
+      "keyTerms": "{count, plural, other {# 個關鍵術語}}",
+      "guidesAndDocs": "{count, plural, other {# 篇指南與文件}}",
       "openHub": "打開中心"
     },
     "empty": {
-      "title": "No topics found",
-      "description": "Try adjusting your search or filter criteria",
-      "clearFilters": "Clear filters"
+      "title": "找不到主題",
+      "description": "請試著調整搜尋或篩選條件。",
+      "clearFilters": "清除篩選"
     },
     "cta": {
       "title": "在尋找特定內容？",
@@ -585,14 +467,9 @@
   },
   "patternsHub": {
     "hero": {
-      "title": "ErgoScript",
-      "titleHighlight": "模式",
-      "subtitle": "Ergo 經過實戰測試的智能合約模式。複製、調整和發佈。從代幣機制到 DeFi 原語。",
-      "searchPlaceholder": "搜尋模式（例如「swap」、「multisig」、「oracle」）..."
+      "subtitle": "Ergo 經過實戰測試的智能合約模式。複製、調整和發佈。從代幣機制到 DeFi 原語。"
     },
     "aria": {
-      "filtersGroup": "篩選模式",
-      "categoryFilter": "類別篩選",
       "patternsList": "開發者模式"
     },
     "filters": {
@@ -607,30 +484,13 @@
       "ergo-native": "Ergo 原生功能",
       "privacy-sigma": "隱私和 Sigma 協議"
     },
-    "categoryDescriptions": {
-      "token-mechanics": "在 Ergo 上創建、管理和控制代幣供應",
-      "time-locks-access": "基於時間的鎖和條件支出模式",
-      "multisig-governance": "多方授權和 DAO 結構",
-      "defi-primitives": "去中心化金融的構建模塊",
-      "oracle-integration": "將智能合約連接到真實世界數據",
-      "ergo-native": "Ergo 特有的模式：Babel 費用、儲存租金、eUTXO 狀態機",
-      "privacy-sigma": "用於可選隱私的 Sigma 協議模式"
-    },
     "difficulty": {
       "beginner": "初級",
       "intermediate": "中級",
       "advanced": "高級"
     },
-    "grid": {
-      "noResults": "未找到模式",
-      "noResultsDescription": "嘗試調整您的篩選或搜尋條件。",
-      "viewPattern": "查看模式"
-    },
     "cta": {
-      "title": "準備好開發了嗎？",
-      "description": "從模式開始，深入文件，或加入開發者社群獲得支持。",
-      "developerDocs": "開發者文件",
-      "buildDefiPlaybook": "構建 DeFi 手冊"
+      "developerDocs": "開發者文件"
     }
   },
   "playbooksHub": {
@@ -642,9 +502,6 @@
       "browseQA": "瀏覽問答"
     },
     "aria": {
-      "filterByCategoryGroup": "按類別篩選手冊",
-      "showAllPlaybooks": "顯示所有手冊",
-      "filterByCluster": "按 {cluster} 篩選",
       "playbooksList": "可用手冊"
     },
     "clusters": {
@@ -657,16 +514,12 @@
       "developer": "開發者",
       "investor": "投資者"
     },
-    "featured": {
-      "title": "精選手冊"
-    },
     "filters": {
       "all": "全部"
     },
     "card": {
       "steps": "個步驟"
     },
-    "noResults": "此類別中暫無手冊。",
     "cta": {
       "title": "找不到您要找的內容？",
       "description": "探索我們的文件，加入社群，或建議新手冊。",
@@ -676,86 +529,53 @@
   },
   "playbooksPage": {
     "seo": {
-      "title": "Ergo 手冊 — DeFi、隱私和挖礦的逐步指南 | Ergo",
+      "title": "Ergo 手冊 — DeFi、隱私和挖礦的逐步指南",
       "description": "在 Ergo 上構建的逐步指南。DeFi、隱私、挖礦、NFT——選擇您的路徑並開始發佈。精選資源和教程。",
       "keywords": "Ergo 手冊, Ergo 指南, Ergo 教程, DeFi 指南, 加密隱私指南, GPU 挖礦指南, Ergo 開發, 區塊鏈教程"
     },
-    "schema": {
-      "itemList": {
-        "name": "Ergo 開發手冊",
-        "description": "在 Ergo 區塊鏈上構建的逐步指南。DeFi、隱私、挖礦、NFT 等。"
-      },
-      "collection": {
-        "name": "Ergo 手冊",
-        "description": "在 Ergo 上構建的逐步指南。DeFi、隱私、挖礦、NFT——選擇您的路徑並開始發佈。精選資源和教程。"
-      },
-      "breadcrumbs": {
-        "playbooks": "手冊"
-      }
-    },
     "hero": {
-      "title": "Ergo Playbooks",
-      "subtitle": "Curated guides for every use case. Each playbook combines infographics, articles, and actionable steps.",
-      "description": "Start from your first Ergo transaction and move step-by-step towards mining, DeFi, and building your own applications.",
-      "startButton": "Start with first transaction",
-      "browseQA": "Browse Q&A",
-      "featuredTitle": "Featured playbooks"
+      "title": "Ergo 手冊",
+      "subtitle": "為各種用途精選的指南。每本手冊都結合資訊圖表、文章與可執行的步驟。",
+      "description": "從您的第一筆 Ergo 交易開始，一步步走向挖礦、DeFi，以及打造自己的應用程式。",
+      "startButton": "從第一筆交易開始",
+      "browseQA": "瀏覽問答",
+      "featuredTitle": "精選手冊"
     },
     "filters": {
-      "all": "All",
-      "ariaLabel": "Filter playbooks by category",
-      "showAll": "Show all playbooks"
+      "all": "全部",
+      "ariaLabel": "依類別篩選手冊",
+      "showAll": "顯示所有手冊"
     },
     "card": {
-      "steps": "steps"
+      "steps": "{count, plural, other {# 個步驟}}"
     },
     "clusters": {
       "defi": "DeFi",
-      "privacy": "Privacy",
-      "mining": "Mining",
-      "sustainability": "Sustainability",
-      "vc-alternative": "VC Alternative",
-      "global-settlement": "Global Settlement",
-      "developer": "Developer",
-      "investor": "Investor"
+      "privacy": "隱私",
+      "mining": "挖礦",
+      "sustainability": "永續性",
+      "vc-alternative": "公平啟動",
+      "global-settlement": "全球清算",
+      "developer": "開發者",
+      "investor": "投資者"
     },
     "difficulty": {
-      "beginner": "beginner",
-      "intermediate": "intermediate",
-      "advanced": "advanced"
+      "beginner": "初學者",
+      "intermediate": "中階",
+      "advanced": "進階"
     },
-    "empty": "No playbooks in this category yet.",
+    "empty": "這個類別還沒有手冊。",
     "agentBanner": {
-      "badge": "New",
-      "title": "Building for autonomous agents?",
-      "description": "The \"Build Agent Economy Apps\" playbook covers Notes, Reserves, Acceptance Predicates, and Fleet SDK integration — from testnet to mainnet.",
-      "cta": "Start Playbook"
+      "badge": "最新",
+      "title": "正在為自主智能體開發嗎？",
+      "description": "「建構智能體經濟應用」實戰手冊涵蓋 Notes、儲備、接受謂詞和 Fleet SDK 整合——從測試網驗證到以稽核為前提的發布規劃。",
+      "cta": "開啟手冊"
     },
     "cta": {
-      "title": "Can't find what you're looking for?",
-      "description": "Explore our documentation, join the community, or suggest a new playbook.",
-      "browseDocs": "Browse Docs",
-      "joinCommunity": "Join Community"
-    }
-  },
-  "patternsPage": {
-    "seo": {
-      "title": "ErgoScript 模式 — 18 個複製貼上智能合約 | Ergo",
-      "description": "18 個即用型 ErgoScript 模式。時間鎖、多重簽名、AMM、預言機等。複製、貼上、部署。生產就緒的程式碼示例。",
-      "keywords": "ErgoScript 模式, Ergo 智能合約, ErgoScript 示例, eUTXO 模式, Ergo 開發者, 區塊鏈模式, DeFi 模式, 複製貼上智能合約"
-    },
-    "schema": {
-      "itemList": {
-        "name": "ErgoScript 智能合約模式",
-        "description": "用於在 Ergo 區塊鏈上構建安全智能合約的即用型 ErgoScript 模式集合。"
-      },
-      "collection": {
-        "name": "ErgoScript 開發者模式",
-        "description": "18 個用於時間鎖、多重簽名、AMM、預言機等的即用型 ErgoScript 模式。複製、貼上、部署。"
-      },
-      "breadcrumbs": {
-        "patterns": "開發模式"
-      }
+      "title": "找不到您要的內容？",
+      "description": "瀏覽文件、加入社群，或建議新的手冊。",
+      "browseDocs": "瀏覽文件",
+      "joinCommunity": "加入社群"
     }
   },
   "topicPage": {
@@ -763,22 +583,10 @@
       "topics": "主題"
     },
     "schema": {
-      "breadcrumbs": {
-        "topics": "主題"
-      },
-      "definedTermSet": {
-        "name": "{topic} 關鍵術語",
-        "description": "理解 {topic} 的基本術語"
-      },
-      "resources": {
-        "name": "{topic} 資源",
-        "description": "{topic} 的全面資源"
-      },
       "resourceSections": {
         "startHere": "從這裡開始",
         "buildWithIt": "用它構建",
-        "philosophy": "哲學",
-        "visuals": "視覺內容"
+        "philosophy": "哲學"
       }
     },
     "cta": {
@@ -787,24 +595,13 @@
       "joinCommunity": "加入社群",
       "exploreAllTopics": "探索所有主題"
     },
-    "relatedContent": {
-      "title": "相關資源",
-      "subtitle": "探索此主題群中的更多內容"
-    },
-    "emailCapture": {
-      "title": "掌握 {topic}",
-      "description": "每週獲取關於 Ergo 技術、教程和生態系統更新的見解。"
-    },
     "share": "分享",
     "copyLink": "複製鏈接",
-    "copied": "已複製！",
     "keyDifferentiators": "主要差異化特點",
     "startHere": {
-      "title": "從這裡開始",
       "description": "了解基礎知識的必備資源。"
     },
     "buildWithIt": {
-      "title": "用它構建",
       "description": "開發者文件、模式和指南。"
     },
     "philosophy": {
@@ -813,41 +610,38 @@
     },
     "visualGuides": {
       "title": "視覺指南",
-      "description": "可分享的資訊圖表和視覺解釋。",
-      "viewAll": "查看所有資訊圖表"
+      "description": "可分享的資訊圖表和視覺解釋。"
     },
     "keyTerms": "關鍵術語",
-    "frequentlyAsked": "常見問題",
     "relatedTopics": "相關主題",
-    "latestArticles": {
-      "title": "最新文章",
-      "description": "與此主題相關的最新部落格文章。",
-      "viewAll": "查看所有文章"
+    "path": {
+      "learn": "學習基礎",
+      "docs": "瀏覽文件",
+      "why": "了解原因"
     },
-    "whatsNext": {
-      "title": "接下來",
-      "titleHighlight": "是什麼"
-    }
+    "overview": "總覽",
+    "coreIdea": "核心概念",
+    "whyDifferent": "Ergo 有何不同",
+    "recommended": {
+      "title": "推薦閱讀",
+      "description": "深入探討此主題的文章。"
+    },
+    "keyTermsDescription": "幫助您理解此主題的用語。",
+    "commonQuestions": {
+      "title": "常見問題",
+      "description": "關於此主題的簡短解答。"
+    },
+    "nextTopic": "下一個主題",
+    "learnMore": "了解更多"
   },
   "questionPage": {
-    "breadcrumbs": {
-      "questions": "問題"
-    },
     "share": "分享",
-    "answer": "解答",
-    "quickFacts": "快速事實",
     "resources": "資源",
     "relatedQuestions": "相關問題",
-    "exploreMore": "探索更多",
     "exploreTopic": "探索此主題",
-    "exploreTopicDescription": "深入探索所有 {category} 資源",
     "joinCommunity": "加入社群",
     "browseAllQuestions": "瀏覽所有問題",
-    "shareTitle": "分享此問題",
     "copyLink": "複製鏈接",
-    "copied": "已複製！",
-    "readTime": "分鐘閱讀",
-    "lastUpdated": "最後更新",
     "resourceTypes": {
       "doc": "文件",
       "blog": "部落格文章",
@@ -863,120 +657,19 @@
       "compare": "比較",
       "problem": "解決方案",
       "philosophy": "哲學"
-    },
-    "whatsNext": {
-      "title": "接下來",
-      "titleHighlight": "是什麼"
-    },
-    "emailCapture": {
-      "title": "還有更多問題？",
-      "description": "獲取解答、指南和更新，發送到您的收件匣。"
-    }
-  },
-  "patternPage": {
-    "breadcrumbs": {
-      "devPatterns": "開發模式"
-    },
-    "viewCode": "查看程式碼",
-    "problem": "問題",
-    "solution": "解決方案",
-    "howItWorks": "如何運作",
-    "codeExamples": "程式碼示例",
-    "useCases": "使用案例",
-    "securityConsiderations": "安全注意事項",
-    "realWorldImplementations": "真實世界實現",
-    "resources": "資源",
-    "feeConsiderations": "費用注意事項",
-    "relatedPatterns": "相關模式",
-    "difficulty": {
-      "beginner": "初級",
-      "intermediate": "中級",
-      "advanced": "高級",
-      "expert": "專家"
-    },
-    "languages": {
-      "ergoscript": "ErgoScript",
-      "scala": "Scala",
-      "typescript": "TypeScript",
-      "rust": "Rust"
-    },
-    "whatsNext": {
-      "title": "接下來",
-      "titleHighlight": "是什麼",
-      "browsePatterns": {
-        "title": "瀏覽所有模式",
-        "subtitle": "個可用模式"
-      },
-      "explorePlaybooks": {
-        "title": "探索手冊",
-        "subtitle": "逐步指南"
-      },
-      "builderResources": {
-        "title": "建設者資源",
-        "subtitle": "完整開發工具包"
-      }
-    },
-    "emailCapture": {
-      "title": "掌握 Ergo 開發",
-      "description": "獲取模式更新、新教程和高級 ErgoScript 技術，發送到您的收件匣。"
     }
   },
   "playbookPage": {
-    "breadcrumbs": {
-      "playbooks": "手冊"
-    },
     "allPlaybooks": "所有手冊",
     "browseAllPlaybooks": "瀏覽所有手冊",
-    "overview": "概覽",
-    "steps": "步驟",
     "relatedResources": "相關資源",
     "relatedPlaybooks": "相關手冊",
-    "relatedInfographics": "相關資訊圖表",
-    "relatedArticles": "相關文章",
-    "stepOf": "第 {current} 步，共 {total} 步",
     "markComplete": "標記為完成",
     "completed": "已完成",
-    "nextStep": "下一步",
-    "previousStep": "上一步",
     "problem": "問題",
     "solution": "解決方案",
-    "stepsTitle": "完成步驟",
     "stepByStepGuide": "逐步指南",
-    "viewStep": "查看步驟",
-    "hideStep": "隱藏步驟",
     "resources": "資源",
-    "keyTerms": "關鍵術語",
-    "difficulty": {
-      "beginner": "初級",
-      "intermediate": "中級",
-      "advanced": "高級"
-    },
-    "progress": {
-      "title": "您的進度",
-      "stepsCompleted": "/",
-      "stepsWord": "步驟已完成",
-      "allComplete": "所有步驟已完成！"
-    },
-    "whatsNext": {
-      "title": "接下來",
-      "titleHighlight": "是什麼",
-      "morePlaybooks": {
-        "title": "更多手冊",
-        "subtitle": "繼續學習"
-      },
-      "devPatterns": {
-        "title": "開發模式",
-        "subtitle": "程式碼示例"
-      },
-      "buildOnErgo": {
-        "title": "在 Ergo 上構建",
-        "subtitle": "開發者中心"
-      }
-    },
-    "emailCapture": {
-      "title": "完成您的學習",
-      "description": "獲取手冊更新、新指南和逐步教程，發送到您的收件匣。"
-    },
     "finalCta": {
       "completedTitle": "恭喜！",
       "completedDescription": "您已完成此手冊。準備好迎接下一個挑戰了嗎？",
@@ -996,14 +689,14 @@
       "subtitle": "圍繞無主人貨幣統一的礦工、建設者和自由尋求者的三層 Ergo 金字塔。"
     },
     "mev-resistance-vs-dark-forest": {
-      "title": "MEV 抗性 vs 黑暗森林",
-      "shortDescription": "全球 DeFi 如何",
-      "subtitle": "對比全球 DeFi"
+      "title": "MEV 抗性與「黑暗森林」",
+      "shortDescription": "比較全球 DeFi 的「黑暗森林」記憶池與 Ergo 考量 MEV 的 eUTXO 本地排序：搶跑交易、價值捕獲、使用體驗與緩解方式。",
+      "subtitle": "全球 DeFi 的「黑暗森林」MEV 記憶池，與 Ergo 考量 MEV 的 eUTXO 本地排序設計之對比。"
     },
     "smart-contract-l1-tree": {
       "title": "智能合約 L1 演化樹",
       "shortDescription": "Bitcoin、Ethereum、Cardano 和 Ergo 在智能合約狀態模型、確定性、審計複雜性、表達能力和隱藏全局狀態風險方面的差異。",
-      "subtitle": "追蹤從 Bitcoin 開始的智能合約 L1 演化"
+      "subtitle": "追溯智能合約 L1 的演進：從 Bitcoin 的基礎 UTXO 腳本，到 Ethereum 的帳戶模型，再到 eUTXO 家族。"
     },
     "ergo-vs-privacy-coins": {
       "title": "Ergo vs 隱私幣",
@@ -1017,12 +710,12 @@
     },
     "eutxo-vs-accounts-vs-classic-utxo": {
       "title": "eUTXO vs 帳戶 vs 傳統 UTXO",
-      "shortDescription": "傳統 UTXO、全局帳戶和 Ergo 如何",
-      "subtitle": "比較 Bitcoin 風格 UTXO、全局帳戶和 Ergo"
+      "shortDescription": "傳統 UTXO、全域帳戶與 Ergo 的 eUTXO 在平行性、邏輯透明度、智能合約設計和手續費可預測性上有何不同。",
+      "subtitle": "比較 Bitcoin 式 UTXO、全域帳戶與 Ergo 的 eUTXO：平行性、清晰度和智能合約設計。"
     },
     "privacy-but-auditable-sigma-protocols-vs-mixers-and-privacy-coins": {
       "title": "隱私，但可審計",
-      "shortDescription": "混幣器、傳統隱私幣和 Ergo 如何",
+      "shortDescription": "混幣器、傳統隱私幣與 Ergo 的 Sigma 協議在隱私模式、可審計性、使用體驗和監管信號上有何不同。",
       "subtitle": "三種鏈上隱私方式——以及 Ergo 為何選擇 Sigma 協議。"
     },
     "where-ergo-fits-among-major-chains": {
@@ -1067,8 +760,8 @@
     },
     "ergo-vs-avalanche-funding-story-and-power-structure": {
       "title": "Ergo vs Avalanche：資金故事和權力結構",
-      "shortDescription": "資訊圖表比較 Ergo 的 $0 VC、100% 挖礦分配與 Avalanche 數億風險投資，以及這如何塑造共識、控制和激勵。",
-      "subtitle": "$0 VC 和 100% 挖礦 vs 數億風險投資。"
+      "shortDescription": "資訊圖表比較沒有創投資金的 Ergo 啟動，與 Avalanche 籌得的數億美元，並說明這如何影響共識、控制權與激勵。",
+      "subtitle": "創投資金 0 美元，對比數億美元的風險投資。"
     },
     "ergo-vs-bitcoin-bitcoin-with-the-missing-pieces": {
       "title": "Ergo vs Bitcoin：帶有缺失部分的 Bitcoin",
@@ -1092,27 +785,27 @@
     },
     "autolykos-mining-without-masters": {
       "title": "Autolykos：無主人的挖礦",
-      "shortDescription": "Ergo 如何",
-      "subtitle": "Ergo"
+      "shortDescription": "Ergo 的 Autolykos PoW 如何讓挖礦對一般 GPU 保持開放、限制礦池的主導地位，並以區塊獎勵和儲存租金支撐長期安全。",
+      "subtitle": "Ergo 的 Autolykos 工作量證明旨在讓挖礦保持開放，而不是集中在少數工業化礦主手中。"
     },
     "who-starts-with-the-coins-vc-allocation-vs-ergo-supply": {
       "title": "誰開始持有硬幣？",
-      "shortDescription": "典型 VC 鏈如何為內部人保留大量代幣，而 Ergo 如何",
-      "subtitle": "比較 VC 鏈代幣分配與 Ergo"
+      "shortDescription": "典型的創投鏈如何為內部人士保留大量代幣，而 ERG 則透過 PoW 區塊獎勵隨時間獲得。",
+      "subtitle": "創投鏈的代幣分配與 Ergo 公平的 PoW 分配之比較。"
     },
     "how-is-security-maintained-pos-vs-ergo-autolykos": {
       "title": "安全性如何維護？",
-      "shortDescription": "典型 PoS 質押和 Ergo 之間網路安全和獎勵的差異",
-      "subtitle": "比較 PoS 質押財富集中與 Ergo"
+      "shortDescription": "典型的權益證明質押，與 Ergo 採用抗 ASIC 的 Autolykos 的 GPU 挖礦，在網路安全和獎勵上有何不同。",
+      "subtitle": "PoS 質押的財富集中與 Ergo 人人可及的 GPU 挖礦模式之比較。"
     },
     "how-it-starts-vc-chain-vs-ergo": {
       "title": "如何開始：VC 鏈 vs Ergo",
-      "shortDescription": "典型 VC 支持的區塊鏈發行如何與 Ergo 形成對比",
-      "subtitle": "誰真正能早期進入？比較 VC 鏈漏斗與 Ergo"
+      "shortDescription": "典型的創投支持區塊鏈啟動，與 Ergo 從研究到長期安全的公平 PoW 之路的對比。",
+      "subtitle": "誰才能真正早期入場？創投鏈的層層漏斗與 Ergo 公平分配之比較。"
     },
     "engineered-for-global-settlement-ergo": {
       "title": "為全球結算而設計",
-      "shortDescription": "Ergo 如何",
+      "shortDescription": "Ergo 的 PoW L1 如何以約 2 分鐘的區塊、低廉且可預測的手續費和考量 MEV 的 eUTXO 模型，為全球結算而設計。",
       "subtitle": "建立在 Ergo 上的快速、低成本、抗 MEV 結算。"
     },
     "ergo-blockchain-research-driven-cypherpunk-aligned": {
@@ -1127,16 +820,16 @@
     },
     "money-without-masters-ergo-vs-banks-and-vc-crypto": {
       "title": "無主人的貨幣",
-      "shortDescription": "Ergo 如何",
+      "shortDescription": "Ergo 的公平啟動 PoW、eUTXO 與密碼龐克設計，如何面對銀行和創投/ICO 加密貨幣，打造「沒有主人的貨幣」。",
       "subtitle": "開放、可程式化、抗審查的金融。建立在 Ergo 上。"
     },
     "ergo-subblock-technology-boosting-throughput-with-parallelism": {
-      "title": "Ergo",
+      "title": "Ergo 的子區塊技術：以平行處理提升吞吐量",
       "shortDescription": "關鍵塊和子塊如何讓 Ergo 在不犧牲安全性的情況下提高交易容量和確認速度。",
       "subtitle": "關鍵塊和子塊如何提高交易容量和確認速度。"
     },
     "ergo-oracle-pools-decentralized-reliable-real-world-data": {
-      "title": "Ergo",
+      "title": "Ergo 的預言機池：去中心化且可靠的現實世界資料",
       "shortDescription": "去中心化預言機池如何將多個來源聚合到鏈上數據盒子中，以獲得強大、無需信任的饋送。",
       "subtitle": "用於強大、無需信任的真實世界數據饋送的去中心化預言機池。"
     },
@@ -1156,9 +849,9 @@
       "subtitle": "儲存租金如何保持狀態精簡並長期獎勵礦工。"
     },
     "ergo-eutxo-model-bitcoin-security-smart-contract-flexibility": {
-      "title": "Ergo",
-      "shortDescription": "Ergo 如何",
-      "subtitle": "Bitcoin"
+      "title": "Ergo 的 eUTXO 模型：Bitcoin 的安全性與智能合約的靈活性",
+      "shortDescription": "Ergo 的擴展 UTXO 設計如何將 Bitcoin 級別的安全性與強大的智能合約結合起來。",
+      "subtitle": "以強大的智能合約能力擴展的 Bitcoin 安全模型。"
     },
     "ergoscript-cypherpunk-code-of-freedom": {
       "title": "ErgoScript：密碼朋克的自由程式碼",
@@ -1168,11 +861,11 @@
     "ergo-blockchain-introduction-fundamentals": {
       "title": "Ergo 區塊鏈：介紹與基礎",
       "shortDescription": "Ergo 區塊鏈的高層次介紹：PoW 智能合約、eUTXO、Autolykos 和 Sigma 協議。",
-      "subtitle": "Ergo 快速概覽"
+      "subtitle": "快速了解 Ergo 的架構、創新與使命。"
     },
     "three-pillars-ergos-sustainability": {
-      "title": "Ergo 的三大支柱",
-      "shortDescription": "Autolykos 挖礦、NiPoPoWs 輕客戶端和儲存租金如何構成 Ergo",
+      "title": "Ergo 可持續性的三大支柱",
+      "shortDescription": "Autolykos 挖礦、NiPoPoWs 輕客戶端和儲存租金如何在協議層面構成 Ergo 長期可持續性的支柱。",
       "subtitle": "保持 Ergo 長期可行且可訪問的協議級機制。"
     },
     "who-actually-needs-ergo": {
@@ -1182,12 +875,12 @@
     },
     "vc-chain-vs-ergo-fair-launch": {
       "title": "公平且安全：VC 鏈 vs Ergo 一覽",
-      "shortDescription": "Ergo 如何",
-      "subtitle": "Ergo 如何"
+      "shortDescription": "Ergo 的公平 PoW 啟動和 Autolykos 設計與典型的創投鏈有何不同。",
+      "subtitle": "Ergo 的公平 PoW 啟動和 Autolykos 設計與典型的創投鏈有何不同。"
     },
     "ergo-babel-fees-pay-with-any-token": {
-      "title": "Babel 費用：使用任何代幣支付交易費用",
-      "shortDescription": "Ergo 如何",
+      "title": "Babel Fees：以受支援的代幣支付手續費",
+      "shortDescription": "Ergo 的 Babel Fees 如何讓用戶透過支援的代幣兌 ERG 路徑支付交易成本，同時礦工仍透過鏈上市場收到 ERG。",
       "subtitle": "通過 eUTXO 的 Gas 抽象：使用您持有的代幣支付費用，而非協議要求的代幣。"
     }
   },

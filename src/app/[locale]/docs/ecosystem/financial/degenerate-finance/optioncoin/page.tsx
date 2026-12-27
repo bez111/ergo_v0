@@ -1,47 +1,26 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ExternalLink,
-  Info,
   Zap,
   CheckCircle,
   TrendingUp,
   Shield,
-  Users,
-  Gavel,
   AlertTriangle,
   Target,
-  Layers,
-  Calculator,
   ArrowUpDown,
   ChevronRight,
   Brain,
   GitBranch,
-  Globe,
-  Banknote,
-  Cpu,
-  Settings,
-  Gift,
-  FileText,
   Code,
-  Play,
   BookOpen,
-  Coins,
-  Lock,
-  Award,
-  Clock,
-  Flame,
-  History,
-  DollarSign,
   BarChart3,
-  PieChart,
-  TrendingDown,
-  Activity
+  Activity,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/degenerate-finance/optioncoin")
 
 export default function OptionCoinPage() {
   return (
@@ -237,11 +216,11 @@ export default function OptionCoinPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Traditional Options</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Traditional Options</h3>
             <p className="text-gray-300 text-sm">Complex instruments with expiration dates, limited liquidity, and manual risk management</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">OptionCoin Approach</h4>
+            <h3 className="font-bold text-orange-400 mb-2">OptionCoin Approach</h3>
             <p className="text-gray-300 text-sm">Perpetual synthetic options with automated risk management and continuous liquidity</p>
           </div>
         </div>
@@ -260,11 +239,11 @@ export default function OptionCoinPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Opening Positions</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Opening Positions</h3>
             <p className="text-gray-300 text-sm">Select long or short exposure, set leverage, and execute trades with automated risk management</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Risk Management</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Risk Management</h3>
             <p className="text-gray-300 text-sm">Monitor position health, liquidation levels, and automated rebalancing mechanisms</p>
           </div>
         </div>
@@ -375,18 +354,6 @@ export default function OptionCoinPage() {
               <li className="flex items-center gap-2">
                 <ExternalLink className="w-4 h-4 text-orange-400" />
                 <a href="https://optioncoin.io/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">OptionCoin Platform</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/optioncoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Discord Community</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/optioncoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">GitHub Repository</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/optioncoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Documentation</a>
               </li>
             </ul>
           </div>

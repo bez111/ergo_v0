@@ -1,10 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { Network, Package, Shield, Code, FileText, Hash, Database, Key } from "lucide-react";
+import { Package, Shield, Code, FileText, Database, Key } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/block-transactions")
 
 export default function BlockTransactionsPage() {
   return (
@@ -25,10 +25,10 @@ export default function BlockTransactionsPage() {
         </div>
 
         <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
-          <h3 className="text-lg font-semibold mb-3 text-blue-400 flex items-center gap-2">
+          <h2 className="text-lg font-semibold mb-3 text-blue-400 flex items-center gap-2">
             <FileText className="w-5 h-5" />
             In the right place?
-          </h3>
+          </h2>
           <p className="text-gray-300">
             This page covers the structure of the transactions section within an Ergo block. For more general information on transactions, see the <Link href="/docs/developers/data-model-apis" className="text-orange-400 hover:underline">Transaction Overview</Link> page.
           </p>

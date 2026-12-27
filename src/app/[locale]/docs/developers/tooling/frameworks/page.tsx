@@ -1,8 +1,8 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Cpu, Code2, Layers, Wrench, FileText } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/tooling/frameworks")
 
 const frameworks = [
   {
@@ -88,7 +88,7 @@ export default function FrameworksPage() {
           >
             <div className="flex items-center gap-3 mb-3">
               {fw.icon}
-              <h3 className="text-xl font-bold">{fw.title}</h3>
+              <h2 className="text-xl font-bold">{fw.title}</h2>
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">{fw.description}</p>
             <div className="text-cyan-400 font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-3 right-3 hover:underline">

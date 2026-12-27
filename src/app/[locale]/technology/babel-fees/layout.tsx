@@ -1,12 +1,8 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import {
-  createTechArticleSchema,
-  createFAQSchema,
-  getAlternates,
-  getCanonicalUrl
-} from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { TechnologyFrame } from "@/components/technology/TechnologyFrame"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -46,34 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-// FAQ Content
-const FAQ_ITEMS = [
-  {
-    question: "What are Babel Fees?",
-    answer: "Babel Fees allow users to pay transaction fees in tokens other than ERG. Smart contracts facilitate token-to-ERG swaps atomically within the transaction."
-  },
-  {
-    question: "Do I need ERG to use Babel Fees?",
-    answer: "No, that's the key benefit. You can transact using only your tokens, and the fee is paid in those tokens through an on-chain market mechanism."
-  },
-  {
-    question: "Which tokens support Babel Fees?",
-    answer: "Any Ergo token can potentially be used, but only where a Babel box or liquidity provider is willing to accept that token in exchange for ERG fee coverage."
-  },
-  {
-    question: "How is the exchange rate determined?",
-    answer: "The exchange rate is set by the market. Babel boxes specify the rate at which they accept tokens for ERG, creating a competitive fee market."
-  }
-]
-
-export default function BabelFeesLayout({ children }: { children: React.ReactNode }) {
+export default async function BabelFeesLayout({ children, params }: Props) {
+  const { locale } = await params
   const schemas = [
     createTechArticleSchema(`/technology/${SEO.slug}`, {
       headline: "Babel Fees: Supported Token Fee Paths",
       description: "How Ergo's Babel Fees enable fee abstraction through supported token-to-ERG paths",
       image: SEO.ogImage,
       datePublished: "2025-08-15",
-      dateModified: "2026-04-27",
+      dateModified: "2026-12-26",
       proficiencyLevel: "Beginner",
       technicalAudience: "DeFi users and developers",
       about: [
@@ -82,13 +59,12 @@ export default function BabelFeesLayout({ children }: { children: React.ReactNod
         { name: "Token economics" },
       ],
     }),
-    createFAQSchema(FAQ_ITEMS),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      {children}
+      <TechnologyFrame locale={locale} slug={SEO.slug}>{children}</TechnologyFrame>
     </>
   )
 }

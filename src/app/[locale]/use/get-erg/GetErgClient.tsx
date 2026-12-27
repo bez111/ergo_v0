@@ -1,18 +1,8 @@
-"use client"
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
 import { Link } from "@/i18n/navigation"
-import {
-  ExternalLink,
-  Cpu,
-  RefreshCw,
-  CreditCard,
-  Repeat,
-} from "lucide-react"
+import { ExternalLink,Cpu,RefreshCw,CreditCard,Repeat } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card,CardContent } from "@/components/ui/card"
+import { Tabs,TabsContent,TabsList,TabsTrigger } from "@/components/ui/tabs"
 import { useTranslations } from "next-intl"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
@@ -20,10 +10,11 @@ import { FinalCTASimple } from "@/components/home/final-cta-simple"
 export default function GetErgClient() {
   const t = useTranslations("use.getErg")
 
+
   const onRampServices = [
     {
-      name: "Banxa",
-      description: "Buy ERG directly with credit card, bank transfer, or other payment methods",
+      name: t("onRamp.services.banxa.name"),
+      description: t("onRamp.services.banxa.description"),
       link: "https://banxa.com/",
       icon: CreditCard,
     },
@@ -31,26 +22,26 @@ export default function GetErgClient() {
 
   const centralizedExchanges = [
     {
-      name: "Gate.io",
-      description: "Global cryptocurrency exchange",
+      name: t("cex.exchanges.gateio.name"),
+      description: t("cex.pair"),
       link: "https://www.gate.io/trade/ERG_USDT",
       icon: Cpu,
     },
     {
-      name: "KuCoin",
-      description: "People's Exchange",
+      name: t("cex.exchanges.kucoin.name"),
+      description: t("cex.pair"),
       link: "https://www.kucoin.com/trade/ERG-USDT",
       icon: Cpu,
     },
     {
-      name: "MEXC",
-      description: "Global digital asset trading platform",
+      name: t("cex.exchanges.mexc.name"),
+      description: t("cex.pair"),
       link: "https://www.mexc.com/exchange/ERG_USDT",
       icon: Cpu,
     },
     {
-      name: "CoinEx",
-      description: "Professional cryptocurrency exchange",
+      name: t("schema.exchangeList.items.2.name"),
+      description: t("cex.pair"),
       link: "https://www.coinex.com/exchange/ERG-USDT",
       icon: Cpu,
     },
@@ -58,34 +49,34 @@ export default function GetErgClient() {
 
   const decentralizedExchanges = [
     {
-      name: "Aster",
-      description: "Decentralized perpetual contracts exchange",
+      name: t("dex.exchanges.aster.name"),
+      description: t("dex.exchanges.aster.description"),
       link: "https://www.asterdex.com",
       icon: RefreshCw,
       badge: "soon",
     },
     {
-      name: "Hyperliquid",
-      description: "There is a bounty for adding Ergo to spot trading on Hyperliquid",
+      name: t("dex.exchanges.hyperliquid.name"),
+      description: t("dex.exchanges.hyperliquid.description"),
       link: "https://app.hyperliquid.xyz",
       icon: RefreshCw,
       badge: "bounty",
     },
     {
-      name: "PancakeSwap",
-      description: "Leading DEX on BNB Smart Chain",
+      name: t("dex.exchanges.pancakeswap.name"),
+      description: t("dex.exchanges.pancakeswap.description"),
       link: "https://pancakeswap.finance/",
       icon: RefreshCw,
     },
     {
-      name: "Uniswap",
-      description: "Decentralized trading protocol on Ethereum",
+      name: t("dex.exchanges.uniswap.name"),
+      description: t("dex.exchanges.uniswap.description"),
       link: "https://uniswap.org/",
       icon: RefreshCw,
     },
     {
-      name: "Splash",
-      description: "Cross-chain decentralized exchange",
+      name: t("dex.exchanges.splash.name"),
+      description: t("dex.exchanges.splash.description"),
       link: "https://splash.trade/",
       icon: RefreshCw,
     },
@@ -100,21 +91,20 @@ export default function GetErgClient() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
-                  Get <span className="text-orange-400">ERG</span>
+                  {t("hero.title")} <span className="text-orange-400">{t("hero.titleHighlight")}</span>
                 </h1>
                 <p className="text-lg md:text-xl text-neutral-300 mb-6 max-w-2xl">
-                  Buy ERG through multiple secure channels
+                  {t("hero.subtitle")}
                 </p>
                 <p className="text-base text-neutral-400 mb-8 max-w-2xl leading-relaxed">
-                  From fiat on-ramps to decentralized exchanges - choose the method that works best for you. 
-                  All options provide direct access to ERG tokens for your wallet.
+                  {t("hero.description")}
                 </p>
               </div>
               <div className="relative z-10">
                 <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                  <h3 className="text-2xl font-bold mb-6 text-center text-white">
-                    Quick Start
-                  </h3>
+                  <h2 className="text-2xl font-bold mb-6 text-center text-white">
+                    {t("quickStart.title")}
+                  </h2>
                   <div className="grid grid-cols-1 gap-4">
                     <a
                       href="https://banxa.com/"
@@ -125,8 +115,8 @@ export default function GetErgClient() {
                       <div className="flex items-start gap-3">
                         <CreditCard className="w-6 h-6 text-orange-400 mt-1 flex-shrink-0" />
                         <div className="flex-1">
-                          <h4 className="font-semibold text-white mb-1">Buy with Fiat</h4>
-                          <p className="text-sm text-gray-400">Credit card & bank transfer via Banxa</p>
+                          <h3 className="font-semibold text-white mb-1">{t("quickStart.buyWithFiat.title")}</h3>
+                          <p className="text-sm text-gray-400">{t("quickStart.buyWithFiat.description")}</p>
                         </div>
                       </div>
                     </a>
@@ -139,8 +129,8 @@ export default function GetErgClient() {
                       <div className="flex items-start gap-3">
                         <Cpu className="w-6 h-6 text-orange-400 mt-1 flex-shrink-0" />
                         <div className="flex-1">
-                          <h4 className="font-semibold text-white mb-1">Trade on Gate.io</h4>
-                          <p className="text-sm text-gray-400">Popular CEX with ERG/USDT pair</p>
+                          <h3 className="font-semibold text-white mb-1">{t("quickStart.tradeOnGate.title")}</h3>
+                          <p className="text-sm text-gray-400">{t("quickStart.tradeOnGate.description")}</p>
                         </div>
                       </div>
                     </a>
@@ -148,8 +138,8 @@ export default function GetErgClient() {
                       <div className="flex items-start gap-3">
                         <RefreshCw className="w-6 h-6 text-orange-400 mt-1 flex-shrink-0" />
                         <div className="flex-1">
-                          <h4 className="font-semibold text-white mb-1">DEX Trading</h4>
-                          <p className="text-sm text-gray-400">Swap wrapped ERG on various chains</p>
+                          <h3 className="font-semibold text-white mb-1">{t("quickStart.dexTrading.title")}</h3>
+                          <p className="text-sm text-gray-400">{t("quickStart.dexTrading.description")}</p>
                         </div>
                       </div>
                     </div>
@@ -162,34 +152,34 @@ export default function GetErgClient() {
 
         <section className="mb-20" id="exchanges">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-white">
-            Choose Your Method
+            {t("chooseMethod.title")}
           </h2>
           <p className="text-center text-neutral-400 mb-10 max-w-2xl mx-auto">
-            Select the most convenient way to get ERG based on your preferences and location
+            {t("chooseMethod.description")}
           </p>
           
           <Tabs defaultValue="cex" className="w-full max-w-6xl mx-auto">
-            <TabsList className="grid w-full grid-cols-3 bg-black/60 border border-white/20 rounded-2xl p-1 mb-8">
+            <TabsList className="w-full bg-black/60 border border-white/20 rounded-2xl p-1 mb-8">
               <TabsTrigger 
                 value="fiat" 
                 className="data-[state=active]:bg-white/10 data-[state=active]:text-orange-400 data-[state=active]:border data-[state=active]:border-orange-400/50 text-neutral-400 hover:text-white rounded-xl transition-all duration-300"
               >
                 <CreditCard className="w-4 h-4 mr-2" />
-                Buy with Fiat
+                {t("quickStart.buyWithFiat.title")}
               </TabsTrigger>
               <TabsTrigger 
                 value="cex" 
                 className="data-[state=active]:bg-white/10 data-[state=active]:text-orange-400 data-[state=active]:border data-[state=active]:border-orange-400/50 text-neutral-400 hover:text-white rounded-xl transition-all duration-300"
               >
                 <Cpu className="w-4 h-4 mr-2" />
-                Centralized Exchanges
+                {t("tabs.cex")}
               </TabsTrigger>
               <TabsTrigger 
                 value="dex" 
                 className="data-[state=active]:bg-white/10 data-[state=active]:text-orange-400 data-[state=active]:border data-[state=active]:border-orange-400/50 text-neutral-400 hover:text-white rounded-xl transition-all duration-300"
               >
                 <RefreshCw className="w-4 h-4 mr-2" />
-                Decentralized Exchanges
+                {t("tabs.dex")}
               </TabsTrigger>
             </TabsList>
 
@@ -206,7 +196,7 @@ export default function GetErgClient() {
                         <p className="text-sm text-neutral-400 flex-1 mb-4 leading-relaxed">{service.description}</p>
                         <Button asChild size="sm" variant="outline" className="mt-auto border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 transition-all duration-300">
                           <Link href={service.link} target="_blank" rel="noopener noreferrer">
-                            Buy <ExternalLink className="w-4 h-4 ml-2" />
+                            {t("buttons.buy")} <ExternalLink className="w-4 h-4 ml-2" />
                           </Link>
                         </Button>
                       </CardContent>
@@ -229,7 +219,7 @@ export default function GetErgClient() {
                         <p className="text-sm text-neutral-400 flex-1 mb-4 leading-relaxed">{exchange.description}</p>
                         <Button asChild size="sm" variant="outline" className="mt-auto border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 transition-all duration-300">
                           <Link href={exchange.link} target="_blank" rel="noopener noreferrer">
-                            Trade <ExternalLink className="w-4 h-4 ml-2" />
+                            {t("buttons.trade")} <ExternalLink className="w-4 h-4 ml-2" />
                           </Link>
                         </Button>
                       </CardContent>
@@ -258,7 +248,7 @@ export default function GetErgClient() {
                                     ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30'
                                     : 'bg-gray-500/20 text-gray-400 border border-gray-500/30'
                                 }`}>
-                                  {exchange.badge}
+                                  {t(`dex.badges.${exchange.badge}`)}
                                 </span>
                               )}
                             </div>
@@ -267,7 +257,7 @@ export default function GetErgClient() {
                         <p className="text-sm text-neutral-400 flex-1 mb-4 leading-relaxed">{exchange.description}</p>
                         <Button asChild size="sm" variant="outline" className="mt-auto border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 transition-all duration-300">
                           <Link href={exchange.link} target="_blank" rel="noopener noreferrer">
-                            Swap <ExternalLink className="w-4 h-4 ml-2" />
+                            {t("buttons.swap")} <ExternalLink className="w-4 h-4 ml-2" />
                           </Link>
                         </Button>
                       </CardContent>
@@ -282,10 +272,10 @@ export default function GetErgClient() {
         <section className="py-16">
           <div className="max-w-4xl mx-auto text-center px-4">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              What's <span className="text-orange-400">Next</span>?
+              {t("whatsNext.title")}
             </h2>
             <p className="text-lg text-gray-400 mb-12">
-              Now that you have ERG, explore what you can do with it
+              {t("whatsNext.description")}
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -298,11 +288,11 @@ export default function GetErgClient() {
                     <Repeat className="h-6 w-6 text-orange-400" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold text-xl mb-1">Explore Use Cases</h3>
-                    <p className="text-orange-400/80 text-sm font-medium">Discover Applications</p>
+                    <h3 className="text-white font-bold text-xl mb-1">{t("whatsNext.useCases.title")}</h3>
+                    <p className="text-orange-400/80 text-sm font-medium">{t("whatsNext.useCases.subtitle")}</p>
                   </div>
                 </div>
-                <p className="text-gray-400 leading-relaxed">Discover all the ways you can use ERG - from DeFi to privacy features</p>
+                <p className="text-gray-400 leading-relaxed">{t("whatsNext.useCases.description")}</p>
               </Link>
               
               <Link
@@ -314,11 +304,11 @@ export default function GetErgClient() {
                     <Cpu className="h-6 w-6 text-orange-400" />
                   </div>
                   <div>
-                    <h3 className="text-white font-bold text-xl mb-1">Try dApps</h3>
-                    <p className="text-orange-400/80 text-sm font-medium">Explore Ecosystem</p>
+                    <h3 className="text-white font-bold text-xl mb-1">{t("whatsNext.dapps.title")}</h3>
+                    <p className="text-orange-400/80 text-sm font-medium">{t("whatsNext.dapps.subtitle")}</p>
                   </div>
                 </div>
-                <p className="text-gray-400 leading-relaxed">Start using decentralized applications built on Ergo blockchain</p>
+                <p className="text-gray-400 leading-relaxed">{t("whatsNext.dapps.description")}</p>
               </Link>
             </div>
           </div>
@@ -326,8 +316,8 @@ export default function GetErgClient() {
 
         {/* Email Capture Form */}
         <FinalCTASimple 
-          title="Market Updates & Analysis"
-          description="Get the latest ERG market analysis, price alerts, and investment insights delivered to your inbox"
+          title={t("finalCta.title")}
+          description={t("finalCta.description")}
         />
 
       </div>

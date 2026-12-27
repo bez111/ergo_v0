@@ -1,24 +1,7 @@
 "use client";
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { Link } from "@/i18n/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Wallet,
-  Shield,
-  Pickaxe,
-  Code,
-  Lightbulb,
-  Leaf,
-  ArrowRight,
-  Layers,
-  BookOpen,
-  Sparkles,
-  Search,
-  X,
-  Filter
-} from "lucide-react";
+import { Wallet, Shield, Pickaxe, Code, Lightbulb, Leaf, ArrowRight, BookOpen, Sparkles, Search, X, Filter } from "lucide-react";
 import { useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { TopicHub } from "@/data/topics";
@@ -122,12 +105,7 @@ export function TopicsHubClient({ topics }: Props) {
         <div className="max-w-6xl mx-auto">
           
           {/* Hero Section */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10"
-          >
+          <header className="text-center mb-10">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
               {t('hero.title')} <span className="text-orange-400">{t('hero.titleHighlight')}</span>
             </h1>
@@ -139,22 +117,17 @@ export function TopicsHubClient({ topics }: Props) {
             <div className="flex flex-wrap gap-3 justify-center mt-4">
               <Badge variant="outline" className="border-white/20 text-neutral-300">
                 <BookOpen className="w-3 h-3 mr-1" />
-                {topics.length} {t('hero.topicHubs')}
+                {t('hero.topicHubs', { count: topics.length })}
               </Badge>
               <Badge variant="outline" className="border-white/20 text-neutral-300">
                 <Sparkles className="w-3 h-3 mr-1" />
                 {t('hero.comprehensiveCoverage')}
               </Badge>
             </div>
-          </motion.header>
+          </header>
 
           {/* Search and Filters */}
-          <motion.section
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="mb-8"
-          >
+          <section className="mb-8">
             {/* Search Input */}
             <div className="relative max-w-xl mx-auto mb-6">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-500" />
@@ -163,13 +136,13 @@ export function TopicsHubClient({ topics }: Props) {
                 placeholder={t('search.placeholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-10 py-3 bg-black/60 border border-white/20 rounded-xl text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 transition-all"
+                className="w-full pl-12 pr-10 py-3 bg-black/60 border border-white/20 rounded-xl text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 transition-all"
                 aria-label={t('search.ariaLabel')}
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-neutral-500 hover:text-white transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-white transition-colors"
                   aria-label={t('search.clearLabel')}
                 >
                   <X className="w-4 h-4" />
@@ -208,93 +181,74 @@ export function TopicsHubClient({ topics }: Props) {
 
             {/* Results count */}
             {(searchQuery || activeFilter) && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="text-center text-sm text-neutral-500 mt-4"
-              >
+              <p className="text-center text-sm text-neutral-400 mt-4">
                 {searchQuery
                   ? t('search.showingFor', { filtered: String(filteredTopics.length), total: String(topics.length), query: searchQuery })
                   : t('search.showing', { filtered: String(filteredTopics.length), total: String(topics.length) })
                 }
-              </motion.p>
+              </p>
             )}
-          </motion.section>
+          </section>
 
           {/* Topics Grid */}
           <section aria-live="polite" aria-atomic="false">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              <AnimatePresence mode="popLayout">
-                {filteredTopics.map((topic, index) => {
-                  const Icon = iconMap[topic.icon] || Code;
-                  const colors = colorMap[topic.color] || colorMap["orange"];
-                  const resourceCount = topic.startHere.length + topic.buildWithIt.length + topic.philosophy.length;
+              {filteredTopics.map((topic) => {
+                const Icon = iconMap[topic.icon] || Code;
+                const colors = colorMap[topic.color] || colorMap["orange"];
+                const resourceCount = topic.startHere.length + topic.buildWithIt.length + topic.philosophy.length;
 
-                  return (
-                    <motion.div
-                      key={topic.slug}
-                      layout
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.25, delay: 0.03 * index }}
-                    >
-                      <Link href={`/topics/${topic.slug}`} className="group block h-full">
-                        <Card className={`bg-gradient-to-br ${colors.gradient} border ${colors.border} rounded-2xl hover:border-opacity-60 transition-all duration-300 h-full`}>
-                          <CardContent className="p-6">
-                            {/* Icon */}
-                            <div className={`inline-flex p-3 ${colors.bg} rounded-xl mb-4`}>
-                              <Icon className={`w-6 h-6 ${colors.text}`} />
-                            </div>
-                            
-                            {/* Title & Subtitle */}
-                            <h2 className="text-xl font-bold text-white group-hover:text-orange-400 transition-colors mb-2">
-                              {topic.title}
-                            </h2>
-                            <p className={`text-sm ${colors.text} mb-4`}>
-                              {topic.subtitle}
-                            </p>
+                return (
+                  <Link key={topic.slug} href={`/topics/${topic.slug}`} className="group block h-full">
+                    <Card className={`bg-gradient-to-br ${colors.gradient} border ${colors.border} rounded-2xl hover:border-opacity-60 transition-all duration-300 h-full`}>
+                      <CardContent className="p-6">
+                        {/* Icon */}
+                        <div className={`inline-flex p-3 ${colors.bg} rounded-xl mb-4`}>
+                          <Icon className={`w-6 h-6 ${colors.text}`} />
+                        </div>
+                        
+                        {/* Title & Subtitle */}
+                        <h2 className="text-xl font-bold text-white group-hover:text-orange-400 transition-colors mb-2">
+                          {topic.title}
+                        </h2>
+                        <p className={`text-sm ${colors.text} mb-4`}>
+                          {topic.subtitle}
+                        </p>
 
-                            {/* Ergo-angle differentiators (what makes this topic unique on Ergo) */}
-                            <div className="space-y-2 mb-6">
-                              {topic.keyDifferentiators.slice(0, 3).map((diff, i) => (
-                                <div key={i} className="flex items-start gap-2">
-                                  <div className={`w-1.5 h-1.5 rounded-full ${colors.text.replace('text-', 'bg-')} mt-2`} />
-                                  <span className="text-xs text-neutral-400 line-clamp-1">{diff}</span>
-                                </div>
-                              ))}
+                        {/* Ergo-angle differentiators (what makes this topic unique on Ergo) */}
+                        <div className="space-y-2 mb-6">
+                          {topic.keyDifferentiators.slice(0, 3).map((diff, i) => (
+                            <div key={i} className="flex items-start gap-2">
+                              <div className={`w-1.5 h-1.5 rounded-full ${colors.text.replace('text-', 'bg-')} mt-2`} />
+                              <span className="text-xs text-neutral-400 line-clamp-1">{diff}</span>
                             </div>
-                            
-                            {/* Stats */}
-                            <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                              <div className="flex flex-wrap gap-3 text-xs text-neutral-500">
-                                <span>{topic.keyTerms.length} {t('card.keyTerms')}</span>
-                                <span>{resourceCount} {t('card.guidesAndDocs')}</span>
-                              </div>
-                              <div className="flex items-center gap-2 text-xs text-neutral-400">
-                                <span className="group-hover:text-neutral-200 transition-colors">
-                                  {t('card.openHub')}
-                                </span>
-                                <ArrowRight className={`w-5 h-5 ${colors.text} group-hover:translate-x-1 transition-transform`} />
-                              </div>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </AnimatePresence>
+                          ))}
+                        </div>
+                        
+                        {/* Stats */}
+                        <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                          <div className="flex flex-wrap gap-3 text-xs text-neutral-400">
+                            <span>{t('card.keyTerms', { count: topic.keyTerms.length })}</span>
+                            <span>{t('card.guidesAndDocs', { count: resourceCount })}</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-xs text-neutral-400">
+                            <span className="group-hover:text-neutral-200 transition-colors">
+                              {t('card.openHub')}
+                            </span>
+                            <ArrowRight className={`w-5 h-5 ${colors.text} group-hover:translate-x-1 transition-transform`} />
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Empty state */}
             {filteredTopics.length === 0 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="text-center py-16"
-              >
-                <div className="text-6xl mb-4">🔍</div>
+              <div className="text-center py-16">
+                <Search className="mx-auto mb-4 h-12 w-12 text-neutral-500" aria-hidden="true" />
                 <h3 className="text-xl font-semibold text-white mb-2">{t('empty.title')}</h3>
                 <p className="text-neutral-400 mb-6">
                   {t('empty.description')}
@@ -308,17 +262,12 @@ export function TopicsHubClient({ topics }: Props) {
                 >
                   {t('empty.clearFilters')}
                 </button>
-              </motion.div>
+              </div>
             )}
           </section>
 
           {/* Bottom CTA */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-16 text-center"
-          >
+          <section className="mt-16 text-center">
             <Card className="bg-black/60 border border-white/10 rounded-2xl">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-bold text-white mb-2">
@@ -330,7 +279,7 @@ export function TopicsHubClient({ topics }: Props) {
                 <div className="flex flex-wrap gap-3 justify-center">
                   <Link
                     href="/questions"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 text-black rounded-xl transition-colors"
                   >
                     {t('cta.browseQA')}
                     <ArrowRight className="w-4 h-4" />
@@ -344,7 +293,7 @@ export function TopicsHubClient({ topics }: Props) {
                 </div>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
         </div>
       </div>

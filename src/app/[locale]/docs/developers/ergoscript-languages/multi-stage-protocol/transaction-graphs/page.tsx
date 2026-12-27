@@ -1,23 +1,13 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { ArrowLeft, Network, Copy, Check } from "lucide-react";
+import { ArrowLeft,Network } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-graphs")
 
 export default function TransactionGraphsPage() {
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
-
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    });
-  };
 
   return (
     <div className="space-y-8">
@@ -63,7 +53,7 @@ export default function TransactionGraphsPage() {
             </div>
             
             <p>
-              Please see the <a href="https://storage.googleapis.com/ergo-cms-media/docs/AdvancedErgoScriptTutorial.pdf" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Advanced ErgoScript Tutorial</a> Section 3.3.3.
+              Please see the <a href="https://ergoplatform.org/docs/AdvancedErgoScriptTutorial.pdf" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Advanced ErgoScript Tutorial</a> Section 3.3.3.
             </p>
           </div>
         </section>

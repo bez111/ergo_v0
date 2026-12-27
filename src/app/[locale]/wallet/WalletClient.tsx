@@ -1,30 +1,14 @@
-"use client"
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, react-hooks/set-state-in-effect */
 
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { Badge } from "@/components/ui/badge"
-import {
-  Shield,
-  Smartphone,
-  HardDrive,
-  Monitor,
-  Chrome,
-  Apple,
-  Zap,
-  Lock,
-  Check,
-  Wallet,
-  ShieldCheck} from "lucide-react"
-import { LucideIcon } from "lucide-react"
+import { AlertTriangle, Apple, Check, Chrome, HardDrive, Lock, Monitor, Shield, ShieldCheck, Smartphone, Wallet, Zap, type LucideIcon } from "lucide-react"
 import { EnhancedButton } from "@/components/ui/enhanced-button"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 
-
 // Wallet data sourced from src/data/wallets.ts (single registry).
 // Icon names mapped to lucide components here so the registry stays pure data.
-import { wallets as walletRegistry, type WalletEntry, type WalletIconName } from "@/data/wallets"
+import { wallets as walletRegistry,type WalletEntry,type WalletIconName } from "@/data/wallets"
 
 const ICON_BY_NAME: Record<WalletIconName, LucideIcon> = {
   Chrome,
@@ -38,12 +22,17 @@ const ICON_BY_NAME: Record<WalletIconName, LucideIcon> = {
 
 type Wallet = WalletEntry & { icon: LucideIcon }
 
+const SECURITY_KEYS = { High: "high", "Very High": "veryHigh", Maximum: "maximum" } as const
+
 const allWallets: Wallet[] = walletRegistry.map((w) => ({
   ...w,
   icon: ICON_BY_NAME[w.iconName],
 }))
 
-
+/** Nautilus Wallet is "Nautilus" on a button; Ergo Wallet (iOS) stays "Ergo Wallet". */
+function shortName(name: string) {
+  return name.startsWith("Ergo ") ? name.replace(/ \(.*\)$/, "") : name.split(" ")[0]
+}
 
 export default function WalletClient() {
   const t = useTranslations("walletClient")
@@ -86,9 +75,9 @@ export default function WalletClient() {
             </div>
             <div className="relative z-10">
               <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                <h3 className="text-2xl font-bold mb-6 text-center text-white">
+                <h2 className="text-2xl font-bold mb-6 text-center text-white">
                   {t("quickStart.title")}
-                </h3>
+                </h2>
                 <div className="grid grid-cols-1 gap-4">
                   <a
                     href="https://chromewebstore.google.com/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai"
@@ -101,7 +90,7 @@ export default function WalletClient() {
                         <Chrome className="w-6 h-6" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-white text-lg">{t("quickStart.nautilus.name")}</h4>
+                        <h3 className="font-semibold text-white text-lg">{t("quickStart.nautilus.name")}</h3>
                         <p className="text-gray-400 text-sm">{t("quickStart.nautilus.subtitle")}</p>
                       </div>
                     </div>
@@ -118,7 +107,7 @@ export default function WalletClient() {
                         <Monitor className="w-6 h-6" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-white text-lg">{t("quickStart.satergo.name")}</h4>
+                        <h3 className="font-semibold text-white text-lg">{t("quickStart.satergo.name")}</h3>
                         <p className="text-gray-400 text-sm">{t("quickStart.satergo.subtitle")}</p>
                       </div>
                     </div>
@@ -135,7 +124,7 @@ export default function WalletClient() {
                         <HardDrive className="w-6 h-6" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-white text-lg">{t("quickStart.ledger.name")}</h4>
+                        <h3 className="font-semibold text-white text-lg">{t("quickStart.ledger.name")}</h3>
                         <p className="text-gray-400 text-sm">{t("quickStart.ledger.subtitle")}</p>
                       </div>
                     </div>
@@ -156,7 +145,7 @@ export default function WalletClient() {
                 <Shield className="h-6 w-6 text-orange-400" />
               </div>
               <div>
-                <h3 className="text-white font-bold text-xl mb-1">{t("security.title")}</h3>
+                <h2 className="text-white font-bold text-xl mb-1">{t("security.title")}</h2>
                 <p className="text-orange-400/80 text-sm font-medium">{t("security.subtitle")}</p>
               </div>
             </div>
@@ -185,7 +174,7 @@ export default function WalletClient() {
       <section className="py-16">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-6 mb-12">
-            <div className="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center text-xl font-bold text-black">
+            <div className="w-12 h-12 shrink-0 rounded-lg bg-orange-500 flex items-center justify-center text-xl font-bold text-black">
               <Wallet className="h-6 w-6" />
             </div>
             <div>
@@ -193,7 +182,7 @@ export default function WalletClient() {
                 {t("allWallets.title")}
               </h2>
               <p className="text-lg text-gray-400">
-                {allWallets.length} {t("allWallets.subtitle")}
+                {t("allWallets.subtitle", { count: allWallets.length })}
               </p>
             </div>
           </div>
@@ -203,7 +192,7 @@ export default function WalletClient() {
       {/* Wallets Grid */}
       <div className="max-w-6xl mx-auto pb-12">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
-          {allWallets.map((wallet, index) => {
+          {allWallets.map((wallet) => {
               const IconComponent = wallet.icon
               return (
                 <div
@@ -224,7 +213,7 @@ export default function WalletClient() {
                     </div>
                     <div>
                       <h3 className="text-white font-bold text-xl mb-1">{tw(`${wallet.id}.name`)}</h3>
-                      <p className="text-orange-400/80 text-sm font-medium">{wallet.category} · {wallet.platforms.join(", ")}</p>
+                      <p className="text-orange-400/80 text-sm font-medium">{[t(`labels.categories.${wallet.category.toLowerCase()}`), wallet.platforms.join(", ")].filter(Boolean).join(" · ")}</p>
                     </div>
                   </div>
 
@@ -232,33 +221,30 @@ export default function WalletClient() {
 
                   <div className="flex items-center gap-2 mb-3 min-h-[28px] flex-wrap">
                     <Badge className={`text-xs border ${getSecurityColor(wallet.securityLevel)}`}>
-                      {wallet.securityLevel}
+                      {t(`labels.securityLevels.${SECURITY_KEYS[wallet.securityLevel]}`)}
                     </Badge>
                     <Badge className={`text-xs border ${getTypeColor(wallet.type)}`}>
-                      {wallet.type}
+                      {t(`labels.walletTypes.${wallet.type.toLowerCase()}`)}
                     </Badge>
                     <Badge className="text-xs border border-white/10 bg-white/5 text-neutral-400 font-mono font-normal">
                       {t("labels.verified")} {wallet.lastVerified}
                     </Badge>
                   </div>
 
-                  {wallet.warning && (
-                    <p className="text-[11px] text-yellow-300/80 mb-3 leading-snug">
-                      <span className="text-yellow-400">⚠</span> {wallet.warning}
+                  {wallet.phishingRisk && (
+                    <p className="mb-3 flex items-start gap-1.5 text-xs leading-snug text-yellow-300/80">
+                      <AlertTriangle className="mt-px h-3.5 w-3.5 text-yellow-400" aria-hidden="true" /> {t("labels.phishingWarning")}
                     </p>
                   )}
                   
                   <div className="mt-auto">
                     <EnhancedButton
                       href={wallet.downloadUrl || wallet.websiteUrl}
-                      external={true}
-                      variant="primary"
-                      size="lg"
                       className="w-full"
                       icon={<IconComponent className="h-5 w-5" />}
-                      ariaLabel={`${t("labels.download")} ${wallet.name}`}
+                      ariaLabel={`${wallet.downloadUrl ? t("labels.download") : t("labels.visit")} ${wallet.name}`}
                     >
-                      {wallet.downloadUrl ? `${t("labels.download")} ${wallet.name.split(" ")[0]}` : `${t("labels.visit")} ${wallet.name.split(" ")[0]}`}
+                      {wallet.downloadUrl ? t("labels.download") : t("labels.visit")} {shortName(wallet.name)}
                     </EnhancedButton>
                   </div>
                 </div>

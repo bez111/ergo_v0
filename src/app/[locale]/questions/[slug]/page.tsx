@@ -1,14 +1,14 @@
+import { ClientMessages } from "@/components/i18n/client-messages"
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { createTermLinker } from '@/components/glossary/link-terms'
 import { QuestionPageClient } from './QuestionPageClient'
-import { getQuestionBySlug, getRelatedQuestions, getAllQuestionSlugs, type QuestionEntry } from '@/data/questions'
+import { getQuestionBySlug,getRelatedQuestions,getAllQuestionSlugs,type QuestionEntry } from '@/data/questions'
 import { type QuestionsTranslations } from '@/data/questions-i18n'
-import { getCanonicalUrl, getOgLocale } from "@/lib/seo/metadata"
-import { siteConfig } from '@/config/site-config'
-import { createBreadcrumbSchema, createFAQSchema, createHowToSchema, createTechArticleSchema } from "@/lib/seo"
+import { getCanonicalUrl,getOgLocale } from "@/lib/seo/metadata"
+import { createFAQSchema,createHowToSchema,createTechArticleSchema } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
-import { getScopedMessages } from '@/lib/messages'
-import type { Locale } from '@/i18n/request'
+import { getMessages } from 'next-intl/server'
 import { selectPrebuildParams } from '@/lib/build-surface'
 
 interface Props {
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let question = baseQuestion
   if (locale !== 'en') {
     try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs']) as { questionsData?: QuestionsTranslations }
+      const messages = await getMessages({ locale }) as { questionsData?: QuestionsTranslations }
       question = applyTranslation(baseQuestion, messages?.questionsData)
     } catch {
       // Fallback to English if translations fail
@@ -70,13 +70,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: getOgLocale(contentLocale),
       siteName: 'Ergo Blockchain',
       type: 'article',
-      images: [{ url: `${siteConfig.siteUrl}/og/blog-default.svg`, width: 1200, height: 630, alt: question.query }]
+      images: [{ url: '/og/hubs/q%26a.jpg', alt: question.query }]
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [`${siteConfig.siteUrl}/og/blog-default.svg`]
+      images: ['/og/hubs/q%26a.jpg']
     },
     alternates: { canonical },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } }
@@ -96,7 +96,7 @@ export default async function QuestionPage({ params }: Props) {
   let translations: QuestionsTranslations | undefined
   if (locale !== 'en') {
     try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs']) as { questionsData?: QuestionsTranslations }
+      const messages = await getMessages({ locale }) as { questionsData?: QuestionsTranslations }
       translations = messages?.questionsData
       question = applyTranslation(baseQuestion, translations)
     } catch {
@@ -110,10 +110,6 @@ export default async function QuestionPage({ params }: Props) {
 
   // Build schemas based on question type
   const schemas: object[] = [
-    createBreadcrumbSchema([
-      { name: "Q&A", href: "/questions" },
-      { name: question.query, href: `/questions/${slug}` },
-    ]),
   ]
 
   // Add type-specific schema
@@ -137,10 +133,18 @@ export default async function QuestionPage({ params }: Props) {
     }))
   }
 
+  const linkTerms = createTermLinker(3)
+
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <QuestionPageClient question={question} relatedQuestions={relatedQuestions} />
+      <ClientMessages locale={locale} pick={["questionPage"]}>
+        <QuestionPageClient
+          question={question}
+          answer={{ short: linkTerms(question.shortAnswer), points: (question.keyPoints ?? []).map(linkTerms) }}
+          relatedQuestions={relatedQuestions}
+        />
+      </ClientMessages>
     </>
   )
 }

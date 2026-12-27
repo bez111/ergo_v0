@@ -1,27 +1,24 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import { 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
+import {
   Code,
   ChevronRight,
   ArrowLeft,
-  ExternalLink,
   BookOpen,
   Settings,
   Zap,
-  Lightbulb,
-  Database,
   Info,
   AlertTriangle,
   CheckCircle,
   Activity,
-  Cpu,
-  Clock,
   Server,
-  Download
+  Download,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/modes/light-spv-node/technical-details")
 
 export default function LightSpvTechnicalDetailsPage() {
   return (
@@ -41,7 +38,7 @@ export default function LightSpvTechnicalDetailsPage() {
       <div className="flex flex-wrap gap-6 mb-12">
         <Link 
           href="/docs/developers/infrastructure/node/modes/light-spv-node"
-          className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+          className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
         >
           <ChevronRight className="w-5 h-5 mr-2" />
           Back to Light-SPV Mode
@@ -148,21 +145,13 @@ export default function LightSpvTechnicalDetailsPage() {
                 On receiving Header, follow this logic:
               </p>
               <div className="relative">
-                <button
-                  onClick={() => navigator.clipboard.writeText(`if(History.apply(header).isSuccess) {
+                <CopyButton text={`if(History.apply(header).isSuccess) {
     State.apply(header) // just change state roothash
     if(!isInitialBootstrapping) Broadcast INV for this header
 } else {
     blacklist peer
-}`)}
-                  className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white transition-colors"
-                  title="Copy code"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                </button>
-                <pre className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
+}`} className="absolute right-2 top-2" />
+                <pre tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 text-green-400 font-mono text-sm overflow-x-auto">
                   <code>{`if(History.apply(header).isSuccess) {
     State.apply(header) // just change state roothash
     if(!isInitialBootstrapping) Broadcast INV for this header
@@ -240,22 +229,22 @@ export default function LightSpvTechnicalDetailsPage() {
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
               <ul className="space-y-2 text-gray-300">
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/light-spv-node" 
+                  <Link href="/docs/developers/infrastructure/node/modes/light-spv-node" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Light-SPV Mode Overview
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/technology/nipopows" 
+                  <Link href="/technology/nipopows" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     NIPoPoWs Documentation
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/light-spv-node" 
+                  <Link href="/docs/developers/infrastructure/node/modes/light-spv-node" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     SPV Protocol Documentation
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="https://github.com/ergoplatform/sigma-rust" 

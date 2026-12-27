@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ChevronLeft, Network, Shield, Zap, Cpu, Database, MessageSquare } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/protocol/block-p2p")
 
 export default function BlockP2PPage() {
   return (

@@ -1,6 +1,8 @@
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, RefreshCw, Box, Zap, Key, Clock, Trash2 } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/lifecycle")
 
 export default function BoxLifecyclePage() {
   return (
@@ -8,7 +10,7 @@ export default function BoxLifecyclePage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-xl flex items-center justify-center">
             <RefreshCw className="w-8 h-8 text-green-400" />
           </div>
           <div>
@@ -48,7 +50,7 @@ export default function BoxLifecyclePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-green-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                   <Zap className="w-5 h-5 text-green-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-green-400">1. Creation</h3>
@@ -60,7 +62,7 @@ export default function BoxLifecyclePage() {
 
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
                   <Clock className="w-5 h-5 text-blue-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-blue-400">2. Existence</h3>
@@ -72,7 +74,7 @@ export default function BoxLifecyclePage() {
 
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                   <Key className="w-5 h-5 text-purple-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-purple-400">3. Spending</h3>
@@ -84,7 +86,7 @@ export default function BoxLifecyclePage() {
 
             <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-red-500/20 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 shrink-0 bg-red-500/20 rounded-lg flex items-center justify-center">
                   <Trash2 className="w-5 h-5 text-red-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-red-400">4. Destruction</h3>
@@ -105,7 +107,7 @@ export default function BoxLifecyclePage() {
           
           <div className="space-y-4">
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 bg-cyan-500/20 rounded-lg flex items-center justify-center mt-0.5">
+              <div className="w-6 h-6 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center mt-0.5">
                 <Box className="w-4 h-4 text-cyan-400" />
               </div>
               <div>
@@ -117,7 +119,7 @@ export default function BoxLifecyclePage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 bg-cyan-500/20 rounded-lg flex items-center justify-center mt-0.5">
+              <div className="w-6 h-6 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center mt-0.5">
                 <Key className="w-4 h-4 text-cyan-400" />
               </div>
               <div>
@@ -129,7 +131,7 @@ export default function BoxLifecyclePage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 bg-cyan-500/20 rounded-lg flex items-center justify-center mt-0.5">
+              <div className="w-6 h-6 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center mt-0.5">
                 <Zap className="w-4 h-4 text-cyan-400" />
               </div>
               <div>

@@ -131,7 +131,7 @@ export function buildSageNoteOps(agent: ErgoAgentPay): ErgoNoteOps {
         // message). Hit /info ourselves and return the right field.
         return async () => {
           const apiBase = "https://api-testnet.ergoplatform.com/api/v1"
-          const r = await fetch(`${apiBase}/info`)
+          const r = await fetch(`${apiBase}/info`, { cache: "no-store", signal: AbortSignal.timeout(5_000) })
           if (!r.ok) throw new Error(`explorer /info ${r.status}`)
           const data = (await r.json()) as { height?: number; fullHeight?: number }
           return data.fullHeight ?? data.height ?? 0

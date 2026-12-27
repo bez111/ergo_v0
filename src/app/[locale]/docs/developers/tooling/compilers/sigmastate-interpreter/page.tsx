@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/tooling/compilers/sigmastate-interpreter")
 
 export default function SigmastateInterpreterPage() {
   return (
@@ -87,7 +55,7 @@ export default function SigmastateInterpreterPage() {
                 </svg>
               </div>
               <div className="ml-3">
-                <h3 className="text-sm font-medium text-cyan-400">DeepWiki Documentation</h3>
+                <h2 className="text-sm font-medium text-cyan-400">DeepWiki Documentation</h2>
                 <div className="mt-2 text-sm text-gray-300">
                   <p>
                     For an alternative and potentially more detailed documentation source generated from the repository, explore the{' '}
@@ -101,7 +69,7 @@ export default function SigmastateInterpreterPage() {
           </div>
         </div>
 
-        <h3 className="text-xl font-bold text-orange-400 mb-4">Key Components</h3>
+        <h2 className="text-xl font-bold text-orange-400 mb-4">Key Components</h2>
         <div className="text-gray-300 mb-6">
           <ul className="list-disc pl-6 space-y-4">
             <li>
@@ -131,14 +99,14 @@ export default function SigmastateInterpreterPage() {
           </ul>
         </div>
 
-        <h3 className="text-xl font-bold text-orange-400 mb-4">Sigma Language Background</h3>
+        <h2 className="text-xl font-bold text-orange-400 mb-4">Sigma Language Background</h2>
         <div className="text-gray-300 mb-6">
           <p>
             In Bitcoin, each coin is secured by a script written in a stack-based language, which is evaluated by the Bitcoin Script interpreter. ErgoScript and the ErgoTree interpreter generalize this concept into an "authentication language" that can express complex spending conditions using Sigma protocols. These protocols allow for sophisticated cryptographic proofs, enabling the creation of contracts that can require multiple signatures, threshold signatures, or even conditions based on external data.
           </p>
         </div>
 
-        <h3 className="text-xl font-bold text-orange-400 mb-4">Prover and Verifier Workflow</h3>
+        <h2 className="text-xl font-bold text-orange-400 mb-4">Prover and Verifier Workflow</h2>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">The Sigmastate Interpreter involves two primary components in transaction processing:</p>
           
@@ -165,7 +133,7 @@ export default function SigmastateInterpreterPage() {
           </ol>
         </div>
 
-        <h3 className="text-xl font-bold text-orange-400 mb-4">Integration and Usage</h3>
+        <h2 className="text-xl font-bold text-orange-400 mb-4">Integration and Usage</h2>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">
             While the sigmastate-interpreter library provides the low-level primitives necessary for processing ErgoScript contracts, developers typically interact with these components through higher-level tools.
@@ -197,11 +165,11 @@ export default function SigmastateInterpreterPage() {
           </ul>
         </div>
 
-        <h3 className="text-xl font-bold text-orange-400 mb-4">Getting Started</h3>
+        <h2 className="text-xl font-bold text-orange-400 mb-4">Getting Started</h2>
         <div className="text-gray-300 mb-6">
           <p className="mb-4">To start using the sigmastate-interpreter in your Scala project, add the following dependency to your SBT configuration:</p>
           
-          <CodeBlock language="scala">
+          <CodeBlock className="mb-6 border border-neutral-700" language="scala">
 {`libraryDependencies += "org.scorexfoundation" %% "sigma-state" % "5.0.14"`}
           </CodeBlock>
 

@@ -1,16 +1,8 @@
-"use client";
-
-import React from "react";
-import {
-  Globe,
-  Lock,
-  ExternalLink,
-  Users,
-  Info,
-  ChevronRight,
-  BookOpen
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Globe, Lock, ExternalLink, Users, Info, ChevronRight, BookOpen } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/nautilus")
 
 export default function NautilusPage() {
   return (
@@ -44,17 +36,17 @@ export default function NautilusPage() {
       {/* Features Section */}
       <div className="grid md:grid-cols-2 gap-6 mb-12">
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Lock className="w-5 h-5 text-cyan-400" /> Privacy Enhanced
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-2">
             Nautilus prioritizes user privacy, employing advanced security measures to protect your digital assets.
           </p>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
             <Lock className="w-5 h-5 text-green-400" /> Ledger Integration
-          </h3>
+          </h2>
           <p className="text-gray-300 mb-2">
             Nautilus supports Ledger hardware wallets for an extra layer of security (currently available in developer mode for advanced users and developers).
           </p>
@@ -74,7 +66,7 @@ export default function NautilusPage() {
             href="https://chrome.google.com/webstore/detail/nautilus-wallet/gjlmehlldlphhljhpnlddaodbjjcchai"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600"
+            className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700"
           >
             <ExternalLink className="w-5 h-5 mr-2" /> Chrome Web Store
           </a>

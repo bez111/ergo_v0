@@ -1,23 +1,21 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { 
-  Zap, 
-  Thermometer, 
-  BarChart3, 
-  ExternalLink, 
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Zap,
+  Thermometer,
   ArrowLeft,
   CheckCircle,
   AlertTriangle,
-  Settings,
   ChevronRight,
   Target,
   Monitor,
   Shield,
   TrendingUp,
-  Clock
+  Clock,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/mining-guides/overclocking")
 
 export default function OverclockingPage() {
   const gpuSettings = [
@@ -274,7 +272,7 @@ export default function OverclockingPage() {
                   <h3 className="font-semibold text-white">{tool.name}</h3>
                   <div className="flex items-center gap-2">
                     {tool.free && (
-                      <span className="bg-green-600 text-white text-xs px-2 py-1 rounded">Free</span>
+                      <span className="bg-green-700 text-white text-xs px-2 py-1 rounded">Free</span>
                     )}
                     <span className="text-xs text-gray-400">{tool.platform}</span>
                   </div>
@@ -292,42 +290,42 @@ export default function OverclockingPage() {
           <h2 className="text-2xl font-bold text-green-400 mb-6">Step-by-Step Overclocking</h2>
           <div className="space-y-6">
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">1</div>
+              <div className="w-8 h-8 shrink-0 bg-green-700 rounded-full flex items-center justify-center text-white font-bold">1</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Baseline Testing</h3>
                 <p className="text-gray-400">Record stock hashrate, power draw, and temperatures for comparison</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">2</div>
+              <div className="w-8 h-8 shrink-0 bg-green-700 rounded-full flex items-center justify-center text-white font-bold">2</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Reduce Power Limit</h3>
                 <p className="text-gray-400">Lower power limit to 65-75% to improve efficiency</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">3</div>
+              <div className="w-8 h-8 shrink-0 bg-green-700 rounded-full flex items-center justify-center text-white font-bold">3</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Undervolt Core Clock</h3>
                 <p className="text-gray-400">Reduce core clock by 200-500MHz to lower heat and power</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">4</div>
+              <div className="w-8 h-8 shrink-0 bg-green-700 rounded-full flex items-center justify-center text-white font-bold">4</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Increase Memory Clock</h3>
                 <p className="text-gray-400">Gradually increase memory in +50MHz steps until instability</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">5</div>
+              <div className="w-8 h-8 shrink-0 bg-green-700 rounded-full flex items-center justify-center text-white font-bold">5</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Fine-Tune & Test</h3>
                 <p className="text-gray-400">Find optimal balance and stress test for 24+ hours</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">6</div>
+              <div className="w-8 h-8 shrink-0 bg-green-700 rounded-full flex items-center justify-center text-white font-bold">6</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Monitor & Adjust</h3>
                 <p className="text-gray-400">Continuously monitor temps and adjust fan curves as needed</p>

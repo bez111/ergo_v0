@@ -1,19 +1,19 @@
 import { ErgoAddress, Network } from "@fleet-sdk/core"
 import { blake2b256, hex, utf8 } from "@fleet-sdk/crypto"
 import { NextResponse } from "next/server"
+import { readJsonObject, RequestBodyError } from "@/lib/http/read-json"
+import { clientKey, createRateLimiter, retryAfterSeconds } from "@/lib/rate-limit"
+import { explorerBoxUrl, explorerUrl } from "@/lib/sage/explorer/fetch-tx"
+import { lookupPublicReceipt } from "@/lib/sage/receipts/lookup"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-type ToolAction = "hash" | "address" | "box" | "tx" | "receipt"
 type ErgoNetwork = "mainnet" | "testnet"
 
-interface ToolRequest {
-  action?: ToolAction
-  input?: string
-  encoding?: "utf8" | "hex"
-  network?: ErgoNetwork
-}
+/** Room for 64,000 characters in any script, JSON escapes included. */
+const MAX_BODY_BYTES = 400 * 1024
+const checkRateLimit = createRateLimiter({ max: 30, windowMs: 60_000 })
 
 const EXPLORERS: Record<ErgoNetwork, string> = {
   mainnet: "https://api.ergoplatform.com/api/v1",
@@ -21,33 +21,33 @@ const EXPLORERS: Record<ErgoNetwork, string> = {
 }
 
 export async function POST(req: Request) {
-  let body: ToolRequest
-  try {
-    body = (await req.json()) as ToolRequest
-  } catch {
-    return jsonError(400, "Invalid JSON body.")
+  const limit = checkRateLimit(clientKey(req))
+  if (!limit.allowed) {
+    return jsonError(429, "Too many requests.", { "Retry-After": String(retryAfterSeconds(limit)) })
   }
 
-  const action = body.action
-  if (!action) return jsonError(400, "action required")
-
   try {
-    switch (action) {
+    const body = await readJsonObject(req, MAX_BODY_BYTES)
+    const input = typeof body.input === "string" ? body.input : ""
+    switch (body.action) {
+      case undefined:
+        return jsonError(400, "action required")
       case "hash":
-        return jsonOk(hashInput(body.input ?? "", body.encoding ?? "utf8"))
+        return jsonOk(hashInput(input, body.encoding === "hex" ? "hex" : "utf8"))
       case "address":
-        return jsonOk(inspectAddress(body.input ?? ""))
+        return jsonOk(inspectAddress(input))
       case "box":
-        return jsonOk(await explorerLookup("box", body.network ?? "testnet", body.input ?? ""))
       case "tx":
-        return jsonOk(await explorerLookup("tx", body.network ?? "testnet", body.input ?? ""))
+        return jsonOk(await explorerLookup(body.action, readNetwork(body.network), input))
       case "receipt":
-        return jsonOk(await receiptLookup(req, body.input ?? ""))
+        return jsonOk(await receiptLookup(input))
       default:
         return jsonError(400, "Unsupported action.")
     }
   } catch (error) {
-    return jsonError(400, error instanceof Error ? error.message : "tool failed")
+    if (error instanceof RequestBodyError) return jsonError(error.status, error.message)
+    if (error instanceof ToolInputError) return jsonError(400, error.message)
+    return jsonError(502, "tool failed")
   }
 }
 
@@ -82,14 +82,23 @@ export async function GET() {
   })
 }
 
+/** The caller can fix this. Its message is part of the public contract and has translations. */
+class ToolInputError extends Error {}
+
+function readNetwork(value: unknown): ErgoNetwork {
+  if (value === undefined) return "testnet"
+  if (value === "mainnet" || value === "testnet") return value
+  throw new ToolInputError("network must be mainnet or testnet")
+}
+
 function hashInput(input: string, encoding: "utf8" | "hex") {
-  if (input.length > 64_000) throw new Error("input too large; max 64 KB")
+  if (input.length > 64_000) throw new ToolInputError("input too large; max 64 KB")
 
   let bytes: Uint8Array
   if (encoding === "hex") {
     const normalized = input.trim().replace(/^0x/i, "")
     if (!/^[0-9a-f]*$/i.test(normalized) || normalized.length % 2 !== 0) {
-      throw new Error("hex input must have even length and only hex characters")
+      throw new ToolInputError("hex input must have even length and only hex characters")
     }
     bytes = hex.decode(normalized)
   } else {
@@ -106,7 +115,7 @@ function hashInput(input: string, encoding: "utf8" | "hex") {
 
 function inspectAddress(address: string) {
   const candidate = address.trim()
-  if (!candidate) throw new Error("address required")
+  if (!candidate) throw new ToolInputError("address required")
 
   const valid = ErgoAddress.validate(candidate)
   if (!valid) {
@@ -133,7 +142,7 @@ function inspectAddress(address: string) {
 async function explorerLookup(kind: "box" | "tx", network: ErgoNetwork, id: string) {
   const normalized = id.trim()
   if (!/^[0-9a-f]{64}$/i.test(normalized)) {
-    throw new Error(`${kind === "box" ? "box id" : "tx id"} must be 64-char hex`)
+    throw new ToolInputError(`${kind === "box" ? "box id" : "tx id"} must be 64-char hex`)
   }
 
   const path = kind === "box" ? `boxes/${normalized}` : `transactions/${normalized}`
@@ -156,21 +165,17 @@ async function explorerLookup(kind: "box" | "tx", network: ErgoNetwork, id: stri
     status: res.status,
     id: normalized,
     network,
-    explorer_url: `https://${network === "testnet" ? "testnet." : ""}ergoplatform.com/${kind === "box" ? "boxes" : "transactions"}/${normalized}`,
+    explorer_url: kind === "box" ? explorerBoxUrl(normalized, network) : explorerUrl(normalized, network),
     data,
   }
 }
 
-async function receiptLookup(req: Request, id: string) {
+async function receiptLookup(id: string) {
   const normalized = id.trim()
   if (!/^[a-zA-Z0-9_:-]{8,128}$/.test(normalized)) {
-    throw new Error("receipt id has an invalid shape")
+    throw new ToolInputError("receipt id has an invalid shape")
   }
-  const origin = new URL(req.url).origin
-  const res = await fetch(`${origin}/api/sage/receipt/${encodeURIComponent(normalized)}`, {
-    cache: "no-store",
-    signal: AbortSignal.timeout(5_000),
-  })
+  const res = await lookupPublicReceipt(normalized)
   const data = await res.json()
   return {
     type: "ergo.dev_tool.sage_receipt.v1",
@@ -211,10 +216,10 @@ function jsonOk(body: unknown) {
   })
 }
 
-function jsonError(status: number, error: string) {
+function jsonError(status: number, error: string, headers?: Record<string, string>) {
   return NextResponse.json({ ok: false, error }, {
     status,
-    headers: { "Cache-Control": "no-store" },
+    headers: { "Cache-Control": "no-store", ...headers },
   })
 }
 

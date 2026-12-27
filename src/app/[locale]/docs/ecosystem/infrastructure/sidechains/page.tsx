@@ -1,20 +1,30 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { 
-  GitBranch, Info, Zap, Shield, Layers, CheckCircle, Star, 
-  Settings, ChevronDown, ChevronUp, ChevronRight, Brain, Database, Code
+import {
+  GitBranch,
+  Info,
+  Zap,
+  Shield,
+  Layers,
+  CheckCircle,
+  Star,
+  ChevronDown,
+  ChevronRight,
+  Brain,
+  Database,
+  Code,
 } from "lucide-react";
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/infrastructure/sidechains")
 
 export default function SidechainsPage() {
   return (
     <>
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-4 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+        <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
           <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
             <Info className="w-4 h-4" /> Overview
           </TabsTrigger>
@@ -183,15 +193,15 @@ export default function SidechainsPage() {
             <p className="text-gray-300 mb-4">Sigma Chains provide enhanced programmability, cross-chain compatibility, and economic sustainability for Ergo sidechains.</p>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">Programmability</h4>
+                <h3 className="font-bold text-orange-400 mb-2">Programmability</h3>
                 <p className="text-gray-300 text-sm mb-2">Support for complex smart contracts, enabling DeFi, digital identities, and more.</p>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Cross-Chain Compatibility</h4>
+                <h3 className="font-bold text-cyan-400 mb-2">Cross-Chain Compatibility</h3>
                 <p className="text-gray-300 text-sm mb-2">Seamless interactions between Ergo and other blockchains, enhancing liquidity and interoperability.</p>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">Economic Sustainability</h4>
+                <h3 className="font-bold text-green-400 mb-2">Economic Sustainability</h3>
                 <p className="text-gray-300 text-sm mb-2">Incorporates storage rent and demurrage for long-term viability.</p>
               </div>
             </div>
@@ -205,11 +215,11 @@ export default function SidechainsPage() {
             <p className="text-gray-300 mb-4">NiPoPoWs enable sidechains to efficiently and securely verify the state of the main chain, supporting lightweight clients and reducing computational burden.</p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">Efficient Block Verification</h4>
+                <h3 className="font-bold text-orange-400 mb-2">Efficient Block Verification</h3>
                 <p className="text-gray-300 text-sm">Allows sidechains to verify main chain block headers efficiently, negating the need for full blockchain downloads.</p>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Scalability & Security</h4>
+                <h3 className="font-bold text-cyan-400 mb-2">Scalability & Security</h3>
                 <p className="text-gray-300 text-sm">Supports scalability solutions and provides a security mechanism for off-chain transactions.</p>
               </div>
             </div>
@@ -276,7 +286,7 @@ export default function SidechainsPage() {
               <Zap className="w-6 h-6 text-orange-400" /> TLDR
             </h2>
             <p className="text-gray-300">
-              With the introduction of sub-blocks, Ergo now distinguishes between sub-blocks (input blocks) and full blocks (ordering blocks). This change reduces typical onchain confirmation times from about 2 minutes to roughly 2 seconds, achieving a 17× improvement in detecting transaction failures and transforming the current competitive mempool into a more cooperative environment.
+              Sub-blocks are being tested on a development network and are not on the main network yet. The plan is to split blocks into sub-blocks (input blocks) and full blocks (ordering blocks). A first confirmation would then take about 2 seconds instead of about 2 minutes, and a failed transaction would show up much sooner.
             </p>
           </div>
 
@@ -287,7 +297,7 @@ export default function SidechainsPage() {
                 <CheckCircle className="w-5 h-5 text-green-400" /> Rapid Confirmations
               </h3>
               <p className="text-gray-300 mb-4">
-                Sub-blocks enable most transactions to confirm in ~2 seconds, with ordering blocks providing final settlement and security.
+                With sub-blocks most transactions should get a first confirmation in about 2 seconds. Ordering blocks keep the final settlement and the security.
               </p>
               <ul className="space-y-2 text-gray-400 text-sm">
                 <li className="flex items-center gap-2">
@@ -335,11 +345,11 @@ export default function SidechainsPage() {
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">Sub-blocks (Input Blocks)</h4>
+                <h3 className="font-bold text-orange-400 mb-2">Sub-blocks (Input Blocks)</h3>
                 <p className="text-gray-300 text-sm">These are block candidates generated with a lower difficulty threshold than full blocks. They are produced approximately once per second and carry most transaction data, allowing transactions to propagate and confirm much faster.</p>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Ordering Blocks</h4>
+                <h3 className="font-bold text-cyan-400 mb-2">Ordering Blocks</h3>
                 <p className="text-gray-300 text-sm">These are the traditional full blocks of Ergo's proof-of-work system, now renamed as ordering blocks. They are generated roughly every 2 minutes and maintain the overall consensus and security of the blockchain.</p>
               </div>
             </div>
@@ -352,15 +362,15 @@ export default function SidechainsPage() {
             </h2>
             <div className="space-y-6">
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">Rapid Onchain Confirmations</h4>
-                <p className="text-gray-300 text-sm">Everyday transactions—such as receiving tokens from DEX swaps or wallet-to-wallet transfers—can now be confirmed in approximately 2 seconds due to the introduction of sub-blocks. These input blocks are produced roughly every second and carry transaction data, allowing dApps and wallets to detect transaction inclusion almost instantly.</p>
+                <h3 className="font-bold text-orange-400 mb-2">Rapid Onchain Confirmations</h3>
+                <p className="text-gray-300 text-sm">Everyday transactions—such as receiving tokens from DEX swaps or wallet-to-wallet transfers—should get a first confirmation in about 2 seconds with sub-blocks. These input blocks are meant to come about every second and to carry transaction data, so that dApps and wallets see almost at once that a transaction is included.</p>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Faster Failure Detection</h4>
-                <p className="text-gray-300 text-sm">Instead of waiting up to 6 minutes to detect a transaction failure, the new system detects failures in about 2 seconds—a 17× improvement in responsiveness.</p>
+                <h3 className="font-bold text-cyan-400 mb-2">Faster Failure Detection</h3>
+                <p className="text-gray-300 text-sm">Today it can take up to 6 minutes to see that a transaction has failed. With sub-blocks it should take about 2 seconds.</p>
               </div>
               <div className="bg-neutral-800/50 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">A More Cooperative Mempool</h4>
+                <h3 className="font-bold text-green-400 mb-2">A More Cooperative Mempool</h3>
                 <p className="text-gray-300 text-sm">The design shift transforms the mempool from a competitive (PvP) environment into a cooperative, multiplayer-like system, enhancing overall network responsiveness.</p>
               </div>
             </div>
@@ -381,41 +391,41 @@ export default function SidechainsPage() {
                 </summary>
                 <div className="px-6 pb-6 pt-2 text-gray-300 space-y-6">
                   <section>
-                    <h4 className="text-base font-bold mb-2 text-cyan-300">Input Blocks and Ordering Blocks – Technical Details</h4>
+                    <h3 className="text-base font-bold mb-2 text-cyan-300">Input Blocks and Ordering Blocks – Technical Details</h3>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Background on the Legacy System</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Background on the Legacy System</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li><b>Previous Process:</b> Transactions from wallets enter a common mempool. Miners select and include them in blocks produced approximately every 2 minutes. These blocks contain full proof-of-work (PoW), enforce consensus, and settle transactions.</li>
                       <li><b>Replace-By-Fee (RBF):</b> RBF allows a user to rebroadcast a transaction with a higher fee to increase inclusion chances or refund the sender if it fails. Under high network congestion, RBF can cause delays or confusion, particularly for dApps like SigmaUSD which rely on timely confirmations.</li>
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Limitations</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Limitations</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li><b>Unpredictable Confirmation Times:</b> Due to natural PoW variance, a transaction might take anywhere from 2 to 10 minutes to confirm, even under normal conditions.</li>
                       <li><b>Poor UX in Wallets and dApps:</b> Users face friction from waiting, multiple signing attempts, and retries, which degrades trust and usability.</li>
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Introducing Input Blocks and Ordering Blocks</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Introducing Input Blocks and Ordering Blocks</h4>
                     <p className="mb-2">Following ideas in PRISM, Bitcoin-NG, Tailstorm, and Parallel Proof-of-Work, Ergo introduces a dual-block architecture via a soft fork that maintains backward compatibility.</p>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Redefining the Block Structure</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Redefining the Block Structure</h4>
                     <div className="mb-2">
                       <p className="mb-1">In traditional Ergo:</p>
-                      <pre className="bg-neutral-800 rounded p-3 text-sm overflow-x-auto">H(b) &lt; T
+                      <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm overflow-x-auto">H(b) &lt; T
   H(b) is the hash of the block header under Autolykos
   T is the target value for PoW
   Difficulty D = 2^256 / T, adjusted to maintain ~2-minute block intervals</pre>
                       <p className="mb-1">This rule continues to define ordering blocks, but Ergo now introduces input blocks with a lower difficulty threshold:</p>
-                      <pre className="bg-neutral-800 rounded p-3 text-sm overflow-x-auto">H(ib) &lt; t   where   t = T / 64</pre>
+                      <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm overflow-x-auto">H(ib) &lt; t   where   t = T / 64</pre>
                       <p>This allows miners to produce approximately one input block every second, on average, for each ordering block cycle.</p>
                     </div>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">The Role of Superblocks</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">The Role of Superblocks</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li>A level-n superblock must satisfy: <span className="font-mono">H(S) &lt; T / 2^n</span></li>
                       <li>Every superblock is a valid ordering block</li>
@@ -424,30 +434,30 @@ export default function SidechainsPage() {
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Input Blocks and Their Mechanics</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Input Blocks and Their Mechanics</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li><b>Ordering Blocks:</b> Full PoW blocks that anchor consensus, produced every ~2 minutes. They finalize the inclusion of input blocks and distribute rewards.</li>
                       <li><b>Input Blocks (Sub-blocks):</b> Low-difficulty blocks generated approximately every second, used for fast transaction propagation. They are not consensus anchors but allow for near-instant detection of transaction inclusion.</li>
                     </ul>
-                    <pre className="bg-neutral-800 rounded p-3 text-sm overflow-x-auto">ordering block → input block → input block → input block → ordering block → input block → ...
+                    <pre tabIndex={0} className="bg-neutral-800 rounded p-3 text-sm overflow-x-auto">ordering block → input block → input block → input block → ordering block → input block → ...
 Each ordering block is valid as an input block, but not vice versa</pre>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Transaction Classes</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Transaction Classes</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li><b>First-Class Transactions:</b> Deterministic and miner-independent, these transactions yield consistent validation across all miners and can safely be included in input blocks only.</li>
                       <li><b>Second-Class Transactions:</b> May rely on miner-specific data (timestamps, pubkeys, etc.) and are included in both input and ordering blocks to ensure consistency.</li>
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Merkle Trees and Digest Extensions</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Merkle Trees and Digest Extensions</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li>Miners maintain Merkle roots for all first-class transactions since the last ordering block and for transactions in each individual input block</li>
                       <li>These roots are embedded in block header extensions to enable efficient proof construction and light client validation</li>
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Block Propagation Protocol</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Block Propagation Protocol</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li><b>Header Announcements:</b> Each input block header is announced immediately, along with its parent input block ID.</li>
                       <li><b>Verification:</b> Peers request introspection messages (similar to Compact Blocks in Bitcoin) to verify Merkle digests without downloading full block data.</li>
@@ -455,14 +465,14 @@ Each ordering block is valid as an input block, but not vice versa</pre>
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Incentives and Rewards</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Incentives and Rewards</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li><b>Input Blocks:</b> Miners collect transaction fees from first-class transactions included in input blocks.</li>
                       <li><b>Ordering Blocks:</b> Miners earn full block rewards, second-class transaction fees, and storage rent/emission rewards.</li>
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Upgrade Process</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Upgrade Process</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li><b>Soft Fork Activation:</b> Backward-compatible upgrade. Legacy nodes continue to process ordering blocks. Input blocks are only utilized after 90% of hashpower adopts the upgrade.</li>
                       <li><b>Steps:</b>
@@ -477,14 +487,14 @@ Each ordering block is valid as an input block, but not vice versa</pre>
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">Security Considerations</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">Security Considerations</h4>
                     <ul className="list-disc pl-6 mb-2">
                       <li><b>Input Block Validation:</b> All ordering blocks must validate preceding input blocks. Invalid transactions are not finalized.</li>
                       <li><b>Dual Confirmation Model:</b> Input blocks offer fast, provisional feedback. Final settlement still relies on inclusion in an ordering block.</li>
                     </ul>
                   </section>
                   <section>
-                    <h5 className="font-semibold mb-1 text-orange-300">TLDR</h5>
+                    <h4 className="font-semibold mb-1 text-orange-300">TLDR</h4>
                     <p>Input blocks provide rapid, low-cost transaction propagation (~1s), greatly improving user feedback without altering the security guarantees of Ergo’s existing PoW system. Ordering blocks retain finality and economic incentives, while superblocks support long-range verification. This architecture balances performance, security, and decentralization.</p>
                   </section>
                 </div>

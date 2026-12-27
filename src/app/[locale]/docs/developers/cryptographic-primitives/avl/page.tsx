@@ -1,9 +1,10 @@
-
-/* eslint-disable @next/next/no-html-link-for-pages */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft, Shield, Database, Link as LinkIcon, BookOpen, Clock, BarChart3 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/avl")
 
 export default function AVLTreesPage() {
   return (
@@ -26,7 +27,7 @@ export default function AVLTreesPage() {
       <div className="space-y-8">
         <section className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700">
           <p className="text-gray-300 mb-6">
-            AVL trees, a type of highly efficient authenticated <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">data structure</a>, are natively supported in Ergo. They offer numerous advantages, such as the ability to authenticate data properties without the need to access the entire dataset. This document provides a comprehensive overview of AVL trees, their integration with Ergo, and their performance metrics.
+            AVL trees, a type of highly efficient authenticated <Link href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">data structure</Link>, are natively supported in Ergo. They offer numerous advantages, such as the ability to authenticate data properties without the need to access the entire dataset. This document provides a comprehensive overview of AVL trees, their integration with Ergo, and their performance metrics.
           </p>
         </section>
 
@@ -46,7 +47,7 @@ export default function AVLTreesPage() {
             Integrating AVL Trees with Ergo Using GetBlok Plasma
           </h2>
           <p className="text-gray-300 mb-6">
-            Developers can effortlessly integrate AVL trees into their Ergo applications with the help of the <a href="/docs/developers/cryptographic-primitives/avl" className="text-blue-400 hover:text-blue-300 underline">GetBlok Plasma</a> library, which is built on the <a href="/docs/developers/tooling/frameworks/appkit" className="text-blue-400 hover:text-blue-300 underline">Ergo Appkit</a>. This library streamlines the integration process by offering an abstraction layer that aids in incorporating AVL trees (also referred to as Plasma) into <a href="/docs/developers/infrastructure/offchain" className="text-blue-400 hover:text-blue-300 underline">off-chain code</a>. It provides developers with a convenient method to utilize AVL trees as a <a href="/docs/introduction/roadmap/scaling-roadmap" className="text-blue-400 hover:text-blue-300 underline">Layer-2 scaling solution</a> in <a href="/docs/developers/ergoscript-languages" className="text-blue-400 hover:text-blue-300 underline">smart contracts</a>, off-chain code, and distributed systems that manage the Plasma infrastructure.
+            Developers can effortlessly integrate AVL trees into their Ergo applications with the help of the <a href="https://github.com/GetBlok-io/GetBlok-Plasma" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">GetBlok Plasma</a> library, which is built on the <Link href="/docs/developers/tooling/frameworks/appkit" className="text-blue-400 hover:text-blue-300 underline">Ergo Appkit</Link>. This library streamlines the integration process by offering an abstraction layer that aids in incorporating AVL trees (also referred to as Plasma) into <Link href="/docs/developers/infrastructure/offchain" className="text-blue-400 hover:text-blue-300 underline">off-chain code</Link>. It provides developers with a convenient method to utilize AVL trees as a <Link href="/docs/introduction/roadmap/scaling-roadmap" className="text-blue-400 hover:text-blue-300 underline">Layer-2 scaling solution</Link> in <Link href="/docs/developers/ergoscript-languages" className="text-blue-400 hover:text-blue-300 underline">smart contracts</Link>, off-chain code, and distributed systems that manage the Plasma infrastructure.
           </p>
         </section>
 
@@ -56,7 +57,7 @@ export default function AVLTreesPage() {
             Efficiency and Proof Size of AVL Trees
           </h2>
           <p className="text-gray-300 mb-6">
-            The compact proof sizes of AVL trees significantly contribute to their efficiency. AVL trees in Ergo provide succinct and effective authentication proofs, ensuring streamlined storage and verification processes within the <a href="/docs" className="text-blue-400 hover:text-blue-300 underline">Ergo blockchain</a>.
+            The compact proof sizes of AVL trees significantly contribute to their efficiency. AVL trees in Ergo provide succinct and effective authentication proofs, ensuring streamlined storage and verification processes within the <Link href="/docs" className="text-blue-400 hover:text-blue-300 underline">Ergo blockchain</Link>.
           </p>
 
           <div className="space-y-6">

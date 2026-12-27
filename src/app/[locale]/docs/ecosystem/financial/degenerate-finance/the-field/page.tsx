@@ -1,63 +1,26 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ExternalLink,
-  Info,
   Zap,
   CheckCircle,
   TrendingUp,
   Shield,
-  Users,
-  Gavel,
   AlertTriangle,
   Target,
-  Layers,
-  Calculator,
-  ArrowUpDown,
   ChevronRight,
   Brain,
   GitBranch,
-  Globe,
-  Banknote,
-  Cpu,
-  Settings,
-  Gift,
-  FileText,
   Code,
-  Play,
   BookOpen,
-  Coins,
-  Lock,
-  Award,
-  Clock,
-  Flame,
-  History,
-  DollarSign,
-  BarChart3,
-  PieChart,
-  TrendingDown,
-  Activity,
-  Hammer,
-  Timer,
-  ShoppingCart,
-  Users2,
-  RefreshCw,
-  Shuffle,
-  RotateCcw,
-  FlipHorizontal,
-  Ticket,
-  Star,
-  Crown,
-  Trophy,
   TreePine,
   Sprout,
-  Leaf,
-  Wheat
+  Wheat,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/degenerate-finance/the-field")
 
 export default function TheFieldPage() {
   return (
@@ -253,11 +216,11 @@ export default function TheFieldPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Traditional Gaming</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Traditional Gaming</h3>
             <p className="text-gray-300 text-sm">Virtual experiences with no real economic consequences</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">The Field Approach</h4>
+            <h3 className="font-bold text-orange-400 mb-2">The Field Approach</h3>
             <p className="text-gray-300 text-sm">Gaming with real economic consequences and market dynamics</p>
           </div>
         </div>
@@ -276,11 +239,11 @@ export default function TheFieldPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Farm Management</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Farm Management</h3>
             <p className="text-gray-300 text-sm">Plant crops, manage resources, and monitor growth cycles</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Market Trading</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Market Trading</h3>
             <p className="text-gray-300 text-sm">Buy/sell crops, track prices, and optimize harvest timing</p>
           </div>
         </div>
@@ -391,18 +354,6 @@ export default function TheFieldPage() {
               <li className="flex items-center gap-2">
                 <ExternalLink className="w-4 h-4 text-orange-400" />
                 <a href="https://thefield.ergo.io/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">The Field Platform</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/the-field" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Discord Community</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/the-field" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">GitHub Repository</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/the-field" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Documentation</a>
               </li>
             </ul>
           </div>

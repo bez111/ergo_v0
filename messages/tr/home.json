@@ -1,717 +1,246 @@
 {
-  "hero": {
-    "network": {
-      "live": "Canlı",
-      "height": "Blok yüksekliği",
-      "txIndex": "Son işlem dizini",
-      "hash": "Hash oranı",
-      "supply": "Dolaşımdaki arz",
-      "max": "üst sınır {supply}",
-      "age": "Ağın yaşı",
-      "days": "{days} gün",
-      "since": "başlangıçtan beri"
-    },
-    "portal": {
-      "headline": "Otonom işin ödendiği, doğrulandığı ve sonuçlandırıldığı yer.",
-      "intro": "Ergo, iş kanıtı kullanan bir blokzincirdir. Bir cüzdan seçin, ErgoScript ile geliştirin veya test ağındaki bir ödeme makbuzunu doğrulayın.",
-      "start": "Başlangıç",
-      "develop": "Geliştirici kılavuzları",
-      "receipt": "Test ağı makbuzunu incele",
-      "status": "Canlı kanıt",
-      "full": "Makbuz arşivi",
-      "settled": "Ödendi",
-      "audit": "Denetim bekleniyor",
-      "summary": "Kanıt durumu"
-    },
-    "gates": {
-      "label": "Başarılı kontroller",
-      "unavailable": "Durum bilgisi alınamıyor"
-    },
-    "title": "Ergo",
-    "subtitle": "Otonom ajanlar ve makineler arası ticaret için programlanabilir, sansüre dirençli blok zinciri.",
-    "description": "Programlanabilir para için küresel olarak tarafsız uzlaşma katmanı.",
-    "message1": "Peer-to-Peer Ajan Ekonomisi",
-    "message2": "Ajanların Özgürce İşlem Yaptığı Yer",
-    "message3": "Ajan-Yerel Uzlaşma Katmanı",
-    "message4": "Otonom Ajanlar için Altyapı",
-    "exploreErgo": "Ergo'yu Keşfet",
-    "chooseYourPath": "Yolunuzu Seçin",
-    "startHere": "Buradan Başlayın",
-    "aria": {
-      "keyFeatures": "Ergo blok zincirinin temel özellikleri"
-    },
-    "features": {
-      "securePow": "Güvenli PoW",
-      "smartContracts": "Akıllı Sözleşmeler",
-      "privacy": "Gizlilik",
-      "eutxoModel": "eUTXO Modeli"
-    }
-  },
-  "buildForScale": {
-    "titlePrefix": "Küresel",
-    "titleHighlight": "küresel",
-    "titleSuffix": "sansüre dirençli uzlaşma için tasarlandı",
-    "subtitle": "Sağlam Para ilkeleri, Açık Para erişimi.",
-    "bullets": {
-      "0": "eUTXO = paralel, çatışmasız akışlar",
-      "1": "Öngörülebilir ücretler ve net harcama koşulları",
-      "2": "MEV dirençli tasarım (yerel sıralama)"
-    },
-    "resultLabel": "Sonuç:",
-    "resultText": "Gerçekten işe yarayan finansal altyapı.",
-    "stats": {
-      "blockTime": {
-        "value": "~2 dk",
-        "label": "Blok süresi",
-        "hint": "Hızlı, öngörülebilir kesinlik"
-      },
-      "mev": {
-        "value": "MEV dirençli",
-        "label": "Öncü işlem",
-        "hint": "Yerel sıralama, küresel öncelik açık artırması yok"
-      },
-      "fee": {
-        "value": "≈ $0.01",
-        "label": "Tipik ücret",
-        "hint": "Kuruşlar, dolar değil"
-      },
-      "ergoscript": {
-        "value": "ErgoScript",
-        "label": "Akıllı sözleşmeler",
-        "hint": "Kısa, denetlenebilir mantık"
-      }
-    }
-  },
-  "madeForMassAdoption": {
-    "titlePrefix": "Yolunuzu",
-    "titleMiddle": "seçin. Geleceğinizi",
-    "titleSuffix": "inşa edin",
-    "subtitle": "Merkeziyetsiz ekonomideki rolünüzü bulun",
-    "startHereCta": "Buradan başlayın",
-    "paths": {
-      "freedomSeekers": {
-        "title": "Özgürlük arayanlar",
-        "description": "Paranızı kontrol edin. Gerektiğinde gizli işlemler. Banka yok, izin yok, sadece özgürlük.",
-        "cta": "Başlayın"
-      },
-      "cypherpunks": {
-        "title": "Cypherpunk'lar",
-        "description": "ErgoScript ile durdurulamaz akıllı sözleşmeler oluşturun. Gerçekten çalışan gizlilik koruyan dApp'ler yaratın.",
-        "cta": "İnşa etmeye başlayın"
-      },
-      "miners": {
-        "title": "Madenciler",
-        "description": "Merkeziyetsiz kalan GPU dostu madencilik. Ağı güvence altına alın, ödül kazanın, ASIC'lere karşı koyun.",
-        "cta": "Madenciliğe başlayın"
-      },
-      "agentBuilders": {
-        "title": "Ajan Geliştiriciler",
-        "description": "Zincir üzerinde ödeme yapan, ticaret yapan ve uzlaşan otonom ajanlar oluşturun. KYC yok, gas ön yüklemesi yok, belirlenebilir maliyetler.",
-        "cta": "Teknik altyapıyı keşfedin"
-      },
-      "community": {
-        "title": "Topluluk",
-        "description": "VC yok, ön madencilik yok, kurumsal kontrol yok. 2019'dan beri topluluk tarafından, topluluk için inşa edildi.",
-        "cta": "Bize katılın"
-      }
-    }
-  },
-  "poweredByErgoHome": {
-    "titlePrefix": "Desteklenen:",
-    "titleHighlight1": "inşaatçılar",
-    "titleMiddle": "Tasarlandı:",
-    "titleHighlight2": "özgürlük ve gizlilik",
-    "subtitle": "Açık kaynak, merkeziyetsiz, izinsiz",
-    "visitProject": "Projeyi Ziyaret Et",
-    "viewAllCta": "Tüm projeleri keşfet"
-  },
-  "joinCommunityHome": {
-    "titlePrefix": "Cypherpunk'ların",
-    "titleHighlight": "geliştiriciler ve ajanlar",
-    "titleSuffix": "buluşuyor",
-    "subtitle": "Geliştiriciler, yapay zeka araştırmacıları ve otonom ajanlar merkeziyetsiz ekonomiyi birlikte inşa ediyor.",
-    "cta": "Topluluğa katılın",
-    "channels": {
-      "discord": {
-        "desc": "Topluluğumuza katılın",
-        "members": "Her gün aktif"
-      },
-      "github": {
-        "desc": "Koda katkı sağlayın",
-        "members": "Açık kaynak"
-      },
-      "telegram": {
-        "desc": "Toplulukla sohbet edin",
-        "members": "Küresel erişim"
-      },
-      "twitter": {
-        "desc": "Son güncellemeleri takip edin",
-        "members": "Günlük güncellemeler"
-      }
-    }
-  },
   "faqSimpleHome": {
-    "titleHighlight": "Yaygın",
-    "titleSuffix": "sorular",
-    "subtitle": "Başlamak için bilmeniz gereken her şey",
-    "learnMore": "Daha fazla bilgi edinin",
-    "items": {
-      "0": {
-        "q": "Ergo bir cümleyle nedir?",
-        "a": "Ergo, eUTXO modelini kullanan programlanabilir, sansüre dirençli para için güvenli, açık kaynaklı bir PoW blok zinciridir."
-      },
-      "1": {
-        "q": "Nasıl başlayabilirim (cüzdan + ilk işlem)?",
-        "a": "Desteklenen bir cüzdan kurun, tohum ifadenizi çevrimdışı yedekleyin, ERG edinin (DEX/borsa/musluk), ardından ilk test işleminizi gönderin."
-      },
-      "2": {
-        "q": "Ağ ücretleri ne kadar ve kim alır?",
-        "a": "Tipik ücretler ≈ $0.01 olup blokları işleyen madencilere gider; onaylamadan önce tam ücret gösterilir. Ücretler ağ yüküne göre değişir."
-      },
-      "3": {
-        "q": "Ergo neden yapay zeka ajanları ve makineler arası ödemeler için idealdir?",
-        "a": "Ergo'nun eUTXO modeli belirlenebilir maliyetler sağlar; ajanlar ücretleri önceden tam olarak bilir. Babel Fees, ajanların ERG ön yüklemesi yapmadan herhangi bir token ile ödeme yapmasına olanak tanır. ErgoScript, kabul koşullarını doğrudan ödemelere gömer — ödemenin kendisi sözleşmedir. KYC yok, gas ön yüklemesi yok, kalıcı kimlik gereksinimi yok."
-      },
-      "4": {
-        "q": "Ergo nasıl güvence altına alınır?",
-        "a": "Ergo, Autolykos Proof-of-Work algoritması, açık kod ve topluluk denetimleriyle güvence altına alınır. Kullanıcılar tohum ifadelerini çevrimdışı tutmalı, indirmeleri/URL'leri doğrulamalı ve donanım cüzdanlarını tercih etmelidir."
-      },
-      "5": {
-        "q": "Ergo kullanmadan önce hangi riskleri bilmeliyim?",
-        "a": "Öz-gözetim geri döndürülemez işlemler anlamına gelir; piyasalar değişkendir; üçüncü taraf dApp'ler akıllı sözleşme ve operasyonel risk taşır; kimlik avına dikkat edin."
-      }
-    }
-  },
-  "valueProposition": {
-    "title": "Ajanlar Neden",
-    "titleHighlight": "Ergo'yu Seçiyor?",
-    "subtitle": "Protokol katmanında dört temel ajan ödeme ilkesinin tamamına sahip tek blok zinciri. Geçici çözüm yok. Uygulama katmanı hileleri yok.",
+    "title": "Sorular",
     "items": [
       {
-        "icon": "Zap",
-        "title": "Tasarımdan Deterministik",
-        "description": "eUTXO modeli, ajanların göndermeden önce kesin maliyeti bilmesini sağlar. Gas tahmini hataları yok, MEV yok, reentrancy yok. İşlem tam olarak oluşturulduğu gibi yürütülür — ya da yürütülmez.",
-        "benefit": "Ajanlar asla fazla ödemez veya beklenmedik şekilde başarısız olmaz",
-        "stat": "Sıfır başarısız gas işlemi"
+        "q": "Denetçiler kim?",
+        "a": "Sizin de ajanın da güvendiği herkes: siz, bir uzman, test çalıştıran bir program, başka bir ajan. Para yatırılmadan önce anlaşırsınız. Sonrasında kimse onları değiştiremez."
       },
       {
-        "icon": "Shield",
-        "title": "Ödeme Sözleşmenin Kendisidir",
-        "description": "ErgoScript, kabul koşullarını doğrudan ödemelere gömer. Emanet hizmeti yok, oracle yok, güvenilir sunucu yok. Ödemenin kendisi, itfa için neyin doğru olması gerektiğini kodlar.",
-        "benefit": "Zincir üzerinde güvensiz görev doğrulama",
-        "stat": "Yerleşik kabul koşulları"
+        "q": "Denetçiler yanıt vermezse ne olur?",
+        "a": "Son tarihten sonra parayı geri alırsınız. Bu durumda ajana ödeme yapılmaz, bu yüzden başlamadan önce denetçilerin kim olduğuna bakmalıdır."
       },
       {
-        "icon": "Coins",
-        "title": "Sıfır Gas ile Başlatma",
-        "description": "Babel Fees, ajanların işlem ücretlerini yalnızca ERG ile değil, herhangi bir token ile ödemesini sağlar. Yeni bir ajan başlatın, bir Note verin, anında işlem yapsın. Önceden fonlanmış cüzdan gerekmez.",
-        "benefit": "Geçici ajanlar kutudan çıktığı gibi çalışır",
-        "stat": "Herhangi bir token ile ücret ödeyin"
+        "q": "Dolarla ödeyebilir miyim?",
+        "a": "Sözleşme ERG’yi ve Ergo blokzincirindeki her tokenı kabul eder, USE gibi sabit paralar dahil. Kart ve banka havalesi kabul etmez."
       },
       {
-        "icon": "Eye",
-        "title": "Kapatma Anahtarı Yok",
-        "description": "Proof-of-Work konsensüsü; vakıf multisig'i yok, doğrulayıcı karteli yok, acil durdurma yok. Hiçbir komite ajan fonlarını donduramaz veya ağı durduramaz. Tasarımdan durdurulamaz.",
-        "benefit": "Ajanlar izinsiz çalışır",
-        "stat": "Yönetişim kapatma anahtarı yok"
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "Topluluk Ne Diyor",
-    "subtitle": "Ergo üzerinde inşa eden geliştiriciler, madenciler ve kullanıcılardan dinleyin",
-    "items": [
-      {
-        "quote": "Ergo, merkeziyetsiz finansın geleceğini temsil ediyor — Bitcoin'in güvenliğini Ethereum'un programlanabilirliğiyle, ayrıca depolama kirası ve yerleşik gizlilik gibi benzersiz yeniliklerle birleştiriyor.",
-        "author": "Alex Chepurnoy",
-        "role": "Çekirdek Geliştirici ve Kurucu Ortak",
-        "avatar": "AC",
-        "social": {
-          "icon": "Github",
-          "handle": "@kushti"
-        }
+        "q": "Gerçek parayla kullanabilir miyim?",
+        "a": "Henüz değil. Sözleşmenin testleri var, ama bağımsız biri tarafından denetlenmedi. Test ağını kullanın; orada paralar ücretsizdir."
       },
       {
-        "quote": "eUTXO modeli, diğer blok zincirlerinde gördüğümüz ölçeklenebilirlik ve güvenlik sorunlarının çoğunu çözen bir atılımdır. Ergo'nun akıllı sözleşmelere yaklaşımı zarif ve güçlüdür.",
-        "author": "Kushti Araştırması",
-        "role": "Blok Zinciri Araştırmacısı",
-        "avatar": "KR",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@kushti_ru"
-        }
+        "q": "Denemek için cüzdan gerekir mi?",
+        "a": "Hayır. Bu sayfadaki deneme tarayıcıda çalışır, bilgisayarınız için olan örnek de test ağı anahtarlarını kendisi oluşturur."
       },
       {
-        "quote": "Bir madenci olarak Ergo'nun adil, ASIC dirençli madenciliğe bağlılığını seviyorum. Autolykos algoritması, diğer PoW zincirlerinin enerji israfı olmadan gerçek merkeziyetsizleşmeyi sağlıyor.",
-        "author": "Madencilik Havuzu Operatörü",
-        "role": "Topluluk Doğrulayıcısı",
-        "avatar": "MP",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@ergo_mining"
-        }
+        "q": "Bu, Amazon’un Ergo’su mu?",
+        "a": "Hayır. Ergo, 2019’dan beri çalışan bir blokzincirdir. Aralık 2026’da Amazon aynı adı taşıyan bir yapay zekâ modeli yayımladı. İkisinin birbiriyle ilgisi yok."
       },
       {
-        "quote": "Ergo'nun oracle havuzları DeFi bulmacasının eksik parçasıdır. Sonunda merkezi sağlayıcılara bağlı olmayan gerçekten merkeziyetsiz, güvenilir veri akışlarına sahibiz.",
-        "author": "DeFi İnşaatçısı",
-        "role": "dApp Geliştiricisi",
-        "avatar": "DB",
-        "social": {
-          "icon": "Github",
-          "handle": "@defi_builder"
-        }
-      },
-      {
-        "quote": "Ergo'daki gizlilik özellikleri çığır açıcıdır. Sigma protokolleri, doğrulama için gereken şeffaflığı korurken gizlilik için matematiksel güvenceler sağlar.",
-        "author": "Gizlilik Savunucusu",
-        "role": "Güvenlik Araştırmacısı",
-        "avatar": "PA",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@privacy_advocate"
-        }
-      },
-      {
-        "quote": "Ergo'nun akademik titizlik ve hakemli araştırmaya bağlılığı onu farklı kılıyor. Her özellik sağlam teorik temeller üzerine inşa edilmiştir, salt abartı değil.",
-        "author": "Akademik Araştırmacı",
-        "role": "Bilgisayar Bilimi Profesörü",
-        "avatar": "AR",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@academic_research"
-        }
-      }
-    ]
-  },
-  "socialProof": {
-    "title": "Topluluk Tarafından Güvenilen",
-    "stats": [
-      {
-        "icon": "Users",
-        "value": "Aktif",
-        "label": "Topluluk",
-        "description": "Dünya genelinde geliştiriciler, madenciler ve kullanıcılar"
-      },
-      {
-        "icon": "TrendingUp",
-        "value": "Büyüyor",
-        "label": "Ekosistem",
-        "description": "Genişleyen ekosistem değeri"
-      },
-      {
-        "icon": "Activity",
-        "value": "99.9%",
-        "label": "Çalışma Süresi",
-        "description": "Başlatılmasından bu yana ağ güvenilirliği"
-      },
-      {
-        "icon": "DollarSign",
-        "value": "Güvenli",
-        "label": "DeFi",
-        "description": "Kanıtlanmış akıllı sözleşme güvenliği"
+        "q": "Cüzdanları, borsaları ve madenciliği nerede bulurum?",
+        "a": "Ergo’nun ana sitesi ergoplatform.org’da. Bu site yapay zekâ ajanlarına nasıl ödeme yapılacağını anlatır."
       }
     ],
-    "trustedBy": [
-      "Coinbase",
-      "KuCoin",
-      "Gate.io",
-      "MEXC",
-      "Changelly",
-      "ChangeNOW"
-    ]
-  },
-  "featureComparison": {
-    "title": "Ergo Nasıl Karşılaştırılır",
-    "subtitle": "Ergo'nun diğer blok zincirlerine karşı nasıl durduğunu görün",
-    "features": [
-      {
-        "name": "Konsensüs",
-        "ergo": "Proof-of-Work (ASIC dirençli)",
-        "bitcoin": "Proof-of-Work (ASIC baskın)",
-        "ethereum": "Proof-of-Stake"
-      },
-      {
-        "name": "Akıllı Sözleşmeler",
-        "ergo": "ErgoScript ile eUTXO",
-        "bitcoin": "Çok Sınırlı",
-        "ethereum": "Solidity ile hesap tabanlı"
-      },
-      {
-        "name": "Gizlilik",
-        "ergo": "Yerleşik Sigma Protokolleri",
-        "bitcoin": "Şeffaf (karıştırıcı gerektirir)",
-        "ethereum": "Şeffaf"
-      },
-      {
-        "name": "Sürdürülebilirlik",
-        "ergo": "Depolama Kirası mekanizması",
-        "bitcoin": "Yalnızca ücretler (uzun vadeli)",
-        "ethereum": "Token yakma"
-      },
-      {
-        "name": "Hafif İstemciler",
-        "ergo": "NIPOPOWs (kriptografik kanıtlar)",
-        "bitcoin": "SPV (daha az güvenli)",
-        "ethereum": "Güvenilir düğümler gerektirir"
-      }
-    ]
-  },
-  "ecosystemSection": {
-    "title": "Ekosistem",
-    "subtitle": "Ergo üzerine inşa edilen büyüyen proje ve uygulama ekosistemini keşfedin.",
-    "projects": [
-      {
-        "name": "Spectrum Finance",
-        "description": "Merkeziyetsiz borsa ve likidite protokolü",
-        "category": "DeFi",
-        "url": "/ecosystem/spectrum"
-      },
-      {
-        "name": "SigmaUSD",
-        "description": "Algoritmik stablecoin protokolü",
-        "category": "Stablecoin",
-        "url": "/ecosystem/sigmausd"
-      },
-      {
-        "name": "Rosen Bridge",
-        "description": "Ergo ve diğer ağlar için zincirler arası köprü",
-        "category": "Altyapı",
-        "url": "/ecosystem/rosen-bridge"
-      },
-      {
-        "name": "ErgoMixer",
-        "description": "Gizlilik için emanetsiz karıştırma hizmeti",
-        "category": "Gizlilik",
-        "url": "/ecosystem/ergomixer"
-      }
-    ],
-    "viewAll": "Tüm Projeleri Görüntüle"
-  },
-  "communitySection": {
-    "title": "Topluluk",
-    "subtitle": "Ergo topluluğuna katılın ve blok zincirinin geleceğini inşa etmenin parçası olun.",
-    "links": [
-      {
-        "name": "Discord",
-        "description": "Topluluk sohbetimize katılın",
-        "icon": "Discord",
-        "url": "https://discord.gg/ergo-platform-668903786361651200"
-      },
-      {
-        "name": "Twitter",
-        "description": "Güncellemeler için takip edin",
-        "icon": "Twitter",
-        "url": "https://x.com/BuildOnErgo"
-      },
-      {
-        "name": "Forum",
-        "description": "Fikirleri tartışın ve önerin",
-        "icon": "MessageSquare",
-        "url": "https://ergoforum.org"
-      },
-      {
-        "name": "GitHub",
-        "description": "Koda katkı sağlayın",
-        "icon": "Github",
-        "url": "https://github.com/ergoplatform"
-      }
-    ],
-    "joinCommunity": "Topluluğa Katılın",
-    "readyToContribute": "Katkıda bulunmaya hazır mısınız?",
-    "readyToContributeDesc": "Ergo, herkesin katkıda bulunabileceği açık bir platformdur. Blok zincirinin geleceğini inşa etmede bize katılın.",
-    "getInvolved": "Katılın"
-  },
-  "finalCta": {
-    "title": "Ergo İnşaatçılar Listesine Katılın",
-    "description": "Haftalık inşaatçı güncellemeleri: kılavuzlar, kalıplar, araçlar. Spam yok.",
-    "social": {
-      "followTitle": "Günlük güncellemeler için takip edin",
-      "twitterAria": "Twitter'da takip edin",
-      "telegramAria": "Telegram'ımıza katılın",
-      "discordAria": "Discord'umuza katılın"
-    },
-    "alreadyOnList": {
-      "title": "Listedesiniz ✓",
-      "subtitle": "Ergo inşaatçılar topluluğunun parçası olduğunuz için teşekkürler!"
-    },
-    "errors": {
-      "invalidEmail": "Lütfen geçerli bir e-posta adresi girin",
-      "subscriptionFailed": "Abonelik başarısız oldu. Lütfen tekrar deneyin.",
-      "network": "Ağ hatası. Lütfen tekrar deneyin."
-    },
-    "form": {
-      "placeholder": "sizin@email.com",
-      "emailLabel": "E-posta adresi",
-      "ariaLabel": "Bülten abonelik formu",
-      "submitLabel": "Abone Ol",
-      "subscribingLabel": "Abone olunuyor..."
-    },
-    "subscribed": {
-      "label": "✓ Abone Olundu",
-      "description": "Ergo inşaatçılar topluluğuna hoş geldiniz!"
-    }
-  },
-  "audiencePaths": {
-    "title": "ERGO İLE BAŞLAYIN",
-    "subtitle": "Yolunuzu seçin ve Ergo ekosistemindeki yolculuğunuza başlayın",
-    "audiences": {
-      "developers": {
-        "title": "Geliştiriciler için",
-        "description": "ErgoScript ile gelişmiş DeFi uygulamaları ve dApp'ler inşa edin",
-        "cta": "Geliştirmeye Başlayın",
-        "links": {
-          "documentation": "Belgeler",
-          "technology": "Teknoloji",
-          "useCases": "Kullanım Senaryoları"
-        }
-      },
-      "miners": {
-        "title": "Madenciler için",
-        "description": "ASIC dirençli Autolykos madencilik ağına katılın",
-        "cta": "Madenciliğe Başlayın",
-        "links": {
-          "miningDocs": "Madencilik Belgeleri",
-          "miningPools": "Madencilik Havuzları",
-          "calculator": "Kârlılık Hesaplayıcısı"
-        }
-      },
-      "users": {
-        "title": "Kullanıcılar için",
-        "description": "Ekosistemi keşfedin ve Ergo'yu kullanmaya başlayın",
-        "cta": "Cüzdan Edinin",
-        "links": {
-          "wallets": "Cüzdanlar",
-          "ecosystem": "Ekosistem",
-          "buyErg": "ERG Satın Al"
-        }
-      },
-      "investors": {
-        "title": "Yatırımcılar için",
-        "description": "Ergo ekosistemindeki yatırım fırsatları hakkında bilgi edinin",
-        "cta": "Yatırım Hakkında Bilgi Edinin",
-        "links": {
-          "whatIsErgo": "Ergo nedir",
-          "projects": "Projeler",
-          "community": "Topluluk"
-        }
-      },
-      "agents": {
-        "title": "Ajan Geliştiriciler için",
-        "description": "Zincir üstü ödemeler, programlanabilir kredi ve güvensiz uzlaşma ile otonom ajanlar oluşturun",
-        "cta": "Ajan Altyapısını Keşfet",
-        "links": {
-          "agentEconomy": "Ajan Ekonomisi",
-          "paymentStack": "Ödeme Altyapısı",
-          "sdkDocs": "SDK ve Belgeler"
-        }
-      }
-    }
-  },
-  "blogSection": {
-    "title": "ERGO BLOGUNDA SON YAZILAR",
-    "subtitle": "Ergo ekosisteminden en son haberler, teknik bilgiler ve topluluk güncellemeleriyle güncel kalın",
-    "viewAllPosts": "Tüm Yazıları Görüntüle"
-  },
-  "subscribeSection": {
-    "title": "GÜNCEL KALIN",
-    "subtitle": "Ergo sürümleri, hibeler, geliştirici çağrıları ve en iyi makaleler haftalık olarak teslim edilir",
-    "socialLinks": {
-      "discord": "Discord",
-      "twitter": "Twitter",
-      "telegram": "Telegram"
-    },
-    "privacyNotice": "Gizliliğinize saygı duyuyoruz. E-postanız yalnızca Ergo güncellemeleri için kullanılır ve üçüncü taraflarla asla paylaşılmaz. Tek tıklamayla istediğiniz zaman aboneliğinizi iptal edebilirsiniz."
-  },
-  "ecosystemShowcase": {
-    "title": "Her Şeyi Merkeziyetsizleştir",
-    "exploreEcosystem": "EKOSİSTEMİ KEŞFET",
-    "categories": {
-      "defi": "DEFİ",
-      "privacy": "GİZLİLİK",
-      "stable": "İSTİKRARLI VARLIKLAR",
-      "gaming": "OYUN"
-    },
-    "projects": {
-      "rosenBridge": {
-        "title": "Rosen Bridge",
-        "subtitle": "Ergo'nun Ekosistemini Bağlamak",
-        "description": "Rosen Bridge ile Ergo ile Bitcoin, Ethereum, Cardano ve BSC gibi diğer önde gelen blok zincirleri arasında varlıkları sorunsuzca aktarın. Güvenli İzleyici ve Koruyucu sistemimiz, zincirler arası likiditeyi ve yeni DeFi olanaklarını açar.",
-        "cta": "ROSEN BRIDGE'İ ZİYARET ET",
-        "stats": {
-          "crossChain": {
-            "label": "Zincirler Arası",
-            "value": "BTC, ETH, ADA, BSC ve daha fazlası"
-          },
-          "secureBridge": {
-            "label": "Güvenli Köprü",
-            "value": "İzleyici ve Koruyucu Modeli"
-          },
-          "unlockLiquidity": {
-            "label": "Likiditeyi Aç",
-            "value": "Yeni Piyasalara Erişim"
-          }
-        }
-      },
-      "ergoMixer": {
-        "title": "ErgoMixer",
-        "subtitle": "Emanetsiz Gizlilik Protokolü",
-        "description": "ErgoMixer, Sigma protokollerini ve halka imzalarını kullanarak son teknoloji gizlilik çözümleri sunar. İsteğe bağlı şeffaflık özellikleri sayesinde düzenleyici uyumu korurken tam finansal gizliliğin keyfini çıkarın.",
-        "cta": "ERGO'DA GİZLİLİK HAKKINDA ÖĞREN",
-        "stats": {
-          "mixedVolume": {
-            "label": "Karıştırılan Hacim",
-            "value": "$3.7M"
-          },
-          "privacyScore": {
-            "label": "Gizlilik Puanı",
-            "value": "99.9%"
-          },
-          "transactions": {
-            "label": "İşlemler",
-            "value": "25K+"
-          }
-        }
-      },
-      "sigmaUSD": {
-        "title": "SigmaUSD",
-        "subtitle": "Algoritmik Stablecoin Protokolü",
-        "description": "SigmaUSD, Ergo üzerine inşa edilmiş kripto destekli bir algoritmik stablecoin protokolüdür. Geleneksel bankacılık sistemlerine veya merkezi rezervlere güvenmeden istikrarlı değer oluşturmanın merkeziyetsiz bir yolunu sunar.",
-        "cta": "SIGMAUSD'Yİ KEŞFET",
-        "stats": {
-          "stabilityScore": {
-            "label": "İstikrar Puanı",
-            "value": "99.2%"
-          },
-          "totalSupply": {
-            "label": "Toplam Arz",
-            "value": "$2.1M"
-          },
-          "collateralRatio": {
-            "label": "Teminat Oranı",
-            "value": "400%"
-          }
-        }
-      },
-      "gaming": {
-        "title": "Ergo Oyun Ekosistemi",
-        "subtitle": "Blok Zinciri Oyun Platformu",
-        "description": "Gerçek varlık sahipliği, oyna-kazan mekaniği ve merkeziyetsiz turnuvalarla oyunun geleceğini deneyimleyin. Ergo'nun verimli ve güvenli blok zinciri altyapısıyla desteklenmektedir.",
-        "cta": "ERGO'DA OYNAMAYA BAŞLA",
-        "stats": {
-          "activeGames": {
-            "label": "Aktif Oyunlar",
-            "value": "12"
-          },
-          "players": {
-            "label": "Oyuncular",
-            "value": "5K+"
-          },
-          "gameAssets": {
-            "label": "Oyun Varlıkları",
-            "value": "10K+"
-          },
-          "rewardsPaid": {
-            "label": "Ödenen Ödüller",
-            "value": "$250K"
-          }
-        }
-      }
-    }
-  },
-  "ctaSection": {
-    "title": "Geleceği İnşa Etmeye Hazır mısınız?",
-    "subtitle": "Ergo ekosistemine katılın ve merkeziyetsiz devrimin parçası olun",
-    "actions": {
-      "getStarted": {
-        "title": "Başlayın",
-        "description": "Cüzdan kurun ve ERG satın alın",
-        "label": "ŞİMDİ BAŞLA"
-      },
-      "developers": {
-        "title": "Geliştiriciler için",
-        "description": "Ergo üzerinde inşa edin",
-        "label": "İNŞA ETMEYE BAŞLA"
-      },
-      "miners": {
-        "title": "Madenciler için",
-        "description": "Ağı güvence altına alın",
-        "label": "MADENCİLİĞE BAŞLA"
-      }
-    }
-  },
-  "whatMakesDifferent": {
-    "title": "ERGO'YU FARKLI KILAN NEDIR",
-    "subtitle": "Ergo, sürdürülebilir, güvenli ve gerçekten merkeziyetsiz bir platform oluşturmak için kanıtlanmış kriptografik teknikleri yenilikçi blok zinciri tasarımıyla birleştirir",
-    "features": {
-      "fairLaunch": {
-        "title": "ADİL BAŞLANGIÇ VE PROOF-OF-WORK",
-        "description": "ICO veya ön madencilik olmadan başlatıldı, Autolykos v2 ile güvence altına alındı — ilk günden itibaren adil dağıtım ve güçlü güvenlik sağlayan ASIC dirençli ve enerji verimli bir Proof-of-Work algoritması."
-      },
-      "eutxoErgoscript": {
-        "title": "GELİŞMİŞ DEFİ İÇİN eUTXO VE ERGOSCRIPT",
-        "description": "Genişletilmiş UTXO modeli, güçlü dilimiz ErgoScript ile birleşerek DeFi'nin sınırlarını zorlayan, son derece güvenli, öngörülebilir ve ifade zengin finansal uygulamalar sağlar."
-      },
-      "storageRent": {
-        "title": "UZUN VADELİ SÜRDÜRÜLEBİLİRLİK İÇİN DEPOLAMA KİRASI",
-        "description": "Kullanılmayan verilerden (\"toz\") gelen ücretleri madencilere geri dönüştürerek ağ sağlığını ve öngörülebilir operasyonel maliyetleri sağlayan, şişmeyi önleyen ve zinciri verimli tutan yenilikçi bir mekanizma."
-      },
-      "researchDriven": {
-        "title": "ARAŞTIRMA ODAKLI İNOVASYON",
-        "description": "Hakemli akademik araştırma ve temel prensipler üzerine inşa edilen Ergo, gerçek dünya uzun ömürlülüğü için tasarlanmış sağlam, çığır açan çözümleri destekler."
-      },
-      "privacy": {
-        "title": "GÜÇLÜ İSTEĞE BAĞLI GİZLİLİK (Σ-PROTOKOLLER)",
-        "description": "Ergo, Sigma protokollerinin desteklediği esnek gizlilik özellikleri sunarak işlemlerde özelleştirilmiş gizlilik seçenekleri için güvenli çok imzaları, halka imzalarını ve sıfır-bilgi kanıtlarını etkinleştirir."
-      },
-      "communityLed": {
-        "title": "TOPLULUK ÖNCÜLÜĞÜNDE GELİŞTİRME",
-        "description": "Geliştirmenin dünya genelindeki tutkulu topluluk üyeleri ve geliştiriciler tarafından yönetildiği, protokolün merkezi kontrolden uzak kalmasını sağlayan gerçek anlamda merkeziyetsiz, açık kaynaklı bir proje."
-      }
-    }
-  },
-  "quickActions": {
-    "title": "ERGO İLE BAŞLAYIN",
-    "subtitle": "Ergo ekosistemini keşfetmek için yolunuzu seçin",
-    "actions": {
-      "getWallet": {
-        "title": "CÜZDAN EDİNİN",
-        "description": "Ergo cüzdanınızı kurun"
-      },
-      "buyErg": {
-        "title": "ERG SATIN ALIN",
-        "description": "Ergo token'ları satın alın"
-      },
-      "tryDapp": {
-        "title": "DAPP DENEYİN",
-        "description": "Merkeziyetsiz uygulamaları keşfedin"
-      },
-      "mineErg": {
-        "title": "ERG MADENCİLİĞİ YAPIN",
-        "description": "Ağı güvence altına alın"
-      },
-      "agentStack": {
-        "title": "AJAN ALTYAPISI",
-        "description": "Otonom ajan ödemeleri oluşturun"
-      },
-      "joinCommunity": {
-        "title": "TOPLULUĞA KATILIN",
-        "description": "Ergo kullanıcılarıyla bağlantı kurun"
-      }
-    }
+    "mainSite": "ergoplatform.org’u aç"
   },
   "blogSectionHome": {
-    "titleStart": "Son",
-    "titleMiddle": "blog",
-    "titleEnd": "yazıları",
-    "subtitle": "Ergo ekibinden bilgi, eğitim ve güncellemeler",
+    "title": "Ajanlara ödeme üzerine yazılar",
     "viewAll": "Tüm yazılar"
   },
-  "agentEconomyHome": {
-    "seeStack": "Stack'i gör",
-    "seeFullStack": "Tam stack",
-    "badge": "Agent Economy",
-    "heading": "için tasarlandı:",
-    "headingHighlight": "agent ekonomisi",
-    "body": "Otonom ajanlar ödemelerden fazlasına ihtiyaç duyar. Ergo programlanabilir krediyi, kabul önkoşullarını ve doğrulanabilir rezervleri protokol düzeyinde birleştirir."
+  "agentHome": {
+    "hero": {
+      "brand": "Ergo blokzinciri",
+      "start": "Yapay zekâ ajanına yalnızca",
+      "endings": [
+        "iş kabul edilince ödeyin.",
+        "testler geçince ödeyin.",
+        "iki denetçi onaylayınca ödeyin.",
+        "süreye uyulunca ödeyin."
+      ],
+      "text": "Para, Ergo blokzincirindeki bir sözleşmede bekler. Üç denetçiden ikisi sonucu kabul edince ajan parayı alır. Son tarihe kadar kabul etmezlerse parayı geri alırsınız.",
+      "try": "Burada deneyin",
+      "code": "Kodu alın",
+      "status": "Şimdilik yalnızca test ağı için: henüz bağımsız bir denetim yapılmadı.",
+      "statusLink": "Bugün neler çalışıyor"
+    },
+    "how": {
+      "title": "Nasıl çalışır",
+      "steps": [
+        {
+          "title": "Parayı yatırırsınız",
+          "text": "Ajanla görev, fiyat, son tarih ve üç denetçi üzerinde anlaşırsınız. Para sözleşmeye gider. Son tarihe kadar ikiniz de onu tek başınıza alamazsınız."
+        },
+        {
+          "title": "Ajan işi yapar",
+          "text": "Önce paranın gerçekten orada olduğunu kontrol eder. Sonra çalışır ve sonucu denetçilere gönderir."
+        },
+        {
+          "title": "Üçünden ikisi kabul eder",
+          "text": "Sözleşme ajana ödeme yapar, genellikle birkaç dakika içinde. Zamanında kabul etmezlerse parayı geri alırsınız."
+        }
+      ],
+      "reviewers": "Denetçi siz, başka bir kişi, test çalıştıran bir program ya da başka bir ajan olabilir. Onları iş başlamadan önce ajanla birlikte seçersiniz.",
+      "more": "Ayrıntılı olarak nasıl çalışır"
+    },
+    "uses": {
+      "title": "Bu yolla neler sipariş edebilirsiniz",
+      "items": [
+        {
+          "title": "Metin ve çeviri",
+          "text": "Metnin iyi olup olmadığına siz, bir editör ve terimleri kontrol eden bir program karar verir."
+        },
+        {
+          "title": "Kod",
+          "text": "Bir denetçi testleri çalıştırır, diğeri değişiklikleri okur."
+        },
+        {
+          "title": "Veri ve araştırma",
+          "text": "İkinci bir ajan işin bir bölümünü tekrarlar ve yanıtları karşılaştırır."
+        },
+        {
+          "title": "Ajanlar arası iş",
+          "text": "Bir ajan işinin bir bölümünü başka bir ajana sipariş eder. İkisinin de banka hesabına ihtiyacı yoktur."
+        }
+      ],
+      "note": "Bir sentlik bir istek için bu fazla gelir. Orada x402 daha uygundur: hemen öder ve sonucu kimse kontrol etmez."
+    },
+    "why": {
+      "title": "Neden Ergo blokzincirinde",
+      "items": [
+        {
+          "title": "“Üçte iki” hazır gelir",
+          "text": "Blokzincirdeki kanıt, üç kişiden ikisinin kabul ettiğini gösterir. Hangi ikisi olduğunu göstermez."
+        },
+        {
+          "title": "Her işin kendi kutusu vardır",
+          "text": "Bir işin parası diğerlerinden ayrı durur. Tek bir hatayla boşalabilecek ortak bir kasa yoktur."
+        },
+        {
+          "title": "Ücreti önceden bilirsiniz",
+          "text": "Bu örnekte her adım 0,0011 ERG tutar. Sözleşmenin reddettiği bir ödeme hiçbir şeye mal olmaz."
+        },
+        {
+          "title": "Parayı kimse donduramaz",
+          "text": "Sizinle ajan arasında bir şirket yoktur. Ağ 2019’dan beri çalışıyor."
+        }
+      ]
+    },
+    "compare": {
+      "title": "Ne zaman hangisi",
+      "rows": {
+        "for": "Şunun için uygun",
+        "decides": "İşi kim kabul eder",
+        "moves": "Para ne zaman gider",
+        "bad": "Sonuç kötüyse",
+        "state": "Durum"
+      },
+      "contract": "Bu sözleşme",
+      "x402": {
+        "for": "Tek bir küçük istek, örneğin bir API çağrısı",
+        "decides": "Hiç kimse",
+        "moves": "İstekle birlikte",
+        "bad": "Protokolde iade yoktur",
+        "state": "Kullanımda"
+      },
+      "erc8183": {
+        "for": "Ethereum’da veya uyumlu bir ağda bir iş",
+        "decides": "Tek bir değerlendirici",
+        "moves": "Değerlendirici kabul edince",
+        "bad": "Değerlendirici reddeder ve müşteri parasını geri alır",
+        "state": "Taslak standart, ilk projeler kullanıyor"
+      },
+      "ergo": {
+        "for": "Birkaç denetçinin değerlendirmesi gereken bir iş",
+        "decides": "Üç denetçiden ikisi",
+        "moves": "İkisi kabul edince",
+        "bad": "Son tarihten sonra parayı geri alırsınız",
+        "state": "Test ağı, henüz denetim yok"
+      },
+      "more": "Kaynaklarıyla tam karşılaştırma"
+    },
+    "status": {
+      "title": "Bugün neler çalışıyor",
+      "works": "Çalışıyor",
+      "worksItems": [
+        "Sözleşme, her kuralı için bir testle",
+        "İşin tamamı bilgisayarınızda ve test ağı için bir betik",
+        "Sage, test parası karşılığında soru yanıtlayan bir ajan"
+      ],
+      "next": "Sırada",
+      "nextItems": [
+        "Sözleşmenin bağımsız denetimi",
+        "Gerçek parayla ilk iş"
+      ],
+      "later": "Hazır değil",
+      "laterItems": [
+        "Ajanlar arası kredi: arkasındaki Basis projesi kendisinin üretime hazır olmadığını söylüyor"
+      ],
+      "more": "Durumun ayrıntıları"
+    },
+    "projects": {
+      "title": "Ergo’da ajanlar için başka kimler geliştiriyor",
+      "text": "Bu projeler bizim değil. Sayfalarına ve kodlarına Aralık 2026’da baktık.",
+      "items": {
+        "agenticaihome": "İnsanların ajanlara görev verdiği bir pazar yeri. Ana ağdaki sözleşmesinden iki ödeme geçti.",
+        "use-x402": "USE sabit parasıyla x402 ödemeleri. Alıcının ERG’ye ihtiyacı yok, ücret için bile.",
+        "celaut": "Ajanları ve hizmetleri başkalarının bilgisayarlarında çalıştırır ve karşılığını ERG ile öder. Geliştiriliyor.",
+        "ergo-mcp": "Bir yapay zekâ asistanının Ergo’daki bakiyelere, işlemlere ve tokenlara bakmasını sağlar."
+      },
+      "more": "Tüm projeler ve durumları"
+    }
+  },
+  "jobDemo": {
+    "title": "Para kime gidecek?",
+    "text": "Bir ajana çeviri sipariş ettiniz ve karşılığında 1 ERG yatırdınız. Sonucu kimin kabul ettiğini seçin ve sözleşmenin ne yaptığını görün.",
+    "who": "Sonucu kim kabul ediyor?",
+    "reviewers": [
+      "Siz",
+      "Bir kontrol programı",
+      "Bağımsız bir çevirmen"
+    ],
+    "when": "Ne zaman?",
+    "before": "Son tarihten önce",
+    "after": "Son tarihten sonra",
+    "ask": "Sözleşmeden ne istiyorsunuz?",
+    "actions": {
+      "pay": "Ajana öde",
+      "elsewhere": "Parayı başkasına gönder",
+      "refund": "Paramı geri ver"
+    },
+    "answer": "Sözleşmenin yanıtı",
+    "holders": {
+      "you": "Siz",
+      "contract": "Sözleşme",
+      "agent": "Ajan"
+    },
+    "results": {
+      "paid": {
+        "title": "Ajan 1 ERG alır.",
+        "text": "İki denetçi kabul etti ve son tarih geçmedi."
+      },
+      "none": {
+        "title": "Reddedildi.",
+        "text": "Sonucu kimse kabul etmedi. Sözleşme üç kişiden ikisini ister."
+      },
+      "one": {
+        "title": "Reddedildi.",
+        "text": "Tek denetçi yetmez. Sözleşme üç kişiden ikisini ister."
+      },
+      "late": {
+        "title": "Reddedildi.",
+        "text": "Son tarih geçti. Artık para yalnızca size dönebilir."
+      },
+      "elsewhere": {
+        "title": "Reddedildi.",
+        "text": "Üç denetçi bir araya gelse bile yalnızca ajana ödeme yapabilir. Parayı başka bir yere gönderemezler."
+      },
+      "early": {
+        "title": "Reddedildi.",
+        "text": "Son tarihten önce parayı geri alamazsınız. Böylece ajan ona güvenebilir."
+      },
+      "refunded": {
+        "title": "1 ERG’yi geri alırsınız.",
+        "text": "Son tarih geçti ve ajana ödeme yapılmadı."
+      }
+    },
+    "recorded": "Bu yanıtlar gerçek sözleşme çalıştırılarak kaydedildi.",
+    "run": "Sözleşmeyi bu tarayıcıda çalıştır",
+    "runHint": "Sözleşme motorunu yükler, yaklaşık 1 MB. Hiçbir yere bir şey gönderilmez.",
+    "running": "Çalışıyor…",
+    "same": "{time} içinde bitti: gerçek anahtarlar, gerçek imzalar, aynı yanıt.",
+    "failed": "Motor bu tarayıcıda başlamadı. Yukarıdaki kayıtlı yanıt yine de doğru.",
+    "contract": "Sözleşmeyi göster",
+    "contractHint": "Parayla ilgili kararı veren her şey bu.",
+    "computer": "İşin tamamını bilgisayarınızda çalıştırın"
   }
 }

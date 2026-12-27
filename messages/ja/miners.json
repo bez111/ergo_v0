@@ -1,18 +1,15 @@
 {
   "minersPage": {
+    "seo": {
+      "title": "Ergo（ERG）のマイニング — GPU向け・ASIC耐性",
+      "description": "GPUでErgoのマイニングを始める方法：ASIC耐性のあるAutolykosアルゴリズム、ハードウェアとソフトウェア、稼働中のプール、設定手順、収益計算ツール。"
+    },
     "hero": {
-      "title": "GPUでマイニング。永遠に稼ぐ。収益を維持する。",
-      "subtitle": "ASIC耐性アルゴリズム。公平な報酬。ストレージレントが排出終了後もマイナーへの支払いを継続。",
+      "title": "GPU で ERG をマイニング。",
+      "subtitle": "ASIC 耐性のあるアルゴリズム。公平な報酬。発行が終わった後も、ストレージレントがマイナーの収入になります。採算は難易度、ERG の価格、電気代によって変わります。機材を買う前に計算機で確認してください。",
       "cta": "Ergoのマイニングを開始",
       "checkProfitability": "収益性を確認",
       "whyMine": "他のコインではなくErgoをマイニングする理由は？"
-    },
-    "stats": {
-      "networkHashrate": "ネットワークハッシュレート",
-      "blockReward": "ブロック報酬",
-      "blockTime": "ブロック時間",
-      "activeMiners": "アクティブマイナー",
-      "miningPools": "マイニングプール"
     },
     "breadcrumbs": {
       "home": "ホーム",
@@ -47,19 +44,19 @@
     },
     "coreValues": {
       "asicResistant": {
-        "title": "ASIC耐性",
-        "description": "GPUのみのマイニング。ASICなし。あなたを追い出す産業農場なし。ゲーミングリグが競争力を維持。",
-        "highlight": "公平な競争の場"
+        "title": "設計段階からの ASIC 耐性",
+        "description": "Autolykos v2 はメモリハードで、GPU の持ち主がマイニングに参加しやすいように設計されています。採算は機材、電気代、ERG の価格、難易度、プール手数料によって変わるため、機材を買う前に最新の計算機で確認してください。",
+        "highlight": "GPU に適した設計"
       },
       "fairLaunch": {
         "title": "フェアローンチ",
-        "description": "プレマインゼロ。開発者税ゼロ。VC配分ゼロ。初日から公平にマイニングされたすべてのERG。",
+        "description": "プレマインもVCへの割り当てもありません。4.43%のトレジャリーは最初の2年半で支払いが終わり、現在のブロック報酬はマイナーのものです。",
         "highlight": "インサイダーダンプなし"
       },
       "realUseCases": {
-        "title": "実際のユースケース",
-        "description": "DeFi、DEX、プライバシー機能が実際の需要を生み出す。単なる投機ではなく — 価値を駆動する実際の効用。",
-        "highlight": "持続可能な需要"
+        "title": "活発なエコシステム",
+        "description": "DeFi、DEX、プライバシー機能、エージェント経済が、投機を超えたオンチェーンの活動を生み出しています。ただし、需要と価格は市場全体の状況に左右されます。",
+        "highlight": "オンチェーンの活動"
       },
       "storageRent": {
         "title": "ストレージレント",
@@ -87,8 +84,11 @@
       "gpuPresets": "人気GPUプリセット：",
       "readyToStart": "マイニングを開始する準備はできていますか？",
       "poolFee": "プール手数料 (%)",
-      "monthlyProfit": "月次利益",
-      "yearlyProfit": "年次利益"
+      "perDay": "≈ 1日あたり{amount} USD",
+      "days": "{count, plural, other {#日}}",
+      "months": "≈ {count}か月",
+      "notProfitable": "採算が取れません",
+      "guide": "手順ガイドに沿って、お使いのGPUでERGのマイニングを始めましょう"
     },
     "pools": {
       "title": "マイニング",
@@ -98,7 +98,15 @@
       "miners": "マイナー",
       "minPayout": "最低ペイアウト",
       "payment": "支払い",
-      "noPoolsFound": "条件に合うプールが見つかりません"
+      "noPoolsFound": "条件に合うプールが見つかりません",
+      "subtitle": "手数料、機能、場所に合わせてプールを選びましょう",
+      "all": "すべてのプール",
+      "beginner": "初心者向け",
+      "lowFee": "手数料が低い",
+      "decentralized": "分散型",
+      "fee": "手数料 {fee}",
+      "volatile": "ハッシュレートとマイナー数はすぐに変わります。始める前にプールのページで確認してください。",
+      "visit": "プールを見る"
     },
     "software": {
       "title": "マイニング",
@@ -145,77 +153,8 @@
           "fee": "1%",
           "recommended": "上級ユーザー向け"
         }
-      ]
-    },
-    "miningPools": {
-      "items": [
-        {
-          "name": "GetBlok",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "自動交換",
-            "モバイルアプリ",
-            "APIアクセス"
-          ]
-        },
-        {
-          "name": "2Miners",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.1 ERG",
-          "features": [
-            "24/7サポート",
-            "Telegramボット",
-            "メールアラート"
-          ]
-        },
-        {
-          "name": "HeroMiners",
-          "fee": "0.9%",
-          "paymentSystem": "PROP",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "SSLサポート",
-            "ワーカー統計",
-            "Discordボット"
-          ]
-        },
-        {
-          "name": "WoolyPooly",
-          "fee": "0.9%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "ソロマイニング",
-            "Telegramボット",
-            "MEV報酬"
-          ]
-        },
-        {
-          "name": "F2Pool",
-          "fee": "2%",
-          "paymentSystem": "PPS+",
-          "minPayout": "1 ERG",
-          "features": [
-            "モバイルアプリ",
-            "マルチコイン",
-            "即時支払い"
-          ]
-        },
-        {
-          "name": "Nanopool",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "1 ERG",
-          "features": [
-            "メール通知",
-            "API",
-            "多言語対応"
-          ]
-        }
-      ]
+      ],
+      "subtitle": "お使いのGPUに合うマイナーを選びましょう"
     },
     "miningSteps": {
       "items": [
@@ -224,8 +163,8 @@
           "title": "ハードウェアを確認する",
           "description": "最適なマイニングパフォーマンスのためにGPUの互換性と電力要件を確認します。",
           "details": [
-            "NVIDIA GTX 1060 6GB以上またはAMD RX 580 8GB以上",
-            "最低4GB VRAMが必要",
+            "NVIDIA RTX 3060 12GB以上またはAMD RX 580 8GB以上",
+            "最低8GB VRAMが必要",
             "安定した電源（80+ Gold推奨）",
             "適切な冷却と換気"
           ],
@@ -267,10 +206,14 @@
           ],
           "duration": "継続的"
         }
-      ]
+      ],
+      "title": "Ergoマイニングの始め方（手順）",
+      "subtitle": "お使いのGPUから最初のERGまでの分かりやすい道筋です。",
+      "step": "ステップ{number}",
+      "openGuide": "マイニングガイドを開く"
     },
     "comparison": {
-      "title": "ERGマイニングの比較",
+      "title": "BTC、ETH、XMRではなくErgoを選ぶ理由",
       "headers": {
         "criterion": "基準",
         "bitcoin": "Bitcoin",
@@ -375,7 +318,10 @@
             "text": "GPUリグ有効"
           }
         }
-      ]
+      ],
+      "subtitle": "Ergoは、GPUマイナーが一時的な値上がりを追うのではなく、役に立つネットワークの保護に実際に参加できるように設計されています。",
+      "tableTitle": "マイニングの比較：Ergo、BTC、ETH、XMR",
+      "footnote": "GPUマイナーにとっての始めやすさ、持続性、長期的な見通しを比べています。"
     },
     "tools": {
       "openTool": "ツールを開く",
@@ -397,250 +343,98 @@
           "name": "ストレージレントの経済学",
           "description": "ストレージレントが長期的なマイナーインセンティブを確保する方法。"
         }
-      ]
+      ],
+      "title": "マイニングの計算ツールと便利な道具"
     },
     "joinNetwork": {
       "title": "ネットワークに",
       "titleHighlight": "参加する",
       "startMining": {
         "title": "今すぐマイニング開始",
-        "subtitle": "完全ガイド"
+        "subtitle": "完全ガイド",
+        "text": "ツールと最適化のコツを含む、手順ごとの設定ガイド"
       },
       "joinChat": {
         "title": "マイナーチャットに参加",
-        "subtitle": "コミュニティサポート"
+        "subtitle": "コミュニティサポート",
+        "text": "経験豊富なマイナーと交流し、その場で助けてもらえます"
       },
       "learnEconomics": {
         "title": "経済学を学ぶ",
-        "subtitle": "長期的な実行可能性"
+        "subtitle": "長期的な実行可能性",
+        "text": "Ergoの持続可能なマイニング経済とストレージレントを理解する"
       },
       "holdLongTerm": {
         "title": "長期保有したいですか？",
-        "description": "価値の保存と投資としてのERGについて学ぶ"
-      }
+        "description": "価値の保存と投資としてのERGについて学ぶ",
+        "cta": "ホルダー向け"
+      },
+      "subtitle": "始める準備はできましたか？ 次の一歩を選んでください"
     },
     "faq": {
       "title": "マイニングFAQ",
       "questions": {
         "0": {
-          "question": "ERGをマイニングするにはどのようなハードウェアが必要ですか？",
-          "answer": "4GB以上のVRAMを搭載した現代のGPUでERGを効率よくマイニングできます。AMDとNVIDIAの両方のカードが使えます。人気の選択肢にはRTX 3070、RTX 4070、RX 6800があります。"
-        },
-        "1": {
-          "question": "どのマイニングソフトウェアを使うべきですか？",
-          "answer": "lolMinerとT-RexはERGマイニングで最も人気のあるオプションです。どちらも無料（開発者手数料あり）でWindowsとLinuxをサポートします。"
-        },
-        "2": {
-          "question": "現在のブロック報酬はいくらですか？",
-          "answer": "現在のブロック報酬は動的に調整されます。最新の報酬額については上記のネットワーク統計を確認してください。"
-        },
-        "3": {
-          "question": "ソロマイニングは収益性がありますか？",
-          "answer": "ほとんどのマイナーにとって、プールマイニングの方が安定しています。ソロマイニングは定期的にブロックを見つけるためにかなりのハッシュレートが必要です。"
+          "question": "ERGをマイニングするにはどのようなハードウェアが必要ですか？"
         },
         "4": {
-          "question": "Ergoのマイニングはまだ収益性がありますか？",
-          "answer": "収益性は電気代、ハードウェアの効率、現在のネットワーク難易度によって異なります。マイニング計算機を使って収益を推定してください。多くのマイナーは主要コインと比べて競争が少ないためErgoを収益性があると見なしています。"
+          "question": "Ergoのマイニングはまだ収益性がありますか？"
         },
         "5": {
-          "question": "ErgoにASICが来ますか？",
-          "answer": "ErgoはメモリハードコンピューティングによりASIC耐性になるよう特別設計されたAutolykosアルゴリズムを使用します。ASICが分散化を脅かす場合はアルゴリズムを更新できます。コミュニティはマイニングをGPUマイナーにアクセシブルに保つことに取り組んでいます。"
+          "question": "ErgoにASICが来ますか？"
         },
         "6": {
-          "question": "Ergo開発チームはどの程度安定していますか？",
-          "answer": "Ergoは経験豊富な暗号学者とブロックチェーン研究者が率いる強力でアクティブな開発チームを持ちます。プロジェクトはオープンソースで定期的な更新と明確なロードマップがあります。GitHubのアクティビティを確認し、Discordに参加してアクティブなコミュニティを見てください。"
+          "question": "Ergo開発チームはどの程度安定していますか？"
         },
         "7": {
-          "question": "ストレージレントはマイナーにどう影響しますか？",
-          "answer": "ストレージレントはブロック報酬を超えた収入をマイナーに提供するユニークなメカニズムです。排出が終了しても、マイナーは休眠中のボックスから収集されたストレージレントから収益を継続して得ます。これにより長期的なネットワークセキュリティとマイナーの収益性が確保されます。"
+          "question": "ストレージレントはマイナーにどう影響しますか？"
         }
       }
-    }
-  },
-  "mining": {
-    "title": "Ergo (ERG)のマイニング",
-    "description": "Autolykosプルーフオブワークアルゴリズムを使用してERGをマイニングする方法を学ぶ",
-    "subDescription": "完全ガイドで今日からERGのマイニングを開始。セットアップ、収益性計算機、プール推奨。",
-    "seo": {
-      "title": "ERGのマイニング — 完全なErgoマイニングガイド | Autolykos PoW",
-      "description": "Ergo (ERG)暗号通貨のマイニング完全ガイド。Autolykosアルゴリズム、マイニングセットアップ、収益性、最良のマイニングプールについて学ぶ。",
-      "keywords": "ERGのマイニング, Ergoマイニング, Autolykos, プルーフオブワーク, マイニングプール, GPUマイニング, マイニング収益性",
-      "openGraph": {
-        "title": "ERGのマイニング — 完全ガイド",
-        "description": "包括的なガイドでErgo暗号通貨のマイニングを開始",
-        "imageAlt": "Ergoマイニングガイド"
+    },
+    "path": {
+      "eyebrow": "マイナーの道筋",
+      "title": "ハードウェアへの関心を、ネットワークへの参加に変えましょう。",
+      "text": "マイナーのための短い道筋です。設定方法、ネットワークの状況、エミッションのデータ、プールとソロマイニングの詳しい資料へ案内します。",
+      "start": {
+        "label": "マイニングを始める",
+        "text": "ハードウェア、ソフトウェア、プール、最初の設定は、このページのガイドで。"
       },
-      "twitter": {
-        "title": "ERGのマイニング — 完全ガイド",
-        "description": "Ergo (ERG)暗号通貨のマイニング方法を学ぶ"
+      "data": {
+        "label": "マイニングのデータを見る",
+        "text": "ハッシュレート、難易度、ブロック時間、報酬、データ源の状態。"
+      },
+      "emission": {
+        "label": "エミッションを確認する",
+        "text": "流通量、現在のブロック報酬、その減少について。"
+      },
+      "docs": {
+        "label": "資料を読む",
+        "text": "プール、ソロマイニング、ノード、トラブル解決の詳しいガイド。"
       }
     },
-    "cta": {
-      "calculator": "マイニング計算機"
+    "snapshot": {
+      "title": "ネットワークの状況",
+      "note": "手作業で確認した値で、ライブデータではありません。",
+      "verified": "{date}に{source}で確認しました。",
+      "hint": "報酬はハッシュレートと難易度で決まります。ハードウェアを買う前に、必ずエクスプローラーで確認してください。",
+      "explorer": "エクスプローラーで見る"
     },
-    "networkStats": {
-      "title": "ネットワーク統計",
-      "hashrate": "ハッシュレート",
-      "blockTime": "ブロック時間",
-      "reward": "ブロック報酬",
-      "miners": "アクティブマイナー"
+    "related": {
+      "title": "マイニングを見る",
+      "text": "Ergoのマイニング技術と資料を詳しく"
     },
-    "tabs": {
-      "overview": "概要",
-      "setup": "セットアップガイド",
-      "pools": "マイニングプール",
-      "profitability": "収益性",
-      "gettingStarted": "入門",
-      "hardware": "ハードウェア",
-      "calculator": "計算機",
-      "help": "ヘルプ"
+    "newsletter": {
+      "title": "マイニングの最新情報を受け取る",
+      "text": "マイニングガイド、採算の更新情報、技術の進展をメールでお届けします"
     },
-    "stats": {
-      "hashrate": "210 TH/s",
-      "blockTime": "2分",
-      "reward": "1.2 ERG",
-      "miners": "12,847"
-    },
-    "seoSchema": {
-      "name": "Ergo (ERG)のマイニング方法",
-      "description": "GPUを使用したErgo暗号通貨マイニングの完全ガイド",
-      "supply": {
-        "gpu": "グラフィックカード (GPU)",
-        "software": "マイニングソフトウェア",
-        "wallet": "Ergoウォレット"
-      },
-      "tool": {
-        "miner": "マイニングソフトウェア",
-        "pool": "マイニングプール"
-      },
-      "steps": {
-        "compatibility": {
-          "name": "GPU互換性を確認",
-          "text": "GPUが少なくとも4GBのメモリを持つことを確認"
-        },
-        "download": {
-          "name": "マイニングソフトウェアをダウンロード",
-          "text": "NBMinerやTeamRedMinerなど互換性のあるマイナーを入手"
-        },
-        "pool": {
-          "name": "マイニングプールを選ぶ",
-          "text": "ハッシュレートが良く手数料が低いマイニングプールを選択"
-        },
-        "configure": {
-          "name": "マイナーを設定する",
-          "text": "マイナー設定にプールアドレスとウォレットを設定"
-        },
-        "start": {
-          "name": "マイニングを開始する",
-          "text": "マイナーを実行してハッシュレートを監視"
-        }
-      },
-      "calculator": {
-        "name": "Ergoマイニング計算機",
-        "description": "潜在的なマイニング利益を計算する"
-      }
-    },
-    "faq": {
-      "profitability": {
-        "question": "ERGのマイニングは収益性がありますか？",
-        "answer": "収益性は電気代、ハードウェアの効率、ERG価格によって異なります。計算機を使用して推定してください。"
-      },
-      "bestGpu": {
-        "question": "ERGマイニングに最適なGPUは何ですか？",
-        "answer": "AMD RX 6800 XTとNVIDIA RTX 3070はAutolykosに優れた効率を提供します。"
-      },
-      "whichPool": {
-        "question": "どのマイニングプールを使うべきですか？",
-        "answer": "人気のプールにはHeroMiners、2Miners、WoolyPoolyがあります。手数料と場所に基づいて選択してください。"
-      },
-      "earnings": {
-        "question": "どのくらい稼げますか？",
-        "answer": "収益はハッシュレート、ネットワーク難易度、ERG価格によって異なります。計算機で推定を確認してください。"
-      }
-    }
-  },
-  "minersData": {
-    "asic-resistant": {
-      "title": "ASIC耐性",
-      "description": "GPUのみのマイニング。ASICなし。あなたを追い出す産業農場なし。ゲーミングリグが競争力を維持。"
-    },
-    "fair-launch": {
-      "title": "フェアローンチ",
-      "description": "プレマインゼロ。開発者税ゼロ。VC配分ゼロ。初日から公平にマイニングされたすべてのERG。"
-    },
-    "real-use-cases": {
-      "title": "実際のユースケース",
-      "description": "DeFi、DEX、プライバシー機能が実際の需要を生み出す。単なる投機ではなく — 価値を駆動する実際の効用。"
-    },
-    "long-term-economics": {
-      "title": "長期的な経済学",
-      "description": "ストレージレントはマイナーに永遠に支払う。排出が終了しても、まだ稼げる。ポンプ＆ダンプではなく、数十年のために構築。"
-    },
-    "getblok": {
-      "name": "GetBlok"
-    },
-    "2miners": {
-      "name": "2Miners"
-    },
-    "herominers": {
-      "name": "HeroMiners"
-    },
-    "woolypooly": {
-      "name": "WoolyPooly"
-    },
-    "f2pool": {
-      "name": "F2Pool"
-    },
-    "nanopool": {
-      "name": "Nanopool"
-    },
-    "nbminer": {
-      "name": "NBMiner"
-    },
-    "trex": {
-      "name": "T-Rex"
-    },
-    "teamredminer": {
-      "name": "TeamRedMiner"
-    },
-    "lolminer": {
-      "name": "lolMiner"
-    },
-    "calculator": {
-      "description": "ハードウェアと電気代に基づいた潜在的な収益を計算します。",
-      "name": "マイニング収益性計算機"
-    },
-    "guide": {
-      "description": "初心者と上級マイナーのための包括的なセットアップガイド。",
-      "name": "公式マイニングガイド"
-    },
-    "autolykos": {
-      "description": "Ergoについて学ぶ",
-      "name": "Autolykosアルゴリズム"
-    },
-    "storage-rent": {
-      "question": "ストレージレントはマイナーにどう影響しますか？",
-      "answer": "Storage rent creates a sustainable fee mechanism that benefits miners long-term. Unused UTXOs pay rent over time, which goes to miners as additional rewards beyond block emissions. This ensures miner incentives continue after the emission schedule ends. Learn more about <a href=\\"
-    },
-    "profitable": {
-      "question": "Ergoのマイニングはまだ収益性がありますか？",
-      "answer": "Profitability depends on your electricity costs, hardware efficiency, and current network difficulty. Use a <a href=\\"
-    },
-    "asics": {
-      "question": "ErgoにASICが来ますか？",
-      "answer": "Ergo uses the Autolykos algorithm specifically designed to be ASIC-resistant through memory-hard computations. The algorithm can be updated if ASICs threaten decentralization. The community is committed to keeping mining accessible to GPU miners. Read more about <a href=\\"
-    },
-    "team": {
-      "question": "Ergo開発チームはどの程度安定していますか？",
-      "answer": "Ergo has a strong, active development team led by experienced cryptographers and blockchain researchers. The project is open-source with regular updates and a clear roadmap. Check the <a href=\\"
-    },
-    "pools": {
-      "question": "どのマイニングプールがErgoをサポートしていますか？",
-      "answer": "人気のErgoマイニングプールにはHerominers、Woolypooly、2Miners、Nanopool、F2Poolがあります。それぞれ異なる手数料構造と支払い方法を持ちます。大規模な操作にはソロマイニングも実行可能です。詳細はこのページの完全なプール比較を参照してください。"
-    },
-    "hardware": {
-      "question": "What",
-      "answer": "少なくとも4GB VRAMのGPUが必要です。NVIDIA GTX 1060 6GBまたはAMD RX 580 8GBが良い出発点です。RTX 3070+やRX 6700 XT+などのより強力なカードはより収益性があります。詳細な推奨事項と最適化のヒントについては、このページのハードウェアガイドを確認してください。"
+    "answers": {
+      "hardware": "VRAMが8 GB以上のGPUが必要です。NVIDIA RTX 3060 12GBやAMD RX 580 8GBが始めやすく、RTX 3070、RX 6700 XT、より新しいカードはさらに高速です。おすすめと最適化のコツは、上の<a>ハードウェアガイド</a>をご覧ください。",
+      "profit": "電気料金、ハードウェアの効率、ERGの価格、ネットワークの難易度、プールの手数料、税金によって変わり、どれも日々変動します。ハードウェアを買う前に、<a>minerstat</a>や<b>WhatToMine</b>などの外部の計算ツールで確認してください。カードや電気料金によっては赤字になります。",
+      "asic": "Ergoが使うAutolykosは、大量のメモリを必要とする計算でASICに対抗するアルゴリズムです。ASICが分散性を脅かす場合は更新でき、コミュニティはマイニングをGPUに開かれたものにしておきたいと考えています。詳しくは<a>ErgoのPoWの設計</a>をご覧ください。",
+      "team": "Ergoは、経験豊富な暗号学者とブロックチェーン研究者が始めたオープンソースのプロジェクトです。開発の様子は自分で確かめられます。<a>GitHubでの活動</a>を見て、<b>Discord</b>に参加してください。",
+      "rent": "使われていないボックスは時間とともに保管料を支払い、それはブロック報酬に加えてマイナーに渡ります。そのため、エミッションが終わった後もマイナーには動機が残ります。詳しくは<a>ストレージレント</a>をご覧ください。",
+      "poolsQuestion": "Ergoに対応しているマイニングプールは？",
+      "pools": "よく知られたプールには、HeroMiners、WoolyPooly、2Miners、Nanopool、F2Poolがあります。手数料と支払い方法が異なります。大規模な運用ではソロマイニングも可能です。詳しくは上の<a>プールの比較</a>をご覧ください。"
     }
   }
 }

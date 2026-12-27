@@ -1,5 +1,7 @@
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/Standards")
 
 const standards = [
   { title: "Identity & Security", href: "/docs/ecosystem/Standards/Identity-Security" },

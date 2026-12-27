@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Build on Ergo",
+    "breadcrumb": "Build",
+    "description": "Run the example for paying AI agents, write contracts in the browser, and find test coins, tools and documentation for the Ergo blockchain.",
+    "intro": "Start with the example for paying agents, or go straight to the tools.",
+    "quickstart": "A whole paid job on your computer, with the contract and its tests.",
+    "playground": "Write a contract and compile it in the browser. Nothing to install.",
+    "patterns": "Short contracts with explanations: time locks, shared wallets, auctions and more.",
+    "tools": "Test coins, a look into addresses, boxes and transactions, and a calculator for hashes.",
+    "docs": "How boxes, transactions and the contract language work."
+  },
   "buildPage": {
     "hero": {
       "tag": "Technical Architecture",
-      "titleStart": "Agent Payment Stack: ",
-      "titleHighlight": "Reference Architecture",
-      "description": "Reference architecture for testnet builders: Accord agreements, verification receipts, settlement receipts, wallet policy and Note/Reserve-style programmable credit patterns. Use this as a design map, not a production mainnet blueprint.",
+      "titleStart": "Credit between agents: ",
+      "titleHighlight": "how it could work",
+      "description": "An idea with code: a reserve holds the money, notes promise a part of it, and a contract checks the conditions. It is a prototype for the test network, not ready for real money.",
       "ctaChainCash": "ChainCash repo",
       "ctaCodeExamples": "Code examples",
       "ctaLiveDemos": "Testnet demos"
     },
     "breadcrumbs": {
       "agentEconomy": "Agent Economy",
-      "agentPayments": "Agent Payments"
+      "agentPayments": "Credit between agents"
     },
     "primitives": {
       "sectionLabel": "The Four Primitives",
@@ -189,44 +200,44 @@
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "Build",
-    "breadcrumbQuickstart": "Quickstart",
-    "badge": "Under 10 minutes",
-    "heroTitle1": "First agent payment",
-    "heroTitle2": "on Ergo testnet.",
-    "heroDescription": "No theory. No setup ceremony. One npm package, 30 lines, one command — and you see a real transaction on Ergo testnet explorer.",
-    "prerequisitesTitle": "Prerequisites",
-    "prereq1": "Node.js 18+ installed",
-    "prereq2": "A testnet address (create one in Nautilus wallet → Settings → Testnet mode)",
-    "prereq3": "Testnet ERG from faucet at testnet.ergofaucet.org",
-    "prereq4": "5 minutes of uninterrupted focus",
-    "copied": "Copied",
+    "seo": {
+      "title": "Quickstart: a paid job for an AI agent",
+      "description": "Download the example, run it without a wallet, look at the contract, and repeat the job on the Ergo test network with free test coins."
+    },
+    "breadcrumb": "Quickstart",
+    "title": "Run a whole job on your computer",
+    "intro": "You will see one job that is accepted and paid, and one that misses its deadline. You need Node.js 20 or newer. You need neither a wallet nor coins.",
     "copy": "Copy",
-    "step1Title": "Install Fleet SDK",
-    "step1Time": "30 seconds",
-    "step1Note": "Fleet SDK is the official TypeScript/JS SDK for Ergo. Works in Node.js and browsers.",
-    "step2Title": "Create agent-pay.js",
-    "step2Time": "2 minutes",
-    "step2Note": "This script fetches your testnet UTxOs, builds a transaction, and outputs the unsigned TX object.",
-    "step3Title": "Run the script",
-    "step3Time": "10 seconds",
-    "step3Note": "You'll see the unsigned transaction JSON. Sign it with Nautilus (browser) or a server-side key, then POST to /api/v1/transactions.",
-    "step4Title": "Add a Note (agent payment)",
-    "step4Time": "5 minutes",
-    "step4Note": "This extends the basic TX to create a Note — a bearer instrument with a task hash register. The receiver redeems it against a Reserve.",
-    "explorerTitle": "See your TX on explorer",
-    "explorerDescription": "After submitting, your transaction appears on Ergo testnet explorer. Paste your TX ID at:",
-    "whatsNextTitle": "What's next",
-    "nextCard1Title": "Agent Payments Architecture",
-    "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — the full technical reference",
-    "nextCard2Title": "7-Step Playbook",
-    "nextCard2Desc": "From environment setup to testnet demos and audit-gated release planning",
-    "nextCard3Title": "Testnet Demos",
-    "nextCard3Desc": "See working agent payment flows on Ergo testnet, open source",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "Open source examples: basic payment, Note IOU, acceptance predicate",
-    "readMore": "Read more",
-    "ctaTitle": "Ready to go deeper?",
-    "ctaDescription": "The quickstart gets you moving. The full architecture reference and 7-step playbook are waiting."
+    "copied": "Copied",
+    "run": {
+      "title": "1. Download and run it",
+      "text": "The example is a small folder in the code of this site.",
+      "output": "This is what you will see:"
+    },
+    "contract": {
+      "title": "2. Look at the contract",
+      "text": "These {lines} lines decide about the money. Everything else in the folder only builds transactions and collects signatures.",
+      "tests": "Every rule has a test. Change something in the contract and run them again:"
+    },
+    "testnet": {
+      "title": "3. Do it on the test network",
+      "text": "The same job on the public test network of Ergo. The example creates its own keys, tells you where to get free test coins, and gives you a link to every transaction. A new block comes every few minutes, so this takes about 20 minutes, mostly waiting.",
+      "late": "And this is a job that nobody accepts:"
+    },
+    "use": {
+      "title": "4. Use it in your project",
+      "lock": "The client locks the money:",
+      "check": "The agent checks the contract before it starts to work:",
+      "accept": "Two reviewers accept the result. Each of them signs on their own computer. What they send to each other contains no keys:"
+    },
+    "warning": {
+      "title": "Before you use real money",
+      "text": "The contract has tests, but nobody independent has audited it. Have that done before you put real money into it."
+    },
+    "next": {
+      "playground": "Change the contract in the playground",
+      "patterns": "More contract examples",
+      "status": "What works today"
+    }
   }
 }

@@ -2,8 +2,6 @@
   "faq": {
     "title": "Sık Sorulan Sorular",
     "subtitle": "Ergo blok zinciri, teknolojisi ve ekosistemi hakkında sık sorulan sorulara yanıt bulun.",
-    "searchPlaceholder": "Soru ara...",
-    "noResults": "Aramanızla eşleşen soru bulunamadı.",
     "categories": {
       "all": "Tüm Sorular",
       "basics": "Temel Bilgiler",
@@ -11,78 +9,6 @@
       "gettingStarted": "Başlarken",
       "ecosystem": "Ekosistem",
       "community": "Topluluk"
-    },
-    "questions": {
-      "basics": {
-        "whatIsErgo": {
-          "q": "Ergo nedir?",
-          "a": "Ergo, merkeziyetsiz, sansüre dirençli ve güvenli finansal sözleşmeler aracılığıyla ekonomik özgürlüğü ön planda tutan yeni nesil bir akıllı sözleşme platformudur."
-        },
-        "howDifferent": {
-          "q": "Ergo diğer blok zincirlerinden nasıl farklıdır?",
-          "a": "Ergo, kanıtlanmış kriptografik özellikleri eUTXO modeli, depolama kirası ve Sigma protokolleri gibi yenilikçi yaklaşımlarla birleştirerek gelişmiş güvenlik ve sürdürülebilirlik sağlar."
-        },
-        "ergToken": {
-          "q": "ERG token nedir?",
-          "a": "ERG, işlem ücretleri, akıllı sözleşme yürütme ve depolama kirası için kullanılan Ergo'nun yerel kripto parasıdır. 97.7 milyon token sabit arz tavanına sahiptir."
-        }
-      },
-      "technologyFaq": {
-        "eUTXO": {
-          "q": "eUTXO modeli nedir?",
-          "a": "Genişletilmiş UTXO (eUTXO), Bitcoin'in UTXO güvenliğini Ethereum'un akıllı sözleşme ifade zenginliğiyle birleştirerek daha öngörülebilir ve güvenli dApp'ler sağlar."
-        },
-        "autolykos": {
-          "q": "Autolykos konsensüsü nedir?",
-          "a": "Autolykos v2, bellek yoğun olmak ve merkeziyetsiz madenciliği teşvik etmek üzere tasarlanmış Ergo'nun ASIC dirençli Proof-of-Work algoritmasıdır."
-        },
-        "sigmaProtocols": {
-          "q": "Sigma protokolleri nelerdir?",
-          "a": "Sigma protokolleri, hassas bilgileri açıklamadan gizlilik ve karmaşık akıllı sözleşmeler için güçlü kriptografik kanıtlar sağlar."
-        }
-      },
-      "gettingStarted": {
-        "getErg": {
-          "q": "ERG token'larını nasıl edinebilirim?",
-          "a": "ERG'yi KuCoin, Gate.io veya CoinEx gibi borsalarda satın alabilir ya da madencilik veya ekosisteme katılım yoluyla kazanabilirsiniz."
-        },
-        "wallet": {
-          "q": "Hangi cüzdanı kullanmalıyım?",
-          "a": "Popüler seçenekler arasında Nautilus (tarayıcı uzantısı), resmi mobil cüzdanlar veya maksimum güvenlik için Ledger gibi donanım cüzdanları yer alır."
-        },
-        "startMining": {
-          "q": "ERG madenciliğine nasıl başlarım?",
-          "a": "ERG'yi GPU madencileri kullanarak çıkarabilirsiniz. Havuz önerileri ve kurulum talimatları için madencilik rehberimizi inceleyin."
-        }
-      },
-      "ecosystem": {
-        "dApps": {
-          "q": "Ergo'da hangi dApp'ler mevcut?",
-          "a": "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Always verify each project current operational status before using real funds."
-        },
-        "defi": {
-          "q": "Hangi DeFi seçenekleri mevcut?",
-          "a": "Ergo, algoritmik stablecoin'ler (SigmaUSD), merkeziyetsiz borsalar, borç verme protokolleri ve getiri çiftçiliği fırsatları sunar."
-        },
-        "nfts": {
-          "q": "Ergo NFT'leri destekliyor mu?",
-          "a": "Evet! Ergo, pazar yerleri, oluşturma araçları ve telif hakkı uygulama gibi benzersiz özelliklerle canlı bir NFT ekosistemine sahiptir."
-        }
-      },
-      "community": {
-        "getHelp": {
-          "q": "Nereden yardım alabilirim?",
-          "a": "Discord'umuza, Telegram'ımıza katılın veya Ergo Forumu'nu ziyaret edin. Topluluk sıcak kanlıdır ve her zaman yeni gelenlere yardım etmeye hazırdır."
-        },
-        "contribute": {
-          "q": "Ergo'ya nasıl katkıda bulunabilirim?",
-          "a": "Geliştirme, belgeleme, topluluk desteği, içerik oluşturma veya ekosistem hibeleri başvurusu yoluyla katkıda bulunabilirsiniz."
-        },
-        "stayUpdated": {
-          "q": "Ergo haberleriyle nasıl güncel kalabilirim?",
-          "a": "Twitter'da @ergoplatformorg'u takip edin, Discord/Telegram'ımıza katılın, bültene abone olun veya resmi blogu kontrol edin."
-        }
-      }
     }
   },
   "faqPage": {
@@ -112,10 +38,6 @@
       "wallets": "Cüzdanlar",
       "mining": "Madencilik"
     },
-    "levels": {
-      "beginner": "başlangıç",
-      "technical": "teknik"
-    },
     "noResults": {
       "title": "Soru bulunamadı",
       "subtitle": "Farklı bir arama veya kategori deneyin"
@@ -138,30 +60,7 @@
     "cta": {
       "title": "Güncel kalın",
       "description": "Yeni SSS'leri, kılavuzları ve önemli ağ güncellemelerini gelen kutunuza alın."
-    },
-    "seo": {
-      "title": "Ergo SSS — 50'den Fazla Yaygın Sorunun Yanıtları | Ergo",
-      "description": "Ergo blok zinciri hakkında 50'den fazla yanıtlanmış soru. Cüzdanlar, madencilik, DeFi, gizlilik, eUTXO, ErgoScript — ihtiyacınızı saniyeler içinde bulun.",
-      "ogTitle": "Ergo SSS — 50'den Fazla Yaygın Sorunun Yanıtları",
-      "ogDescription": "Ergo blok zinciri hakkında 50'den fazla yanıtlanmış soru. Cüzdanlar, madencilik, DeFi, gizlilik — saniyeler içinde bulun.",
-      "twitterTitle": "Ergo SSS — 50'den Fazla Yaygın Sorunun Yanıtları",
-      "twitterDescription": "Ergo hakkında 50'den fazla yanıtlanmış soru. Cüzdanlar, madencilik, DeFi, gizlilik — saniyeler içinde yanıt bulun."
-    },
-    "schema": {
-      "breadcrumbs": {
-        "faq": "SSS"
-      }
     }
-  },
-  "learnFaq": {
-    "title": "Öğrenme SSS",
-    "description": "Ergo'yu öğrenmekle ilgili sık sorulan sorular",
-    "subtitle": "Yaygın sorular ve ayrıntılı yanıtlar"
-  },
-  "startFaq": {
-    "title": "Başlarken SSS",
-    "description": "Ergo'ya yeni başlayanlar için temel sorular",
-    "subtitle": "Ergo blok zinciriyle ilk adımlarınız"
   },
   "faqData": {
     "beginner-what-is-ergo": {
@@ -173,24 +72,24 @@
       "answer": "Hayır, Ergo merkeziyetsiz, açık kaynaklı bir protokoldür. Ergo Vakfı, geliştirmeyi destekleyen kâr amacı gütmeyen bir topluluk kuruluşudur ancak ağı kontrol etmez."
     },
     "beginner-fair-launch": {
-      "question": "\"Adil lansman\" ne anlama gelir?",
+      "question": "\"Adil lansman\" ne demektir?",
       "answer": "Ergo, kurucular için İlk Para Teklifi (ICO) veya ön madencilik token'ı yapmadı. Bu, daha adil bir dağıtım sağlar; çünkü herkes ilk günden itibaren madencilik yoluyla ERG edinmek için eşit fırsata sahipti."
     },
     "beginner-ergo-vs-btc-eth": {
       "question": "Ergo Bitcoin veya Ethereum'dan nasıl farklıdır?",
-      "answer": "Bitcoin'e karşı: Ergo yalnızca para birimi değil, gelişmiş akıllı sözleşmeleri destekler. \\n Ethereum'a karşı: Ergo, gelişmiş güvenlik ve öngörülebilir ücretler için eUTXO modelini kullanır ve Proof-of-Work olmaya devam eder."
+      "answer": "Bitcoin'e karşı: Ergo yalnızca para birimi değil, gelişmiş akıllı sözleşmeleri destekler.\nEthereum'a karşı: Ergo, gelişmiş güvenlik ve öngörülebilir ücretler için eUTXO modelini kullanır ve Proof-of-Work olmaya devam eder."
     },
     "beginner-eutxo": {
       "question": "eUTXO nedir?",
-      "answer": "Genişletilmiş UTXO modeli, verileri ve mantığı doğrudan"
+      "answer": "Genişletilmiş UTXO modeli, verileri ve mantığı doğrudan para \"kutularına\" bağlar. Bu, akıllı sözleşme güvenliğini ve ücretlerin öngörülebilirliğini artırır ve hesap modeline göre daha iyi ölçeklenir."
     },
     "beginner-ergoscript": {
       "question": "ErgoScript nedir?",
-      "answer": "ErgoScript, Ergo üzerinde akıllı sözleşmeler yazmak için güçlü ve güvenli bir programlama dilidir. Ergo'yu kullanmak için kod bilmenize gerek yoktur; bu"
+      "answer": "ErgoScript, Ergo'da akıllı sözleşme yazmak için kullanılan güçlü ve güvenli programlama dilidir. Ergo'yu kullanmak için kod bilmeniz gerekmez; bu, geliştiriciler için bir araçtır."
     },
     "beginner-sigma-protocols": {
       "question": "Sigma Protokolleri nelerdir?",
-      "answer": "Bunlar, Ergo'nun içine yerleştirilmiş gelişmiş sıfır bilgi kanıtlarıdır"
+      "answer": "Bunlar, Ergo'nun çekirdeğine yerleştirilmiş gelişmiş sıfır bilgi kanıtlarıdır. ErgoMixer gibi gizlilik özelliklerini, karmaşık çok taraflı sözleşmeleri ve güvenli çoklu imza düzenlerini mümkün kılarlar."
     },
     "beginner-erg-use": {
       "question": "ERG coin ne için kullanılır?",
@@ -206,7 +105,7 @@
     },
     "beginner-dapps": {
       "question": "Ergo'da ne tür dApp'ler var?",
-      "answer": "Ergo"
+      "answer": "Ergo ekosisteminde DeFi projeleri (SigmaUSD ve test aşamasındaki DuckPools), gizlilik araçları (ErgoMixer), NFT pazar yerleri (SkyHarbor), zincirler arası köprüler (Rosen) ve gelişmekte olan bir ajan ekonomisi altyapısı (ikisi de testnet'te prototip olan Accord Protocol ve ChainCash) bulunur. ErgoDocs, ErgoDEX ve Spectrum'un geçmişini belgeler. Eski ergodex.io alan adı artık Crux Finance'e yönlendirir. Para yatırmadan önce projenin güncel durumunu mutlaka kontrol edin."
     },
     "beginner-ergomixer": {
       "question": "ErgoMixer nedir?",
@@ -217,12 +116,12 @@
       "answer": "Ergo merkeziyetsiz ve topluluk odaklıdır. Protokol değişiklikleri, madencilerin destek sinyali verdiği Ergo İyileştirme Önerileri (EIP'ler) aracılığıyla tartışılır ve resmileştirilir."
     },
     "beginner-contribute": {
-      "question": "Bilmiyorsam nasıl katkıda bulunabilirim?",
+      "question": "Geliştirici değilsem nasıl katkıda bulunabilirim?",
       "answer": "Topluluk desteği, içerik oluşturma (makaleler, videolar), çeviri, dApp testi veya Ergo hakkında farkındalık yaratma konularında yardımcı olabilirsiniz."
     },
     "tech-what-is-ergo": {
       "question": "Ergo nedir?",
-      "answer": "Ergo, merkeziyetsiz uygulamaların (dApp) geliştirilmesi için tasarlanmış programlanabilir bir blockchain protokolüdür; finansal sözleşmelerin uygulanması için verimli, güvenli ve erişilebilir bir ortam oluşturmaya özellikle önem verir. 2019'da başlatılan platform, Bitcoin'in güvenlik avantajlarını benzersiz bir şekilde birleştirir"
+      "answer": "Ergo, merkeziyetsiz uygulamalar (dApp'ler) geliştirmek için tasarlanmış programlanabilir bir blokzincir protokolüdür; finansal sözleşmeler için verimli, güvenli ve erişilebilir bir ortam sunmaya odaklanır. 2019'da başlatılan platform, Bitcoin'in UTXO modelinin güvenlik avantajlarını gelişmiş kriptografik özelliklerle ve güçlü akıllı sözleşme dili ErgoScript ile birleştirir."
     },
     "tech-ergo-vision": {
       "question": "Ergo'nun temel hedefi veya vizyonu nedir?",
@@ -234,27 +133,27 @@
     },
     "tech-ergo-manifesto": {
       "question": "Ergo Manifestosu nedir ve gizlilik hakkındaki temel fikirleri nelerdir?",
-      "answer": "Kurucu ortak Alex Chepurnoy tarafından kaleme alınan Ergo Manifestosu, finansal gizliliğin temel bir insan hakkı olduğunu ifade eder. Temel fikirler şunlardır: hayatta kalma ve otoriter kontrole karşı koruma aracı olarak gizlilik, finansal varlıklara el koyulmasına karşı savunma, düzenleme istikrarının olmadığının kabulü"
+      "answer": "Kurucu ortak Alex Chepurnoy'un yazdığı Ergo Manifestosu, finansal gizliliğin temel bir insan hakkı olduğunu savunur. Temel fikirler: hayatta kalma ve otoriter denetime karşı korunma aracı olarak gizlilik, finansal varlıklara el konulmasına karşı savunma, düzenleyici istikrarın garanti olmadığının kabulü ve ErgoMixer ile Sigma protokolleri gibi araçlarla saklama gerektirmeyen, merkeziyetsiz gizlilik mekanizmalarının desteklenmesi."
     },
     "tech-why-named-ergo": {
-      "question": "Neden \"Ergo\" adını taşıyor?",
-      "answer": "\"Ergo\" adı"
+      "question": "Neden \"Ergo\" adı verildi?",
+      "answer": "\"Ergo\" adının birden çok anlamı vardır. Latincede ergo \"öyleyse, dolayısıyla\" demektir; mantıksal tutarlılığı ve verimli çalışmayı yansıtır. Yunancada ἔργον (ergon) \"iş\" anlamına gelir ve Proof-of-Work mutabakatına gönderme yapar. Ayrıca kullanıcı dostu tasarımı vurgulayan ergonomiyi çağrıştırır. ERG simgesi, fizikte bir iş ve enerji birimi olan \"erg\"e bağlanır."
     },
     "tech-ergo-launch": {
       "question": "Ergo ne zaman başlatıldı? ICO var mıydı?",
-      "answer": "Ergo\\"
+      "answer": "Ergo'nun ana ağı 1 Temmuz 2019'da başladı; ilk fikirler 2016'ya uzanır. Ergo'da ICO, ön madencilik veya özel satış olmadı: ERG'nin esas olarak madencilikle elde edilebildiği bir \"adil lansman\"dı. Ergo Foundation'a toplam arzın %4,43'ü ayrıldı; bu pay ilk 2,5 yılda ödendi ve ekosistemin geliştirilmesi için kullanılır."
     },
     "tech-consensus-mechanism": {
       "question": "Ergo hangi konsensüs mekanizmasını kullanır?",
-      "answer": "Ergo, Autolykos algoritmasını kullanan bir Proof-of-Work (PoW) konsensüs mekanizması kullanır. PoW şu nedenlerle seçilmiştir:"
+      "answer": "Ergo, Autolykos algoritmasıyla Proof-of-Work (PoW) mutabakatını kullanır. PoW; token dağıtımında \"gerçekten adil bir başlangıç\" ve \"en yüksek merkeziyetsizlik derecesi\" sağladığı, kapsamlı biçimde araştırıldığı, \"çok yüksek güvenlik garantileri\" verdiği ve \"hafif istemcilere uygun\" olduğu için seçildi."
     },
     "tech-autolykos-algorithm": {
       "question": "Autolykos nedir ve nasıl farklıdır?",
-      "answer": "Autolykos, Ergo'nun"
+      "answer": "Autolykos, Ergo'ya özgü PoW algoritmasıdır. Sürüm 1 \"havuzlara dirençliydi\": bulmacaları dışarıya devredilemezdi. Güncel olan sürüm 2 madencilik havuzlarına izin verir, ancak ASIC direncini ve GPU uyumunu korur. Yoğun bellek kullanır (başlangıçta yaklaşık 2 GB, zamanla artar), SHA-256'ya göre daha az enerji harcar ve k-toplam problemine dayanır. En az 8 GB VRAM'li bir GPU gerektirir."
     },
     "tech-eutxo-model": {
-      "question": "eUTXO modeli nedir ve Bitcoin'den nasıl farklıdır?",
-      "answer": "Genişletilmiş UTXO (eUTXO) modeli, Bitcoin'in üzerine inşa edilmiştir"
+      "question": "eUTXO modeli nedir ve Bitcoin'in UTXO'sundan ya da Ethereum'un hesap modelinden farkı nedir?",
+      "answer": "Genişletilmiş UTXO (eUTXO) modeli, Bitcoin'in UTXO sistemi üzerine kurulur ve zengin veri ile mantık yetenekleri ekler. Bitcoin'in sınırlı betiklerinden veya Ethereum'un değiştirilebilir hesap bakiyelerinden farklı olarak eUTXO, değer, karmaşık betikler ve \"yazmaçlarda\" rastgele veri tutabilen \"kutular\" kullanır. Böylece gelişmiş akıllı sözleşmeler mümkün olur; paralel işleme ve öngörülebilir maliyet gibi UTXO avantajları da korunur."
     },
     "tech-eutxo-advantages": {
       "question": "eUTXO'nun Ergo için avantajları nelerdir?",
@@ -262,27 +161,27 @@
     },
     "tech-smart-contracts-ergo": {
       "question": "Ergo'daki akıllı sözleşmeler nelerdir?",
-      "answer": "Ergo üzerindeki akıllı sözleşmeler, önceden tanımlanmış koşulları otomatik olarak uygulayan kendi kendine çalışan kodlardır. Her"
+      "answer": "Ergo'daki akıllı sözleşmeler, önceden belirlenmiş koşulları otomatik olarak uygulayan, kendi kendine çalışan kodlardır. Her \"coin\" (UTXO veya kutu), harcama koşullarını belirleyen bir ErgoScript programıyla korunur. Bu \"sözleşmeli para\" anlayışında mantık doğrudan dijital varlıklara bağlıdır; varlığa dayalı tokenler, türevler, emanet hizmetleri ve merkeziyetsiz mikro kredi gibi karmaşık finansal araçlar mümkün olur."
     },
     "tech-ergoscript-features": {
       "question": "ErgoScript nedir ve temel özellikleri nelerdir?",
-      "answer": "ErgoScript, Ergo'nun"
+      "answer": "ErgoScript, Ergo'nun Scala tabanlı akıllı sözleşme dilidir. Başlıca özellikleri: karmaşık finansal sözleşmeler için güvenlik ve ifade gücü, tasarımla güvenlik (açıkları önlemek için bilinçli olarak Turing-tam değildir), sıfır bilgi kanıtları için Sigma Protokolleriyle derin bütünleşme, işlem ve blok verilerine erişim ve kodun doğrulanmasını kolaylaştıran işlevsel programlama yaklaşımı."
     },
     "tech-ergoscript-vs-solidity": {
       "question": "ErgoScript Solidity ile nasıl karşılaştırılır?",
       "answer": "ErgoScript (Ergo/eUTXO) - Solidity (Ethereum/Hesap): ErgoScript, yerleşik kriptografik ilkellerle güvenliği ve ifade zenginliğini ön plana çıkarırken, Solidity kullanım kolaylığına odaklanır. ErgoScript Scala tabanlı ve fonksiyoneldir, Solidity ise JavaScript benzeridir. ErgoScript daha öngörülebilir maliyetler ve yerel gizlilik özellikleri sunarken, Solidity şu anda daha büyük bir ekosisteme ve daha fazla geliştirme aracına sahiptir."
     },
     "tech-boxes-ergoscript": {
-      "question": "ErgoScript'te \"box\" nedir?",
-      "answer": "Box'lar, Ergo'nun"
+      "question": "ErgoScript'te \"kutular\" nedir?",
+      "answer": "Kutular, Ergo'nun geliştirilmiş UTXO'larıdır. Her kutu bir değer (ERG veya token), koruyucu bir betik (harcama koşulları) ve rastgele veri saklamak için veri yazmaçları (R0–R9) içerir. Bu sayede kutular durum taşıyabilir ve karmaşık dApp mantığına katılabilir. Akıllı sözleşmeler girdi kutularındaki verileri okur ve güncellenmiş verilerle yeni çıktı kutuları oluşturur; durum geçişlerinin temeli budur."
     },
     "tech-sigma-protocols": {
       "question": "Sigma Protokolleri nelerdir ve gizliliği nasıl artırır?",
-      "answer": "Sigma Protokolleri, sırları açıklamadan bilgi kanıtlamaya olanak tanıyan verimli, birleştirilebilir sıfır-bilgi kanıtlarıdır. Şunları mümkün kılar: çok imzalı cüzdanlar, halka imzaları (anonimlik için), eşik imzaları, atomik takaslar ve ErgoMixer'i destekler. They"
+      "answer": "Sigma Protokolleri, bir sırrı açıklamadan bildiğinizi kanıtlamanızı sağlayan verimli ve birleştirilebilir sıfır bilgi kanıtlarıdır. Çoklu imzalı cüzdanları, halka imzaları (anonimlik için), eşik imzalarını ve atomik takasları mümkün kılar, ErgoMixer'ı çalıştırırlar. ErgoScript ile derinden bütünleşik oldukları için geliştiriciler güçlü kriptografik araçlara doğrudan erişir."
     },
     "tech-zero-knowledge-proofs": {
       "question": "Ergo Sıfır-Bilgi Kanıtları sunuyor mu?",
-      "answer": "Evet, Ergo, Sigma Protokolleri aracılığıyla ayrık logaritma tabanlı sıfır bilgi kanıtları için güçlü destek sağlar. Bunlar, gizlilik koruyan özellikler, karmaşık kimlik doğrulama şemaları ve ErgoMixer gibi uygulamalarda aktif olarak kullanılmaktadır. ErgoScript şöyle tanımlanmaktadır:"
+      "answer": "Evet, Ergo ayrık logaritmaya dayalı sıfır bilgi kanıtlarını Sigma Protokolleri üzerinden destekler. Bunlar gizlilik özelliklerinde, karmaşık kimlik doğrulama düzenlerinde ve ErgoMixer gibi uygulamalarda kullanılır. ErgoScript \"Σ-protokollerine dayalı\" olarak tanımlanır: ZKP yetenekleri akıllı sözleşmelerin yürütülmesine işlenmiştir."
     },
     "tech-ergomixer": {
       "question": "ErgoMixer nedir ve nasıl çalışır?",
@@ -293,8 +192,8 @@
       "answer": "Ergo'da gizlilik zorunlu değil, isteğe bağlıdır. Bu, çeşitli kullanım senaryoları için esneklik sağlar — bazı uygulamaların şeffaflığa (hayır kurumları gibi) ihtiyacı varken, diğerleri gizliliğe ihtiyaç duyar. İsteğe bağlı gizlilik, zengin akıllı sözleşme işlevselliğini, daha geniş benimsemeyi, düzenleyici uyumu ve kullanıcı özerkliğini mümkün kılar. Kullanıcılar gerektiğinde ErgoMixer gibi gizlilik araçlarını seçebilir."
     },
     "tech-storage-rent": {
-      "question": "\"Depolama kirası\" nedir?",
-      "answer": "Depolama kirası, 4+ yıl boyunca hareketsiz kalan UTXO'lara uygulanan bir ücrettir (her 4 yılda bir tipik bir box başına yaklaşık 0,14 ERG). Şu amaçlarla mevcuttur: kullanılmayan UTXO'ları geri dönüştürerek blockchain şişmesini önlemek"
+      "question": "\"Depolama kirası\" nedir ve neden vardır?",
+      "answer": "Depolama kirası, 4 yıldan uzun süre hareketsiz kalan UTXO'lardan alınan bir ücrettir (tipik bir kutu için 4 yılda yaklaşık 0,14 ERG). Amacı; \"toz\" ve kayıp coinleri yeniden dolaşıma sokarak blokzincirin şişmesini önlemek, madencilere blok ödüllerinin ötesinde uzun vadeli gelir sağlamak ve ağı verimli tutmaktır. 4 yıl dolmadan fonları taşımak yeterlidir; süre yeniden başlar."
     },
     "tech-long-term-survivability": {
       "question": "Ergo uzun vadeli hayatta kalınabilirliği ve kendi kendini değiştirebilirliği nasıl hedefler?",
@@ -305,28 +204,28 @@
       "answer": "Non-Interactive Proofs of Proof-of-Work (NIPOPOWs), tam zinciri indirmeden blok zinciri olaylarının verimli şekilde doğrulanmasına olanak tanır. Ergo bunları şunlar için kullanır: ultra-hafif istemciler (mobil cüzdanlar), güvensiz zincirler arası köprüler ve verimli yan zincirler. Doğrulamayı çok daha hızlı ve hafif hale getirerek doğrusal yerine logaritmik boyutlu kanıtlar sağlar."
     },
     "tech-tokenomics": {
-      "question": "Ergo'nun tokenomikleri nedir?",
-      "answer": "ERG, yaklaşık 97.7 milyon coin sabit arz tavanına sahiptir. Emisyon, blok başına 75 ERG ile başladı ve zamanla azaldı. ICO veya ön madencilik gerçekleşmedi. Ergo Vakfı, emisyon dönemi boyunca toplam arzın %4.43'ünü alır. Depolama kirası, emisyon sona erdikten sonra sürdürülebilir uzun vadeli madenci ödülleri sağlar."
+      "question": "Ergo'nun token ekonomisi nasıldır?",
+      "answer": "ERG, yaklaşık 97.7 milyon coin sabit arz tavanına sahiptir. Emisyon, blok başına 75 ERG ile başladı ve zamanla azaldı. ICO veya ön madencilik gerçekleşmedi. Ergo Foundation ilk 2,5 yılda toplam arzın %4,43'ünü aldı. Depolama kirası, emisyon sona erdikten sonra sürdürülebilir uzun vadeli madenci ödülleri sağlar."
     },
     "tech-sigmausd": {
       "question": "SigmaUSD nedir?",
-      "answer": "SigmaUSD, Ergo'nun"
+      "answer": "SigmaUSD, Ergo'nun dolara sabitlenmiş algoritmik stabil coinidir. Teminat olarak ERG kullanan AgeUSD protokolüne dayanır. SigmaRSV tokenleri oynaklığı üstlenir. Sistem, tasfiyeler için harici oracle'lara dayanmadan fazla teminatlandırmayı korur; bu da onu birçok alternatiften daha merkeziyetsiz kılar."
     },
     "tech-oracle-pools": {
       "question": "Oracle Havuzları nelerdir?",
-      "answer": "Oracle Pools, Ergo'nun"
+      "answer": "Oracle havuzları, Ergo'nun merkeziyetsiz oracle çözümüdür. Birden çok veri sağlayıcı zincir üzerinde veri yayımlar, sistem bunları birleştirerek güvenilir fiyat akışları üretir. SigmaUSD gibi Ergo üzerindeki DeFi protokolleri bu verileri kullanır. Tasarım, tek hata noktalarını ve manipülasyon riskini azaltır."
     },
     "tech-spectrum-dex": {
-      "question": "Spectrum DEX nedir?",
-      "answer": "Spectrum (formerly ErgoDEX) is a historical decentralized exchange reference on Ergo using AMM pools. The team published a sunset notice and froze contracts in February 2024, so treat it as a design/reference example rather than an active venue for new swaps or liquidity. Ergo eUTXO still provides useful DEX design properties such as atomic settlement and reduced common MEV patterns."
+      "question": "Spectrum Finance neydi?",
+      "answer": "Spectrum Finance (eski adıyla ErgoDEX), Ergo ve Cardano üzerinde AMM ve emir defteri sunan bir eUTXO DEX'iydi. ErgoDocs, kalan altyapıyı anlatır ve süren geliştirmeye dair az belirti olduğunu bildirir. Eski ergodex.io alan adı artık Crux Finance'e yönlendirir. Protokolün tasarımı, eUTXO üzerinde AMM mekaniğini incelemek için hâlâ yararlıdır. Bugün Ergo'da etkin bir DEX arıyorsanız, para yatırmadan önce ekosistem kaydından güncel durumunu kontrol edin."
     },
     "tech-rosen-bridge": {
       "question": "Rosen Bridge nedir?",
-      "answer": "Rosen Bridge, Ergo'yu diğer blok zincirlerine (Cardano, Bitcoin, Ethereum) bağlayan güvensiz bir zincirler arası köprüdür. Güvenliği sağlamak için izleyiciler ve koruyuculardan oluşan federe bir model kullanır. NIPOPOWs, zincirler arası işlemlerin verimli şekilde doğrulanmasını sağlar."
+      "answer": "Rosen Bridge, Ergo'yu Cardano, Bitcoin ve Ethereum gibi diğer blok zincirlerine bağlar. Gözlemciler transferleri bildirir, federatif bir muhafız grubu da bunları çoklu imzayla onaylar. Muhafızların çoğunluğu dürüst olduğu sürece köprü güvenlidir."
     },
     "tech-mining-requirements": {
       "question": "Ergo madenciliği için hangi donanıma ihtiyacım var?",
-      "answer": "Ergo madenciliği, en az 4GB VRAM'a sahip bir GPU gerektirir (6GB+ önerilir). Popüler seçenekler arasında NVIDIA RTX 3060 Ti, RTX 3070 veya AMD RX 6600 XT yer alır. Autolykos algoritması bellek yoğun ve ASIC dirençlidir; madenciliği sıradan GPU sahiplerine erişilebilir kılar."
+      "answer": "Ergo madenciliği için en az 8 GB VRAM'e sahip bir GPU gerekir (veri kümesi blok yüksekliğiyle büyüdüğü için 10 GB ve üzeri önerilir). Popüler seçenekler NVIDIA RTX 3060 Ti, RTX 3070 veya AMD RX 6600 XT'dir. Autolykos algoritması bellek yoğundur ve ASIC'e dirençlidir; bu sayede madencilik sıradan GPU sahiplerine açık kalır."
     },
     "tech-mining-pools": {
       "question": "Hangi madencilik havuzları Ergo'yu destekler?",

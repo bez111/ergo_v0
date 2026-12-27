@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Code, Cpu, Terminal, Globe, Layers } from "lucide-react";
+import { ArrowLeft, Cpu, Terminal, Globe, Layers } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/programming-languages")
 
 const cards = [
   {

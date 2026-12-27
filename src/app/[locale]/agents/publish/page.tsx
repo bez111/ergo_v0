@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -21,54 +23,21 @@ import {
   exampleAgentServiceManifest,
   validateAgentServiceManifest,
 } from "@/lib/agent-economy/agent-market"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const PATH = "/agents/publish"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Publish Agent Service | Ergo",
-    description:
-      "Operator-review flow for Ergo agent service manifests: validate capabilities, pricing, accepted payment rails, predicates, receipt expectations, evidence, and mainnet boundaries before registry inclusion.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Publish an Ergo Agent Service",
-      description:
-        "Validate a testnet agent service manifest before it can enter the bootstrap registry.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Publish agent service on Ergo",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Publish an Ergo Agent Service",
-      description:
-        "Manifest validation for agent services: capabilities, accepted Notes, predicates, receipts, evidence, and testnet posture.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
-    },
-    other: {
-      "ai-content-type": "agent-service-publish-flow",
-      "ai-topic": "Ergo agent service manifest, provider registry, autonomous work clearing, receipt-backed service publication",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agents/publish",
+    locale,
+    title: "Check the description of a service (draft)",
+    description: "A draft of the check that a description of a service has to pass before it can be listed.",
+    draft: true,
+  })
 }
 
 const validation = validateAgentServiceManifest(exampleAgentServiceManifest)
@@ -118,16 +87,15 @@ const jsonLd = {
   ],
 }
 
-export default function AgentServicePublishPage() {
+export default async function AgentServicePublishPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const guide = agentServicePublishGuide
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+      <DemoNotice draft />
+      <div className="min-h-screen text-white">
+        <JsonLd data={jsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
@@ -137,7 +105,7 @@ export default function AgentServicePublishPage() {
                 { name: "Agents", href: "/agents" },
                 { name: "Publish", href: PATH },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -193,7 +161,7 @@ export default function AgentServicePublishPage() {
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Publish posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -245,7 +213,7 @@ export default function AgentServicePublishPage() {
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
               {guide.review_steps.map((step, index) => (
                 <div key={step} className="rounded-lg border border-white/10 bg-black/75 p-5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10 font-mono text-xs font-bold text-orange-100">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10 font-mono text-xs font-bold text-orange-100">
                     {index + 1}
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-neutral-300">{step}</p>
@@ -256,7 +224,7 @@ export default function AgentServicePublishPage() {
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div>
               <SectionHeader
                 eyebrow="Validation gates"
@@ -295,13 +263,13 @@ export default function AgentServicePublishPage() {
               <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300">
                 Example manifest
               </div>
-              <pre className="mt-4 max-h-[620px] overflow-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
+              <pre tabIndex={0} className="mt-4 max-h-[620px] overflow-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
                 {JSON.stringify(exampleAgentServiceManifest, null, 2)}
               </pre>
               <div className="mt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300">
                 Example submit draft
               </div>
-              <pre className="mt-4 max-h-[380px] overflow-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
+              <pre tabIndex={0} className="mt-4 max-h-[380px] overflow-auto rounded-lg border border-white/10 bg-black/90 p-4 text-xs leading-relaxed text-neutral-300">
                 {JSON.stringify(submitDraft, null, 2)}
               </pre>
             </div>
@@ -335,7 +303,7 @@ export default function AgentServicePublishPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -353,7 +321,7 @@ function SectionHeader({ eyebrow, title, body }: { eyebrow: string; title: strin
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-sm text-orange-100">{value}</div>
     </div>
   )

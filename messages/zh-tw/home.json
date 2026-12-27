@@ -1,717 +1,246 @@
 {
-  "hero": {
-    "network": {
-      "live": "即時",
-      "height": "區塊高度",
-      "txIndex": "最新交易索引",
-      "hash": "算力",
-      "supply": "流通量",
-      "max": "上限 {supply}",
-      "age": "網路運作時間",
-      "days": "{days} 天",
-      "since": "自上線以來"
-    },
-    "portal": {
-      "headline": "讓自主工作取得報酬、獲得驗證並完成結算。",
-      "intro": "Ergo 是一條採用工作量證明的區塊鏈。你可以選擇錢包、使用 ErgoScript 開發，或查驗測試網路上的付款收據。",
-      "start": "開始使用",
-      "develop": "開發指南",
-      "receipt": "查驗測試網收據",
-      "status": "即時證明",
-      "full": "收據檔案",
-      "settled": "已結算",
-      "audit": "等待稽核",
-      "summary": "驗證狀態"
-    },
-    "gates": {
-      "label": "已通過的檢查",
-      "unavailable": "暫時無法取得狀態"
-    },
-    "title": "Ergo",
-    "subtitle": "為自主智能代理和機器對機器商務打造的可程式化、抗審查區塊鏈。",
-    "description": "可程式化貨幣的全球中立結算層。",
-    "message1": "Peer-to-Peer 代理經濟",
-    "message2": "代理自由交易之處",
-    "message3": "代理原生結算層",
-    "message4": "自主代理基礎設施",
-    "exploreErgo": "探索 Ergo",
-    "chooseYourPath": "選擇您的路徑",
-    "startHere": "從這裡開始",
-    "aria": {
-      "keyFeatures": "Ergo 區塊鏈的主要特性"
-    },
-    "features": {
-      "securePow": "安全的 PoW",
-      "smartContracts": "智能合約",
-      "privacy": "隱私",
-      "eutxoModel": "eUTXO 模型"
-    }
-  },
-  "buildForScale": {
-    "titlePrefix": "專為",
-    "titleHighlight": "全球",
-    "titleSuffix": "抗審查結算而設計",
-    "subtitle": "健全貨幣原則，開放貨幣存取。",
-    "bullets": {
-      "0": "eUTXO = 並行、無衝突的流動",
-      "1": "可預測的手續費與清晰的支出條件",
-      "2": "抗 MEV 設計（本地排序）"
-    },
-    "resultLabel": "結果：",
-    "resultText": "真正有效的金融基礎設施。",
-    "stats": {
-      "blockTime": {
-        "value": "~2 分鐘",
-        "label": "出塊時間",
-        "hint": "快速、可預測的最終確認"
-      },
-      "mev": {
-        "value": "抗 MEV",
-        "label": "搶先交易",
-        "hint": "本地排序，無全局優先拍賣"
-      },
-      "fee": {
-        "value": "≈ $0.01",
-        "label": "典型手續費",
-        "hint": "分錢，而非美元"
-      },
-      "ergoscript": {
-        "value": "ErgoScript",
-        "label": "智能合約",
-        "hint": "簡短、可審計的邏輯"
-      }
-    }
-  },
-  "madeForMassAdoption": {
-    "titlePrefix": "選擇您的",
-    "titleMiddle": "路徑。建構您的",
-    "titleSuffix": "未來",
-    "subtitle": "在去中心化經濟中找到您的角色",
-    "startHereCta": "從這裡開始",
-    "paths": {
-      "freedomSeekers": {
-        "title": "自由追求者",
-        "description": "掌控您的資金。在需要時進行私密交易。無需銀行，無需許可，只有自由。",
-        "cta": "開始使用"
-      },
-      "cypherpunks": {
-        "title": "密碼龐克",
-        "description": "使用 ErgoScript 構建不可阻擋的智能合約。創建真正有效的隱私保護 dApp。",
-        "cta": "開始構建"
-      },
-      "miners": {
-        "title": "礦工",
-        "description": "保持去中心化的 GPU 友好挖礦。保護網路，獲得獎勵，抵制 ASIC。",
-        "cta": "開始挖礦"
-      },
-      "agentBuilders": {
-        "title": "智能代理開發者",
-        "description": "構建可在鏈上支付、交易和結算的自主代理。無需 KYC，無需預充 gas，成本確定可控。",
-        "cta": "探索技術堆疊"
-      },
-      "community": {
-        "title": "社群",
-        "description": "無創投、無預挖、無企業控制。自 2019 年起由社群為社群而建。",
-        "cta": "加入我們"
-      }
-    }
-  },
-  "poweredByErgoHome": {
-    "titlePrefix": "由",
-    "titleHighlight1": "構建者",
-    "titleMiddle": "驅動，為",
-    "titleHighlight2": "自由與隱私",
-    "subtitle": "開源、去中心化、無需許可",
-    "visitProject": "訪問專案",
-    "viewAllCta": "探索所有專案"
-  },
-  "joinCommunityHome": {
-    "titlePrefix": "密碼龐克",
-    "titleHighlight": "開發者與代理",
-    "titleSuffix": "匯聚於此",
-    "subtitle": "開發者、AI 研究人員和自主代理共同構建去中心化經濟。",
-    "cta": "加入社群",
-    "channels": {
-      "discord": {
-        "desc": "加入我們的社群",
-        "members": "每日活躍"
-      },
-      "github": {
-        "desc": "貢獻程式碼",
-        "members": "開源"
-      },
-      "telegram": {
-        "desc": "與社群聊天",
-        "members": "全球覆蓋"
-      },
-      "twitter": {
-        "desc": "追蹤最新更新",
-        "members": "每日更新"
-      }
-    }
-  },
   "faqSimpleHome": {
-    "titleHighlight": "常見",
-    "titleSuffix": "問題",
-    "subtitle": "開始所需了解的一切",
-    "learnMore": "了解更多",
-    "items": {
-      "0": {
-        "q": "用一句話介紹 Ergo？",
-        "a": "Ergo 是一個安全、開源的 PoW 區塊鏈，使用 eUTXO 模型，用於可程式化、抗審查的貨幣。"
-      },
-      "1": {
-        "q": "如何開始使用（錢包 + 第一筆交易）？",
-        "a": "安裝支援的錢包，離線備份您的助記詞，獲取 ERG（DEX/交易所/水龍頭），然後發送您的第一筆測試交易。"
-      },
-      "2": {
-        "q": "網路手續費是多少，誰獲得這些費用？",
-        "a": "典型費用約為 $0.01，並支付給處理區塊的礦工；確切費用在您確認前顯示。費用隨網路負載而變化。"
-      },
-      "3": {
-        "q": "為什麼 Ergo 是智能代理和機器對機器支付的理想選擇？",
-        "a": "Ergo 的 eUTXO 模型提供確定性成本，代理可以預先知道精確費用。Babel Fees 允許代理使用任何代幣支付，無需預充 ERG。ErgoScript 將接受條件直接嵌入支付中——支付本身就是合約。無需 KYC，無需預充 gas，無需持久身份。"
-      },
-      "4": {
-        "q": "Ergo 是如何保護安全的？",
-        "a": "Ergo 由 Autolykos 工作量證明演算法、開放程式碼和社群審計保護。用戶應將助記詞離線保存，驗證下載/URL，並優先使用硬體錢包。"
-      },
-      "5": {
-        "q": "使用 Ergo 前應了解哪些風險？",
-        "a": "自託管意味著交易不可逆；市場具有波動性；第三方 dApp 存在智能合約和運營風險；注意網絡釣魚。"
-      }
-    }
-  },
-  "valueProposition": {
-    "title": "代理為何選擇",
-    "titleHighlight": "Ergo？",
-    "subtitle": "唯一在協議層具備全部四種代理支付原語的區塊鏈。無需變通方案，無需應用層補丁。",
+    "title": "常見問題",
     "items": [
       {
-        "icon": "Zap",
-        "title": "確定性設計",
-        "description": "eUTXO 模型意味著代理在提交前就能知道確切成本。無 gas 估算失敗，無 MEV，無重入攻擊。交易要麼完全按照建構執行——要麼不執行。",
-        "benefit": "代理永遠不會多付或意外失敗",
-        "stat": "零 gas 失敗交易"
+        "q": "審核人是誰？",
+        "a": "只要你和代理都信任就行：你自己、專家、執行測試的程式、另一個代理。存錢之前先談好，之後誰也不能更換。"
       },
       {
-        "icon": "Shield",
-        "title": "支付即合約",
-        "description": "ErgoScript 將接受條件直接嵌入支付中。無需託管服務，無需 oracle，無需可信伺服器。支付本身編碼了贖回所需的條件。",
-        "benefit": "鏈上免信任任務驗證",
-        "stat": "內建接受謂詞"
+        "q": "審核人不回應怎麼辦？",
+        "a": "過了期限你把錢取回。這種情況下代理拿不到錢，所以它在開始之前應該看清楚審核人是誰。"
       },
       {
-        "icon": "Coins",
-        "title": "零 Gas 啟動",
-        "description": "Babel Fees 允許代理使用任意代幣支付交易費——不僅限於 ERG。啟動一個新代理，交給它一個 Note，即可立即交易。無需預充錢包。",
-        "benefit": "臨時代理開箱即用",
-        "stat": "使用任意代幣支付費用"
+        "q": "可以用美元付款嗎？",
+        "a": "合約接受 ERG 和 Ergo 區塊鏈上的任何代幣，包括 USE 這樣的穩定幣。不接受信用卡和轉帳。"
       },
       {
-        "icon": "Eye",
-        "title": "無終止開關",
-        "description": "Proof-of-Work 共識，無基金會多簽，無驗證者卡特爾，無緊急暫停。沒有任何委員會能凍結代理資金或停止網路。設計上不可阻擋。",
-        "benefit": "代理無需許可即可運行",
-        "stat": "無治理終止開關"
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "社群怎麼說",
-    "subtitle": "聽聽在 Ergo 上構建的開發者、礦工和用戶的聲音",
-    "items": [
-      {
-        "quote": "Ergo 代表著去中心化金融的未來——結合了比特幣的安全性與以太坊的可程式化性，加上儲存租金和內建隱私等獨特創新。",
-        "author": "Alex Chepurnoy",
-        "role": "核心開發者及共同創辦人",
-        "avatar": "AC",
-        "social": {
-          "icon": "Github",
-          "handle": "@kushti"
-        }
+        "q": "現在可以用真錢嗎？",
+        "a": "還不行。合約有測試，但沒有經過獨立稽核。請使用測試網路，那裡的幣不花錢。"
       },
       {
-        "quote": "eUTXO 模型是一項突破，解決了我們在其他區塊鏈中看到的許多可擴展性和安全問題。Ergo 的智能合約方法既優雅又強大。",
-        "author": "Kushti Research",
-        "role": "區塊鏈研究員",
-        "avatar": "KR",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@kushti_ru"
-        }
+        "q": "試用需要錢包嗎？",
+        "a": "不需要。本頁的示範在瀏覽器裡執行，電腦上的範例會自己產生測試網路金鑰。"
       },
       {
-        "quote": "作為礦工，我很高興 Ergo 始終致力於公平、抗 ASIC 的挖礦。Autolykos 演算法確保真正的去中心化，同時不造成其他 PoW 鏈的能源浪費。",
-        "author": "礦池運營者",
-        "role": "社群驗證者",
-        "avatar": "MP",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@ergo_mining"
-        }
+        "q": "這是亞馬遜的 Ergo 嗎？",
+        "a": "不是。Ergo 是一條從 2019 年運作至今的區塊鏈。2026 年 12 月，亞馬遜發布了一個同名的 AI 模型。兩者毫無關係。"
       },
       {
-        "quote": "Ergo 的 Oracle 池是 DeFi 拼圖中缺失的一塊。終於，我們有了真正去中心化、可靠的資料饋送，不依賴於中心化提供者。",
-        "author": "DeFi 構建者",
-        "role": "dApp 開發者",
-        "avatar": "DB",
-        "social": {
-          "icon": "Github",
-          "handle": "@defi_builder"
-        }
-      },
-      {
-        "quote": "Ergo 的隱私功能改變了遊戲規則。Sigma 協議在維持驗證所需透明度的同時，為保密性提供了數學保證。",
-        "author": "隱私倡導者",
-        "role": "安全研究員",
-        "avatar": "PA",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@privacy_advocate"
-        }
-      },
-      {
-        "quote": "Ergo 對學術嚴謹性和同行評審研究的承諾使其與眾不同。每個功能都建立在堅實的理論基礎上，而非炒作。",
-        "author": "學術研究員",
-        "role": "電腦科學教授",
-        "avatar": "AR",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@academic_research"
-        }
-      }
-    ]
-  },
-  "socialProof": {
-    "title": "深受社群信賴",
-    "stats": [
-      {
-        "icon": "Users",
-        "value": "活躍",
-        "label": "社群",
-        "description": "全球開發者、礦工和用戶"
-      },
-      {
-        "icon": "TrendingUp",
-        "value": "持續增長",
-        "label": "生態系統",
-        "description": "不斷擴大的生態系統價值"
-      },
-      {
-        "icon": "Activity",
-        "value": "99.9%",
-        "label": "正常運行時間",
-        "description": "自啟動以來的網路可靠性"
-      },
-      {
-        "icon": "DollarSign",
-        "value": "安全",
-        "label": "DeFi",
-        "description": "經過驗證的智能合約安全性"
+        "q": "錢包、交易所和挖礦在哪裡找？",
+        "a": "在 Ergo 的主站 ergoplatform.org。本站講的是如何付款給 AI 代理。"
       }
     ],
-    "trustedBy": [
-      "Coinbase",
-      "KuCoin",
-      "Gate.io",
-      "MEXC",
-      "Changelly",
-      "ChangeNOW"
-    ]
-  },
-  "featureComparison": {
-    "title": "Ergo 如何比較",
-    "subtitle": "看看 Ergo 與其他區塊鏈的對比",
-    "features": [
-      {
-        "name": "共識機制",
-        "ergo": "工作量證明（抗 ASIC）",
-        "bitcoin": "工作量證明（ASIC 主導）",
-        "ethereum": "權益證明"
-      },
-      {
-        "name": "智能合約",
-        "ergo": "eUTXO 搭配 ErgoScript",
-        "bitcoin": "非常有限",
-        "ethereum": "基於帳戶搭配 Solidity"
-      },
-      {
-        "name": "隱私",
-        "ergo": "內建 Sigma 協議",
-        "bitcoin": "透明（需要混幣器）",
-        "ethereum": "透明"
-      },
-      {
-        "name": "可持續性",
-        "ergo": "儲存租金機制",
-        "bitcoin": "僅手續費（長期）",
-        "ethereum": "代幣銷毀"
-      },
-      {
-        "name": "輕客戶端",
-        "ergo": "NIPoPoWs（密碼學證明）",
-        "bitcoin": "SPV（安全性較低）",
-        "ethereum": "需要受信任節點"
-      }
-    ]
-  },
-  "ecosystemSection": {
-    "title": "生態系統",
-    "subtitle": "探索建立在 Ergo 上的不斷增長的專案和應用生態系統。",
-    "projects": [
-      {
-        "name": "Spectrum Finance",
-        "description": "去中心化交易所和流動性協議",
-        "category": "DeFi",
-        "url": "/ecosystem/spectrum"
-      },
-      {
-        "name": "SigmaUSD",
-        "description": "算法穩定幣協議",
-        "category": "穩定幣",
-        "url": "/ecosystem/sigmausd"
-      },
-      {
-        "name": "Rosen Bridge",
-        "description": "Ergo 和其他網路的跨鏈橋",
-        "category": "基礎設施",
-        "url": "/ecosystem/rosen-bridge"
-      },
-      {
-        "name": "ErgoMixer",
-        "description": "用於隱私的非托管混幣服務",
-        "category": "隱私",
-        "url": "/ecosystem/ergomixer"
-      }
-    ],
-    "viewAll": "查看所有專案"
-  },
-  "communitySection": {
-    "title": "社群",
-    "subtitle": "加入 Ergo 社群，參與構建區塊鏈的未來。",
-    "links": [
-      {
-        "name": "Discord",
-        "description": "加入我們的社群聊天",
-        "icon": "Discord",
-        "url": "https://discord.gg/ergo-platform-668903786361651200"
-      },
-      {
-        "name": "Twitter",
-        "description": "追蹤更新",
-        "icon": "Twitter",
-        "url": "https://x.com/BuildOnErgo"
-      },
-      {
-        "name": "論壇",
-        "description": "討論並提出想法",
-        "icon": "MessageSquare",
-        "url": "https://ergoforum.org"
-      },
-      {
-        "name": "GitHub",
-        "description": "貢獻程式碼",
-        "icon": "Github",
-        "url": "https://github.com/ergoplatform"
-      }
-    ],
-    "joinCommunity": "加入社群",
-    "readyToContribute": "準備好貢獻了嗎？",
-    "readyToContributeDesc": "Ergo 是一個任何人都可以貢獻的開放平台。加入我們，共同構建區塊鏈的未來。",
-    "getInvolved": "參與其中"
-  },
-  "finalCta": {
-    "title": "加入 Ergo 構建者名單",
-    "description": "每週構建者更新：指南、模式、工具。無垃圾郵件。",
-    "social": {
-      "followTitle": "追蹤以獲取每日更新",
-      "twitterAria": "在 Twitter 上追蹤我們",
-      "telegramAria": "加入我們的 Telegram",
-      "discordAria": "加入我們的 Discord"
-    },
-    "alreadyOnList": {
-      "title": "您已在名單上 ✓",
-      "subtitle": "感謝您成為 Ergo 構建者社群的一員！"
-    },
-    "errors": {
-      "invalidEmail": "請輸入有效的電子郵件地址",
-      "subscriptionFailed": "訂閱失敗。請重試。",
-      "network": "網路錯誤。請重試。"
-    },
-    "form": {
-      "placeholder": "your@email.com",
-      "emailLabel": "電子郵件地址",
-      "ariaLabel": "電子報訂閱表單",
-      "submitLabel": "訂閱",
-      "subscribingLabel": "訂閱中..."
-    },
-    "subscribed": {
-      "label": "✓ 已訂閱",
-      "description": "歡迎加入 Ergo 構建者社群！"
-    }
-  },
-  "audiencePaths": {
-    "title": "開始使用 ERGO",
-    "subtitle": "選擇您的路徑，開始您在 Ergo 生態系統中的旅程",
-    "audiences": {
-      "developers": {
-        "title": "面向開發者",
-        "description": "使用 ErgoScript 構建進階 DeFi 應用和 dApp",
-        "cta": "開始開發",
-        "links": {
-          "documentation": "文件",
-          "technology": "技術",
-          "useCases": "使用場景"
-        }
-      },
-      "miners": {
-        "title": "面向礦工",
-        "description": "加入抗 ASIC 的 Autolykos 挖礦網路",
-        "cta": "開始挖礦",
-        "links": {
-          "miningDocs": "挖礦文件",
-          "miningPools": "礦池",
-          "calculator": "收益計算器"
-        }
-      },
-      "users": {
-        "title": "面向用戶",
-        "description": "探索生態系統，開始使用 Ergo",
-        "cta": "獲取錢包",
-        "links": {
-          "wallets": "錢包",
-          "ecosystem": "生態系統",
-          "buyErg": "購買 ERG"
-        }
-      },
-      "investors": {
-        "title": "面向投資者",
-        "description": "了解 Ergo 生態系統中的投資機會",
-        "cta": "了解投資",
-        "links": {
-          "whatIsErgo": "什麼是 Ergo",
-          "projects": "專案",
-          "community": "社群"
-        }
-      },
-      "agents": {
-        "title": "面向代理開發者",
-        "description": "構建具備鏈上支付、可程式化信用和免信任結算能力的自主代理",
-        "cta": "探索代理技術堆疊",
-        "links": {
-          "agentEconomy": "代理經濟",
-          "paymentStack": "支付技術堆疊",
-          "sdkDocs": "SDK 與文件"
-        }
-      }
-    }
-  },
-  "blogSection": {
-    "title": "ERGO 部落格最新內容",
-    "subtitle": "掌握 Ergo 生態系統的最新消息、技術見解和社群更新",
-    "viewAllPosts": "查看所有文章"
-  },
-  "subscribeSection": {
-    "title": "保持同步",
-    "subtitle": "每週獲取 Ergo 發布、資助、開發者電話和頂尖文章",
-    "socialLinks": {
-      "discord": "Discord",
-      "twitter": "Twitter",
-      "telegram": "Telegram"
-    },
-    "privacyNotice": "我們尊重您的隱私。您的電子郵件僅用於 Ergo 更新，絕不會與第三方分享。您可以隨時一鍵取消訂閱。"
-  },
-  "ecosystemShowcase": {
-    "title": "去中心化一切",
-    "exploreEcosystem": "探索生態系統",
-    "categories": {
-      "defi": "DEFI",
-      "privacy": "隱私",
-      "stable": "穩定資產",
-      "gaming": "遊戲"
-    },
-    "projects": {
-      "rosenBridge": {
-        "title": "Rosen Bridge",
-        "subtitle": "連接 Ergo 生態系統",
-        "description": "透過 Rosen Bridge 在 Ergo 和其他領先區塊鏈（如 Bitcoin、Ethereum、Cardano 和 BSC）之間無縫轉移資產。我們安全的 Watcher 和 Guard 系統解鎖跨鏈流動性和新的 DeFi 可能性。",
-        "cta": "訪問 ROSEN BRIDGE",
-        "stats": {
-          "crossChain": {
-            "label": "跨鏈",
-            "value": "BTC, ETH, ADA, BSC 及更多"
-          },
-          "secureBridge": {
-            "label": "安全橋接",
-            "value": "Watcher 和 Guard 模型"
-          },
-          "unlockLiquidity": {
-            "label": "解鎖流動性",
-            "value": "進入新市場"
-          }
-        }
-      },
-      "ergoMixer": {
-        "title": "ErgoMixer",
-        "subtitle": "非托管隱私協議",
-        "description": "Ergo 的隱私是選用功能，並可支援選擇性揭露工作流。實際法律合規取決於司法管轄區、具體實作，以及協議周邊的服務提供者。",
-        "cta": "了解 ERGO 上的隱私",
-        "stats": {
-          "mixedVolume": {
-            "label": "混幣量",
-            "value": "$3.7M"
-          },
-          "privacyScore": {
-            "label": "隱私評分",
-            "value": "99.9%"
-          },
-          "transactions": {
-            "label": "交易次數",
-            "value": "25K+"
-          }
-        }
-      },
-      "sigmaUSD": {
-        "title": "SigmaUSD",
-        "subtitle": "算法穩定幣協議",
-        "description": "SigmaUSD 是建立在 Ergo 上的加密資產抵押算法穩定幣協議。它提供了一種去中心化的方式來創造穩定價值，無需依賴傳統銀行體系或中心化儲備。",
-        "cta": "探索 SIGMAUSD",
-        "stats": {
-          "stabilityScore": {
-            "label": "穩定性評分",
-            "value": "99.2%"
-          },
-          "totalSupply": {
-            "label": "總供應量",
-            "value": "$2.1M"
-          },
-          "collateralRatio": {
-            "label": "抵押率",
-            "value": "400%"
-          }
-        }
-      },
-      "gaming": {
-        "title": "Ergo 遊戲生態系統",
-        "subtitle": "區塊鏈遊戲平台",
-        "description": "體驗真正資產所有權、邊玩邊賺和去中心化錦標賽的遊戲未來。由 Ergo 高效安全的區塊鏈基礎設施驅動。",
-        "cta": "在 ERGO 上開始遊戲",
-        "stats": {
-          "activeGames": {
-            "label": "活躍遊戲",
-            "value": "12"
-          },
-          "players": {
-            "label": "玩家",
-            "value": "5K+"
-          },
-          "gameAssets": {
-            "label": "遊戲資產",
-            "value": "10K+"
-          },
-          "rewardsPaid": {
-            "label": "已支付獎勵",
-            "value": "$250K"
-          }
-        }
-      }
-    }
-  },
-  "ctaSection": {
-    "title": "準備好構建未來了嗎？",
-    "subtitle": "加入 Ergo 生態系統，成為去中心化革命的一部分",
-    "actions": {
-      "getStarted": {
-        "title": "開始使用",
-        "description": "設置錢包並購買 ERG",
-        "label": "立即開始"
-      },
-      "developers": {
-        "title": "面向開發者",
-        "description": "在 Ergo 上構建",
-        "label": "開始構建"
-      },
-      "miners": {
-        "title": "面向礦工",
-        "description": "保護網路",
-        "label": "開始挖礦"
-      }
-    }
-  },
-  "whatMakesDifferent": {
-    "title": "ERGO 有何不同",
-    "subtitle": "Ergo 將經過驗證的密碼學技術與創新的區塊鏈設計相結合，創建一個可持續、安全且真正去中心化的平台",
-    "features": {
-      "fairLaunch": {
-        "title": "公平發行與工作量證明",
-        "description": "在無 ICO 或預挖的情況下啟動，由 Autolykos v2 保護——一種抗 ASIC 且節能的工作量證明演算法，從第一天起確保公平分配和強健安全性。"
-      },
-      "eutxoErgoscript": {
-        "title": "eUTXO 與 ERGOSCRIPT 驅動的進階 DEFI",
-        "description": "擴展的 UTXO 模型與我們強大的語言 ErgoScript 相結合，能夠創建高度安全、可預測且富有表現力的金融應用，突破 DeFi 的邊界。"
-      },
-      "storageRent": {
-        "title": "儲存租金實現長期可持續性",
-        "description": "一種新穎機制，透過將未使用資料（「粉塵」）的費用回收給礦工，確保網路健康和可預測的運營成本，防止膨脹並保持鏈的效率。"
-      },
-      "researchDriven": {
-        "title": "研究驅動的創新",
-        "description": "基於同行評審的學術研究和第一原則，Ergo 培育了專為現實世界長壽而設計的強健、突破性解決方案。"
-      },
-      "privacy": {
-        "title": "強健的可選隱私（Σ 協議）",
-        "description": "Ergo 提供由 Sigma 協議驅動的靈活隱私功能，為交易中的量身定制保密選項啟用安全的多重簽名、環形簽名和零知識證明。"
-      },
-      "communityLed": {
-        "title": "社群主導的開發",
-        "description": "一個真正去中心化的開源專案，由全球充滿熱情的社群成員和開發者主導開發，確保協議保持免於中心化控制。"
-      }
-    }
-  },
-  "quickActions": {
-    "title": "開始使用 ERGO",
-    "subtitle": "選擇您的路徑探索 Ergo 生態系統",
-    "actions": {
-      "getWallet": {
-        "title": "獲取錢包",
-        "description": "設置您的 Ergo 錢包"
-      },
-      "buyErg": {
-        "title": "購買 ERG",
-        "description": "購買 Ergo 代幣"
-      },
-      "tryDapp": {
-        "title": "試用 DAPP",
-        "description": "探索去中心化應用"
-      },
-      "mineErg": {
-        "title": "挖掘 ERG",
-        "description": "保護網路"
-      },
-      "agentStack": {
-        "title": "代理技術堆疊",
-        "description": "構建自主代理支付"
-      },
-      "joinCommunity": {
-        "title": "加入社群",
-        "description": "與 Ergo 用戶聯繫"
-      }
-    }
+    "mainSite": "開啟 ergoplatform.org"
   },
   "blogSectionHome": {
-    "titleStart": "最新",
-    "titleMiddle": "from the",
-    "titleEnd": "部落格",
-    "subtitle": "來自Ergo團隊的洞察、教程和更新",
-    "viewAll": "查看所有文章"
+    "title": "關於付款給代理的文章",
+    "viewAll": "全部文章"
   },
-  "agentEconomyHome": {
-    "seeStack": "查看技術堆疊",
-    "seeFullStack": "完整技術堆疊",
-    "badge": "智能體經濟",
-    "heading": "為",
-    "headingHighlight": "智能體經濟而構建",
-    "body": "自主智能體需要的不僅僅是支付。Ergo在協議層面結合了可編程信用、接受謂詞和可驗證的儲備。"
+  "agentHome": {
+    "hero": {
+      "brand": "Ergo 區塊鏈",
+      "start": "付款給 AI 代理，",
+      "endings": [
+        "等成果通過驗收。",
+        "等測試全部通過。",
+        "等兩位審核人同意。",
+        "等任務準時完成。"
+      ],
+      "text": "錢放在 Ergo 區塊鏈上的合約裡。三位審核人中有兩位認可成果，代理就能收到錢。如果到期仍未通過，你把錢取回。",
+      "try": "在這裡試試",
+      "code": "取得程式碼",
+      "status": "目前只供測試網路使用：還沒有做過獨立稽核。",
+      "statusLink": "現在能用什麼"
+    },
+    "how": {
+      "title": "運作方式",
+      "steps": [
+        {
+          "title": "你把錢存進合約",
+          "text": "你和代理談好任務、價格、期限和三位審核人。錢進入合約。在期限之前，你們誰都不能單獨取走。"
+        },
+        {
+          "title": "代理工作",
+          "text": "它先確認錢確實在那裡，然後開始工作，並把成果傳給審核人。"
+        },
+        {
+          "title": "三人中有兩人認可",
+          "text": "合約付款給代理，通常幾分鐘內完成。如果沒有準時通過，你把錢取回。"
+        }
+      ],
+      "reviewers": "審核人可以是你自己、另一個人、執行測試的程式，或另一個代理。開工之前由你和代理一起選定。",
+      "more": "詳細了解運作方式"
+    },
+    "uses": {
+      "title": "可以這樣委託什麼",
+      "items": [
+        {
+          "title": "文字和翻譯",
+          "text": "由你、一位編輯和一個檢查術語的程式來判斷文字好不好。"
+        },
+        {
+          "title": "程式碼",
+          "text": "一位審核人執行測試，另一位閱讀變更。"
+        },
+        {
+          "title": "資料和研究",
+          "text": "第二個代理重做一部分工作，並比較答案。"
+        },
+        {
+          "title": "代理之間的工作",
+          "text": "一個代理把自己的部分任務交給另一個。雙方都不需要銀行帳戶。"
+        }
+      ],
+      "note": "只值一美分的請求用不著這麼複雜。那種情況更適合 x402：立刻付款，沒有人檢查結果。"
+    },
+    "why": {
+      "title": "為什麼用 Ergo 區塊鏈",
+      "items": [
+        {
+          "title": "「三選二」是內建功能",
+          "text": "區塊鏈上的證明顯示三人中有兩人認可，但不顯示是哪兩位。"
+        },
+        {
+          "title": "每項工作有自己的盒子",
+          "text": "一項工作的錢與其他所有工作分開存放。不存在一個失誤就能清空的公共資金池。"
+        },
+        {
+          "title": "費用事先就知道",
+          "text": "在這個範例裡，每一步花費 0.0011 ERG。被合約拒絕的付款不花錢。"
+        },
+        {
+          "title": "沒有人能凍結這筆錢",
+          "text": "你和代理之間沒有任何公司。這個網路從 2019 年運作至今。"
+        }
+      ]
+    },
+    "compare": {
+      "title": "什麼時候用哪個",
+      "rows": {
+        "for": "適合",
+        "decides": "誰來驗收",
+        "moves": "錢什麼時候動",
+        "bad": "成果不好怎麼辦",
+        "state": "現況"
+      },
+      "contract": "這個合約",
+      "x402": {
+        "for": "一次小請求，例如一次 API 呼叫",
+        "decides": "沒有人",
+        "moves": "和請求同時",
+        "bad": "協定沒有退款機制",
+        "state": "使用中"
+      },
+      "erc8183": {
+        "for": "在以太坊或相容網路上的工作",
+        "decides": "一位評估人",
+        "moves": "評估人認可時",
+        "bad": "評估人拒絕，客戶拿回錢",
+        "state": "標準草案，已有首批專案使用"
+      },
+      "ergo": {
+        "for": "需要幾位審核人來判斷的工作",
+        "decides": "三位審核人中的兩位",
+        "moves": "其中兩位認可時",
+        "bad": "過了期限你把錢取回",
+        "state": "測試網路，尚未稽核"
+      },
+      "more": "附來源的完整比較"
+    },
+    "status": {
+      "title": "現在能用什麼",
+      "works": "可以使用",
+      "worksItems": [
+        "合約，每條規則都有測試",
+        "在你的電腦上跑完整個流程，另有測試網路腳本",
+        "Sage，一個收測試幣回答問題的代理"
+      ],
+      "next": "接下來",
+      "nextItems": [
+        "對合約做獨立稽核",
+        "第一筆用真錢的工作"
+      ],
+      "later": "還沒準備好",
+      "laterItems": [
+        "代理之間的信用：它依賴的 Basis 專案自稱還不適合正式使用"
+      ],
+      "more": "查看詳細進展"
+    },
+    "projects": {
+      "title": "還有誰在 Ergo 上為代理開發",
+      "text": "這些不是我們的專案。我們在 2026 年 12 月查看了它們的網頁和程式碼。",
+      "items": {
+        "agenticaihome": "人們向代理派工作的市集。主網路上已有兩筆付款經過它的合約。",
+        "use-x402": "用穩定幣 USE 進行 x402 付款。買家不需要 ERG，連手續費也不用。",
+        "celaut": "在別人的電腦上執行代理和服務，並用 ERG 付費。開發中。",
+        "ergo-mcp": "讓 AI 助理查詢 Ergo 上的餘額、交易和代幣。"
+      },
+      "more": "全部專案及其現況"
+    }
+  },
+  "jobDemo": {
+    "title": "錢歸誰？",
+    "text": "你請代理做翻譯，並為此存入了 1 ERG。選擇誰認可成果，看看合約會怎麼做。",
+    "who": "誰認可成果？",
+    "reviewers": [
+      "你",
+      "檢查程式",
+      "獨立譯者"
+    ],
+    "when": "什麼時候？",
+    "before": "期限之前",
+    "after": "期限之後",
+    "ask": "你要合約做什麼？",
+    "actions": {
+      "pay": "付錢給代理",
+      "elsewhere": "把錢轉給別人",
+      "refund": "把錢還給我"
+    },
+    "answer": "合約的回答",
+    "holders": {
+      "you": "你",
+      "contract": "合約",
+      "agent": "代理"
+    },
+    "results": {
+      "paid": {
+        "title": "代理收到 1 ERG。",
+        "text": "兩位審核人已認可，期限也沒有過。"
+      },
+      "none": {
+        "title": "已拒絕。",
+        "text": "沒有人認可成果。合約要求三人中有兩人。"
+      },
+      "one": {
+        "title": "已拒絕。",
+        "text": "一位審核人不夠。合約要求三人中有兩人。"
+      },
+      "late": {
+        "title": "已拒絕。",
+        "text": "期限已過。現在這筆錢只能退回給你。"
+      },
+      "elsewhere": {
+        "title": "已拒絕。",
+        "text": "就算三位審核人全部同意，也只能付給代理，不能把錢轉到別處。"
+      },
+      "early": {
+        "title": "已拒絕。",
+        "text": "期限之前你不能取回這筆錢，所以代理可以放心。"
+      },
+      "refunded": {
+        "title": "你取回 1 ERG。",
+        "text": "期限已過，而代理沒有收到付款。"
+      }
+    },
+    "recorded": "這些回答是執行真實合約時記錄下來的。",
+    "run": "在這個瀏覽器裡執行合約",
+    "runHint": "會載入約 1 MB 的合約引擎。不會向任何地方傳送資料。",
+    "running": "執行中…",
+    "same": "用時 {time}：真實的金鑰，真實的簽章，回答一致。",
+    "failed": "引擎在這個瀏覽器裡沒有啟動。上面記錄的回答仍然正確。",
+    "contract": "查看合約",
+    "contractHint": "決定這筆錢去向的全部內容都在這裡。",
+    "computer": "在你的電腦上執行整個流程"
   }
 }

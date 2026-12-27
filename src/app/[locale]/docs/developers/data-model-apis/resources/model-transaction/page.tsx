@@ -1,11 +1,11 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { ArrowLeft, Database, Box, RefreshCw, Info, AlertTriangle } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/resources/model-transaction")
 
 export default function ModelTransactionPage() {
   return (
@@ -18,7 +18,7 @@ export default function ModelTransactionPage() {
       {/* Introduction */}
       <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
             <Database className="w-6 h-6 text-green-400" />
           </div>
           <h2 className="text-2xl font-bold text-green-400">UTXO vs Account Model</h2>
@@ -42,17 +42,15 @@ export default function ModelTransactionPage() {
       </div>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/resources" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/resources" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Resources</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* Box Creation */}
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
             <Box className="w-6 h-6 text-blue-400" />
           </div>
           <h2 className="text-2xl font-bold text-blue-400">Box Creation Process</h2>
@@ -71,7 +69,7 @@ export default function ModelTransactionPage() {
       {/* Transaction Complexity */}
       <div className="bg-purple-400/10 border border-purple-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
             <RefreshCw className="w-6 h-6 text-purple-400" />
           </div>
           <h2 className="text-2xl font-bold text-purple-400">Transaction Complexity</h2>
@@ -93,7 +91,7 @@ export default function ModelTransactionPage() {
       {/* Transaction Breakdown */}
       <div className="bg-orange-400/10 border border-orange-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
             <Info className="w-6 h-6 text-orange-400" />
           </div>
           <h2 className="text-2xl font-bold text-orange-400">Transaction Breakdown</h2>
@@ -141,7 +139,7 @@ export default function ModelTransactionPage() {
       {/* Summary */}
       <div className="bg-cyan-400/10 border border-cyan-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-cyan-500/20 rounded-lg flex items-center justify-center">
             <AlertTriangle className="w-6 h-6 text-cyan-400" />
           </div>
           <h2 className="text-2xl font-bold text-cyan-400">Summary</h2>
@@ -195,10 +193,10 @@ export default function ModelTransactionPage() {
           <div>
             <h3 className="text-lg font-semibold mb-3 text-gray-300">Related Documentation</h3>
             <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
-              <li><a href="/docs/introduction/eutxo" className="text-orange-400 hover:underline">Extended UTXO Model</a></li>
-              <li><a href="/docs/developers/data-model-apis" className="text-orange-400 hover:underline">Data Model & APIs</a></li>
-              <li><a href="/docs/developers/box" className="text-orange-400 hover:underline">Box Overview</a></li>
-              <li><a href="/docs/developers/data-model-apis/composing" className="text-orange-400 hover:underline">Transaction Structure</a></li>
+              <li><Link href="/docs/introduction/eutxo" className="text-orange-400 hover:underline">Extended UTXO Model</Link></li>
+              <li><Link href="/docs/developers/data-model-apis" className="text-orange-400 hover:underline">Data Model & APIs</Link></li>
+              <li><Link href="/docs/developers/box" className="text-orange-400 hover:underline">Box Overview</Link></li>
+              <li><Link href="/docs/developers/data-model-apis/composing" className="text-orange-400 hover:underline">Transaction Structure</Link></li>
             </ul>
           </div>
           <div>

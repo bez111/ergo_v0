@@ -1,8 +1,8 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Info } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/frameworks/fleet")
 
 export default function FleetPage() {
   return (

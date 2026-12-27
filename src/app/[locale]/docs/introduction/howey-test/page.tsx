@@ -1,9 +1,9 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { AlertTriangle, FileText, CheckCircle, Users } from "lucide-react";
 
-import React from "react";
-import { AlertTriangle, FileText, CheckCircle, Users, Lock } from "lucide-react";
+export const metadata = docsMetadata("/docs/introduction/howey-test")
 
 export default function HoweyTestPage() {
   return (
@@ -21,7 +21,7 @@ export default function HoweyTestPage() {
           <AlertTriangle className="w-5 h-5 text-yellow-500" />
           <span className="font-bold text-yellow-500">Disclaimer</span>
         </div>
-        <p className="text-gray-700 dark:text-gray-300">
+        <p className="text-gray-300">
           Please note, this page is solely an opinion to answer some questions within the community based on the established framework of the Howey Test and does not constitute investment or legal advice.
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function HoweyTestPage() {
           <CheckCircle className="w-5 h-5 text-green-500" />
           <span className="font-bold text-green-500">Conclusion</span>
         </div>
-        <p className="text-gray-700 dark:text-gray-300">
+        <p className="text-gray-300">
           As a result, ERG tokens should not be considered securities for federal securities law purposes.
         </p>
       </div>

@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import {
@@ -31,15 +30,6 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 
 const BRAND = "#ff8800"
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, delay: i * 0.07 },
-  }),
-}
 
 function StatusBadge({ status, label }: { status: string; label: string }) {
   if (status === "testnet") {
@@ -341,7 +331,7 @@ const communityReserve = new OutputBuilder(
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="relative pt-32 pb-20 overflow-hidden">
@@ -350,7 +340,7 @@ const communityReserve = new OutputBuilder(
 
             <Breadcrumbs
               items={[{ name: "Demos", href: "/demos" }]}
-              className="mb-10 opacity-70"
+              className="mb-10"
             />
 
             <div className="max-w-4xl">
@@ -385,7 +375,7 @@ const communityReserve = new OutputBuilder(
               </p>
 
               <div className="flex flex-wrap gap-4">
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <a
                     href="https://github.com/accord-protocol/accord-protocol"
                     target="_blank"
@@ -393,10 +383,10 @@ const communityReserve = new OutputBuilder(
                     className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-orange-500 hover:border-orange-600 transition-all text-sm"
                   >
                     <Github className="w-4 h-4" />
-                    <span>Clone Starter Repo</span>
+                    <span>{t('tracks.starter')}</span>
                   </a>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                </div>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <a
                     href="https://testnet.ergofaucet.org/"
                     target="_blank"
@@ -406,8 +396,8 @@ const communityReserve = new OutputBuilder(
                     <span>{t('hero.ctaTestnet')}</span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                </div>
+                <div className="transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97]">
                   <Link
                     href="/build/agent-payments"
                     className="inline-flex items-center gap-2 bg-transparent hover:bg-white/5 text-neutral-300 font-mono font-semibold uppercase tracking-wider px-6 py-3 rounded-2xl border-2 border-white/15 hover:border-white/30 transition-all text-sm"
@@ -415,7 +405,7 @@ const communityReserve = new OutputBuilder(
                     <span>{t('hero.ctaArchitecture')}</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
@@ -426,15 +416,14 @@ const communityReserve = new OutputBuilder(
             <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <p className="mb-3 text-orange-400 font-mono text-xs uppercase tracking-widest">
-                  Accord demo tracks
+                  {t('tracks.eyebrow')}
                 </p>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-white">
-                  Payment, tools, APIs and credit.
+                  {t('tracks.title')}
                 </h2>
               </div>
               <p className="max-w-xl text-sm leading-relaxed text-neutral-400">
-                These pages describe the runnable flow targets before the live event stream is wired.
-                Mock mode comes first; testnet mode is added only when sources and receipts are reproducible.
+                {t('tracks.description')}
               </p>
             </div>
 
@@ -442,26 +431,26 @@ const communityReserve = new OutputBuilder(
               {[
                 {
                   href: "/demos/x402-accord-gateway",
-                  title: "x402 Accord Gateway",
-                  body: "402 challenge, Accord Agreement and receipt bundle.",
+                  title: t('tracks.items.x402.title'),
+                  body: t('tracks.items.x402.body'),
                   icon: Terminal,
                 },
                 {
                   href: "/demos/mcp-paid-tool",
-                  title: "Paid MCP Tool",
-                  body: "Agent calls a paid tool with policy and receipts.",
+                  title: t('tracks.items.mcp.title'),
+                  body: t('tracks.items.mcp.body'),
                   icon: Bot,
                 },
                 {
                   href: "/demos/agent-api-payment",
-                  title: "Agent API Payment",
-                  body: "Paid API call with work verification, not payment-only.",
+                  title: t('tracks.items.api.title'),
+                  body: t('tracks.items.api.body'),
                   icon: Coins,
                 },
                 {
                   href: "/demos/agent-credit-note",
-                  title: "Agent Credit Note",
-                  body: "Bounded credit issued to a sub-agent before settlement.",
+                  title: t('tracks.items.credit.title'),
+                  body: t('tracks.items.credit.body'),
                   icon: CreditCard,
                 },
               ].map((item) => (
@@ -487,16 +476,8 @@ const communityReserve = new OutputBuilder(
         {/* ── 3 Demo Cards ─────────────────────────────────────────────────── */}
         <section className="py-16 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            {DEMOS.map((demo, i) => (
-              <motion.div
-                key={demo.id}
-                id={demo.id}
-                custom={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-              >
+            {DEMOS.map((demo) => (
+              <div key={demo.id} id={demo.id} data-reveal>
                 <Card className={`bg-black/80 border rounded-3xl transition-all duration-300 ${
                   demo.status === "coming" ? "border-white/8 opacity-80" : "border-white/8 hover:border-orange-500/30"
                 }`}>
@@ -505,22 +486,22 @@ const communityReserve = new OutputBuilder(
                     {/* Header row */}
                     <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
                       <div className="flex items-center gap-4">
-                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border ${
+                        <div className={`w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center border ${
                           demo.status === "coming"
                             ? "bg-neutral-900 border-white/10"
                             : "bg-orange-500/10 border-orange-500/20"
                         }`}>
-                          <demo.icon className={`w-6 h-6 ${demo.status === "coming" ? "text-neutral-500" : "text-orange-400"}`} />
+                          <demo.icon className={`w-6 h-6 ${demo.status === "coming" ? "text-neutral-400" : "text-orange-400"}`} />
                         </div>
                         <div>
                           <h2 className="font-bold text-white text-xl leading-tight">{demo.title}</h2>
-                          <p className="text-neutral-500 text-sm mt-0.5">{demo.tagline}</p>
+                          <p className="text-neutral-400 text-sm mt-0.5">{demo.tagline}</p>
                         </div>
                       </div>
                       <StatusBadge status={demo.status} label={demo.statusLabel} />
                     </div>
 
-                    <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10">
+                    <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-10">
 
                       {/* Left: description + flow + why */}
                       <div>
@@ -545,7 +526,7 @@ const communityReserve = new OutputBuilder(
 
                         {/* Why this matters */}
                         <div className="rounded-2xl bg-orange-500/5 border border-orange-500/15 p-4">
-                          <p className="text-orange-400/70 font-mono text-xs uppercase tracking-widest mb-2">{t('demos.whyMatters')}</p>
+                          <p className="text-orange-400/90 font-mono text-xs uppercase tracking-widest mb-2">{t('demos.whyMatters')}</p>
                           <p className="text-neutral-300 text-sm leading-relaxed">{demo.why}</p>
                         </div>
 
@@ -583,16 +564,16 @@ const communityReserve = new OutputBuilder(
                           <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/8">
                             <div className="flex items-center gap-2">
                               <Terminal className="w-3.5 h-3.5 text-orange-400" />
-                              <span className="text-neutral-500 font-mono text-xs">{t('demos.codeLabel')}</span>
+                              <span className="text-neutral-400 font-mono text-xs">{t('demos.codeLabel')}</span>
                             </div>
                             <button
                               onClick={() => setExpandedCode(expandedCode === demo.id ? null : demo.id)}
-                              className="text-neutral-500 hover:text-orange-400 font-mono text-xs transition-colors"
+                              className="text-neutral-400 hover:text-orange-400 font-mono text-xs transition-colors"
                             >
                               {expandedCode === demo.id ? t('demos.collapse') : t('demos.expand')}
                             </button>
                           </div>
-                          <pre className={`px-4 py-4 text-xs text-neutral-300 font-mono leading-relaxed overflow-x-auto transition-all ${
+                          <pre tabIndex={0} className={`px-4 py-4 text-xs text-neutral-300 font-mono leading-relaxed overflow-x-auto transition-all ${
                             expandedCode === demo.id ? "max-h-none" : "max-h-64"
                           }`}>
                             <code>{demo.code}</code>
@@ -600,14 +581,14 @@ const communityReserve = new OutputBuilder(
                         </div>
 
                         {demo.status === "testnet" && (
-                          <div className="mt-4 flex items-center gap-2 text-xs text-neutral-500">
+                          <div className="mt-4 flex items-center gap-2 text-xs text-neutral-400">
                             <CheckCircle className="w-3.5 h-3.5 text-orange-400" />
                             <span>{t('demos.testedOn')}{" "}
                               <a
                                 href="https://testnet.ergofaucet.org/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-orange-400/70 hover:text-orange-400 transition-colors"
+                                className="text-orange-400 underline underline-offset-2 hover:text-orange-300 transition-colors"
                               >
                                 testnet.ergofaucet.org
                               </a>
@@ -619,7 +600,7 @@ const communityReserve = new OutputBuilder(
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
@@ -627,7 +608,7 @@ const communityReserve = new OutputBuilder(
         {/* ── Open Problems / Issue Board ───────────────────────────────────── */}
         <section className="py-24 bg-neutral-950/40 border-t border-white/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[1fr_1.3fr] gap-8 lg:gap-16 items-start">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-8 lg:gap-16 items-start">
 
               <div>
                 <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">
@@ -648,7 +629,7 @@ const communityReserve = new OutputBuilder(
                 </p>
 
                 <div className="flex flex-col gap-3">
-                  <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+                  <div className="transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99]">
                     <a
                       href="https://github.com/accord-protocol/accord-protocol/issues"
                       target="_blank"
@@ -659,8 +640,8 @@ const communityReserve = new OutputBuilder(
                       <span>{t('openProblems.openIssue')}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
-                  </motion.div>
-                  <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+                  </div>
+                  <div className="transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99]">
                     <Link
                       href="#builder-form"
                       className="inline-flex items-center gap-2 text-neutral-400 hover:text-orange-400 font-mono text-xs transition-colors"
@@ -668,31 +649,23 @@ const communityReserve = new OutputBuilder(
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>{t('openProblems.talkToUs')}</span>
                     </Link>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
 
               <div className="space-y-3">
-                {OPEN_PROBLEMS.map((problem, i) => (
-                  <motion.div
-                    key={problem.id}
-                    custom={i}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                    className="rounded-2xl border border-white/8 bg-black/50 px-5 py-4 hover:border-orange-500/20 transition-all"
-                  >
+                {OPEN_PROBLEMS.map((problem) => (
+                  <div key={problem.id} data-reveal className="rounded-2xl border border-white/8 bg-black/50 px-5 py-4 hover:border-orange-500/20 transition-all">
                     <div className="flex items-start gap-3">
-                      <span className="text-orange-500/50 font-mono text-xs mt-0.5 flex-shrink-0">
+                      <span className="text-orange-400/80 font-mono text-xs mt-0.5 flex-shrink-0">
                         #{problem.id}
                       </span>
                       <div>
                         <p className="text-white text-sm font-semibold mb-1">{problem.title}</p>
-                        <p className="text-neutral-500 text-xs leading-relaxed">{problem.desc}</p>
+                        <p className="text-neutral-400 text-xs leading-relaxed">{problem.desc}</p>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -725,8 +698,8 @@ const communityReserve = new OutputBuilder(
                   href: "/agent-economy",
                   external: false,
                 },
-              ].map((link, i) => (
-                <motion.div key={link.title} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+              ].map((link) => (
+                <div key={link.title} data-reveal>
                   {link.external ? (
                     <a href={link.href} target="_blank" rel="noopener noreferrer" className="group block rounded-2xl">
                       <Card className="bg-black/80 border border-white/8 rounded-2xl group-hover:border-orange-500/30 group-hover:-translate-y-0.5 transition-all cursor-pointer">
@@ -736,7 +709,7 @@ const communityReserve = new OutputBuilder(
                           </div>
                           <div>
                             <p className="font-semibold text-white text-sm group-hover:text-orange-100 transition-colors">{link.title}</p>
-                            <p className="text-neutral-500 text-xs">{link.desc}</p>
+                            <p className="text-neutral-400 text-xs">{link.desc}</p>
                           </div>
                           <ExternalLink className="w-3.5 h-3.5 text-neutral-600 group-hover:text-orange-400 ml-auto transition-colors" />
                         </CardContent>
@@ -751,14 +724,14 @@ const communityReserve = new OutputBuilder(
                           </div>
                           <div>
                             <p className="font-semibold text-white text-sm group-hover:text-orange-100 transition-colors">{link.title}</p>
-                            <p className="text-neutral-500 text-xs">{link.desc}</p>
+                            <p className="text-neutral-400 text-xs">{link.desc}</p>
                           </div>
                           <ChevronRight className="w-4 h-4 text-neutral-600 group-hover:text-orange-400 ml-auto transition-colors" />
                         </CardContent>
                       </Card>
                     </Link>
                   )}
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -795,13 +768,13 @@ const communityReserve = new OutputBuilder(
                   value={playgroundAddress}
                   onChange={(e) => setPlaygroundAddress(e.target.value)}
                   placeholder={t('playground.placeholder')}
-                  className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-orange-500/50 font-mono"
+                  className="min-w-0 flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-orange-500/50 font-mono"
                   spellCheck={false}
                 />
                 <button
                   type="submit"
                   disabled={playgroundLoading || !playgroundAddress.trim()}
-                  className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold px-5 py-3 rounded-xl transition-colors text-sm shrink-0"
+                  className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold px-5 py-3 rounded-xl transition-colors text-sm shrink-0"
                 >
                   {playgroundLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -812,13 +785,13 @@ const communityReserve = new OutputBuilder(
                 </button>
               </form>
 
-              <p className="text-center text-gray-600 text-xs mb-8">
+              <p className="text-center text-gray-400 text-xs mb-8">
                 {t('playground.needTestnetErg')}{" "}
                 <a
                   href="https://testnet.ergofaucet.org"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-orange-400/70 hover:text-orange-400 transition-colors"
+                  className="text-orange-400 underline underline-offset-2 hover:text-orange-300 transition-colors"
                 >
                   testnet.ergofaucet.org
                 </a>
@@ -827,23 +800,15 @@ const communityReserve = new OutputBuilder(
 
               {/* Error */}
               {playgroundError && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-sm text-red-300 mb-6"
-                >
+                <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-sm text-red-300 mb-6">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   {playgroundError}
-                </motion.div>
+                </div>
               )}
 
               {/* Results */}
               {playgroundUtxos && (
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="bg-black/80 border border-white/10 rounded-2xl overflow-hidden"
-                >
+                <div className="bg-black/80 border border-white/10 rounded-2xl overflow-hidden">
                   {/* Tab bar */}
                   <div className="flex border-b border-white/10">
                     <button
@@ -851,7 +816,7 @@ const communityReserve = new OutputBuilder(
                       className={`flex-1 py-3 text-sm font-medium transition-colors ${
                         playgroundTab === 'code'
                           ? 'text-orange-400 border-b-2 border-orange-400 bg-orange-500/5'
-                          : 'text-gray-500 hover:text-gray-300'
+                          : 'text-gray-400 hover:text-gray-300'
                       }`}
                     >
                       <span className="flex items-center justify-center gap-2">
@@ -864,7 +829,7 @@ const communityReserve = new OutputBuilder(
                       className={`flex-1 py-3 text-sm font-medium transition-colors ${
                         playgroundTab === 'utxos'
                           ? 'text-orange-400 border-b-2 border-orange-400 bg-orange-500/5'
-                          : 'text-gray-500 hover:text-gray-300'
+                          : 'text-gray-400 hover:text-gray-300'
                       }`}
                     >
                       <span className="flex items-center justify-center gap-2">
@@ -880,7 +845,7 @@ const communityReserve = new OutputBuilder(
                       <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/8 bg-neutral-950">
                         <div className="flex items-center gap-2">
                           <Terminal className="w-3.5 h-3.5 text-orange-400" />
-                          <span className="text-gray-500 font-mono text-xs">agent-payment.js</span>
+                          <span className="text-gray-400 font-mono text-xs">agent-payment.js</span>
                         </div>
                         <button
                           onClick={() => {
@@ -903,7 +868,7 @@ const communityReserve = new OutputBuilder(
                           )}
                         </button>
                       </div>
-                      <pre className="px-5 py-4 text-xs text-neutral-300 font-mono leading-relaxed overflow-x-auto">
+                      <pre tabIndex={0} className="px-5 py-4 text-xs text-neutral-300 font-mono leading-relaxed overflow-x-auto">
                         {generatePlaygroundCode(playgroundAddress, playgroundUtxos)}
                       </pre>
                       <div className="border-t border-white/8 p-4 bg-orange-500/5">
@@ -924,9 +889,9 @@ const communityReserve = new OutputBuilder(
                       {playgroundUtxos.map((utxo, i) => (
                         <div key={utxo.boxId} className="flex items-start justify-between bg-black/40 rounded-xl px-4 py-3">
                           <div className="min-w-0">
-                            <div className="text-xs text-gray-500 font-mono mb-1">{t('playground.boxLabel')} {i + 1}</div>
+                            <div className="text-xs text-gray-400 font-mono mb-1">{t('playground.boxLabel')} {i + 1}</div>
                             <div className="text-xs text-gray-400 font-mono">{utxo.boxId.slice(0, 24)}…</div>
-                            <div className="text-xs text-gray-600 mt-1">
+                            <div className="text-xs text-gray-400 mt-1">
                               {t('playground.height')} {utxo.creationHeight} · {utxo.assets?.length ?? 0} {t('playground.tokens')}
                             </div>
                           </div>
@@ -937,7 +902,7 @@ const communityReserve = new OutputBuilder(
                       ))}
                     </div>
                   )}
-                </motion.div>
+                </div>
               )}
 
             </div>
@@ -966,13 +931,13 @@ const communityReserve = new OutputBuilder(
                 value={lookupAddress}
                 onChange={(e) => setLookupAddress(e.target.value)}
                 placeholder={t('lookup.placeholder')}
-                className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-orange-500/50 font-mono"
+                className="min-w-0 flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-orange-500/50 font-mono"
                 spellCheck={false}
               />
               <button
                 type="submit"
                 disabled={lookupLoading || !lookupAddress.trim()}
-                className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold px-5 py-3 rounded-xl transition-colors text-sm shrink-0"
+                className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold px-5 py-3 rounded-xl transition-colors text-sm shrink-0"
               >
                 {lookupLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -985,23 +950,15 @@ const communityReserve = new OutputBuilder(
 
             {/* Error */}
             {lookupError && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-sm text-red-300"
-              >
+              <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-sm text-red-300">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 {lookupError}
-              </motion.div>
+              </div>
             )}
 
             {/* Result */}
             {lookupResult && (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-white/5 border border-white/10 rounded-xl overflow-hidden"
-              >
+              <div className="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
                 {/* ERG balance */}
                 <div className="flex items-center gap-4 p-5 border-b border-white/10">
                   <div className="p-2.5 bg-orange-500/10 rounded-lg">
@@ -1011,7 +968,7 @@ const communityReserve = new OutputBuilder(
                     <div className="text-white font-bold text-xl tabular-nums">
                       {(lookupResult.nanoErgs / 1e9).toFixed(4)} ERG
                     </div>
-                    <div className="text-gray-500 text-xs mt-0.5 font-mono">
+                    <div className="text-gray-400 text-xs mt-0.5 font-mono">
                       {lookupResult.nanoErgs.toLocaleString()} nanoERG
                     </div>
                   </div>
@@ -1042,7 +999,7 @@ const communityReserve = new OutputBuilder(
                             <span className="text-white font-medium">
                               {token.name || "Unknown Token"}
                             </span>
-                            <span className="text-gray-600 font-mono text-xs block truncate">
+                            <span className="text-gray-400 font-mono text-xs block truncate">
                               {token.tokenId.slice(0, 16)}…
                             </span>
                           </div>
@@ -1056,16 +1013,16 @@ const communityReserve = new OutputBuilder(
                 )}
 
                 {lookupResult.tokens.length === 0 && (
-                  <div className="p-4 text-center text-gray-500 text-sm">
+                  <div className="p-4 text-center text-gray-400 text-sm">
                     {t('lookup.noTokens')}
                   </div>
                 )}
-              </motion.div>
+              </div>
             )}
 
-            <p className="text-center text-gray-600 text-xs mt-4">
+            <p className="text-center text-gray-400 text-xs mt-4">
               {t('lookup.dataFetchedFrom')}{" "}
-              <code className="text-gray-500">api.ergoplatform.com</code>
+              <code className="text-gray-400">api.ergoplatform.com</code>
             </p>
           </div>
         </section>
@@ -1078,7 +1035,7 @@ const communityReserve = new OutputBuilder(
           />
         </div>
 
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }

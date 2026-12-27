@@ -1,10 +1,11 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { ChevronDown, Menu, Wallet, X } from "lucide-react"
+import { ArrowUpRight, ChevronDown, Code2, Menu, X } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { Link, usePathname } from "@/i18n/navigation"
-import { isNavigationPath, mainNavItems } from "@/lib/navigation-data"
+import { InEnglish } from "@/components/main-nav"
+import { isExternal, isNavigationPath, mainNavItems } from "@/lib/navigation-data"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
@@ -58,16 +59,18 @@ export function MobileNav() {
           {mainNavItems.map(item => "children" in item ? (
             <details key={item.label} name="ergo-mobile-sections" className="group border-b border-white/10">
               <summary role="button" className={cn(row, "cursor-pointer list-none justify-between gap-3 group-open:text-orange-300 [&::-webkit-details-marker]:hidden",
-                item.children.some(link => isNavigationPath(pathname, link.href)) && "text-orange-300")}>
+                item.children.some(link => isNavigationPath(pathname, link)) && "text-orange-300")}>
                 <span>{t("menu." + item.label)}</span>
                 <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-neutral-400 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
               </summary>
               <ul className="pb-2">
-                {item.children.map(({ label, href, icon: Icon }) => (
+                {item.children.map(({ label, href, icon: Icon, english }) => (
                   <li key={href}>
                     <Link href={href} onClick={close} aria-current={pathname === href ? "page" : undefined}
+                      {...(isExternal(href) && { target: "_blank", rel: "noopener noreferrer" })}
                       className="flex min-h-11 items-center gap-3 rounded-lg px-4 py-2 text-sm text-neutral-300 hover:bg-white/[.07] hover:text-white focus-visible:outline-2 focus-visible:outline-orange-400 aria-[current=page]:text-orange-300">
-                      <Icon className="size-4 shrink-0 text-neutral-400" aria-hidden="true" /><span>{t("menu." + label)}</span>
+                      <Icon className="size-4 shrink-0 text-neutral-400" aria-hidden="true" /><span>{t("menu." + label)}{english && locale !== "en" && <InEnglish />}</span>
+                      {isExternal(href) && <ArrowUpRight className="ml-auto size-4 shrink-0 text-neutral-500" aria-hidden="true" />}
                     </Link>
                   </li>
                 ))}
@@ -76,13 +79,13 @@ export function MobileNav() {
           ) : (
             <div key={item.label} className="border-b border-white/10">
               <Link href={item.href} onClick={close} aria-current={pathname === item.href ? "page" : undefined}
-                className={cn(row, isNavigationPath(pathname, item.href) && "text-orange-300")}>{t("menu." + item.label)}{item.href === "/docs" && locale !== "en" && <span lang="en" className="ml-1 text-xs text-neutral-400">EN</span>}</Link>
+                className={cn(row, isNavigationPath(pathname, item) && "text-orange-300")}>{t("menu." + item.label)}{item.english && locale !== "en" && <InEnglish />}</Link>
             </div>
           ))}
         </nav>
         <div className="border-t border-white/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <Link href="/wallet" onClick={close} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-orange-400 px-4 py-2 font-semibold text-black hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
-            <Wallet className="size-4" aria-hidden="true" /><span>{t("getWallet")}</span>
+          <Link href="/build/quickstart" onClick={close} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-orange-400 px-4 py-2 font-semibold text-black hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
+            <Code2 className="size-4" aria-hidden="true" /><span>{t("getCode")}</span>
           </Link>
         </div>
       </dialog>

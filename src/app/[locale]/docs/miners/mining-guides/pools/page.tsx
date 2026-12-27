@@ -1,11 +1,10 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { 
-  Users, 
-  TrendingUp, 
-  DollarSign, 
-  ExternalLink, 
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Users,
+  TrendingUp,
+  DollarSign,
+  ExternalLink,
   ArrowLeft,
   CheckCircle,
   Star,
@@ -13,12 +12,13 @@ import {
   ChevronRight,
   Settings,
   Shield,
-  Clock,
   BarChart3,
   Zap,
-  Globe
+  Globe,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/mining-guides/pools")
 
 export default function PoolsPage() {
   const pools = [
@@ -232,7 +232,7 @@ export default function PoolsPage() {
                   <h3 className="font-semibold text-white">{factor.title}</h3>
                   <span className={`text-xs px-2 py-1 rounded-full ${
                     factor.importance === 'Critical' ? 'bg-red-600 text-white' :
-                    factor.importance === 'High' ? 'bg-orange-600 text-white' :
+                    factor.importance === 'High' ? 'bg-orange-500 text-black' :
                     factor.importance === 'Medium' ? 'bg-yellow-600 text-black' :
                     'bg-gray-600 text-white'
                   }`}>
@@ -257,7 +257,7 @@ export default function PoolsPage() {
                   <div className="flex items-center gap-3">
                     <h3 className={`text-xl font-bold ${pool.color}`}>{pool.name}</h3>
                     {pool.recommended && (
-                      <span className="bg-green-600 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                      <span className="bg-green-700 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
                         <Star className="w-3 h-3" />
                         Recommended
                       </span>
@@ -332,7 +332,7 @@ export default function PoolsPage() {
                   <h3 className="text-xl font-bold text-white">{scheme.name}</h3>
                   <span className="text-sm text-gray-400">({scheme.fullName})</span>
                   {scheme.recommended && (
-                    <span className="bg-green-600 text-white text-xs px-2 py-1 rounded-full">Recommended</span>
+                    <span className="bg-green-700 text-white text-xs px-2 py-1 rounded-full">Recommended</span>
                   )}
                 </div>
                 <p className="text-gray-400 mb-4">{scheme.description}</p>
@@ -353,7 +353,7 @@ export default function PoolsPage() {
                     <ul className="space-y-1">
                       {scheme.cons.map((con, i) => (
                         <li key={i} className="flex items-center gap-2 text-sm text-gray-300">
-                          <div className="w-4 h-4 border border-red-400 rounded-full flex items-center justify-center">
+                          <div className="w-4 h-4 shrink-0 border border-red-400 rounded-full flex items-center justify-center">
                             <div className="w-2 h-2 bg-red-400 rounded-full"></div>
                           </div>
                           {con}
@@ -374,35 +374,35 @@ export default function PoolsPage() {
           <h2 className="text-2xl font-bold text-orange-400 mb-6">Getting Started with Pool Mining</h2>
           <div className="space-y-6">
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold">1</div>
+              <div className="w-8 h-8 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black font-bold">1</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Choose Your Pool</h3>
                 <p className="text-gray-400">Consider fees, payout threshold, and server locations</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold">2</div>
+              <div className="w-8 h-8 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black font-bold">2</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Create Account</h3>
                 <p className="text-gray-400">Register on the pool website and get your stratum details</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold">3</div>
+              <div className="w-8 h-8 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black font-bold">3</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Configure Miner</h3>
                 <p className="text-gray-400">Set up your mining software with pool address and wallet</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold">4</div>
+              <div className="w-8 h-8 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black font-bold">4</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Start Mining</h3>
                 <p className="text-gray-400">Begin mining and monitor your dashboard for statistics</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold">5</div>
+              <div className="w-8 h-8 shrink-0 bg-orange-600 rounded-full flex items-center justify-center text-black font-bold">5</div>
               <div>
                 <h3 className="font-semibold text-white mb-2">Monitor & Optimize</h3>
                 <p className="text-gray-400">Track performance and adjust settings for maximum efficiency</p>

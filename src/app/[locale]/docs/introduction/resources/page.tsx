@@ -1,8 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { Shield, FileText, AlertTriangle, EyeOff, Globe, ChevronRight } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/introduction/resources")
 
 export default function ResourcesPage() {
   return (
@@ -32,7 +34,7 @@ export default function ResourcesPage() {
             href="/docs/introduction/social-contract"
             className="inline-flex items-center px-4 py-2 bg-orange-500 rounded-lg font-semibold text-black hover:bg-orange-600 transition-colors mt-2 sm:mt-0"
           >
-            Read More <ChevronRight className="w-4 h-4 ml-1" />
+            Read More<span className="sr-only">: Ergo’s Social Contract</span> <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
         </div>
 
@@ -74,7 +76,7 @@ export default function ResourcesPage() {
             href="/docs/introduction/privacy-guide"
             className="inline-flex items-center px-4 py-2 bg-purple-500 rounded-lg font-semibold text-black hover:bg-purple-600 transition-colors mt-2 sm:mt-0"
           >
-            Learn More <ChevronRight className="w-4 h-4 ml-1" />
+            Learn More<span className="sr-only">: Privacy and Security in Bitcoin: Dispelling Myths and Enhancing User Protection</span> <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
         </div>
 

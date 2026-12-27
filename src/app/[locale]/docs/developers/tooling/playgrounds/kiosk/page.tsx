@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/playgrounds/kiosk")
 
 export default function KioskPage() {
   return (
@@ -26,7 +26,7 @@ export default function KioskPage() {
         <div className="bg-amber-900/20 border border-amber-500/50 rounded-lg p-4 mb-6">
           <div className="flex items-center gap-2 mb-2">
             <AlertTriangle className="w-5 h-5 text-amber-400" />
-            <h3 className="text-lg font-bold text-amber-400">Archive</h3>
+            <h2 className="text-lg font-bold text-amber-400">Archive</h2>
           </div>
           <p className="text-gray-300">
             The Kiosk repository has been archived by the owner on May 26, 2022. It is now read-only.

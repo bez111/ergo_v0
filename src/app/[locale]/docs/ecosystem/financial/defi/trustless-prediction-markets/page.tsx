@@ -1,54 +1,39 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Users,
   Shield,
   CheckCircle,
-  XCircle,
   ArrowRightLeft,
   Lock,
-  Eye,
   TrendingUp,
-  AlertCircle,
   BookOpen,
   Target,
-  Coins,
   GitBranch,
   ExternalLink,
   Globe,
-  MessageCircle,
   Cpu,
   Network,
-  KeyRound,
   Settings,
-  Clock,
   Rocket,
   ChevronRight,
-  Wallet,
-  DollarSign,
-  Info,
   ListChecks,
   Database,
   Handshake,
-  CreditCard,
-  Building2,
   BarChart3,
   Zap,
   CheckSquare,
-  AlertTriangle
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { Alert } from "@/components/ui/alert";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/trustless-prediction-markets")
 
 export default function TrustlessPredictionMarketsPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <GitBranch className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -111,9 +96,9 @@ export default function TrustlessPredictionMarketsPage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <BarChart3 className="w-5 h-5 text-purple-400" /> Permissionless Markets
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Create prediction markets about literally any data on the blockchain without requiring permission or centralized oversight.
             </p>
@@ -138,9 +123,9 @@ export default function TrustlessPredictionMarketsPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Shield className="w-5 h-5 text-blue-400" /> Trustless Verification
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Automatic verification and payout through blockchain transactions with specific UTXOs as data inputs.
             </p>
@@ -172,9 +157,9 @@ export default function TrustlessPredictionMarketsPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
                 <Database className="w-4 h-4" /> Universal Scope
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Predictions can be made about any dApp state or blockchain data.
               </p>
@@ -185,9 +170,9 @@ export default function TrustlessPredictionMarketsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Zero Trust Required
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 No reliance on centralized oracles or trusted third parties.
               </p>
@@ -198,9 +183,9 @@ export default function TrustlessPredictionMarketsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
                 <ArrowRightLeft className="w-4 h-4" /> Instant Settlement
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Immediate verification and payout upon transaction confirmation.
               </p>
@@ -287,7 +272,7 @@ export default function TrustlessPredictionMarketsPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">Verification Process</h4>
+              <h3 className="font-bold text-green-400 mb-2">Verification Process</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Transaction with specific UTXO as data input</li>
                 <li>• Automatic outcome verification</li>
@@ -296,7 +281,7 @@ export default function TrustlessPredictionMarketsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2">Market Creation</h4>
+              <h3 className="font-bold text-blue-400 mb-2">Market Creation</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Permissionless market creation</li>
                 <li>• Any blockchain data scope</li>
@@ -381,9 +366,9 @@ export default function TrustlessPredictionMarketsPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Target className="w-4 h-4" /> 1. Market Setup
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Define the prediction parameters and verification conditions.
               </p>
@@ -394,9 +379,9 @@ export default function TrustlessPredictionMarketsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
                 <Users className="w-4 h-4" /> 2. Market Participation
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Users place bets on different outcomes of the prediction.
               </p>
@@ -407,9 +392,9 @@ export default function TrustlessPredictionMarketsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
                 <CheckSquare className="w-4 h-4" /> 3. Resolution
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Automatic resolution when verification conditions are met.
               </p>
@@ -496,9 +481,9 @@ export default function TrustlessPredictionMarketsPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <Shield className="w-4 h-4" /> Risk Mitigation
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Automated protection against various DeFi and blockchain risks.
               </p>
@@ -509,9 +494,9 @@ export default function TrustlessPredictionMarketsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
                 <Zap className="w-4 h-4" /> Instant Claims
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Immediate claim processing and payout execution.
               </p>
@@ -522,9 +507,9 @@ export default function TrustlessPredictionMarketsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
                 <Users className="w-4 h-4" /> Community Coverage
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Community-driven insurance pools and coverage networks.
               </p>
@@ -550,9 +535,9 @@ export default function TrustlessPredictionMarketsPage() {
 
         <div className="grid md:grid-cols-3 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-purple-400 mb-2 flex items-center gap-2">
               <BarChart3 className="w-4 h-4" /> Market Predictions
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Predictions about token prices, trading volumes, and market movements.
             </p>
@@ -563,9 +548,9 @@ export default function TrustlessPredictionMarketsPage() {
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
               <Shield className="w-4 h-4" /> Protocol Events
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Predictions about smart contract outcomes and protocol events.
             </p>
@@ -576,9 +561,9 @@ export default function TrustlessPredictionMarketsPage() {
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
               <Globe className="w-4 h-4" /> External Events
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Predictions about real-world events that can be verified on-chain.
             </p>
@@ -596,7 +581,7 @@ export default function TrustlessPredictionMarketsPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">For Participants</h4>
+              <h3 className="font-bold text-green-400 mb-2">For Participants</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Permissionless market creation</li>
                 <li>• Trustless participation</li>
@@ -605,7 +590,7 @@ export default function TrustlessPredictionMarketsPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2">For Ecosystem</h4>
+              <h3 className="font-bold text-blue-400 mb-2">For Ecosystem</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Information discovery</li>
                 <li>• Risk pricing</li>
@@ -682,19 +667,19 @@ export default function TrustlessPredictionMarketsPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">eUTXO Model</h4>
+              <h3 className="font-bold text-green-400 mb-2">eUTXO Model</h3>
               <p className="text-gray-300 text-sm mb-3">
                 Understanding the extended UTXO model that enables trustless prediction markets.
               </p>
               <Link
                 href="/docs/introduction/eutxo"
-                className="inline-flex items-center px-3 py-1 bg-green-600 rounded text-xs text-white hover:bg-green-700"
+                className="inline-flex items-center px-3 py-1 bg-green-700 rounded text-xs text-white hover:bg-green-800"
               >
-                Learn More
+                Learn More<span className="sr-only">: Extended UTXO (eUTXO) Model</span>
               </Link>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2">DeFi Ecosystem</h4>
+              <h3 className="font-bold text-blue-400 mb-2">DeFi Ecosystem</h3>
               <p className="text-gray-300 text-sm mb-3">
                 Explore other DeFi applications and protocols in the Ergo ecosystem.
               </p>

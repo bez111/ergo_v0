@@ -1,4 +1,4 @@
-import { createAgentEconomyProbes, type ProbeResult } from "@/lib/agent-economy/probes"
+import { createAgentEconomyProbes, publicProbe, shareStatusReport, type ProbeResult } from "@/lib/agent-economy/probes"
 import { NextResponse } from "next/server"
 import { historicalPayments } from "@/lib/sage/receipts/historical"
 import { isVerifiedFullSageReceipt, verifiedSageEvidence } from "@/lib/sage/receipts/conformance"
@@ -120,7 +120,6 @@ interface ConformanceReceiptResolution {
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
-export const revalidate = 60
 
 const CANONICAL_SITE = "https://www.ergoblockchain.org"
 const ARCHIVED_RECEIPT_ID = "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
@@ -129,6 +128,16 @@ const WIDGET_NPM_URL = "https://registry.npmjs.org/@ergoblockchain%2Fsage-widget
 const PROOF_EXPLORER_SCHEMA_URL = `${CANONICAL_SITE}/agent-economy/proof-explorer.schema.v0.json`
 
 export async function GET(req: Request) {
+  const body = await shareStatusReport("proofs", req, () => buildReport(req))
+  return NextResponse.json(body, {
+    headers: {
+      "Cache-Control": process.env.VERCEL_ENV === "preview" ? "private, no-store" : "s-maxage=60, stale-while-revalidate=120",
+      Link: '</agent-economy/proof-explorer.schema.v0.json>; rel="describedby"; type="application/schema+json"',
+    },
+  })
+}
+
+async function buildReport(req: Request) {
   const started = Date.now()
   const { siteBaseUrl, fetchResource, probeJson } = createAgentEconomyProbes(req)
 
@@ -234,12 +243,7 @@ export async function GET(req: Request) {
     },
   }
 
-  return NextResponse.json(body, {
-    headers: {
-      "Cache-Control": process.env.VERCEL_ENV === "preview" ? "private, no-store" : "s-maxage=60, stale-while-revalidate=120",
-      Link: '</agent-economy/proof-explorer.schema.v0.json>; rel="describedby"; type="application/schema+json"',
-    },
-  })
+  return body
 }
 
 function buildVerifySteps(receiptId: string): VerifyStep[] {
@@ -536,15 +540,6 @@ function activityToProofs(activity: SageActivityResponse | null): ProofRecord[] 
       ],
     } satisfies ProofRecord
   })
-}
-
-function publicProbe<T>(probe: ProbeResult<T>) {
-  return {
-    ok: probe.ok,
-    status: probe.status,
-    ms: probe.ms,
-    error: probe.error,
-  }
 }
 
 function addId(ids: Set<string>, id?: string | null) {

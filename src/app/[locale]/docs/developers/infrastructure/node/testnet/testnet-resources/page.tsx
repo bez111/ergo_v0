@@ -1,10 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ChevronLeft, Info, ExternalLink, List, Server } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ChevronLeft, ExternalLink, List, Server } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/testnet/testnet-resources")
 
 const peerListMainnet = `https://api.tokenjay.app/peers/list?unreachable=false&closedApi=false&limit=50`;
 const nodeConf = `ergo {
@@ -94,7 +94,7 @@ export default function TestnetResourcesPage() {
         </section>
         <section>
           <h2 className="text-xl font-bold mb-3">Port Reference</h2>
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-[340px] text-sm text-left text-gray-300 border border-neutral-700 rounded-xl">
               <thead className="bg-neutral-800 text-orange-300">
                 <tr>
@@ -128,7 +128,7 @@ export default function TestnetResourcesPage() {
           <ul className="list-disc list-inside text-cyan-300 mb-4">
             <li><a href="https://testnet.ergoplatform.com/" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1"><ExternalLink className="w-4 h-4 inline" /> Testnet Explorer</a></li>
             <li><a href="https://testnet.ergofaucet.org/" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1"><ExternalLink className="w-4 h-4 inline" /> Testnet Faucet</a> - Get test ERG for development</li>
-            <li><a href="https://github.com/capt-nemo429/nautilus-wallet#testnet" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1"><ExternalLink className="w-4 h-4 inline" /> Nautilus Testnet Build</a></li>
+            <li><a href="https://github.com/nautls/nautilus-wallet#testnet" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1"><ExternalLink className="w-4 h-4 inline" /> Nautilus Testnet Build</a></li>
           </ul>
         </section>
         <section>

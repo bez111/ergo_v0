@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { getCanonicalUrl } from "@/lib/seo/metadata"
 import { lookupPublicReceipt } from "@/lib/sage/receipts/lookup"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Check, ExternalLink, Sparkles } from "lucide-react"
 import type { SageReceiptBundle } from "@/lib/sage/receipts/types"
+import { JsonLd } from "@/components/seo/json-ld"
 
 interface ReceiptPageProps {
   params: Promise<{ locale: string; id: string }>
@@ -53,13 +54,13 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
       <div className="mx-auto max-w-3xl">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-gray-500 transition-colors hover:text-orange-300"
+          className="mb-8 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-gray-400 transition-colors hover:text-orange-300"
         >
           <ArrowLeft className="h-3 w-3" /> ergoblockchain.org
         </Link>
 
         <header className="mb-2 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/40 bg-orange-500/15">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/40 bg-orange-500/15">
             <Sparkles className="h-5 w-5 text-orange-400" />
           </div>
           <div>
@@ -75,9 +76,9 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
         <div className="mb-8 flex flex-wrap items-center gap-2 font-mono text-xs text-gray-400">
           {settled ? <Check className="h-3.5 w-3.5 text-orange-400" /> : null}
           <span>{settled ? `Settled on Ergo ${receipt.network}` : `Verified on Ergo ${receipt.network}`}</span>
-          <span className="text-gray-700">·</span>
+          <span className="text-gray-400">·</span>
           <time dateTime={happenedAt}>{formatDate(happenedAt)}</time>
-          <span className="text-gray-700">·</span>
+          <span className="text-gray-400">·</span>
           <span className={fullReceiptBundle ? "text-emerald-300" : "text-yellow-300"}>
             {tone}
           </span>
@@ -164,7 +165,7 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
           </div>
         </section>
 
-        <footer className="space-y-3 font-mono text-xs text-gray-600">
+        <footer className="space-y-3 font-mono text-xs text-gray-400">
           {fullReceiptBundle ? (
             <p>
               Full receipt bundle loaded from durable storage. Other pages should
@@ -211,7 +212,7 @@ function KV({
 }) {
   return (
     <div className="flex flex-col gap-1 rounded-lg border border-white/8 bg-white/[0.02] px-4 py-3 md:flex-row md:items-baseline md:gap-3">
-      <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-gray-500 md:w-32">
+      <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-gray-400 md:w-32">
         {label}
       </span>
       <span className={mono ? "font-mono text-sm" : "text-sm"}>{children}</span>
@@ -259,11 +260,7 @@ function SchemaJsonLd({ receipt }: { receipt: SageReceiptBundle }) {
     url: receipt.public_receipt_url,
   }
   return (
-    <script
-      type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-    />
+    <JsonLd data={ld} />
   )
 }
 
@@ -277,7 +274,7 @@ function NotConfirmedYet({ id }: { id: string }) {
           If you just paid, refresh in a moment. The API may still be waiting for
           durable receipt storage or explorer indexing.
         </p>
-        <p className="mt-6 break-all text-[10px] text-gray-700">id: {id}</p>
+        <p className="mt-6 break-all text-[10px] text-gray-400">id: {id}</p>
       </div>
     </article>
   )

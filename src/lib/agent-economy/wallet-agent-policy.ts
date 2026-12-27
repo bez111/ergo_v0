@@ -11,7 +11,7 @@ export const WALLET_AGENT_POLICY_TEMPLATE_URL =
 export const WALLET_AGENT_POLICY_CHECK_URL =
   "https://www.ergoblockchain.org/api/agent-economy/wallet-agent/policy-check"
 
-export const WALLET_AGENT_ALLOWED_ACTIONS = [
+const WALLET_AGENT_ALLOWED_ACTIONS = [
   "quote",
   "simulate",
   "sign_specific_transaction",

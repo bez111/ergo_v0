@@ -14,38 +14,36 @@ import { buildSageQuote } from "@/lib/sage/payments/agreement"
 import { isReceiptStorageConfigured } from "@/lib/sage/receipts/storage"
 import { decidePremium } from "@/lib/sage/payments/gate"
 import { assertPaymentTokenKeyConfigured } from "@/lib/sage/payments/token"
-import { checkRateLimit, clientKey } from "@/lib/sage/rate-limit"
+import { readJsonObject, RequestBodyError } from "@/lib/http/read-json"
+import { MAX_QUESTION_CHARS, modelHistory } from "@/lib/sage/history"
+import { checkSageRateLimit, clientKey, retryAfterSeconds } from "@/lib/rate-limit"
 
 export const runtime = "nodejs"
 export const maxDuration = 10
 
-interface QuoteRequest {
-  question?: string
-  history?: { role: "user" | "assistant"; content: string }[]
-}
+const MAX_BODY_BYTES = 512 * 1024
 
 export async function POST(req: NextRequest) {
-  const rl = checkRateLimit(clientKey(req))
+  const rl = checkSageRateLimit(clientKey(req))
   if (!rl.allowed) {
     return jsonError(429, "Rate limit: 10 quotes/minute. Try again shortly.", {
-      retryAfter: Math.ceil((rl.resetAt - Date.now()) / 1000),
+      retryAfter: retryAfterSeconds(rl),
     })
   }
 
-  let body: QuoteRequest
+  let body: Record<string, unknown>
   try {
-    body = (await req.json()) as QuoteRequest
-  } catch {
-    return jsonError(400, "Invalid JSON body.")
+    body = await readJsonObject(req, MAX_BODY_BYTES)
+  } catch (error) {
+    if (error instanceof RequestBodyError) return jsonError(error.status, error.message)
+    throw error
   }
 
-  const question = typeof body?.question === "string" ? body.question.trim() : ""
+  const question = typeof body.question === "string" ? body.question.trim() : ""
   if (!question) return jsonError(400, "question is required")
-  if (question.length > 4000) return jsonError(400, "question too long (max 4000 chars)")
+  if (question.length > MAX_QUESTION_CHARS) return jsonError(400, `question too long (max ${MAX_QUESTION_CHARS} chars)`)
 
-  const history = Array.isArray(body.history) ? body.history.slice(-12) : []
-
-  const decision = decidePremium(question, history)
+  const decision = decidePremium(question, modelHistory(body.history))
   if (!decision.isPremium) {
     return jsonOk({ premium: false })
   }

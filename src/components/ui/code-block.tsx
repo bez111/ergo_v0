@@ -1,5 +1,3 @@
-"use client"
-
 import React from "react"
 import { CopyButton } from "./copy-button"
 
@@ -34,7 +32,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
             <code className="block">
               {lines.map((line, index) => (
                 <div key={index} className="flex">
-                  <span className="text-gray-500 mr-4 select-none w-8 text-right">{index + 1}</span>
+                  <span className="text-gray-400 mr-4 select-none w-8 text-right">{index + 1}</span>
                   <span className="text-gray-300">{line}</span>
                 </div>
               ))}

@@ -1,18 +1,15 @@
 {
   "minersPage": {
+    "seo": {
+      "title": "Ergo(ERG) 채굴 — GPU 친화적, ASIC 저항성",
+      "description": "GPU로 Ergo 채굴을 시작하는 방법: ASIC 저항성 Autolykos 알고리즘, 하드웨어와 소프트웨어, 운영 중인 풀, 단계별 설정, 수익성 계산기."
+    },
     "hero": {
-      "title": "GPU로 채굴하세요. 영원히 수익을 올리세요. 수익성을 유지하세요.",
-      "subtitle": "ASIC 저항 알고리즘. 공정한 보상. 스토리지 렌트로 발행이 끝난 후에도 채굴자에게 보상이 지급됩니다.",
+      "title": "GPU로 ERG를 채굴하세요.",
+      "subtitle": "ASIC 저항 알고리즘. 공정한 보상. 발행이 끝난 뒤에도 스토리지 렌트가 채굴자에게 수입을 줍니다. 수익성은 난이도, ERG 가격, 전기 요금에 달려 있으니 장비를 사기 전에 계산기로 확인하세요.",
       "cta": "Ergo 채굴 시작",
       "checkProfitability": "수익성 확인",
       "whyMine": "왜 다른 코인이 아닌 Ergo를 채굴하나요?"
-    },
-    "stats": {
-      "networkHashrate": "네트워크 해시레이트",
-      "blockReward": "블록 보상",
-      "blockTime": "블록 시간",
-      "activeMiners": "활성 채굴자",
-      "miningPools": "채굴 풀"
     },
     "breadcrumbs": {
       "home": "홈",
@@ -47,19 +44,19 @@
     },
     "coreValues": {
       "asicResistant": {
-        "title": "ASIC 저항",
-        "description": "GPU 전용 채굴. ASIC 없음. 당신을 몰아내는 산업 농장 없음. 당신의 게이밍 리그도 경쟁력 있습니다.",
-        "highlight": "공평한 경쟁의 장"
+        "title": "설계 단계부터 ASIC 저항",
+        "description": "Autolykos v2는 메모리 집약적이며 GPU 채굴자가 계속 참여할 수 있도록 설계되었습니다. 수익성은 하드웨어, 전기 요금, ERG 가격, 난이도, 풀 수수료에 따라 달라지므로 장비를 사기 전에 최신 계산기로 확인하세요.",
+        "highlight": "GPU 친화적"
       },
       "fairLaunch": {
         "title": "공정한 출시",
-        "description": "사전 채굴 없음. 개발세 없음. VC 할당 없음. 첫날부터 모든 ERG가 공정하게 채굴됨.",
+        "description": "사전 채굴도 VC 배정도 없습니다. 4.43% 트레저리는 첫 2년 반 동안 지급이 끝났고, 지금 블록 보상은 채굴자에게 돌아갑니다.",
         "highlight": "내부자 덤핑 없음"
       },
       "realUseCases": {
-        "title": "실제 사용 사례",
-        "description": "DeFi, DEX, 프라이버시 기능이 실제 수요를 창출합니다. 단순한 투기가 아닌 가치를 이끄는 실제 유틸리티.",
-        "highlight": "지속 가능한 수요"
+        "title": "활발한 생태계",
+        "description": "DeFi, DEX, 프라이버시 기능, 에이전트 경제가 단순한 투기를 넘어 온체인 활동을 만듭니다. 다만 수요와 가격은 전반적인 시장 상황에 영향을 받습니다.",
+        "highlight": "온체인 활동"
       },
       "storageRent": {
         "title": "스토리지 렌트",
@@ -87,8 +84,11 @@
       "gpuPresets": "인기 GPU 프리셋:",
       "readyToStart": "채굴을 시작할 준비가 되셨나요?",
       "poolFee": "풀 수수료 (%)",
-      "monthlyProfit": "월간 수익",
-      "yearlyProfit": "연간 수익"
+      "perDay": "≈ 하루 {amount} USD",
+      "days": "{count, plural, other {#일}}",
+      "months": "≈ {count}개월",
+      "notProfitable": "수익이 나지 않음",
+      "guide": "단계별 가이드를 따라 GPU로 ERG 채굴을 시작하세요"
     },
     "pools": {
       "title": "채굴",
@@ -98,7 +98,15 @@
       "miners": "채굴자",
       "minPayout": "최소 지급액",
       "payment": "지급",
-      "noPoolsFound": "기준에 맞는 풀이 없습니다"
+      "noPoolsFound": "기준에 맞는 풀이 없습니다",
+      "subtitle": "수수료, 기능, 위치에 맞는 풀을 고르세요",
+      "all": "모든 풀",
+      "beginner": "초보자용",
+      "lowFee": "낮은 수수료",
+      "decentralized": "탈중앙화",
+      "fee": "수수료 {fee}",
+      "volatile": "해시레이트와 채굴자 수는 빠르게 바뀝니다. 시작하기 전에 풀의 페이지에서 확인하세요.",
+      "visit": "풀 방문하기"
     },
     "software": {
       "title": "채굴",
@@ -145,77 +153,8 @@
           "fee": "1%",
           "recommended": "고급 사용자용"
         }
-      ]
-    },
-    "miningPools": {
-      "items": [
-        {
-          "name": "GetBlok",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "자동 교환",
-            "모바일 앱",
-            "API 접근"
-          ]
-        },
-        {
-          "name": "2Miners",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.1 ERG",
-          "features": [
-            "24/7 지원",
-            "Telegram 봇",
-            "이메일 알림"
-          ]
-        },
-        {
-          "name": "HeroMiners",
-          "fee": "0.9%",
-          "paymentSystem": "PROP",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "SSL 지원",
-            "작업자 통계",
-            "Discord 봇"
-          ]
-        },
-        {
-          "name": "WoolyPooly",
-          "fee": "0.9%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "0.5 ERG",
-          "features": [
-            "솔로 채굴",
-            "Telegram 봇",
-            "MEV 보상"
-          ]
-        },
-        {
-          "name": "F2Pool",
-          "fee": "2%",
-          "paymentSystem": "PPS+",
-          "minPayout": "1 ERG",
-          "features": [
-            "모바일 앱",
-            "멀티 코인",
-            "즉시 지급"
-          ]
-        },
-        {
-          "name": "Nanopool",
-          "fee": "1%",
-          "paymentSystem": "PPLNS",
-          "minPayout": "1 ERG",
-          "features": [
-            "이메일 알림",
-            "API",
-            "다국어 지원"
-          ]
-        }
-      ]
+      ],
+      "subtitle": "GPU에 맞는 채굴 프로그램을 고르세요"
     },
     "miningSteps": {
       "items": [
@@ -224,8 +163,8 @@
           "title": "하드웨어 확인",
           "description": "최적의 채굴 성능을 위해 GPU 호환성 및 전력 요구 사항을 확인하세요.",
           "details": [
-            "NVIDIA GTX 1060 6GB+ 또는 AMD RX 580 8GB+",
-            "최소 4GB VRAM 필요",
+            "NVIDIA RTX 3060 12GB+ 또는 AMD RX 580 8GB+",
+            "최소 8GB VRAM 필요",
             "안정적인 전원 공급 장치 (80+ Gold 권장)",
             "충분한 냉각 및 환기"
           ],
@@ -267,10 +206,14 @@
           ],
           "duration": "지속적"
         }
-      ]
+      ],
+      "title": "Ergo 채굴 시작하기, 단계별 안내",
+      "subtitle": "GPU에서 첫 ERG까지 이어지는 명확한 경로입니다.",
+      "step": "{number}단계",
+      "openGuide": "채굴 가이드 열기"
     },
     "comparison": {
-      "title": "ERG 채굴 비교",
+      "title": "BTC, ETH, XMR 대신 Ergo를 선택하는 이유",
       "headers": {
         "criterion": "기준",
         "bitcoin": "Bitcoin",
@@ -375,7 +318,10 @@
             "text": "GPU 리그 가능"
           }
         }
-      ]
+      ],
+      "subtitle": "Ergo는 GPU 채굴자가 반짝 상승을 쫓는 대신 유용한 네트워크의 보안에 실제로 참여할 수 있도록 설계되었습니다.",
+      "tableTitle": "채굴 비교: Ergo, BTC, ETH, XMR",
+      "footnote": "GPU 채굴자의 접근성, 지속 가능성, 장기적인 전망을 비교합니다."
     },
     "tools": {
       "openTool": "도구 열기",
@@ -397,250 +343,98 @@
           "name": "스토리지 렌트 경제학",
           "description": "스토리지 렌트가 장기적인 채굴자 인센티브를 어떻게 보장하는지."
         }
-      ]
+      ],
+      "title": "채굴 계산기와 도구"
     },
     "joinNetwork": {
       "title": "네트워크에",
       "titleHighlight": "참여하세요",
       "startMining": {
         "title": "지금 채굴 시작",
-        "subtitle": "완전한 가이드"
+        "subtitle": "완전한 가이드",
+        "text": "도구와 최적화 팁이 담긴 단계별 설정 가이드"
       },
       "joinChat": {
         "title": "채굴자 채팅 참여",
-        "subtitle": "커뮤니티 지원"
+        "subtitle": "커뮤니티 지원",
+        "text": "경험 많은 채굴자와 대화하고 바로 도움을 받으세요"
       },
       "learnEconomics": {
         "title": "경제학 배우기",
-        "subtitle": "장기적 생존 가능성"
+        "subtitle": "장기적 생존 가능성",
+        "text": "Ergo의 지속 가능한 채굴 경제와 스토리지 렌트를 이해하세요"
       },
       "holdLongTerm": {
         "title": "장기 보유를 원하시나요?",
-        "description": "ERG를 가치 저장 수단 및 투자로서 알아보세요"
-      }
+        "description": "ERG를 가치 저장 수단 및 투자로서 알아보세요",
+        "cta": "홀더를 위한"
+      },
+      "subtitle": "시작할 준비가 되셨나요? 다음 단계를 고르세요"
     },
     "faq": {
       "title": "채굴 FAQ",
       "questions": {
         "0": {
-          "question": "ERG를 채굴하려면 어떤 하드웨어가 필요한가요?",
-          "answer": "4GB+ VRAM이 있는 최신 GPU라면 ERG를 효율적으로 채굴할 수 있습니다. AMD와 NVIDIA 카드 모두 잘 작동합니다. 인기 있는 선택으로는 RTX 3070, RTX 4070, RX 6800이 있습니다."
-        },
-        "1": {
-          "question": "어떤 채굴 소프트웨어를 사용해야 하나요?",
-          "answer": "lolMiner와 T-Rex는 ERG 채굴에 가장 인기 있는 옵션입니다. 둘 다 무료 (개발자 수수료 있음)이며 Windows와 Linux를 지원합니다."
-        },
-        "2": {
-          "question": "현재 블록 보상은 얼마인가요?",
-          "answer": "현재 블록 보상은 동적으로 조정됩니다. 최신 보상 금액은 위의 네트워크 통계를 확인하세요."
-        },
-        "3": {
-          "question": "솔로 채굴이 수익성이 있나요?",
-          "answer": "대부분의 채굴자에게는 풀 채굴이 더 안정적입니다. 솔로 채굴은 블록을 정기적으로 찾으려면 상당한 해시레이트가 필요합니다."
+          "question": "ERG를 채굴하려면 어떤 하드웨어가 필요한가요?"
         },
         "4": {
-          "question": "Ergo를 채굴하는 것이 여전히 수익성이 있나요?",
-          "answer": "수익성은 전기 비용, 하드웨어 효율성 및 현재 네트워크 난이도에 따라 다릅니다. 수익을 추정하려면 채굴 계산기를 사용하세요. 많은 채굴자들이 주요 코인에 비해 낮은 경쟁으로 인해 Ergo가 수익성이 있다고 느낍니다."
+          "question": "Ergo를 채굴하는 것이 여전히 수익성이 있나요?"
         },
         "5": {
-          "question": "Ergo에 ASIC이 올까요?",
-          "answer": "Ergo는 메모리 하드 계산을 통해 ASIC 저항하도록 특별히 설계된 Autolykos 알고리즘을 사용합니다. ASIC이 탈중앙화를 위협하면 알고리즘을 업데이트할 수 있습니다. 커뮤니티는 GPU 채굴자가 채굴을 접근할 수 있도록 하는 데 전념하고 있습니다."
+          "question": "Ergo에 ASIC이 올까요?"
         },
         "6": {
-          "question": "Ergo 개발팀은 얼마나 안정적인가요?",
-          "answer": "Ergo는 숙련된 암호학자와 블록체인 연구원들이 이끄는 강력하고 활발한 개발팀을 보유하고 있습니다. 프로젝트는 정기적인 업데이트와 명확한 로드맵을 갖춘 오픈 소스입니다. GitHub 활동을 확인하고 Discord에 참여하여 활발한 커뮤니티를 확인하세요."
+          "question": "Ergo 개발팀은 얼마나 안정적인가요?"
         },
         "7": {
-          "question": "스토리지 렌트가 채굴자에게 어떤 영향을 미치나요?",
-          "answer": "스토리지 렌트는 블록 보상 이후에도 채굴자에게 수입을 제공하는 고유한 메커니즘입니다. 발행이 끝나면 채굴자는 휴면 박스에서 수집된 스토리지 렌트로 계속 수익을 올릴 것입니다. 이는 장기적인 네트워크 보안과 채굴자 수익성을 보장합니다."
+          "question": "스토리지 렌트가 채굴자에게 어떤 영향을 미치나요?"
         }
       }
-    }
-  },
-  "mining": {
-    "title": "Ergo (ERG) 채굴",
-    "description": "Autolykos 작업 증명 알고리즘을 사용하여 ERG를 채굴하는 방법 알아보기",
-    "subDescription": "완전한 가이드로 오늘 ERG 채굴을 시작하세요. 설정, 수익성 계산기 및 풀 추천.",
-    "seo": {
-      "title": "ERG 채굴 - 완전한 Ergo 채굴 가이드 | Autolykos PoW",
-      "description": "Ergo (ERG) 암호화폐 채굴에 대한 완전한 가이드. Autolykos 알고리즘, 채굴 설정, 수익성, 최고의 채굴 풀에 대해 알아보세요.",
-      "keywords": "ERG 채굴, Ergo 채굴, Autolykos, 작업 증명, 채굴 풀, GPU 채굴, 채굴 수익성",
-      "openGraph": {
-        "title": "ERG 채굴 - 완전한 가이드",
-        "description": "종합 가이드로 Ergo 암호화폐 채굴을 시작하세요",
-        "imageAlt": "Ergo 채굴 가이드"
+    },
+    "path": {
+      "eyebrow": "채굴자 경로",
+      "title": "하드웨어에 대한 관심을 네트워크 참여로 바꿔 보세요.",
+      "text": "채굴자를 위한 짧은 경로입니다. 설정 방법, 네트워크 상황, 발행 데이터, 풀과 솔로 채굴에 대한 자세한 문서로 안내합니다.",
+      "start": {
+        "label": "채굴 시작하기",
+        "text": "하드웨어, 소프트웨어, 풀, 첫 설정을 이 페이지의 가이드에서 확인하세요."
       },
-      "twitter": {
-        "title": "ERG 채굴 - 완전한 가이드",
-        "description": "Ergo (ERG) 암호화폐 채굴 방법 알아보기"
+      "data": {
+        "label": "채굴 데이터 보기",
+        "text": "해시레이트, 난이도, 블록 시간, 보상, 데이터 출처의 상태."
+      },
+      "emission": {
+        "label": "발행 확인하기",
+        "text": "유통량, 현재 블록 보상, 감소 일정을 이해하세요."
+      },
+      "docs": {
+        "label": "문서 읽기",
+        "text": "풀, 솔로 채굴, 노드, 문제 해결에 대한 자세한 가이드."
       }
     },
-    "cta": {
-      "calculator": "채굴 계산기"
+    "snapshot": {
+      "title": "네트워크 현황",
+      "note": "직접 확인한 값이며 실시간 데이터가 아닙니다.",
+      "verified": "{date}에 {source}에서 확인했습니다.",
+      "hint": "보상은 해시레이트와 난이도에 따라 정해집니다. 하드웨어를 사기 전에 반드시 탐색기에서 확인하세요.",
+      "explorer": "탐색기에서 보기"
     },
-    "networkStats": {
-      "title": "네트워크 통계",
-      "hashrate": "해시레이트",
-      "blockTime": "블록 시간",
-      "reward": "블록 보상",
-      "miners": "활성 채굴자"
+    "related": {
+      "title": "채굴 살펴보기",
+      "text": "Ergo 채굴 기술과 자료를 자세히"
     },
-    "tabs": {
-      "overview": "개요",
-      "setup": "설정 가이드",
-      "pools": "채굴 풀",
-      "profitability": "수익성",
-      "gettingStarted": "시작하기",
-      "hardware": "하드웨어",
-      "calculator": "계산기",
-      "help": "도움말"
+    "newsletter": {
+      "title": "채굴 소식 받아 보기",
+      "text": "채굴 가이드, 수익성 업데이트, 기술 소식을 이메일로 보내 드립니다"
     },
-    "stats": {
-      "hashrate": "210 TH/s",
-      "blockTime": "2 분",
-      "reward": "1.2 ERG",
-      "miners": "12,847"
-    },
-    "seoSchema": {
-      "name": "Ergo (ERG) 채굴 방법",
-      "description": "GPU를 사용한 Ergo 암호화폐 채굴 완전 가이드",
-      "supply": {
-        "gpu": "그래픽 카드 (GPU)",
-        "software": "채굴 소프트웨어",
-        "wallet": "Ergo 지갑"
-      },
-      "tool": {
-        "miner": "채굴 소프트웨어",
-        "pool": "채굴 풀"
-      },
-      "steps": {
-        "compatibility": {
-          "name": "GPU 호환성 확인",
-          "text": "GPU에 최소 4GB 메모리가 있는지 확인하세요"
-        },
-        "download": {
-          "name": "채굴 소프트웨어 다운로드",
-          "text": "NBMiner 또는 TeamRedMiner와 같은 호환 가능한 채굴기를 받으세요"
-        },
-        "pool": {
-          "name": "채굴 풀 선택",
-          "text": "좋은 해시레이트와 낮은 수수료가 있는 채굴 풀을 선택하세요"
-        },
-        "configure": {
-          "name": "채굴기 구성",
-          "text": "채굴기 설정에서 풀 주소와 지갑을 설정하세요"
-        },
-        "start": {
-          "name": "채굴 시작",
-          "text": "채굴기를 실행하고 해시레이트를 모니터링하세요"
-        }
-      },
-      "calculator": {
-        "name": "Ergo 채굴 계산기",
-        "description": "잠재적인 채굴 수익을 계산하세요"
-      }
-    },
-    "faq": {
-      "profitability": {
-        "question": "ERG 채굴이 수익성이 있나요?",
-        "answer": "수익성은 전기 비용, 하드웨어 효율성 및 ERG 가격에 따라 다릅니다. 추정하려면 계산기를 사용하세요."
-      },
-      "bestGpu": {
-        "question": "ERG 채굴에 최고의 GPU는 무엇인가요?",
-        "answer": "AMD RX 6800 XT와 NVIDIA RTX 3070은 Autolykos에서 뛰어난 효율성을 제공합니다."
-      },
-      "whichPool": {
-        "question": "어떤 채굴 풀을 사용해야 하나요?",
-        "answer": "인기 있는 풀로는 HeroMiners, 2Miners, WoolyPooly가 있습니다. 수수료와 위치에 따라 선택하세요."
-      },
-      "earnings": {
-        "question": "얼마나 벌 수 있나요?",
-        "answer": "수익은 해시레이트, 네트워크 난이도 및 ERG 가격에 따라 다릅니다. 추정치는 계산기를 확인하세요."
-      }
-    }
-  },
-  "minersData": {
-    "asic-resistant": {
-      "title": "ASIC 저항",
-      "description": "GPU 전용 채굴. ASIC 없음. 당신을 몰아내는 산업 농장 없음. 당신의 게이밍 리그도 경쟁력 있습니다."
-    },
-    "fair-launch": {
-      "title": "공정한 출시",
-      "description": "사전 채굴 없음. 개발세 없음. VC 할당 없음. 첫날부터 모든 ERG가 공정하게 채굴됨."
-    },
-    "real-use-cases": {
-      "title": "실제 사용 사례",
-      "description": "DeFi, DEX, 프라이버시 기능이 실제 수요를 창출합니다. 단순한 투기가 아닌 가치를 이끄는 실제 유틸리티."
-    },
-    "long-term-economics": {
-      "title": "장기 경제학",
-      "description": "스토리지 렌트로 채굴자가 영원히 보상받습니다. 발행이 끝나도 여전히 수익을 올릴 수 있습니다. 수십 년을 위해 구축됨, 펌프 앤 덤프가 아닌."
-    },
-    "getblok": {
-      "name": "GetBlok"
-    },
-    "2miners": {
-      "name": "2Miners"
-    },
-    "herominers": {
-      "name": "HeroMiners"
-    },
-    "woolypooly": {
-      "name": "WoolyPooly"
-    },
-    "f2pool": {
-      "name": "F2Pool"
-    },
-    "nanopool": {
-      "name": "Nanopool"
-    },
-    "nbminer": {
-      "name": "NBMiner"
-    },
-    "trex": {
-      "name": "T-Rex"
-    },
-    "teamredminer": {
-      "name": "TeamRedMiner"
-    },
-    "lolminer": {
-      "name": "lolMiner"
-    },
-    "calculator": {
-      "description": "하드웨어 및 전기 비용을 기반으로 잠재적 수익을 계산하세요.",
-      "name": "채굴 수익성 계산기"
-    },
-    "guide": {
-      "description": "초보자 및 고급 채굴자를 위한 종합 설정 가이드.",
-      "name": "공식 채굴 가이드"
-    },
-    "autolykos": {
-      "description": "Ergo의 ASIC 저항 알고리즘에 대해 알아보세요",
-      "name": "Autolykos 알고리즘"
-    },
-    "storage-rent": {
-      "question": "스토리지 렌트가 채굴자에게 어떤 영향을 미치나요?",
-      "answer": "스토리지 렌트는 채굴자에게 장기적으로 이익이 되는 지속 가능한 수수료 메커니즘을 만듭니다. 사용하지 않는 UTXO는 시간이 지남에 따라 렌트를 지불하며, 이것은 블록 발행 이후 추가 보상으로 채굴자에게 돌아갑니다. 이로써 발행 일정이 끝난 후에도 채굴자 인센티브가 계속됩니다."
-    },
-    "profitable": {
-      "question": "Ergo를 채굴하는 것이 여전히 수익성이 있나요?",
-      "answer": "수익성은 전기 비용, 하드웨어 효율성 및 현재 네트워크 난이도에 따라 다릅니다. 채굴 계산기를 사용하여 수익을 추정하세요."
-    },
-    "asics": {
-      "question": "Ergo에 ASIC이 올까요?",
-      "answer": "Ergo는 메모리 하드 계산을 통해 ASIC 저항하도록 특별히 설계된 Autolykos 알고리즘을 사용합니다. ASIC이 탈중앙화를 위협하면 알고리즘을 업데이트할 수 있습니다. 커뮤니티는 GPU 채굴자가 채굴을 접근할 수 있도록 하는 데 전념하고 있습니다."
-    },
-    "team": {
-      "question": "Ergo 개발팀은 얼마나 안정적인가요?",
-      "answer": "Ergo는 숙련된 암호학자와 블록체인 연구원들이 이끄는 강력하고 활발한 개발팀을 보유하고 있습니다. 프로젝트는 정기적인 업데이트와 명확한 로드맵을 갖춘 오픈 소스입니다."
-    },
-    "pools": {
-      "question": "어떤 채굴 풀이 Ergo를 지원하나요?",
-      "answer": "인기 있는 Ergo 채굴 풀로는 Herominers, Woolypooly, 2Miners, Nanopool, F2Pool이 있습니다. 각각 다른 수수료 구조와 지급 방법을 가지고 있습니다. 더 큰 운영에는 솔로 채굴도 가능합니다. 자세한 내용은 이 페이지의 완전한 풀 비교를 참조하세요."
-    },
-    "hardware": {
-      "question": "어떤 하드웨어가 필요한가요?",
-      "answer": "최소 4GB VRAM이 있는 GPU가 필요합니다. NVIDIA GTX 1060 6GB 또는 AMD RX 580 8GB가 좋은 시작점입니다. RTX 3070+ 또는 RX 6700 XT+와 같이 더 강력한 카드가 더 수익성이 높을 것입니다. 상세한 권장 사항과 최적화 팁은 이 페이지의 하드웨어 가이드를 참조하세요."
+    "answers": {
+      "hardware": "VRAM이 8GB 이상인 GPU가 필요합니다. NVIDIA RTX 3060 12GB나 AMD RX 580 8GB로 시작하기 좋고, RTX 3070, RX 6700 XT와 그 이후 카드는 더 빠릅니다. 추천과 최적화 팁은 위의 <a>하드웨어 가이드</a>에서 확인하세요.",
+      "profit": "전기 요금, 하드웨어 효율, ERG 가격, 네트워크 난이도, 풀 수수료, 세금에 따라 다르며 모두 매일 바뀝니다. 하드웨어를 사기 전에 <a>minerstat</a>이나 <b>WhatToMine</b> 같은 외부 계산기로 확인하세요. 카드와 전기 요금에 따라 손해가 날 수도 있습니다.",
+      "asic": "Ergo는 많은 메모리가 필요한 계산으로 ASIC에 저항하도록 만든 Autolykos 알고리즘을 사용합니다. ASIC이 탈중앙화를 위협하면 업데이트할 수 있으며, 커뮤니티는 채굴이 GPU에 계속 열려 있기를 바랍니다. 자세한 내용은 <a>Ergo의 PoW 설계</a>를 참고하세요.",
+      "team": "Ergo는 경험 많은 암호학자와 블록체인 연구자들이 시작한 오픈소스 프로젝트입니다. 진행 상황을 직접 확인할 수 있습니다. <a>GitHub 활동</a>을 살펴보고 <b>Discord</b>에 참여하세요.",
+      "rent": "사용하지 않는 박스는 시간이 지나면 보관료를 내고, 이 금액은 블록 보상에 더해 채굴자에게 돌아갑니다. 그래서 발행이 끝난 뒤에도 채굴자에게 동기가 남습니다. 자세한 내용은 <a>스토리지 렌트</a>를 참고하세요.",
+      "poolsQuestion": "어떤 채굴 풀이 Ergo를 지원하나요?",
+      "pools": "잘 알려진 풀로는 HeroMiners, WoolyPooly, 2Miners, Nanopool, F2Pool이 있습니다. 수수료와 지급 방식이 다릅니다. 규모가 큰 경우 솔로 채굴도 가능합니다. 자세한 내용은 위의 <a>풀 비교</a>를 참고하세요."
     }
   }
 }

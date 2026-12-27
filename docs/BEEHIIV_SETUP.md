@@ -13,7 +13,7 @@
    BEEHIIV_PUBLICATION_ID=ваш_publication_id
    ```
 3. **Перезапустите сервер**: `npm run dev`
-4. **Протестируйте**: `node scripts/test-beehiiv.js`
+4. **Проверьте** форму подписки на главной странице
 
 ## Получение API ключей
 
@@ -62,21 +62,10 @@ BEEHIIV_PUBLICATION_ID=your_publication_id_here
 
 4. Проверьте в панели Beehiiv, что подписчик был добавлен
 
-## Формы подписки на сайте
+## Форма подписки на сайте
 
-Интеграция работает со следующими формами:
-
-1. **FinalCTASimple** (`src/components/home/final-cta-simple.tsx`)
-   - Основная форма подписки, используется на многих страницах
-   - UTM метки: `utm_source=website`, `utm_medium=cta_form`, `utm_campaign=ergo_builders_list`
-
-2. **Blog Email Capture** (`src/components/blog/email-capture.tsx`)
-   - Отображается на страницах блога как отдельная секция
-   - UTM метки: `utm_source=blog`, `utm_medium=email_capture`
-
-3. **Newsletter Section** (`src/components/blog/newsletter-section.tsx`)
-   - Встроенная форма в блог-постах
-   - UTM метки: `utm_source=blog`, `utm_medium=inline_form`
+На сайте одна форма: `FinalCTASimple` (`src/components/home/final-cta-simple.tsx`). Она стоит на главной,
+в блоге, на страницах технологий и инфографики и отправляет адрес на `/api/newsletter`.
 
 ## API Endpoint
 

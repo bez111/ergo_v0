@@ -1,4 +1,4 @@
-import { createAgentEconomyProbes, type ProbeResult } from "@/lib/agent-economy/probes"
+import { createAgentEconomyProbes, publicProbe, shareStatusReport, type ProbeResult } from "@/lib/agent-economy/probes"
 import { isVerifiedFullSageReceipt, verifiedSageEvidence } from "@/lib/sage/receipts/conformance"
 import { NextResponse } from "next/server"
 import { agentEntrypoints, recommendedAgentSummary } from "@/lib/agent-economy/agent-discovery"
@@ -90,7 +90,6 @@ interface LifecycleStage {
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
-export const revalidate = 60
 
 const MCP_FLY_HEALTH_URL = "https://ergoblockchain-mcp.fly.dev/health"
 const MCP_DNS_HEALTH_URL = "https://mcp.ergoblockchain.org/health"
@@ -100,6 +99,15 @@ const SAGE_WIDGET_NPM_URL = "https://registry.npmjs.org/@ergoblockchain%2Fsage-w
 const SAGE_WIDGET_TARGET_VERSION = "0.3.0"
 
 export async function GET(req: Request) {
+  const body = await shareStatusReport("live", req, () => buildReport(req))
+  return NextResponse.json(body, {
+    headers: {
+      "Cache-Control": process.env.VERCEL_ENV === "preview" ? "private, no-store" : "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
+    },
+  })
+}
+
+async function buildReport(req: Request) {
   const started = Date.now()
   const { siteBaseUrl, fetchResource, probeJson, probePage } = createAgentEconomyProbes(req)
 
@@ -626,11 +634,7 @@ export async function GET(req: Request) {
     },
   }
 
-  return NextResponse.json(body, {
-    headers: {
-      "Cache-Control": process.env.VERCEL_ENV === "preview" ? "private, no-store" : "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
-    },
-  })
+  return body
 }
 
 function gate(id: string, label: string, state: GateState, detail: string, href: string) {
@@ -667,20 +671,10 @@ async function discoverLatestFullReceipt(
   return null
 }
 
-function publicProbe<T>(probe: ProbeResult<T>) {
-  return {
-    ok: probe.ok,
-    status: probe.status,
-    ms: probe.ms,
-    error: probe.error,
-  }
-}
-
 function shortId(id?: string) {
   if (!id) return "unknown"
   return id.length > 14 ? `${id.slice(0, 8)}...${id.slice(-6)}` : id
 }
-
 
 function isAtLeastVersion(version: string, target: string) {
   const parse = (value: string) => value.split(".").map((part) => Number.parseInt(part, 10) || 0)
@@ -746,7 +740,7 @@ function buildLifecycle(opts: {
       detail: opts.latestFullReceipt
         ? `Full bundle stored for ${shortId(opts.latestFullReceipt.id)}.`
         : opts.storageHealthy
-          ? "A new paid testnet flow must produce a complete signed receipt. storage."
+          ? "A new paid testnet flow must produce a complete signed receipt."
           : "Receipt storage must pass the Blob write/read probe first.",
       evidence_href: opts.latestFullReceipt?.public_receipt_url ?? "/api/sage/receipt/blob-probe-2026-05-16",
     },
@@ -802,8 +796,7 @@ function buildLifecycle(opts: {
 function signerGateState(probe: ProbeResult<SageSignerHealthResponse>): GateState {
   if (!probe.ok) return "degraded"
   if (probe.data?.configured === false) return "pending"
-  if (probe.data?.reachable === true) return "live"
-  return "degraded"
+  return probe.data?.status === "up" ? "live" : "degraded"
 }
 
 function signerDetail(probe: ProbeResult<SageSignerHealthResponse>): string {
@@ -811,8 +804,11 @@ function signerDetail(probe: ProbeResult<SageSignerHealthResponse>): string {
   if (probe.data?.configured === false) {
     return "Verify-only mode; redemption settlement waits for SAGE_SIGNER_URL"
   }
-  if (probe.data?.reachable === true) {
+  if (probe.data?.status === "up") {
     return `Settlement signer reachable${probe.data.version ? ` (${probe.data.version})` : ""}`
+  }
+  if (probe.data?.reachable === true) {
+    return "Signer answers but is not ready to settle for this wallet; verify-only fallback remains available"
   }
   return "Signer configured but health is not reachable; verify-only fallback should remain available"
 }

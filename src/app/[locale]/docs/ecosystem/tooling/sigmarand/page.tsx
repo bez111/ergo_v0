@@ -1,13 +1,8 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
-  Shuffle,
   ExternalLink,
-  GitBranch,
-  Layers,
   Zap,
   Shield,
   Repeat,
@@ -16,13 +11,13 @@ import {
   Terminal,
   Code2,
   ChevronRight,
-  Star,
-  Cpu,
   List,
   BookOpen,
-  Users
+  Users,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/sigmarand")
 
 export default function SigmaRandPage() {
   return (
@@ -54,7 +49,7 @@ export default function SigmaRandPage() {
             href="https://67zt8ejryg.execute-api.us-east-2.amazonaws.com/beta/random-number/register"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-emerald-500 rounded-xl font-semibold text-white hover:bg-emerald-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-emerald-500 rounded-xl font-semibold text-black hover:bg-emerald-600 transition-transform hover:scale-105"
           >
             <Terminal className="w-5 h-5 mr-2" /> Live API
           </a>
@@ -146,7 +141,7 @@ export default function SigmaRandPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-green-400 mb-2">Commit Phase</h4>
+            <h3 className="font-bold text-green-400 mb-2">Commit Phase</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1">
               <li>Each participant generates a random seed</li>
               <li>Calculates the hash value of their seed</li>
@@ -155,7 +150,7 @@ export default function SigmaRandPage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-green-400 mb-2">Reveal Phase</h4>
+            <h3 className="font-bold text-green-400 mb-2">Reveal Phase</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1">
               <li>Participants reveal their original seed values</li>
               <li>Hash values are verified against commitments</li>
@@ -222,17 +217,17 @@ export default function SigmaRandPage() {
         </h2>
         <div className="space-y-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-green-400 mb-2">Register Random Number Generation</h4>
+            <h3 className="font-bold text-green-400 mb-2">Register Random Number Generation</h3>
             <p className="text-gray-300 text-sm mb-2">POST /beta/random-number/register</p>
             <p className="text-gray-300 text-xs">Registers a new random number generation task and locks tokens in a UTXO.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-green-400 mb-2">Get Task Status</h4>
+            <h3 className="font-bold text-green-400 mb-2">Get Task Status</h3>
             <p className="text-gray-300 text-sm mb-2">GET /beta/random-number/task/{'{taskId}'}</p>
             <p className="text-gray-300 text-xs">Check the status of a random number generation task.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-green-400 mb-2">Reveal Random Number</h4>
+            <h3 className="font-bold text-green-400 mb-2">Reveal Random Number</h3>
             <p className="text-gray-300 text-sm mb-2">POST /beta/random-number/reveal</p>
             <p className="text-gray-300 text-xs">Reveal the client-side random number to complete the protocol.</p>
           </div>

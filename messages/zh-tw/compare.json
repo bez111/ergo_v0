@@ -2,7 +2,7 @@
   "compare": {
     "page": {
       "seo": {
-        "title": "Ergo 對比 Bitcoin、Ethereum、Cardano — 完整比較 | Ergo",
+        "title": "Ergo 對比 Bitcoin、Ethereum、Cardano — 完整比較",
         "description": "比較 Ergo 與 Bitcoin、Ethereum、Cardano、Monero 等區塊鏈。共識機制、智能合約、隱私性與代幣經濟學的全面分析。",
         "keywords": "ergo 比較, ergo vs bitcoin, ergo vs ethereum, 區塊鏈比較, ergo vs cardano, ergo vs monero, 加密貨幣比較, 最佳區塊鏈 2025"
       },
@@ -18,7 +18,7 @@
           "items": [
             {
               "question": "Ergo 比 Ethereum 更好嗎？",
-              "answer": "Ergo 與 Ethereum 用途不同。Ergo 使用 eUTXO 模型，具有 MEV 抗性（無搶跑交易）、可預測費用（約 $0.01），且 DeFi 更安全。Ethereum 生態系更大、開發者更多。對於想要公平、可預測交易且無 MEV 抽取的使用者，Ergo 是更好的選擇。"
+              "answer": "Ergo 與 Ethereum 的用途不同。Ergo 採用 eUTXO 模型，具備較強的 MEV 抗性和可預測的費用；Ethereum 則擁有更大的生態系統和更多開發者。如果你想要更公平、更可預測、較少受常見搶先交易影響的 DeFi，Ergo 會很有吸引力。"
             },
             {
               "question": "Ergo 與 Cardano 有何不同？",
@@ -34,7 +34,7 @@
             },
             {
               "question": "Ergo 比 Monero 更具隱私性嗎？",
-              "answer": "Ergo 通過 Sigma Protocols 和 ErgoMixer 提供可選隱私，而 Monero 擁有強制隱私。Ergo 的方法允許在需要時合規，同時仍能實現強隱私性。Monero 更適合最大匿名性，Ergo 更適合具有智能合約功能的靈活隱私。"
+              "answer": "Ergo 透過 Sigma 協議和 ErgoMixer 提供可選的隱私，Monero 的隱私則是強制的。Ergo 可以支援選擇性揭露，但法律合規性取決於司法管轄區、實作方式和服務提供者。追求最大匿名性時 Monero 更合適；需要結合智能合約的可程式化隱私時，Ergo 更合適。"
             }
           ]
         }
@@ -70,63 +70,27 @@
       "securityFirst": "安全優先",
       "securityFirstDesc": "Ergo 的 eUTXO 模型消除了影響帳戶型鏈的整類漏洞。",
       "fairLaunch": "公平啟動",
-      "fairLaunchDesc": "無 ICO、無預挖、無風投分配。所有 ERG 均通過挖礦獲得，如同 Bitcoin。",
+      "fairLaunchDesc": "沒有 ICO、沒有預挖、沒有投資者配額：95.57% 給礦工，4.43% 給國庫。",
       "programmablePrivacy": "可程式化隱私",
       "programmablePrivacyDesc": "Sigma Protocols 實現了無需可信設置的零知識證明，內建於核心協議中。",
       "readyToBuild": "準備好在 Ergo 上建構了嗎？",
       "readyToBuildDesc": "加入正在創造去中心化金融未來的建構者社群。",
       "startBuilding": "開始建構",
       "exploreEcosystem": "探索生態系統"
-    },
-    "detail": {
-      "seo": {
-        "notFound": {
-          "title": "找不到比較",
-          "description": "找不到所請求的比較。"
-        },
-        "imageAltTemplate": "Ergo vs {name} 比較"
-      },
-      "allComparisons": "所有比較",
-      "featureComparison": "功能比較",
-      "deepDive": "深入分析",
-      "ergoAdvantage": "Ergo 優勢",
-      "relatedInfographics": "相關資訊圖",
-      "faq": "常見問題",
-      "moreComparisons": "更多比較",
-      "readyToExperience": "準備好體驗 Ergo 了嗎？",
-      "readyToExperienceDesc": "加入數千位選擇去中心化、安全性和財務自由的使用者。",
-      "getWallet": "獲取錢包",
-      "startBuilding": "開始建構",
-      "lastUpdated": "最後更新"
-    },
-    "features": {
-      "consensus": "共識機制",
-      "stateModel": "狀態模型",
-      "smartContracts": "智能合約",
-      "privacy": "隱私性",
-      "sustainability": "可持續性",
-      "lightClients": "輕客戶端",
-      "miningAlgorithm": "挖礦算法",
-      "blockTime": "出塊時間",
-      "launchModel": "啟動模型",
-      "networkEffect": "網絡效應"
     }
   },
   "comparePageClient": {
-    "breadcrumbTitle": "Ergo vs {name}",
     "heroVs": "vs",
     "heroTitle": "Ergo vs",
     "sections": {
       "featureComparison": "功能",
       "featureComparisonHighlight": "比較",
-      "feature": "功能",
       "advantageNote": "表示在該類別中具有優勢。最後更新：",
       "deepDive": "深入",
       "deepDiveHighlight": "分析",
       "ergoAdvantage": "Ergo 優勢",
       "relatedArticles": "相關",
       "relatedArticlesHighlight": "文章",
-      "minRead": "分鐘閱讀",
       "relatedInfographics": "相關",
       "relatedInfographicsHighlight": "資訊圖",
       "faq": "常見",
@@ -141,81 +105,14 @@
       "startBuilding": "開始建構"
     }
   },
-  "comparisonsData": {
-    "bitcoin": {
-      "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025：智能合約、隱私性與可持續性比較",
-      "seoDescription": "Ergo 與 Bitcoin 的完整比較：eUTXO 智能合約 vs 簡單 UTXO、Sigma Protocols 隱私、儲存租金可持續性和 NiPoPoWs 輕客戶端。"
-    },
-    "ethereum": {
-      "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025：eUTXO vs 帳戶模型、工作量證明 vs 權益證明比較",
-      "seoDescription": "Ergo 與 Ethereum 的完整比較：eUTXO vs 帳戶模型、可預測費用、無重入攻擊、工作量證明安全性和 Sigma Protocols 原生隱私。"
-    },
-    "cardano": {
-      "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025：不同哲學的 eUTXO 表親",
-      "seoDescription": "比較 Ergo 和 Cardano：兩者都使用 eUTXO，但 Ergo 具有工作量證明共識、儲存租金、公平啟動和原生 Sigma Protocols 隱私。"
-    },
-    "monero": {
-      "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025：隱私方法比較",
-      "seoDescription": "比較 Ergo 和 Monero 的隱私性：Sigma Protocols vs 環形簽名、可選 vs 強制隱私、智能合約和監管考量。"
-    },
-    "zcash": {
-      "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025：Sigma Protocols vs zk-SNARKs 隱私",
-      "seoDescription": "比較 Ergo 和 Zcash：Sigma Protocols vs zk-SNARKs、無可信設置、智能合約、公平啟動 vs 創始人獎勵。"
-    },
-    "solana": {
-      "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025：去中心化 vs 速度取捨",
-      "seoDescription": "比較 Ergo 和 Solana：工作量證明 vs 權益證明、去中心化 vs TPS、公平啟動 vs 風投資金和可持續性方法。"
-    },
-    "cbdc": {
-      "name": "央行數位貨幣",
-      "seoTitle": "Ergo vs 央行數位貨幣 2025：去中心化貨幣 vs 中央銀行數位貨幣",
-      "seoDescription": "比較 Ergo 區塊鏈與央行數位貨幣：隱私性、抗審查性、可程式化貨幣和財務自由。"
-    },
-    "vc-chains": {
-      "name": "風投資助鏈",
-      "seoTitle": "Ergo vs 風投資助區塊鏈 2025：公平啟動 vs 內部人分配",
-      "seoDescription": "比較 Ergo 的公平啟動與風投資助區塊鏈：代幣分配、治理、激勵對齊和長期可持續性。"
-    },
-    "kaspa": {
-      "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025：智能合約、可持續性與工作量證明比較",
-      "seoDescription": "Ergo vs Kaspa 比較：eUTXO 智能合約 vs 純支付、儲存租金 vs 無租金、隱私功能和長期可持續性。"
-    },
-    "ravencoin": {
-      "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025：智能合約、隱私性與代幣功能比較",
-      "seoDescription": "Ergo vs Ravencoin 比較：eUTXO 智能合約 vs 資產型腳本、隱私功能、DeFi 能力和可持續性。"
-    },
-    "litecoin": {
-      "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025：智能合約、隱私性與功能比較",
-      "seoDescription": "Ergo vs Litecoin 比較：eUTXO 智能合約 vs 簡單支付、Sigma Protocols vs MWEB 隱私和 DeFi 能力。"
-    },
-    "avalanche": {
-      "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025：公平啟動工作量證明 vs 風投資助權益證明比較",
-      "seoDescription": "Ergo vs Avalanche 比較：公平啟動 vs 風投資金、ASIC 抗性工作量證明 vs 權益證明、eUTXO vs 帳戶模型和真正去中心化。"
-    },
-    "algorand": {
-      "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025：去中心化工作量證明 vs 企業級權益證明比較",
-      "seoDescription": "Ergo vs Algorand 比較：草根工作量證明 vs MIT 支持的權益證明、公平啟動 vs 基金會控制和真正去中心化 vs 企業區塊鏈。"
-    }
-  },
   "comparisonItems": {
     "bitcoin": {
       "name": "Bitcoin",
-      "seoTitle": "Ergo vs Bitcoin 2025：智能合約、隱私性與可持續性比較",
+      "seoTitle": "Ergo vs Bitcoin：智能合約、隱私性與可持續性比較",
       "seoDescription": "Ergo 與 Bitcoin 的完整比較：eUTXO 智能合約 vs 簡單 UTXO、Sigma Protocols 隱私、儲存租金可持續性和 NiPoPoWs 輕客戶端。",
       "summary": {
-        "headline": "Bitcoin",
-        "subheadline": "Ergo 擴展了 Bitcoin",
+        "headline": "Bitcoin 的安全模型，加上智能合約的能力",
+        "subheadline": "Ergo 在 Bitcoin 久經考驗的 UTXO 安全性之上，增加了可程式化智能合約、原生隱私與長期可持續性。",
         "points": [
           {
             "title": "可程式化 eUTXO",
@@ -227,7 +124,7 @@
           },
           {
             "title": "長期可持續性",
-            "description": "儲存租金確保礦工在區塊獎勵之外的收入，解決 Bitcoin 的問題"
+            "description": "儲存租金從休眠的 UTXO 中收取費用，為礦工帶來區塊獎勵之外的收入。它回應了長期安全預算的疑慮，但結果仍取決於採用程度和手續費市場。"
           },
           {
             "title": "無需信任的輕客戶端",
@@ -238,7 +135,7 @@
       "sections": [
         {
           "title": "智能合約功能",
-          "content": "Bitcoin",
+          "content": "Bitcoin 的 Script 語言被刻意限制為簡單的花費條件。簡單帶來安全，卻無法支援複雜的 DeFi 應用。ErgoScript 是一種強大、在一定限制內圖靈完備的語言，既能實現複雜的智能合約，又保留了 UTXO 模型的安全優勢。",
           "ergoAdvantage": "完整 DeFi 功能：DEX、借貸協議、穩定幣、DAO 等——全部在基於 UTXO 的 L1 上。"
         },
         {
@@ -248,18 +145,18 @@
         },
         {
           "title": "長期安全預算",
-          "content": "Bitcoin",
-          "ergoAdvantage": "針對 Bitcoin 尚未解決的安全預算問題的協議級解決方案。"
+          "content": "Bitcoin 的區塊獎勵每 4 年減半，最終將完全依賴交易手續費，礦工的長期激勵因此存在疑問。Ergo 的儲存租金從休眠的 UTXO 中收取費用，在發行獎勵與手續費之外，為礦工增加了協議層面的收入。",
+          "ergoAdvantage": "一種協議層面的機制（儲存租金），用於因應長期安全預算問題；長期結果仍取決於採用程度、手續費市場和礦工行為。"
         }
       ],
       "faq": [
         {
           "question": "Ergo 與 Bitcoin 有何不同？",
-          "answer": "雖然共享 Bitcoin 的"
+          "answer": "Ergo 與 Bitcoin 共享 UTXO 模型和 PoW 共識，並增加了以 ErgoScript 撰寫的可程式化智能合約、基於 Sigma 協議的原生隱私、確保長期可持續性的儲存租金，以及用於免信任輕客戶端的 NiPoPoWs。"
         },
         {
           "question": "Ergo 比 Bitcoin 更具隱私性嗎？",
-          "answer": "是的。Ergo 擁有在 L1 實現零知識證明的原生 Sigma Protocols，而 Bitcoin 需要外部工具或 L2 解決方案來實現隱私。Ergo"
+          "answer": "是的。Ergo 擁有原生的 Sigma 協議，可在 L1 上實現零知識證明；而 Bitcoin 需要外部工具或 L2 方案才能獲得隱私。Ergo 的隱私是可選的，並支援選擇性披露。"
         },
         {
           "question": "Ergo 能做 Bitcoin 能做的一切嗎？",
@@ -269,23 +166,80 @@
           "question": "Ergo 是 Bitcoin 的分叉嗎？",
           "answer": "不是。Ergo 是從零開始用自己的程式碼庫構建的，但它與 Bitcoin 有哲學上的一致性：公平啟動、工作量證明共識、UTXO 模型和密碼龐克價值觀。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "PoW（Autolykos v2，適合 GPU）",
+          "competitor": "PoW（SHA-256，以 ASIC 為主）"
+        },
+        {
+          "feature": "發行與分配",
+          "ergo": "公平發行：無 ICO、無預挖、無創投",
+          "competitor": "公平發行：無 ICO、無預挖"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化的 UTXO）",
+          "competitor": "UTXO（有限的腳本）"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript 與 Sigma 協議",
+          "competitor": "Bitcoin Script（非常有限）"
+        },
+        {
+          "feature": "L1 隱私",
+          "ergo": "可程式化隱私（Sigma 協議）",
+          "competitor": "L1 上沒有（假名制）"
+        },
+        {
+          "feature": "儲存租金",
+          "ergo": "對不活躍的盒子收費（4 年後）",
+          "competitor": "沒有（狀態無限增長）"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "設計時已考量（eUTXO 與本地排序）",
+          "competitor": "MEV 低（交易簡單）"
+        },
+        {
+          "feature": "手續費與最終性",
+          "ergo": "手續費約 0.01 美元；區塊約 2 分鐘；機率性 PoW 結算",
+          "competitor": "手續費浮動；區塊約 10 分鐘；6 次確認"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任，證明約 1 MB）",
+          "competitor": "SPV（需要信任）"
+        },
+        {
+          "feature": "抗審查",
+          "ergo": "強（PoW，沒有可施壓的驗證者）",
+          "competitor": "強（PoW，網路龐大）"
+        },
+        {
+          "feature": "原生資產",
+          "ergo": "L1 原生代幣（無需封裝合約）",
+          "competitor": "有限（Ordinals、Runes）"
+        }
       ]
     },
     "ethereum": {
       "name": "Ethereum",
-      "seoTitle": "Ergo vs Ethereum 2025：eUTXO vs 帳戶模型、工作量證明 vs 權益證明比較",
-      "seoDescription": "Ergo 與 Ethereum 的完整比較：eUTXO vs 帳戶模型、可預測費用、無重入攻擊、工作量證明安全性和 Sigma Protocols 原生隱私。",
+      "seoTitle": "Ergo vs Ethereum：eUTXO vs 帳戶模型、工作量證明 vs 權益證明比較",
+      "seoDescription": "Ergo 與 Ethereum 的完整比較：eUTXO 與帳戶模型、可預測的費用、在構造上沒有協議層重入、PoW 安全性，以及以 Sigma 協議實現的原生隱私。",
       "summary": {
-        "headline": "可預測、安全且真正去中心化",
-        "subheadline": "Ergo 提供 Ethereum 級別的可程式性，沒有安全隱患、不可預測的費用或中心化風險。",
+        "headline": "可預測、安全、去中心化",
+        "subheadline": "Ergo 以不同的取捨提供 Ethereum 等級的可程式化能力：確定性的費用、在構造上沒有重入，以及 PoW 安全模型。哪條鏈合適，取決於你最看重什麼。",
         "points": [
           {
-            "title": "無重入攻擊",
-            "description": "eUTXO 模型消除了困擾 Ethereum 的整類智能合約漏洞"
+            "title": "在構造上沒有重入",
+            "description": "eUTXO 模型消除了重入漏洞這一類問題，而基於帳戶的虛擬機必須在應用程式碼中加以防範。"
           },
           {
             "title": "可預測費用",
-            "description": "無 gas 價格競標或 MEV 抽取——費用穩定且可預測"
+            "description": "沒有 EVM 式的 gas 競價；費用穩定且可預測，MEV 的空間更小"
           },
           {
             "title": "真正去中心化",
@@ -300,24 +254,24 @@
       "sections": [
         {
           "title": "安全模型",
-          "content": "Ethereum",
+          "content": "Ethereum 的帳戶模型使用可變的全域狀態，重入攻擊、閃電貸攻擊等漏洞已造成數十億美元損失。Ergo 的 eUTXO 模型從設計上杜絕了這些攻擊途徑：每個 UTXO 都以原子方式被消費，不存在可被操縱的共享狀態。",
           "ergoAdvantage": "沒有 DAO 駭客攻擊，沒有可能的重入漏洞。通過設計保證安全，而非依賴謹慎編碼。"
         },
         {
           "title": "費用經濟學",
-          "content": "Ethereum",
+          "content": "Ethereum 的 gas 拍賣模式使手續費難以預測，網路壅塞時尤其如此。MEV 提取（三明治攻擊、搶跑交易）進一步加重了用戶負擔。Ergo 的手續費模型可預測，其考量 MEV 的本地交易排序設計減少了提取機會。",
           "ergoAdvantage": "在交易前就知道您的費用。沒有意外的 gas 峰值或 MEV 稅。"
         },
         {
           "title": "共識與去中心化",
-          "content": "Ethereum",
+          "content": "Ethereum 轉向 PoS 後，權力集中到大型質押者手中，並帶來新的審查途徑（驗證者遵守 OFAC 規定）。Ergo 採用對 GPU 友善的 Autolykos PoW，讓挖礦保持開放，並具有更強的抗審查能力。",
           "ergoAdvantage": "真正無需許可地參與共識。無最低質押要求，無驗證者卡特爾。"
         }
       ],
       "faq": [
         {
           "question": "Ergo 相對於 Ethereum 有哪些優勢？",
-          "answer": "Ergo 提供無 MEV 抽取的可預測費用、通過設計消除重入攻擊、通過 Sigma Protocols 提供原生隱私、維持工作量證明去中心化，並擁有一流的原生代幣而無需包裝合約。"
+          "answer": "Ergo 提供可預測的費用、較強的 MEV 抗性、沒有協議層重入、以 Sigma 協議實現的原生隱私、PoW 去中心化，以及無需包裝合約的原生代幣。"
         },
         {
           "question": "Ergo 能運行 Ethereum 去中心化應用程序嗎？",
@@ -329,13 +283,70 @@
         },
         {
           "question": "Ergo 比 Ethereum 更快嗎？",
-          "answer": "Ergo 的出塊時間約為 2 分鐘，而 Ethereum 的"
+          "answer": "Ergo 的出塊時間約為 2 分鐘，Ethereum 約為 12 秒。但 Ergo 的 UTXO 模型支援平行驗證，即將推出的子區塊技術也將大幅縮短確認時間。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "PoW（Autolykos v2，適合 GPU）",
+          "competitor": "PoS (Beacon/Gasper)"
+        },
+        {
+          "feature": "發行與分配",
+          "ergo": "公平發行：無 ICO、無預挖、無創投",
+          "competitor": "ICO 與預挖"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化的 UTXO）",
+          "competitor": "帳戶模型（全域狀態）"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript 與 Sigma 協議",
+          "competitor": "Solidity/Vyper（EVM，圖靈完備）"
+        },
+        {
+          "feature": "L1 隱私",
+          "ergo": "可程式化隱私（Sigma 協議）",
+          "competitor": "L1 上沒有（帳戶透明）"
+        },
+        {
+          "feature": "儲存租金",
+          "ergo": "對不活躍的盒子收費（4 年後）",
+          "competitor": "沒有（狀態無限增長）"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "設計時已考量（eUTXO 與本地排序）",
+          "competitor": "MEV 高（三明治攻擊、搶先交易）"
+        },
+        {
+          "feature": "手續費與最終性",
+          "ergo": "手續費約 0.01 美元；區塊約 2 分鐘；機率性 PoW 結算",
+          "competitor": "L1 手續費高；每個 slot 約 12 秒；最終性約 15 分鐘"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任，證明約 1 MB）",
+          "competitor": "輕量同步（需要可信節點）"
+        },
+        {
+          "feature": "抗審查",
+          "ergo": "強（PoW，沒有可施壓的驗證者）",
+          "competitor": "較弱（驗證者遵守 OFAC）"
+        },
+        {
+          "feature": "原生資產",
+          "ergo": "L1 原生代幣（無需封裝合約）",
+          "competitor": "ERC-20/721 合約（封裝）"
         }
       ]
     },
     "cardano": {
       "name": "Cardano",
-      "seoTitle": "Ergo vs Cardano 2025：不同哲學的 eUTXO 表親",
+      "seoTitle": "Ergo vs Cardano：不同哲學的 eUTXO 表親",
       "seoDescription": "比較 Ergo 和 Cardano：兩者都使用 eUTXO，但 Ergo 具有工作量證明共識、儲存租金、公平啟動和原生 Sigma Protocols 隱私。",
       "summary": {
         "headline": "DNA 不同的 eUTXO 兄弟",
@@ -347,7 +358,7 @@
           },
           {
             "title": "公平啟動",
-            "description": "無 ICO、無預挖、無風投分配——Ergo"
+            "description": "沒有 ICO、沒有預挖、沒有投資者配額：95.57% 給礦工，4.43% 給國庫"
           },
           {
             "title": "儲存租金",
@@ -355,7 +366,7 @@
           },
           {
             "title": "原生隱私",
-            "description": "內建 Sigma Protocols vs Cardano"
+            "description": "內建 Sigma 協議，而 Cardano 仍在規劃 Midnight 側鏈"
           }
         ]
       },
@@ -367,7 +378,7 @@
         },
         {
           "title": "代幣分配",
-          "content": "Cardano 進行了 ICO 並有基金會分配。Ergo 沒有 ICO、無預挖，也沒有風投投資者。所有 ERG 都通過挖礦獲得，類似於 Bitcoin",
+          "content": "Cardano 有過 ICO 和基金會分配。Ergo 沒有 ICO、沒有預挖，也沒有創投投資者。ERG 隨每個區塊發行：95.57% 給礦工，4.43% 在最初 2.5 年撥給國庫。",
           "ergoAdvantage": "沒有內部人優勢。從第一天起，每個人都在平等的條件下競爭。"
         },
         {
@@ -383,17 +394,74 @@
         },
         {
           "question": "Ergo 與 Cardano 有關係嗎？",
-          "answer": "是的，從歷史上看。Alex Chepurnoy（Ergo"
+          "answer": "是的，兩者有歷史淵源。Ergo 創始人 Alex Chepurnoy 曾是 Cardano 開發公司 IOHK 的核心開發者。兩個項目都重視學術嚴謹性，但做出了不同的設計選擇。"
         },
         {
           "question": "DeFi 哪個更好，Ergo 還是 Cardano？",
-          "answer": "Both support DeFi on eUTXO. Ergo has pioneering references such as ErgoDEX/Spectrum and SigmaUSD, while Cardano has a larger live DeFi ecosystem. The better choice depends on whether you value Ergo PoW/fair-launch design and smaller experimental surface or Cardano larger liquidity and app count."
+          "answer": "兩者都支援 eUTXO 上的 DeFi。Ergo 有 ErgoDEX、SigmaUSD 等先驅實作；Cardano 的生態系統更大，專案也更多。PoW 和儲存租金讓 Ergo 具有不同的安全性與可持續性。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "PoW（Autolykos v2，適合 GPU）",
+          "competitor": "PoS (Ouroboros)"
+        },
+        {
+          "feature": "發行與分配",
+          "ergo": "公平發行：無 ICO、無預挖、無創投",
+          "competitor": "ICO 與基金會配額"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化的 UTXO）",
+          "competitor": "eUTXO (Plutus)"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript 與 Sigma 協議",
+          "competitor": "Plutus/Aiken (eUTXO)"
+        },
+        {
+          "feature": "L1 隱私",
+          "ergo": "可程式化隱私（Sigma 協議）",
+          "competitor": "L1 上沒有（計劃推出側鏈 Midnight）"
+        },
+        {
+          "feature": "儲存租金",
+          "ergo": "對不活躍的盒子收費（4 年後）",
+          "competitor": "沒有"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "設計時已考量（eUTXO 與本地排序）",
+          "competitor": "MEV 較低（得益於 eUTXO）"
+        },
+        {
+          "feature": "手續費與最終性",
+          "ergo": "手續費約 0.01 美元；區塊約 2 分鐘；機率性 PoW 結算",
+          "competitor": "手續費低；區塊約 20 秒"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任，證明約 1 MB）",
+          "competitor": "Mithril（不同的做法）"
+        },
+        {
+          "feature": "抗審查",
+          "ergo": "強（PoW，沒有可施壓的驗證者）",
+          "competitor": "中等（PoS，質押池）"
+        },
+        {
+          "feature": "原生資產",
+          "ergo": "L1 原生代幣（無需封裝合約）",
+          "competitor": "原生資產（與 Ergo 類似）"
         }
       ]
     },
     "monero": {
       "name": "Monero",
-      "seoTitle": "Ergo vs Monero 2025：隱私方法比較",
+      "seoTitle": "Ergo vs Monero：隱私方法比較",
       "seoDescription": "比較 Ergo 和 Monero 的隱私性：Sigma Protocols vs 環形簽名、可選 vs 強制隱私、智能合約和監管考量。",
       "summary": {
         "headline": "隱私：強制 vs 可程式化",
@@ -401,11 +469,11 @@
         "points": [
           {
             "title": "可程式化隱私",
-            "description": "Ergo"
+            "description": "Ergo 的 Sigma 協議支援選擇性披露：只證明需要證明的內容，無需公開一切"
           },
           {
             "title": "智能合約",
-            "description": "Monero 所缺乏的完整 DeFi 功能"
+            "description": "Monero 的隱私模型所不支援的完整 DeFi 能力"
           },
           {
             "title": "監管靈活性",
@@ -425,19 +493,19 @@
         },
         {
           "title": "智能合約功能",
-          "content": "Monero",
+          "content": "Monero 的隱私模型（環簽名、隱身地址）與複雜的智能合約不相容。Ergo 的 Sigma 協議在 eUTXO 模型內運作，可實現私密的 DeFi 應用。",
           "ergoAdvantage": "私人 DEX、借貸協議和穩定幣在 Ergo 上是可能的，但在 Monero 上不行。"
         },
         {
           "title": "監管環境",
-          "content": "Monero 因強制隱私幣的監管壓力而被許多交易所下架。Ergo",
+          "content": "由於強制隱私幣面臨監管壓力，Monero 已被許多交易所下架。Ergo 的可選隱私模型更加靈活，同時在需要時仍能提供強隱私。",
           "ergoAdvantage": "更好的交易所可訪問性，同時為需要的人保持隱私功能。"
         }
       ],
       "faq": [
         {
           "question": "Ergo 是像 Monero 一樣的隱私幣嗎？",
-          "answer": "Ergo 通過 Sigma Protocols 具有強大的隱私功能，但隱私是可選的而非強制的。這給使用者提供了選擇，並實現了 Monero 無法實現的智能合約。"
+          "answer": "Ergo 透過 Sigma 協議提供強大的隱私能力，但隱私是可選而非強制的。用戶因此擁有選擇權，也能使用 Monero 無法支援的智能合約。"
         },
         {
           "question": "哪個更具隱私性，Ergo 還是 Monero？",
@@ -447,27 +515,84 @@
           "question": "Ergo 可以用於私密交易嗎？",
           "answer": "是的。ErgoMixer 和 Sigma Protocols 支持私密交易。不同之處在於 Ergo 使用者選擇何時使用隱私功能，而不是強制使用。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "PoW（Autolykos v2，適合 GPU）",
+          "competitor": "PoW（RandomX，適合 CPU）"
+        },
+        {
+          "feature": "發行與分配",
+          "ergo": "公平發行：無 ICO、無預挖、無創投",
+          "competitor": "公平發行：無預挖"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化的 UTXO）",
+          "competitor": "UTXO（環簽名）"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript 與 Sigma 協議",
+          "competitor": "沒有（專注隱私）"
+        },
+        {
+          "feature": "L1 隱私",
+          "ergo": "可程式化隱私（Sigma 協議）",
+          "competitor": "預設隱私（環簽名）"
+        },
+        {
+          "feature": "儲存租金",
+          "ergo": "對不活躍的盒子收費（4 年後）",
+          "competitor": "沒有"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "設計時已考量（eUTXO 與本地排序）",
+          "competitor": "MEV 低（沒有 DeFi）"
+        },
+        {
+          "feature": "手續費與最終性",
+          "ergo": "手續費約 0.01 美元；區塊約 2 分鐘；機率性 PoW 結算",
+          "competitor": "手續費低；區塊約 2 分鐘"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任，證明約 1 MB）",
+          "competitor": "遠端節點（需要信任）"
+        },
+        {
+          "feature": "抗審查",
+          "ergo": "強（PoW，沒有可施壓的驗證者）",
+          "competitor": "強（PoW 與隱私）"
+        },
+        {
+          "feature": "原生資產",
+          "ergo": "L1 原生代幣（無需封裝合約）",
+          "competitor": "沒有（僅 XMR）"
+        }
       ]
     },
     "zcash": {
       "name": "Zcash",
-      "seoTitle": "Ergo vs Zcash 2025：Sigma Protocols vs zk-SNARKs 隱私",
+      "seoTitle": "Ergo vs Zcash：Sigma Protocols vs zk-SNARKs 隱私",
       "seoDescription": "比較 Ergo 和 Zcash：Sigma Protocols vs zk-SNARKs、無可信設置、智能合約、公平啟動 vs 創始人獎勵。",
       "summary": {
         "headline": "無需可信設置的零知識",
-        "subheadline": "兩者都支持零知識證明，但 Ergo",
+        "subheadline": "兩者都支援零知識證明，但 Ergo 的 Sigma 協議不需要可信設置儀式。",
         "points": [
           {
             "title": "無可信設置",
-            "description": "Sigma Protocols 不需要"
+            "description": "Sigma 協議不需要可能被攻破的可信設置儀式"
           },
           {
             "title": "智能合約",
-            "description": "完整 DeFi 功能 vs Zcash"
+            "description": "完整的 DeFi 能力，對比 Zcash 有限的可程式性"
           },
           {
             "title": "公平啟動",
-            "description": "無創始人獎勵或開發稅——所有幣均通過挖礦獲得"
+            "description": "沒有 ICO、沒有預挖、沒有投資者配額：95.57% 給礦工，4.43% 給國庫"
           },
           {
             "title": "可組合隱私",
@@ -478,29 +603,86 @@
       "sections": [
         {
           "title": "可信設置問題",
-          "content": "Zcash",
+          "content": "Zcash 的 zk-SNARKs 需要可信設置儀式。如果有參與者保留了自己的秘密，就可以無限制地造幣。儘管 Zcash 舉行過多次儀式，風險依然存在。Ergo 的 Sigma 協議不需要可信設置。",
           "ergoAdvantage": "數學安全性，無需儀式信任假設。"
         },
         {
           "title": "代幣經濟學",
-          "content": "Zcash 有 20%",
+          "content": "Zcash 在最初四年將 20% 的區塊獎勵分給創始人和投資者，之後撥給開發基金。Ergo 沒有 ICO，也沒有預挖。ERG 隨每個區塊發行：95.57% 給礦工，4.43% 在最初 2.5 年撥給國庫。",
           "ergoAdvantage": "激勵對齊，無內部人優勢。"
         }
       ],
       "faq": [
         {
-          "question": "Ergo 與 Zcash 的隱私方法有何不同？",
+          "question": "Ergo 的隱私與 Zcash 有何不同？",
           "answer": "Ergo 使用 Sigma Protocols（無需可信設置），而 Zcash 使用 zk-SNARKs（需要可信設置）。Ergo 也擁有完整智能合約，而 Zcash 僅限於轉帳。"
         },
         {
           "question": "哪個擁有更好的隱私技術？",
-          "answer": "兩者在密碼學上都是可靠的。zk-SNARKs 產生更小的證明，但需要可信設置。Sigma Protocols 沒有設置風險，但證明更大。Ergo"
+          "answer": "兩者在密碼學上都是可靠的。zk-SNARKs 的證明更小，但需要可信設置。Sigma 協議沒有設置風險，但證明更大。Ergo 的優勢在於與智能合約的整合。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "PoW（Autolykos v2，適合 GPU）",
+          "competitor": "PoW (Equihash, ASIC)"
+        },
+        {
+          "feature": "發行與分配",
+          "ergo": "公平發行：無 ICO、無預挖、無創投",
+          "competitor": "20% 創辦人獎勵"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化的 UTXO）",
+          "competitor": "UTXO 與屏蔽池"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript 與 Sigma 協議",
+          "competitor": "有限的腳本"
+        },
+        {
+          "feature": "L1 隱私",
+          "ergo": "可程式化隱私（Sigma 協議）",
+          "competitor": "可選的屏蔽池"
+        },
+        {
+          "feature": "儲存租金",
+          "ergo": "對不活躍的盒子收費（4 年後）",
+          "competitor": "沒有"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "設計時已考量（eUTXO 與本地排序）",
+          "competitor": "MEV 低（DeFi 很少）"
+        },
+        {
+          "feature": "手續費與最終性",
+          "ergo": "手續費約 0.01 美元；區塊約 2 分鐘；機率性 PoW 結算",
+          "competitor": "手續費低；區塊約 75 秒"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任，證明約 1 MB）",
+          "competitor": "輕錢包（需要信任）"
+        },
+        {
+          "feature": "抗審查",
+          "ergo": "強（PoW，沒有可施壓的驗證者）",
+          "competitor": "中等（PoW，但網路較小）"
+        },
+        {
+          "feature": "原生資產",
+          "ergo": "L1 原生代幣（無需封裝合約）",
+          "competitor": "沒有（僅 ZEC）"
         }
       ]
     },
     "solana": {
       "name": "Solana",
-      "seoTitle": "Ergo vs Solana 2025：去中心化 vs 速度取捨",
+      "seoTitle": "Ergo vs Solana：去中心化 vs 速度取捨",
       "seoDescription": "比較 Ergo 和 Solana：工作量證明 vs 權益證明、去中心化 vs TPS、公平啟動 vs 風投資金和可持續性方法。",
       "summary": {
         "headline": "去中心化而非速度表演",
@@ -516,7 +698,7 @@
           },
           {
             "title": "網絡穩定性",
-            "description": "無中斷 vs Solana"
+            "description": "沒有停機，而 Solana 的網路經常中斷"
           },
           {
             "title": "可持續安全",
@@ -527,12 +709,12 @@
       "sections": [
         {
           "title": "去中心化現實",
-          "content": "Solana",
+          "content": "Solana 的高吞吐量需要昂貴的硬體（5 萬美元以上），使驗證者侷限於資金雄厚的機構。Ergo 的 GPU 挖礦讓任何擁有一般硬體的人都能參與共識。",
           "ergoAdvantage": "真正的去中心化意味著任何人都可以運行節點和挖礦，而不僅僅是資金充足的驗證者。"
         },
         {
           "title": "代幣分配",
-          "content": "Solana 擁有大量的風投資金和內部人分配。在公開可用之前，近 50% 的代幣流向了內部人。Ergo 沒有 ICO、無預挖、無風投——所有代幣均通過挖礦獲得。",
+          "content": "Solana 擁有大量的風投資金和內部人分配。在公開可用之前，近 50% 的代幣流向了內部人。Ergo 沒有 ICO、無預挖、無風投。ERG 隨每個區塊發行：95.57% 給礦工，4.43% 在最初 2.5 年撥給國庫。",
           "ergoAdvantage": "沒有內部人優勢。從第一天起公平競爭。"
         },
         {
@@ -544,17 +726,74 @@
       "faq": [
         {
           "question": "為什麼 Ergo 比 Solana 慢？",
-          "answer": "Ergo 將安全性和去中心化置於原始速度之上。Solana"
+          "answer": "Ergo 把安全和去中心化放在單純的速度之前。Solana 的速度伴隨著代價：昂貴的驗證者要求、網路中斷，以及中心化隱憂。"
         },
         {
           "question": "Solana 比 Ergo 更去中心化嗎？",
-          "answer": "不。Solana"
+          "answer": "並非如此。Solana 的高硬體要求使驗證者集中在資金雄厚的機構手中。Ergo 的 GPU 挖礦允許更廣泛的參與。真正的去中心化不在於驗證者的數量，而在於是否人人可及。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "PoW（Autolykos v2，適合 GPU）",
+          "competitor": "PoS 與 Proof of History"
+        },
+        {
+          "feature": "發行與分配",
+          "ergo": "公平發行：無 ICO、無預挖、無創投",
+          "competitor": "創投資助，內部人士配額大"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化的 UTXO）",
+          "competitor": "帳戶模型（並行的 Sealevel）"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript 與 Sigma 協議",
+          "competitor": "Rust/C (SVM)"
+        },
+        {
+          "feature": "L1 隱私",
+          "ergo": "可程式化隱私（Sigma 協議）",
+          "competitor": "L1 上沒有"
+        },
+        {
+          "feature": "儲存租金",
+          "ergo": "對不活躍的盒子收費（4 年後）",
+          "competitor": "帳戶租金（不同模型）"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "設計時已考量（eUTXO 與本地排序）",
+          "competitor": "MEV 高（優先費、Jito）"
+        },
+        {
+          "feature": "手續費與最終性",
+          "ergo": "手續費約 0.01 美元；區塊約 2 分鐘；機率性 PoW 結算",
+          "competitor": "手續費極低；不到 1 秒；最終性快"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任，證明約 1 MB）",
+          "competitor": "需要可信的 RPC"
+        },
+        {
+          "feature": "抗審查",
+          "ergo": "強（PoW，沒有可施壓的驗證者）",
+          "competitor": "較弱（驗證者集中）"
+        },
+        {
+          "feature": "原生資產",
+          "ergo": "L1 原生代幣（無需封裝合約）",
+          "competitor": "SPL 代幣（透過程式）"
         }
       ]
     },
     "cbdc": {
       "name": "央行數位貨幣",
-      "seoTitle": "Ergo vs 央行數位貨幣 2025：去中心化貨幣 vs 中央銀行數位貨幣",
+      "seoTitle": "Ergo vs 央行數位貨幣：去中心化貨幣 vs 中央銀行數位貨幣",
       "seoDescription": "比較 Ergo 區塊鏈與央行數位貨幣：隱私性、抗審查性、可程式化貨幣和財務自由。",
       "summary": {
         "headline": "無主之錢 vs 可程式化控制",
@@ -570,7 +809,7 @@
           },
           {
             "title": "無到期日",
-            "description": "您的錢不會"
+            "description": "您的資金不會過期，而不是帶有可程式化的有效期限"
           },
           {
             "title": "自我託管",
@@ -581,12 +820,12 @@
       "sections": [
         {
           "title": "監控 vs 隱私",
-          "content": "央行數位貨幣讓中央銀行對每筆交易都有完全可見性。它們可以追蹤、分析和描繪所有消費情況。Ergo",
+          "content": "CBDC 讓中央銀行能夠完全看到每一筆交易，可以追蹤、分析和剖析所有消費。Ergo 的 Sigma 協議支援隱私，只有在用戶選擇時才進行選擇性披露。",
           "ergoAdvantage": "財務隱私是人權。Ergo 保護它；央行數位貨幣消除它。"
         },
         {
           "title": "可程式化控制",
-          "content": "央行數位貨幣可以被程式化帶有消費限制、到期日、地理限制和批准的商戶列表。您的錢成為控制工具。Ergo",
+          "content": "CBDC 可以被編入消費限制、有效期限、地域限制和核准商家名單，您的錢會變成控制工具。Ergo 的可程式性服務於用戶，而非當局。",
           "ergoAdvantage": "賦予使用者權力的智能合約，而非限制他們。"
         },
         {
@@ -598,7 +837,7 @@
       "faq": [
         {
           "question": "為什麼我應該關心央行數位貨幣？",
-          "answer": "央行數位貨幣讓政府對貨幣擁有前所未有的控制：監控所有交易、凍結帳戶的能力、可程式化限制和潛在負利率。它們"
+          "answer": "CBDC 讓政府對貨幣擁有前所未有的控制權：監視所有交易、凍結帳戶、可程式化限制，以及可能的負利率。它們與金融自由背道而馳。"
         },
         {
           "question": "Ergo 如何防範央行數位貨幣式的控制？",
@@ -608,19 +847,76 @@
           "question": "Ergo 和央行數位貨幣可以共存嗎？",
           "answer": "是的，但它們服務於相反的目的。央行數位貨幣是控制工具；Ergo 是自由工具。隨著央行數位貨幣的推出，Ergo 等替代品對於保護財務自主性變得更加重要。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "PoW（Autolykos v2，適合 GPU）",
+          "competitor": "中心化（許可制）"
+        },
+        {
+          "feature": "發行與分配",
+          "ergo": "公平發行：無 ICO、無預挖、無創投",
+          "competitor": "100% 由中央銀行控制"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化的 UTXO）",
+          "competitor": "帳戶（中心化帳本）"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript 與 Sigma 協議",
+          "competitor": "可程式化的限制"
+        },
+        {
+          "feature": "L1 隱私",
+          "ergo": "可程式化隱私（Sigma 協議）",
+          "competitor": "全面監控"
+        },
+        {
+          "feature": "儲存租金",
+          "ergo": "對不活躍的盒子收費（4 年後）",
+          "competitor": "不適用（中心化）"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "設計時已考量（eUTXO 與本地排序）",
+          "competitor": "不適用（沒有開放市場）"
+        },
+        {
+          "feature": "手續費與最終性",
+          "ergo": "手續費約 0.01 美元；區塊約 2 分鐘；機率性 PoW 結算",
+          "competitor": "沒有手續費（但完全受控）"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任，證明約 1 MB）",
+          "competitor": "不適用（中心化）"
+        },
+        {
+          "feature": "抗審查",
+          "ergo": "強（PoW，沒有可施壓的驗證者）",
+          "competitor": "沒有（可完全審查）"
+        },
+        {
+          "feature": "原生資產",
+          "ergo": "L1 原生代幣（無需封裝合約）",
+          "competitor": "僅單一貨幣"
+        }
       ]
     },
     "vc-chains": {
       "name": "風投資助鏈",
-      "seoTitle": "Ergo vs 風投資助區塊鏈 2025：公平啟動 vs 內部人分配",
-      "seoDescription": "比較 Ergo 的公平啟動與風投資助區塊鏈：代幣分配、治理、激勵對齊和長期可持續性。",
+      "seoTitle": "Ergo vs 風投資助區塊鏈：公平啟動 vs 內部人分配",
+      "seoDescription": "將 Ergo 的公平啟動與創投支持的區塊鏈進行比較：代幣分配、治理、激勵一致性與長期可持續性。",
       "summary": {
         "headline": "為使用者而建，而非為投資者",
         "subheadline": "風投鏈優化投資者回報。Ergo 優化使用者賦權。",
         "points": [
           {
             "title": "公平分配",
-            "description": "所有 ERG 均通過挖礦獲得——無內部人分配、無 ICO、無預挖"
+            "description": "沒有 ICO、沒有預挖、沒有投資者配額：95.57% 給礦工，4.43% 給國庫"
           },
           {
             "title": "激勵對齊",
@@ -639,42 +935,99 @@
       "sections": [
         {
           "title": "代幣分配",
-          "content": "典型的風投鏈將 40-60% 的代幣分配給內部人：創始人、團隊、顧問和風投。這些代幣隨時間解鎖，造成持續的拋售壓力。Ergo 的內部人分配為零——所有 ERG 均通過工作量證明挖礦獲得。",
+          "content": "典型的風投鏈將 40-60% 的代幣分配給內部人：創始人、團隊、顧問和風投。這些代幣隨時間解鎖，造成持續的拋售壓力。Ergo 沒有給投資者的配額。ERG 隨每個區塊發行：95.57% 給礦工，4.43% 在最初 2.5 年撥給國庫。",
           "ergoAdvantage": "沒有代幣解鎖，沒有內部人拋售。供應是可預測且公平的。"
         },
         {
           "title": "激勵對齊",
-          "content": "風投資助的項目必須為投資者帶來回報。這通常意味著將代幣價格置於技術之上、倉促上市或偏離原始願景。Ergo",
+          "content": "創投支持的項目必須為投資者帶來回報。這往往意味著把代幣價格置於技術之上、倉促上市，或偏離最初的願景。Ergo 的利益相關者只有用戶和礦工。",
           "ergoAdvantage": "專注於技術和使用者的發展，而非投資者回報。"
         },
         {
           "title": "治理現實",
-          "content": "儘管",
+          "content": "儘管宣稱「去中心化治理」，創投鏈通常由持有大量代幣的基金會控制。Ergo 的治理源於社群共識和礦工信號。",
           "ergoAdvantage": "決策中的真正去中心化，而非表演。"
         }
       ],
       "faq": [
         {
-          "question": "風投資金有什麼問題？",
+          "question": "創投支持的區塊鏈有什麼問題？",
           "answer": "風投資金造成激勵不對齊：項目必須提供投資者回報，導致代幣拋售、倉促開發和由大型利益相關者而非使用者控制的治理。"
         },
         {
           "question": "Ergo 沒有風投如何獲得資金？",
-          "answer": "Ergo 擁有由部分區塊獎勵資助的財庫（類似於 Zcash"
+          "answer": "Ergo Foundation 獲得總供應量的 4.43%，由合約在最初 2.5 年內逐步釋放。這些撥款已經結束，也沒有任何投資者持有保留份額。"
         },
         {
           "question": "為什麼公平啟動很重要？",
           "answer": "公平啟動意味著每個人從第一天起都在平等條件下競爭。沒有內部人獲得比您更便宜的代幣。這創造了真正的去中心化和一致的社群激勵。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "PoW（Autolykos v2，適合 GPU）",
+          "competitor": "PoS 與 DPoS 變體"
+        },
+        {
+          "feature": "發行與分配",
+          "ergo": "公平發行：無 ICO、無預挖、無創投",
+          "competitor": "內部人士與創投占 40–60%"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化的 UTXO）",
+          "competitor": "帳戶模型（多種）"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript 與 Sigma 協議",
+          "competitor": "通常相容 EVM"
+        },
+        {
+          "feature": "L1 隱私",
+          "ergo": "可程式化隱私（Sigma 協議）",
+          "competitor": "通常沒有"
+        },
+        {
+          "feature": "儲存租金",
+          "ergo": "對不活躍的盒子收費（4 年後）",
+          "competitor": "通常沒有"
+        },
+        {
+          "feature": "抗 MEV",
+          "ergo": "設計時已考量（eUTXO 與本地排序）",
+          "competitor": "通常 MEV 高"
+        },
+        {
+          "feature": "手續費與最終性",
+          "ergo": "手續費約 0.01 美元；區塊約 2 分鐘；機率性 PoW 結算",
+          "competitor": "浮動；初期常有補貼"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任，證明約 1 MB）",
+          "competitor": "通常需要信任"
+        },
+        {
+          "feature": "抗審查",
+          "ergo": "強（PoW，沒有可施壓的驗證者）",
+          "competitor": "弱（驗證者常常中心化）"
+        },
+        {
+          "feature": "原生資產",
+          "ergo": "L1 原生代幣（無需封裝合約）",
+          "competitor": "通常為 ERC-20 形式"
+        }
       ]
     },
     "kaspa": {
       "name": "Kaspa",
-      "seoTitle": "Ergo vs Kaspa 2025：智能合約、可持續性與工作量證明比較",
+      "seoTitle": "Ergo vs Kaspa：智能合約、可持續性與工作量證明比較",
       "seoDescription": "Ergo vs Kaspa 比較：eUTXO 智能合約 vs 純支付、儲存租金 vs 無租金、隱私功能和長期可持續性。",
       "summary": {
         "headline": "智能合約工作量證明 vs 速度專注工作量證明",
-        "subheadline": "兩者都是公平啟動的工作量證明鏈，但 Ergo 增加了 Kaspa 所缺乏的智能合約、隱私和可持續性功能。",
+        "subheadline": "兩者都是公平啟動的 PoW 鏈。Ergo 優先考慮智能合約、原生隱私和儲存租金；Kaspa 優先考慮以 blockDAG 實現快速確認。不同用途，不同取捨。",
         "points": [
           {
             "title": "智能合約",
@@ -702,24 +1055,24 @@
         },
         {
           "title": "挖礦可訪問性",
-          "content": "Ergo",
+          "content": "Ergo 的 Autolykos 屬於記憶體困難型演算法，具有抗 ASIC 特性，讓 GPU 用戶也能參與挖礦。Kaspa 的 kHeavyHash 已經出現 ASIC，可能導致挖礦中心化。",
           "ergoAdvantage": "GPU 挖礦仍然可行，促進去中心化。"
         },
         {
           "title": "長期可持續性",
-          "content": "兩條鏈最終都會耗盡區塊獎勵。Ergo",
+          "content": "兩條鏈的區塊獎勵最終都會耗盡。Ergo 的儲存租金從未使用的 UTXO 中為礦工提供額外收入，而 Kaspa 只能完全依賴交易手續費。",
           "ergoAdvantage": "儲存租金確保可持續的安全預算。"
         },
         {
           "title": "速度 vs 安全取捨",
-          "content": "Kaspa",
+          "content": "Kaspa 的 BlockDAG 實現了約 1 秒的出塊，但需要複雜的共識。Ergo 約 2 分鐘的區塊更簡單，安全性久經驗證，NiPoPoWs 還能實現快速驗證。",
           "ergoAdvantage": "更簡單、經過驗證的設計，支持輕客戶端。"
         }
       ],
       "faq": [
         {
           "question": "Kaspa 比 Ergo 更快嗎？",
-          "answer": "Kaspa 的出塊時間更快（約 1 秒 vs 約 2 分鐘），但 Ergo"
+          "answer": "Kaspa 的出塊時間更短（約 1 秒對約 2 分鐘），但 Ergo 的 NiPoPoWs 可實現快速驗證。在 DeFi 方面，Ergo 的 eUTXO 模型支援原子交換，最終結算仍以 PoW 確認為準。"
         },
         {
           "question": "Kaspa 有智能合約嗎？",
@@ -731,17 +1084,64 @@
         },
         {
           "question": "哪個具有更好的長期經濟學？",
-          "answer": "Ergo"
+          "answer": "Ergo 的儲存租金在發行結束後為礦工提供額外的收入來源。Kaspa 在發行結束後主要依賴交易手續費，因此兩種模式都取決於實際使用量和手續費市場。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "Autolykos PoW（抗 ASIC）",
+          "competitor": "kHeavyHash PoW（適合 ASIC）"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "完整支援（ErgoScript）",
+          "competitor": "沒有（規劃中）"
+        },
+        {
+          "feature": "出塊時間",
+          "ergo": "約 2 分鐘",
+          "competitor": "約 1 秒"
+        },
+        {
+          "feature": "隱私",
+          "ergo": "Sigma 協議、ErgoMixer",
+          "competitor": "沒有"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO（可程式化）",
+          "competitor": "UTXO（簡單）"
+        },
+        {
+          "feature": "長期安全",
+          "ergo": "儲存租金與手續費",
+          "competitor": "僅手續費"
+        },
+        {
+          "feature": "輕客戶端",
+          "ergo": "NiPoPoW（無需信任）",
+          "competitor": "SPV（需要信任）"
+        },
+        {
+          "feature": "公平發行",
+          "ergo": "是（無預挖）",
+          "competitor": "是（無預挖）"
+        },
+        {
+          "feature": "DeFi 生態系",
+          "ergo": "有（SigmaUSD、預言機池）",
+          "competitor": "沒有"
         }
       ]
     },
     "ravencoin": {
       "name": "Ravencoin",
-      "seoTitle": "Ergo vs Ravencoin 2025：智能合約、隱私性與代幣功能比較",
+      "seoTitle": "Ergo vs Ravencoin：智能合約、隱私性與代幣功能比較",
       "seoDescription": "Ergo vs Ravencoin 比較：eUTXO 智能合約 vs 資產型腳本、隱私功能、DeFi 能力和可持續性。",
       "summary": {
         "headline": "完整 DeFi 平台 vs 資產型鏈",
-        "subheadline": "兩者都支持工作量證明上的原生代幣，但 Ergo 增加了 Ravencoin 無法實現的智能合約、隱私和 DeFi",
+        "subheadline": "兩者都在 PoW 上支援原生代幣。Ravencoin 專注於資產發行和轉移；Ergo 在同樣的 PoW + UTXO 基礎上，增加了以 ErgoScript 撰寫的可程式化智能合約、原生隱私和 DeFi 技術堆疊。",
         "points": [
           {
             "title": "智能合約",
@@ -764,7 +1164,7 @@
       "sections": [
         {
           "title": "智能合約能力",
-          "content": "Ravencoin 專為具有有限腳本的資產發行而設計。Ergo",
+          "content": "Ravencoin 專為資產發行而設計，腳本能力有限。ErgoScript 可實現複雜的 DeFi：DEX、穩定幣、借貸協議等。如果您需要的不只是代幣轉帳，Ergo 才是合適的選擇。",
           "ergoAdvantage": "完整 DeFi 功能 vs 簡單資產轉帳。"
         },
         {
@@ -779,7 +1179,7 @@
         },
         {
           "title": "長期可行性",
-          "content": "兩者都面臨排放後挑戰。Ergo",
+          "content": "兩者都面臨發行結束後的挑戰。Ergo 的儲存租金在交易手續費之外，為礦工增加了協議層面的收入。Ravencoin 在發行結束後依賴交易手續費，其長期安全取決於持續的手續費需求。",
           "ergoAdvantage": "儲存租金確保長期安全預算。"
         }
       ],
@@ -794,21 +1194,68 @@
         },
         {
           "question": "Ravencoin 能做 DeFi 嗎？",
-          "answer": "不能。Ravencoin"
+          "answer": "不能。Ravencoin 的腳本僅限於資產操作。要實現 DEX、穩定幣或借貸，需要 Ergo 的智能合約。"
         },
         {
           "question": "哪個社群更大？",
           "answer": "Ravencoin 存在時間更長，市值更大。Ergo 有一個在 DeFi 和工具上建設更活躍的技術社群。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "Autolykos PoW",
+          "competitor": "KAWPOW PoW"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "完整（ErgoScript）",
+          "competitor": "有限（資產腳本）"
+        },
+        {
+          "feature": "代幣",
+          "ergo": "通用與代幣",
+          "competitor": "專注發行資產"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "活躍的生態系",
+          "competitor": "沒有"
+        },
+        {
+          "feature": "隱私",
+          "ergo": "Sigma 協議、ErgoMixer",
+          "competitor": "沒有"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO",
+          "competitor": "UTXO 與資產層"
+        },
+        {
+          "feature": "長期安全",
+          "ergo": "儲存租金",
+          "competitor": "僅手續費"
+        },
+        {
+          "feature": "公平發行",
+          "ergo": "是",
+          "competitor": "是"
+        },
+        {
+          "feature": "訊息",
+          "ergo": "透過合約",
+          "competitor": "內建訊息功能"
+        }
       ]
     },
     "litecoin": {
       "name": "Litecoin",
-      "seoTitle": "Ergo vs Litecoin 2025：智能合約、隱私性與功能比較",
+      "seoTitle": "Ergo vs Litecoin：智能合約、隱私性與功能比較",
       "seoDescription": "Ergo vs Litecoin 比較：eUTXO 智能合約 vs 簡單支付、Sigma Protocols vs MWEB 隱私和 DeFi 能力。",
       "summary": {
         "headline": "現代智能合約工作量證明 vs 經典支付幣",
-        "subheadline": "Litecoin 是 Bitcoin 的數字白銀",
+        "subheadline": "Litecoin 是相對於 Bitcoin 黃金的數位白銀。Ergo 則是具備完整 DeFi 能力的可程式化貨幣。",
         "points": [
           {
             "title": "智能合約",
@@ -831,12 +1278,12 @@
       "sections": [
         {
           "title": "目的與願景",
-          "content": "Litecoin 被創建為",
+          "content": "Litecoin 的定位是「相對於 Bitcoin 黃金的白銀」——更快、更輕的支付型 Bitcoin。Ergo 則從零構建，以智能合約、隱私和可持續性為核心功能。願景不同，能力也不同。",
           "ergoAdvantage": "從第一天起就為 DeFi 和可程式化貨幣而建。"
         },
         {
           "title": "智能合約功能",
-          "content": "Litecoin 具有類似 Bitcoin 的腳本——對基本多重簽名有用，但對 DeFi 無用。Ergo",
+          "content": "Litecoin 的腳本與 Bitcoin 類似，適合基本的多重簽名，但不適合 DeFi。ErgoScript 可實現 DEX、穩定幣、借貸和複雜的金融應用。",
           "ergoAdvantage": "完整 DeFi 功能 vs 僅支付功能。"
         },
         {
@@ -846,40 +1293,87 @@
         },
         {
           "title": "挖礦去中心化",
-          "content": "Litecoin 挖礦被 ASIC 主導，集中了算力。Ergo",
+          "content": "Litecoin 挖礦由 ASIC 主導，算力因此集中。Ergo 的 Autolykos 對 GPU 友善，讓個人也能參與挖礦。",
           "ergoAdvantage": "更去中心化的挖礦參與。"
         }
       ],
       "faq": [
         {
           "question": "Litecoin 比 Ergo 更快嗎？",
-          "answer": "稍微快一些——2.5 分鐘 vs 2 分鐘出塊。但對於 DeFi，Ergo"
+          "answer": "略快一些：2.5 分鐘對 2 分鐘。但在 DeFi 中，Ergo 的原子交換保證一筆交易要麼全部完成，要麼完全不發生。速度本身並不決定實用性。"
         },
         {
           "question": "哪個隱私性更好？",
-          "answer": "方法不同。Litecoin 使用 MWEB（MimbleWimble），Ergo 使用 Sigma Protocols。Ergo"
+          "answer": "方法不同。Litecoin 使用 MWEB（MimbleWimble），Ergo 使用 Sigma 協議。Ergo 的方法與智能合約結合得更好。"
         },
         {
           "question": "我可以在 Litecoin 上做 DeFi 嗎？",
-          "answer": "不能。Litecoin"
+          "answer": "不能。Litecoin 的腳本限制太多。要實現 DEX、穩定幣或借貸，需要 Ergo 的智能合約。"
         },
         {
           "question": "哪個更去中心化？",
           "answer": "Ergo，由於 ASIC 抗性挖礦。Litecoin 挖礦被 ASIC 農場主導，而 Ergo 仍然支持 GPU 挖礦。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "Autolykos PoW（抗 ASIC）",
+          "competitor": "Scrypt PoW（以 ASIC 為主）"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "完整（ErgoScript）",
+          "competitor": "有限（類似 Bitcoin）"
+        },
+        {
+          "feature": "隱私",
+          "ergo": "Sigma 協議、ErgoMixer",
+          "competitor": "MWEB（可選）"
+        },
+        {
+          "feature": "DeFi",
+          "ergo": "活躍的生態系",
+          "competitor": "沒有"
+        },
+        {
+          "feature": "出塊時間",
+          "ergo": "約 2 分鐘",
+          "competitor": "約 2.5 分鐘"
+        },
+        {
+          "feature": "狀態模型",
+          "ergo": "eUTXO",
+          "competitor": "UTXO"
+        },
+        {
+          "feature": "長期安全",
+          "ergo": "儲存租金",
+          "competitor": "僅手續費"
+        },
+        {
+          "feature": "普及程度",
+          "ergo": "成長中",
+          "competitor": "已成熟"
+        },
+        {
+          "feature": "公平發行",
+          "ergo": "是",
+          "competitor": "是（早期挖礦）"
+        }
       ]
     },
     "avalanche": {
       "name": "Avalanche",
-      "seoTitle": "Ergo vs Avalanche 2025：公平啟動工作量證明 vs 風投資助權益證明比較",
+      "seoTitle": "Ergo vs Avalanche：公平啟動工作量證明 vs 風投資助權益證明比較",
       "seoDescription": "Ergo vs Avalanche 比較：公平啟動 vs 風投資金、ASIC 抗性工作量證明 vs 權益證明、eUTXO vs 帳戶模型和真正去中心化。",
       "summary": {
         "headline": "草根工作量證明 vs 風投支持的權益證明",
-        "subheadline": "Avalanche 從風投籌集了超過 2.9 億美元並有內部人分配。Ergo 零預挖、零風投資金——從第 1 個區塊起就公平挖礦。",
+        "subheadline": "Avalanche 從創投籌集了超過 2.9 億美元，並為內部人士保留配額。Ergo 沒有預挖，也沒有創投資金：從第 1 個區塊起任何人都能挖礦。",
         "points": [
           {
             "title": "代幣分配",
-            "description": "Ergo：100% 挖礦獲得，無預挖。Avalanche：50% 給內部人/團隊/基金會"
+            "description": "Ergo：95.57% 給礦工，4.43% 給國庫。Avalanche：約 50% 給團隊、基金會和投資者"
           },
           {
             "title": "共識",
@@ -891,54 +1385,106 @@
           },
           {
             "title": "MEV 保護",
-            "description": "Ergo：設計上無搶跑交易。Avalanche：MEV 抽取是可能的"
+            "description": "Ergo：設計上減少搶先交易的空間。Avalanche：可能發生 MEV 提取"
           }
         ]
       },
       "sections": [
         {
           "title": "代幣分配與公平性",
-          "content": "Avalanche 進行了多輪融資，從包括 Andreessen Horowitz、Polychain 和 Three Arrows Capital 在內的風投籌集了超過 2.9 億美元。約 50% 的代幣流向了團隊、基金會和投資者。Ergo 零預挖、零 ICO——每個 ERG 都通過工作量證明挖礦獲得，確保沒有內部人優勢。",
+          "content": "Avalanche 進行了多輪融資，從包括 Andreessen Horowitz、Polychain 和 Three Arrows Capital 在內的風投籌集了超過 2.9 億美元。約 50% 的代幣流向了團隊、基金會和投資者。Ergo 沒有 ICO，也沒有預挖。ERG 隨每個區塊發行：95.57% 給礦工，4.43% 在最初 2.5 年撥給國庫。",
           "ergoAdvantage": "真正的公平啟動，無內部人分配或風投影響。"
         },
         {
           "title": "共識與抗審查性",
-          "content": "Avalanche 使用權益證明，驗證者必須質押 2000 AVAX（價值超過 $50,000）。這造成了進入門檻，且驗證者是可識別的，使他們成為監管壓力的目標。Ergo",
+          "content": "Avalanche 採用權益證明，驗證者必須質押 2,000 AVAX（價值 5 萬美元以上）。這形成了進入門檻，而且驗證者身分可被識別，容易成為監管施壓的對象。Ergo 的 PoW 允許任何擁有 GPU 的人匿名挖礦。",
           "ergoAdvantage": "無需許可、匿名參與共識。"
         },
         {
           "title": "MEV 與搶跑交易",
-          "content": "Avalanche",
-          "ergoAdvantage": "無 MEV 抽取意味著對使用者更公平的交易。"
+          "content": "Avalanche 的帳戶模型和快速最終性使 MEV 提取成為可能——驗證者和機器人可以搶在用戶交易之前獲利。Ergo 的 eUTXO 模型中，交易的輸入和輸出都是明確的，因此常見的搶跑手法更難實施。",
+          "ergoAdvantage": "較強的 MEV 抗性，意味著使用者能更公平地交易。"
         },
         {
           "title": "智能合約模型",
-          "content": "Avalanche 使用帶有 Solidity 的 EVM——對開發者熟悉，但有已知問題（重入、MEV）。Ergo",
+          "content": "Avalanche 使用 EVM 和 Solidity：開發者很熟悉，但存在已知問題（重入、MEV）。基於 eUTXO 的 ErgoScript 有所不同，卻具有獨特優勢：確定性執行、平行處理，並且從結構上不存在協議層面的重入。",
           "ergoAdvantage": "更安全的智能合約執行模型。"
         }
       ],
       "faq": [
         {
           "question": "Avalanche 比 Ergo 更快嗎？",
-          "answer": "是的，Avalanche 具有約 1 秒的最終性 vs Ergo"
+          "answer": "是的，Avalanche 的最終性約為 1 秒，Ergo 約為 10 分鐘。但這種速度伴隨著代價：PoS 中心化、易受 MEV 影響，以及較弱的抗審查能力。"
         },
         {
           "question": "為什麼風投資金很重要？",
-          "answer": "風投支持的鏈有內部人，他們廉價獲得代幣，可能對開發有影響力。這造成了激勵不對齊。Ergo"
+          "answer": "創投支持的鏈存在內部人士，他們以低價獲得代幣，並可能影響開發，由此造成激勵錯位。Ergo 的公平啟動意味著沒有人享有特權。"
         },
         {
           "question": "我可以在兩者上構建相同的應用程序嗎？",
-          "answer": "類似的應用程序，不同的方法。Avalanche 使用 Solidity/EVM，Ergo 使用 ErgoScript/eUTXO。Ergo"
+          "answer": "應用相似，方法不同。Avalanche 使用 Solidity/EVM，Ergo 使用 ErgoScript/eUTXO。Ergo 的模型大幅減少了常見的 MEV 模式，並消除了影響 EVM 鏈的協議層重入問題。"
         },
         {
           "question": "哪個更去中心化？",
           "answer": "Ergo。任何人都可以匿名用 GPU 挖礦。Avalanche 需要質押超過 $50,000，且驗證者是可識別的，使他們成為監管目標。"
         }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "Autolykos PoW",
+          "competitor": "Avalanche PoS"
+        },
+        {
+          "feature": "代幣分配",
+          "ergo": "95.57% 給礦工，4.43% 給國庫",
+          "competitor": "約 50% 分配給內部人士"
+        },
+        {
+          "feature": "創投資金",
+          "ergo": "沒有",
+          "competitor": "募資超過 2.9 億美元"
+        },
+        {
+          "feature": "驗證者要求",
+          "ergo": "GPU（任何型號）",
+          "competitor": "2000 AVAX (~$50K)"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "Solidity (EVM)"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "抗性強",
+          "competitor": "存在"
+        },
+        {
+          "feature": "隱私",
+          "ergo": "Sigma 協議",
+          "competitor": "沒有內建"
+        },
+        {
+          "feature": "TPS（宣稱）",
+          "ergo": "約 47（透過 L2 擴展）",
+          "competitor": "4500+"
+        },
+        {
+          "feature": "最終性",
+          "ergo": "約 10 分鐘（機率性）",
+          "competitor": "約 1 秒"
+        },
+        {
+          "feature": "去中心化",
+          "ergo": "數千名礦工",
+          "competitor": "約 1200 名驗證者"
+        }
       ]
     },
     "algorand": {
       "name": "Algorand",
-      "seoTitle": "Ergo vs Algorand 2025：去中心化工作量證明 vs 企業級權益證明比較",
+      "seoTitle": "Ergo vs Algorand：去中心化工作量證明 vs 企業級權益證明比較",
       "seoDescription": "Ergo vs Algorand 比較：草根工作量證明 vs MIT 支持的權益證明、公平啟動 vs 基金會控制和真正去中心化 vs 企業區塊鏈。",
       "summary": {
         "headline": "密碼龐克工作量證明 vs 企業級權益證明",
@@ -950,7 +1496,7 @@
           },
           {
             "title": "代幣分配",
-            "description": "Ergo：100% 挖礦獲得。Algorand：基金會控制數十億 ALGO"
+            "description": "Ergo：95.57% 給礦工，4.43% 給國庫。Algorand：基金會控制數十億 ALGO"
           },
           {
             "title": "共識",
@@ -958,29 +1504,29 @@
           },
           {
             "title": "哲學",
-            "description": "Ergo：密碼龐克，注重隱私。Algorand：企業級，合規友好"
+            "description": "Ergo：密碼龐克，注重隱私。Algorand：面向企業和機構"
           }
         ]
       },
       "sections": [
         {
           "title": "中心化問題",
-          "content": "Algorand",
+          "content": "Algorand 網路依靠基金會營運的中繼節點傳播區塊。任何人都可以執行參與節點，但中繼基礎設施是中心化的。基金會還控制著數十億枚 ALGO 代幣，對生態系統影響巨大。Ergo 沒有這樣的中心控制點。",
           "ergoAdvantage": "完全去中心化，無基金會控制的基礎設施。"
         },
         {
           "title": "代幣分配",
-          "content": "Algorand",
+          "content": "Algorand 的代幣經濟包括基金會儲備、生態基金和受控的釋放計畫，全部由中心化實體管理。Ergo 的供應透過挖礦進入流通，沒有預挖，也沒有分配給投資者；4.43% 的國庫資金來自區塊獎勵。",
           "ergoAdvantage": "公平分配，無中央實體控制供應。"
         },
         {
           "title": "哲學方法",
-          "content": "Algorand 以合規友好功能和 MIT 的學術支持定位自己用於企業採用。Ergo 擁抱密碼龐克價值觀：隱私、抗審查性和財務主權。不同的目標受眾，不同的設計決策。",
+          "content": "Algorand 以面向機構的功能和 MIT 的學術背景推動企業採用。Ergo 秉持密碼龐克價值觀：隱私、抗審查和金融主權。目標使用者不同，設計決策也不同。",
           "ergoAdvantage": "為個人自由而建，而非企業合規。"
         },
         {
           "title": "智能合約功能",
-          "content": "Algorand 使用 TEAL（交易執行批准語言）和 PyTeal。Ergo 使用 ErgoScript。兩者都有能力但不同。Ergo",
+          "content": "Algorand 使用 TEAL（Transaction Execution Approval Language）和 PyTeal，Ergo 使用 ErgoScript。兩者都很強大，但各不相同。Ergo 的 eUTXO 模型為 DeFi 提供了獨特優勢：無重入、確定性執行、平行處理。",
           "ergoAdvantage": "eUTXO 模型對金融應用更安全。"
         }
       ],
@@ -991,7 +1537,7 @@
         },
         {
           "question": "哪個更快？",
-          "answer": "Algorand 具有約 4 秒的最終性 vs Ergo"
+          "answer": "Algorand 的最終性約為 4 秒，Ergo 約為 10 分鐘。但 Algorand 是透過中心化的中繼節點和 PoS 實現的，它們基於不同的安全假設。"
         },
         {
           "question": "兩者都能做 DeFi 嗎？",
@@ -999,11 +1545,63 @@
         },
         {
           "question": "哪個隱私性更好？",
-          "answer": "Ergo。Sigma Protocols 在 L1 支持零知識證明。Algorand 沒有原生隱私功能，且設計為合規友好。"
+          "answer": "Ergo。Sigma 協議在 L1 上實現零知識證明。Algorand 沒有可相提並論的原生隱私層，主要面向企業和機構用途。"
         },
         {
           "question": "為什麼選擇 Ergo 而非 Algorand？",
           "answer": "如果您重視真正的去中心化、隱私、公平分配和密碼龐克原則，而非速度和企業採用，Ergo 更符合這些價值觀。"
+        }
+      ],
+      "matrixRows": [
+        {
+          "feature": "共識",
+          "ergo": "Autolykos PoW",
+          "competitor": "Pure PoS"
+        },
+        {
+          "feature": "代幣分配",
+          "ergo": "95.57% 給礦工，4.43% 給國庫",
+          "competitor": "由基金會控制"
+        },
+        {
+          "feature": "治理",
+          "ergo": "社群",
+          "competitor": "由基金會主導"
+        },
+        {
+          "feature": "中繼節點",
+          "ergo": "不需要",
+          "competitor": "由基金會營運"
+        },
+        {
+          "feature": "智能合約",
+          "ergo": "ErgoScript (eUTXO)",
+          "competitor": "TEAL/PyTeal"
+        },
+        {
+          "feature": "隱私",
+          "ergo": "Sigma 協議",
+          "competitor": "沒有內建"
+        },
+        {
+          "feature": "MEV",
+          "ergo": "設計上具抗性",
+          "competitor": "因隨機性而有限"
+        },
+        {
+          "feature": "TPS",
+          "ergo": "約 47（透過 L2 擴展）",
+          "competitor": "~1000"
+        },
+        {
+          "feature": "最終性",
+          "ergo": "約 10 分鐘",
+          "competitor": "約 4 秒"
+        },
+        {
+          "feature": "理念",
+          "ergo": "密碼龐克",
+          "competitor": "企業"
         }
       ]
     }

@@ -1,41 +1,13 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import {
-  ChevronRight,
-  Info,
-  Terminal,
-  AlertTriangle,
-  Bug,
-  Cpu,
-  Database,
-  ExternalLink,
-  Clipboard,
-  Check,
-  Copy,
-  BookOpen,
-  HelpCircle,
-  LogOut,
-  FileWarning,
-  Search,
-  Cloud,
-  Settings
-} from "lucide-react";
+import { ChevronRight, Terminal, AlertTriangle, Cpu, Database, HelpCircle, FileWarning, Cloud } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/troubleshooting")
 
 export default function TroubleshootingPage() {
-  const [copied, setCopied] = useState<string | null>(null);
-  const copyToClipboard = async (text: string, id: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(id);
-      setTimeout(() => setCopied(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
 
   const logCommands = [
     {
@@ -117,16 +89,9 @@ export default function TroubleshootingPage() {
             >
               <div className="flex justify-between items-center mb-1">
                 <span className="text-xs text-gray-300 font-semibold tracking-wide leading-tight">{cmd.label}</span>
-                <button
-                  onClick={() => copyToClipboard(cmd.command, cmd.id)}
-                  className="flex items-center gap-1 text-[11px] text-gray-400 hover:text-white transition-colors px-1 py-0.5 rounded"
-                  aria-label="Copy command"
-                  style={{ minHeight: 0 }}
-                >
-                  {copied === cmd.id ? <><Check className="w-3 h-3" />Copied!</> : <><Copy className="w-3 h-3" />Copy</>}
-                </button>
+                <CopyButton text={cmd.command} variant="inline" />
               </div>
-              <pre className="text-[13px] text-gray-100 font-mono bg-transparent overflow-x-auto break-all whitespace-pre-wrap select-all mt-0">
+              <pre tabIndex={0} className="text-[13px] text-gray-100 font-mono bg-transparent overflow-x-auto break-all whitespace-pre-wrap select-all mt-0">
                 {cmd.command}
               </pre>
             </div>
@@ -141,7 +106,7 @@ export default function TroubleshootingPage() {
         </h2>
         <div className="space-y-6">
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">Stuck on 'Active Synchronization'</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Stuck on 'Active Synchronization'</h3>
             <ol className="list-decimal list-inside text-gray-300 text-sm space-y-1">
               <li>Use the log commands above to check for errors.</li>
               <li>Shut down your node, back up your data, and restart.</li>
@@ -149,23 +114,23 @@ export default function TroubleshootingPage() {
             </ol>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">Node Appears 'Synchronized' But Isn't</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Node Appears 'Synchronized' But Isn't</h3>
             <p className="text-gray-300 text-sm mb-2">If your node's height doesn't match the <a href="https://explorer.ergoplatform.com/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">explorer</a>, add this to your <code className="bg-neutral-800 px-1 rounded">ergo.conf</code>:</p>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`# headerChainDiff = 80`}</pre>
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`# headerChainDiff = 80`}</pre>
             <p className="text-gray-400 text-xs">See also <a href="https://github.com/ergoplatform/ergo/issues/1657" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">header download issue</a>.</p>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">Lowering maxConnections</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Lowering maxConnections</h3>
             <p className="text-gray-300 text-sm mb-2">To improve performance, lower <code className="bg-neutral-800 px-1 rounded">maxConnections</code> in <code className="bg-neutral-800 px-1 rounded">ergo.conf</code>:</p>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`network {
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`network {
   maxConnections = 10
 }`}</pre>
             <p className="text-gray-400 text-xs">This slows sync but may help stability.</p>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">Resyncing From Scratch</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Resyncing From Scratch</h3>
             <p className="text-gray-300 text-sm mb-2">Remove these directories and restart the node:</p>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`rm -rf .ergo/state
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`rm -rf .ergo/state
 rm -rf .ergo/history`}</pre>
             <p className="text-gray-400 text-xs">Warning: This will delete your local blockchain data.</p>
           </div>
@@ -179,7 +144,7 @@ rm -rf .ergo/history`}</pre>
         </h2>
         <div className="space-y-6">
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">Timeouts or Unresponsiveness</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Timeouts or Unresponsiveness</h3>
             <ul className="list-disc list-inside text-gray-300 text-sm space-y-1">
               <li>Increase JVM memory with <code className="bg-neutral-800 px-1 rounded">-Xmx6G</code> or <code>-Xmx8G</code> in your Java command.</li>
               <li>Check system load (CPU, RAM, disk I/O).</li>
@@ -187,7 +152,7 @@ rm -rf .ergo/history`}</pre>
               <li>Check network latency.</li>
               <li>See <a href="https://github.com/ergoplatform/ergo/issues" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">GitHub issues</a> for endpoint bugs.</li>
             </ul>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`java -jar -Xmx6G ergo-*.jar --mainnet -c ergo.conf`}</pre>
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`java -jar -Xmx6G ergo-*.jar --mainnet -c ergo.conf`}</pre>
           </div>
         </div>
       </div>
@@ -199,10 +164,10 @@ rm -rf .ergo/history`}</pre>
         </h2>
         <div className="space-y-6">
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">Correct Address/Balance Not Displayed</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Correct Address/Balance Not Displayed</h3>
             <ol className="list-decimal list-inside text-gray-300 text-sm space-y-1">
               <li>Ensure the wallet is synchronized.</li>
-              <li>Derive new addresses as per <a href="/docs/developers/infrastructure/node/configuration/swagger-ui" className="text-cyan-400 hover:underline">swagger</a> instructions.</li>
+              <li>Derive new addresses as per <Link href="/docs/developers/infrastructure/node/configuration/swagger-ui" className="text-cyan-400 hover:underline">swagger</Link> instructions.</li>
               <li>Derive additional addresses during sync.</li>
               <li>If issues persist, restore the wallet on a different client.</li>
             </ol>
@@ -217,33 +182,33 @@ rm -rf .ergo/history`}</pre>
         </h2>
         <div className="space-y-6">
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">'Unable to Define External Address'</h4>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`WARN [tor.default-dispatcher-11] s.c.n.NetworkController - Unable to define external address. Specify it manually in scorex.network.declaredAddress`}</pre>
+            <h3 className="font-bold text-orange-400 mb-2">'Unable to Define External Address'</h3>
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`WARN [tor.default-dispatcher-11] s.c.n.NetworkController - Unable to define external address. Specify it manually in scorex.network.declaredAddress`}</pre>
             <p className="text-gray-400 text-xs">This is normal for non-public nodes. Ignore if not running a public node.</p>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">'Got GetReaders Request in State None'</h4>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`WARN  [ergoref-api-dispatcher-9] o.e.n.ErgoReadersHolder Got GetReaders request in state (None,None,None,None)`}</pre>
+            <h3 className="font-bold text-orange-400 mb-2">'Got GetReaders Request in State None'</h3>
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`WARN  [ergoref-api-dispatcher-9] o.e.n.ErgoReadersHolder Got GetReaders request in state (None,None,None,None)`}</pre>
             <p className="text-gray-400 text-xs">Normal at startup. If persistent, resync by removing <code>.ergo/state</code> and <code>.ergo/history</code>.</p>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">'Invalid Z Bytes'</h4>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`cat ergo.log | grep -A 30 -B 30 "Invalid z bytes"`}</pre>
+            <h3 className="font-bold text-orange-400 mb-2">'Invalid Z Bytes'</h3>
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`cat ergo.log | grep -A 30 -B 30 "Invalid z bytes"`}</pre>
             <p className="text-gray-400 text-xs">Shows log context for this error.</p>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">'Dead Letters'</h4>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`tail -Fn+0 ergo.log | grep "akka.log-dead-letters"`}</pre>
+            <h3 className="font-bold text-orange-400 mb-2">'Dead Letters'</h3>
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`tail -Fn+0 ergo.log | grep "akka.log-dead-letters"`}</pre>
             <p className="text-gray-400 text-xs">Akka dead letters are usually harmless.</p>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">'Failed to Connect to localhost Port 9053: Connection Refused'</h4>
-            <pre className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`netstat -ln | grep 9053
+            <h3 className="font-bold text-orange-400 mb-2">'Failed to Connect to localhost Port 9053: Connection Refused'</h3>
+            <pre tabIndex={0} className="text-sm text-gray-300 bg-neutral-800 rounded p-2 overflow-x-auto mb-2">{`netstat -ln | grep 9053
 sudo netstat -tulpn`}</pre>
             <p className="text-gray-400 text-xs">Check if the node is running and port is open.</p>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">'Tree Root Should Be Real'</h4>
+            <h3 className="font-bold text-orange-400 mb-2">'Tree Root Should Be Real'</h3>
             <p className="text-gray-300 text-sm">This means you're trying to sign a box you don't own (missing private key).</p>
           </div>
         </div>
@@ -256,7 +221,7 @@ sudo netstat -tulpn`}</pre>
         </h2>
         <div className="space-y-6">
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">Known Public Resources</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Known Public Resources</h3>
             <ul className="list-disc list-inside text-gray-300 text-sm space-y-1">
               <li><a href="https://ergonodes.net/list" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ergonodes.net</a> — public node list</li>
               <li><a href="https://explorer.ergoplatform.com/en/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">explorer.ergoplatform.com</a> — official explorer</li>
@@ -266,7 +231,7 @@ sudo netstat -tulpn`}</pre>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold text-orange-400 mb-2">Troubleshooting Public Infrastructure</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Troubleshooting Public Infrastructure</h3>
             <ol className="list-decimal list-inside text-gray-300 text-sm space-y-1">
               <li>Switch to a different public node/explorer.</li>
               <li>Check status on <a href="https://ergonodes.net/list" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ergonodes.net</a> or explorer site.</li>

@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Ergoで開発する",
+    "breadcrumb": "開発",
+    "description": "AIエージェントへの支払いの例を動かし、ブラウザーでコントラクトを書けます。Ergoブロックチェーンのテスト用コイン、ツール、ドキュメントもここから。",
+    "intro": "エージェントへの支払いの例から始めるか、ツールへ直接進んでください。",
+    "quickstart": "有料の仕事を最初から最後まで自分のコンピューターで。コントラクトとテストつき。",
+    "playground": "コントラクトを書いて、ブラウザーでコンパイルできます。インストールは不要です。",
+    "patterns": "説明つきの短いコントラクト集。時間ロック、共有ウォレット、オークションなど。",
+    "tools": "テスト用コイン、アドレスやボックスや取引の確認、ハッシュの計算。",
+    "docs": "ボックス、取引、コントラクト言語の仕組み。"
+  },
   "buildPage": {
     "hero": {
       "tag": "技術アーキテクチャ",
-      "titleStart": "エージェント決済スタック：",
-      "titleHighlight": "リファレンスアーキテクチャ",
-      "description": "4つのオンチェーンプリミティブ。3つの組み合わせ可能なフロー。単一のAPI呼び出しから完全なコミュニティ通貨まで、Ergo上でエージェント間決済を構築するために必要なすべて。",
+      "titleStart": "エージェント間の信用取引：",
+      "titleHighlight": "考えられる仕組み",
+      "description": "コードつきのアイデアです。準備金がお金を持ち、ノートがその一部を約束し、コントラクトが条件を確かめます。テストネットワーク用の試作品で、本物のお金にはまだ使えません。",
       "ctaChainCash": "ChainCashリポジトリ",
       "ctaCodeExamples": "コード例",
-      "ctaLiveDemos": "ライブデモ"
+      "ctaLiveDemos": "テストネットのデモ"
     },
     "breadcrumbs": {
       "agentEconomy": "エージェントエコノミー",
-      "agentPayments": "エージェント決済"
+      "agentPayments": "エージェント間の信用取引"
     },
     "primitives": {
       "sectionLabel": "4つのプリミティブ",
@@ -35,7 +46,7 @@
           "無記名証書 — 本人確認不要",
           "ピアツーピアで転送可能",
           "Reserveコントラクトに対して償還可能",
-          "任意のトークンで額面設定"
+          "対応する資産での額面設定"
         ]
       },
       "tracker": {
@@ -64,7 +75,7 @@
     "flows": {
       "sectionLabel": "サンプルフロー",
       "heading": "3つの組み合わせ可能なフロー",
-      "seeLiveDemo": "ライブデモを見る",
+      "seeLiveDemo": "テストネットのデモを見る",
       "apiCall": {
         "title": "フローA：エージェントがAPI呼び出しを購入",
         "description": "1回の呼び出し。1つの証明。永続アカウント不要。",
@@ -88,24 +99,24 @@
         ]
       },
       "credit": {
-        "title": "フローB：エージェントが信用で支払い",
-        "description": "Reserveをデプロイ。Noteを発行。Trackerが監視。",
+        "title": "フローB：エージェントがサブエージェントにクレジットを発行",
+        "description": "リザーブ展開済み。上限付き Notes 発行済み。トラッカーが監視中。",
         "steps": [
           {
             "label": "Reserveをデプロイ",
             "detail": "信用限度額付きでERGをReserveコントラクトにロック"
           },
           {
-            "label": "Noteを発行",
-            "detail": "信用限度額までReserveに対してNoteを作成"
+            "label": "上限付きNoteを発行",
+            "detail": "信用限度額までReserveを裏付けに償還可能なNoteを作成"
           },
           {
-            "label": "エージェントがNoteを使用",
-            "detail": "Noteがプロバイダーに転送され、Trackerが更新"
+            "label": "サブエージェントがNoteを使用",
+            "detail": "Noteはポリシーの範囲内でのみ提供者に渡される"
           },
           {
-            "label": "自動決済",
-            "detail": "閾値に達すると、Reserveが未決済Noteを精算"
+            "label": "検証済みの決済",
+            "detail": "Reserveは明示された償還ルールに従う場合だけ未償還のNoteを決済"
           }
         ]
       },
@@ -138,10 +149,10 @@
       "recommended": "推奨",
       "docs": "ドキュメント",
       "fleetSdk": {
-        "desc": "ブラウザまたはNode.jsでトランザクションを構築。エージェント決済の最適な出発点。"
+        "desc": "ブラウザや Node.js でトランザクションを構築できます。自律的な仕事の決済を始めるのに最適です。"
       },
       "sigmaRust": {
-        "desc": "高性能な署名とシリアライゼーション。本番エージェントインフラに最適。"
+        "desc": "高度な統合のための高速な署名とシリアライズ。実際の資金を扱う前に、監査済みの保管方法とポリシー管理を導入してください。"
       },
       "appKit": {
         "desc": "バックエンドサービス、ボット、サーバーサイドエージェント向けのフル機能SDK。"
@@ -151,10 +162,10 @@
       }
     },
     "status": {
-      "sectionLabel": "稼働状況",
+      "sectionLabel": "ステータス",
       "heading": "スタックステータス",
-      "description": "5つのレイヤーが稼働中。2つは未解決の問題。GitHubで議論に参加してください — エージェントマネーにおける最も興味深い未解決問題です。",
-      "legendLive": "mainnet / testnetで稼働中",
+      "description": "Ergo メインネットは基盤となる決済レイヤーを提供します。Accord、ChainCash/Basis、Note/Reserve/Tracker のリファレンスフローは、個別の実装が監査を受け、本番対応と明記されない限り、まずテストネットで動かします。",
+      "legendLive": "利用できる基本ツール",
       "legendSoon": "近日公開",
       "legendOpen": "未解決の研究課題",
       "live": "稼働中",
@@ -164,7 +175,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "ChainCashサーバー（Note + Reserve）",
+      "chainCash": "ChainCash プロトタイプ（Notes + リザーブ）",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "agent-economy-starterリポジトリ",
       "identityLayer": "エージェントIDレイヤー"
@@ -180,53 +191,53 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "任意のトークンで手数料を支払い — エージェントに不可欠"
+        "desc": "Babelボックスや交換経路がある場合に、対応トークンで手数料を支払えます。エージェントの使いやすさに重要です"
       }
     },
     "cta": {
       "title": "エージェントを構築中ですか？ご相談ください。",
-      "description": "デザインセッションの予約、コードレビュー、またはビルダーリストへの参加。24時間以内に返信します。"
+      "description": "設計セッションの予約、コードレビューの依頼、ビルダーリストへの登録ができます。具体的な次の一歩をご連絡します。"
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "ビルド",
-    "breadcrumbQuickstart": "クイックスタート",
-    "badge": "10分以内",
-    "heroTitle1": "初めてのエージェント決済",
-    "heroTitle2": "Ergo testnetで。",
-    "heroDescription": "理論なし。セットアップ儀式なし。1つのnpmパッケージ、30行、1つのコマンド — Ergo testnetエクスプローラーで実際のトランザクションを確認できます。",
-    "prerequisitesTitle": "前提条件",
-    "prereq1": "Node.js 18+がインストール済み",
-    "prereq2": "testnetアドレス（Nautilusウォレット → 設定 → testnetモードで作成）",
-    "prereq3": "testnet.ergofaucet.orgからtestnet ERGを取得",
-    "prereq4": "集中できる5分間",
-    "copied": "コピー済み",
+    "seo": {
+      "title": "クイックスタート：AIエージェントへの有料の仕事",
+      "description": "例をダウンロードしてウォレットなしで動かし、コントラクトを見て、無料のテスト用コインでErgoのテストネットワーク上でも試します。"
+    },
+    "breadcrumb": "クイックスタート",
+    "title": "仕事の全工程を自分のコンピューターで動かす",
+    "intro": "認められて支払われる仕事と、期限に間に合わない仕事を1つずつ見られます。Node.js 20以降が必要です。ウォレットもコインも要りません。",
     "copy": "コピー",
-    "step1Title": "Fleet SDKをインストール",
-    "step1Time": "30秒",
-    "step1Note": "Fleet SDKはErgoの公式TypeScript/JS SDKです。Node.jsとブラウザで動作します。",
-    "step2Title": "agent-pay.jsを作成",
-    "step2Time": "2分",
-    "step2Note": "このスクリプトはtestnet UTxOを取得し、トランザクションを構築し、未署名TXオブジェクトを出力します。",
-    "step3Title": "スクリプトを実行",
-    "step3Time": "10秒",
-    "step3Note": "未署名トランザクションJSONが表示されます。Nautilus（ブラウザ）またはサーバーサイドキーで署名し、/api/v1/transactionsにPOSTしてください。",
-    "step4Title": "Note（エージェント決済）を追加",
-    "step4Time": "5分",
-    "step4Note": "基本TXを拡張してNote（タスクハッシュレジスタ付きの無記名証書）を作成します。受信者はReserveに対して償還します。",
-    "explorerTitle": "エクスプローラーでTXを確認",
-    "explorerDescription": "送信後、トランザクションはErgo testnetエクスプローラーに表示されます。TX IDをここに貼り付け：",
-    "whatsNextTitle": "次のステップ",
-    "nextCard1Title": "エージェント決済アーキテクチャ",
-    "nextCard1Desc": "Reserve、Note、Tracker、Acceptance Predicate — 完全な技術リファレンス",
-    "nextCard2Title": "7ステップPlaybook",
-    "nextCard2Desc": "環境構築からmainnetデプロイまで — 完全なビルダーガイド",
-    "nextCard3Title": "ライブデモ",
-    "nextCard3Desc": "Ergo testnetで動作するエージェント決済フローを確認、オープンソース",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "オープンソース例：基本決済、Note IOU、Acceptance Predicate",
-    "readMore": "続きを読む",
-    "ctaTitle": "さらに深く学びたいですか？",
-    "ctaDescription": "クイックスタートで動き始めましょう。完全なアーキテクチャリファレンスと7ステップPlaybookが待っています。"
+    "copied": "コピーしました",
+    "run": {
+      "title": "1. ダウンロードして動かす",
+      "text": "例は、このサイトのコードにある小さなフォルダーです。",
+      "output": "次のように表示されます。"
+    },
+    "contract": {
+      "title": "2. コントラクトを見る",
+      "text": "お金の行き先を決めるのは、この{lines}行です。フォルダーのほかの部分は、取引を組み立て、署名を集めるだけです。",
+      "tests": "すべてのルールにテストがあります。コントラクトをどこか変えて、もう一度実行してみてください。"
+    },
+    "testnet": {
+      "title": "3. テストネットワークで試す",
+      "text": "同じ仕事をErgoの公開テストネットワークで行います。例は自分で鍵を作り、無料のテスト用コインの入手先を教え、取引ごとにリンクを表示します。新しいブロックは数分おきに届くので、全部で20分ほどかかります。ほとんどは待ち時間です。",
+      "late": "こちらは、誰にも認められない仕事です。"
+    },
+    "use": {
+      "title": "4. 自分のプロジェクトで使う",
+      "lock": "依頼者がお金を預けます。",
+      "check": "エージェントは始める前にコントラクトを確かめます。",
+      "accept": "審査員2人が成果を認めます。それぞれが自分のコンピューターで署名します。2人がやり取りするデータに鍵は含まれません。"
+    },
+    "warning": {
+      "title": "本物のお金を使う前に",
+      "text": "コントラクトにはテストがありますが、独立した監査を受けていません。本物のお金を入れる前に、監査を受けてください。"
+    },
+    "next": {
+      "playground": "実験場でコントラクトを変えてみる",
+      "patterns": "ほかのコントラクトの例",
+      "status": "今できること"
+    }
   }
 }

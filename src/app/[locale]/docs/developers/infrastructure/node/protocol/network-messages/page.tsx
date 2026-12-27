@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ChevronLeft, MessageSquare, Code, Database, FileText, Github } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/protocol/network-messages")
 
 export default function NetworkMessagesPage() {
   return (
@@ -35,7 +35,7 @@ export default function NetworkMessagesPage() {
           Every message in the P2P protocol has the following format:
         </p>
         
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead className="bg-neutral-800">
               <tr>
@@ -97,7 +97,7 @@ export default function NetworkMessagesPage() {
         </p>
 
         <h3 className="text-xl font-bold mb-4 text-orange-300">Peer</h3>
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead className="bg-neutral-800">
               <tr>
@@ -167,7 +167,7 @@ export default function NetworkMessagesPage() {
         </div>
 
         <h3 className="text-xl font-bold mb-4 text-orange-300">Feature</h3>
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead className="bg-neutral-800">
               <tr>
@@ -193,7 +193,7 @@ export default function NetworkMessagesPage() {
         </div>
 
         <h3 className="text-xl font-bold mb-4 text-orange-300">Modifier (Record)</h3>
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead className="bg-neutral-800">
               <tr>
@@ -219,7 +219,7 @@ export default function NetworkMessagesPage() {
         </div>
 
         <h3 className="text-xl font-bold mb-4 text-orange-300">Header</h3>
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead className="bg-neutral-800">
               <tr>
@@ -268,7 +268,7 @@ export default function NetworkMessagesPage() {
           <p className="text-gray-300 mb-4"><strong>Code = 2</strong></p>
           <p className="text-gray-300 mb-4">Sent in response to Get Peers. Contains all the peers that are currently connected to. Used for node discovery.</p>
           
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
               <thead className="bg-neutral-800">
                 <tr>
@@ -302,7 +302,7 @@ export default function NetworkMessagesPage() {
           <p className="text-gray-300 mb-4">It is sent only to nodes that report a version of 4.0.16 or higher. For older nodes, the <a href="#sync-info-old" className="text-cyan-400 hover:underline">Sync Info (old)</a> is sent.</p>
           <p className="text-gray-300 mb-4">Requests an <a href="#inv" className="text-cyan-400 hover:underline">Inv</a> message that provides modifier IDs required by the sender to synchronize their blockchain with the recipient. It allows a peer which has been disconnected or started for the first time to get the data it needs to request the blocks it hasn't seen.</p>
           
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
               <thead className="bg-neutral-800">
                 <tr>
@@ -337,7 +337,7 @@ export default function NetworkMessagesPage() {
           <p className="text-gray-300 mb-4"><strong>Code = 65</strong></p>
           <p className="text-gray-300 mb-4">The old (before 4.0.16) version of the Sync Info message.</p>
           
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
               <thead className="bg-neutral-800">
                 <tr>
@@ -365,7 +365,7 @@ export default function NetworkMessagesPage() {
           <p className="text-gray-300 mb-4">Transmits one or more inventories of objects known to the transmitting peer.</p>
           <p className="text-gray-300 mb-4">It can be sent unsolicited to announce new transactions or blocks, or it can be sent in reply to a <a href="#sync-info" className="text-cyan-400 hover:underline">Sync Info</a> message.</p>
           
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
               <thead className="bg-neutral-800">
                 <tr>
@@ -403,7 +403,7 @@ export default function NetworkMessagesPage() {
           <p className="text-gray-300 mb-4">This message cannot be used to request arbitrary data, such as historic transactions no longer in the memory pool. Full nodes may not even be able to provide older blocks if they've pruned old transactions from their block database.</p>
           <p className="text-gray-300 mb-4">For this reason, this message should usually only be used to request data from a node that previously advertised it had that data by sending an <a href="#inv" className="text-cyan-400 hover:underline">Inv</a> message.</p>
           
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
               <thead className="bg-neutral-800">
                 <tr>
@@ -434,7 +434,7 @@ export default function NetworkMessagesPage() {
           <p className="text-gray-300 mb-4"><strong>Code = 33</strong></p>
           <p className="text-gray-300 mb-4">Sent in response to Request Modifier.</p>
           
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
               <thead className="bg-neutral-800">
                 <tr>

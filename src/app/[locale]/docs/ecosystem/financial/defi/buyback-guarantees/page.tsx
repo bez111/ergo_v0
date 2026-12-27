@@ -1,14 +1,10 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CodeBlock } from "@/components/ui/code-block";
 import { Link } from "@/i18n/navigation";
-import { Copy as CopyIcon, Check as CheckIcon } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
 
-export default function BuyBackGuaranteesPage() {
-  const buybackCode = `{
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/buyback-guarantees")
+
+const BUYBACK_CODE = `{
     val defined = OUTPUTS(0).R2[Coll[(Coll[Byte], Long)]].isDefined &&  OUTPUTS(0).R4[Coll[Byte]].isDefined
     (buyerPk && sigmaProp(HEIGHT > 100)) || sigmaProp (if (defined) {
       allOf(Coll(
@@ -19,7 +15,8 @@ export default function BuyBackGuaranteesPage() {
          )
     } else { false } )
 }`;
-  const sellCode = `{
+
+const SELL_CODE = `{
   sigmaProp(allOf(Coll(
               blake2b256(OUTPUTS(0).propositionBytes) == bbh,
               OUTPUTS(0).value == buyBackAmount,
@@ -29,6 +26,8 @@ export default function BuyBackGuaranteesPage() {
             ))
            )
 }`;
+
+export default function BuyBackGuaranteesPage() {
   return (
     <>
       {/* HERO Section */}
@@ -61,6 +60,42 @@ export default function BuyBackGuaranteesPage() {
       {/* Buyback Contract Code */}
       <div className="bg-neutral-900/50 border border-cyan-700 rounded-xl p-6 mb-8">
         <h3 className="text-lg font-bold mb-2 text-cyan-400">Buyback Contract Example</h3>
+        <CodeBlock language="scala">{BUYBACK_CODE}</CodeBlock>
+        <p className="mt-3 text-sm text-gray-400">This contract enforces the buyback logic and the expiration condition.</p>
+      </div>
+
+      {/* Sell Contract Code */}
+      <div className="bg-neutral-900/50 border border-orange-700 rounded-xl p-6 mb-8">
+        <h3 className="text-lg font-bold mb-2 text-orange-400">Sell Contract Example</h3>
+        <p className="text-gray-300 mb-4">
+          The sell contract makes sure that the first output is a box with the buyback contract and the agreed amount, and that the second one pays the rest to the seller.
+        </p>
+        <CodeBlock language="scala">{SELL_CODE}</CodeBlock>
+        <p className="mt-3 text-sm text-gray-400">Here, <code>bbh</code> is the hash of the buyback script.</p>
+      </div>
+
+      {/* Playground Link */}
+      <div className="bg-cyan-400/10 border border-cyan-400/30 rounded-xl p-6 mb-8">
+        <h3 className="text-lg font-bold mb-2 text-cyan-400">Try in Playground</h3>
+        <a
+          href="https://scastie.scala-lang.org/oVlOW1GpTkWGLPLzDmJTxA"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 focus:underline"
+        >
+          Open in Scastie
+        </a>
+      </div>
+
+      {/* Smart Orders Section */}
+      <div className="bg-neutral-900/50 border border-pink-700 rounded-xl p-6 mb-8">
+        <h3 className="text-lg font-bold mb-2 text-pink-400">Smart Orders & Composability</h3>
+        <p className="text-gray-300 mb-2">
+          Just like the buyback, we can enhance orders with various conditions, thereby achieving DEX functionality. This makes simple DEX orders composable with complex logic such as token-sale, liquidity providing, etc. This concept is referred to as <b>smart orders</b>.
+        </p>
+        <p className="text-gray-400 text-sm">
+          The main challenge is developing front-end apps and user interfaces for smart order-based DEXes.
+        </p>
       </div>
     </>
   );

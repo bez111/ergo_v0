@@ -3,38 +3,6 @@
     "title": "學習",
     "subtitle": "適合所有人的教育資源",
     "description": "Ergo 區塊鏈教育資源",
-    "schema": "學習 Ergo 區塊鏈 - 教育資源",
-    "seo": {
-      "title": "學習 - Ergo 區塊鏈教育 | Ergo 平台",
-      "description": "了解 Ergo 區塊鏈技術、智慧合約和開發。",
-      "keywords": "Ergo 教育, 區塊鏈學習, 教程, 文檔",
-      "ogTitle": "學習 Ergo 區塊鏈",
-      "ogDescription": "學習 Ergo 區塊鏈技術的教育資源、教程和指南。",
-      "twitterTitle": "學習 Ergo 區塊鏈",
-      "twitterDescription": "學習 Ergo 區塊鏈的教育資源、教程和指南。"
-    },
-    "glossaryTermPage": {
-      "seo": {
-        "notFound": {
-          "title": "未找到術語",
-          "description": "找不到所請求的詞彙表術語。"
-        },
-        "titleTemplate": "{term} 是什麼？| Ergo 詞彙表",
-        "imageAltTemplate": "{term} — Ergo 詞彙表"
-      },
-      "schema": {
-        "definedTermSetName": "Ergo 區塊鏈詞彙表",
-        "headlineTemplate": "{term} 是什麼？",
-        "proficiency": {
-          "beginner": "初學者",
-          "intermediate": "中級",
-          "advanced": "高級"
-        }
-      }
-    },
-    "common": {
-      "learnMore": "了解更多"
-    },
     "resources": {
       "tutorials": "教程",
       "videos": "影片",
@@ -53,403 +21,20 @@
         "duration": "60+ 分鐘"
       }
     },
-    "faq": {
-      "categories": {
-        "title": "分類",
-        "general": "一般",
-        "technology": "技術",
-        "economics": "經濟",
-        "ecosystem": "生態系統",
-        "wallets": "錢包",
-        "troubleshooting": "故障排除"
-      },
-      "searchPlaceholder": "搜尋常見問題...",
-      "expandAll": "全部展開",
-      "collapseAll": "全部收起"
-    },
     "research": {
       "research_by_category": "按分類瀏覽研究",
-      "join_the_discussion": "加入討論",
-      "ring_signatures_for_blockchain_privacy": "Blockchain 隱私的環簽名技術",
-      "the_core_technical_paper_describing_ergo": "描述 Ergo 的核心技術論文",
-      "extended_utxo_eutxo_model": "Extended UTXO (eUTXO) Model",
-      "by_iohk_cardano_ergo_researchers": "由 IOHK/Cardano 及 Ergo 研究人員撰寫——關於 eUTXO 典範的權威論文。",
-      "the_cryptographic_backbone_of_privacy": "Ergo 中隱私與環簽名的密碼學核心基礎。",
-      "autolykos_ergo_pow_algorithm": "Autolykos: Ergo PoW Algorithm",
-      "a_novel_asic_resistant_proof": "一種新型抗 ASIC 的 PoW 共識機制。",
-      "research_on_cross_chain_lightweight": "關於跨鏈輕量級驗證協議的研究，用於無需信任的互操作性。",
-      "formal_security_protocol_analysis": "形式安全與協議分析",
-      "ergoscript_foundations_and_security": "ErgoScript：基礎與安全",
-      "security_properties_of_eutxo_based_smart_contracts": "基於 eUTXO 的智慧合約安全屬性",
-      "privacy_zero_knowledge": "隱私與零知識",
-      "zero_knowledge_proofs_in_sigma_protocols": "Sigma 協議中的零知識證明",
-      "defi_economic_models": "DeFi 與經濟模型",
-      "composable_defi_primitives_on_eutxo": "eUTXO 上的可組合 DeFi 原語",
-      "on_chain_lending_lets_and_oracles": "鏈上借貸、LETS 和預言機",
-      "storage_rent_blockchain_sustainability": "儲存租金與區塊鏈可持續性",
-      "ergo_storage_rent_model": "Ergo 儲存租金模型",
-      "efficient_blockchain_state_management": "高效區塊鏈狀態管理",
-      "ergoscript_documentation": "ErgoScript 文檔",
-      "sigma_rust_cryptography_library": "Sigma-Rust 密碼學函式庫",
-      "ergomixer_technical_overview": "ErgoMixer 技術概覽",
-      "core_protocol_design_and_philosophy": "核心協議設計與理念",
-      "cryptography_consensus_and_architecture": "密碼學、共識與架構",
-      "discuss_research_and_collaborate": "討論研究並合作",
       "academic_groundwork_and_technical_papers": "支撐 Ergo 協議、安全性和經濟學的學術基礎和技術論文。",
-      "curated_links_to_whitepapers_formal": "精選白皮書、形式分析和開發者資源的連結。",
-      "have_an_idea_or_want": "有想法或想貢獻？加入社群頻道討論研究並合作。",
-      "blockchain_cryptography_consensus_algorithms_smart": "Blockchain\", \"Cryptography\", \"Consensus Algorithms\", \"Smart Contracts",
-      "ergo_research_papers_blockchain_academic": "Ergo 研究論文 | 區塊鏈學術出版物",
-      "ergo_research_academic_blockchain_papers": "Ergo 研究 | 學術區塊鏈論文",
-      "peer_reviewed_research_publications_on_ergo": "關於 Ergo 創新區塊鏈技術的同行評審研究出版物",
-      "ergo_research_papers_academic_publications": "Ergo 研究論文 | 學術出版物",
-      "collection_of_academic_research_papers": "Ergo 區塊鏈技術學術研究論文集",
-      "collection_of_peer_reviewed_papers": "Ergo 區塊鏈同行評審論文集"
+      "curated_links_to_whitepapers_formal": "精選白皮書、形式分析和開發者資源的連結。"
     },
-    "guides": {
-      "confidential_transactions": "機密交易",
-      "practical_use_cases": "實際應用案例",
-      "confidential_defi_protocols": "機密 DeFi 協議",
-      "sigma_protocols_are_advanced_cryptographic": "Sigma 協議是先進的密碼學工具，可實現零知識證明，讓使用者在不洩露資訊的情況下證明陳述。這是 Ergo 智慧合約隱私的基礎。",
-      "ergomixer_is_a_privacy_tool": "ErgoMixer 是一個隱私工具，允許使用者混合其 ERG 和代幣，切斷發送者和接收者之間的鏈上連結，從而增強交易隱私和可替代性。",
-      "using_sigma_protocols_and_custom": "使用 Sigma 協議和自定義腳本，使用者可以在 Ergo 上創建機密交易和隱私保護型 dApp。",
-      "ergo_s_privacy_features_empower": "Ergo 的隱私功能使使用者能夠控制其在區塊鏈上的數據和金融隱私。",
-      "consensus": {
-        "consensus_in_ergo": "Ergo 的共識",
-        "what_is_autolykos": "什麼是 Autolykos？",
-        "prevents_centralization_of_mining_power": "防止礦力集中",
-        "ensures_network_security_through_fair_competition": "通過公平競爭確保網路安全",
-        "energy_efficient_compared_to_traditional_pow": "與傳統 PoW 相比更節能",
-        "why_pow": "為什麼選擇 PoW？",
-        "ergo_uses_autolykos_a_unique": "Ergo 使用 Autolykos，這是一種獨特的 ASIC 抗性工作量證明（PoW）算法。這確保了公平的挖礦和去中心化，同時保持網路安全和節能。",
-        "autolykos_is_a_memory_hard": "Autolykos 是一種記憶體密集型 PoW 算法，設計為對 ASIC 具有抵抗性，並有利於 GPU 礦工。它有助於維持去中心化並防止挖礦集中化。",
-        "proof_of_work_is_a": "工作量證明是一種經過驗證的共識機制，可保護網路、實現無需許可的參與，並調整誠實行為的激勵機制。"
-      },
-      "oraclePool": {
-        "how_oracle_pools_work": "預言機池的工作原理",
-        "multiple_oracles_submit_data_e": "多個預言機向池提交數據（例如：價格饋送）。",
-        "decentralized_and_trustless_data_feeds": "去中心化且無需信任的數據饋送",
-        "lower_costs_for_dapps": "降低 dApp 的成本",
-        "resistant_to_manipulation_and_single": "抵抗操縱和單點故障",
-        "practical_use_cases": "實際應用案例",
-        "stablecoins_e_g_sigmausd": "穩定幣（例如：SigmaUSD）",
-        "oracles_bring_real_world_data": "預言機將現實世界的數據帶到區塊鏈。Ergo 開創了預言機池，使數據饋送對 dApp 而言去中心化、安全且實惠。",
-        "oracle_pools_are_a_core": "預言機池是 Ergo 的核心創新，使新一代去中心化應用程式成為可能。"
-      },
-      "storageRent": {
-        "how_storage_rent_works": "儲存租金的工作原理",
-        "fees_are_collected_by_miners": "費用由礦工收取，激勵他們維護網路。",
-        "unclaimed_or_abandoned_boxes_are": "未認領或廢棄的盒子最終會被回收，釋放空間。",
-        "prevents_blockchain_bloat": "防止區塊鏈膨脹",
-        "encourages_active_participation": "鼓勵積極參與",
-        "ensures_long_term_sustainability": "確保長期可持續性",
-        "storage_rent_is_a_unique": "儲存租金是一個獨特的功能，有助於 Ergo 多年來保持高效和可持續。"
-      },
-      "what_is_a_utxo": "什麼是 UTXO？",
-      "unspent_transaction_output": "未花費交易輸出",
-      "what_is_eutxo": "什麼是 eUTXO？",
-      "high": "高",
-      "the_extended_utxo_eutxo_model": "擴展 UTXO（eUTXO）模型是 Ergo 的基礎。它結合了 Bitcoin UTXO 的簡潔性和安全性與智慧合約的可程式化性。",
-      "utxo_stands_for": "UTXO 代表",
-      "in_ergo_a_simple_payment": "在 Ergo 中，簡單的支付是由只有接收者才能解鎖的腳本鎖定的盒子。更複雜的合約（如多重簽名、預言機或 DeFi）可以通過在盒子腳本中添加邏輯和儲存額外數據來實現。",
-      "ergo_educational_guides": "Ergo 教育指南",
-      "want_to_suggest_your_own": "想建議自己的指南或改進現有材料嗎？",
-      "contribute_to_the_documentation": "貢獻文檔",
-      "how_ergoscript_works_the_basics": "ErgoScript 的工作原理：基礎",
-      "what_is_an_oracle_pool": "什麼是預言機池？",
-      "how_fees_work_in_ergo": "Ergo 的費用如何運作",
-      "history_and_mission_of_ergo": "Ergo 的歷史與使命",
-      "what_is_eutxo_and_why_does_it_matter": "什麼是 eUTXO，為什麼重要？",
-      "a_deep_dive_into_the": "深入了解 Ergo 核心的擴展 UTXO 模型。",
-      "an_explanation_of_ergoscript_syntax": "智慧合約的 ErgoScript 語法和功能說明。",
-      "the_role_and_structure_of": "Ergo 生態系統中預言機的角色和結構。",
-      "principles_of_fee_calculation_and": "網路中費用計算和分配的原則。",
-      "ergo_vs_cardano_a_comparison": "Ergo vs Cardano：比較",
-      "terms_and_definitions_every_ecosystem": "每個生態系統參與者應該知道的術語和定義。",
-      "the_project": "該專案",
-      "dive_into_the_fundamental_concepts": "深入了解 Ergo 區塊鏈的基本概念、架構和技術。這裡有說明、比較、詞彙表和最佳教育材料。",
-      "how_ergoscript_works": "ErgoScript 的工作原理",
-      "simple_auditable_syntax": "簡單、可審計的語法",
-      "native_support_for_zero_knowledge_proofs": "原生支援零知識證明",
-      "flexible_and_secure_smart_contracts": "靈活且安全的智慧合約",
-      "efficient_execution_and_low_fees": "高效執行和低費用",
-      "example_basic_ownership": "示例：基本所有權",
-      "decentralized_exchanges": "去中心化交易所",
-      "privacy_preserving_contracts": "隱私保護合約",
-      "oracles_and_data_feeds": "預言機和數據饋送",
-      "ergoscript_is_a_powerful_yet": "ErgoScript 是 Ergo 區塊鏈強大而簡單的智慧合約語言。它基於 Sigma 協議，可實現先進的密碼學和隱私保護。",
-      "ergoscript_s_design_makes_it": "ErgoScript 的設計使得在 Ergo 上構建安全、高效和以隱私為重點的 dApp 成為可能。",
-      "how_storage_rent_works": "儲存租金的工作原理",
-      "fees_are_collected_by_miners": "費用由礦工收取，激勵他們維護網路。",
-      "unclaimed_or_abandoned_boxes_are": "未認領或廢棄的盒子最終會被回收，釋放空間。",
-      "prevents_blockchain_bloat": "防止區塊鏈膨脹",
-      "encourages_active_participation": "鼓勵積極參與",
-      "ensures_long_term_sustainability": "確保長期可持續性",
-      "storage_rent_is_a_unique": "儲存租金是一個獨特的功能，有助於 Ergo 多年來保持高效和可持續。",
-      "privacy": {
-        "confidential_transactions": "機密交易",
-        "practical_use_cases": "實際應用案例",
-        "confidential_defi_protocols": "機密 DeFi 協議",
-        "sigma_protocols_are_advanced_cryptographic": "Sigma 協議是先進的密碼學工具，可實現零知識證明，讓使用者在不洩露資訊的情況下證明陳述。這是 Ergo 智慧合約隱私的基礎。",
-        "ergomixer_is_a_privacy_tool": "ErgoMixer 是一個隱私工具，允許使用者混合其 ERG 和代幣，切斷發送者和接收者之間的鏈上連結，從而增強交易隱私和可替代性。",
-        "using_sigma_protocols_and_custom": "使用 Sigma 協議和自定義腳本，使用者可以在 Ergo 上創建機密交易和隱私保護型 dApp。",
-        "ergo_s_privacy_features_empower": "Ergo 的隱私功能使使用者能夠控制其在區塊鏈上的數據和金融隱私。"
-      },
-      "how_oracle_pools_work": "預言機池的工作原理",
-      "multiple_oracles_submit_data_e": "多個預言機向池提交數據（例如：價格饋送）。",
-      "decentralized_and_trustless_data_feeds": "去中心化且無需信任的數據饋送",
-      "lower_costs_for_dapps": "降低 dApp 的成本",
-      "resistant_to_manipulation_and_single": "抵抗操縱和單點故障",
-      "stablecoins_e_g_sigmausd": "穩定幣（例如：SigmaUSD）",
-      "oracles_bring_real_world_data": "預言機將現實世界的數據帶到區塊鏈。Ergo 開創了預言機池，使數據饋送對 dApp 而言去中心化、安全且實惠。",
-      "oracle_pools_are_a_core": "預言機池是 Ergo 的核心創新，使新一代去中心化應用程式成為可能。",
-      "consensus_in_ergo": "Ergo 的共識",
-      "what_is_autolykos": "什麼是 Autolykos？",
-      "prevents_centralization_of_mining_power": "防止礦力集中",
-      "ensures_network_security_through_fair_competition": "通過公平競爭確保網路安全",
-      "energy_efficient_compared_to_traditional_pow": "與傳統 PoW 相比更節能",
-      "why_pow": "為什麼選擇 PoW？",
-      "ergo_uses_autolykos_a_unique": "Ergo 使用 Autolykos，這是一種獨特的 ASIC 抗性工作量證明（PoW）算法。這確保了公平的挖礦和去中心化，同時保持網路安全和節能。",
-      "autolykos_is_a_memory_hard": "Autolykos 是一種記憶體密集型 PoW 算法，設計為對 ASIC 具有抵抗性，並有利於 GPU 礦工。它有助於維持去中心化並防止挖礦集中化。",
-      "proof_of_work_is_a": "工作量證明是一種經過驗證的共識機制，可保護網路、實現無需許可的參與，並調整誠實行為的激勵機制。",
-      "in_depth_technical_guides_for": "Ergo 區塊鏈的深度技術指南。學習 eUTXO 模型、共識機制、隱私功能、預言機池和儲存租金。面向開發者的專家教程。",
-      "expert_tutorials_on_eutxo_consensus": "關於 eUTXO、共識、隱私等的專家教程。",
-      "ergo_technical_guides_defi_mining": "Ergo 技術指南 | DeFi、挖礦與開發教程",
-      "ergo_technical_guides_expert_blockchain_tutorials": "Ergo 技術指南 | 專家區塊鏈教程",
-      "ergo_technical_guides_learn_blockchain": "Ergo 技術指南 | 學習區塊鏈",
-      "collection_of_technical_guides_and": "Ergo 區塊鏈技術指南和教程集"
-    },
-    "learnErgoscript": {
-      "title": "學習 ErgoScript",
-      "subtitle": "掌握 Ergo 的智慧合約語言",
-      "description": "ErgoScript 的綜合指南，Ergo 的強大智慧合約程式語言。",
-      "lastUpdated": "最後更新",
-      "features": {
-        "title": "為什麼學習 ErgoScript？",
-        "subtitle": "區塊鏈開發的強大功能",
-        "secure": {
-          "title": "設計安全",
-          "description": "內建安全功能和形式驗證能力"
-        }
-      },
-      "buttons": {
-        "startTutorial": "開始教程",
-        "documentation": "文檔"
-      },
-      "cta": {
-        "title": "準備好開始編碼了嗎？",
-        "subtitle": "今天開始您的 ErgoScript 之旅",
-        "buttons": {
-          "startLearning": "開始學習",
-          "joinCommunity": "加入社群"
-        }
-      }
-    },
-    "browseFaq": "瀏覽常見問題",
-    "sections": {
-      "basics": "區塊鏈基礎",
-      "ergoScript": "ErgoScript",
-      "development": "開發",
-      "research": "研究"
-    },
-    "categories": {
-      "basics": {
-        "title": "基礎",
-        "description": "從區塊鏈基礎開始您的旅程"
-      },
-      "advanced": {
-        "title": "高級",
-        "description": "深入了解技術概念"
-      },
-      "development": {
-        "title": "開發",
-        "description": "學習在 Ergo 上構建"
-      },
-      "economics": {
-        "title": "經濟",
-        "description": "了解 Ergo 的經濟模型"
-      }
-    },
-    "paths": {
-      "beginner": {
-        "title": "初學者路徑",
-        "description": "區塊鏈新手？從這裡開始"
-      },
-      "developer": {
-        "title": "開發者路徑",
-        "description": "學習在 Ergo 上構建 dApp"
-      },
-      "trader": {
-        "title": "交易者路徑",
-        "description": "掌握 DeFi 和交易"
-      }
-    },
-    "learn_more": "了解更多",
-    "start_your_journey_with_our": "通過我們的初學者友好介紹開始您的旅程",
-    "new_to_ergo": "Ergo 新手？",
-    "get_started": "開始",
-    "join_the_community": "加入社群",
-    "connect_with_other_developers_and_get_help": "與其他開發者聯繫並獲得幫助",
-    "connect_with_other_developers_and": "與 Ergo 社群的其他開發者聯繫並獲得幫助",
-    "ergoscript": {
-      "your_path_to_ergoscript_mastery": "通往 ErgoScript 精通的道路",
-      "ergoscript_language_fundamentals": "ErgoScript 語言基礎",
-      "advanced_contract_logic_patterns": "高級合約邏輯模式",
-      "tokens_nfts_and_sigma_protocols": "代幣、NFT 和 Sigma 協議",
-      "multi_stage_dapps_and_defi": "多階段 dApp 和 DeFi",
-      "testing_and_security_best_practices": "測試和安全最佳實踐",
-      "blockchain_basics_smart_contract_fundamentals": "Blockchain 基礎\", \"智能合約基礎\", \"eUTXO 介紹",
-      "security_best_practices_advanced_cryptography": "安全最佳實踐\", \"進階密碼學",
-      "functional_paradigms_type_safety_immutable": "函數式範式\", \"型別安全\", \"不可變資料結構",
-      "dex_protocols_lending_platforms_algorithmic": "DEX 協議\", \"借貸平台\", \"演算法穩定幣",
-      "foundations_of_ergo_and_ergoscript": "Ergo 和 ErgoScript 的基礎",
-      "introduction_to_ergo_the_eutxo_model_duration": "Ergo 與 eUTXO 模型介紹\", duration:",
-      "what_is_ergoscript_philosophy_and": "什麼是 ErgoScript？哲學與設計目標\", duration:",
-      "setting_up_your_ergoscript_development": "設置您的 ErgoScript 開發環境\", duration:",
-      "basic_syntax_data_types_operators_duration": "基本語法、資料型別、運算子\", duration:",
-      "boxes_registers_context_variables_duration": "盒子、暫存器、上下文變數\", duration:",
-      "anatomy_of_an_ergo_transaction_duration": "Ergo 交易的結構\", duration:",
-      "creating_basic_contracts": "Creating Basic Contracts",
-      "always_true_duration": "Always True\"', duration:",
-      "time_locked_contracts_duration": "時間鎖定合約\", duration:",
-      "ergotree_compilation_duration": "ErgoTree 與編譯\", duration:",
-      "fees_transaction_size_duration": "費用與交易大小\", duration:",
-      "working_with_data_and_tokens": "資料與代幣操作",
-      "reading_writing_registers_duration": "讀取/寫入暫存器\", duration:",
-      "handling_erg_native_tokens_duration": "處理 ERG 與原生代幣\", duration:",
-      "minting_burning_tokens_duration": "鑄造/銷毀代幣\", duration:",
-      "nfts_in_ergoscript_duration": "ErgoScript 中的 NFT\", duration:",
-      "intermediate_contract_logic": "Intermediate Contract Logic",
-      "multi_stage_contracts_state_transitions_duration": "多階段合約與狀態轉換\", duration:",
-      "using_oracles_duration": "使用預言機\", duration:",
-      "basic_escrow_duration": "基本託管\", duration:",
-      "sigma_protocols_proofs_of_knowledge_duration": "Sigma 協議與知識證明\", duration:",
-      "daos_voting_duration": "DAO 與投票\", duration:",
-      "advanced_ergoscript_cryptography": "Advanced ErgoScript & Cryptography",
-      "ring_signatures_mixing_duration": "環簽名與混幣\", duration:",
-      "threshold_signatures_duration": "門檻簽名\", duration:",
-      "designing_defi_primitives_duration": "設計 DeFi 原語\", duration:",
-      "gas_optimization_script_complexity_duration": "Gas 優化與腳本複雜度\", duration:",
-      "advanced_context_extensions_duration": "進階上下文擴展\", duration:",
-      "testing_debugging_best_practices": "Testing, Debugging & Best Practices",
-      "unit_integration_testing_duration": "單元與整合測試\", duration:",
-      "debugging_techniques_duration": "除錯技術\", duration:",
-      "pitfalls_vulnerabilities_duration": "陷阱與漏洞\", duration:",
-      "secure_development_best_practices_duration": "安全開發最佳實踐\", duration:",
-      "practical_projects_dapp_examples": "實踐專案與 dApp 範例",
-      "nft_marketplace_duration": "NFT 市集\", duration:",
-      "decentralized_lottery_duration": "去中心化彩票\", duration:",
-      "defi_lending_protocol_duration": "DeFi 借貸協議\", duration:",
-      "privacy_preserving_payment_channel_duration": "隱私保護支付通道\", duration:",
-      "custom_oracle_implementation_duration": "自定義預言機實現\", duration:",
-      "your_first_contract_always_true": "您的第一個合約：「始終為真」",
-      "secure_by_design": "設計安全",
-      "powerful_expressive": "強大且富有表現力",
-      "enables_complex_defi_multi_stage": "支援複雜的 DeFi、多階段協議和獨特的 dApp",
-      "only_ergoscript_unlocks_the_full": "只有 ErgoScript 才能充分發揮 eUTXO 的能力：可預測的成本、本地狀態、可組合性",
-      "built_in_cryptography": "內建密碼學",
-      "native_support_for_sigma_protocols": "原生支援 Sigma 協議、隱私和高級存取方案",
-      "new_to_smart_contracts": "智慧合約新手",
-      "step_by_step_explanations_of": "核心區塊鏈和智慧合約概念的逐步說明",
-      "experienced_blockchain_developers": "有經驗的區塊鏈開發者",
-      "discover_eutxo_new_safe_patterns": "探索 eUTXO、新的安全模式和高級合約設計",
-      "scala_functional_programmers": "Scala/函數式程式設計師",
-      "build_the_next_generation_of": "構建下一代去中心化金融應用",
-      "introduction_to_ergo_the_eutxo_model": "Ergo 和 eUTXO 模型簡介",
-      "what_is_ergoscript_philosophy_and_design_goals": "什麼是 ErgoScript？哲學和設計目標",
-      "setting_up_your_ergoscript_development_environment": "設置 ErgoScript 開發環境",
-      "basic_syntax_data_types_operators": "基本語法、數據類型、運算符",
-      "boxes_registers_context_variables": "盒子、暫存器、上下文變量",
-      "anatomy_of_an_ergo_transaction": "Ergo 交易的解析",
-      "your_first_contract": "您的第一個合約：",
-      "time_locked_contracts": "時間鎖定合約",
-      "ergotree_compilation": "ErgoTree 與編譯",
-      "fees_transaction_size": "費用與交易大小",
-      "reading_writing_registers": "讀取/寫入暫存器",
-      "handling_erg_native_tokens": "處理 ERG 和原生代幣",
-      "minting_burning_tokens": "鑄造/銷毀代幣",
-      "nfts_in_ergoscript": "ErgoScript 中的 NFT",
-      "token_standards_eip_004": "代幣標準（EIP-004）",
-      "multi_stage_contracts_state_transitions": "多階段合約與狀態轉換",
-      "sigma_protocols_proofs_of_knowledge": "Sigma 協議與知識證明",
-      "ring_signatures_mixing": "環形簽名、混合",
-      "designing_defi_primitives": "設計 DeFi 原語",
-      "gas_optimization_script_complexity": "Gas 優化與腳本複雜度",
-      "advanced_context_extensions": "高級上下文擴展",
-      "unit_integration_testing": "單元與整合測試",
-      "pitfalls_vulnerabilities": "陷阱與漏洞",
-      "secure_development_best_practices": "安全開發最佳實踐",
-      "decentralized_lottery": "去中心化彩票",
-      "defi_lending_protocol": "DeFi 借貸協議",
-      "privacy_preserving_payment_channel": "隱私保護支付通道",
-      "custom_oracle_implementation": "自定義預言機實現",
-      "your_first_contract_always_true_duration": "Your First Contract: \"Always True\"', duration:",
-      "ergoscript_tutorial_series": "ErgoScript 教程系列",
-      "master_ergoscript_your_path_to": "掌握 ErgoScript：在 Ergo 上構建安全強大智慧合約的道路",
-      "step_by_step_tutorials_covering": "循序漸進的教程，涵蓋從基礎到高級 DeFi 協議的所有內容，專為各級別開發者設計。",
-      "your_first_ergoscript_contract": "您的第一個 ErgoScript 合約",
-      "why_learn_ergoscript": "為什麼學習 ErgoScript？",
-      "who_is_this_tutorial_series_for": "本教程系列適合哪些人？",
-      "what_you_will_learn": "您將學到什麼",
-      "tutorial_series_structure": "教程系列結構",
-      "frequently_asked_questions": "常見問題",
-      "ready_to_master_ergoscript": "準備好掌握 ErgoScript 了嗎？",
-      "join_our_community_of_developers": "加入我們的開發者社群，在 Ergo 上構建去中心化應用的未來。通過我們的綜合教程系列，從初學者到專家開始您的旅程。",
-      "start_learning_now": "立即開始學習",
-      "master_ergoscript_programming_language_build": "掌握 ErgoScript 程式語言。在 Ergo 區塊鏈上使用零知識證明、多階段協議和高級密碼學構建安全的智慧合約。",
-      "build_powerful_defi_applications_with": "使用 ErgoScript 的高級功能構建強大的 DeFi 應用。",
-      "smart_contracts_blockchain_programming_ergoscript": "Smart Contracts\", \"Blockchain Programming\", \"ErgoScript\", \"DeFi Development",
-      "courseinstance_coursemode_online_courseworkload": "CourseInstance\",\n      courseMode: \"Online\",\n      courseWorkload:",
-      "learn_ergoscript_smart_contract_programming": "Learn ErgoScript | Smart Contract Programming Tutorial",
-      "ergoscript_programming_tutorial_build_on_ergo": "ErgoScript 程式設計教學 | 在 Ergo 上建構",
-      "learn_ergoscript_smart_contract_development": "Learn ErgoScript | Smart Contract Development",
-      "build_powerful_defi_applications_with_ergoscript": "使用 ErgoScript 建構強大的 DeFi 應用程式",
-      "learn_to_build_smart_contracts_with_ergoscript": "學習使用 ErgoScript 建構智能合約"
-    },
-    "learn_ergo_educational_resources": "學習 Ergo - 教育資源",
-    "learn_ergo_master_blockchain_development": "學習 Ergo - 掌握區塊鏈開發",
-    "audience_audiencetype_developers_crypto_enthusiasts": "Audience',\n      audienceType: 'Developers, Crypto Enthusiasts, Blockchain Students",
-    "beginner_to_expert": "初學者到專家",
-    "beginner_to_expert_teaches_ergoscript": "Beginner to Expert',\n          teaches: 'ErgoScript smart contract development",
-    "comprehensive_learning_resources_for_ergo": "Ergo 區塊鏈的全面學習資源。從初學者指南到高級 ErgoScript 開發。",
-    "ergoscript_tutorials_faq_research_papers": "ErgoScript 教程、常見問題、研究論文和適合所有級別的全面指南。",
-    "comprehensive_education_on_ergo_blockchain": "關於 Ergo 區塊鏈技術的全面教育，從基礎到高級開發",
-    "master_ergoscript_your_path_to": "掌握 ErgoScript：在 Ergo 上逐步構建安全強大智慧合約的道路",
-    "everything_you_need_to_know": "您需要了解的關於 Ergo 區塊鏈、技術和生態系統的一切，盡在一處",
-    "deep_dive_into_the_academic": "深入了解 Ergo 創新背後的學術研究和技術論文",
     "hub": {
       "badge": "Ergo 學習中心",
       "title": "掌握 Ergo 開發",
-      "subtitle": "通過實踐教程和專家指導學習 ErgoScript、eUTXO 智慧合約和 Sigma 協議。",
+      "subtitle": "透過實作教學和社群支援，學習 ErgoScript、eUTXO 智能合約和 Sigma 協議。",
       "description": "從初學者錢包設置到高級隱私 dApp——帶有真實專案和社群支持的結構化路徑。",
       "seo": {
         "title": "學習 Ergo 開發 — ErgoScript 教程與智慧合約",
         "description": "通過實踐教程、結構化學習路徑和社群指導掌握 ErgoScript、eUTXO 智慧合約和 Sigma 協議。",
-        "keywords": "ErgoScript 教程, Ergo 智慧合約, eUTXO 程式設計, Sigma 協議指南, 區塊鏈開發課程, Ergo 開發者教程, Ergo dApp 開發",
-        "ogImageAlt": "Ergo 學習 — 使用 Sigma 協議構建"
-      },
-      "schema": {
-        "course": {
-          "name": "Ergo 學習中心",
-          "description": "一套結構化的路徑，教授 Ergo 基礎知識、開發者工具、隱私設計和研究級別的經濟學。",
-          "audienceType": "開發者、創始人、研究人員、隱私構建者",
-          "educationalLevel": "初學者到高級",
-          "instances": [
-            {
-              "name": "ErgoScript 構建路徑",
-              "description": "ErgoScript 模式、確定性和部署的實踐課程。",
-              "duration": "PT20H"
-            },
-            {
-              "name": "隱私與 Sigma 協議",
-              "description": "Σ 協議、混合器和選擇性披露流程的互動解說。"
-            },
-            {
-              "name": "研究與代幣經濟學庫",
-              "description": "原始白皮書、儲存租金模型和 Autolykos 研究資料。"
-            }
-          ]
-        }
+        "keywords": "ErgoScript 教程, Ergo 智慧合約, eUTXO 程式設計, Sigma 協議指南, 區塊鏈開發課程, Ergo 開發者教程, Ergo dApp 開發"
       },
       "startButton": "開始",
       "quickReference": {
@@ -585,7 +170,7 @@
           },
           {
             "question": "我可以在哪裡實時提問？",
-            "answer": "加入 Discord 上的每週導師時間，或隨時進入 #dev 或 #academy 頻道。核心貢獻者在那裡出沒，並經常審查倉庫。"
+            "answer": "加入 Discord，到 #dev 或 #academy 頻道看看。社群貢獻者可以為你指引文件、範例和程式碼審查的管道。"
           }
         ]
       },
@@ -606,150 +191,60 @@
       "cta": {
         "title": "提升您的區塊鏈技能",
         "description": "獲取關於 Ergo 開發的新教程、研討會和學習資源的通知"
-      }
-    },
-    "glossaryHub": {
-      "title": "Ergo",
-      "titleHighlight": "詞彙表",
-      "termsCount": "+ 個術語",
-      "categoriesCount": "個分類",
-      "subtitle": "在一個可搜尋的參考資料中掌握 Ergo 術語。",
-      "searchPlaceholder": "搜尋術語...",
-      "allCategories": "所有分類",
-      "level": "級別：",
-      "allLevels": "所有級別",
-      "beginner": "初學者",
-      "intermediate": "中級",
-      "advanced": "高級",
-      "popular": "熱門：",
-      "noResults": {
-        "title": "未找到術語",
-        "description": "嘗試調整您的搜尋或篩選條件"
       },
-      "viewDetails": "查看詳情",
-      "cta": {
-        "title": "開始在 Ergo 上構建",
-        "description": "準備好將您的知識付諸實踐了嗎？探索我們的開發者文檔並開始構建。"
+      "agentBanner": {
+        "title": "準備好建立可驗證的代理人收據了嗎？",
+        "text": "學習 ErgoScript 驗收述詞、Note、儲備與收據流程：先在測試網上進行，並附可運作的示範。",
+        "cta": "收據技術堆疊"
       }
     },
     "glossaryPage": {
       "seo": {
-        "title": "Ergo 詞彙表 — 250+ 區塊鏈術語解釋 | Ergo",
-        "description": "250+ 個區塊鏈術語的簡單解釋。從 eUTXO 到 Sigma 協議——您完整的 Ergo 和加密貨幣詞彙表。搜尋、篩選、學習。",
-        "keywords": "Ergo 詞彙表, 區塊鏈術語, eUTXO 解釋, NiPoPoWs 含義, Sigma 協議定義, ErgoScript, 儲存租金解釋, 加密貨幣術語, 區塊鏈定義",
-        "imageAlt": "Ergo 區塊鏈詞彙表"
-      },
-      "schema": {
-        "definedTermSet": {
-          "name": "Ergo 區塊鏈詞彙表",
-          "description": "Ergo 區塊鏈術語和概念的綜合詞彙表。"
-        },
-        "itemList": {
-          "name": "Ergo 區塊鏈術語",
-          "description": "Ergo 區塊鏈生態系統中關鍵術語和概念的列表。"
-        }
+        "description": "250+ 個區塊鏈術語的簡單解釋。從 eUTXO 到 Sigma 協議——您完整的 Ergo 和加密貨幣詞彙表。搜尋、篩選、學習。"
       }
     },
     "researchPage": {
       "title": "研究論文",
-      "titleHighlight": "與文檔",
-      "subtitle": "探索 Ergo 創新區塊鏈技術的學術基礎",
-      "seo": {
-        "title": "Ergo 研究論文 | 區塊鏈學術出版物",
-        "description": "Ergo 區塊鏈的學術研究論文。關於共識算法、密碼學、智慧合約和分散式系統的同行評審出版物。",
-        "keywords": "區塊鏈研究, ergo 論文, 學術出版物, 密碼學研究, 共識算法, 分散式系統, 同行評審, 科學論文",
-        "openGraph": {
-          "title": "Ergo 研究 | 學術區塊鏈論文",
-          "description": "關於 Ergo 創新區塊鏈技術的同行評審研究出版物。",
-          "imageAlt": "Ergo 研究"
-        },
-        "twitter": {
-          "title": "Ergo 研究論文 | 學術出版物",
-          "description": "關於區塊鏈共識、密碼學和智慧合約的科學研究。"
-        }
-      },
       "schema": {
         "breadcrumbs": {
           "research": "研究"
-        },
-        "scholarlyArticle": {
-          "name": "Ergo 平台研究集",
-          "description": "Ergo 區塊鏈技術學術研究論文集",
-          "authorName": "Ergo 研究團隊",
-          "about": "區塊鏈、密碼學、共識算法、智慧合約"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo 涵蓋哪些研究主題？",
-              "answer": "Ergo 研究涵蓋共識算法（Autolykos）、密碼學（Sigma 協議）、智慧合約（ErgoScript）、儲存租金經濟學和 NiPoPoWs。"
-            },
-            {
-              "question": "Ergo 的論文是同行評審的嗎？",
-              "answer": "是的，Ergo 的核心研究論文經過同行評審，並在學術會議和期刊上發表。"
-            },
-            {
-              "question": "我可以為 Ergo 研究做貢獻嗎？",
-              "answer": "是的。Ergo 歡迎學術合作——如果您對區塊鏈研究感興趣，請聯繫我們。"
-            }
-          ]
         }
       },
-      "badges": {
-        "papers": "篇論文",
-        "resources": "個資源"
-      },
       "categories": {
-        "all": "全部",
         "coreProtocol": "核心協議與架構",
         "privacy": "隱私與零知識",
         "economics": "經濟模型與 DeFi",
         "consensus": "共識與挖礦",
         "advanced": "高級主題與理論"
       },
-      "featuredPapers": {
-        "title": "精選論文",
-        "downloadPdf": "下載 PDF"
-      },
       "keyPapers": [
         {
           "title": "Ergo：合約貨幣的彈性平台",
-          "description": "描述 Ergo 架構、eUTXO 模型和關鍵創新的基礎白皮書。",
-          "category": "核心協議"
+          "description": "描述 Ergo 架構、eUTXO 模型和關鍵創新的基礎白皮書。"
         },
         {
           "title": "ErgoScript 語言與 Sigma 協議",
-          "description": "關於 ErgoScript 語言設計和零知識證明整合的技術論文。",
-          "category": "密碼學"
+          "description": "關於 ErgoScript 語言設計和零知識證明整合的技術論文。"
         },
         {
           "title": "UTXO 模型中的多階段合約",
-          "description": "關於使用 UTXO 模型實現複雜多階段合約的研究。",
-          "category": "架構"
+          "description": "關於使用 UTXO 模型實現複雜多階段合約的研究。"
         },
         {
           "title": "高級 ErgoScript 教程",
-          "description": "高級 ErgoScript 程式設計模式和最佳實踐的綜合指南。",
-          "category": "開發"
+          "description": "高級 ErgoScript 程式設計模式和最佳實踐的綜合指南。"
         },
         {
           "title": "Zerojoin：隱私保護混合",
-          "description": "關於結合 Zerocoin 和 CoinJoin 以增強交易隱私的研究。",
-          "category": "隱私"
+          "description": "關於結合 Zerocoin 和 CoinJoin 以增強交易隱私的研究。"
         },
         {
           "title": "工作量證明的非互動式證明",
-          "description": "關於 NIPoPoWs 的基礎研究，使輕客戶端和跨鏈驗證成為可能。",
-          "category": "密碼學"
+          "description": "關於 NIPoPoWs 的基礎研究，使輕客戶端和跨鏈驗證成為可能。"
         }
       ],
-      "browseByCategory": {
-        "title": "按分類瀏覽",
-        "viewPaper": "查看論文"
-      },
       "developerResources": {
         "title": "開發者資源",
-        "subtitle": "技術文檔和實現參考",
         "items": [
           {
             "title": "ErgoScript 文檔"
@@ -768,31 +263,6 @@
           }
         ]
       },
-      "communityResearch": {
-        "title": "社群研究",
-        "subtitle": "為 Ergo 的研究生態系統做貢獻",
-        "items": [
-          {
-            "title": "研究賞金",
-            "description": "通過貢獻研究獲得獎勵"
-          },
-          {
-            "title": "EIP 流程",
-            "description": "參與 Ergo 改進提案"
-          },
-          {
-            "title": "學術合作",
-            "description": "與大學和研究機構合作"
-          }
-        ],
-        "joinResearch": "加入研究社群",
-        "viewEips": "查看 EIP"
-      },
-      "cta": {
-        "title": "深入了解 Ergo 研究",
-        "description": "獲取關於新研究論文、學術合作和區塊鏈技術突破性發現的更新。"
-      },
-      "curatedLinks": "精選白皮書、形式分析和開發者資源的連結。",
       "keyDocuments": "關鍵文檔",
       "readPaper": "閱讀論文",
       "quickStart": {
@@ -802,57 +272,46 @@
         "joinCommunity": "加入社群"
       },
       "buttons": {
-        "keyDocuments": "關鍵文檔",
         "community": "社群"
+      },
+      "next": {
+        "subtitle": "繼續閱讀或加入討論",
+        "community": {
+          "title": "加入社群",
+          "subtitle": "討論與合作",
+          "description": "與開發者、研究人員和愛好者討論 Ergo 的研究"
+        },
+        "github": {
+          "title": "GitHub 上的程式碼",
+          "subtitle": "參與貢獻",
+          "description": "閱讀開源實作，並協助改進"
+        }
+      },
+      "email": {
+        "title": "追蹤 Ergo 研究",
+        "description": "新論文與技術成果，寄到您的信箱。"
+      },
+      "faq": {
+        "items": [
+          {
+            "question": "Ergo 的研究涵蓋哪些主題？",
+            "answer": "共識演算法（Autolykos）、密碼學（Sigma 協議）、智能合約（ErgoScript）、儲存租金的經濟學，以及 NiPoPoW。"
+          },
+          {
+            "question": "Ergo 的論文經過同儕審查嗎？",
+            "answer": "許多核心論文經過審查，並在學術會議和研討會上發表。其他則是預印本或工作筆記，因此請查看每篇論文的來源。"
+          },
+          {
+            "question": "我可以為 Ergo 的研究貢獻嗎？",
+            "answer": "可以。請在 Ergo 論壇分享您的想法，或與團隊聯絡。"
+          }
+        ]
       }
     },
     "ergoscriptPage": {
       "title": "ErgoScript",
       "subtitle": "面向未來的智慧合約語言",
       "description": "ErgoScript 是一種強大、安全的智慧合約語言，建立在 Sigma 協議和擴展 UTXO 模型之上。使用內建隱私、可預測費用和數學保證創建複雜的金融合約。",
-      "seo": {
-        "title": "學習 ErgoScript | 智慧合約程式設計教程",
-        "description": "掌握 ErgoScript 程式語言。在 Ergo 上使用 Sigma 協議和擴展 UTXO 模型構建安全的智慧合約。",
-        "keywords": "ergoscript 教程, 智慧合約程式設計, 區塊鏈開發, ergo 編碼, defi 開發, sigma 協議, 零知識, 合約語言",
-        "openGraph": {
-          "title": "ErgoScript 程式設計教程 | 在 Ergo 上構建",
-          "description": "ErgoScript 智慧合約開發的完整指南。從基礎到高級 DeFi。",
-          "imageAlt": "ErgoScript 教程"
-        },
-        "twitter": {
-          "title": "學習 ErgoScript | 智慧合約開發",
-          "description": "使用 ErgoScript 的高級功能構建強大的 DeFi 應用。"
-        }
-      },
-      "schema": {
-        "breadcrumbs": {
-          "ergoscript": "ErgoScript"
-        },
-        "course": {
-          "name": "ErgoScript 程式設計課程",
-          "description": "學習使用 ErgoScript 構建智慧合約",
-          "educationalLevel": "中級",
-          "teaches": "智慧合約、區塊鏈程式設計、ErgoScript、DeFi 開發",
-          "timeRequired": "PT40H"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "什麼是 ErgoScript？",
-              "answer": "ErgoScript 是一種基於 Sigma 協議的協議友好型智慧合約語言，可實現帶有內建零知識證明的複雜 DeFi 應用。"
-            },
-            {
-              "question": "ErgoScript 難學嗎？",
-              "answer": "ErgoScript 有一定的學習曲線，但提供強大的安全屬性。熟悉函數式程式設計的開發者通常會感覺很直觀。"
-            },
-            {
-              "question": "我可以用 ErgoScript 構建什麼？",
-              "answer": "DEX、借貸協議、NFT 市場、DAO、預言機池、隱私工具和任何複雜的金融合約。"
-            }
-          ]
-        }
-      },
-      "heroDescription": "類型安全、Sigma 協議原生，專為金融合約而構建。",
       "buttons": {
         "startLearning": "開始學習",
         "viewOnGithub": "在 GitHub 上查看"
@@ -860,45 +319,36 @@
       "quickStart": {
         "title": "快速開始",
         "playgroundTitle": "嘗試操場",
-        "playgroundDescription": "互動式 ErgoScript 環境",
         "documentationTitle": "閱讀教程",
-        "documentationDescription": "逐步指南",
-        "examplesTitle": "查看示例",
-        "examplesDescription": "真實合約模式"
+        "examplesTitle": "查看示例"
       },
       "features": {
         "title": "為什麼選擇 ErgoScript？",
-        "subtitle": "專為安全智慧合約而構建",
+        "subtitle": "為安全、隱私與高效開發而設計",
         "items": [
           {
             "title": "Sigma 協議",
-            "description": "內建零知識證明，用於隱私和複雜的多方合約",
-            "icon": "Shield"
+            "description": "內建零知識證明，用於隱私和複雜的多方合約"
           },
           {
             "title": "UTXO 模型",
-            "description": "帶有附加數據和邏輯的擴展 UTXO 模型，增強安全性",
-            "icon": "Box"
+            "description": "帶有附加數據和邏輯的擴展 UTXO 模型，增強安全性"
           },
           {
             "title": "函數式程式設計",
-            "description": "不可變數據結構和函數式範式，使智慧合約更安全",
-            "icon": "Code"
+            "description": "不可變數據結構和函數式範式，使智慧合約更安全"
           },
           {
             "title": "預言機整合",
-            "description": "原生預言機支援，無需外部依賴即可整合現實世界數據",
-            "icon": "Database"
+            "description": "原生預言機支援，無需外部依賴即可整合現實世界數據"
           },
           {
             "title": "多階段合約",
-            "description": "在不同條件下通過多個階段演進的複雜合約",
-            "icon": "Layers"
+            "description": "在不同條件下通過多個階段演進的複雜合約"
           },
           {
             "title": "可預測費用",
-            "description": "通過確定性費用計算，在部署前了解確切的執行成本",
-            "icon": "Zap"
+            "description": "通過確定性費用計算，在部署前了解確切的執行成本"
           }
         ]
       },
@@ -908,25 +358,19 @@
           "basics": "基礎",
           "advanced": "高級",
           "defi": "DeFi"
-        }
-      },
-      "learningPath": {
-        "title": "學習路徑",
-        "subtitle": "從初學者到高級 ErgoScript 開發者",
-        "beginner": {
-          "badge": "初學者",
-          "title": "基礎",
-          "description": "從 ErgoScript 和 UTXO 模型的基礎開始"
         },
-        "intermediate": {
-          "badge": "中級",
-          "title": "模式與協議",
-          "description": "學習常見模式並構建真實應用"
+        "subtitle": "看看合約在實務中的樣子",
+        "basic": {
+          "title": "簡單的付款合約",
+          "text": "資金只能轉給指定的收款人，而且金額不得低於下限。"
         },
-        "advanced": {
-          "badge": "高級",
-          "title": "複雜系統",
-          "description": "掌握高級技術和協議設計"
+        "multisig": {
+          "title": "帶時間鎖的多重簽名",
+          "text": "需要三個簽名中的兩個，或在時間鎖結束後只需一個簽名。"
+        },
+        "dex": {
+          "title": "DEX 訂單合約",
+          "text": "代幣只能以賣方設定的價格，在單一交易中購買。"
         }
       },
       "resources": {
@@ -938,42 +382,35 @@
       "faq": {
         "title": "常見問題"
       },
-      "cta": {
-        "title": "準備好構建了嗎？",
-        "description": "獲取 ErgoScript 更新、教程和開發技巧，直接發送到您的收件箱。"
-      },
       "tutorials": {
-        "title": "教程",
+        "title": "教學",
         "items": [
           {
             "title": "Hello World 合約",
             "description": "您的第一個 ErgoScript 合約——基本語法和結構",
             "difficulty": "初學者",
-            "time": "15 分鐘",
-            "link": "/docs/developers/ergoscript-languages/examples/simple-p2s-app"
+            "time": "15 分鐘"
           },
           {
             "title": "代幣鑄造",
             "description": "在 Ergo 區塊鏈上創建和管理自定義代幣",
             "difficulty": "中級",
-            "time": "30 分鐘",
-            "link": "/patterns/ergo-fungible-token-minting-eip4"
+            "time": "30 分鐘"
           },
           {
             "title": "多重簽名錢包",
             "description": "使用 ErgoScript 構建安全的多重簽名錢包",
             "difficulty": "高級",
-            "time": "45 分鐘",
-            "link": "/docs/developers/infrastructure/wallets/multisig"
+            "time": "45 分鐘"
           },
           {
             "title": "預言機數據使用",
             "description": "將外部數據源整合到您的合約中",
             "difficulty": "中級",
-            "time": "25 分鐘",
-            "link": "/technology/oracle-pools"
+            "time": "25 分鐘"
           }
-        ]
+        ],
+        "subtitle": "ErgoScript 逐步指南"
       },
       "faqs": [
         {
@@ -994,143 +431,40 @@
         },
         {
           "question": "我可以用 ErgoScript 構建 DeFi 協議嗎？",
-          "answer": "Yes. ErgoScript is well-suited to DeFi because it supports deterministic, predicate-based contracts on eUTXO. Examples include SigmaUSD, historical DEX designs like ErgoDEX/Spectrum, and current or future DeFi primitives. Treat each deployed protocol separately and verify its live status before using funds."
+          "answer": "適合。eUTXO 模型的合約是確定性的，因此可以在送出交易前檢查結果。例子包括穩定幣 SigmaUSD，以及早期的交易所 ErgoDEX 和 Spectrum。使用真實資金前，請先確認專案的目前狀態。"
         }
       ],
-      "viewExamples": "查看示例",
-      "faqTitle": "常見問題"
+      "intro": "ErgoScript 是以 Sigma 協議和擴展 UTXO 模型為基礎的智能合約語言。您可以用它撰寫規則清楚、手續費可預測，並以證明保護隱私的金融合約。",
+      "next": {
+        "subtitle": "今天就開始用 ErgoScript 開發",
+        "playground": {
+          "subtitle": "邊做邊學",
+          "description": "在線上環境試用 ErgoScript"
+        },
+        "docs": {
+          "title": "完整文件",
+          "subtitle": "完整指南",
+          "description": "參考資料、API 與進階主題（英文）"
+        }
+      },
+      "email": {
+        "title": "更多 ErgoScript 教學",
+        "description": "新指南與開發者資源，寄到您的信箱。"
+      }
     }
   },
   "learnErgoscript": {
     "title": "學習 ErgoScript",
     "description": "Ergo 智慧合約語言的綜合指南",
-    "subtitle": "使用 ErgoScript 掌握區塊鏈程式設計",
-    "whyLearnFeatures": {
-      "secureByDesign": {
-        "title": "設計安全",
-        "description": "內建安全性和形式可驗證性，最大限度地降低智慧合約風險"
-      },
-      "powerfulExpressive": {
-        "title": "強大且富有表現力",
-        "description": "支援複雜的 DeFi、多階段協議和獨特的 dApp"
-      },
-      "leverageEutxo": {
-        "title": "利用 eUTXO",
-        "description": "只有 ErgoScript 才能充分發揮 eUTXO 的能力：可預測的成本、本地狀態、可組合性"
-      },
-      "builtInCryptography": {
-        "title": "內建密碼學",
-        "description": "原生支援 Sigma 協議、隱私和高級存取方案"
-      }
-    },
-    "faqs": {
-      "needPriorExperience": {
-        "question": "我需要事先有區塊鏈經驗才能開始嗎？",
-        "answer": "不需要！我們的教程系列從基礎開始，逐漸提升複雜度。我們在進行過程中解釋區塊鏈和智慧合約概念，使完全初學者也能輕鬆上手。"
-      },
-      "ergoScriptDifferentFromSolidity": {
-        "question": "ErgoScript 與 Solidity 有何不同？",
-        "answer": "ErgoScript 基於 Scala，為 eUTXO 模型而設計，提供更好的安全保證、可預測的成本，以及對 Sigma 協議等高級密碼學的原生支援。它比 Solidity 更具函數式特性和數學嚴謹性。"
-      },
-      "developmentTools": {
-        "question": "我需要什麼開發工具？",
-        "answer": "您需要一個文本編輯器、Ergo 節點軟件，以及可選的 ErgoScript 編譯器。我們在模塊 1.3 中提供詳細的設置說明，幫助您搭建完整的開發環境。"
-      },
-      "completeSeriesDuration": {
-        "question": "完成整個系列需要多長時間？",
-        "answer": "完整系列包含大約 32 小時的內容。根據您的進度和先前經驗，您可以預計在持續學習的情況下在 4-8 週內完成。"
-      }
-    },
-    "targetAudience": {
-      "newToSmartContracts": {
-        "title": "智慧合約新手",
-        "description": "核心區塊鏈和智慧合約概念的逐步說明",
-        "examples": "區塊鏈基礎、智慧合約基礎、eUTXO 介紹"
-      },
-      "experiencedDevelopers": {
-        "title": "有經驗的區塊鏈開發者",
-        "description": "探索 eUTXO、新的安全模式和高級合約設計",
-        "examples": "eUTXO 模式、安全最佳實踐、高級密碼學"
-      },
-      "scalaFunctionalProgrammers": {
-        "title": "Scala/函數式程式設計師",
-        "description": "ErgoScript 的語法和哲學會讓您感到熟悉——輕鬆應用您的技能",
-        "examples": "函數式範式、類型安全、不可變數據結構"
-      },
-      "defiEnthusiasts": {
-        "title": "DeFi 愛好者",
-        "description": "構建下一代去中心化金融應用",
-        "examples": "DEX 協議、借貸平台、算法穩定幣"
-      }
-    },
-    "modules": {
-      "foundations": {
-        "title": "Ergo 和 ErgoScript 的基礎",
-        "number": 1,
-        "totalDuration": "185 分鐘",
-        "lessons": {
-          "0": {
-            "title": "Ergo 和 eUTXO 模型介紹",
-            "duration": "20 分鐘",
-            "level": "初學者"
-          },
-          "1": {
-            "title": "什麼是 ErgoScript？哲學和設計目標",
-            "duration": "15 分鐘",
-            "level": "初學者"
-          },
-          "2": {
-            "title": "設置您的 ErgoScript 開發環境",
-            "duration": "30 分鐘",
-            "level": "初學者"
-          },
-          "3": {
-            "title": "基本語法、數據類型、運算符",
-            "duration": "40 分鐘",
-            "level": "初學者"
-          },
-          "4": {
-            "title": "盒子、暫存器、上下文變量",
-            "duration": "45 分鐘",
-            "level": "初學者"
-          }
-        }
-      }
-    }
-  },
-  "learnGuides": {
-    "title": "學習指南",
-    "description": "逐步教程和教育內容",
-    "subtitle": "全面的學習資源"
-  },
-  "learnGuidesConsensus": {
-    "title": "共識指南",
-    "description": "了解 Ergo 的共識機制和 Autolykos",
-    "subtitle": "深入了解工作量證明共識"
-  },
-  "learnGuidesOraclePool": {
-    "title": "預言機池指南",
-    "description": "如何在 Ergo 上使用和創建預言機池",
-    "subtitle": "去中心化數據饋送教程"
-  },
-  "learnGuidesPrivacyFeatures": {
-    "title": "隱私功能指南",
-    "description": "在 Ergo 上使用 Sigma 協議和隱私工具",
-    "subtitle": "保護您的金融隱私"
-  },
-  "learnGuidesStorageRent": {
-    "title": "儲存租金指南",
-    "description": "了解 Ergo 的儲存租金機制",
-    "subtitle": "可持續的區塊鏈儲存經濟學"
+    "subtitle": "使用 ErgoScript 掌握區塊鏈程式設計"
   },
   "learnResearch": {
     "title": "研究論文",
-    "description": "關於 Ergo 的學術研究和白皮書",
-    "subtitle": "Ergo 技術的科學基礎"
+    "description": "關於 Ergo 的學術研究和白皮書"
   },
   "glossary": {
     "seo": {
-      "title": "Ergo 詞彙表 - 250+ 區塊鏈術語解釋 | Ergo",
+      "title": "Ergo 詞彙表 - 250+ 區塊鏈術語解釋",
       "description": "250+ 個區塊鏈術語的簡單解釋。從 eUTXO 到 Sigma 協議——您完整的 Ergo 和加密貨幣詞彙表。搜尋、篩選、學習。",
       "keywords": "Ergo 詞彙表, 區塊鏈術語, eUTXO 解釋, NiPoPoWs 含義, Sigma 協議定義, ErgoScript 教程, 儲存租金解釋, 加密貨幣術語, 區塊鏈定義"
     },
@@ -1175,10 +509,6 @@
   },
   "glossaryTermPage": {
     "whatIs": "什麼是",
-    "share": {
-      "titleTemplate": "{term} 是什麼？",
-      "tweetTextTemplate": "{term} 是什麼？"
-    },
     "buttons": {
       "share": "分享",
       "copy": "複製連結",
@@ -1194,7 +524,6 @@
       "relatedArticlesHighlight": "文章",
       "faq": "常見",
       "faqHighlight": "問題",
-      "questionsAbout": "關於以下的問題",
       "relatedTopics": "相關",
       "relatedTopicsHighlight": "主題",
       "exploreTopic": "探索主題",

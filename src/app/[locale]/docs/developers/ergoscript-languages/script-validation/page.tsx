@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+ 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Shield, Clock, Zap, CheckCircle, ListOrdered } from "lucide-react";
+import { ArrowLeft, Shield, Clock, ListOrdered } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/script-validation")
 
 export default function ErgoTreeScriptValidationPage() {
   return (

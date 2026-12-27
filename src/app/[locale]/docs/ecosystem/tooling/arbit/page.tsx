@@ -1,4 +1,4 @@
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   TrendingUp,
   ExternalLink,
@@ -12,9 +12,11 @@ import {
   Wallet,
   Clock,
   ArrowLeftRight,
-  DollarSign
+  DollarSign,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/arbit")
 
 export default function ArbitPage() {
   return (
@@ -46,7 +48,7 @@ export default function ArbitPage() {
             href="https://github.com/ConnecMent"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-purple-500 rounded-xl font-semibold text-white hover:bg-purple-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-purple-600 rounded-xl font-semibold text-white hover:bg-purple-700 transition-transform hover:scale-105"
           >
             <GitBranch className="w-5 h-5 mr-2" /> ConnecMent Organization
           </a>
@@ -73,7 +75,7 @@ export default function ArbitPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-indigo-400 mb-2">Supported Tokens</h4>
+            <h3 className="font-bold text-indigo-400 mb-2">Supported Tokens</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>ERG (Ergo)</li>
               <li>ADA (Cardano)</li>
@@ -81,7 +83,7 @@ export default function ArbitPage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-indigo-400 mb-2">Supported Exchanges</h4>
+            <h3 className="font-bold text-indigo-400 mb-2">Supported Exchanges</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>Ergo Dex</li>
               <li>Splash</li>
@@ -162,7 +164,7 @@ export default function ArbitPage() {
         </h2>
         <div className="grid md:grid-cols-2 gap-4 mt-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-indigo-400 mb-2">Arbitrage Strategy Execution</h4>
+            <h3 className="font-bold text-indigo-400 mb-2">Arbitrage Strategy Execution</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>Predefined paths calculate profitability based on current market conditions</li>
               <li>Fixed token values ($50 and $100) are used for calculations</li>
@@ -170,7 +172,7 @@ export default function ArbitPage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-indigo-400 mb-2">Supported Providers</h4>
+            <h3 className="font-bold text-indigo-400 mb-2">Supported Providers</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>Ergo Dex: Facilitates ERG and ADA swaps</li>
               <li>Splash: Enables swapping of RSN and ADA tokens</li>
@@ -187,13 +189,13 @@ export default function ArbitPage() {
         </h2>
         <div className="space-y-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">ERG ↔ ADA Arbitrage</h4>
+            <h3 className="font-bold text-purple-400 mb-2">ERG ↔ ADA Arbitrage</h3>
             <p className="text-gray-300 text-sm">
               Leverages Ergo Dex and Splash to identify profitable swaps between ERG and ADA. Calculations consider both direct and reverse swap paths for maximum opportunities.
             </p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">RSN ↔ ADA Arbitrage</h4>
+            <h3 className="font-bold text-purple-400 mb-2">RSN ↔ ADA Arbitrage</h3>
             <p className="text-gray-300 text-sm">
               Utilizes Ergo Dex and Splash for swaps between RSN and ADA tokens. Similar profit calculation methods as the ERG ↔ ADA strategy.
             </p>
@@ -208,13 +210,13 @@ export default function ArbitPage() {
         </h2>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-indigo-400 mb-2">Core Arbitrage Logic</h4>
+            <h3 className="font-bold text-indigo-400 mb-2">Core Arbitrage Logic</h3>
             <p className="text-gray-300 text-sm">
               The core logic for arbitrage is implemented in src/arbitrategy.ts. It defines a set of predefined strategies for swapping between supported tokens and providers.
             </p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-indigo-400 mb-2">Provider Integrations</h4>
+            <h3 className="font-bold text-indigo-400 mb-2">Provider Integrations</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>Ergo Dex (src/providers/ergodex.ts): Interacts with Ergo Dex SDK</li>
               <li>Splash (src/providers/splash.ts): Uses Splash API for order book data</li>
@@ -230,7 +232,7 @@ export default function ArbitPage() {
         </h2>
         <div className="space-y-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Local Setup</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Local Setup</h3>
             <ol className="list-decimal pl-6 text-gray-300 space-y-2 text-sm">
               <li>Clone the Repository: <code className="bg-neutral-700 px-2 py-1 rounded">git clone https://github.com/ConnecMent/arbit.git</code></li>
               <li>Set Up Environment Variables: Create a .env file with SPLASH_API_URL and ERGO_EXPLORER_API_URL</li>
@@ -264,14 +266,14 @@ export default function ArbitPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Mentors</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Mentors</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>@mkermani144</li>
               <li>@fatemeh-ra</li>
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-purple-400 mb-2">Mentee</h4>
+            <h3 className="font-bold text-purple-400 mb-2">Mentee</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-1 text-sm">
               <li>@SeyedMojtaba1</li>
             </ul>

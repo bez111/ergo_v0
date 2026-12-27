@@ -1,46 +1,15 @@
 {
-  "infographicDetail": {
-    "seo": {
-      "titleSuffix": "Ergo 信息图",
-      "notFound": {
-        "title": "未找到信息图",
-        "description": "请求的信息图不存在。"
-      }
-    },
-    "backToInfographics": "返回信息图列表",
-    "published": "发布时间",
-    "minRead": "分钟阅读",
-    "tags": "标签",
-    "exploreMore": {
-      "title": "探索更多 Ergo 信息图",
-      "description": "发现 Ergo PoW、eUTXO 智能合约、存储租金、隐私等主题的视觉指南。",
-      "button": "浏览全部信息图"
-    }
-  },
   "infographicsPage": {
     "seo": {
       "title": "Ergo 信息图 — PoW、DeFi、Storage Rent 与隐私的视觉指南",
       "description": "通过信息图了解 Ergo：PoW 共识、eUTXO 智能合约、Storage Rent、Sigma 隐私、NiPoPoWs 等。可保存、分享并在注明来源后复用。",
       "keywords": "Ergo 信息图, 区块链视觉指南, Ergo PoW, eUTXO 图解, Storage Rent 可视化, Sigma 协议 信息图, NiPoPoWs, Ergo vs VC 链, Autolykos 挖矿, ErgoScript 教程, Oracle Pools, 区块链教育, 视觉学习, Ergo 生态"
     },
-    "schema": {
-      "collection": {
-        "name": "Ergo 区块链信息图",
-        "description": "关于 Ergo 的 PoW、eUTXO、Storage Rent、隐私与跨链结算的视觉指南。可保存、分享并在注明 ergoblockchain.org 后复用。"
-      },
-      "breadcrumbs": {
-        "infographics": "信息图"
-      },
-      "itemList": {
-        "name": "Ergo 信息图合集",
-        "description": "汇总 Ergo 的 PoW、eUTXO、Storage Rent、隐私与轻客户端等核心主题的视觉指南。"
-      }
-    },
     "breadcrumbs": {
       "infographics": "信息图"
     },
     "hero": {
-      "title": "Ergo Blockchain",
+      "title": "Ergo 区块链",
       "titleHighlight": "信息图",
       "subtitle": "Ergo PoW、eUTXO 智能合约、存储租金、隐私与全球结算的视觉指南。",
       "subtitleSecondLine": "保存、分享并在注明 ergoblockchain.org 后免费复用。",
@@ -49,7 +18,6 @@
     },
     "filters": {
       "searchPlaceholder": "搜索信息图（如：'存储租金'、'NiPoPoWs'、'VC 链'）",
-      "filters": "筛选",
       "sortNewest": "最新",
       "sortPopular": "最受欢迎",
       "sortAZ": "A-Z"
@@ -65,7 +33,6 @@
       "next": "下一页"
     },
     "card": {
-      "new": "新",
       "visualGuide": "视觉指南"
     },
     "shareMenu": {
@@ -76,15 +43,13 @@
       "shareOn": "分享至",
       "copyLink": "复制链接",
       "linkCopied": "链接已复制",
-      "linkCopiedToast": "感谢传播 Ergo。",
       "downloadTitle": "下载",
       "downloadDescription": "选择最适合在社交媒体、博客和演示文稿中复用的格式。",
       "pngStandard": "PNG - 标准（1920x1080）",
       "pngStandardDesc": "适用于桌面和社交媒体的横向 PNG",
       "embedCode": "嵌入代码（HTML）",
       "embedCodeDesc": "复制 HTML 代码片段以嵌入此信息图",
-      "embedCopied": "嵌入代码已复制到剪贴板。",
-      "close": "关闭"
+      "embedCopied": "嵌入代码已复制到剪贴板。"
     },
     "howToUse": {
       "title": "如何使用这些信息图",
@@ -109,20 +74,20 @@
         "title": "常见问题",
         "items": [
           {
-            "href": "/questions/what-is-ergo",
-            "text": "What is Ergo blockchain?"
+            "href": "/questions/what-is-ergo-blockchain",
+            "text": "什么是 Ergo 区块链？"
           },
           {
             "href": "/questions/what-is-eutxo",
-            "text": "What is the eUTXO model?"
+            "text": "什么是 eUTXO 模型？"
           },
           {
             "href": "/questions/what-is-mev-resistance",
-            "text": "How does MEV resistance work?"
+            "text": "抗 MEV 是如何运作的？"
           },
           {
             "href": "/questions/what-is-storage-rent",
-            "text": "What is storage rent?"
+            "text": "什么是存储租金？"
           }
         ],
         "viewAll": "查看全部问题"
@@ -132,19 +97,19 @@
         "items": [
           {
             "href": "/playbooks/first-transaction-10-minutes",
-            "text": "First Ergo transaction (10-minute start)"
+            "text": "第一笔 Ergo 交易（10 分钟入门）"
           },
           {
             "href": "/playbooks/start-mining-ergo",
-            "text": "Start mining Ergo"
+            "text": "开始挖掘 Ergo"
           },
           {
             "href": "/playbooks/build-defi-on-ergo",
-            "text": "Build DeFi on Ergo"
+            "text": "在 Ergo 上构建 DeFi"
           },
           {
             "href": "/playbooks/private-transaction-ergomixer",
-            "text": "Private transactions with ErgoMixer"
+            "text": "使用 ErgoMixer 进行私密交易"
           }
         ],
         "viewAll": "查看全部操作手册"

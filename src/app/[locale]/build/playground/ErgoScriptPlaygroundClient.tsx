@@ -41,7 +41,7 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react").then((mod) => 
 // The AMD entrypoint has a stable filename but imports build-specific assets.
 const monacoLoaderConfig = {
   paths: { vs: "/monaco/vs" },
-  urlArgs: "build=" + encodeURIComponent(version.generatedAt),
+  urlArgs: "build=" + encodeURIComponent(version.monaco),
 }
 loader.config(monacoLoaderConfig)
 
@@ -494,13 +494,13 @@ export function ErgoScriptPlaygroundClient() {
 
   return (
     <BackgroundWrapper>
-      <main className="container mx-auto max-w-7xl px-4 pb-16 pt-8">
+      <div className="container mx-auto max-w-7xl px-4 pb-16 pt-8">
         <Breadcrumbs
           items={[
             { name: tr("build"), href: "/build/agent-payments" },
             { name: tr("ergoScriptPlayground"), href: "/build/playground" },
           ]}
-          className="mb-6 opacity-70"
+          className="mb-6"
         />
 
         <section className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -631,7 +631,7 @@ export function ErgoScriptPlaygroundClient() {
               </div>
 
               {error ? (
-                <pre className="max-h-56 overflow-auto whitespace-pre-wrap rounded-md border border-red-400/20 bg-red-950/20 p-3 font-mono text-xs leading-relaxed text-red-100">
+                <pre tabIndex={0} className="max-h-56 overflow-auto whitespace-pre-wrap rounded-md border border-red-400/20 bg-red-950/20 p-3 font-mono text-xs leading-relaxed text-red-100">
                   {error}
                 </pre>
               ) : (
@@ -674,7 +674,7 @@ export function ErgoScriptPlaygroundClient() {
                 {outputValue ? <CopyButton value={outputValue} label={tr("copyOutput")} /> : null}
               </div>
 
-              <pre className="max-h-[330px] min-h-[210px] overflow-auto whitespace-pre-wrap break-all p-4 font-mono text-xs leading-relaxed text-neutral-200">
+              <pre tabIndex={0} className="max-h-[330px] min-h-[210px] overflow-auto whitespace-pre-wrap break-all p-4 font-mono text-xs leading-relaxed text-neutral-200">
                 {outputValue || tr("noOutput")}
               </pre>
             </div>
@@ -718,13 +718,13 @@ export function ErgoScriptPlaygroundClient() {
                 onChange={(event) => edit({ constantsJson: event.target.value })}
                 spellCheck={false}
                 suppressHydrationWarning
-                className="h-32 w-full resize-none bg-transparent p-4 font-mono text-xs leading-relaxed text-neutral-200 outline-none placeholder:text-neutral-700"
+                className="h-32 w-full resize-none bg-transparent p-4 font-mono text-xs leading-relaxed text-neutral-200 outline-none placeholder:text-neutral-400"
                 placeholder={`{\n  "deadline": "04d00f"\n}`}
               />
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }

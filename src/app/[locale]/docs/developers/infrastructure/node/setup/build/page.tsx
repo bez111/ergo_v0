@@ -1,11 +1,9 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import { 
-  ArrowLeft, 
+import {
   ChevronRight,
   ExternalLink,
   GitBranch,
@@ -16,28 +14,15 @@ import {
   Terminal,
   Settings,
   Cpu,
-  Database,
-  Zap,
   Shield,
   Brain,
-  Copy,
-  Check,
   Package,
-  Code
+  Code,
 } from "lucide-react";
 
-export default function BuildFromSourcePage() {
-  const [copied, setCopied] = useState<string | null>(null);
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/build")
 
-  const copyToClipboard = async (text: string, id: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(id);
-      setTimeout(() => setCopied(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
+export default function BuildFromSourcePage() {
 
   return (
     <>
@@ -153,7 +138,7 @@ export default function BuildFromSourcePage() {
             className="inline-flex items-center text-cyan-400 hover:text-cyan-300 transition-colors"
           >
             <ExternalLink className="w-4 h-4 mr-1" />
-            Learn More
+            Learn More<span className="sr-only">: Handling SNAPSHOT Dependencies</span>
           </Link>
         </div>
       </div>
@@ -176,24 +161,9 @@ export default function BuildFromSourcePage() {
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Clone Command</span>
-                <button
-                  onClick={() => copyToClipboard('git clone https://github.com/ergoplatform/ergo.git', 'clone-cmd')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'clone-cmd' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text="git clone https://github.com/ergoplatform/ergo.git" variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`git clone https://github.com/ergoplatform/ergo.git`}
               </pre>
             </div>
@@ -206,24 +176,9 @@ export default function BuildFromSourcePage() {
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Navigation Command</span>
-                <button
-                  onClick={() => copyToClipboard('cd ergo', 'cd-cmd')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'cd-cmd' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text="cd ergo" variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`cd ergo`}
               </pre>
             </div>
@@ -236,28 +191,13 @@ export default function BuildFromSourcePage() {
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Checkout Commands</span>
-                <button
-                  onClick={() => copyToClipboard(`# Example for a specific release
+                <CopyButton text={`# Example for a specific release
 git checkout v5.0.10 
 
 # Example for a Release Candidate
-git checkout v6.0.0-RC2`, 'checkout-cmd')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'checkout-cmd' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+git checkout v6.0.0-RC2`} variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`# Example for a specific release
 git checkout v5.0.10 
 
@@ -302,24 +242,9 @@ git checkout v6.0.0-RC2`}
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">Build Command</span>
-                <button
-                  onClick={() => copyToClipboard('sbt assembly', 'build-cmd')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'build-cmd' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text="sbt assembly" variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`sbt assembly`}
               </pre>
             </div>
@@ -335,24 +260,9 @@ git checkout v6.0.0-RC2`}
             <div className="bg-neutral-800 rounded-lg p-4 mb-3">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-400">JAR Location</span>
-                <button
-                  onClick={() => copyToClipboard('target/scala-2.13/ergo-*.jar', 'jar-location')}
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors"
-                >
-                  {copied === 'jar-location' ? (
-                    <>
-                      <Check className="w-3 h-3" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                <CopyButton text="target/scala-2.13/ergo-*.jar" variant="inline" />
               </div>
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
 {`target/scala-2.13/ergo-*.jar`}
               </pre>
             </div>

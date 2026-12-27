@@ -66,7 +66,7 @@ function readWalletConfig(): SageWalletConfig {
         "Sage wallet not configured.",
         "",
         "Required env vars:",
-        "  SAGE_WALLET_ADDRESS  — Sage's testnet receiver address (9f… for testnet)",
+        "  SAGE_WALLET_ADDRESS  — Sage's testnet receiver address (starts with 3 on testnet)",
         "  SAGE_RESERVE_BOX_ID  — Reserve box id Sage redeems Notes against",
         "  SAGE_PAYMENT_HMAC_KEY — HMAC key for short-lived premium payment tokens",
         "Optional env vars:",

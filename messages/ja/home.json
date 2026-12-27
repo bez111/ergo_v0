@@ -1,717 +1,246 @@
 {
-  "hero": {
-    "network": {
-      "live": "ライブ",
-      "height": "ブロック高",
-      "txIndex": "最新の取引インデックス",
-      "hash": "ハッシュレート",
-      "supply": "流通量",
-      "max": "上限 {supply}",
-      "age": "ネットワークの経過日数",
-      "days": "{days}日",
-      "since": "稼働開始から"
-    },
-    "portal": {
-      "headline": "自律的な仕事の対価を支払い、成果を証明し、決済する場所。",
-      "intro": "Ergo はプルーフ・オブ・ワークを採用するブロックチェーンです。ウォレットを選ぶ、ErgoScript で開発する、テストネットの支払い領収書を検証する、という方法で始められます。",
-      "start": "はじめる",
-      "develop": "開発者ガイド",
-      "receipt": "テストネットの領収書を検証",
-      "status": "稼働状況",
-      "full": "領収書アーカイブ",
-      "settled": "決済済み",
-      "audit": "監査待ち",
-      "summary": "検証状況"
-    },
-    "gates": {
-      "label": "通過したチェック",
-      "unavailable": "状態を取得できません"
-    },
-    "title": "Ergo",
-    "subtitle": "自律エージェントとマシン間商取引のために構築された、プログラマブルで検閲耐性のあるブロックチェーン。",
-    "description": "プログラマブルマネーのためのグローバル中立な決済レイヤー。",
-    "message1": "Peer-to-Peerエージェントエコノミー",
-    "message2": "エージェントが自由に取引する場所",
-    "message3": "エージェントネイティブ決済レイヤー",
-    "message4": "自律エージェントのためのインフラストラクチャ",
-    "exploreErgo": "Ergoを探索する",
-    "chooseYourPath": "あなたのパスを選ぶ",
-    "startHere": "ここから始める",
-    "aria": {
-      "keyFeatures": "Ergoブロックチェーンの主な特徴"
-    },
-    "features": {
-      "securePow": "安全なPoW",
-      "smartContracts": "スマートコントラクト",
-      "privacy": "プライバシー",
-      "eutxoModel": "eUTXOモデル"
-    }
-  },
-  "buildForScale": {
-    "titlePrefix": "グローバルな",
-    "titleHighlight": "スケール",
-    "titleSuffix": "検閲耐性のある決済のために設計",
-    "subtitle": "健全なマネーの原則、オープンなマネーへのアクセス。",
-    "bullets": {
-      "0": "eUTXO = 並列・競合なしのフロー",
-      "1": "予測可能な手数料と明確な支出条件",
-      "2": "MEV耐性設計（ローカル順序付け）"
-    },
-    "resultLabel": "結果として：",
-    "resultText": "実際に機能する金融インフラ。",
-    "stats": {
-      "blockTime": {
-        "value": "約2分",
-        "label": "ブロック時間",
-        "hint": "高速で予測可能なファイナリティ"
-      },
-      "mev": {
-        "value": "MEV耐性",
-        "label": "フロントランニング",
-        "hint": "ローカル順序付け、グローバル優先オークションなし"
-      },
-      "fee": {
-        "value": "≈ $0.01",
-        "label": "典型的な手数料",
-        "hint": "数ドルではなく数セント"
-      },
-      "ergoscript": {
-        "value": "ErgoScript",
-        "label": "スマートコントラクト",
-        "hint": "短く監査可能なロジック"
-      }
-    }
-  },
-  "madeForMassAdoption": {
-    "titlePrefix": "あなたの",
-    "titleMiddle": "パスを選ぶ。あなたの",
-    "titleSuffix": "未来を築く",
-    "subtitle": "分散型経済における自分の役割を見つけよう",
-    "startHereCta": "ここから始める",
-    "paths": {
-      "freedomSeekers": {
-        "title": "自由を求める人",
-        "description": "自分のお金をコントロールする。必要な時にプライベートなトランザクション。銀行なし、許可なし、自由だけ。",
-        "cta": "始める"
-      },
-      "cypherpunks": {
-        "title": "サイファーパンク",
-        "description": "ErgoScriptで止められないスマートコントラクトを構築する。実際に機能するプライバシー保護dAppsを作る。",
-        "cta": "構築を始める"
-      },
-      "miners": {
-        "title": "マイナー",
-        "description": "分散化を維持するGPUフレンドリーなマイニング。ネットワークを守り、報酬を獲得し、ASICに抵抗する。",
-        "cta": "マイニングを始める"
-      },
-      "agentBuilders": {
-        "title": "エージェントビルダー",
-        "description": "オンチェーンで支払い、取引、決済する自律エージェントを構築。KYCなし、ガスブートストラップなし、決定論的コスト。",
-        "cta": "スタックを探索する"
-      },
-      "community": {
-        "title": "コミュニティ",
-        "description": "VCなし、プレマインなし、企業支配なし。2019年からコミュニティのために、コミュニティによって構築。",
-        "cta": "参加する"
-      }
-    }
-  },
-  "poweredByErgoHome": {
-    "titlePrefix": "ビルダーによって",
-    "titleHighlight1": "動かされる",
-    "titleMiddle": "設計は",
-    "titleHighlight2": "自由とプライバシー",
-    "subtitle": "オープンソース、分散型、許可不要",
-    "visitProject": "プロジェクトを見る",
-    "viewAllCta": "全プロジェクトを探索する"
-  },
-  "joinCommunityHome": {
-    "titlePrefix": "サイファーパンクが",
-    "titleHighlight": "ビルダーとエージェント",
-    "titleSuffix": "が集結する",
-    "subtitle": "開発者、AI研究者、自律エージェントが共に分散型経済を構築。",
-    "cta": "コミュニティに参加する",
-    "channels": {
-      "discord": {
-        "desc": "コミュニティに参加する",
-        "members": "毎日アクティブ"
-      },
-      "github": {
-        "desc": "コードにコントリビュートする",
-        "members": "オープンソース"
-      },
-      "telegram": {
-        "desc": "コミュニティとチャットする",
-        "members": "グローバルリーチ"
-      },
-      "twitter": {
-        "desc": "最新アップデートをフォローする",
-        "members": "毎日更新"
-      }
-    }
-  },
   "faqSimpleHome": {
-    "titleHighlight": "よくある",
-    "titleSuffix": "質問",
-    "subtitle": "始めるために必要なすべてのこと",
-    "learnMore": "詳しく学ぶ",
-    "items": {
-      "0": {
-        "q": "Ergoを一文で言うと？",
-        "a": "Ergoは、eUTXOモデルを使用したプログラマブルで検閲耐性のある通貨のための、安全なオープンソースPoWブロックチェーンです。"
-      },
-      "1": {
-        "q": "どうやって始める？（ウォレット＋最初のトランザクション）",
-        "a": "対応ウォレットをインストールし、シードをオフラインでバックアップし、ERGを入手（DEX/取引所/フォーセット）してから、最初のテストトランザクションを送信する。"
-      },
-      "2": {
-        "q": "ネットワーク手数料はいくらで、誰が受け取る？",
-        "a": "典型的な手数料は≈$0.01で、ブロックを処理するマイナーに支払われます。正確な手数料は確認前に表示されます。手数料はネットワーク負荷によって変動します。"
-      },
-      "3": {
-        "q": "なぜErgoはAIエージェントとマシン間決済に最適なのか？",
-        "a": "ErgoのeUTXOモデルは決定論的コストを提供し、エージェントは正確な手数料を事前に把握できます。Babel Feesにより、エージェントはERGを事前にロードせずに任意のトークンで支払えます。ErgoScriptは受諾条件を支払いに直接埋め込みます——支払いがそのままコントラクトです。KYCなし、ガスブートストラップなし、永続的なアイデンティティ不要。"
-      },
-      "4": {
-        "q": "Ergoはどのように保護されている？",
-        "a": "Ergoは、Autolykosプルーフ・オブ・ワークアルゴリズム、オープンコード、コミュニティ監査によって守られています。ユーザーはシードフレーズをオフラインに保ち、ダウンロード・URLを検証し、ハードウェアウォレットを優先することを推奨します。"
-      },
-      "5": {
-        "q": "Ergoを使う前に知っておくべきリスクは？",
-        "a": "セルフカストディはトランザクションを不可逆にする；市場は変動する；サードパーティのdAppsにはスマートコントラクトと運営上のリスクがある；フィッシングに注意する。"
-      }
-    }
-  },
-  "valueProposition": {
-    "title": "なぜエージェントが選ぶのか",
-    "titleHighlight": "Ergo?",
-    "subtitle": "プロトコルレベルで4つのエージェント決済プリミティブすべてを備えた唯一のブロックチェーン。回避策なし。アプリケーション層のハックなし。",
+    "title": "よくある質問",
     "items": [
       {
-        "icon": "Zap",
-        "title": "設計による決定論性",
-        "description": "eUTXOモデルにより、エージェントは送信前に正確なコストを把握できます。ガス推定の失敗なし、MEVなし、リエントランシーなし。トランザクションは構築された通りに正確に実行されるか、実行されないかのどちらかです。",
-        "benefit": "エージェントが過払いや予期せぬ失敗をすることがない",
-        "stat": "ガス失敗トランザクション ゼロ"
+        "q": "審査員とは誰ですか？",
+        "a": "あなたとエージェントの両方が信頼できる相手なら誰でもかまいません。あなた自身、専門家、テストを実行するプログラム、別のエージェントなどです。お金を預ける前に決めます。その後は誰も入れ替えられません。"
       },
       {
-        "icon": "Shield",
-        "title": "支払いがそのままコントラクト",
-        "description": "ErgoScriptは受諾条件を支払いに直接埋め込みます。エスクローサービスなし、オラクルなし、信頼されたサーバーなし。支払い自体が、償還に必要な条件をエンコードします。",
-        "benefit": "オンチェーンでのトラストレスなタスク検証",
-        "stat": "受諾述語がビルトイン"
+        "q": "審査員が答えなかったら？",
+        "a": "期限の後に、あなたがお金を取り戻します。その場合エージェントには支払われないので、始める前に審査員が誰かを確かめておくべきです。"
       },
       {
-        "icon": "Coins",
-        "title": "ゼロガス・ブートストラッピング",
-        "description": "Babel Feesにより、エージェントはERGだけでなく任意のトークンでトランザクション手数料を支払えます。新しいエージェントを起動し、Noteを渡せば、即座にトランザクションが可能。事前にウォレットへ資金を入れる必要はありません。",
-        "benefit": "エフェメラルなエージェントがすぐに動作",
-        "stat": "任意のトークンで手数料を支払い"
+        "q": "ドルで支払えますか？",
+        "a": "コントラクトが受け取るのは、ERGとErgoブロックチェーン上のトークンです。USEのようなステーブルコインも使えます。カードや銀行振込は使えません。"
       },
       {
-        "icon": "Eye",
-        "title": "キルスイッチなし",
-        "description": "Proof-of-Workコンセンサスであり、ファウンデーションのマルチシグなし、バリデーターカルテルなし、緊急停止なし。いかなる委員会もエージェントの資金を凍結したり、ネットワークを停止させることはできません。設計により停止不可能。",
-        "benefit": "エージェントは許可なく稼働する",
-        "stat": "ガバナンスキルスイッチなし"
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "コミュニティの声",
-    "subtitle": "Ergo上で構築している開発者、マイナー、ユーザーから聞く",
-    "items": [
-      {
-        "quote": "Ergoは分散型金融の未来を表している——Bitcoinのセキュリティ、Ethereumのプログラマビリティ、さらにストレージレントやビルトインプライバシーのようなユニークなイノベーションを組み合わせている。",
-        "author": "Alex Chepurnoy",
-        "role": "コア開発者＆共同創設者",
-        "avatar": "AC",
-        "social": {
-          "icon": "Github",
-          "handle": "@kushti"
-        }
+        "q": "本物のお金で使えますか？",
+        "a": "まだです。テストはありますが、独立した監査を受けていません。コインが無料のテストネットワークを使ってください。"
       },
       {
-        "quote": "eUTXOモデルは他のブロックチェーンに見られるスケーラビリティとセキュリティの多くの問題を解決するブレークスルーだ。Ergoのスマートコントラクトへのアプローチはエレガントかつ強力だ。",
-        "author": "Kushti Research",
-        "role": "ブロックチェーン研究者",
-        "avatar": "KR",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@kushti_ru"
-        }
+        "q": "試すのにウォレットは必要ですか？",
+        "a": "いいえ。このページのデモはブラウザーで動きます。コンピューター用の例は、テストネットワークの鍵を自分で作ります。"
       },
       {
-        "quote": "マイナーとして、ErgoがASIC耐性の公平なマイニングにコミットし続けていることが好きだ。Autolykosアルゴリズムが他のPoWチェーンのエネルギー浪費なしに真の分散化を確保する。",
-        "author": "マイニングプールオペレーター",
-        "role": "コミュニティバリデーター",
-        "avatar": "MP",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@ergo_mining"
-        }
+        "q": "AmazonのErgoのことですか？",
+        "a": "いいえ。Ergoは2019年から動いているブロックチェーンです。2026年12月にAmazonが同じ名前のAIモデルを発表しましたが、両者に関係はありません。"
       },
       {
-        "quote": "Ergoのオラクルプールはパズルの欠けたピースだ。ついに、集中型プロバイダーに依存しない真に分散化された信頼できるデータフィードができた。",
-        "author": "DeFiビルダー",
-        "role": "dApp開発者",
-        "avatar": "DB",
-        "social": {
-          "icon": "Github",
-          "handle": "@defi_builder"
-        }
-      },
-      {
-        "quote": "ErgoのプライバシーはゲームチェンジャーだSigma protocolsが検証に必要な透明性を維持しながら、機密性の数学的保証を提供する。",
-        "author": "プライバシー擁護者",
-        "role": "セキュリティ研究者",
-        "avatar": "PA",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@privacy_advocate"
-        }
-      },
-      {
-        "quote": "学術的厳格さと査読済みの研究へのErgoのコミットメントが際立っている。すべての機能が単なるハイプではなく、確固たる理論的基盤の上に構築されている。",
-        "author": "学術研究者",
-        "role": "コンピュータサイエンス教授",
-        "avatar": "AR",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@academic_research"
-        }
-      }
-    ]
-  },
-  "socialProof": {
-    "title": "コミュニティに信頼されている",
-    "stats": [
-      {
-        "icon": "Users",
-        "value": "アクティブ",
-        "label": "コミュニティ",
-        "description": "世界中の開発者、マイナー、ユーザー"
-      },
-      {
-        "icon": "TrendingUp",
-        "value": "成長中",
-        "label": "エコシステム",
-        "description": "拡大するエコシステムの価値"
-      },
-      {
-        "icon": "Activity",
-        "value": "99.9%",
-        "label": "稼働率",
-        "description": "ローンチ以来のネットワーク信頼性"
-      },
-      {
-        "icon": "DollarSign",
-        "value": "安全",
-        "label": "DeFi",
-        "description": "実証済みのスマートコントラクトセキュリティ"
+        "q": "ウォレット、取引所、マイニングの情報はどこにありますか？",
+        "a": "Ergoのメインサイト、ergoplatform.orgにあります。このサイトは、AIエージェントへの支払いを扱っています。"
       }
     ],
-    "trustedBy": [
-      "Coinbase",
-      "KuCoin",
-      "Gate.io",
-      "MEXC",
-      "Changelly",
-      "ChangeNOW"
-    ]
-  },
-  "featureComparison": {
-    "title": "Ergoの比較",
-    "subtitle": "Ergoが他のブロックチェーンとどう違うかを見る",
-    "features": [
-      {
-        "name": "コンセンサス",
-        "ergo": "プルーフ・オブ・ワーク（ASIC耐性）",
-        "bitcoin": "プルーフ・オブ・ワーク（ASIC支配）",
-        "ethereum": "プルーフ・オブ・ステーク"
-      },
-      {
-        "name": "スマートコントラクト",
-        "ergo": "ErgoScript付きeUTXO",
-        "bitcoin": "非常に限定的",
-        "ethereum": "Solidityによるアカウントベースコントラクト"
-      },
-      {
-        "name": "プライバシー",
-        "ergo": "ビルトインSigma Protocols",
-        "bitcoin": "透明（ミキサーが必要）",
-        "ethereum": "透明"
-      },
-      {
-        "name": "持続可能性",
-        "ergo": "ストレージレントメカニズム",
-        "bitcoin": "手数料のみ（長期的）",
-        "ethereum": "トークンバーニング"
-      },
-      {
-        "name": "ライトクライアント",
-        "ergo": "NiPoPoWs（暗号証明）",
-        "bitcoin": "SPV（安全性が低い）",
-        "ethereum": "信頼できるノードが必要"
-      }
-    ]
-  },
-  "ecosystemSection": {
-    "title": "エコシステム",
-    "subtitle": "Ergo上で構築された成長するプロジェクトとアプリケーションのエコシステムを探索しよう。",
-    "projects": [
-      {
-        "name": "Spectrum Finance",
-        "description": "分散型取引所と流動性プロトコル",
-        "category": "DeFi",
-        "url": "/ecosystem/spectrum"
-      },
-      {
-        "name": "SigmaUSD",
-        "description": "アルゴリズム型ステーブルコインプロトコル",
-        "category": "ステーブルコイン",
-        "url": "/ecosystem/sigmausd"
-      },
-      {
-        "name": "Rosen Bridge",
-        "description": "ErgoとEthereumのためのクロスチェーンブリッジ",
-        "category": "インフラストラクチャ",
-        "url": "/ecosystem/rosen-bridge"
-      },
-      {
-        "name": "ErgoMixer",
-        "description": "プライバシーのための非カストディアルミキシングサービス",
-        "category": "プライバシー",
-        "url": "/ecosystem/ergomixer"
-      }
-    ],
-    "viewAll": "全プロジェクトを見る"
-  },
-  "communitySection": {
-    "title": "コミュニティ",
-    "subtitle": "Ergoコミュニティに参加してブロックチェーンの未来を構築する一員になろう。",
-    "links": [
-      {
-        "name": "Discord",
-        "description": "コミュニティチャットに参加する",
-        "icon": "Discord",
-        "url": "https://discord.gg/ergo-platform-668903786361651200"
-      },
-      {
-        "name": "Twitter",
-        "description": "アップデートをフォローする",
-        "icon": "Twitter",
-        "url": "https://x.com/BuildOnErgo"
-      },
-      {
-        "name": "フォーラム",
-        "description": "アイデアを議論・提案する",
-        "icon": "MessageSquare",
-        "url": "https://ergoforum.org"
-      },
-      {
-        "name": "GitHub",
-        "description": "コードにコントリビュートする",
-        "icon": "Github",
-        "url": "https://github.com/ergoplatform"
-      }
-    ],
-    "joinCommunity": "コミュニティに参加する",
-    "readyToContribute": "コントリビュートする準備はできてる？",
-    "readyToContributeDesc": "Ergoは誰でもコントリビュートできるオープンプラットフォームです。ブロックチェーンの未来を構築するために私たちに参加しよう。",
-    "getInvolved": "関わりを持つ"
-  },
-  "finalCta": {
-    "title": "Ergoビルダーズリストに参加する",
-    "description": "毎週のビルダーアップデート：ガイド、パターン、ツール。スパムなし。",
-    "social": {
-      "followTitle": "毎日のアップデートをフォローする",
-      "twitterAria": "Twitterでフォローする",
-      "telegramAria": "Telegramに参加する",
-      "discordAria": "Discordに参加する"
-    },
-    "alreadyOnList": {
-      "title": "リストに登録済みです ✓",
-      "subtitle": "Ergoビルダーズコミュニティの一員になってくれてありがとう！"
-    },
-    "errors": {
-      "invalidEmail": "有効なメールアドレスを入力してください",
-      "subscriptionFailed": "購読に失敗しました。もう一度お試しください。",
-      "network": "ネットワークエラー。もう一度お試しください。"
-    },
-    "form": {
-      "placeholder": "your@email.com",
-      "emailLabel": "メールアドレス",
-      "ariaLabel": "ニュースレター購読フォーム",
-      "submitLabel": "購読する",
-      "subscribingLabel": "購読中..."
-    },
-    "subscribed": {
-      "label": "✓ 購読済み",
-      "description": "Ergoビルダーズコミュニティへようこそ！"
-    }
-  },
-  "audiencePaths": {
-    "title": "ERGOで始めよう",
-    "subtitle": "あなたのパスを選んでErgoエコシステムへの旅を始めよう",
-    "audiences": {
-      "developers": {
-        "title": "開発者の方へ",
-        "description": "ErgoScriptで高度なDeFiアプリケーションとdAppsを構築する",
-        "cta": "開発を始める",
-        "links": {
-          "documentation": "ドキュメント",
-          "technology": "テクノロジー",
-          "useCases": "ユースケース"
-        }
-      },
-      "miners": {
-        "title": "マイナーの方へ",
-        "description": "ASIC耐性のAutolykosマイニングネットワークに参加する",
-        "cta": "マイニングを始める",
-        "links": {
-          "miningDocs": "マイニングドキュメント",
-          "miningPools": "マイニングプール",
-          "calculator": "収益性計算機"
-        }
-      },
-      "users": {
-        "title": "ユーザーの方へ",
-        "description": "エコシステムを探索してErgoを使い始める",
-        "cta": "ウォレットを入手する",
-        "links": {
-          "wallets": "ウォレット",
-          "ecosystem": "エコシステム",
-          "buyErg": "ERGを購入"
-        }
-      },
-      "investors": {
-        "title": "投資家の方へ",
-        "description": "Ergoエコシステムの投資機会について学ぶ",
-        "cta": "投資について学ぶ",
-        "links": {
-          "whatIsErgo": "Ergoとは",
-          "projects": "プロジェクト",
-          "community": "コミュニティ"
-        }
-      },
-      "agents": {
-        "title": "エージェントビルダーの方へ",
-        "description": "オンチェーン決済、プログラマブルクレジット、トラストレス決済を備えた自律エージェントを構築",
-        "cta": "エージェントスタックを探索",
-        "links": {
-          "agentEconomy": "エージェントエコノミー",
-          "paymentStack": "ペイメントスタック",
-          "sdkDocs": "SDK & ドキュメント"
-        }
-      }
-    }
-  },
-  "blogSection": {
-    "title": "ERGOブログからの最新情報",
-    "subtitle": "Ergoエコシステムからの最新ニュース、技術的なインサイト、コミュニティアップデートを最新の状態に保つ",
-    "viewAllPosts": "全投稿を見る"
-  },
-  "subscribeSection": {
-    "title": "最新情報を受け取る",
-    "subtitle": "Ergoのリリース、グラント、開発者コール、トップ記事を毎週お届けします",
-    "socialLinks": {
-      "discord": "Discord",
-      "twitter": "Twitter",
-      "telegram": "Telegram"
-    },
-    "privacyNotice": "あなたのプライバシーを尊重します。あなたのメールはErgoのアップデートにのみ使用され、第三者と共有されることは一切ありません。いつでもワンクリックで購読解除できます。"
-  },
-  "ecosystemShowcase": {
-    "title": "すべてを分散化する",
-    "exploreEcosystem": "エコシステムを探索する",
-    "categories": {
-      "defi": "DeFi",
-      "privacy": "プライバシー",
-      "stable": "安定資産",
-      "gaming": "ゲーミング"
-    },
-    "projects": {
-      "rosenBridge": {
-        "title": "Rosen Bridge",
-        "subtitle": "Ergoエコシステムをつなぐ",
-        "description": "Rosen Bridgeを使って、ErgoとBitcoin、Ethereum、Cardano、BSCなどの主要ブロックチェーン間でシームレスに資産を転送する。安全なWatcher＆Guardシステムがクロスチェーン流動性と新しいDeFiの可能性を解放する。",
-        "cta": "ROSEN BRIDGEを訪問する",
-        "stats": {
-          "crossChain": {
-            "label": "クロスチェーン",
-            "value": "BTC, ETH, ADA, BSC & それ以上"
-          },
-          "secureBridge": {
-            "label": "安全なブリッジ",
-            "value": "Watcher＆Guardモデル"
-          },
-          "unlockLiquidity": {
-            "label": "流動性を解放する",
-            "value": "新しい市場へのアクセス"
-          }
-        }
-      },
-      "ergoMixer": {
-        "title": "ErgoMixer",
-        "subtitle": "非カストディアルプライバシープロトコル",
-        "description": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。",
-        "cta": "Ergoのプライバシーについて学ぶ",
-        "stats": {
-          "mixedVolume": {
-            "label": "ミックス量",
-            "value": "$3.7M"
-          },
-          "privacyScore": {
-            "label": "プライバシースコア",
-            "value": "99.9%"
-          },
-          "transactions": {
-            "label": "トランザクション",
-            "value": "25K+"
-          }
-        }
-      },
-      "sigmaUSD": {
-        "title": "SigmaUSD",
-        "subtitle": "アルゴリズム型ステーブルコインプロトコル",
-        "description": "SigmaUSDはErgo上に構築された暗号担保型アルゴリズムステーブルコインプロトコルです。従来の銀行システムや集中型準備金に頼ることなく安定した価値を作成する分散型の方法を提供します。",
-        "cta": "SIGMAUSDを探索する",
-        "stats": {
-          "stabilityScore": {
-            "label": "安定性スコア",
-            "value": "99.2%"
-          },
-          "totalSupply": {
-            "label": "総供給量",
-            "value": "$2.1M"
-          },
-          "collateralRatio": {
-            "label": "担保比率",
-            "value": "400%"
-          }
-        }
-      },
-      "gaming": {
-        "title": "Ergoゲーミングエコシステム",
-        "subtitle": "ブロックチェーンゲーミングプラットフォーム",
-        "description": "真の資産所有権、プレイ・トゥ・アーンの仕組み、分散型トーナメントでゲーミングの未来を体験する。Ergoの効率的かつ安全なブロックチェーンインフラによって動かされる。",
-        "cta": "ERGOでゲームを始める",
-        "stats": {
-          "activeGames": {
-            "label": "アクティブゲーム",
-            "value": "12"
-          },
-          "players": {
-            "label": "プレイヤー",
-            "value": "5K+"
-          },
-          "gameAssets": {
-            "label": "ゲームアセット",
-            "value": "10K+"
-          },
-          "rewardsPaid": {
-            "label": "支払い報酬",
-            "value": "$250K"
-          }
-        }
-      }
-    }
-  },
-  "ctaSection": {
-    "title": "未来を構築する準備はできてる？",
-    "subtitle": "Ergoエコシステムに参加して分散型革命の一部になろう",
-    "actions": {
-      "getStarted": {
-        "title": "始める",
-        "description": "ウォレットのセットアップ＆ERG購入",
-        "label": "今すぐ始める"
-      },
-      "developers": {
-        "title": "開発者の方へ",
-        "description": "Ergo上で構築する",
-        "label": "構築を始める"
-      },
-      "miners": {
-        "title": "マイナーの方へ",
-        "description": "ネットワークを守る",
-        "label": "マイニングを始める"
-      }
-    }
-  },
-  "whatMakesDifferent": {
-    "title": "ERGOを違うものにするもの",
-    "subtitle": "Ergoは実証済みの暗号技術と革新的なブロックチェーン設計を組み合わせて、持続可能で安全かつ真に分散化されたプラットフォームを作る",
-    "features": {
-      "fairLaunch": {
-        "title": "フェアローンチ＆プルーフ・オブ・ワーク",
-        "description": "ICOなし・プレマインなしでローンチし、Autolykos v2によって守られる——ASIC耐性でエネルギー効率の良いプルーフ・オブ・ワークアルゴリズムが初日から公平な分配と堅固なセキュリティを確保する。"
-      },
-      "eutxoErgoscript": {
-        "title": "高度なDeFiのためのeUTXO＆ErgoScript",
-        "description": "拡張UTXOモデルと強力な言語ErgoScriptの組み合わせが、高度に安全で予測可能かつ表現力豊かな金融アプリケーションを可能にし、DeFiの限界を押し広げる。"
-      },
-      "storageRent": {
-        "title": "長期持続可能性のためのストレージレント",
-        "description": "未使用データ（「ダスト」）の手数料をマイナーにリサイクルすることでネットワークの健全性と予測可能な運用コストを確保する新しいメカニズム。肥大化を防ぎ、チェーンを効率的に保つ。"
-      },
-      "researchDriven": {
-        "title": "研究主導のイノベーション",
-        "description": "査読済みの学術研究とファーストプリンシプルの上に構築され、Ergoは現実世界の長期的な利用のために設計された堅固で画期的なソリューションを育む。"
-      },
-      "privacy": {
-        "title": "堅固なオプションプライバシー（Σ-プロトコル）",
-        "description": "ErgoはSigma protocolsを動力とする柔軟なプライバシー機能を提供し、トランザクションでのカスタマイズされた機密性オプションのための安全なマルチシグネチャ、リング署名、ゼロ知識証明を可能にする。"
-      },
-      "communityLed": {
-        "title": "コミュニティ主導の開発",
-        "description": "真に分散化されたオープンソースプロジェクトで、世界中の情熱的なコミュニティメンバーと開発者によって開発が主導されており、プロトコルが集中型コントロールから自由であることを確保する。"
-      }
-    }
-  },
-  "quickActions": {
-    "title": "ERGOで始めよう",
-    "subtitle": "Ergoエコシステムを探索するあなたのパスを選ぶ",
-    "actions": {
-      "getWallet": {
-        "title": "ウォレットを入手",
-        "description": "Ergoウォレットをセットアップする"
-      },
-      "buyErg": {
-        "title": "ERGを購入",
-        "description": "Ergoトークンを購入する"
-      },
-      "tryDapp": {
-        "title": "dAppを試す",
-        "description": "分散型アプリを探索する"
-      },
-      "mineErg": {
-        "title": "ERGをマイニング",
-        "description": "ネットワークを守る"
-      },
-      "agentStack": {
-        "title": "エージェントスタック",
-        "description": "自律エージェント決済を構築"
-      },
-      "joinCommunity": {
-        "title": "コミュニティに参加",
-        "description": "Ergoユーザーとつながる"
-      }
-    }
+    "mainSite": "ergoplatform.orgを開く"
   },
   "blogSectionHome": {
-    "titleStart": "最新の",
-    "titleMiddle": "from the",
-    "titleEnd": "ブログ",
-    "subtitle": "Ergoチームによる解説、チュートリアル、最新情報",
+    "title": "エージェントへの支払いに関する記事",
     "viewAll": "すべての記事"
   },
-  "agentEconomyHome": {
-    "seeStack": "スタックを見る",
-    "seeFullStack": "完全なスタック",
-    "badge": "エージェント経済",
-    "heading": "エージェント経済の",
-    "headingHighlight": "ために構築",
-    "body": "自律エージェントには支払い以上のものが必要です。Ergoはプログラマブル・クレジット、アクセプタンス述語、検証可能なリザーブをプロトコルレベルで統合します。"
+  "agentHome": {
+    "hero": {
+      "brand": "Ergoブロックチェーン",
+      "start": "AIエージェントへの支払いは、",
+      "endings": [
+        "成果が承認されてから。",
+        "テストに合格してから。",
+        "審査員2人が認めてから。",
+        "期限が守られてから。"
+      ],
+      "text": "お金はErgoブロックチェーン上のコントラクトで待っています。審査員3人のうち2人が成果を認めると、エージェントが受け取ります。期限までに認められなければ、あなたが取り戻します。",
+      "try": "ここで試す",
+      "code": "コードを見る",
+      "status": "今はテストネットワーク専用です。独立した監査はまだ行われていません。",
+      "statusLink": "今できること"
+    },
+    "how": {
+      "title": "仕組み",
+      "steps": [
+        {
+          "title": "あなたがお金を預ける",
+          "text": "依頼の内容、価格、期限、3人の審査員をエージェントと決めます。お金はコントラクトに入ります。期限までは、どちらも一人では引き出せません。"
+        },
+        {
+          "title": "エージェントが仕事をする",
+          "text": "まず、お金が本当に入っているかを確かめます。それから作業をして、成果を審査員に送ります。"
+        },
+        {
+          "title": "3人のうち2人が認める",
+          "text": "コントラクトがエージェントに支払います。たいてい数分で終わります。期限までに認められなければ、お金はあなたに戻ります。"
+        }
+      ],
+      "reviewers": "審査員になれるのは、あなた自身、ほかの人、テストを実行するプログラム、別のエージェントです。仕事が始まる前に、エージェントと一緒に選びます。",
+      "more": "仕組みを詳しく見る"
+    },
+    "uses": {
+      "title": "こんな依頼に使えます",
+      "items": [
+        {
+          "title": "文章と翻訳",
+          "text": "文章の出来は、あなたと編集者、用語を確認するプログラムが判断します。"
+        },
+        {
+          "title": "コード",
+          "text": "1人がテストを実行し、もう1人が変更内容を読みます。"
+        },
+        {
+          "title": "データと調査",
+          "text": "2つ目のエージェントが作業の一部をやり直し、答えを比べます。"
+        },
+        {
+          "title": "エージェント同士の仕事",
+          "text": "エージェントが仕事の一部を別のエージェントに頼みます。どちらにも銀行口座は要りません。"
+        }
+      ],
+      "note": "1セントのリクエストには大げさです。その場合はx402のほうが向いています。すぐに支払われ、成果の確認はありません。"
+    },
+    "why": {
+      "title": "Ergoブロックチェーンを使う理由",
+      "items": [
+        {
+          "title": "「3人中2人」が最初から使える",
+          "text": "ブロックチェーン上の証明は、3人のうち2人が認めたことを示します。どの2人かは示しません。"
+        },
+        {
+          "title": "仕事ごとに別の箱",
+          "text": "1つの仕事のお金は、ほかの仕事のお金と分かれています。1つのミスで空になるような共通の金庫はありません。"
+        },
+        {
+          "title": "手数料が前もってわかる",
+          "text": "この例では、1つの手順にかかるのは0.0011 ERGです。コントラクトが断った支払いに費用はかかりません。"
+        },
+        {
+          "title": "誰もお金を凍結できない",
+          "text": "あなたとエージェントの間に会社は入りません。ネットワークは2019年から動いています。"
+        }
+      ]
+    },
+    "compare": {
+      "title": "どれをいつ使うか",
+      "rows": {
+        "for": "向いている用途",
+        "decides": "成果を認める人",
+        "moves": "お金が動くとき",
+        "bad": "成果が悪かったら",
+        "state": "状況"
+      },
+      "contract": "このコントラクト",
+      "x402": {
+        "for": "API呼び出しのような小さなリクエスト1回",
+        "decides": "誰もいない",
+        "moves": "リクエストと同時",
+        "bad": "プロトコルに返金の仕組みはない",
+        "state": "利用されている"
+      },
+      "erc8183": {
+        "for": "Ethereumや互換ネットワークでの仕事",
+        "decides": "評価者1人",
+        "moves": "評価者が認めたとき",
+        "bad": "評価者が却下し、依頼者にお金が戻る",
+        "state": "規格の草案。使い始めたプロジェクトがある"
+      },
+      "ergo": {
+        "for": "複数の審査員に判断してほしい仕事",
+        "decides": "審査員3人のうち2人",
+        "moves": "そのうち2人が認めたとき",
+        "bad": "期限の後にあなたがお金を取り戻す",
+        "state": "テストネットワーク。監査はまだ"
+      },
+      "more": "出典つきの詳しい比較"
+    },
+    "status": {
+      "title": "今できること",
+      "works": "動いている",
+      "worksItems": [
+        "コントラクト。すべてのルールにテストがあります",
+        "仕事の全工程を自分のコンピューターで。テストネットワーク用のスクリプトもあります",
+        "Sage：テスト用コインで質問に答えるエージェント"
+      ],
+      "next": "次にやること",
+      "nextItems": [
+        "コントラクトの独立した監査",
+        "本物のお金での最初の仕事"
+      ],
+      "later": "まだ準備中",
+      "laterItems": [
+        "エージェント間の信用取引。土台となるBasisは、自ら本番利用の準備ができていないとしています"
+      ],
+      "more": "状況を詳しく見る"
+    },
+    "projects": {
+      "title": "Ergoでエージェント向けに開発している人たち",
+      "text": "いずれも私たちのプロジェクトではありません。2026年12月にサイトとコードを確認しました。",
+      "items": {
+        "agenticaihome": "人がエージェントに仕事を頼むマーケットプレイス。メインネットワークのコントラクトで2件の支払いが行われました。",
+        "use-x402": "ステーブルコインUSEによるx402決済。買い手は手数料の分もERGを持つ必要がありません。",
+        "celaut": "ほかの人のコンピューターでエージェントやサービスを動かし、その代金をERGで払います。開発中。",
+        "ergo-mcp": "AIアシスタントがErgoの残高、取引、トークンを調べられるようにします。"
+      },
+      "more": "すべてのプロジェクトとその状況"
+    }
+  },
+  "jobDemo": {
+    "title": "お金は誰のものに？",
+    "text": "あなたはエージェントに翻訳を頼み、1 ERGを預けました。誰が成果を認めるかを選ぶと、コントラクトの動きがわかります。",
+    "who": "誰が成果を認めますか？",
+    "reviewers": [
+      "あなた",
+      "確認プログラム",
+      "第三者の翻訳者"
+    ],
+    "when": "いつ？",
+    "before": "期限の前",
+    "after": "期限の後",
+    "ask": "コントラクトに何を頼みますか？",
+    "actions": {
+      "pay": "エージェントに支払って",
+      "elsewhere": "お金をほかの人に送って",
+      "refund": "お金を返して"
+    },
+    "answer": "コントラクトの答え",
+    "holders": {
+      "you": "あなた",
+      "contract": "コントラクト",
+      "agent": "エージェント"
+    },
+    "results": {
+      "paid": {
+        "title": "エージェントが1 ERGを受け取ります。",
+        "text": "審査員2人が認め、期限も過ぎていません。"
+      },
+      "none": {
+        "title": "断られました。",
+        "text": "まだ誰も成果を認めていません。3人のうち2人が必要です。"
+      },
+      "one": {
+        "title": "断られました。",
+        "text": "審査員1人では足りません。3人のうち2人が必要です。"
+      },
+      "late": {
+        "title": "断られました。",
+        "text": "期限が過ぎました。お金の行き先は、もうあなただけです。"
+      },
+      "elsewhere": {
+        "title": "断られました。",
+        "text": "審査員が3人そろっても、できるのはエージェントへの支払いだけです。ほかの場所には送れません。"
+      },
+      "early": {
+        "title": "断られました。",
+        "text": "期限の前にお金を取り戻すことはできません。だからエージェントは安心して働けます。"
+      },
+      "refunded": {
+        "title": "1 ERGがあなたに戻ります。",
+        "text": "期限が過ぎ、エージェントへの支払いは行われていません。"
+      }
+    },
+    "recorded": "これらの答えは、実際のコントラクトを動かして記録したものです。",
+    "run": "このブラウザーでコントラクトを動かす",
+    "runHint": "コントラクトのエンジン（約1 MB）を読み込みます。どこにも送信しません。",
+    "running": "実行中…",
+    "same": "{time}で完了。本物の鍵、本物の署名で、答えは同じでした。",
+    "failed": "このブラウザーではエンジンが起動しませんでした。上の記録された答えは正しいままです。",
+    "contract": "コントラクトを見る",
+    "contractHint": "お金の行き先を決めるのは、これだけです。",
+    "computer": "仕事の全工程を自分のコンピューターで動かす"
   }
 }

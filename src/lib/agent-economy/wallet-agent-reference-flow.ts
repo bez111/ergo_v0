@@ -6,7 +6,7 @@ import {
   walletAgentPolicyExampleRequest,
 } from "./wallet-agent-policy"
 
-export const WALLET_AGENT_REFERENCE_FLOW_TYPE =
+const WALLET_AGENT_REFERENCE_FLOW_TYPE =
   "ergo.agent_economy.wallet_agent_reference_flow.v0"
 export const WALLET_AGENT_REFERENCE_FLOW_URL =
   "https://www.ergoblockchain.org/api/agent-economy/wallet-agent/reference-flow"

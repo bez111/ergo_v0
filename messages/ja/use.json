@@ -2,355 +2,48 @@
   "use": {
     "defi": {
       "seo": {
-        "title": "ErgoのDeFi — 近日公開",
-        "description": "Ergoの分散型ファイナンスの機会を発見してください。高度なDeFiプロトコル、イールド戦略、金融プリミティブ — まもなく公開。",
-        "keywords": "Ergo DeFi、分散型ファイナンス、イールドファーミング、流動性プール、スマートコントラクト、blockchain ファイナンス",
-        "ogTitle": "ErgoのDeFi — 近日公開",
-        "ogDescription": "Ergoの高度なDeFiプロトコルと金融プリミティブ — まもなく公開。",
-        "ogAlt": "Ergo DeFi — 近日公開",
-        "twitterTitle": "ErgoのDeFi — 近日公開",
-        "twitterDescription": "Ergoの高度なDeFiプロトコルと金融プリミティブ — まもなく公開。"
-      }
+        "title": "ErgoのDeFi：プロジェクトとその状態",
+        "description": "Ergoのステーブルコイン、レンディング、トークン取引、クラウドファンディング。稼働中、テスト中、終了したプロジェクトの一覧。"
+      },
+      "title": "ErgoのDeFi",
+      "intro": "Ergoのスマートコントラクト上で動くステーブルコイン、レンディング、トークン取引、クラウドファンディングの一覧です。各プロジェクトに現在の状態を示しています。",
+      "risk": "スマートコントラクトには誤りが含まれる可能性があり、これらのプロジェクトについて独立した監査は確認できていません。まず状態を確認し、少額から始めてください。",
+      "working": "稼働中",
+      "testing": "テスト中・試作段階",
+      "closed": "終了",
+      "checked": "状態の確認日：{date}",
+      "all": "すべてのプロジェクト",
+      "wallet": "ウォレットを選ぶ"
     },
     "guides": {
-      "title": "Ergoガイド",
-      "subtitle": "ウォレットの設定から高度なスマートコントラクト開発まで、包括的なガイドでErgoエコシステムをマスターしましょう。",
       "seo": {
-        "title": "Ergoユーザーガイド | ウォレット、DeFi、マイニング＆トレーディングチュートリアル",
-        "description": "Ergoユーザーガイドの完全コレクション。ウォレットの使い方、DEXでのトレード、ERGのマイニング、トークンのステーキング、エコシステムのナビゲート方法を学びましょう。全レベル向けのステップバイステップチュートリアル。",
-        "keywords": "ergo ガイド、ergo チュートリアル、ergoの使い方、ergo ウォレットガイド、DeFi チュートリアル、マイニングガイド、トレーディングガイド、blockchain チュートリアル",
-        "ogTitle": "Ergoユーザーガイド - 完全チュートリアルコレクション",
-        "ogDescription": "包括的なガイドでErgoをマスターしましょう。ウォレット、DeFi、マイニングなど。",
-        "twitterTitle": "Ergoガイド | Ergoエコシステムの使い方を学ぶ",
-        "twitterDescription": "Ergoのウォレット、DeFi、マイニング、トレーディングのステップバイステップチュートリアル。"
+        "description": "Ergoユーザーガイドの完全コレクション。ウォレットの使い方、DEXでのトレード、ERGのマイニング、トークンのステーキング、エコシステムのナビゲート方法を学びましょう。全レベル向けのステップバイステップチュートリアル。"
       },
       "filters": {
-        "allGuides": "すべてのガイド",
-        "categoryGuides": "{category} ガイド",
         "noGuides": {
-          "title": "ガイドが見つかりません",
-          "description": "検索またはフィルター条件を調整してみてください",
-          "clearFilters": "フィルターをクリア"
+          "description": "検索またはフィルター条件を調整してみてください"
         }
       },
       "schema": {
         "collection": {
-          "name": "Ergoユーザーガイドコレクション",
           "description": "Ergo blockchainを使用するための包括的なチュートリアルコレクション",
           "guides": {
             "wallet": {
-              "name": "ウォレット設定ガイド",
               "description": "Ergoウォレットの設定と使い方"
             },
             "defi": {
-              "name": "DeFiトレーディングガイド",
               "description": "Ergo DEXでのトレード方法"
             },
             "mining": {
-              "name": "マイニング設定ガイド",
               "description": "ERGのマイニングを始める方法"
             },
             "nft": {
-              "name": "NFTガイド",
               "description": "ErgoでNFTを売買する方法"
             }
           }
         },
-        "faq": {
-          "available": {
-            "question": "Ergo向けにはどのようなガイドが利用できますか？",
-            "answer": "ウォレット設定、DeFiトレーディング、マイニング、NFTマーケットプレイス、ガバナンス参加、開発者ツールに関する包括的なガイドを提供しています。"
-          },
-          "beginners": {
-            "question": "ガイドは初心者向けですか？",
-            "answer": "はい、ガイドは分かりやすいステップバイステップの説明、スクリーンショット、該当する場合はビデオチュートリアルを備え、すべてのレベルに対応しています。"
-          },
-          "updates": {
-            "question": "ガイドはどのくらいの頻度で更新されますか？",
-            "answer": "ガイドはErgoエコシステムの最新機能、プロトコル、ベストプラクティスを反映するために定期的に更新されます。"
-          },
-          "help": {
-            "question": "詰まったときはどこで助けを求めればよいですか？",
-            "answer": "リアルタイムサポートはDiscordまたはTelegramコミュニティにご参加ください。または各ガイドのFAQセクションをご確認ください。"
-          }
-        },
         "learningResource": {
-          "name": "Ergoユーザーガイドライブラリ",
-          "description": "Ergo blockchainアプリケーションを使用するための教育リソース",
-          "level": "初心者から上級者まで",
-          "teaches": "暗号資産ウォレット、DeFiトレーディング、blockchainマイニング、NFTトレーディング、スマートコントラクトのインタラクション"
-        }
-      }
-    },
-    "babelFees": {
-      "title": "Babel Fees",
-      "subtitle": "ERGだけでなく、任意のトークンでトランザクション手数料を支払う。Ergoユーザーのための革命的な柔軟性。",
-      "description": "Babel Fees（EIP-0019）はネイティブトークンを使用したシームレスな手数料支払いを可能にし、エコシステム全体のUXとトークンのユーティリティを向上させます。",
-      "seo": {
-        "title": "ErgoのBabel Fees | 任意のトークンでトランザクション手数料を支払う",
-        "description": "ErgoのBabel Feesについて学びましょう - 任意のトークンでトランザクション手数料を支払う。この革新的な機能がどのようにUXとトークンユーティリティを向上させるかを理解する。",
-        "keywords": "babel fees、ergo トランザクション手数料、トークンで手数料を支払う、DeFi手数料、blockchain手数料、ergo babel、トークン手数料、ガス手数料の代替",
-        "ogTitle": "ErgoのBabel Fees",
-        "ogDescription": "Ergoで任意のトークンでトランザクション手数料を支払う。UXとトークンユーティリティの向上。",
-        "twitterTitle": "ErgoのBabel Fees",
-        "twitterDescription": "Ergoで任意のトークンでトランザクション手数料を支払う"
-      },
-      "buttons": {
-        "howItWorks": "仕組みを見る",
-        "eip0019": "EIP-0019"
-      },
-      "feeOptions": {
-        "title": "手数料支払いオプション",
-        "options": {
-          "erg": {
-            "name": "ERG（ネイティブ）",
-            "description": "従来のblockchain手数料"
-          },
-          "anyToken": {
-            "name": "任意のトークン",
-            "description": "プロジェクトトークンで支払う"
-          },
-          "autoExchange": {
-            "name": "自動交換",
-            "description": "シームレスなトークンからERGへの変換"
-          }
-        }
-      },
-      "whyFees": {
-        "title": "Ergoでトランザクション手数料が必要な理由は？",
-        "description": "ほとんどのblockchainと同様に、Ergoのトランザクション手数料は重要な役割を果たしています。手数料が必要な理由：",
-        "reasons": {
-          "miners": {
-            "title": "マイナーへの報酬",
-            "description": "マイナーはトランザクションを処理してネットワークを保護するために計算リソースを使います。手数料は彼らの報酬の一部です。"
-          },
-          "spam": {
-            "title": "スパム防止",
-            "description": "手数料は、大量の無用なトランザクションの送信を経済的に不合理にし、ネットワークの混雑から保護します。"
-          },
-          "network": {
-            "title": "ネットワーク運営",
-            "description": "健全で機能的なインフラの維持に貢献します。"
-          }
-        },
-        "standardPayment": {
-          "title": "ERGでの標準支払い",
-          "description": "通常、Ergoネットワークのトランザクション手数料はプラットフォームのネイティブコイン（ERG）で支払われます。手数料の金額はトランザクションのバイト単位での「サイズ」と現在のネットワーク混雑状況に依存しますが、Ergoの手数料はeUTXOモデルのおかげで一般的に予測可能なことを目指しています。"
-        }
-      },
-      "introduction": {
-        "title": "Babel Fees（EIP-0019）の紹介：柔軟な手数料支払い",
-        "whatAre": {
-          "title": "Babel Feesとは何ですか？",
-          "description": "Babel FeesはErgoの革新的な仕組みで、ERGの代わりにErgo blockchain上で発行されたネイティブトークンを使ってトランザクション手数料を支払うことができます。現金（ERG）だけでなく、価値ある収集用切手（トークン）でも切手代金を支払えるようなイメージです。"
-        },
-        "whyCreated": {
-          "title": "Babel Feesはなぜ作られたのですか？（解決した問題）",
-          "reasons": {
-            "ux": {
-              "title": "ユーザーエクスペリエンス（UX）の向上",
-              "description": "特定のトークン（例：特定のdAppのトークン）を保有するユーザーは、手数料を支払うのに十分なERGを常に持っているとは限りません。これは摩擦と障壁を生み出します。"
-            },
-            "utility": {
-              "title": "トークンユーティリティの向上",
-              "description": "Babel FeesはネイティブなErgoトークンのユーティリティをERGとの交換で手数料を支払うという根本的なネットワーク操作に使用できるように大幅に向上させます。"
-            },
-            "accessibility": {
-              "title": "dAppのアクセシビリティ",
-              "description": "独自のネイティブトークンを多用する分散型アプリケーションとのインタラクションを簡素化します。"
-            }
-          }
-        }
-      },
-      "howItWorks": {
-        "title": "Babel Feesの仕組み（簡略説明）",
-        "description": "Babel Feesの仕組みは非常にエレガントで、手数料が最終的に受け取られる方法（ネットワークはERGで手数料を受け取ります）に関するコアプロトコルの変更を必要としません。",
-        "processFlow": {
-          "title": "Babel Fee処理フロー",
-          "steps": {
-            "userOffer": "ユーザーがトークンを提供",
-            "intermediaryDetects": "仲介者が検出",
-            "ergFeePaid": "ERG手数料が支払われる"
-          }
-        },
-        "details": {
-          "userOffer": {
-            "title": "ユーザーの提供",
-            "description": "トークンで手数料を支払いたいユーザーは、トランザクション内に特別な「出力」を作成します。これはしばしば「Babel fee box」と呼ばれます。このボックスの中で、彼らは自分のERG手数料を誰かが代わりに支払ってくれることと引き換えに、一定量のトークンを提供します。"
-          },
-          "intermediaries": {
-            "title": "仲介者の役割（マイナー、ボット、サービス）",
-            "steps": {
-              "detecting": {
-                "title": "1. オファーの検出",
-                "description": "マイナーまたは特殊なボット・サービス（仲介者）がネットワーク上のこれらの「Babel fee box」をスキャンします。"
-              },
-              "executing": {
-                "title": "2. 交換の実行",
-                "description": "提供されたトークンのオファーが利益になる場合（つまり、提供されたトークンの市場価値がERG手数料の金額と仲介者への小さな利益を合わせた額以上の場合）、仲介者はこのオファーを「履行」します。"
-              },
-              "paying": {
-                "title": "3. ERG手数料の支払い",
-                "description": "仲介者は「Babel fee box」から提供されたトークンを受け取り、トランザクションをブロックに含めるマイナーにERGで必要なトランザクション手数料を支払います。"
-              }
-            }
-          },
-          "market": {
-            "title": "市場メカニズム",
-            "description": "特定のトークンに対するBabel Feesの有効性は、それに対する「市場」の存在に依存します。つまり、一定のレートでERGと引き換えにそれらのトークンを受け入れる意欲のある仲介者が必要です。トークンが人気であればあるほど、手数料支払いに受け入れられる可能性が高くなります。"
-          }
-        }
-      },
-      "benefits": {
-        "title": "Babel Feesのメリット",
-        "categories": {
-          "users": {
-            "title": "ユーザー向け",
-            "benefits": {
-              "convenience": {
-                "title": "利便性",
-                "description": "ERGに交換する必要なく、すでに保有しているトークンで手数料を支払う能力。"
-              },
-              "friction": {
-                "title": "摩擦の軽減",
-                "description": "独自のトークンを中心とするdAppの使用を簡素化します。"
-              }
-            }
-          },
-          "developers": {
-            "title": "トークン発行者・dApp開発者向け",
-            "benefits": {
-              "utility": {
-                "title": "トークンユーティリティの向上",
-                "description": "トークンをエコシステム内でより需要の高い統合されたものにします。"
-              },
-              "ux": {
-                "title": "UXの改善",
-                "description": "アプリケーションユーザーのためのより良いエクスペリエンス。"
-              }
-            }
-          },
-          "ecosystem": {
-            "title": "Ergoエコシステム向け",
-            "benefits": {
-              "userFriendly": "より使いやすく多機能なプラットフォーム。",
-              "tokenEconomy": "活発なトークンエコノミーの促進。"
-            }
-          }
-        }
-      },
-      "practicalConsiderations": {
-        "title": "ユーザーのための実践的な考慮事項",
-        "considerations": {
-          "walletSupport": {
-            "title": "ウォレットサポート",
-            "description": "Babel Feesを使用したトランザクションの作成をサポートするErgoウォレット（例：Nautilus Walletなど）とdAppをご確認ください。この機能はすべてのウォレットで利用できない場合があります。"
-          },
-          "tokenAcceptance": {
-            "title": "トークンの受け入れ",
-            "description": "すべてのトークンが自動的に受け入れられるとは限りません。これはERGと交換する意欲のある仲介者の存在に依存します。"
-          },
-          "exchangeRates": {
-            "title": "交換レート",
-            "description": "ERG手数料をカバーするためにトークンが受け入れられる「価格」または交換レートは、市場状況と仲介者のオファーによって決まります。"
-          },
-          "howToUse": {
-            "title": "使い方",
-            "description": "対応するウォレットやdAppでトランザクションを構築する際、手数料を支払うトークンを選択するオプションが表示される場合があります。インターフェースは通常、現在の市場レートに基づいて必要なトークン量を表示します。"
-          }
-        }
-      },
-      "currentStatus": {
-        "title": "Babel Feesの現状と今後の開発",
-        "alert": {
-          "title": "重要",
-          "description": "このセクションはBabel Feesの現在の実装状況を反映しています。採用と利用可能性はウォレットサポートと仲介者の参加によって異なる場合があります。"
-        },
-        "questions": {
-          "adoption": "Babel Feesはマイナー・仲介者にどの程度広く採用されていますか？",
-          "markets": "Babel Feesに使用される多くのトークンに対して活発で流動的な「市場」はありますか？",
-          "development": "Babel Feesの仕組みを改善・拡張するための継続的な取り組みはありますか？"
-        },
-        "checkUpdates": "EIP-0019の最新アップデートを確認"
-      },
-      "comparison": {
-        "title": "比較：ERG手数料 vs. Babel Fees",
-        "ergFees": {
-          "title": "ERG手数料",
-          "features": {
-            "accepted": "手数料支払いに常に受け入れられる",
-            "reliable": "主要で最も信頼性の高い方法",
-            "stable": "予測可能で安定している",
-            "supported": "すべてのウォレットとdAppでサポート"
-          }
-        },
-        "babelFees": {
-          "title": "Babel Fees",
-          "features": {
-            "flexibility": "柔軟性と利便性を提供",
-            "availability": "利用可能性はトークンの市場需要に依存",
-            "intermediary": "仲介者の参加が必要",
-            "rates": "変動する交換レートの可能性あり"
-          }
-        }
-      },
-      "conclusion": {
-        "title": "まとめ",
-        "description": "Babel FeesはErgoの柔軟性とユーザー中心のアプローチを示す重要な革新です。より便利で多面的なエコシステムの構築に貢献しています。",
-        "note": "この機能のサポートについては、ウォレットとお気に入りのdAppからのアップデートにご注目ください！"
-      },
-      "cta": {
-        "title": "Babel Feesを使用する準備はできていますか？",
-        "subtitle": "任意のトークンでトランザクション手数料を支払う柔軟性を体験してください",
-        "buttons": {
-          "exploreWallets": "対応ウォレットを探索",
-          "learnMore": "EIP-0019について詳しく学ぶ"
-        }
-      },
-      "schema": {
-        "techArticle": {
-          "headline": "Babel Fees：任意のトークンでトランザクション手数料を支払う",
-          "description": "柔軟なトランザクション手数料支払いのためのErgoのBabel Feesシステムの技術ガイド",
-          "about": {
-            "name": "Blockchainトランザクション手数料",
-            "description": "blockchainにおける代替手数料支払い方法"
-          }
-        },
-        "faq": {
-          "whatAre": {
-            "question": "Babel Feesとは何ですか？",
-            "answer": "Babel FeesはERGの代わりに任意のトークンを使ってErgoのトランザクション手数料を支払うことを可能にし、手数料のためにERGを保有する必要をなくすことでDeFiをよりアクセスしやすくします。"
-          },
-          "howWork": {
-            "question": "Babel Feesはどのように機能しますか？",
-            "answer": "サービスプロバイダーが手数料の支払いとしてトークンを受け入れ、その後裏側でマイナーへのERG支払いを処理し、ユーザーにとってシームレスなエクスペリエンスを作り出します。"
-          },
-          "whichTokens": {
-            "question": "Babel Feesにはどのトークンを使用できますか？",
-            "answer": "サービスプロバイダーがサポートしていれば、Ergo上のあらゆるトークンをBabel Feesに使用できます。一般的なオプションにはSigUSD、SigRSV、主要なErgoトークンがあります。"
-          },
-          "expensive": {
-            "question": "Babel Feesは通常の手数料より高いですか？",
-            "answer": "Babel Feesにはサービスプロバイダーへの補償として小さなプレミアムが含まれる場合がありますが、利便性は通常、最小限の追加コストを上回ります。"
-          }
-        },
-        "howTo": {
-          "name": "ErgoでBabel Feesを使う方法",
-          "description": "トークンでトランザクション手数料を支払うためのステップバイステップガイド",
-          "steps": {
-            "chooseDapp": {
-              "name": "対応dAppを選ぶ",
-              "text": "Babel FeesをサポートするdAppまたはウォレットを選択する"
-            },
-            "selectToken": {
-              "name": "手数料トークンを選択",
-              "text": "手数料の支払いに使用したいトークンを選ぶ"
-            },
-            "executeTransaction": {
-              "name": "トランザクションを実行",
-              "text": "自動手数料変換でトランザクションを完了する"
-            }
-          }
+          "description": "Ergo blockchainアプリケーションを使用するための教育リソース"
         }
       }
     },
@@ -365,12 +58,7 @@
     },
     "buttons": {
       "exploreEcosystem": "エコシステムを探索",
-      "startBuilding": "開発を始める",
-      "exploreUseCase": "ユースケースを探索",
-      "comingSoon": "近日公開"
-    },
-    "aria": {
-      "learnMoreAbout": "{title}について詳しく学ぶ"
+      "startBuilding": "開発を始める"
     },
     "learnTechnology": {
       "title": "テクノロジーを学ぶ",
@@ -411,22 +99,6 @@
     "allUseCases": "すべてのユースケース",
     "faq": {
       "title": "よくある質問",
-      "whatCanDo": {
-        "question": "ERGで何ができますか？",
-        "answer": "ERGはDeFiアプリケーション、NFTマーケットプレイス、プライバシー重視のトランザクション、オラクルプールでのステーキング、トランザクション手数料の支払いに使用できます。Ergoエコシステムは幅広いユースケースを提供しています。"
-      },
-      "defiProtocols": {
-        "question": "Ergoで利用できるDeFiプロトコルは何ですか？",
-        "answer": "Ergoは分散型取引所（DEX）、レンディングプラットフォーム、SigmaUSDのようなステーブルコインプロトコルなど、様々なDeFiプロトコルをホストしています。エコシステムは継続的に成長しています。"
-      },
-      "createNfts": {
-        "question": "ErgoでNFTを作成・取引できますか？",
-        "answer": "はい！Ergoはプロトコルレベルでネイティブなサポートを持っています。SkyHarborのようなプラットフォームでNFTを低手数料でミント、購入、販売、取引できます。"
-      },
-      "privacyWork": {
-        "question": "Ergoのプライバシーはどのように機能しますか？",
-        "answer": "Ergoはリング署名やゼロ知識証明を含む高度なプライバシー機能のためにSigmaプロトコルを使用しています。ErgoMixerはERGとトークンの非インタラクティブかつ非カストディアルなミキシングを可能にします。"
-      },
       "items": [
         {
           "id": "defi-on-ergo",
@@ -462,17 +134,15 @@
     },
     "getErg": {
       "title": "ERGを入手する",
-      "subtitle": "Ergoエコシステムのネイティブ通貨であるERGを取得するためのガイド。あなたに最適な方法を選んでください。",
       "description": "法定通貨で購入、CEXで取引、またはDEXでスワップ — あなたに合った方法を選びましょう。",
       "seo": {
         "title": "ERGの入手方法 | 取引所・DEXでErgoを購入する",
-        "description": "ERGトークン購入の完全ガイド。20以上の取引所を比較し、最良のレートを見つけてErgoの取引を始めましょう。CEXとDEXのオプション、ステップバイステップの手順付き。",
+        "description": "ERG購入ガイド：取引所を比較し、中央集権型と分散型の選択肢を確認して、手順に沿って進めましょう。",
         "keywords": "ERG購入, Ergo入手, ERG取引所, Ergoの購入先, ERG取引, Ergo暗号通貨, ERGトークン, Ergoコイン購入",
         "ogTitle": "ERGの購入 - 完全な取引所ガイド",
         "ogDescription": "ERGを購入するための最良の取引所を見つける。レート、手数料を比較してErgoを始めましょう。",
-        "ogAlt": "ERG購入ガイド",
         "twitterTitle": "ERGの購入先 | 取引所ガイド",
-        "twitterDescription": "ERGを購入するための20以上の取引所を比較。最良のレートを見つけて取引を始めましょう。"
+        "twitterDescription": "ERGを扱う取引所を比較して、取引を始めましょう。"
       },
       "hero": {
         "title": "入手する",
@@ -500,20 +170,13 @@
         "description": "あなたの好みと場所に基づいて、ERGを取得する最も便利な方法を選択してください"
       },
       "tabs": {
-        "buyWithFiat": "法定通貨で購入",
         "cex": "中央集権型取引所",
         "dex": "分散型取引所"
       },
       "buttons": {
         "buy": "購入",
         "trade": "取引",
-        "swap": "スワップ",
-        "buyWithFiat": "法定通貨で購入",
-        "viewExchanges": "取引所を見る"
-      },
-      "badges": {
-        "soon": "近日公開",
-        "bounty": "バウンティ"
+        "swap": "スワップ"
       },
       "whatsNext": {
         "title": "次は何を？",
@@ -533,30 +196,18 @@
         "title": "市場のアップデートと分析",
         "description": "最新のERG市場分析、価格アラート、投資インサイトをメールボックスにお届けします"
       },
-      "waysToGetErg": {
-        "title": "ERGの入手方法",
-        "fiatOnRamp": "法定通貨オンランプ",
-        "cex": "中央集権型取引所（CEX）",
-        "dex": "分散型取引所（DEX）"
-      },
       "onRamp": {
-        "title": "法定通貨で購入（オンランプ）",
-        "subtitle": "ERGを取得する最も簡単な方法は、オンランプサービスを通じて法定通貨で直接購入することです。",
         "services": {
           "banxa": {
             "name": "Banxa",
-            "description": "クレジットカードまたは銀行振込でERGを直接購入する。始めるための簡単な方法。"
+            "description": "カード、銀行振込などの支払い方法で ERG を購入できます"
           },
           "onramper": {
-            "name": "Onramper",
             "description": "アグリゲーター: 20以上のプロバイダーと130以上の支払い方法で法定通貨からERGを購入。高速、グローバル、簡単。"
-          },
-          "visitButton": "{name}を訪問する"
+          }
         }
       },
       "cex": {
-        "title": "中央集権型取引所（CEX）で購入",
-        "subtitle": "確立された暗号通貨取引所でERGと交換取引する。通常、アカウントの作成と本人確認（KYC）が必要です。",
         "exchanges": {
           "gateio": {
             "name": "Gate.io",
@@ -571,19 +222,15 @@
             "description": "ERG/USDTを含む幅広い資産で知られる取引所。"
           },
           "htx": {
-            "name": "HTX（Huobi）",
             "description": "ERG/USDT取引ペアが利用可能なグローバルCEX。"
           },
           "coinex": {
-            "name": "Coinex",
             "description": "KYC不要でERG/USDTをサポートする取引所。"
           }
         },
-        "tradeButton": "取引"
+        "pair": "ERG/USDT ペアを扱う中央集権型取引所"
       },
       "dex": {
-        "title": "分散型取引所（DEX）でスワップ",
-        "subtitle": "他のブロックチェーン上のラップドERG（rsERG）を使用して、分散型取引所でアセットとスワップする。これは互換性のあるウォレットが必要なより高度な方法です。",
         "exchanges": {
           "aster": {
             "name": "Aster",
@@ -591,70 +238,64 @@
           },
           "hyperliquid": {
             "name": "Hyperliquid",
-            "description": "深い流動性を持つ分散型デリバティブ取引所でERGの永続契約を取引する。"
+            "description": "Hyperliquid の現物取引に ERG を追加するための報奨金があります"
           },
           "pancakeswap": {
             "name": "PancakeSwap",
-            "description": "Binance Smart Chain上でrsERG（ラップドERG）をスワップする。"
+            "description": "BNB Smart Chain 上の取引所。ラップド ERG（rsERG）を扱います"
           },
           "uniswap": {
             "name": "Uniswap",
-            "description": "EthereumネットワークでrsERGを取引する。"
+            "description": "Ethereum 上の取引所。ラップド ERG（rsERG）を扱います"
           },
           "splash": {
             "name": "Splash",
-            "description": "ラップドErgoアセットをサポートするCardanoネットワーク上のDEX。"
+            "description": "Cardano 上の取引所。ラップド ERG（rsERG）を扱います"
           }
         },
-        "goToSwap": "スワップに移動"
+        "badges": {
+          "soon": "近日公開",
+          "bounty": "報奨金"
+        }
       },
       "security": {
-        "title": "常にセキュリティを確保する",
-        "description": "取引所でERGを取得した後は、秘密鍵を管理する個人ウォレットに引き出すことが重要です。暗号通貨の格言を覚えておいてください: 「鍵がなければ、暗号通貨もない。」",
-        "findWallet": "安全なウォレットはこちらで見つかります"
+        "description": "取引所でERGを取得した後は、秘密鍵を管理する個人ウォレットに引き出すことが重要です。暗号通貨の格言を覚えておいてください: 「鍵がなければ、暗号通貨もない。」"
       },
       "schema": {
         "exchangeList": {
-          "name": "ERG取引所ディレクトリ",
           "description": "ERGトークンを購入できる取引所の完全リスト",
           "items": [
             {
-              "name": "KuCoin",
-              "url": "https://www.kucoin.com",
               "description": "高いERG流動性を持つ主要取引所"
             },
             {
-              "name": "Gate.io",
-              "url": "https://www.gate.io",
               "description": "ERGをサポートする人気の取引所"
             },
             {
               "name": "CoinEx",
-              "url": "https://www.coinex.com",
               "description": "ERG取引ペアを持つ取引所"
             }
           ]
         },
         "faq": {
           "whereToBuy": {
-            "question": "ERGはどこで購入できますか?",
-            "answer": "ERG is available on major exchanges like KuCoin, Gate.io, CoinEx, and Huobi, plus verified non-custodial routes where active liquidity exists. Spectrum Finance is historical/frozen since February 2024, so verify any live venue before trading. Choose based on your region and preferred payment method."
+            "question": "ERG はどこで買えますか？",
+            "answer": "ERG は、KuCoin、Gate.io、CoinEx などの中央集権型取引所と、分散型取引所で取引されています。地域と支払い方法で選び、ペアが現在も取り扱われているか確認してください。"
           },
           "bestExchange": {
-            "question": "ERGを購入するための最良の取引所はどこですか?",
-            "answer": "KuCoinは通常ERG取引で最も高い流動性と取引量を持っていますが、最良の取引所はお住まいの地域、本人確認要件、希望する取引ペアによって異なります。"
+            "question": "ERG の購入に最適な取引所はどこですか？",
+            "answer": "誰にとっても最適な取引所はありません。ERG ペアの取引量、手数料、本人確認を比べ、お住まいの国で利用できるか確認してください。"
           },
           "buyWithFiat": {
-            "question": "法定通貨でERGを購入できますか?",
-            "answer": "はい、KuCoinなどの一部の取引所では、クレジットカードや銀行振込でERGを直接購入できます。または、USDT/BTCを先に購入してERGと交換することもできます。"
+            "question": "通常のお金で ERG を買えますか？",
+            "answer": "はい。カード払いや銀行振込で ERG を販売するサービスがあります。先に USDT や BTC を買い、ERG に交換することもできます。"
           },
           "storage": {
-            "question": "購入後にERGはどのように保管しますか?",
-            "answer": "ERGはNautilus（ブラウザ）、Satergo（デスクトップ）、SAFEW（モバイル）などの公式ウォレットに保管してください。大量の資産を長期間取引所に残さないようにしてください。"
+            "question": "購入した ERG はどう保管しますか？",
+            "answer": "自分だけが管理するウォレットに出金してください。ブラウザーなら Nautilus、パソコンなら Satergo、スマートフォンなら Ergo Wallet があります。大きな金額を取引所に長く置かないでください。"
           }
         },
         "howTo": {
-          "name": "ERGトークンの購入方法",
           "description": "Ergo暗号通貨の購入ステップバイステップガイド",
           "steps": {
             "chooseExchange": {
@@ -803,7 +444,6 @@
           "name": "SigmaUSD",
           "description": "AgeUSDプロトコルを使用したErgo初のアルゴリズムステーブルコイン",
           "status": "稼働中",
-          "tvl": "$2.5M以上",
           "features": {
             "feature1": "ERG担保",
             "feature2": "デュアルトークンモデル",
@@ -814,7 +454,6 @@
           "name": "Gluon Gold",
           "description": "ErgoのオラクルプールをE利用した金担保ステーブルコイン",
           "status": "開発中",
-          "tvl": "未定",
           "features": {
             "feature1": "金ペッグ",
             "feature2": "オラクル駆動",
@@ -925,7 +564,7 @@
     "privacy": {
       "title": "プライバシーと機密性",
       "subtitle": "監視が増大する世界における金融プライバシー",
-      "description": "完全なプライバシーのための非カストディアルミキサー、ステルスアドレス、ゼロ知識証明。",
+      "description": "ノンカストディアルのミキシング、ステルスアドレス、ゼロ知識証明。必要なときに自分で選んで使うプライバシーツールです。",
       "lastUpdated": "最終更新：",
       "meta": {
         "slug": "privacy",
@@ -934,7 +573,7 @@
       },
       "seo": {
         "title": "Ergoのプライバシーと機密性 | 金融プライバシーソリューション",
-        "description": "Ergoでプライバシーを保護するアプリケーションを構築する。完全な金融プライバシーのための非カストディアルミキサー、ステルスアドレス、ゼロ知識証明、リング署名。",
+        "description": "Ergo のプライバシーツール：ノンカストディアルのミキシング、ステルスアドレス、ゼロ知識証明、リング署名。何を隠し、何が公開されたままかを説明します。",
         "keywords": "プライバシー、機密性、ErgoMixer、ステルスアドレス、ゼロ知識証明、リング署名、金融プライバシー、匿名トランザクション",
         "ogTitle": "Ergoのプライバシーと機密性",
         "ogDescription": "監視が増大する世界における金融プライバシー。非カストディアルミキサーとゼロ知識証明。",
@@ -980,9 +619,9 @@
           "title": "リング署名",
           "description": "どのメンバーかを明かさずにグループのメンバーとしてトランザクションに署名する"
         },
-        "confidentialAssets": {
-          "title": "機密資産",
-          "description": "検証可能性を維持しながら資産タイプと金額を隠す"
+        "staysPublic": {
+          "title": "公開されたままのもの",
+          "description": "金額とトークンの種類はチェーン上で見えます。ミキシングが隠すのはアドレス間のつながりで、金額ではありません。"
         },
         "privacyPools": {
           "title": "プライバシープール",
@@ -1004,8 +643,8 @@
             "point1": "ゼロ知識証明のためのシグマプロトコル",
             "point2": "署名者の曖昧性のためのリング署名",
             "point3": "受信者プライバシーのためのステルスアドレス",
-            "point4": "トランザクションミキシングのためのCoinJoin++",
-            "point5": "金額プライバシーのための機密資産"
+            "point4": "ZeroJoin によるコインのミキシング",
+            "point5": "公開されたまま：金額とトークンの種類"
           }
         },
         "ergomixer": {
@@ -1045,7 +684,7 @@
           "description": "プライバシー強化のための非カストディアル・非インタラクティブミキサー",
           "status": "稼働中",
           "features": {
-            "feature1": "CoinJoin++",
+            "feature1": "ZeroJoin プロトコル",
             "feature2": "信頼されたセットアップなし",
             "feature3": "Torサポート"
           }
@@ -1060,25 +699,14 @@
             "feature3": "SPV互換"
           }
         },
-        "sigmaUsdPrivacy": {
-          "name": "SigmaUSDプライバシー",
-          "description": "ステーブルコイントランザクションのプライバシー機能",
-          "status": "開発中",
-          "features": {
-            "feature1": "プライベートミンティング",
-            "feature2": "シールド転送",
-            "feature3": "機密残高"
-          }
-        },
-        "learnMore": "詳しく学ぶ",
-        "comingSoon": "近日公開"
+        "learnMore": "詳しく学ぶ"
       },
       "faq": {
         "title": "よくある質問",
         "subtitle": "Ergoのプライバシーに関するよくある質問",
         "howErgoMixerWorks": {
           "question": "ErgoMixerはどのようにプライバシーを提供しますか？",
-          "answer": "ErgoMixerは中央の当事者を信頼せずにユーザーが他者とコインをミックスできるCoinJoin++プロトコルを使用します。ErgoのシグマプロトコルをE活用してプライバシーを確保しながらセキュリティを維持する複雑な支出条件を作成します。"
+          "answer": "ErgoMixer は ZeroJoin プロトコルを使います。コインは、中央の管理者なしで、全員が同時にオンラインになることもなく、他の利用者のコインと複数のラウンドを通ります。これにより、古いアドレスと新しいアドレスのつながりが切れます。金額とトークンの種類は公開されたままで、結果は、ミキシングをする人の数と、その後のコインの使い方に左右されます。"
         },
         "whatAreSigmaProtocols": {
           "question": "シグマプロトコルとは何ですか？",
@@ -1094,7 +722,7 @@
         },
         "whatMakesErgoDifferent": {
           "question": "ErgoのプライバシーはE他のチェーンと何が違いますか？",
-          "answer": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
+          "answer": "ErgoのeUTXOモデルは、アカウント型のシステムよりもともとプライバシーに優れています。ネイティブなSigmaプロトコル、任意のプライバシーツール、トラステッドセットアップ不要という特長と合わせ、プライバシーと透明性の独自のバランスを実現します。"
         }
       },
       "cta": {
@@ -1359,7 +987,7 @@
     },
     "bridges": {
       "title": "クロスチェーンブリッジ",
-      "subtitle": "ブロックチェーン間の安全でトラストレスな価値転送",
+      "subtitle": "Ergo と他のブロックチェーンの間で資産を移動",
       "description": "マルチシグセキュリティを備えた分散型ブリッジ。中央管理不要。",
       "lastUpdated": "最終更新:",
       "meta": {
@@ -1369,10 +997,10 @@
       },
       "seo": {
         "title": "Ergoのクロスチェーンブリッジ | 相互運用ソリューション",
-        "description": "Ergoでクロスチェーンブリッジを構築・利用しましょう。トラストレス転送、マルチシグセキュリティ、安全なブロックチェーン相互運用のための分散型バリデーター。",
+        "description": "Ergo のクロスチェーンブリッジ：Rosen Bridge がネットワーク間で資産を移す仕組み、送金を承認する主体、知っておきたいリスク。",
         "keywords": "クロスチェーンブリッジ, Rosen Bridge, ブロックチェーン相互運用性, ラップドアセット, アトミックスワップ, マルチチェーン, トラストレス転送",
         "ogTitle": "Ergoのクロスチェーンブリッジ",
-        "ogDescription": "Rosen Bridgeによる安全でトラストレスなブロックチェーン間の価値転送。",
+        "ogDescription": "Rosen Bridge で Ergo と他のブロックチェーンの間の資産を移動できます。",
         "twitterTitle": "Ergoのクロスチェーンブリッジ",
         "twitterDescription": "Ergoをマルチチェーンエコシステムに接続する"
       },
@@ -1400,8 +1028,8 @@
         "title": "ブリッジ機能",
         "subtitle": "Ergoをマルチチェーンエコシステムに接続する",
         "trustlessTransfers": {
-          "title": "トラストレス転送",
-          "description": "中央管理者に依存せずにチェーン間でアセットを移動する"
+          "title": "単独の管理者はいない",
+          "description": "独立したウォッチャーが送金を報告し、ガードのグループが共同で署名します"
         },
         "multiSignatureSecurity": {
           "title": "マルチシグセキュリティ",
@@ -1485,25 +1113,6 @@
             "chain3": "Ethereum"
           }
         },
-        "spectrumBridge": {
-          "name": "Spectrum Bridge",
-          "description": "DeFiアプリケーション向けクロスチェーン流動性ブリッジ",
-          "status": "開発中",
-          "chains": {
-            "chain1": "Cardano",
-            "chain2": "BSC"
-          }
-        },
-        "graviton": {
-          "name": "Graviton",
-          "description": "オラクル検証付きマルチチェーンブリッジプロトコル",
-          "status": "計画中",
-          "chains": {
-            "chain1": "Ethereum",
-            "chain2": "Polygon",
-            "chain3": "Avalanche"
-          }
-        },
         "visitBridge": "ブリッジを訪問する",
         "comingSoon": "近日公開"
       },
@@ -1516,11 +1125,11 @@
         },
         "whatIsRosenBridge": {
           "question": "Rosen Bridgeとは何ですか?",
-          "answer": "Rosen BridgeはErgoの主力分散型ブリッジソリューションです。ウォッチャーとガードのネットワークを使用して、単一障害点なしにErgoと他のブロックチェーン間のトラストレスなアセット転送を実現します。"
+          "answer": "Rosen Bridge は、Ergo と他のブロックチェーンを結ぶ主要なブリッジです。独立したウォッチャーが送金を報告し、連合型のガードのグループが確認して共同で署名します。誰も単独では資金を動かせませんが、ブリッジはガードの過半数が誠実であることを前提としています。"
         },
         "areBridgedAssetsSecure": {
           "question": "ブリッジされたアセットは安全ですか?",
-          "answer": "はい、ブリッジされたアセットはマルチシグコントラクトと分散型バリデーターネットワークによって保護されています。元のアセットは安全なコントラクトにロックされており、ラップドバージョンは1:1の裏付けを維持します。"
+          "answer": "リスクのないブリッジはありません。元の資産はマルチシグでロックされ、ラップドトークンは 1 対 1 で裏付けられます。これは、ガードの過半数が誠実で、ソフトウェアに重大な欠陥がない場合に成り立ちます。リスクを取れる範囲の資産だけを、まず少額から移してください。"
         },
         "whichChainsConnect": {
           "question": "Ergoはどのチェーンに接続できますか?",
@@ -1547,7 +1156,7 @@
           "useRosenBridge": {
             "title": "Rosen Bridgeを使う",
             "subtitle": "ブリッジを始める",
-            "description": "最も安全で分散型のブリッジプロトコルを使用して、Ergoと他のブロックチェーン間でアセットをブリッジする"
+            "description": "Rosen Bridge で Ergo と他のブロックチェーンの間の資産を移動"
           },
           "developerDocs": {
             "title": "開発者ドキュメント",
@@ -1700,28 +1309,7 @@
             "feature3": "トークン配布"
           }
         },
-        "ergoPadDao": {
-          "name": "ErgoPad DAO",
-          "description": "コミュニティ主導のローンチパッドとインキュベーター",
-          "status": "稼働中",
-          "features": {
-            "feature1": "ステーキングガバナンス",
-            "feature2": "収益分配",
-            "feature3": "プロジェクト資金調達"
-          }
-        },
-        "sigmaDao": {
-          "name": "SigmaDAO",
-          "description": "プロトコルガバナンスの実験的DAO",
-          "status": "開発中",
-          "features": {
-            "feature1": "二次投票",
-            "feature2": "委任",
-            "feature3": "タイムロック提案"
-          }
-        },
-        "visitDao": "DAOを訪問する",
-        "comingSoon": "近日公開"
+        "visitDao": "DAOを訪問する"
       },
       "faq": {
         "title": "よくある質問",
@@ -2129,18 +1717,7 @@
             "feature3": "データ検証"
           }
         },
-        "defiNetwork": {
-          "name": "DeFi Oracle Network",
-          "description": "DeFiプロトコル専用のオラクル",
-          "status": "開発中",
-          "features": {
-            "feature1": "マルチアセットフィード",
-            "feature2": "TWAPオラクル",
-            "feature3": "ボラティリティデータ"
-          }
-        },
-        "viewOracle": "オラクルを見る",
-        "comingSoon": "近日公開"
+        "viewOracle": "オラクルを見る"
       },
       "faq": {
         "title": "よくある質問",
@@ -2163,7 +1740,7 @@
         },
         "howReliablePriceFeeds": {
           "question": "オラクルの価格フィードはどれほど信頼性がありますか?",
-          "answer": "Ergoのオラクルプールは複数の独立したデータソースとコンセンサスメカニズムを使用して信頼性を確保します。履歴データでは、エポックごとに更新される正確な価格フィードで99.9%以上の稼働率が示されています。"
+          "answer": "Ergoのオラクルプールは、複数の独立したデータソースと合意の手順を使います。信頼性は稼働中のオペレーターの数に左右されるため、利用する前にプールの最終更新時刻を確認してください。"
         }
       },
       "cta": {
@@ -2317,37 +1894,7 @@
       },
       "projects": {
         "title": "ゲームプロジェクト",
-        "subtitle": "Ergo上で構築されているゲーム",
-        "blitzTcg": {
-          "name": "Blitz TCG",
-          "description": "オンチェーンカード所有権を持つトレーディングカードゲーム",
-          "status": "開発中",
-          "features": {
-            "feature1": "コレクティブルカード",
-            "feature2": "トーナメント対戦",
-            "feature3": "カードトレード"
-          }
-        },
-        "ergoRacer": {
-          "name": "ErgoRacer",
-          "description": "NFT車両とコースを使ったレーシングゲーム",
-          "status": "コンセプト",
-          "features": {
-            "feature1": "カスタム車両",
-            "feature2": "コース所有権",
-            "feature3": "レーシングリーグ"
-          }
-        },
-        "cyberPunks": {
-          "name": "CyberPunks",
-          "description": "サイバーパンクテーマのコレクティブルゲーム",
-          "status": "稼働中",
-          "features": {
-            "feature1": "ユニークなアバター",
-            "feature2": "レアリティシステム",
-            "feature3": "コミュニティイベント"
-          }
-        }
+        "subtitle": "Ergo上で構築されているゲーム"
       },
       "faq": {
         "title": "よくある質問",
@@ -2408,166 +1955,6 @@
         }
       }
     },
-    "mining": {
-      "title": "ERGのマイニング",
-      "subtitle": "プール、ハードウェア、最適化の包括的なガイドでErgoのマイニングを始めましょう",
-      "poolsTitle": "マイニングプール",
-      "hardwareTitle": "ハードウェア要件",
-      "softwareTitle": "マイニングソフトウェア",
-      "optimizationTitle": "最適化のヒント",
-      "ctaTitle": "マイニングを始める準備はできましたか?",
-      "active": "稼働中",
-      "inactive": "停止中",
-      "recommended": "推奨",
-      "alternative": "代替",
-      "poolUrl": "プールURL",
-      "poolFee": "プール手数料",
-      "minPayout": "最低支払額",
-      "performance": "パフォーマンス",
-      "difficulty": "難易度",
-      "download": "ダウンロード",
-      "ctaButtons": {
-        "readGuide": "マイニングガイド全文を読む",
-        "viewCode": "マイニングソフトウェアを見る"
-      },
-      "pools": {
-        "0": {
-          "name": "HeroMiners",
-          "url": "https://ergo.herominers.com",
-          "fee": "1%",
-          "minPayout": "1 ERG",
-          "features": {
-            "0": "グローバルサーバー",
-            "1": "リアルタイム統計",
-            "2": "モバイルアプリ"
-          }
-        },
-        "1": {
-          "name": "2Miners",
-          "url": "https://2miners.com/erg-mining-pool",
-          "fee": "1%",
-          "minPayout": "0.1 ERG",
-          "features": {
-            "0": "低レイテンシ",
-            "1": "詳細な統計",
-            "2": "自動支払い"
-          }
-        },
-        "2": {
-          "name": "WoolyPooly",
-          "url": "https://woolypooly.com/en/coin/erg",
-          "fee": "0.9%",
-          "minPayout": "1 ERG",
-          "features": {
-            "0": "低手数料",
-            "1": "高稼働率",
-            "2": "複数のリージョン"
-          }
-        },
-        "3": {
-          "name": "Flypool",
-          "url": "https://erg.flypool.org",
-          "fee": "1%",
-          "minPayout": "0.1 ERG",
-          "features": {
-            "0": "プロフェッショナルサービス",
-            "1": "高度なモニタリング",
-            "2": "24時間365日サポート"
-          }
-        }
-      },
-      "hardware": {
-        "gpu": {
-          "category": "GPUマイニング",
-          "requirements": {
-            "0": "最低4GB VRAM",
-            "1": "AMD RX 6000以上またはNVIDIA RTX 30以上",
-            "2": "安定した電源",
-            "3": "良好な冷却システム"
-          },
-          "performance": "高",
-          "difficulty": "中"
-        },
-        "cpu": {
-          "category": "CPUマイニング",
-          "requirements": {
-            "0": "最新のマルチコアプロセッサ",
-            "1": "十分なRAM（8GB以上）",
-            "2": "安定したシステム"
-          },
-          "performance": "低",
-          "difficulty": "簡単"
-        },
-        "memory": {
-          "category": "メモリ要件",
-          "requirements": {
-            "0": "推奨16GB RAM",
-            "1": "高速SSDストレージ",
-            "2": "信頼性の高いインターネット接続"
-          },
-          "performance": "重要",
-          "difficulty": "簡単"
-        }
-      },
-      "software": {
-        "0": {
-          "name": "T-Rex Miner",
-          "type": "NVIDIA GPU",
-          "features": {
-            "0": "高パフォーマンス",
-            "1": "簡単な設定",
-            "2": "定期的なアップデート"
-          },
-          "link": "https://github.com/trexminer/T-Rex"
-        },
-        "1": {
-          "name": "TeamRedMiner",
-          "type": "AMD GPU",
-          "features": {
-            "0": "AMD向け最適化",
-            "1": "安定したマイニング",
-            "2": "良好なサポート"
-          },
-          "link": "https://github.com/todxx/teamredminer"
-        },
-        "2": {
-          "name": "NBMiner",
-          "type": "ユニバーサル",
-          "features": {
-            "0": "クロスプラットフォーム",
-            "1": "ユーザーフレンドリー",
-            "2": "充実したドキュメント"
-          },
-          "link": "https://github.com/NebuTech/NBMiner"
-        }
-      },
-      "optimization": {
-        "0": {
-          "category": "電力効率",
-          "tips": {
-            "0": "GPUをアンダーボルトする",
-            "1": "電力制限を最適化する",
-            "2": "温度をモニタリングする"
-          }
-        },
-        "1": {
-          "category": "パフォーマンスチューニング",
-          "tips": {
-            "0": "メモリクロックを調整する",
-            "1": "コアクロックを微調整する",
-            "2": "マイニングプロファイルを使用する"
-          }
-        },
-        "2": {
-          "category": "システム最適化",
-          "tips": {
-            "0": "専用マイニングOSを使用する",
-            "1": "不要なサービスを無効化する",
-            "2": "定期的なメンテナンスを行う"
-          }
-        }
-      }
-    },
     "whyErgo": "DeFiとマイニングにErgoを選ぶ理由",
     "seeComparison": "比較を確認する",
     "hoverTexts": {
@@ -2581,430 +1968,10 @@
       "gaming": "ゲームを始める",
       "default": "詳しく学ぶ"
     },
-    "defiConstruction": {
-      "title": "ErgoのDeFi",
-      "subtitle": "分散型ファイナンスの未来がErgoで構築されています。高度なプロトコル、革新的なプリミティブ、持続可能なイールド。",
-      "badge": "近日公開 - 次世代DeFiを最初に体験しよう",
-      "countdown": {
-        "days": "日",
-        "hours": "時間",
-        "minutes": "分",
-        "seconds": "秒",
-        "launching": "予定公開日"
-      },
-      "features": [
-        {
-          "title": "高度なAMM",
-          "description": "集中流動性を備えた次世代自動マーケットメーカー"
-        },
-        {
-          "title": "イールドファーミング",
-          "description": "革新的なトークノミクスによる持続可能なイールド機会"
-        },
-        {
-          "title": "セキュアなプロトコル",
-          "description": "形式検証による実績のあるスマートコントラクト"
-        },
-        {
-          "title": "超高速",
-          "description": "最小限の手数料でサブ秒のトランザクション"
-        }
-      ],
-      "whatsComing": {
-        "title": "近日公開予定",
-        "subtitle": "次世代の分散型ファイナンス向けに設計された革命的なDeFiプロトコル",
-        "items": [
-          "包括的なプロトコル比較ダッシュボード",
-          "リアルタイムTVLとボリュームトラッキング",
-          "クロスチェーンDeFi機会",
-          "リスク評価ツール",
-          "ポートフォリオ管理機能"
-        ]
-      },
-      "communityCta": {
-        "title": "Ergoコミュニティに参加",
-        "description": "金融の未来を構築している開発者、トレーダー、DeFiエンthusiast と繋がりましょう。"
-      },
-      "cta": {
-        "title": "公開時に通知を受け取る",
-        "description": "新しいDeFiハブを最初に探索しましょう。アップデートのサインアップはこちら。"
-      }
-    }
-  },
-  "usePages": {
-    "common": {
-      "whatsNext": "次は",
-      "whatsNextHighlight": "何を？",
-      "documentation": "ドキュメント",
-      "developerDocs": "開発者ドキュメント",
-      "startBuilding": "構築を始める",
-      "learnMore": "詳しく学ぶ"
-    }
-  },
-  "useBabelFees": {
-    "title": "Babel Fees",
-    "description": "Ergo上で任意のトークンでトランザクション手数料を支払う",
-    "subtitle": "柔軟な手数料支払いシステム"
-  },
-  "useBridges": {
-    "title": "クロスチェーンブリッジ",
-    "description": "Ergoを他のブロックチェーンネットワークに接続する",
-    "subtitle": "トラストレスな相互運用ソリューション"
-  },
-  "useDaos": {
-    "title": "DAO・ガバナンス",
-    "description": "Ergo上の分散型自律組織",
-    "subtitle": "コミュニティ主導の意思決定"
-  },
-  "useGaming": {
-    "title": "ゲーム・メタバース",
-    "description": "ブロックチェーンゲームとバーチャルワールドアプリケーション",
-    "subtitle": "プレイトゥアーンとNFTゲーミング"
-  },
-  "useGetErg": {
-    "title": "ERGを入手する",
-    "description": "さまざまな方法でERGトークンを取得する方法",
-    "subtitle": "取引所、マイニング、収益機会"
-  },
-  "useGuides": {
-    "title": "ユースケースガイド",
-    "description": "Ergoアプリケーション使用の実践的チュートリアル",
-    "subtitle": "ステップバイステップの実装ガイド"
-  },
-  "useIdentity": {
-    "title": "デジタルアイデンティティ",
-    "description": "Ergo上の自己主権型アイデンティティソリューション",
-    "subtitle": "プライバシー保護のアイデンティティ管理"
-  },
-  "useMining": {
-    "title": "マイニング",
-    "description": "AutolykosプルーフオブワークアルゴリズムでERGをマイニングする",
-    "subtitle": "ソロとプールマイニングガイド"
-  },
-  "useNfts": {
-    "title": "NFT・デジタルアセット",
-    "description": "ErgoでNFTを作成、取引、管理する",
-    "subtitle": "豊富なメタデータとスマートコントラクト機能"
-  },
-  "useOracles": {
-    "title": "オラクルプール",
-    "description": "スマートコントラクトのための分散型データフィード",
-    "subtitle": "信頼性の高いオフチェーンデータ統合"
-  },
-  "usePrivacy": {
-    "title": "プライバシーアプリケーション",
-    "description": "金融プライバシーツールとミキシングサービス",
-    "subtitle": "機密トランザクションとアセット保護"
-  },
-  "useStablecoins": {
-    "title": "ステーブルコイン",
-    "description": "Ergo上に構築されたアルゴリズム型ステーブルコイン",
-    "subtitle": "分散型の安定した価値保存"
-  },
-  "useCasesData": {
-    "tagLabels": {
-      "stablecoin": "ステーブルコイン",
-      "algorithmic": "アルゴリズム型",
-      "collateral": "担保",
-      "mixer": "ミキサー",
-      "stealth": "ステルス",
-      "zeroKnowledge": "ゼロ知識",
-      "bridge": "ブリッジ",
-      "interoperability": "相互運用性",
-      "multichain": "マルチチェーン",
-      "dao": "DAO",
-      "governance": "ガバナンス",
-      "community": "コミュニティ",
-      "nft": "NFT",
-      "royalties": "ロイヤリティ",
-      "dynamic": "ダイナミック",
-      "oracles": "オラクル",
-      "dataFeeds": "データフィード",
-      "prediction": "予測",
-      "identity": "アイデンティティ",
-      "reputation": "レピュテーション",
-      "did": "DID",
-      "gaming": "ゲーム",
-      "metaverse": "メタバース"
-    },
-    "stablecoins": {
-      "title": "アルゴリズム型ステーブルコイン",
-      "subtitle": "中央集権的なコントロールなしの安定した価値保存",
-      "description": "革新的なAgeUSDプロトコルによる過剰担保型ステーブルコイン。"
-    },
-    "privacy": {
-      "title": "プライバシー・機密性",
-      "subtitle": "監視が強まる世界における金融プライバシー",
-      "description": "完全なプライバシーのための非カストディアル型ミキサー、ステルスアドレス、ゼロ知識証明。"
-    },
-    "bridges": {
-      "title": "クロスチェーンブリッジ",
-      "subtitle": "ブロックチェーン間の安全でトラストレスな価値転送",
-      "description": "マルチシグセキュリティを備えた分散型ブリッジ。中央管理不要。"
-    },
-    "daos": {
-      "title": "DAO・オルタナティブエコノミー",
-      "subtitle": "コミュニティガバナンスと代替経済システム",
-      "description": "コンポーザブルなDAOインフラ: トレジャリー、投票、利益分配。"
-    },
-    "nfts": {
-      "title": "NFT・デジタルアセット",
-      "subtitle": "真のデジタル所有権、動的プロパティ",
-      "description": "オンチェーンメタデータ、プロトコルロイヤリティ、プログラマブルNFT。"
-    },
-    "oracles": {
-      "title": "オラクル・データフィード",
-      "subtitle": "現実世界のデータをオンチェーンに",
-      "description": "分散型オラクルプールがDeFi・予測市場に外部データを提供する。"
-    },
-    "identity": {
-      "title": "アイデンティティ・レピュテーション",
-      "subtitle": "自己主権型アイデンティティとWeb3レピュテーション",
-      "description": "分散型識別子（DID）、Sybil耐性、レピュテーションシステム。"
-    },
-    "gaming": {
-      "title": "ゲーム・メタバース",
-      "subtitle": "次世代ゲームアセットとデジタルワールド",
-      "description": "プログラマブルなゲームトークン、NFT駆動のエコノミー、メタバースインフラ。"
-    },
-    "faq": {
-      "defi-on-ergo": {
-        "question": "ErgoのDeFiは何が違うのですか?",
-        "answer": "ErgoのeUTXOモデルはDeFiに優れたセキュリティとコンポーザビリティを提供します。スマートコントラクトはより予測可能で、コストは確定的であり、並列トランザクション処理によってスケーラビリティが向上します。さらに、オプションのプライバシー機能が金融データを保護します。"
-      },
-      "start-using-ergo": {
-        "question": "Ergoアプリケーションの使用を始めるにはどうすればよいですか?",
-        "answer": "1. NautilusやSAFEWなどのErgoウォレットを取得する\n2. 取引所からERGトークンを入手する\n3. エコシステムのdAppsを探索する\n4. DiscordやTelegramのコミュニティに参加してサポートを得る"
-      },
-      "ergo-vs-ethereum": {
-        "question": "dAppsにおいてErgoはEthereumとどのように違いますか?",
-        "answer": "ErgoはeUTXOモデル（EthereumのアカウントモデルとのDiff比較）を使用し、より優れたセキュリティ、並列処理、予測可能なコストを提供します。ErgoScriptは形式的検証機能により設計上より安全です。ネイティブトークンはスマートコントラクトを必要とせず、より安価で安全です。"
-      },
-      "privacy-features": {
-        "question": "Ergoのプライバシー機能の使用は合法ですか?",
-        "answer": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
-      },
-      "mining-profitable": {
-        "question": "ERGのマイニングはまだ収益性がありますか?",
-        "answer": "マイニングの収益性は電気代、ハードウェア効率、ERGの価格によって異なります。ErgoのASIC耐性のあるAutolykosアルゴリズムはGPUによるマイニングをアクセス可能に保ちます。現在のネットワーク難易度に基づいて潜在的な収益を見積もるにはマイニング計算機を使用してください。"
-      },
-      "developer-resources": {
-        "question": "開発者向けにどのようなリソースが利用可能ですか?",
-        "answer": "Ergoは包括的な開発者リソースを提供します:\n• ErgoScriptのドキュメントとチュートリアル\n• 複数の言語向けSDK（Scala、JS、Python）\n• dApp開発のためのAppKit\n• アクティブな開発者コミュニティとサポート\n• エコシステムプロジェクトのグラントプログラム"
-      }
-    }
-  },
-  "getErg": {
-    "title": "ERGを入手する - Ergo暗号通貨を購入する",
-    "description": "取引所、DEX、P2PプラットフォームでERGトークンを購入できる場所を見つける",
-    "seo": {
-      "title": "ERGを入手する - Ergo暗号通貨の購入方法 | 取引所ガイド",
-      "description": "ERGトークンをどこでどのように購入するかの完全ガイド。Ergo暗号通貨を購入するための最良の取引所、DEX、プラットフォームを見つけましょう。",
-      "keywords": "ERG購入, Ergo取引所, ERGトークン入手, ERG取引, 暗号通貨取引所, DEX Ergo"
-    },
-    "hero": {
-      "title": "ERGを入手する",
-      "subtitle": "Ergoエコシステムへの入口",
-      "description": "ERGトークンを購入、取引、保管できる場所を発見する",
-      "cta": {
-        "exploreExchanges": "取引所を探索する",
-        "viewGuide": "ガイドを見る"
-      }
-    },
-    "exchanges": {
-      "title": "取引所",
-      "centralized": "中央集権型取引所",
-      "decentralized": "分散型取引所",
-      "p2p": "P2Pプラットフォーム"
-    },
-    "heroDescription": "中央集権型取引所、分散型プラットフォーム、またはピアツーピア取引からERGトークンを取得する方法を選択してください",
-    "subDescription": "信頼できる取引所とプラットフォームでERGトークンを取得してErgoの旅を始めましょう",
-    "sections": {
-      "exchanges": {
-        "title": "中央集権型取引所",
-        "description": "高い流動性を持つ確立された暗号通貨取引所でERGを取引する",
-        "viewAll": "すべての取引所を見る",
-        "goToExchange": "取引所に移動"
-      },
-      "dex": {
-        "title": "分散型取引所",
-        "description": "KYCなしでウォレットから直接取引する",
-        "viewAll": "すべてのDEXを見る",
-        "goToSwap": "スワップに移動",
-        "features": {
-          "noKYC": "KYC不要",
-          "selfCustody": "セルフカストディ",
-          "privateTrading": "プライベート取引",
-          "directSwap": "ダイレクトスワップ"
-        }
-      },
-      "p2p": {
-        "title": "P2Pプラットフォーム",
-        "description": "他のユーザーと直接取引する",
-        "viewAll": "すべてのP2Pを見る",
-        "goToPlatform": "プラットフォームに移動",
-        "explorePlatform": "プラットフォームを探索する",
-        "features": {
-          "directTrade": "ダイレクト取引",
-          "multiplePayments": "複数の支払い方法",
-          "escrowProtection": "エスクロー保護",
-          "localCurrency": "地域通貨サポート"
-        }
-      },
-      "security": {
-        "title": "セキュリティ最優先",
-        "description": "購入後は必ず安全なウォレットにERGを保管してください",
-        "findWallet": "ウォレットを探す"
-      },
-      "centralized": {
-        "title": "中央集権型取引所",
-        "description": "法定通貨オンランプと高い流動性を持つ従来の取引所",
-        "viewExchange": "取引所を見る",
-        "features": {
-          "fiatSupport": "法定通貨サポート",
-          "highLiquidity": "高い流動性",
-          "userFriendly": "ユーザーフレンドリー",
-          "mobileApp": "モバイルアプリ"
-        }
-      }
-    },
-    "services": {
-      "cex": {
-        "kucoin": {
-          "name": "KuCoin",
-          "description": "ERG/USDTおよびERG/BTCペアを持つグローバル取引所"
-        },
-        "gateio": {
-          "name": "Gate.io",
-          "description": "ERG取引をサポートする主要取引所"
-        },
-        "coinex": {
-          "name": "CoinEx",
-          "description": "ERGペアを持つユーザーフレンドリーな取引所"
-        },
-        "huobi": {
-          "name": "Huobi",
-          "description": "深いERG流動性を持つ確立された取引所"
-        },
-        "mexc": {
-          "name": "MEXC",
-          "description": "ERG永続契約を持つ急成長中の取引所"
-        },
-        "bitmart": {
-          "name": "BitMart",
-          "description": "ERG取引を持つ人気の取引所"
-        },
-        "tradeogre": {
-          "name": "TradeOgre",
-          "description": "ERG/BTC取引のためのシンプルな取引所"
-        },
-        "probit": {
-          "name": "ProBit",
-          "description": "ERGをサポートする韓国の取引所"
-        }
-      },
-      "dex": {
-        "spectrum": {
-          "name": "Spectrum Finance",
-          "description": "深い流動性を持つネイティブErgo DEX"
-        },
-        "uniswap": {
-          "name": "Uniswap",
-          "description": "EthereumでラップドERGを取引する"
-        },
-        "splash": {
-          "name": "SplashPool",
-          "description": "ERGをサポートするクロスチェーンDEX"
-        }
-      },
-      "p2p": {
-        "localcryptos": {
-          "name": "LocalCryptos",
-          "description": "エスクローサービス付きP2Pプラットフォーム"
-        },
-        "bisq": {
-          "name": "Bisq",
-          "description": "分散型P2P取引ネットワーク"
-        }
-      }
-    },
-    "features": {
-      "liquidity": {
-        "title": "高い流動性",
-        "description": "深い板と競争力のある価格にアクセスする"
-      },
-      "security": {
-        "title": "安全な取引",
-        "description": "実績のあるセキュリティを持つ信頼できるプラットフォームで取引する"
-      },
-      "variety": {
-        "title": "多様なオプション",
-        "description": "ニーズに応じてCEX、DEX、P2Pから選択する"
-      },
-      "global": {
-        "title": "グローバルアクセス",
-        "description": "さまざまな法定通貨ゲートウェイで世界中で利用可能"
-      }
-    },
-    "steps": {
-      "title": "ERGの購入方法",
-      "step1": {
-        "title": "プラットフォームを選ぶ",
-        "description": "ニーズに基づいて取引所を選択する"
-      },
-      "step2": {
-        "title": "アカウントを作成する",
-        "description": "登録し、必要に応じて認証する"
-      },
-      "step3": {
-        "title": "資金を入金する",
-        "description": "アカウントに法定通貨または暗号通貨を追加する"
-      },
-      "step4": {
-        "title": "ERGを購入する",
-        "description": "注文を出して購入を完了する"
-      },
-      "step5": {
-        "title": "引き出す",
-        "description": "ERGをウォレットに転送する"
-      }
-    },
-    "faq": {
-      "title": "よくある質問",
-      "whereToBy": {
-        "question": "ERGはどこで購入できますか?",
-        "answer": "You can buy ERG on centralized exchanges like KuCoin and Gate.io, verified non-custodial routes where active liquidity exists, or P2P platforms."
-      },
-      "minAmount": {
-        "question": "最低購入額はいくらですか?",
-        "answer": "最低額はプラットフォームによって異なります。ほとんどの取引所では10〜20ドル相当のERGから購入可能です。"
-      },
-      "fees": {
-        "question": "一般的な手数料はどのくらいですか?",
-        "answer": "取引所の手数料は1取引あたり0.1%〜0.5%の範囲です。"
-      },
-      "storage": {
-        "question": "ERGを安全に保管するにはどうすればよいですか?",
-        "answer": "最大のセキュリティのために、Ergo Wallet、Nautilus、またはハードウェアウォレットなどの公式Ergoウォレットを使用してください。"
-      },
-      "whereStore": {
-        "question": "ERGはどこに保管すればよいですか?",
-        "answer": "安全な保管のために、Nautilus、SAFEW、またはErgo Mobileなどの公式Ergoウォレットを使用してください。"
-      },
-      "minPurchase": {
-        "question": "ERGの最低購入額はいくらですか?",
-        "answer": "最低額は取引所によって異なり、通常1〜10 ERGです。"
-      },
-      "time": {
-        "question": "どのくらい時間がかかりますか?",
-        "answer": "CEXの購入は即時、DEXのスワップは2〜5分かかります。"
-      }
-    },
-    "cta": {
-      "title": "始める準備はできましたか?",
-      "description": "ERGを取得するための希望の方法を選び、Ergoエコシステムに参加しましょう",
-      "exploreExchanges": "取引所を探索する",
-      "learnMore": "Ergoについて詳しく学ぶ"
+    "agentBanner": {
+      "title": "新しい用途：自律エージェントの支払い",
+      "text": "エージェント同士の支払い、プログラム可能な信用、コミュニティの準備金。Ergoはこれらをプロトコルでまとめています。",
+      "cta": "スタックを見る"
     }
   }
 }

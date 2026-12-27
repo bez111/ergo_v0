@@ -1,9 +1,10 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft, Shield, BookOpen, Code, Lock, Users, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { BlockMath, InlineMath } from "react-katex";
-import { CodeBlock } from "@/components/ui";
+import { BlockMath, InlineMath } from "@/components/math";
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/other-signatures/internals")
 
 export default function SignatureInternalsPage() {
   return (
@@ -169,7 +170,7 @@ export default function SignatureInternalsPage() {
           
           <div className="space-y-4">
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">sigmastate-interpreter</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">sigmastate-interpreter</h3>
               <p className="text-sm text-gray-300 mb-3">
                 Implements the core cryptographic primitives, including Schnorr signatures and Sigma protocols, within the Scala-based ErgoTree interpreter. This includes the construction, validation, and execution of ErgoTree scripts.
               </p>
@@ -181,7 +182,7 @@ export default function SignatureInternalsPage() {
             </div>
             
             <div className="bg-neutral-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-cyan-400 mb-2">sigma-rust</h4>
+              <h3 className="font-semibold text-cyan-400 mb-2">sigma-rust</h3>
               <p className="text-sm text-gray-300 mb-3">
                 Provides a Rust-based implementation of the same cryptographic features, allowing for integration into Rust-based environments and cross-platform applications via WASM.
               </p>

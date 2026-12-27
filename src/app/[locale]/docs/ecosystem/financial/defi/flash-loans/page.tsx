@@ -1,8 +1,6 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Zap,
@@ -18,32 +16,25 @@ import {
   BookOpen,
   Target,
   Users,
-  Coins,
   GitBranch,
   ExternalLink,
-  Globe,
   MessageCircle,
   Cpu,
   Network,
-  KeyRound,
   Settings,
-  Clock,
-  Rocket,
   ChevronRight,
   Wallet,
   DollarSign,
-  Info,
-  ListChecks,
-  Database
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Alert } from "@/components/ui/alert";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/flash-loans")
 
 export default function FlashLoansPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <GitBranch className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -108,9 +99,9 @@ export default function FlashLoansPage() {
         {/* Core Concepts */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Zap className="w-5 h-5 text-amber-400" /> Flash Loan Utility
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               Flash loans are not just arbitrage tools; they serve a broader financial function, including leverage, liquidity provision, self-refinancing, and portfolio rebalancing.
             </p>
@@ -139,9 +130,9 @@ export default function FlashLoansPage() {
           </div>
 
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <ArrowRightLeft className="w-5 h-5 text-orange-400" /> eUTXO Challenges
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4">
               The UTXO model operates on a deterministic framework. Unlike account-based models like Ethereum, transactions in UTXO blockchains use and generate unspent transaction outputs (UTXOs).
             </p>
@@ -172,9 +163,9 @@ export default function FlashLoansPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-red-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-red-400 mb-2 flex items-center gap-2">
                 <XCircle className="w-4 h-4" /> Critics' Concerns
-              </h4>
+              </h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Utility vs. risk balance</li>
                 <li>• Democratization of malfeasance</li>
@@ -182,9 +173,9 @@ export default function FlashLoansPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
                 <CheckCircle className="w-4 h-4" /> Proponents' View
-              </h4>
+              </h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Neutral technology</li>
                 <li>• Financial innovation</li>
@@ -260,9 +251,9 @@ export default function FlashLoansPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
                 <Shield className="w-4 h-4" /> Soft Fork Option
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 Using a special ID context variable to enforce a chain of transactions.
               </p>
@@ -273,9 +264,9 @@ export default function FlashLoansPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
+              <h3 className="font-bold text-orange-400 mb-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Hard Fork Option
-              </h4>
+              </h3>
               <p className="text-gray-300 text-sm mb-3">
                 More significant change requiring community consensus.
               </p>
@@ -310,28 +301,28 @@ export default function FlashLoansPage() {
                 <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
                 <div>
                   <p className="font-medium">Isolation Factor</p>
-                  <p className="text-xs text-gray-500">Attackers operate without committing capital</p>
+                  <p className="text-xs text-gray-400">Attackers operate without committing capital</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
                 <div>
                   <p className="font-medium">Market Counterbalance</p>
-                  <p className="text-xs text-gray-500">Upsets natural equilibrium</p>
+                  <p className="text-xs text-gray-400">Upsets natural equilibrium</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
                 <div>
                   <p className="font-medium">Lowered Barriers</p>
-                  <p className="text-xs text-gray-500">Expands attack surface</p>
+                  <p className="text-xs text-gray-400">Expands attack surface</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
                 <div>
                   <p className="font-medium">Time-Sensitivity</p>
-                  <p className="text-xs text-gray-500">Single transaction block limitation</p>
+                  <p className="text-xs text-gray-400">Single transaction block limitation</p>
                 </div>
               </li>
             </ul>
@@ -346,21 +337,21 @@ export default function FlashLoansPage() {
                 <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
                 <div>
                   <p className="font-medium">Moving Averages</p>
-                  <p className="text-xs text-gray-500">Buffer against price manipulations</p>
+                  <p className="text-xs text-gray-400">Buffer against price manipulations</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
                 <div>
                   <p className="font-medium">Enhanced Security</p>
-                  <p className="text-xs text-gray-500">Higher standards of testing</p>
+                  <p className="text-xs text-gray-400">Higher standards of testing</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
                 <div>
                   <p className="font-medium">Integration Testing</p>
-                  <p className="text-xs text-gray-500">Comprehensive ecosystem testing</p>
+                  <p className="text-xs text-gray-400">Comprehensive ecosystem testing</p>
                 </div>
               </li>
             </ul>
@@ -373,7 +364,7 @@ export default function FlashLoansPage() {
             <BookOpen className="w-6 h-6 text-orange-400" /> Case Study: Oracle Manipulation
           </h2>
           <div className="bg-neutral-800/50 rounded-lg p-4 mb-4">
-            <h4 className="font-bold text-amber-400 mb-2">Attack Sequence:</h4>
+            <h3 className="font-bold text-amber-400 mb-2">Attack Sequence:</h3>
             <ol className="list-decimal list-inside space-y-2 text-sm text-gray-300">
               <li>Attacker borrows 7,500 ETH via flash loan</li>
               <li>Converts portions to sUSD through strategic trades</li>
@@ -475,9 +466,9 @@ export default function FlashLoansPage() {
 
         <div className="grid md:grid-cols-3 gap-6 mb-8">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-amber-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-amber-400 mb-2 flex items-center gap-2">
               <TrendingUp className="w-4 h-4" /> Arbitrage
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Exploiting price differences between different exchanges or protocols.
             </p>
@@ -488,9 +479,9 @@ export default function FlashLoansPage() {
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
               <Zap className="w-4 h-4" /> Leverage
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Amplifying trading positions without committing additional capital.
             </p>
@@ -501,9 +492,9 @@ export default function FlashLoansPage() {
             </ul>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-            <h4 className="font-bold text-green-400 mb-2 flex items-center gap-2">
+            <h3 className="font-bold text-green-400 mb-2 flex items-center gap-2">
               <Wallet className="w-4 h-4" /> Self-Refinancing
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               Refinancing existing positions with better terms or rates.
             </p>
@@ -524,7 +515,7 @@ export default function FlashLoansPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-green-400 mb-2">Advantages</h4>
+              <h3 className="font-bold text-green-400 mb-2">Advantages</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• No debt default risk</li>
                 <li>• No collateral required</li>
@@ -533,7 +524,7 @@ export default function FlashLoansPage() {
               </ul>
             </div>
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-red-400 mb-2">Challenges</h4>
+              <h3 className="font-bold text-red-400 mb-2">Challenges</h3>
               <ul className="space-y-1 text-gray-400 text-xs">
                 <li>• Complex implementation</li>
                 <li>• Security vulnerabilities</li>
@@ -561,7 +552,7 @@ export default function FlashLoansPage() {
           </h2>
           <div className="space-y-4">
             <div className="bg-neutral-800/50 rounded-lg p-4">
-              <h4 className="font-bold text-amber-400 mb-2">"Attacking the DeFi Ecosystem with Flash Loans for Fun and Profit"</h4>
+              <h3 className="font-bold text-amber-400 mb-2">"Attacking the DeFi Ecosystem with Flash Loans for Fun and Profit"</h3>
               <p className="text-gray-300 text-sm mb-3">
                 Published in 2021, this paper provides comprehensive analysis of flash loan attacks and their implications for the DeFi ecosystem.
               </p>

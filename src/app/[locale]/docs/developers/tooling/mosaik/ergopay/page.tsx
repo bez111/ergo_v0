@@ -1,8 +1,9 @@
-"use client";
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block";
+
+export const metadata = docsMetadata("/docs/developers/tooling/mosaik/ergopay")
 
 export default function MosaikErgoPayPage() {
   return (
@@ -30,7 +31,6 @@ export default function MosaikErgoPayPage() {
       <h3 className="text-xl font-bold text-orange-400 mb-2 mt-8">Implementing the UI</h3>
       <p className="text-gray-300 mb-4">We will implement our new send funds app in our existing tutorial project, but we will add a new controller class and use a new endpoint to separate it from our former demo app we’ve implemented so far. This serves also as an example that a single Spring Boot process can serve multiple separated Mosaik apps, if this is needed. Our bare new controller will look like this (see Part 2 “A first simple screen”):</p>
       <CodeBlock language="python">{`@RestController
-
 class SendFundsAppController {
    @GetMapping("/sendfunds")
    fun getSendFundsApp(): MosaikApp {
@@ -39,7 +39,6 @@ class SendFundsAppController {
 }`}</CodeBlock>
       <p className="text-gray-300 mb-4">So, let’s get to it and fill it with actual useful content!</p>
       <CodeBlock language="scala">{`private val idSenderAddress = "ergaddress"
-
 private val idRecipient = "recipient"
 private val idAmountToSend = "amount"
 
@@ -65,9 +64,7 @@ fun getSendFundsApp(): MosaikApp {
        }
    }
 }`}</CodeBlock>
-      {/* <img src="../../../assets/img/mosaik/tutorial4-1.png" alt="Mosaik 1" className="rounded-xl border border-neutral-700 mb-6" /> */}
-      <p className="text-gray-300 mb-4">A remark regarding the functionality of the “Choose an address…” button: The desktop debugger will show an ugly input dialog to enter an address when clicked. This is of course not what an end user will see. When using the Android app and clicking the button, the user will get presented the known address selection dialog:</p>
-      {/* <img src="../../../assets/img/mosaik/tutorial4-2.png" alt="Mosaik 2" className="rounded-xl border border-neutral-700 mb-6" /> */}
+      <p className="text-gray-300 mb-4">A remark regarding the functionality of the “Choose an address…” button: The desktop debugger will show an ugly input dialog to enter an address when clicked. This is of course not what an end user will see. When using the Android app and clicking the button, the user will get presented the known address selection dialog.</p>
       <p className="text-gray-300 mb-4">What is missing is the actual action of the send button.</p>
       <h3 className="text-xl font-bold text-orange-400 mb-2 mt-8">ErgoPay: Preparing a transaction for the user to sign</h3>
       <p className="text-gray-300 mb-4">When the Send button is clicked, we want to prepare a transaction with the entered data which the user needs to sign before submitting it to the ergo network. This is exactly what ErgoPay is intended for: ErgoPay is a protocol to transfer a prepared “reduced transaction” to a wallet and let the user sign and submit it. What is a “reduced transaction”? It is an unsigned transaction with all blockchain context-dependent variables already replaced by actual data (In case of a simple payment without any smart contracts, it is nearly the same as an unsigned transaction). That means we have three task to tackle:</p>
@@ -79,12 +76,10 @@ fun getSendFundsApp(): MosaikApp {
       <h4 className="text-lg font-bold text-cyan-400 mt-4 mb-2">Building a reduced transaction based on user input</h4>
       <p className="text-gray-300 mb-4">This task is already completely covered by <a href="https://medium.com/@bschulte19e/implement-a-dapp-using-ergopay-d95e17a51410" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">[1]</a>. We will do all necessary steps here together, but without much explanation - вы можете найти больше объяснений там.</p>
       <CodeBlock language="typescript">{`// ErgoPay
-
 dependencies {
     implementation ("org.ergoplatform:ergo-appkit_2.12:4.0.10")
 }`}</CodeBlock>
       <CodeBlock language="scala">{`private fun getReducedSendTx(
-
    amountToSend: Long,
    sender: Address,
    recipient: Address
@@ -114,19 +109,16 @@ private fun getDefaultNodeUrl(networkType: NetworkType): String =
       <h4 className="text-lg font-bold text-cyan-400 mt-4 mb-2">Wrapping the reduced transaction</h4>
       <p className="text-gray-300 mb-4">Now we have to wrap this transaction into the ErgoPay protocol. ErgoPay protocol is defined in <a href="https://github.com/ergoplatform/eips/blob/master/eip-0020.md" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">[3]</a>: according to it, we need to wrap the transaction into a json with the following content:</p>
       <CodeBlock language="typescript">{`// transaction: ReducedTransaction (optional*)
-
 // p2pkaddress: String (optional)
 // message: String (optional*)
 // messageSeverity: String (optional) "INFORMATION", "WARNING", "ERROR"
 // replyToUrl: String (optional)`}</CodeBlock>
       <p className="text-gray-300 mb-4">Model classes like “ErgoPay for ErgoPay are already defined to be used in Spring projects in another dependency that we can pull in by adding it to our build.gradle.kts file:</p>
       <CodeBlock language="typescript">{`dependencies {
-
     implementation ("com.github.MrStahlfelge:ergoplatform-jackson:4.0.10")
 }`}</CodeBlock>
       <p className="text-gray-300 mb-4">The json should be served on an own http endpoint, so we add the ErgoPay endpoint to our SendFundsAppController class:</p>
       <CodeBlock language="scala">{`@GetMapping("/sendFunds/{sender}/{recipient}/{amount}")
-
 fun sendFundsSigningRequest(
    @PathVariable sender: String,
    @PathVariable recipient: String,
@@ -149,12 +141,10 @@ fun sendFundsSigningRequest(
       <h4 className="text-lg font-bold text-cyan-400 mt-4 mb-2">Make the Send button use ErgoPay</h4>
       <p className="text-gray-300 mb-4">All we have to do now is map the Mosaik user inputs to the ErgoPay endpoint URL and make the executing wallet application fetch it as an ErgoPay input.</p>
       <CodeBlock language="typescript">{`button("Send") {
-
    onClickAction(backendRequest("sendfundsClicked"))
 }`}</CodeBlock>
       <p className="text-gray-300 mb-4">We also need to provide the endpoint for this request:</p>
       <CodeBlock language="scala">{`@PostMapping("/sendfunds/sendfundsClicked")
-
 fun sendFundsClicked(@RequestBody values: Map<String, Any?>, request: HttpServletRequest): FetchActionResponse {
    val sender = values[idSenderAddress] as? String
    val recipient = values[idRecipient] as? String

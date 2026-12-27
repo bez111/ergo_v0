@@ -1,32 +1,30 @@
 {
   "start": {
-    "title": "开始",
-    "subtitle": "开始你的Ergo旅程",
-    "description": "从埃尔戈开始您的行程",
+    "title": "开始使用",
+    "description": "开启您与 Ergo 的旅程",
     "seo": {
-      "title": "开始 - 以Ergo 开始 | Ergo 平台",
-      "description": "开始使用 Ergo blockchain：钱包、交易和初学者的资源。",
-      "keywords": "开始Ergo, begner guide, Ergo wallet, 如何启动"
+      "title": "开始使用——从 Ergo 入门",
+      "description": "开始使用 Ergo 区块链：适合初学者的钱包、交易所和资源。",
+      "keywords": "开始使用 Ergo, 初学者指南, Ergo 钱包, 如何开始"
     },
     "schema": {
-      "name": "Getting Started with Ergo Blockchain",
       "faq": {
         "items": [
           {
-            "question": "How do I get started with Ergo?",
-            "answer": "Download a wallet like Nautilus, buy ERG from an exchange, and make your first transaction. Our step-by-step guide walks you through each step."
+            "question": "我如何开始使用 Ergo？",
+            "answer": "下载 Nautilus 等钱包，从交易所购买 ERG，并进行您的第一笔交易。我们的逐步指南将引导您完成每个步骤。"
           },
           {
-            "question": "What wallet should I use?",
-            "answer": "For most users, we recommend Nautilus browser extension for desktop or Ergo Mobile for iOS/Android. Both are secure and support all Ergo features."
+            "question": "我应该使用哪个钱包？",
+            "answer": "对大多数用户，我们推荐用于桌面的 Nautilus 浏览器扩充功能或适用于 iOS/Android 的 Ergo Mobile。两者都安全且支持所有 Ergo 功能。"
           },
           {
-            "question": "Where can I buy ERG?",
+            "question": "我在哪里可以购买 ERG？",
             "answer": "ERG is available on centralized exchanges such as KuCoin and Gate.io, plus verified non-custodial routes where active liquidity exists. Historical DEX references like ErgoDEX/Spectrum are useful to study, but always verify current venue status before trading."
           },
           {
-            "question": "Is Ergo suitable for beginners?",
-            "answer": "Yes! Our getting started guide is designed for complete beginners. No prior crypto experience is required."
+            "question": "Ergo 适合初学者吗？",
+            "answer": "当然！我们的入门指南专为完全初学者设计。不需要任何加密货币先前经验。"
           }
         ]
       }
@@ -35,143 +33,126 @@
       "breadcrumbs": {
         "start": "开始"
       },
-      "aria": {
-        "downloadWallet": "下载 {wallet} 钱包",
-        "tradeErgOn": "在 {exchange} 上交易 ERG"
-      },
       "disclaimer": {
-        "title": "免责声明",
-        "text": "链接仅供参考。请自行研究。交易涉及风险。"
+        "title": "免责声明"
       },
       "hero": {
         "title": "开始使用",
         "titleHighlight": "Ergo",
-        "subtitle": "从Ergo 区块链开始3个简单的步骤",
-        "description": "下载一个钱包，购买ERG代币，然后发送您的第一笔交易。加入分散的金融革命，并提供可预测的费用和更高的安全保障。"
+        "subtitle": "通过 3 个简单步骤开始使用 Ergo 区块链",
+        "description": "下载钱包、购买 ERG 代币，并发送您的第一笔交易。以可预测的费用和增强的安全性加入去中心化金融革命。"
       },
       "quickFacts": {
-        "title": "快速事实",
+        "title": "快速概览",
         "items": [
           {
-            "title": "Secure by Design",
-            "description": "Non-custodial wallets give you full control of your funds"
+            "title": "设计安全",
+            "description": "非托管钱包让您完全掌控自己的资金"
           },
           {
-            "title": "Low Fees",
-            "description": "Predictable fees around $0.01 per transaction"
+            "title": "低廉费用",
+            "description": "每笔交易可预测的费用约 $0.01"
           },
           {
-            "title": "Fast Confirmation",
-            "description": "Transactions confirm in approximately 2 minutes"
+            "title": "快速确认",
+            "description": "交易在约 2 分钟内确认"
           }
         ]
       },
       "steps": [
         {
           "number": "01",
-          "title": "Download a Wallet",
-          "description": "Choose a secure wallet to store your ERG tokens",
+          "title": "下载钱包",
+          "description": "选择安全的钱包来存储您的 ERG 代币",
           "wallets": [
             {
-              "name": "Nautilus",
-              "type": "Browser Extension",
-              "description": "Most popular Ergo wallet with dApp support and advanced features",
-              "recommended": true,
-              "buttonText": "Download Nautilus"
+              "type": "浏览器扩充功能",
+              "description": "最受欢迎的 Ergo 钱包，支持 dApp 和高级功能",
+              "buttonText": "下载 Nautilus"
             },
             {
-              "name": "Ergo Mobile",
-              "type": "iOS & Android",
-              "description": "Official mobile wallet with secure storage and easy transactions",
-              "recommended": false,
-              "buttonText": "Get Ergo Mobile"
+              "type": "iOS 和 Android",
+              "description": "官方移动钱包，具备安全存储和便捷交易功能",
+              "buttonText": "取得 Ergo Mobile"
             },
             {
-              "name": "SAFEW",
-              "type": "Web Wallet (Advanced)",
-              "description": "Advanced web wallet — verify the URL carefully before connecting (web wallets carry phishing risk).",
-              "recommended": false,
-              "buttonText": "Open SAFEW"
+              "type": "网页钱包（高级）",
+              "description": "高级网页钱包 — 连接前请仔细核对URL（网页钱包存在钓鱼风险）。",
+              "buttonText": "开启 SAFEW"
             }
           ]
         },
         {
           "number": "02",
-          "title": "Buy ERG Tokens",
-          "description": "Purchase ERG from exchanges or DEXs",
+          "title": "购买 ERG 代币",
+          "description": "从交易所或去中心化交易所购买 ERG",
           "exchanges": [
             {
-              "name": "KuCoin",
-              "type": "Spot - ~0.1% fees",
-              "description": "Large centralized exchange with high liquidity and ERG/USDT pair",
-              "buttonText": "Trade ERG on KuCoin"
+              "type": "现货——手续费约 0.1%",
+              "description": "大型中心化交易所，高流动性，提供 ERG/USDT 交易对",
+              "buttonText": "在 KuCoin 交易 ERG"
             },
             {
-              "name": "Gate.io",
-              "type": "Spot - ~0.2% fees",
-              "description": "Global exchange with multiple ERG trading pairs and good volume",
-              "buttonText": "Trade ERG on Gate.io"
+              "type": "现货——手续费约 0.2%",
+              "description": "全球交易所，提供多个 ERG 交易对和良好的交易量",
+              "buttonText": "在 Gate.io 交易 ERG"
             },
             {
-              "name": "ErgoDEX",
-              "type": "No KYC - ~0.3% fees",
-              "description": "Native Ergo DEX with full decentralization and privacy. Note: Ergo's on-chain liquidity is early-stage — check current depth and 24h volume before trading.",
-              "buttonText": "Review current DeFi venues"
+              "type": "非托管",
+              "description": "Spectrum Finance 已于 2024 年 2 月宣布关停并冻结合约。交易前请查证目前仍在营运的平台及其流动性。",
+              "buttonText": "查看当前的 DeFi 项目"
             }
           ],
-          "disclaimer": "Links are informational. Do your own research. Trading involves risk."
+          "disclaimer": "链接仅供参考。请自行研究。交易涉及风险。"
         },
         {
           "number": "03",
-          "title": "Send Your First Transaction",
-          "description": "Test your wallet by sending ERG",
+          "title": "发送您的第一笔交易",
+          "description": "通过发送 ERG 来测试您的钱包",
           "proTips": {
-            "title": "Pro Tips",
-            "subtitle": "Best practices for success"
+            "title": "专业技巧",
+            "subtitle": "成功的最佳实践"
           },
           "tips": [
-            "Start with a small test amount (0.1 ERG)",
-            "Transaction fees are typically ~0.001-0.002 ERG ($0.01)",
-            "Transactions confirm in ~2 minutes",
-            "Always double-check the recipient address"
+            "从小额测试金额开始（0.1 ERG）",
+            "交易费用通常约为 0.001-0.002 ERG（$0.01）",
+            "交易在约 2 分钟内确认",
+            "请务必仔细核对收款地址"
           ]
         }
       ],
       "badges": {
-        "recommended": "推荐的"
+        "recommended": "推荐"
       },
       "whatsNext": {
         "title": "下一步是什么？",
-        "description": "现在你有ERG，探索Ergo生态系统",
+        "description": "现在您拥有了 ERG，探索 Ergo 生态系统吧",
         "dapps": {
-          "title": "探索dApps",
-          "subtitle": "生态系统应用",
-          "description": "发现基于 Ergo 的分散应用程序"
+          "title": "探索 dApps",
+          "subtitle": "生态系统应用程序",
+          "description": "探索在 Ergo 上建构的去中心化应用程序"
         },
         "docs": {
-          "title": "了解更多",
-          "subtitle": "技术文件",
-          "description": "深深潜入埃尔戈的技术和功能"
+          "title": "深入了解",
+          "subtitle": "技术文档",
+          "description": "深入了解 Ergo 的技术和功能"
         }
       },
       "finalCta": {
-        "title": "从Ergo开始",
-        "description": "获取最新更新、初学指南和递交到收件箱的逐步教程"
+        "title": "开始使用 Ergo",
+        "description": "获取最新更新、初学者指南和逐步教学，直接发送至您的信箱"
       }
     },
     "quiz": {
-      "title": "发现您的 Ergo 之路",
-      "subtitle": "查找您的路径",
-      "description": "回答几个问题以获得你的Ergo旅程的个性化推荐。",
+      "title": "探索您的 Ergo 个人文件",
+      "description": "回答几个问题，获取针对您 Ergo 旅程的个人化建议。",
       "seo": {
-        "title": "Ergo 测验 | 找到你的区块链路径",
-        "description": "参加互动测验，发现你在 Ergo 生态中的最佳路径：开发、挖矿、DeFi、投资等，并获得个性化建议。",
-        "keywords": "Ergo 测验, 区块链测验, 加密人格测试, 找到你的路径, Ergo 生态, 互动测验",
-        "ogTitle": "Ergo 测验 — 发现你的区块链路径",
-        "ogDescription": "互动测验，帮助你找到在 Ergo 生态中的理想角色。",
-        "ogAlt": "Ergo 测验",
-        "twitterTitle": "在 Ergo 中找到你的路径 | 测验",
-        "twitterDescription": "开发者？矿工？投资者？做个测验，看看哪条路最适合你。"
+        "title": "Ergo 测验 | 在区块链中找到您的路径",
+        "description": "参加我们的互动测验，探索您在 Ergo 生态系统中的理想路径。无论您是开发者、矿工、投资者还是爱好者，均可获取个人化建议。",
+        "ogTitle": "Ergo 测验 — 探索您的区块链路径",
+        "ogDescription": "互动测验，帮助您在 Ergo 生态系统中找到完美角色。",
+        "twitterTitle": "在 Ergo 中找到您的路径 | 互动测验",
+        "twitterDescription": "开发者？矿工？投资者？参加测验找到您的完美定位。"
       },
       "schema": {
         "breadcrumbs": {
@@ -179,787 +160,563 @@
           "start": "开始"
         },
         "quiz": {
-          "name": "Ergo 生态路径测验",
-          "description": "帮助用户找到在 Ergo 生态中理想方向的互动测验",
-          "educationalLevel": "入门",
+          "name": "Ergo 生态系统路径探索测验",
+          "description": "互动测验，帮助用户在 Ergo 生态系统中找到理想路径",
+          "educationalLevel": "初学者",
           "learningResourceType": "测验",
           "timeRequired": "PT5M"
         }
       },
-      "startButton": "开始测验",
-      "restartButton": "重新开始测验",
-      "previousButton": "上一个",
-      "nextButton": "下一个",
-      "progress": "第 {current} 题，共 {total} 题",
-      "results": {
-        "title": "您的结果",
-        "yourProfile": "您的个人资料",
-        "matchScore": "{score}% 匹配",
-        "recommendedTools": "推荐工具",
-        "nextSteps": "以后的步骤",
-        "communityChannels": "社区频道"
-      },
-      "cta": {
-        "title": "准备好开始您的旅程吗？",
-        "description": "获取适合您的 Ergo 个人资料的更新和提示。"
-      },
+      "previousButton": "上一题",
       "questions": [
         {
-          "id": "q1",
-          "question": "What primarily attracts you to blockchain technology and Ergo?",
+          "question": "是什么主要吸引您关注区块链技术和 Ergo？",
           "options": [
             {
-              "text": "Investment potential and financial opportunities",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
+              "text": "投资潜力和财务机遇"
             },
             {
-              "text": "Building applications and contributing to new technologies",
-              "profiles": [
-                "developer"
-              ]
+              "text": "构建应用程序并为新技术做出贡献"
             },
             {
-              "text": "Supporting network security and earning rewards through hardware",
-              "profiles": [
-                "miner"
-              ]
+              "text": "支持网络安全并通过硬件获得奖励"
             },
             {
-              "text": "Collecting, creating, or trading unique digital items and art",
-              "profiles": [
-                "nft"
-              ]
+              "text": "收藏、创作或交易独特的数字物品和艺术品"
             },
             {
-              "text": "Using new financial tools for borrowing, lending, or trading",
-              "profiles": [
-                "defi"
-              ]
+              "text": "使用新的金融工具进行借贷或交易"
             },
             {
-              "text": "Enhancing my financial privacy and anonymity",
-              "profiles": [
-                "privacy"
-              ]
+              "text": "增强我的金融隐私和匿名性"
             },
             {
-              "text": "I'm new and just want to learn the basics first!",
-              "profiles": [
-                "learner"
-              ]
+              "text": "我是新手，只想先了解基础知识！"
             }
           ]
         },
         {
-          "id": "q2",
-          "question": "How would you describe your technical comfort level?",
+          "question": "您如何描述您的技术能力水平？",
           "options": [
             {
-              "text": "Very comfortable; I can code or manage complex systems",
-              "profiles": [
-                "developer",
-                "miner",
-                "privacy"
-              ]
+              "text": "非常熟练；我可以编程或管理复杂系统"
             },
             {
-              "text": "Moderately comfortable; I can learn new software and follow guides",
-              "profiles": [
-                "defi",
-                "nft",
-                "miner"
-              ]
+              "text": "中等熟练；我可以学习新软件并遵循指南"
             },
             {
-              "text": "Not very technical; I prefer simple and user-friendly applications",
-              "profiles": [
-                "investor",
-                "learner",
-                "nft"
-              ]
+              "text": "技术能力不强；我偏好简单易用的应用程序"
             }
           ]
         },
         {
-          "id": "q3",
-          "question": "What kind of activity within Ergo are you most interested in?",
+          "question": "您对 Ergo 中哪类活动最感兴趣？",
           "options": [
             {
-              "text": "Growing my assets and exploring financial instruments",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
+              "text": "增加资产并探索金融工具"
             },
             {
-              "text": "Creating new tools, dApps, or smart contracts",
-              "profiles": [
-                "developer"
-              ]
+              "text": "创建新工具、dApp 或智能合约"
             },
             {
-              "text": "Securing the network and earning ERG",
-              "profiles": [
-                "miner"
-              ]
+              "text": "保护网络安全并赚取 ERG"
             },
             {
-              "text": "Exploring digital art and collectibles",
-              "profiles": [
-                "nft"
-              ]
+              "text": "探索数字艺术和收藏品"
             },
             {
-              "text": "Deeply understanding the technology and its principles",
-              "profiles": [
-                "learner",
-                "developer"
-              ]
+              "text": "深入了解技术及其原理"
             },
             {
-              "text": "Protecting my financial privacy",
-              "profiles": [
-                "privacy"
-              ]
+              "text": "保护我的金融隐私"
             }
           ]
         },
         {
-          "id": "q4",
-          "question": "If you're interested in finance/investment, what's your approach to new financial technologies?",
+          "question": "如果您对金融/投资感兴趣，您对新金融技术的态度是什么？",
           "options": [
             {
-              "text": "Looking for established, lower-risk ways to engage",
-              "profiles": [
-                "investor"
-              ]
+              "text": "寻找成熟、风险较低的参与方式"
             },
             {
-              "text": "Exploring DeFi opportunities while understanding the risks",
-              "profiles": [
-                "defi"
-              ]
+              "text": "在了解风险的同时探索 DeFi 机遇"
             },
             {
-              "text": "Interested in cutting-edge, experimental financial tools",
-              "profiles": [
-                "defi",
-                "developer"
-              ]
+              "text": "对前沿、实验性金融工具感兴趣"
             },
             {
-              "text": "Not particularly interested in financial aspects",
-              "profiles": [
-                "learner",
-                "nft",
-                "miner"
-              ]
+              "text": "对金融方面不特别感兴趣"
             }
           ]
         },
         {
-          "id": "q5",
-          "question": "If you want to contribute, what type of participation inspires you most?",
+          "question": "如果您想做出贡献，哪种参与方式最能激励您？",
           "options": [
             {
-              "text": "Writing code and building software",
-              "profiles": [
-                "developer"
-              ]
+              "text": "编写代码并构建软件"
             },
             {
-              "text": "Creating educational content, art, or marketing materials",
-              "profiles": [
-                "nft",
-                "learner"
-              ]
+              "text": "创作教育内容、艺术或营销材料"
             },
             {
-              "text": "Helping others in the community and answering questions",
-              "profiles": [
-                "learner"
-              ]
+              "text": "帮助社区中的其他人并回答问题"
             },
             {
-              "text": "Participating in governance discussions and proposals",
-              "profiles": [
-                "developer",
-                "privacy"
-              ]
+              "text": "参与治理讨论和提案"
             },
             {
-              "text": "Supporting network infrastructure",
-              "profiles": [
-                "miner"
-              ]
+              "text": "支持网络基础设施"
             }
           ]
         }
       ],
       "profiles": {
         "developer": {
-          "id": "开发者",
-          "name": "激动开发者",
+          "name": "有志开发者",
           "title": "构建未来",
-          "description": "您正在创建创新应用程序并为尖端技术做出贡献！ Ergo 强大的 ErgoScript 和 eUTXO 模型为构建安全高效的 dApp 提供了独特机会。",
-          "icon": "💻",
-          "color": "从初级到orange-500",
+          "description": "您渴望创建创新应用程序并为前沿技术做出贡献！Ergo 强大的 ErgoScript 和 eUTXO 模型提供了构建安全高效 dApp 的独特机遇。",
           "tools": [
             {
-              "category": "Documentation & Learning",
+              "category": "文档与学习",
               "items": [
                 {
                   "name": "ErgoDocs",
-                  "description": "Comprehensive developer documentation",
-                  "link": "/docs/developers"
+                  "description": "全面的开发者文档"
                 },
                 {
-                  "name": "ErgoScript Primer",
-                  "description": "Learn Ergo's smart contract language",
-                  "link": "/docs/developers/tutorials"
+                  "name": "ErgoScript 入门",
+                  "description": "学习 Ergo 的智能合约语言"
                 },
                 {
                   "name": "Ergo Playgrounds",
-                  "description": "Interactive coding environment",
-                  "link": "/docs/developers/tooling/playgrounds"
+                  "description": "交互式编程环境"
                 }
               ]
             },
             {
-              "category": "Development Tools",
+              "category": "开发工具",
               "items": [
                 {
                   "name": "AppKit",
-                  "description": "Java/Scala development toolkit",
-                  "link": "/docs/developers/tooling/frameworks/appkit"
+                  "description": "Java/Scala 开发工具包"
                 },
                 {
                   "name": "Fleet SDK",
-                  "description": "TypeScript SDK for Ergo",
-                  "link": "/docs/developers/tooling/fleet"
+                  "description": "Ergo 的 TypeScript SDK"
                 },
                 {
                   "name": "Sigma-Rust",
-                  "description": "Rust implementation of Sigma protocols",
-                  "link": "/docs/developers/tooling/sigma-rust"
+                  "description": "Sigma 协议的 Rust 实现"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Explore Developer Documentation",
-              "link": "/docs/developers"
+              "text": "探索开发者文档"
             },
             {
-              "text": "Try the ErgoScript Playground",
-              "link": "/docs/developers/tooling/playgrounds"
+              "text": "试用 ErgoScript 游乐场"
             },
             {
-              "text": "Join Developer Discord Channels",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "加入开发者 Discord 频道"
             },
             {
-              "text": "Check Out Developer Grants",
-              "link": "/ecosystem/grants"
+              "text": "了解开发者资助"
             }
           ],
           "communityChannels": [
             {
-              "name": "Developer Discord",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "开发者 Discord"
             },
             {
-              "name": "ErgoForum - Development",
-              "link": "https://ergoforum.org"
+              "name": "ErgoForum - 开发"
             },
             {
-              "name": "GitHub Organization",
-              "link": "https://github.com/ergoplatform"
+              "name": "GitHub 组织"
             }
           ]
         },
         "defi": {
-          "id": "defi",
-          "name": "Defi 浏览器",
+          "name": "DeFi 探索者",
           "title": "去中心化金融先驱",
-          "description": "你已准备好探索 Ergo 去中心化世界所提供的创新金融工具和机会！探索管理资产、赚取收益和参与金融未来的新方式。",
-          "icon": "🏦",
-          "color": "从主到amber-500",
+          "description": "您已准备好探索 Ergo 去中心化世界提供的创新金融工具和机遇！发现管理资产、赚取收益并参与金融未来的新方式。",
           "tools": [
             {
-              "category": "Wallets",
+              "category": "钱包",
               "items": [
                 {
                   "name": "Nautilus Wallet",
-                  "description": "Browser extension wallet",
-                  "link": "/wallet"
+                  "description": "浏览器扩展钱包"
                 },
                 {
-                  "name": "Official Mobile Wallets",
-                  "description": "iOS and Android apps",
-                  "link": "/wallet"
+                  "name": "官方移动钱包",
+                  "description": "iOS 和 Android 应用程序"
                 }
               ]
             },
             {
-              "category": "DeFi Platforms",
+              "category": "DeFi 平台",
               "items": [
                 {
-                  "name": "Spectrum Finance",
-                  "description": "Decentralized exchange (DEX)",
-                  "link": "https://spectrum.fi"
+                  "name": "所有 DeFi 项目",
+                  "description": "哪些在运作、哪些在测试、哪些已关闭"
                 },
                 {
                   "name": "SigmaUSD",
-                  "description": "Algorithmic stablecoin protocol",
-                  "link": "/ecosystem/sigmausd"
+                  "description": "算法稳定币协议"
                 },
                 {
                   "name": "Duckpools",
-                  "description": "Lending and borrowing platform",
-                  "link": "/ecosystem/duckpools"
+                  "description": "借贷平台（测试中）"
                 }
               ]
             },
             {
-              "category": "Analytics",
+              "category": "分析工具",
               "items": [
                 {
                   "name": "ergo.watch",
-                  "description": "Network and DeFi analytics",
-                  "link": "https://ergo.watch"
+                  "description": "网络与 DeFi 分析"
                 },
                 {
-                  "name": "Ergo Explorer",
-                  "description": "Blockchain explorer",
-                  "link": "/ecosystem/ergo-explorer"
+                  "name": "Ergo 浏览器",
+                  "description": "区块链浏览器"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Get a Wallet",
-              "link": "/wallet"
+              "text": "获取钱包"
             },
             {
-              "text": "Review current DeFi venues",
-              "link": "https://spectrum.fi"
+              "text": "查看目前的 DeFi 项目"
             },
             {
-              "text": "Learn About SigmaUSD",
-              "link": "/ecosystem/sigmausd"
+              "text": "了解 SigmaUSD"
             },
             {
-              "text": "Join DeFi Discussions",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "加入 DeFi 讨论"
             }
           ],
           "communityChannels": [
             {
-              "name": "DeFi Discord Channels",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "DeFi Discord 频道"
             },
             {
-              "name": "Trading Community",
-              "link": "/start/community"
+              "name": "交易社区"
             },
             {
-              "name": "DeFi Discussions",
-              "link": "https://ergoforum.org"
+              "name": "DeFi 讨论"
             }
           ]
         },
         "investor": {
-          "id": "投资",
-          "name": "战略投资",
-          "title": "增长您的投资组合",
-          "description": "你对 Ergo 的投资潜力感兴趣！无论你想要持有、交易还是质押，Ergo 在加密货币领域提供了独特的机会。",
-          "icon": "📈",
-          "color": "从主到amber-600",
+          "name": "策略投资者",
+          "title": "长期价值建构者",
+          "description": "您关注 Ergo 的长期潜力，并希望在做出投资决定之前先了解基础知识。请先学习技术和生态系统的发展。",
           "tools": [
             {
-              "category": "Exchanges",
+              "category": "入门",
               "items": [
                 {
-                  "name": "KuCoin",
-                  "description": "Major exchange listing ERG",
-                  "link": "https://www.kucoin.com"
+                  "name": "官方钱包",
+                  "description": "安全存储 ERG"
                 },
                 {
-                  "name": "Gate.io",
-                  "description": "Popular exchange for ERG",
-                  "link": "https://www.gate.io"
-                },
-                {
-                  "name": "Spectrum DEX",
-                  "description": "Decentralized trading",
-                  "link": "https://spectrum.fi"
+                  "name": "上架 ERG 的交易所",
+                  "description": "在哪里购买 ERG"
                 }
               ]
             },
             {
-              "category": "Research & Analysis",
+              "category": "研究与分析",
               "items": [
                 {
-                  "name": "Ergo Watch",
-                  "description": "Network analytics",
-                  "link": "https://ergo.watch"
+                  "name": "Ergo 白皮书",
+                  "description": "技术基础"
                 },
                 {
-                  "name": "Token Economics",
-                  "description": "ERG tokenomics info",
-                  "link": "/technology/adaptive-emission"
+                  "name": "生态系统概览",
+                  "description": "项目与发展"
                 },
                 {
-                  "name": "Emission Schedule",
-                  "description": "ERG distribution plan",
-                  "link": "/technology/adaptive-emission#emission"
+                  "name": "网络统计",
+                  "description": "实时指标"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Learn About ERG Tokenomics",
-              "link": "/technology/adaptive-emission"
+              "text": "了解 ERG 代币经济学"
             },
             {
-              "text": "Find Exchange Listings",
-              "link": "/use/get-erg"
+              "text": "阅读 Ergo 白皮书"
             },
             {
-              "text": "Understand Staking Options",
-              "link": "/use/defi"
+              "text": "探索生态系统"
             },
             {
-              "text": "Join Investor Community",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "参与讨论"
             }
           ],
           "communityChannels": [
             {
-              "name": "Trading Discord",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "Reddit 社区"
             },
             {
-              "name": "Price Discussion",
-              "link": "/start/community"
-            },
-            {
-              "name": "Investor Chat",
-              "link": "https://t.me/ergoplatform"
+              "name": "Telegram 群组"
             }
           ]
         },
         "miner": {
-          "id": "矿工",
-          "name": "网络守卫者",
+          "name": "网络守护者",
           "title": "保护区块链安全",
-          "description": "你有兴趣支持 Ergo 的网络安全，同时获得奖励！Ergo 使用 Autolykos v2 算法，该算法具有 ASIC 抗性，专为公平挖矿而设计。",
-          "icon": "⛏️",
-          "color": "从主到amber-600",
+          "description": "您对支持 Ergo 的网络安全同时赚取奖励感兴趣！Ergo 使用 Autolykos v2 算法，它具有 ASIC 抗性，专为公平挖矿设计。",
           "tools": [
             {
-              "category": "Mining Information",
+              "category": "挖矿信息",
               "items": [
                 {
-                  "name": "Autolykos v2 Guide",
-                  "description": "Understanding the algorithm",
-                  "link": "/miners"
+                  "name": "Autolykos v2 指南",
+                  "description": "了解该算法"
                 },
                 {
-                  "name": "Mining Pools",
-                  "description": "Popular Ergo mining pools",
-                  "link": "/miners#pools"
+                  "name": "矿池",
+                  "description": "热门 Ergo 矿池"
                 },
                 {
-                  "name": "Profitability Calculator",
-                  "description": "Estimate mining returns",
-                  "link": "/miners#calculator"
+                  "name": "收益计算器",
+                  "description": "估算挖矿收益"
                 }
               ]
             },
             {
-              "category": "Mining Software",
+              "category": "挖矿软件",
               "items": [
                 {
-                  "name": "Official Miner",
-                  "description": "Reference implementation",
-                  "link": "/miners#mining-guide"
+                  "name": "官方矿工",
+                  "description": "参考实现"
                 },
                 {
-                  "name": "Community Miners",
-                  "description": "Third-party mining software",
-                  "link": "/miners#mining-guide"
+                  "name": "社区矿工",
+                  "description": "第三方挖矿软件"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Learn About Autolykos v2",
-              "link": "/technology/secure-pow"
+              "text": "了解 Autolykos v2"
             },
             {
-              "text": "Find Mining Pools",
-              "link": "/miners#pools"
+              "text": "查找矿池"
             },
             {
-              "text": "Calculate Mining Profitability",
-              "link": "/miners#calculator"
+              "text": "计算挖矿收益"
             },
             {
-              "text": "Join Mining Community",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "加入挖矿社区"
             }
           ],
           "communityChannels": [
             {
-              "name": "Mining Discord Channels",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "挖矿 Discord 频道"
             },
             {
-              "name": "Mining Pools Community",
-              "link": "/miners#pools"
+              "name": "矿池社区"
             },
             {
-              "name": "Technical Support",
-              "link": "https://ergoforum.org"
+              "name": "技术支持"
             }
           ]
         },
         "nft": {
-          "id": "nft",
           "name": "NFT 爱好者",
           "title": "数字艺术收藏家",
-          "description": "你对独特的数字资产、艺术品和收藏品感到兴奋！Ergo 的 NFT 生态系统提供了低费用、高安全性的创新市场和创作工具。",
-          "icon": "🎨",
-          "color": "从主到amber-500",
+          "description": "您对独特的数字物品、艺术和收藏品感到兴奋！Ergo 的 NFT 生态系统提供创新的市场和创作工具，费用低廉且安全性高。",
           "tools": [
             {
-              "category": "NFT Marketplaces",
+              "category": "NFT 市场",
               "items": [
                 {
                   "name": "Ergo Auction House",
-                  "description": "Premier NFT marketplace",
-                  "link": "/docs/ecosystem/financial/dex/trade-house"
+                  "description": "顶级 NFT 市场"
                 },
                 {
                   "name": "SkyHarbor",
-                  "description": "NFT trading platform",
-                  "link": "/docs/ecosystem/nfts/skyharbor"
+                  "description": "NFT 交易平台"
                 }
               ]
             },
             {
-              "category": "Creation Tools",
+              "category": "创作工具",
               "items": [
                 {
                   "name": "TokenJay",
-                  "description": "NFT minting platform",
-                  "link": "/ecosystem/tokenjay"
+                  "description": "NFT 铸造平台"
                 },
                 {
                   "name": "Ergo Utils",
-                  "description": "NFT creation utilities",
-                  "link": "/docs/ecosystem/tooling"
+                  "description": "NFT 创作工具集"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Explore Ergo Auction House",
-              "link": "/docs/ecosystem/financial/dex/trade-house"
+              "text": "探索 Ergo 拍卖行"
             },
             {
-              "text": "Learn About NFT Creation",
-              "link": "/ecosystem/tokenjay"
+              "text": "了解 NFT 创作"
             },
             {
-              "text": "Browse NFT Collections",
-              "link": "/docs/ecosystem/nfts"
+              "text": "浏览 NFT 收藏"
             },
             {
-              "text": "Join NFT Community",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "加入 NFT 社区"
             }
           ],
           "communityChannels": [
             {
-              "name": "NFT Discord Channels",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "NFT Discord 频道"
             },
             {
-              "name": "Artist Community",
-              "link": "/start/community"
+              "name": "艺术家社区"
             },
             {
-              "name": "Collector Groups",
-              "link": "/start/community"
+              "name": "收藏家群组"
             }
           ]
         },
         "privacy": {
-          "id": "隐私",
-          "name": "隐私宣传",
-          "title": "金融隐私卫士",
-          "description": "您重视财务隐私，想要保护您的交易记录！Ergo 基于 Sigma 协议提供尖端隐私工具，实现无需信任的安全隐私增强。",
-          "icon": "🔒",
-          "color": "从主到amber-600",
+          "name": "隐私倡导者",
+          "title": "金融隐私捍卫者",
+          "description": "您重视金融隐私并希望保护您的交易历史！Ergo 提供基于 Sigma 协议的前沿隐私工具，实现无需信任的安全隐私增强。",
           "tools": [
             {
-              "category": "Privacy Tools",
+              "category": "隐私工具",
               "items": [
                 {
                   "name": "ErgoMixer",
-                  "description": "Non-custodial transaction mixer",
-                  "link": "/ecosystem/ergomixer"
+                  "description": "非托管交易混合器"
                 },
                 {
-                  "name": "Stealth Addresses",
-                  "description": "Enhanced address privacy",
-                  "link": "/technology/privacy-features"
+                  "name": "隐身地址",
+                  "description": "增强地址隐私"
                 }
               ]
             },
             {
-              "category": "Educational Resources",
+              "category": "教育资源",
               "items": [
                 {
-                  "name": "Sigma Protocols Guide",
-                  "description": "Understanding privacy tech",
-                  "link": "/technology/privacy-features"
+                  "name": "Sigma 协议指南",
+                  "description": "了解隐私技术"
                 },
                 {
-                  "name": "Privacy Best Practices",
-                  "description": "How to stay private",
-                  "link": "/use/privacy"
+                  "name": "隐私最佳实践",
+                  "description": "如何保持隐私"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Learn About ErgoMixer",
-              "link": "/ecosystem/ergomixer"
+              "text": "了解 ErgoMixer"
             },
             {
-              "text": "Understand Sigma Protocols",
-              "link": "/technology/privacy-features"
+              "text": "了解 Sigma 协议"
             },
             {
-              "text": "Read Privacy Best Practices",
-              "link": "/use/privacy"
+              "text": "阅读隐私最佳实践"
             },
             {
-              "text": "Join Privacy Discussions",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "加入隐私讨论"
             }
           ],
           "communityChannels": [
             {
-              "name": "Privacy Discord Channels",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "隐私 Discord 频道"
             },
             {
-              "name": "ErgoMixer Community",
-              "link": "/ecosystem/ergomixer"
+              "name": "ErgoMixer 社区"
             },
             {
-              "name": "Technical Discussions",
-              "link": "https://ergoforum.org"
+              "name": "技术讨论"
             }
           ]
         },
         "learner": {
-          "id": "学生",
-          "name": "好奇的学生",
+          "name": "好奇学习者",
           "title": "知识探索者",
-          "description": "你刚刚接触 Ergo，想先了解基础知识！非常好——学习基础知识将帮助你对如何参与生态系统做出明智的决定。",
-          "icon": "📚",
-          "color": "从主到amber-500",
+          "description": "您刚接触 Ergo 并想先了解基础知识！完美——学习基础知识将帮助您做出明智的决定，了解如何与生态系统互动。",
           "tools": [
             {
-              "category": "Educational Resources",
+              "category": "教育资源",
               "items": [
                 {
-                  "name": "FAQ for Beginners",
-                  "description": "Common questions answered",
-                  "link": "/start/faq"
+                  "name": "初学者常见问题",
+                  "description": "常见问题解答"
                 },
                 {
-                  "name": "Quick Introduction",
-                  "description": "Ergo overview",
-                  "link": "/start/introduction"
+                  "name": "快速介绍",
+                  "description": "Ergo 概览"
                 },
                 {
-                  "name": "Ergonaut Handbook",
-                  "description": "Comprehensive guide",
-                  "link": "/learn"
+                  "name": "Ergonaut 手册",
+                  "description": "全面指南"
                 }
               ]
             },
             {
-              "category": "Community Support",
+              "category": "社区支持",
               "items": [
                 {
-                  "name": "Newcomer Channels",
-                  "description": "Beginner-friendly discussions",
-                  "link": "/start/community"
+                  "name": "新手频道",
+                  "description": "对初学者友好的讨论"
                 },
                 {
-                  "name": "Learning Groups",
-                  "description": "Study groups and mentorship",
-                  "link": "/learn"
+                  "name": "学习小组",
+                  "description": "学习小组和导师制"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Read the FAQ for Beginners",
-              "link": "/start/faq"
+              "text": "阅读初学者常见问题"
             },
             {
-              "text": "Take the Quick Introduction",
-              "link": "/start/introduction"
+              "text": "参加快速介绍"
             },
             {
-              "text": "Join Newcomer Community",
-              "link": "/start/community"
+              "text": "加入新手社区"
             },
             {
-              "text": "Explore the Learning Hub",
-              "link": "/learn"
+              "text": "探索学习中心"
             }
           ],
           "communityChannels": [
             {
-              "name": "General Discord",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "一般 Discord"
             },
             {
-              "name": "Newcomer Support",
-              "link": "/start/community"
+              "name": "新手支持"
             },
             {
-              "name": "Learning Groups",
-              "link": "/learn"
+              "name": "学习小组"
             }
           ]
         }
       },
       "ui": {
-        "pageTitle": "ERGO 路径探索",
-        "pageSubtitle": "发现你在生态系统中的位置",
-        "introDescription": "欢迎来到埃尔戈！ 对我们广阔的生态系统很新，不确定从哪里开始？ 这个简短的测验将帮助您确定Ergo的哪些方面可能对您最感兴趣，并引导您使用个性化资源。",
-        "introPrompt": "回答几个简单的问题来找到您的路径：你是未来的",
+        "pageTitle": "ERGO 路径探索器",
+        "pageSubtitle": "探索您在生态系统中的定位",
+        "introDescription": "欢迎来到 Ergo！刚接触我们庞大的生态系统，不确定从哪里开始？这个简短的测验将帮助您确定 Ergo 的哪些方面可能最吸引您，并引导您找到个人化的资源。",
+        "introPrompt": "回答几个简单的问题找到您的路径：您是未来的",
         "roles": {
           "investor": "投资者",
           "developer": "开发者",
@@ -967,1262 +724,474 @@
           "nftEnthusiast": "NFT 爱好者",
           "defiUser": "DeFi 用户"
         },
-        "orSomethingElse": "还是别的东西？",
+        "orSomethingElse": "或其他角色？",
         "startButton": "开始测验",
-        "questionOf": "第 {current} 题，共 {total} 题",
-        "percentComplete": "{percent}% 已完成",
-        "previousButton": "上一题",
-        "nextButton": "下一题",
-        "restartButton": "重新开始测验",
-        "resultsTitle": "您的 Ergo 档案",
-        "matchPercentage": "{percent}% 匹配",
-        "recommendedTools": "推荐工具",
-        "yourNextSteps": "您的下一步",
-        "joinCommunity": "加入社区",
-        "takeQuizAgain": "再次进行测验",
         "exploreEcosystem": {
           "title": "探索生态系统",
           "subtitle": "发现项目",
-          "description": "发现在埃尔戈上开发的应用、工具和服务的生态系统正在发展"
+          "description": "探索在 Ergo 上构建的不断增长的应用程序、工具和服务生态系统"
         },
         "ctaTitle": "保持更新",
-        "ctaDescription": "根据您对收件箱的兴趣获取个性化Ergo内容。",
-        "getStarted": "开始",
-        "retakeQuiz": "重试测验",
+        "ctaDescription": "根据您的兴趣获取个人化的 Ergo 内容，直接发送至您的收件箱。",
+        "getStarted": "立即开始",
+        "retakeQuiz": "重做测验",
         "quickStart": "快速开始",
-        "recommendedToolsResources": "推荐的工具和资源",
-        "whatsNextTitle": "是什么",
-        "whatsNextDescription": "探索埃尔戈必须提供的更多内容",
-        "viewFullEcosystem": "查看完整星系",
-        "whatsNextTitleHighlight": "下一个",
-        "whatsNextSubtitle": "加入Ergo社区并与分享您利益的其他人联系",
+        "recommendedToolsResources": "推荐工具与资源",
+        "whatsNextTitle": "接下来",
+        "whatsNextTitleHighlight": "是什么",
+        "whatsNextSubtitle": "加入 Ergo 社区，与志同道合的人创建联系",
         "continueLearning": {
           "title": "继续学习",
-          "subtitle": "文件",
-          "description": "深深潜入埃尔戈的技术，学习如何在平台上建设"
+          "subtitle": "文档",
+          "description": "深入了解 Ergo 的技术，学习如何在平台上进行开发"
         }
       }
     },
     "comparison": {
       "seo": {
-        "title": "Ergo vs Other Blockchains - 详细比较",
-        "description": "将Ergo与比特币、以太坊和卡达诺相比较。理解扩展的 UTXO 和 Sigma 协议的独特优势。",
-        "keywords": "Ergo compare, blockchain comparation, Bitcoin vs Ergo, Etherum vs Ergo, UTXO vs 账户模型",
-        "ogTitle": "Ergo vs Other Blockchains - 详细比较",
-        "ogDescription": "将Ergo与比特币、以太坊和卡达诺相比较。理解扩展的 UTXO 和 Sigma 协议的独特优势。",
-        "ogAlt": "Ergo blockchain 比较图表",
-        "twitterTitle": "Ergo vs Other Blockchains - 详细比较",
-        "twitterDescription": "将Ergo与比特币、以太坊和卡达诺相比较。理解扩展的 UTXO 和 Sigma 协议的独特优势。"
-      },
-      "schema": {
-        "breadcrumbs": {
-          "comparison": "对比"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo 与比特币有什么不同？",
-              "answer": "Ergo 与比特币一样采用 UTXO 和 PoW，但加入了智能合约、Storage Rent 和 NiPoPoWs 等能力。"
-            },
-            {
-              "question": "Ergo 相比以太坊有什么优势？",
-              "answer": "Ergo 费用更可预测、避免可重入攻击类问题、支持并行处理，并采用能效更高的 PoW。"
-            },
-            {
-              "question": "Ergo 与 Cardano 如何比较？",
-              "answer": "两者都使用 eUTXO，但 Ergo 是 PoW，并有 Storage Rent 与无 VC 控制的公平发行理念。"
-            }
-          ]
-        }
+        "title": "Ergo 与其他区块链比较 - 详细对比分析",
+        "description": "比较 Ergo 与 Bitcoin、Ethereum 及 Cardano。了解扩展 UTXO 和 Sigma 协议的独特优势。",
+        "keywords": "Ergo 比较, 区块链比较, Bitcoin 对比 Ergo, Ethereum 对比 Ergo, UTXO 与账户模型",
+        "ogTitle": "Ergo 与其他区块链比较 - 详细对比分析",
+        "ogDescription": "比较 Ergo 与 Bitcoin、Ethereum 及 Cardano。了解扩展 UTXO 和 Sigma 协议的独特优势。",
+        "ogAlt": "Ergo 区块链比较图表",
+        "twitterTitle": "Ergo 与其他区块链比较 - 详细对比分析",
+        "twitterDescription": "比较 Ergo 与 Bitcoin、Ethereum 及 Cardano。了解扩展 UTXO 和 Sigma 协议的独特优势。"
       },
       "keyDifferentiators": {
         "0": {
-          "title": "安保和可预见性",
-          "ergo": "eUTXO 模型提供了可预测的执行成本，并消除了许多攻击矢量，如重新入门",
-          "others": "以账户为基础的模型容易发生再入大气层攻击和不可预测的气体成本"
+          "title": "安全性与可预测性",
+          "ergo": "eUTXO 模型提供可预测的执行成本，并消除了重入等多种攻击向量",
+          "others": "基于账户的模型容易受到重入攻击，且 Gas 成本难以预测"
         },
         "1": {
-          "title": "智能合同设计",
-          "ergo": "ErgoScript 允许内置加密原始和正式验证的强大合同",
-          "others": "大多数平台都需要外部库和复杂的实现来高级加密"
+          "title": "智能合约设计",
+          "ergo": "ErgoScript 通过内置加密原语和形式化验证，实现强大的合约功能",
+          "others": "大多数平台需要外部库和复杂实现来支持高级加密功能"
         },
         "2": {
-          "title": "规模和效率",
-          "ergo": "通过 NIPoPoWs 平行交易处理和高效光电客户端",
-          "others": "连续处理和资源密集型轻型客户端实现"
+          "title": "可扩展性与效率",
+          "ergo": "通过 NIPoPoWs 实现并行交易处理和高效轻客户端",
+          "others": "顺序处理以及资源密集的轻客户端实现"
         },
         "3": {
           "title": "长期可持续性",
-          "ergo": "存储租借机制可以阻止区块链博客，并确保矿工奖励超出区块奖励",
-          "others": "排放结束后状态规模和不确定性的长期经济"
+          "ergo": "Storage Rent 机制防止区块链膨胀，并确保区块奖励结束后矿工的激励",
+          "others": "不断增长的状态规模以及发行结束后不确定的长期经济模型"
         }
-      }
-    },
-    "faq": {
-      "seo": {
-        "title": "Ergo 常见问题解答",
-        "description": "找到关于Ergo blockchain、钱包、采矿、智能合约等常见问题的答案。",
-        "keywords": "Ergo 常见问题，区块链问题，加密货币常见问题，智能合约常见问题，开采常见问题",
-        "ogTitle": "Ergo 常见问题解答",
-        "ogDescription": "找到关于Ergo blockchain、钱包、采矿、智能合约等常见问题的答案。",
-        "ogAlt": "Ergo 常见问题解答",
-        "twitterTitle": "Ergo 常见问题解答",
-        "twitterDescription": "找到关于Ergo blockchain、钱包、采矿、智能合约等常见问题的答案。"
       }
     },
     "community": {
       "seo": {
-        "title": "Ergo Community - 加入",
-        "description": "通过Discord、Telegram、Reddit和其他渠道连接Ergo社区。参与开发和治理。",
-        "keywords": "Ergo community, Discord, Telegram, Reddit, blockchain community, cryptocurency community",
-        "ogTitle": "加入埃尔戈社区",
-        "ogDescription": "与开发者、采矿者、交易者和爱好者建立在埃尔戈上",
-        "ogAlt": "埃尔戈社区",
-        "twitterTitle": "Ergo Community - 开始参与",
-        "twitterDescription": "加入成千上万的开发者、矿工和厄尔戈生态系统的爱好者"
+        "title": "Ergo 社区 - 加入生态系统",
+        "description": "通过 Discord、Telegram、Reddit 及其他管道与 Ergo 社区互动。参与开发与治理。",
+        "keywords": "Ergo 社区, Discord, Telegram, Reddit, 区块链社区, 加密货币社区",
+        "ogTitle": "加入 Ergo 社区",
+        "ogDescription": "与在 Ergo 上开发的开发者、矿工、交易者及爱好者创建联系",
+        "ogAlt": "Ergo 社区",
+        "twitterTitle": "Ergo 社区 - 积极参与",
+        "twitterDescription": "加入 Ergo 生态系统中数千名开发者、矿工及爱好者"
       },
       "schema": {
-        "breadcrumbs": {
-          "community": "社区"
-        },
         "faq": {
           "items": [
             {
-              "question": "如何加入 Ergo 社区？",
-              "answer": "加入 Discord 实时交流，Telegram 获取更新，Reddit 参与讨论，或在 GitHub 上贡献代码与文档。"
+              "question": "我如何加入 Ergo 社区？",
+              "answer": "加入 Discord 进行实时交流、Telegram 获取更新、Reddit 参与讨论，或通过 GitHub 贡献代码。所有频道对新人开放且友善。"
             },
             {
-              "question": "Ergo 社区的主要平台是什么？",
-              "answer": "Discord 最活跃，包含开发、挖矿、交易和综合讨论等频道。"
+              "question": "Ergo 的主要社区平台是什么？",
+              "answer": "Discord 是最活跃的平台，设有开发、挖矿、交易及一般讨论等专属频道。"
             },
             {
-              "question": "不写代码也能贡献吗？",
-              "answer": "可以。你可以贡献内容、翻译、社区支持、测试、文档，或参与治理讨论。"
+              "question": "我可以在不会编程的情况下为 Ergo 做贡献吗？",
+              "answer": "可以。您可以通过内容创作、翻译、社区支持、测试、文档或治理讨论做出贡献。"
             },
             {
-              "question": "是否有地区/语言社区？",
-              "answer": "有。多个语言都有活跃的地区社区与独立群组/频道。"
+              "question": "是否有 Ergo 地区社区？",
+              "answer": "有。多种语言的活跃地区社区均设有专属群组和频道。"
             }
           ]
         }
       },
       "contributions": {
         "0": {
-          "title": "贸易和发展会议",
-          "description": "促进核心协议的开发",
-          "tasks": "核心开发，错误修复，功能实现"
+          "title": "开发",
+          "description": "为核心协议开发做出贡献",
+          "tasks": "核心开发、错误修复、功能实现"
         },
         "1": {
-          "title": "文件",
-          "description": "帮助改进文档和指南",
-          "tasks": "写入指南，翻译，API文档"
+          "title": "文档",
+          "description": "协助改善文档和指南",
+          "tasks": "撰写指南、翻译、API 文档"
         },
         "2": {
           "title": "社区支持",
           "description": "帮助新用户并回答问题",
-          "tasks": "Discord 支持、论坛版权、用户上线"
+          "tasks": "Discord 支持、论坛管理、用户引导"
         },
         "3": {
           "title": "治理",
-          "description": "参与协议管理",
-          "tasks": "EIP 讨论、 投票、 提案创建"
+          "description": "参与协议治理",
+          "tasks": "EIP 讨论、投票、提案创建"
         },
         "4": {
-          "title": "B. 基础设施",
+          "title": "基础设施",
           "description": "运行节点并维护基础设施",
-          "tasks": "节点操作、采矿池、网络监测"
+          "tasks": "节点运营、矿池、网络监控"
         },
         "5": {
-          "title": "营销活动",
-          "description": "宣传埃尔戈和教育他人",
-          "tasks": "内容创建，社交媒体，事件组织"
+          "title": "市场推广",
+          "description": "推广 Ergo 并教育他人",
+          "tasks": "内容创作、社交媒体、活动组织"
         }
       },
       "marketingGuide": {
-        "seo": {
-          "title": "社区营销游戏书 | Ergo 平台",
-          "description": "学习如何在所有渠道扩大Ergo的内容。7个核心营销渠道、实践证明的参与策略、最佳的时间安排策略和成功度量。"
-        },
         "breadcrumbs": {
           "start": "开始",
-          "community": "社区",
-          "marketing": "营销指南"
+          "community": "社区"
         },
-        "hero": {
-          "title": "社区营销播放列表",
-          "subtitle": "想要帮助埃尔戈成长吗？ 本指南向您展示如何在所有频道上扩大Ergo的内容，并将每个公告变成一个协调的社区努力，推动真正的参与。",
-          "description": "您将了解7个核心营销渠道、实践证明的参与策略、最佳时机战略和成功衡量标准。 您需要开始为Ergo今天的营销做出贡献。",
-          "buttons": {
-            "startBlog": "以博客内容开始",
-            "exploreInfographics": "浏览信息图形"
-          },
-          "coreChannelsTitle": "核心频道"
-        },
-        "quickStart": {
-          "title": "开始于 3 个步骤",
-          "steps": [
-            {
-              "title": "Step 1",
-              "subtitle": "Join Discord + Telegram",
-              "description": "Start by joining core communities where you can learn from experienced marketers and coordinate your efforts with others.",
-              "hoverText": "Start Here"
-            },
-            {
-              "title": "Step 2",
-              "subtitle": "Pick ONE channel (Twitter / Reddit)",
-              "description": "Choose one platform you're comfortable with and master it before expanding. Quality engagement on one channel beats spreading yourself thin.",
-              "hoverText": "Focus First"
-            },
-            {
-              "title": "Step 3",
-              "subtitle": "Follow 5-step workflow below",
-              "description": "Use the proven amplification strategy to turn every blog post into a coordinated community-wide conversation that helps Ergo grow.",
-              "hoverText": "Scale Up"
-            }
-          ]
-        },
-        "navigation": {
-          "title": "在这个页面：",
-          "jumpTo": "跳转到"
-        },
-        "guideTitle": "你的步进指南",
         "coreChannels": [
           {
             "name": "ergoblockchain.org",
-            "description": "Article in blog + internal links",
-            "actionText": "Visit Blog"
+            "description": "部落格文章及内部链接"
           },
           {
-            "name": "Beehiiv Newsletter",
-            "description": "Digest or dedicated issue",
-            "actionText": "Subscribe"
+            "name": "Beehiiv 电子报",
+            "description": "摘要或专题期刊"
           },
           {
             "name": "Telegram",
-            "description": "Marketing Community",
-            "actionText": "Join Channel"
+            "description": "营销社区"
           },
           {
             "name": "Ergo Discord",
-            "description": "#announcements, #general, #dev, #research",
-            "actionText": "Join Discord"
+            "description": "#公告, #一般, #开发, #研究"
           },
           {
             "name": "Reddit r/ergonauts",
-            "description": "Community discussions",
-            "actionText": "Visit Subreddit"
+            "description": "社区讨论"
           },
           {
-            "name": "X (Twitter)",
-            "description": "Thread/tweet series + link",
-            "actionText": "Follow @BuildOnErgo"
-          }
-        ],
-        "guideSteps": {
-          "whyMatters": {
-            "title": "为什么你的帮助事项",
-            "description": "社区成员如何驱动Ergo的增长",
-            "intro": "您的声音很重要。社区驱动的营销是埃尔戈增长的支柱。与传统营销不同，您的真正贡献建立了真正的关系和信任。",
-            "keyBenefitsTitle": "主要福利：",
-            "points": [
-              "Your authentic voice carries more weight than corporate messaging",
-              "You understand Ergo's technology deeply and can explain it better",
-              "Your decentralized efforts match Ergo's decentralized philosophy",
-              "You can reach audiences that traditional marketing can't",
-              "You create lasting engagement through genuine conversations"
-            ],
-            "checklistTitle": "快速启动核对表：",
-            "actionItems": [
-              {
-                "text": "Join Ergo Discord for real-time community discussions",
-                "priority": "high"
-              },
-              {
-                "text": "Follow @BuildOnErgo on Twitter for developer updates",
-                "priority": "high"
-              },
-              {
-                "text": "Join ErgoSocials Telegram for marketing coordination",
-                "priority": "high"
-              },
-              {
-                "text": "Subscribe to ergoblockchain.org blog for source content",
-                "priority": "medium"
-              },
-              {
-                "text": "Join r/ergonauts subreddit for Reddit marketing practice",
-                "priority": "medium"
-              },
-              {
-                "text": "Subscribe to Beehiiv newsletter for weekly content digest",
-                "priority": "low"
-              }
-            ],
-            "priorityLabels": {
-              "high": "高优先级",
-              "medium": "中优先级",
-              "low": "低优先级"
-            }
-          },
-          "coreChannels": {
-            "title": "分享Ergo 内容的位置",
-            "description": "从这些基本频道开始",
-            "intro": "这些是您可以分享Ergo 内容的核心频道。先在这里开始探索扩展发行频道：",
-            "strategyTitle": "专业策略：",
-            "strategy": "当在ergoblockchain.org上发布新内容时，在24-48小时内在这些频道之间共享新内容以获取最大影响。",
-            "tips": [
-              "Customize your content for each platform's audience",
-              "Use platform-specific features (Twitter threads, Reddit formatting)",
-              "Cross-reference between channels to build a cohesive narrative",
-              "Track engagement to see what works best for you"
-            ]
-          },
-          "contentStrategy": {
-            "title": "如何放大新内容",
-            "description": "将每篇博文变成全社区的对话",
-            "intro": "当新的 Ergo 内容被发布时，这里你可以帮助在整个社区内放大它：",
-            "workflowTitle": "5步工作流：",
-            "workflow": [
-              {
-                "title": "Source Content",
-                "description": "Start with ergoblockchain.org blog post or announcement",
-                "time": "Day 0"
-              },
-              {
-                "title": "Newsletter Integration",
-                "description": "Include in next Beehiiv digest or create dedicated issue",
-                "time": "Day 1-2"
-              },
-              {
-                "title": "Social Media Cascade",
-                "description": "Share across Telegram, Discord, Twitter with platform-specific angles",
-                "time": "Day 1-3"
-              },
-              {
-                "title": "Reddit Strategy",
-                "description": "Cross-post to relevant subreddits with community-specific context",
-                "time": "Day 2-7"
-              },
-              {
-                "title": "Long-form Content",
-                "description": "Create Twitter Articles or LinkedIn posts for deeper engagement",
-                "time": "Week 1-2"
-              }
-            ],
-            "examplesTitle": "真实示例：",
-            "examples": [
-              "New ErgoScript tutorial -> Developer-focused Reddit posts + Discord #dev discussion",
-              "Mining update -> r/gpumining + r/cryptomining with profitability analysis",
-              "DeFi protocol launch -> r/defi + Twitter thread with comparison charts"
-            ]
-          },
-          "redditMastery": {
-            "title": "如何分享到Reddit",
-            "description": "浏览Reddit独特的文化来帮助Ergo成长！",
-            "intro": "Reddit 需要一个不同的方法。您的成功取决于为社区提供价值，而不仅仅是促进Ergo。",
-            "bestPracticesTitle": "最佳做法：",
-            "bestPractices": [
-              "Always read community rules before posting",
-              "Engage with other posts before sharing your own",
-              "Use descriptive, non-promotional titles",
-              "Explain why your content is relevant to that community",
-              "Respond to comments within 2-4 hours",
-              "Follow the 80/20 rule: 80% engagement, 20% promotion"
-            ],
-            "timingTitle": "最佳时间：",
-            "timing": {
-              "General Crypto": "每周9-11 点 EST, 2-4 PM EST",
-              "Technical/Dev": "星期二至星期四避免星期一和星期五",
-              "Mining": "星期日晚上，星期三上午；",
-              "Economics": "星期一至星期三进行认真讨论"
-            },
-            "showMoreSubreddits": "+{count} 个版块",
-            "showLess": "显示更少的"
-          },
-          "engagementTactics": {
-            "title": "如何创建参与内容",
-            "description": "创建有意义的对话来帮助人们发现 Ergo",
-            "intro": "优秀的营销引导对话。以下是如何创建有吸引力的内容，帮助人们了解 Ergo：",
-            "tactics": [
-              {
-                "name": "Question-Driven Posts",
-                "description": "Start with thought-provoking questions",
-                "examples": [
-                  "What's your biggest challenge with current DeFi protocols?",
-                  "How do you think privacy coins will evolve in the next 5 years?",
-                  "What would convince you to switch from Ethereum to Ergo?"
-                ]
-              },
-              {
-                "name": "Comparison Content",
-                "description": "Position Ergo against alternatives",
-                "examples": [
-                  "Ergo vs Ethereum: Transaction costs breakdown",
-                  "eUTXO vs Account model: Security implications",
-                  "Autolykos vs other mining algorithms: Efficiency analysis"
-                ]
-              },
-              {
-                "name": "Educational Series",
-                "description": "Create multi-part content that builds audience",
-                "examples": [
-                  "ErgoScript Basics: 5-part tutorial series",
-                  "History of Money: Weekly deep-dives",
-                  "DeFi Security: Case studies and lessons"
-                ]
-              }
-            ],
-            "responseStrategyTitle": "反应战略：",
-            "responseStrategy": [
-              "Acknowledge every comment within 4 hours",
-              "Ask follow-up questions to extend conversations",
-              "Tag relevant experts when technical questions arise",
-              "Share additional resources in comments",
-              "Create follow-up posts based on popular questions"
-            ]
-          },
-          "timingOptimization": {
-            "title": "何时发帖达到最大效果",
-            "description": "最大限度地扩大接触范围的时间策略",
-            "intro": "当您发布事项时，此时共享内容以达到最大可见度：",
-            "scheduleTitle": "最佳计划：",
-            "schedule": {
-              "Blog Posts": "星期二10 上午无害环境技术――对技术内容的最高参与",
-              "Newsletter": "双周四 - 允许博客内容集成的时间",
-              "Twitter": "每日9 AM, 1 PM, 6 PM EST - 匹配全球受众峰值",
-              "Reddit": "基于版块分析的平台特定时间",
-              "Discord": "实时接口，峰时7-10 PM EST",
-              "Telegram": "跟随新闻周期，立即断开更新"
-            },
-            "frequencyTitle": "频率准则：",
-            "frequency": [
-              "Quality over quantity - better to post less frequently with high value",
-              "Maintain consistent presence without overwhelming audiences",
-              "Batch content creation for efficiency",
-              "Leave gaps for community-generated discussions",
-              "Adjust frequency based on engagement metrics"
-            ],
-            "toolsTitle": "推荐工具：",
-            "tools": [
-              "Buffer/Hootsuite for scheduling",
-              "Reddit analytics for optimal posting times",
-              "Twitter Analytics for audience insights",
-              "Discord bots for engagement tracking"
-            ]
-          },
-          "measurementSuccess": {
-            "title": "如果你正在帮忙，如何知道？",
-            "description": "跟踪您的影响并看看什么是可行的",
-            "intro": "想知道你的努力是否正在起作用？集中注意这些表明社区真正增长的尺度：",
-            "keyMetrics": [
-              {
-                "category": "Engagement Quality",
-                "metrics": [
-                  "Comment depth and thoughtfulness",
-                  "Question quality in responses",
-                  "Cross-platform conversation continuation"
-                ]
-              },
-              {
-                "category": "Community Growth",
-                "metrics": [
-                  "New Discord/Telegram members",
-                  "Developer GitHub activity",
-                  "Ecosystem project mentions"
-                ]
-              },
-              {
-                "category": "Content Performance",
-                "metrics": [
-                  "Time spent reading",
-                  "Share-to-view ratio",
-                  "Follow-up question generation"
-                ]
-              },
-              {
-                "category": "Business Impact",
-                "metrics": [
-                  "Website traffic from social",
-                  "Developer tool downloads",
-                  "Ecosystem adoption metrics"
-                ]
-              }
-            ],
-            "analyticsToolsTitle": "分析工具：",
-            "analyticsTools": [
-              "Google Analytics for website traffic attribution",
-              "Social media native analytics",
-              "Discord/Telegram member growth tracking",
-              "GitHub activity monitoring for developer interest"
-            ],
-            "optimizationTitle": "优化过程：",
-            "optimization": [
-              "Weekly review of top-performing content",
-              "Monthly analysis of channel effectiveness",
-              "Quarterly strategy adjustments based on data",
-              "A/B testing for content formats and timing"
-            ]
-          }
-        },
-        "redditCategories": [
-          {
-            "title": "General Crypto",
-            "description": "For crypto comparisons, DeFi, PoW, network economics"
-          },
-          {
-            "title": "Privacy / Cypherpunk",
-            "description": "Privacy, programmable privacy, crypto-anarchy"
-          },
-          {
-            "title": "Mining & PoW",
-            "description": "ERG mining, PoW vs PoS, mining economics"
-          },
-          {
-            "title": "Economics & History",
-            "description": "Perfect for History of Money series"
-          },
-          {
-            "title": "Dev & Tech",
-            "description": "eUTXO, ErgoScript, Sigma protocols, dev guides"
+            "name": "X (Twitter)"
           }
         ],
         "additionalPlatforms": {
-          "title": "更多要分享的地方",
-          "subtitle": "一旦您喜欢核心通道，探索这些附加平台。每个平台都需要不同的方法——为每个平台的受众自定义您的内容。",
           "categories": [
             {
-              "title": "Crypto-Native Platforms",
               "platforms": [
                 {
                   "name": "Bitcointalk.org",
-                  "description": "ANN threads, research posts, mining/wallet guides",
-                  "actionText": "Visit Forum"
+                  "description": "ANN 帖子、研究文章、挖矿/钱包指南"
                 },
                 {
-                  "name": "Medium",
-                  "description": "Mirror best articles with canonical link",
-                  "actionText": "Publish Article"
+                  "name": "Medium"
                 },
                 {
                   "name": "Mirror.xyz",
-                  "description": "Web3-native blog for research/essays",
-                  "actionText": "Create Post"
+                  "description": "Web3 原生部落格，用于研究/论文"
                 },
                 {
                   "name": "HackerNoon",
-                  "description": "Long-form research in crypto/blockchain section",
-                  "actionText": "Submit Article"
+                  "description": "加密/区块链版块的长篇研究"
                 },
                 {
                   "name": "Dev.to",
-                  "description": "Technical articles for builders (eUTXO, off-chain, oracles)",
-                  "actionText": "Publish Tutorial"
+                  "description": "面向开发者的技术文章（eUTXO、链下、预言机）"
                 }
               ]
             },
             {
-              "title": "Tech & Product Platforms",
+              "title": "技术与产品平台",
               "platforms": [
                 {
                   "name": "Hacker News",
-                  "description": "Strong, non-clickbait articles (history of money, eUTXO, privacy)",
-                  "actionText": "Submit Story"
+                  "description": "优质、非标题党文章（货币历史、eUTXO、隐私）"
                 },
                 {
                   "name": "Lobsters",
-                  "description": "Technical posts on cryptography, PoW, protocols",
-                  "actionText": "Submit Link"
+                  "description": "关于密码学、PoW、协议的技术文章"
                 },
                 {
                   "name": "Indie Hackers",
-                  "description": "Articles on building tools and ecosystems",
-                  "actionText": "Share Story"
+                  "description": "关于构建工具和生态系统的文章"
                 },
                 {
                   "name": "Stack Overflow / Bitcoin.SE",
-                  "description": "Q&A with links as sources (not for posting articles)",
-                  "actionText": "Answer Questions"
+                  "description": "以链接为来源的问答（非发布文章之用）"
                 }
               ]
             },
             {
-              "title": "Social & Content Platforms",
               "platforms": [
                 {
                   "name": "Farcaster",
-                  "description": "Channels: /crypto, /bitcoin, /defi, /privacy",
-                  "actionText": "Join Network"
+                  "description": "频道：/crypto, /bitcoin, /defi, /privacy"
                 },
                 {
                   "name": "Nostr",
-                  "description": "Notes with key points and link",
-                  "actionText": "Publish Note"
+                  "description": "带要点和链接的笔记"
                 },
                 {
                   "name": "Lens Protocol",
-                  "description": "Web3-native audience for research content",
-                  "actionText": "Create Post"
+                  "description": "面向研究内容的 Web3 原生受众"
                 },
                 {
-                  "name": "YouTube",
-                  "description": "Short summary videos (2-5 min) per key article",
-                  "actionText": "Create Video"
+                  "name": "YouTube"
                 }
               ]
             }
-          ],
-          "tipsTitle": "使用扩展频道的提示：",
-          "tips": [
-            {
-              "strong": "Customize your angle:",
-              "text": "Share history of money articles in economics/philosophy subreddits; privacy content in privacy/cypherpunk communities; eUTXO content on dev platforms and Hacker News"
-            },
-            {
-              "strong": "Vary your formats:",
-              "text": "Try full cross-posts (Reddit, Mirror, Medium), thread summaries with links, or visual content (diagrams, quotes) with source links"
-            },
-            {
-              "strong": "Take your time:",
-              "text": "Don't try to share everything in one day. Build a habit: for each new article, make 5-10 meaningful posts across different places over a few days"
-            }
           ]
-        },
-        "faq": {
-          "title": "常见问题",
-          "usefulLinksTitle": "有用的链接：",
-          "questions": [
-            {
-              "question": "I'm new to marketing. Where should I start?",
-              "answer": "Start with Step 1: Join Discord (discord.gg/ergo-platform-668903786361651200) and see how other community members share content. Then pick ONE channel you're comfortable with - usually Twitter or Reddit - and practice the strategies from this guide for 2 weeks before expanding."
-            },
-            {
-              "question": "Where do I find content to share?",
-              "answer": "Start with ergoblockchain.org/blog for official content. Subscribe to the Beehiiv newsletter for weekly digests. Follow @BuildOnErgo for developer updates. Join ErgoSocials Telegram to coordinate with other marketers. Never share content you don't understand - ask questions in Discord first."
-            },
-            {
-              "question": "How do I succeed on Reddit without getting banned?",
-              "answer": "Follow the 80/20 rule: spend 80% of your time commenting on others' posts, 20% sharing your own content. Read subreddit rules carefully - each has different requirements. Start with r/ergonauts to practice, then expand to crypto subreddits like r/CryptoCurrency. Always explain why your content matters to that specific community."
-            },
-            {
-              "question": "How much time do I need to commit?",
-              "answer": "Start with just 30 minutes daily: 10 minutes reading new content, 10 minutes engaging on Discord/Twitter, 10 minutes posting/commenting. As you get comfortable, you can batch content creation (1 hour weekly) and focus on real-time engagement. Quality beats quantity - it's better to do less consistently than burn out."
-            },
-            {
-              "question": "How do I know if I'm making a difference?",
-              "answer": "Focus on engagement quality: Are people asking follow-up questions? Are your posts generating discussions? Are community members mentioning Ergo more often? Track Discord member growth, Twitter engagement rates, and Reddit upvote ratios. Success means more people learning about Ergo, not just more views."
-            },
-            {
-              "question": "What mistakes should I avoid?",
-              "answer": "Don't spam the same content across platforms without customization. Don't argue with critics - engage constructively or ignore. Don't share content you can't explain. Don't neglect community rules. Don't expect immediate results - community building takes months, not days."
-            }
-          ]
-        },
-        "finalCta": {
-          "title": "准备好",
-          "titleHighlight": "帮助",
-          "titleEnd": "Ergo Grow？",
-          "subtitle": "今天开始执行这些战略，并对埃尔戈的增长产生真正的影响",
-          "discord": {
-            "title": "加入营销Discord",
-            "members": "15K+ 活跃成员",
-            "description": "连接有经验的社区营销商，分享策略，并在#营销渠道获取您的活动反馈"
-          },
-          "sourceContent": {
-            "title": "获取源内容",
-            "frequency": "全周帖子",
-            "description": "开始于 ergoblockchain.org 博客文章和公告 - 您的真实、高质量内容的主要来源来放大。"
-          }
-        },
-        "emailCta": {
-          "title": "保持营销更新",
-          "description": "获取关于新的营销战略、社区增长策略和参与最佳做法的通知"
         }
+      },
+      "channels": {
+        "discord": {
+          "description": "实时支持、AMA、挖矿与硬件频道",
+          "features": [
+            "实时支持",
+            "AMA",
+            "挖矿频道",
+            "矿池讨论"
+          ]
+        },
+        "telegram": {
+          "description": "简短消息与手机通知",
+          "features": [
+            "简短消息",
+            "手机通知",
+            "新闻",
+            "全球社区"
+          ]
+        },
+        "x": {
+          "description": "网络状态、公告与新闻",
+          "features": [
+            "新闻",
+            "网络状态",
+            "公告",
+            "简短消息"
+          ]
+        },
+        "youtube": {
+          "description": "教学、指南与技术解析",
+          "features": [
+            "教学",
+            "新手指南",
+            "技术解析",
+            "操作视频"
+          ]
+        },
+        "medium": {
+          "description": "深度文章、比较与实现手册",
+          "features": [
+            "深度文章",
+            "信息图解说",
+            "开发者手册",
+            "技术分析"
+          ]
+        },
+        "forum": {
+          "description": "EIP、研究论文与治理",
+          "features": [
+            "EIP 讨论",
+            "研究论文",
+            "治理",
+            "高级主题"
+          ]
+        },
+        "reddit": {
+          "description": "较长的讨论与社区故事",
+          "features": [
+            "长篇讨论",
+            "用户经验",
+            "社区投票",
+            "分享的故事"
+          ]
+        },
+        "instagram": {
+          "description": "图像故事与幕后花絮",
+          "features": [
+            "图像故事",
+            "幕后花絮",
+            "团队动态",
+            "社区精选"
+          ]
+        },
+        "tiktok": {
+          "description": "短片精选与热门视频",
+          "features": [
+            "短片精选",
+            "快速技巧",
+            "热门视频",
+            "社区表情包"
+          ]
+        }
+      },
+      "activity": {
+        "active": "活跃",
+        "daily": "每天",
+        "weekly": "每周",
+        "regular": "定期"
+      },
+      "findPath": "找到你的贡献方式",
+      "path": {
+        "eyebrow": "社区之路",
+        "title": "找到适合你贡献的地方。",
+        "description": "献给重视公平发行、公共财、文化与治理，并希望与社区一起建设的人。",
+        "steps": [
+          {
+            "label": "加入频道",
+            "description": "从 Discord、Telegram、X、论坛和长篇文章开始。"
+          },
+          {
+            "label": "探索项目",
+            "description": "看看钱包、DeFi、工具、矿工和生态系统的其他应用。"
+          },
+          {
+            "label": "阅读宣言",
+            "description": "了解以人为本的货币和社区优先的价值观。"
+          },
+          {
+            "label": "参与贡献",
+            "description": "选择明确的方向：开发、文档、支持、治理或行销。"
+          }
+        ]
       }
     },
     "introduction": {
       "seo": {
-        "title": "Ergo 简介 | Beginner的Blockchain 指南",
-        "description": "完成对Ergo blockchain的介绍。学习智能合约、DeFi、采矿以及为什么Ergo是可编程资金的未来。为初学者而优秀。",
-        "keywords": "ergo introduction, blockchain basics, ergo tutorial, crypto beginner, learning blockchain, ergo guide, defi introduction, Smark contracts basicics",
-        "ogTitle": "Ergo 简介 - 开始您的区块链旅程",
-        "ogDescription": "理解Ergo blockchain, 其技术和生态系统的初级友好指南。",
-        "ogAlt": "Ergo 介绍",
-        "twitterTitle": "Ergo Blockchain 简介",
-        "twitterDescription": "学习Ergo的基础――可编程资金的未来。"
+        "title": "Ergo 简介 | 区块链初学者指南",
+        "description": "Ergo 区块链完整简介。了解智能合约、DeFi、挖矿的基础知识，以及为何 Ergo 是可程序货币的未来。非常适合初学者。",
+        "keywords": "ergo 简介, 区块链基础, ergo 教学, 加密货币初学者, 学习区块链, ergo 指南, defi 简介, 智能合约基础",
+        "ogTitle": "Ergo 简介——开始您的区块链之旅",
+        "ogDescription": "适合初学者的 Ergo 区块链理解指南，涵盖技术和生态系统。",
+        "ogAlt": "Ergo 简介",
+        "twitterTitle": "Ergo 区块链简介",
+        "twitterDescription": "学习 Ergo 的基础知识——可程序货币的未来。"
       },
       "schema": {
         "breadcrumbs": {
           "introduction": "简介"
-        },
-        "learningResource": {
-          "name": "Ergo 区块链简介",
-          "description": "学习 Ergo 区块链基础的教育资源",
-          "learningResourceType": "演示文稿",
-          "educationalLevel": "初学者",
-          "teaches": [
-            "区块链",
-            "智能合约",
-            "DeFi",
-            "加密货币"
-          ],
-          "timeRequired": "PT30M"
-        },
-        "techArticle": {
-          "headline": "Ergo 区块链简介",
-          "description": "面向初学者的 Ergo 入门指南",
-          "datePublished": "2024-01-01",
-          "proficiencyLevel": "初学者"
         }
       }
-    },
-    "journeys": {
-      "new": {
-        "title": "新建加密区",
-        "subtitle": "从基础知识开始",
-        "steps": {
-          "why": {
-            "title": "为什么要埃尔戈？",
-            "description": "了解什么使Ergo独一无二的"
-          },
-          "wallet": {
-            "title": "获取钱包",
-            "description": "设置你的第一个Ergo钱包"
-          },
-          "testnet": {
-            "title": "尝试测试网",
-            "description": "练习测试硬币"
-          },
-          "send": {
-            "title": "发送交易",
-            "description": "通过您的第一笔交易来学习"
-          },
-          "security": {
-            "title": "安全最佳做法",
-            "description": "保持您的资产安全"
-          }
-        }
-      },
-      "explore": {
-        "title": "探索Ecosystem",
-        "subtitle": "发现可能的内容",
-        "steps": {
-          "compare": {
-            "title": "比较平台",
-            "description": "查看Ergo 与其他区块链的差异"
-          },
-          "features": {
-            "title": "关键功能",
-            "description": "了解Ergo的独特能力"
-          },
-          "privacy": {
-            "title": "隐私功能",
-            "description": "学习 Sigma 协议"
-          },
-          "stories": {
-            "title": "成功故事",
-            "description": "实际应用和使用案件"
-          }
-        }
-      },
-      "build": {
-        "title": "开始Building",
-        "subtitle": "在 Ergo 上开发",
-        "steps": {
-          "hello": {
-            "title": "Hello World",
-            "description": "您的第一个ErgoScript 合同"
-          },
-          "playground": {
-            "title": "使用游乐场",
-            "description": "交互式编码环境"
-          },
-          "sdk": {
-            "title": "选择 SDK",
-            "description": "选择您的开发工具"
-          },
-          "community": {
-            "title": "加入开发者",
-            "description": "与 dev 社区连接"
-          }
-        }
-      },
-      "mine": {
-        "title": "开始挖矿",
-        "subtitle": "安全网络",
-        "steps": {
-          "hardware": {
-            "title": "检查硬件",
-            "description": "请确保您的 GPU 兼容"
-          },
-          "pool": {
-            "title": "选择库",
-            "description": "找到一个可靠的矿池。"
-          },
-          "software": {
-            "title": "设置软件",
-            "description": "配置您的采矿软件"
-          },
-          "monitor": {
-            "title": "监视性能模式",
-            "description": "跟踪您的采矿结果"
-          }
-        }
-      },
-      "invest": {
-        "title": "学习投资",
-        "subtitle": "了解基础",
-        "steps": {
-          "research": {
-            "title": "研究 Ergo",
-            "description": "研究技术和令牌组"
-          },
-          "exchange": {
-            "title": "查找交易",
-            "description": "购买和交易ERG的地点"
-          },
-          "storage": {
-            "title": "安全存储",
-            "description": "A. 举行ERG会议的最佳做法"
-          },
-          "defi": {
-            "title": "探索DeFi",
-            "description": "发现赚钱机会"
-          }
-        }
-      }
-    },
-    "steps": {
-      "wallet": {
-        "title": "设置钱包",
-        "description": "选择并设置你的Ergo钱包"
-      },
-      "getErg": {
-        "title": "获取 ERG",
-        "description": "在交易所购买ERG"
-      },
-      "explore": {
-        "title": "探索dApps",
-        "description": "发现Ergo应用程序"
-      },
-      "build": {
-        "title": "开始Building",
-        "description": "在 Ergo 上开发"
-      }
-    },
-    "quickLinks": {
-      "title": "快速链接",
-      "wallet": "下载钱包",
-      "exchange": "购买ERG",
-      "documentation": "文件",
-      "community": "加入社区"
-    },
-    "faqContent": {
-      "all_basics_technology_getting_started": ", ",
-      "ergo_is_a_secure_proof": "Ergo 是一个强大智能合同的安全工作区块链，启用了分散的金融应用程序。将其视为具有可编程规则的数字货币。",
-      "the_extended_utxo_model_attaches": "FAQ content",
-      "find_answers_to_common_questions": "找到关于埃尔戈、其技术和生态系统的常见问题的答案。如果你找不到你正在寻找的东西，加入我们的社区频道。",
-      "everything_you_need_to_know": "你需要在一个地方知道关于Ergo blockchain的一切。",
-      "answer_text_ergo_is_a": "Answer\",\n          text: \"Ergo is a next-generation Proof-of-Work blockchain platform with smart contracts, designed for financial contracts and DeFi applications.",
-      "answer_text": "Answer\",\n          text:",
-      "ergo_faq_frequently_asked_questions": "Ergo FAQ | 关于Blockchain 的常见问题",
-      "ergo_faq_all_your_questions_answered": "Ergo FAQ - 您所有的问题都回答了",
-      "ergo_faq_quick_answers_to_common_questions": "Ergo FAQ | 对常见问题的快速答案"
-    },
-    "introductionMeta": {
-      "ergo_introduction_pow_smart_contracts": "Ergo Introduction — PoW Smart Contracts, eUTXO, Sigma 协议",
-      "meet_ergo_a_pow_smart": "Meet Ergo: a PoW 智能合同平台，使用eUTXO 模型和Sigma 协议。构建隐私意识，可审计的dapps 带有可预测的费用。",
-      "pow_smart_contracts_with_eutxo_sigma_protocols": "PoW 智能合同与 eUTXO & Sigma 礼仪。",
-      "answer_text_t": "Answer\",\n                text: t(",
-      "blockchain_smart_contracts_defi_cryptocurrency": ", ",
-      "introduction_to_ergo_beginner": "Ergo 简介 | Beginner",
-      "introduction_to_ergo_start_your_blockchain_journey": "Ergo 简介 - 开始您的区块链旅程",
-      "beginner_friendly_guide_to_understanding": "理解Ergo blockchain, 其技术和生态系统的初级友好指南。",
-      "introduction_to_ergo_blockchain": "Ergo Blockchain 简介",
-      "learn_the_fundamentals_of_ergo": "学习Ergo的基础――可编程资金的未来。",
-      "comprehensive_guide_for_beginners_to": "初学者理解埃尔戈的全面指南",
-      "educational_resource_for_learning_ergo": "学习Ergo blockchain 基础的教育资源"
-    },
-    "quizContent": {
-      "connect_with_your_community": "与您的社区连接",
-      "what_primarily_attracts_you_to": "什么主要吸引你到 blockchain 技术和 Ergo ？",
-      "investment_potential_and_financial_opportunities": "投资潜力和财政机会",
-      "building_applications_and_contributing_to": "开发应用和促进新技术",
-      "supporting_network_security_and_earning": "支持网络安全并通过硬件获得奖励",
-      "collecting_creating_or_trading_unique": "收集、创建或交易独特的数字物品和艺术品",
-      "using_new_financial_tools_for": "使用新的金融工具进行借贷、借贷或交易",
-      "enhancing_my_financial_privacy_and_anonymity": "加强我的财务隐私和匿名性",
-      "i_m_new_and_just_want_to_learn_the_basics_first": "我是新的，只想先学习基础知识！",
-      "how_would_you_describe_your": "你将如何描述你的技术舒适程度？",
-      "very_comfortable_i_can_code": "非常舒适；我可以编程或管理复杂的系统",
-      "moderately_comfortable_i_can_learn": "适度舒适；我可以学习新软件并跟随指南",
-      "not_very_technical_i_prefer": "技术性不强；我喜欢简单和方便用户的应用程序",
-      "what_kind_of_activity_within": "你对埃尔戈的哪种活动最感兴趣？",
-      "growing_my_assets_and_exploring": "增加我的资产并探索金融工具",
-      "creating_new_tools_dapps_or_smart_contracts": "创建新工具、dApp或智能合同",
-      "securing_the_network_and_earning_erg": "确保网络安全和赚取ERG",
-      "exploring_digital_art_and_collectibles": "探索数字艺术和收藏品",
-      "deeply_understanding_the_technology_and": "深入了解技术及其原则",
-      "protecting_my_financial_privacy": "保护我的财务隐私",
-      "if_you_re_interested_in": "如果你对融资/投资感兴趣，你对新的金融技术采取什么办法？",
-      "looking_for_established_lower_risk_ways_to_engage": "寻找既定的、风险较低的参与方式",
-      "exploring_defi_opportunities_while_understanding": "在了解风险的同时探索DeFi机会",
-      "interested_in_cutting_edge_experimental": "对切割边缘感兴趣，实验性金融工具",
-      "not_particularly_interested_in_financial_aspects": "对财务方面不特别感兴趣。",
-      "if_you_want_to_contribute": "如果你想要作出贡献，哪一种参与最激发你？",
-      "writing_code_and_building_software": "写入代码和构建软件",
-      "creating_educational_content_art_or": "创建教育内容、艺术或营销材料",
-      "helping_others_in_the_community": "帮助社区中的其他人并回答问题",
-      "participating_in_governance_discussions_and": "参与治理讨论和建议",
-      "supporting_network_infrastructure": "支持网络基础设施",
-      "documentation_learning": "文档与学习",
-      "explore_developer_documentation_link_build_docs": "General content",
-      "try_the_ergoscript_playground_link": "General content",
-      "join_developer_discord_channels_link": "General content",
-      "check_out_developer_grants_link_build_grants": "General content",
-      "developer_discord_link_https_discord": "General content",
-      "ergoforum_development_link_https_ergoforum_org": "General content",
-      "github_organization_link_https_github": "General content",
-      "network_and_defi_analytics_link_https_ergo_watch": "General content",
-      "learn_about_sigmausd_stablecoin_link": "General content",
-      "try_trading_on_spectrum_finance": "General content",
-      "join_defi_discussions_on_discord": "General content",
-      "defi_discord_channels_link_https": "General content",
-      "spectrum_finance_community_link_https_spectrum_fi": "General content",
-      "sigmausd_community_link_ecosystem_projects": "General content",
-      "read_the_ergo_whitepaper_link": "General content",
-      "explore_the_ecosystem_link_ecosystem": "General content",
-      "learn_about_erg_tokenomics_link_learn_tokenomics": "General content",
-      "join_investor_discussions_link_https": "General content",
-      "general_discord_link_https_discord": "General content",
-      "reddit_community_link_https_reddit_com_r_ergonauts": "General content",
-      "telegram_group_link_https_t_me_ergoplatform": "General content",
-      "understanding_the_algorithm_link_use_mining": "General content",
-      "find_mining_pools_link_ecosystem_mining": "General content",
-      "calculate_mining_profitability_link_use": "General content",
-      "join_mining_community_link_https": "General content",
-      "mining_discord_channels_link_https": "General content",
-      "mining_pools_community_link_ecosystem_mining": "General content",
-      "technical_support_link_https_ergoforum_org": "General content",
-      "explore_ergo_auction_house_link": "General content",
-      "learn_about_nft_creation_link": "General content",
-      "browse_nft_collections_link_ecosystem_nfts": "General content",
-      "join_nft_community_link_https": "General content",
-      "nft_discord_channels_link_https": "General content",
-      "artist_community_link_community_artists": "General content",
-      "collector_groups_link_community_collectors": "General content",
-      "educational_resources": "教育资源",
-      "learn_about_ergomixer_link_ecosystem": "General content",
-      "understand_sigma_protocols_link_technology": "General content",
-      "read_privacy_best_practices_link_learn_privacy": "General content",
-      "join_privacy_discussions_link_https": "General content",
-      "privacy_discord_channels_link_https": "General content",
-      "ergomixer_community_link_ecosystem_projects": "General content",
-      "technical_discussions_link_https_ergoforum_org": "General content",
-      "read_the_faq_for_beginners_link_start_faq": "General content",
-      "take_the_quick_introduction_link": "General content",
-      "join_newcomer_community_link_community": "General content",
-      "explore_the_learning_hub_link_learn": "General content",
-      "newcomer_support_link_community_newcomers": "General content",
-      "learning_groups_link_community_learning": "General content",
-      "your_next_steps": "您的下一步",
-      "build_the_future": "构建未来",
-      "comprehensive_developer_documentation": "开发者的全面文档",
-      "interactive_coding_environment": "交互式编码环境",
-      "java_scala_development_toolkit": "JavaScript 开发工具",
-      "typescript_sdk_for_ergo": "Ergo 的 TypeScript SDK",
-      "rust_implementation_of_sigma_protocols": "Sigma 协议的 Rust 实现",
-      "decentralized_finance_pioneer": "去中心化金融先驱",
-      "ios_and_android_apps": "iOS 和 Android 应用程序",
-      "decentralized_exchange_dex": "分散化交换(DEX)",
-      "algorithmic_stablecoin_protocol": "算法稳定币协议",
-      "lending_and_borrowing_platform": "贷款和借贷平台",
-      "network_and_defi_analytics": "网络和 DeFi 分析",
-      "long_term_value_builder": "长期价值构建者",
-      "where_to_buy_erg": "从哪里购买ERG",
-      "projects_and_growth": "项目和增长",
-      "securing_the_blockchain": "保护区块链安全",
-      "understanding_the_algorithm": "理解算法",
-      "popular_ergo_mining_pools": "热门的Ergo矿库",
-      "reference_implementation": "参考资料落实情况",
-      "third_party_mining_software": "第三方采矿软件",
-      "digital_art_collector": "数字艺术收藏家",
-      "premier_nft_marketplace": "高级NFT市场",
-      "nft_creation_utilities": "NFT 创建工具",
-      "financial_privacy_champion": "金融隐私卫士",
-      "you_value_financial_privacy_and": "您重视财务隐私，想要保护您的交易历史记录！ Ergo 提供基于 Sigma 协议的尖端隐私工具，用于增强隐私的可信度和安全性。",
-      "non_custodial_transaction_mixer": "非监管交易混合器",
-      "enhanced_address_privacy": "强化地址隐私",
-      "understanding_privacy_tech": "了解隐私技术",
-      "how_to_stay_private": "如何保持私人状态",
-      "common_questions_answered": "常见问题已回答",
-      "beginner_friendly_discussions": "方便开始的讨论",
-      "study_groups_and_mentorship": "研究组和指导",
-      "discover_your_place_in_the_ecosystem": "发现你在生态系统中的位置",
-      "join_others_who_share_your": "加入其他分享您的兴趣的人并在您的Ergo 旅程中获得支持",
-      "want_to_explore_other_aspects_of_ergo": "想探索 Ergo 的其他方面吗？",
-      "explore_entire_ecosystem": "探索整个星系",
-      "take_quiz_again": "再次进行测验",
-      "take_our_interactive_quiz_to": "参加我们的交互式测验来发现你在 Ergo 生态系统中的理想路径。是否你",
-      "developer_miner_investor_take_the": "开发者？矿工？投资者？参加测验以找到您的完美适合。",
-      "ergo_quiz_find_your_path_in_blockchain": "Ergo 测验|在区块链中找到您的路径",
-      "ergo_quiz_discover_your_blockchain_path": "Ergo 测验-发现您的 Blockchain 路径",
-      "interactive_quiz_to_find_your": "交互式测验以找到您在Ergo生态系统中的完美角色。",
-      "find_your_path_in_ergo_interactive_quiz": "在 Ergo 中查找您的路径 | 交互测验",
-      "interactive_quiz_to_help_users": "交互式测验帮助用户在Ergo生态系统中找到他们的理想路径"
-    },
-    "skip_to_docs": "跳转到文档",
-    "choose_your_path_into_ergo": "选择你到埃尔戈的路径",
-    "pick_what_describes_you_best": "选择你最好的描述，我们将引导你完成你需要知道的一切。",
-    "start_from_the_basics": "从基础知识开始",
-    "why_ergo_exists": "为什么 Ergo 存在",
-    "understand_the_problems_we_solve": "了解我们解决的问题",
-    "download_and_set_up_securely": "下载并安全设置",
-    "try_test_coins": "尝试测试硬币",
-    "get_free_testnet_erg_to_practice": "获得免费测试网ERG练习。",
-    "send_first_transaction": "发送第一笔交易",
-    "learn_by_doing_send_erg": "通过练习学习 - 发送ERG",
-    "essential_security_practices": "基本安全做法",
-    "i_want_to_learn": "我想学习",
-    "compare_with_bitcoin_ethereum_monero": "与比特币、太坊、莫罗比特币比较",
-    "eutxo_sigma_protocols_explained": "eUTXO, 解释了 Sigma 协议",
-    "how_ergo_protects_your_data": "Ergo 如何保护您的数据",
-    "real_use_cases": "实际使用案例",
-    "community_success_stories": "社区成功故事",
-    "build_on_ergo": "建立在埃尔戈上",
-    "your_first_ergoscript_contract": "您的第一个ErgoScript 合同",
-    "try_playground": "尝试游乐场",
-    "interactive_contract_editor": "交互式合同编辑器",
-    "libraries_for_your_language": "语言库",
-    "get_help_from_core_devs": "从核心开发者获得帮助",
-    "i_want_to_mine": "我想加入我的",
-    "secure_the_network": "安全网络",
-    "autolykos_v2_for_gpus": "GPU的自动ykos v2",
-    "choose_a_pool": "选择一个库",
-    "compare_pools_and_fees": "比较池和费用",
-    "run_a_node": "运行节点",
-    "advanced_full_node_setup": "高级：完整节点设置",
-    "understand_the_asset": "了解资产",
-    "what": "什么",
-    "supply_distribution_governance": "供应、分配、治理",
-    "major_integrations_and_users": "主要整合和用户",
-    "price_volume_analytics": "价格，数量，分析",
-    "take_the_quiz": "参加测验",
-    "comparisonMeta": {
-      "comparison_of_eutxo_vs_account": "eUTXO 与帐户模型、PoW vs PoS、隐私和费用比较：Ergo, Etherum, Bitcoin, Cardano。",
-      "answer_text_script_cost_is": "Answer\",\n                      text: \"Script cost is bounded and fees are predictable; there are no gas price auctions (final fees depend on mempool conditions).",
-      "answer_text_yes_nipopows_enable": "Answer\",\n                      text: \"Yes. NIPoPoWs enable succinct proofs for trust-minimized light clients.",
-      "ergo_vs_others_practical_comparison": "Ergo vs Others — 实用比较",
-      "quick_comparison_of_ergo_vs": "Ergo 与基于帐户的链的快速比较：eUTXO、ASIC耐用PoW (Autolykos)、Sigma 协议、可预测的费用、L1 本地令牌和光顾客(NIPoPoWs)。",
-      "eutxo_autolykos_pow_sigma_protocols": "eUTXO, Autolykos PoW, Sigma protocol, 可预测的费用。",
-      "compare_ergo_with_bitcoin_ethereum": "将Ergo与比特币、爱太鲁姆和卡达诺进行比较。技术观、共识机制、智能合同、可扩展性和独特特性并列比较。",
-      "compare_ergo_with_leading_blockchains": "将Ergo 与主要区块链比较",
-      "blockchain_comparison": "区块链比较",
-      "ergo_vs_bitcoin_ethereum_cardano": "Ergo vs Bitcoin, Etherum, Cardano",
-      "technical_comparison_of_ergo_vs": "Ergo vs Bitcoin, Etherum, Cardano的技术比较。看看为什么Ergo 很突出。",
-      "technical_comparison_of_ergo_with": "Ergo 与其他区块链平台的技术比较"
-    },
-    "get_started": "开始",
-    "communityMeta": {
-      "connect_with_developers_miners_traders": "连接开发者、矿工、 交易者和爱好者。Discord、 Telegram、 Reddit等等。",
-      "aggregaterating_ratingvalue": "AggregateRating\",\n      ratingValue:",
-      "ergo_community_join_discord_telegram_forums": "Ergo 社区 | 加入 Discord，Telegram & Forums",
-      "connect_with_the_ergo_community": "与 Ergo 社区连接。加入 Discord 上的15K+ 成员，Telegram Reddit 获得支持，参与治理，促进发展，塑造埃尔戈的未来。",
-      "join_the_ergo_community_15k_active_members": "加入Ergo 社区 | 15K+ 活跃成员",
-      "ergo_community_global_blockchain_network": "Ergo Community | Global Blockchain 网络",
-      "join_15k_members_building_the": "加入 15K+ 成员构建DeFi. Active Discord, Telegram, development group.",
-      "global_community_of_developers_miners": "开发者、矿工和爱好者在埃尔戈上建设的全球社区",
-      "main_community_hub_with_15k_members": "拥有15K+成员的主要社区中心",
-      "quick_updates_and_global_chat": "快速更新和全局聊天",
-      "discussions_and_community_content": "讨论和社区内容",
-      "open_source_development": "开源开发"
-    },
-    "start_with_ergo_learning_paths": "从Ergo开始 - 学习路径",
-    "start_your_journey_with_ergo_blockchain": "从Ergo Blockchain 开始您的旅程",
-    "personalized_learning_paths_for_beginners": "初学者、开发者、矿工和投资者的个性化学习路径。找出您进入埃尔戈的道路。",
-    "start_your_ergo_journey_choose_your_path": "开始你的Ergo Journey - 选择你的路径",
-    "beginner_developer_miner_investor_find": "初学者？开发者？矿工？投资者？找个性化的路径进入埃尔戈。",
-    "for_those_new_to_cryptocurrency_and_blockchain": "对于新建到加密货币和区块链的",
-    "for_programmers_wanting_to_build_on_ergo": "对于想要建立在Ergo上的程序员",
-    "for_those_interested_in_mining_erg": "对于那些有兴趣开采ERG的人",
-    "for_understanding_ergo_as_an_investment": "理解Ergo 是一种投资",
-    "deep_dive_into_ergo_technology_and_ecosystem": "深深潜入埃尔戈技术和生态系统"
+    }
   },
   "startIntroduction": {
-    "title": "埃尔戈的介绍",
-    "description": "Ergo blockchain 基础快速概述",
-    "subtitle": "什么使Ergo 独一无二的",
-    "coreValues": {
-      "decentralizedFirst": {
-        "title": "分散在前",
-        "description": "没有中央当局，也没有单一的失败点"
-      },
-      "secureReliable": {
-        "title": "安全可靠的",
-        "description": "经过战斗测试的加密技术和经证明的协商一致意见："
-      },
-      "powerfulContracts": {
-        "title": "强大的合同",
-        "description": "与 ErgoScript 的高级智能合同能力"
-      },
-      "longTermFocus": {
-        "title": "长期重点",
-        "description": "可持续经济和未来防灾设计"
-      }
-    },
-    "keyInnovations": {
-      "proofOfWork": {
-        "title": "工作证明(PoW)",
-        "subtitle": "最大安全度",
-        "description": "ASIC抗自动开采算法确保了公平开采。"
-      },
-      "extendedUtxo": {
-        "title": "扩展 UTXO",
-        "subtitle": "智能钱",
-        "description": "将比特币安全与 Etherum 程序合并"
-      },
-      "sigmaProtocols": {
-        "title": "Sigma Protocols",
-        "subtitle": "高级加密",
-        "description": "内置零知识证明和隐私功能"
-      }
-    },
+    "title": "Ergo 简介",
+    "description": "Ergo 区块链基础快速概览",
     "introduction": {
       "faq": {
         "eutxoModel": {
-          "question": "扩展的 UTXO 模型是什么？",
-          "answer": "扩展 UTXO 将比特币的安全与 Etherum 的可编程性结合起来，允许智能合约同时保持交易平行性。"
+          "question": "什么是扩展 UTXO 模型？",
+          "answer": "扩展 UTXO 结合了比特币的安全性与以太坊的可程序性，允许智能合约同时保持交易并行性。"
         },
         "sigmaProtocols": {
           "question": "什么是 Sigma 协议？",
-          "answer": "Sigma 协议是加密校验，可以在Ergo blockchain本地启用隐私功能和零知识证明。"
+          "answer": "Sigma 协议是密码学证明，能在 Ergo 区块链上原生启用隐私功能与零知识证明。"
         },
         "pow": {
-          "question": "为什么Ergo使用工作证明？",
-          "answer": "工作证明提供了最大的安全性和分散性。Ergo的自动操作算法是具有ASIC抗性和能效的。"
+          "question": "Ergo 为何使用工作量证明？",
+          "answer": "工作量证明提供最高的安全性与去中心化。Ergo 的 Autolykos 算法抗 ASIC 且节能高效。"
         }
       },
-      "cta": {
-        "readyToDiveIn": {
-          "title": "准备就绪？",
-          "description": "选择您开始探索Ergo生态系统的路径。"
-        },
-        "getErgoWallet": {
-          "button": "获取 Ergo 钱包"
-        },
-        "exploreEcosystem": {
-          "button": "探索生态系统"
-        },
-        "documentation": {
-          "button": "阅读文档"
-        },
-        "lastUpdated": "最后更新：2024年12月"
-      },
       "whatMakesErgoDifferent": {
-        "title": "是什么让 Ergo 与众不同",
         "fairLaunch": {
           "title": "公平启动",
-          "description": "国际刑事法院组织、无序、无虚拟中心供资，埃尔戈的启动使所有参与者都有平等的机会。"
+          "description": "无 ICO、无预挖、无风投资金。Ergo 以公平方式启动，所有参与者机会均等。"
         },
         "eutxoErgoScript": {
           "title": "eUTXO + ErgoScript",
-          "description": "扩展的 UTXO 模型与强大的 ErgoScript 结合，使得复杂的智能合同与比特币级别的安全性结合起来。"
+          "description": "扩展 UTXO 模型结合强大的 ErgoScript，实现具备比特币级安全性的复杂智能合约。"
         },
         "storageRent": {
-          "title": "存储出租器",
-          "description": "通过存储租借机制实现可持续区块链经济学，这种机制能够防止状态博客并确保长期可行性。"
+          "title": "存储租金",
+          "description": "通过存储租金机制实现可持续的区块链经济，防止状态膨胀并确保长期可行性。"
         },
         "researchDriven": {
-          "title": "研究驱动器",
-          "description": "建立在经同行审查的学术研究和加密创新的基础上，确保牢固的理论基础。"
+          "title": "研究驱动",
+          "description": "建立在同行评审的学术研究和密码学创新之上，确保坚实的理论基础。"
         },
         "robustPrivacy": {
-          "title": "强硬的隐私",
-          "description": "本土的Sigma协议提供零知识证明和隐私功能，同时又不损害透明度。"
+          "title": "强健的隐私保护",
+          "description": "原生 Sigma 协议在不牺牲透明度的前提下提供零知识证明与隐私功能。"
         },
         "communityLed": {
-          "title": "社区领导的",
-          "description": "权力下放的发展和施政，由一个充满激情的全球开发者和研究人员社区推动。"
+          "title": "社区主导",
+          "description": "由充满热情的全球开发者和研究者社区驱动的去中心化开发与治理。"
         }
       },
       "featureHighlights": {
         "lightClients": {
-          "title": "轻型客户端",
-          "description": "NiPoWs 启用超效光线客户端，带有加密安全保障"
+          "title": "轻量客户端",
+          "description": "NiPoPoWs 实现具备密码学安全保证的超高效轻量客户端"
         },
         "fairLaunch": {
           "title": "公平启动",
-          "description": "没有ICO, 没有预设, 没有VC资金 - 为所有人公平启动"
+          "description": "无 ICO、无预挖、无风投资金——对所有人公平启动"
         },
         "privacyFirst": {
-          "title": "隐私居前",
+          "title": "隐私优先",
           "description": "使用 Sigma 协议和零知识证明的可选隐私功能"
         },
         "storageRent": {
-          "title": "存储出租器",
-          "description": "可持续经济防止区块链繁殖并确保长期可行性"
+          "title": "存储租金",
+          "description": "可持续的经济模型，防止区块链膨胀并确保长期可行性"
         }
       },
-      "corePrinciples": {
-        "title": "原 则"
-      },
-      "keyTechnologies": {
-        "title": "技术",
-        "learnMore": "了解更多"
-      },
       "ergoScriptExample": {
-        "title": "ErgoScript 智能合同示例",
+        "title": "ErgoScript 智能合约范例",
         "filename": "timelock.ergo"
       },
       "principles": {
         "decentralizedFirst": {
-          "title": "分散在前",
-          "description": "没有中央当局，也没有单一的失败点"
+          "title": "去中心化优先",
+          "description": "无中央权威，无单点故障"
         },
         "secureReliable": {
-          "title": "安全可靠的",
-          "description": "经过战斗测试的加密技术和经证明的协商一致意见："
+          "title": "安全可靠",
+          "description": "经实战验证的密码学与已验证的共识机制"
         },
         "powerfulContracts": {
-          "title": "强大的合同",
-          "description": "与 ErgoScript 的高级智能合同能力"
+          "title": "强大的合约",
+          "description": "通过 ErgoScript 实现高级智能合约功能"
         },
         "longTermFocus": {
-          "title": "长期重点",
-          "description": "可持续经济和未来防灾设计"
+          "title": "长远规划",
+          "description": "可持续的经济模型与面向未来的设计"
         }
       },
       "technologies": {
         "pow": {
-          "title": "工作证明(PoW)",
-          "subtitle": "最大安全度",
-          "description": "ASIC抗自动开采算法确保了公平开采。",
+          "title": "工作量证明（PoW）",
+          "subtitle": "最高安全性",
+          "description": "抗 ASIC 的 Autolykos 算法确保公平挖矿",
           "badge": "安全"
         },
         "extendedUtxo": {
           "title": "扩展 UTXO",
-          "subtitle": "智能钱",
-          "description": "将比特币安全与 Etherum 程序合并",
-          "badge": "有创意的"
+          "subtitle": "智能货币",
+          "description": "结合比特币的安全性与以太坊的可程序性",
+          "badge": "创新"
         },
         "sigmaProtocols": {
-          "title": "Sigma Protocols",
-          "subtitle": "高级加密",
-          "description": "内置零知识证明和隐私功能",
-          "badge": "非公开的"
+          "title": "Sigma 协议",
+          "subtitle": "高级密码学",
+          "description": "内置零知识证明与隐私保护功能",
+          "badge": "私密"
         }
       },
       "whatIsErgo": {
         "eutxoLink": "eUTXO 模型",
-        "powLink": "工作证明书",
-        "storageRentLink": "存储出租器",
+        "powLink": "工作量证明",
+        "storageRentLink": "存储租金",
         "privacyLink": "隐私功能"
       },
       "whyErgo": {
-        "title": "为什么选择Ergo？",
-        "eutxo": "安全智能合同扩展的 UTXO 模型",
-        "sigma": "Sigma 隐私和零知识证明协议",
-        "pow": "A. 抵制ASIC工作证明共识：",
-        "storageRent": "长期可持续性的储藏租金机制"
+        "title": "为何选择 Ergo？",
+        "eutxo": "扩展 UTXO 模型，用于安全的智能合约",
+        "sigma": "Sigma 协议，用于隐私保护和零知识证明",
+        "pow": "抗 ASIC 的工作量证明共识",
+        "storageRent": "存储租金机制，确保长期可持续性"
       },
       "keyInnovation": {
         "title": "核心创新"
@@ -2233,503 +1202,243 @@
       }
     }
   },
-  "startCommunity": {
-    "title": "加入社区",
-    "description": "通过不同平台连接Ergo社区",
-    "subtitle": "Discord, Telegram, Reddit, 及更多"
-  },
-  "startComparison": {
-    "title": "平台比较",
-    "description": "Ergo 如何比较其他区块链平台",
-    "subtitle": "技术和地物比较"
-  },
-  "startQuiz": {
-    "title": "待机测验",
-    "description": "测试您关于Ergo blockchain 的知识",
-    "subtitle": "交互式学习体验"
-  },
-  "startClient": {
-    "loading": "加载中...",
-    "skipToDocs": "跳转到文档",
-    "recommended": "推荐的",
-    "steps": "步骤",
-    "minTotal": "最小总计",
-    "changePath": "更改路径",
-    "journeyProgress": "旅程进度",
-    "ofCompleted": "共",
-    "completed": "已完成",
-    "journeyComplete": "旅程完成！",
-    "start": "开始",
-    "review": "审查",
-    "congratulations": "恭喜！",
-    "completedJourneyMessage": "您已完成 {journey} 旅程。准备好迎接下一个挑战了吗？",
-    "chooseAnotherPath": "选择另一个路径",
-    "exploreDocs": "浏览文档",
-    "developerManifesto": "开发者宣言",
-    "stats": {
-      "learningPaths": {
-        "value": "5",
-        "label": "学习路径"
-      },
-      "quickStart": {
-        "value": "< 30分钟",
-        "label": "快速开始"
-      },
-      "openSource": {
-        "value": "100%",
-        "label": "开源"
-      },
-      "community": {
-        "value": "24/7",
-        "label": "社区"
-      }
-    },
-    "tailoredGuides": {
-      "title": "调整过的",
-      "titleHighlight": "指南",
-      "subtitle": "特定用户类型的深化资源",
-      "miners": {
-        "title": "给矿工",
-        "description": "GPU友好自动冲锋枪，公平奖励"
-      },
-      "holders": {
-        "title": "对于控件人",
-        "description": "声音令牌，DeFi，长期值"
-      },
-      "builders": {
-        "title": "对于生成器",
-        "description": "ErgoScript, SDKs, 赠送给开发者"
-      }
-    },
-    "quickLinks": {
-      "faq": "常见问题",
-      "joinCommunity": "加入社区",
-      "takeQuiz": "参加测验"
-    },
-    "emailCapture": {
-      "title": "从Ergo开始",
-      "description": "获取最新更新、初学指南和递交到收件箱的逐步教程"
-    }
-  },
   "comparisonClient": {
     "hero": {
       "title": "平台",
-      "titleHighlight": "分析",
       "subtitle": "理解Ergo的技术优势",
-      "description": "Ergo将eUTXO模型的安全性和可预测性与复杂智能合约所需的可编程性结合起来，并通过NIPoPoW支持轻型客户端。",
-      "startBuilding": "开始Building",
-      "viewComparison": "查看比较"
-    },
-    "cards": {
-      "predictableSecurity": {
-        "title": "可预测和可审计的安全",
-        "description": "没有已知协议级别的再入级；确定性执行界限；方便审计"
-      },
-      "parallelExecution": {
-        "title": "并行执行",
-        "description": "独立的 UTXOs 启用并行执行；共享框模式可能引起争议。"
-      },
-      "nativePrivacy": {
-        "title": "原生隐私",
-        "description": "协议与UTXO 混合在协议层"
-      },
-      "nativeAssets": {
-        "title": "原生的L1资产",
-        "description": "原生L1令牌/NFTs (无包装合同)"
-      }
+      "description": "Ergo将eUTXO模型的安全性和可预测性与复杂智能合约所需的可编程性结合起来，并通过NIPoPoW支持轻型客户端。"
     },
     "whyDevelopers": {
-      "title": "为什么要选择开发者",
+      "title": "为何开发者选择",
       "titleHighlight": "Ergo",
       "developerFirst": {
-        "title": "开发者-第一哲学",
-        "quote": "其他平台迫使您围绕自己的局限性开展工作。Ergo围绕着自己开展工作。",
+        "title": "开发者优先的理念",
+        "quote": "其他平台迫使您绕过其限制。Ergo 反而为您解决障碍。",
         "points": [
-          "Predictable execution costs",
-          "Security by design",
-          "No protocol-level reentrancy by construction (application bugs still possible)"
+          "可预测的执行成本",
+          "设计上的安全性",
+          "在构造上没有协议层重入（应用程序本身仍可能有错误）"
         ]
       },
       "productivity": {
-        "title": "为生产率生成",
-        "description": "体验基于开发者生产力平台的差异。",
+        "title": "为生产力而生",
+        "description": "体验在专为开发者生产力设计的平台上建构的不同之处。",
         "points": [
-          "Declarative ErgoScript",
-          "Formal verification support",
-          "Rich cryptographic primitives"
+          "声明式 ErgoScript",
+          "正式验证支持",
+          "丰富的密码学原语"
         ]
-      },
-      "testimonial": {
-        "quote": "建立在Ergo上的感觉就像拥有超强力。eUTXO模型消除了整个类别的bugs，而ErgoScript 使复杂的加密操作感到很自然。",
-        "attribution": "Ergo 开发者社区"
       }
     },
     "stats": {
       "predictable": {
-        "value": "可预测的",
-        "label": "费用；无气体价格"
+        "value": "可预测",
+        "label": "手续费；无燃料费竞价"
       },
       "noClass": {
-        "value": "无类",
-        "label": "协议级别重新入门"
+        "value": "无此类别",
+        "label": "协议层重入问题"
       },
       "native": {
-        "value": "原生的",
-        "label": "L1 令牌/NFTs"
+        "value": "原生",
+        "label": "L1 代币/NFT"
       },
       "light": {
-        "value": "亮色的",
-        "label": "客户端(NIPPoWs)"
+        "value": "轻量",
+        "label": "客户端（NIPoPoWs）"
       }
     },
     "problem": {
-      "title": "问题",
-      "titleHighlight": "当前平台",
+      "title": "现有平台的",
+      "titleHighlight": "问题所在",
       "nightmares": {
-        "title": "开发夜晚会",
+        "title": "开发噩梦",
         "points": [
-          "Unpredictable gas costs bankrupting users",
-          "Reentrancy attacks draining protocols",
-          "Complex languages creating security holes",
-          "VC-controlled platforms changing rules"
+          "不可预测的燃料费让用户破产",
+          "重入攻击掏空协议",
+          "复杂语言造成安全漏洞",
+          "VC 控制的平台随意更改规则"
         ]
       },
       "solution": {
-        "title": "Ergo 解决办法",
+        "title": "Ergo 的解决方案",
         "points": [
-          "Predictable fees; auditable execution bounds",
-          "Security-by-design in the eUTXO model",
-          "ErgoScript: declarative, explicit state transitions",
-          "Community-owned, fair launch principles"
+          "可预测的手续费；可审计的执行界限",
+          "eUTXO 模型中的设计安全性",
+          "ErgoScript：声明式、明确的状态转换",
+          "社区所有，公平启动原则"
         ]
       }
     },
     "differentiators": {
-      "title": "什么损益",
+      "title": "是什么让",
       "titleHighlight": "Ergo",
-      "subtitle": "不同的",
+      "subtitle": "与众不同",
       "ergoAdvantage": "Ergo 优势",
-      "others": "其 他",
-      "vs": "vs",
-      "keyAdvantage": "密钥优势"
+      "others": "其他平台",
+      "vs": "对比",
+      "keyAdvantage": "核心优势"
     },
     "platformComparison": {
       "title": "区块链",
       "titleHighlight": "平台",
       "subtitle": "比较",
-      "detailedLink": "详细1-1对1比较",
-      "tableTitle": "区块链平台比较：Ergo vs BTC/ETH/ADA/SOL/SUI",
+      "detailedLink": "详细的一对一比较",
+      "tableTitle": "区块链平台比较：Ergo 对比 BTC/ETH/ADA/SOL/SUI",
       "tableCaption": "平台比较",
-      "feature": "功能",
-      "footerNote": "主要区块链平台的全面比较，包括共识机制、状态模型、智能合同能力和独特特征。"
+      "feature": "功能特性",
+      "footerNote": "主要区块链平台的全面比较，包括共识机制、状态模型、智能合约功能及独特特性。更新于："
     },
     "trustIndicators": {
-      "title": "信任的",
+      "title": "信任",
       "titleHighlight": "指标",
       "battleTested": {
-        "title": "战斗机自2019年以来测试",
-        "subtitle": "经证实的安全跟踪记录"
+        "title": "自 2019 年起实战验证",
+        "subtitle": "久经验证的安全记录"
       },
       "developers": {
-        "title": "100+开发者",
-        "subtitle": "日益活跃的社区"
+        "title": "100+开发者"
       },
       "noIncidents": {
-        "title": "没有严重的协议级事件",
-        "subtitle": "截止于"
+        "title": "没有已公开的重大协议层事故",
+        "subtitle": "截至"
       }
     },
     "faq": {
-      "title": "常见问题",
-      "questions": [
-        {
-          "q": "How does eUTXO reduce reentrancy risk?",
-          "a": "Transactions consume specified UTXOs and cannot be re-entered; the shared-state pattern behind reentrancy is absent."
-        },
-        {
-          "q": "Are fees predictable on Ergo?",
-          "a": "Script cost is bounded and fees are predictable; there are no gas price auctions (final fees depend on mempool conditions)."
-        },
-        {
-          "q": "Does Ergo have light clients?",
-          "a": "Yes. NIPoPoWs enable succinct proofs for trust-minimized light clients."
-        }
-      ]
+      "title": "常见问题"
     },
     "whatsNext": {
-      "title": "是什么",
-      "titleHighlight": "下一个",
-      "subtitle": "今天开始构建或探索埃尔戈生态系统",
+      "title": "下一步",
+      "titleHighlight": "是什么",
+      "subtitle": "立即开始建构或探索 Ergo 生态系统",
       "startBuilding": {
-        "title": "开始Building",
+        "title": "开始建构",
         "subtitle": "开发者文档",
-        "description": "使用我们的全面文档和教程开始Ergo开发"
+        "description": "使用我们全面的文档和教学开始 Ergo 开发"
       },
       "exploreEcosystem": {
-        "title": "探索Ecosystem",
-        "subtitle": "发现项目",
-        "description": "发现在埃尔戈上开发的应用、工具和服务的生态系统正在发展"
+        "title": "探索生态系统",
+        "subtitle": "探索项目",
+        "description": "探索在 Ergo 上建构的不断增长的应用程序、工具和服务生态系统"
       },
-      "sourcesLabel": "最后更新：",
-      "sourcesText": "资料来源："
+      "sourcesLabel": "最后更新："
     },
     "emailCapture": {
       "title": "保持更新",
-      "description": "获取最新的Ergo新闻、技术比较和生态系统更新发送到您的收件箱。"
+      "description": "获取最新的 Ergo 新闻、技术比较和生态系统更新，直接发送至您的信箱。"
     }
   },
   "introductionClient": {
     "hero": {
-      "title": "Ergo Blockchain - PoW eUTXO Smart Contracts & Sigma 协议",
-      "subtitle": "带有eUTXO的、可审计的智能合约和基于Sigma的隐私的ASIC耐用层1PoW。为公开、可核查的金钱而构建。"
+      "title": "Ergo 区块链——PoW eUTXO 智能合约与 Sigma 协议",
+      "subtitle": "具备 eUTXO 的抗 ASIC Layer-1 PoW、可审计的智能合约，以及基于 Sigma 的隐私保护。专为开放、可验证的货币而生。"
     },
     "whatIsErgo": {
       "title": "什么是",
       "titleHighlight": "Ergo",
-      "description1": "Ergo的设计是为了开发安全和强大的分散式应用程序(dApps)和金融合同。 它建立在区块链理论和发展的十年基础上，将既定原则与新的研究结合起来。",
-      "description2": "它的任务是为分散和易于利用的金融系统提供工具――使人们能够在没有中介的情况下享有经济自由。",
-      "eutxoLink": "eUTXO 模型",
-      "powLink": "工作证明",
-      "storageRentLink": "存储空间",
-      "privacyLink": "隐私功能"
-    },
-    "whyErgo": {
-      "title": "为什么要埃尔戈？",
-      "eutxo": "扩展UTXO (eUTXO) 用于可预测和可审计的合同",
-      "sigma": "合成隐私的 Sigma 协议",
-      "pow": "Autolykos v2)",
-      "storageRent": "为区块链可持续性而出租的存储"
+      "description1": "Ergo 专为开发安全且强大的去中心化应用程序（dApps）和金融合约而设计。它建立在十年的区块链理论与开发基础上，将既有原则与新研究相结合。",
+      "description2": "其使命是为去中心化且可及的金融系统提供工具，在无需中介的情况下赋予人们经济自由。了解"
     },
     "keyInnovation": {
-      "title": "核心创新",
-      "description": "Ergo 将比特币 UTXO 模型的安全性与以太坊智能合约的表达力相结合，为复杂的金融应用程序创建了一个独特的平台。"
-    },
-    "references": {
-      "autolykos": "Autolykos v2",
-      "ergoGithub": "ergo (GitHub)"
-    },
-    "featureHighlights": {
-      "privacyFirst": {
-        "title": "隐私优先",
-        "description": "选择隐私的 Sigma 协议"
-      },
-      "storageRent": {
-        "title": "存储出租器",
-        "description": "可持续区块链经济"
-      },
-      "lightClients": {
-        "title": "轻型客户端",
-        "description": "用于移动验证的NIPPoWs"
-      },
-      "fairLaunch": {
-        "title": "公平启动",
-        "description": "没有预采矿，没有ICO，没有VC"
-      }
+      "description": "Ergo 将比特币 UTXO 模型的安全性与以太坊智能合约的表达能力相结合，为复杂的金融应用创造了独特的平台。"
     },
     "corePrinciples": {
-      "title": "原 则",
-      "subtitle": "建立在确保长期可持续性和现实世界效用的基本价值观基础上",
-      "soundMoney": "声音钱",
-      "openMoney": "打开钱",
-      "description": "Ergo 将{soundMoney}（硬性、可预测的供应）与{openMoney}（无需许可、可验证的访问）相结合——为真正自由的金融奠定基础。"
+      "subtitle": "建立在确保长期可持续性和现实效用的基本价值观之上",
+      "description": "Ergo 将<b>健全货币</b>（硬性、可预测的供应）与<b>开放货币</b>（无需许可、可验证的访问）相结合——为真正自由的金融奠定基础。"
     },
     "keyTechnologies": {
-      "title": "技术",
-      "subtitle": "高级加密技术和创新共识机制为Ergo平台提供功率"
-    },
-    "ergoScriptExample": {
-      "title": "ErgoScript 时间锁定合同示例",
-      "filename": "时间锁..."
+      "subtitle": "高级密码学与创新的共识机制为 Ergo 平台提供动力"
     },
     "whatMakesErgoDifferent": {
-      "title": "是什么让 Ergo 与众不同",
-      "subtitle": "Ergo 将经过验证的加密技术与创新的区块链设计相结合，创建一个安全、可扩展和可持续的平台",
-      "fairLaunch": {
-        "title": "公平启动",
-        "description": "无地雷前、无化学武器组织、无VC。从第一天起，社区拥有透明的分布。"
-      },
-      "eutxoErgoScript": {
-        "title": "eUTXO + ErgoScript",
-        "description": "可预测的执行、无重新输入和强大的原始密码内嵌。"
-      },
-      "storageRent": {
-        "title": "存储出租器",
-        "description": "可持续区块链经济确保长期的生存能力和防止州积木。"
-      },
-      "researchDriven": {
-        "title": "研究驱动器",
-        "description": "由经验丰富的加密器与同行审核的学术基础构建。"
-      },
-      "robustPrivacy": {
-        "title": "强硬的隐私",
-        "description": "Sigma protocol能够在协议一级提供任择隐私，而不是作为事后思考。"
-      },
-      "communityLed": {
-        "title": "社区领导的",
-        "description": "权力下放的治理没有一个单一的控制点或失败。"
-      }
+      "subtitle": "Ergo 将已验证的密码学技术与创新的区块链设计相结合，打造出安全、可扩展且可持续的平台"
     },
     "chooseYourPath": {
       "title": "选择您的",
       "titleHighlight": "路径",
-      "subtitle": "针对不同类型的 Ergo 用户的定制指南",
+      "subtitle": "针对不同类型 Ergo 用户的量身定制指南",
       "miners": {
-        "title": "给矿工",
-        "subtitle": "GPU友好点",
-        "description": "抵制自动取款机算法、公平采矿奖励和可获取的硬件要求"
+        "title": "矿工专区",
+        "subtitle": "GPU 友好的 PoW",
+        "description": "抗 ASIC 的 Autolykos 算法、公平的挖矿奖励，以及亲民的硬件要求"
       },
       "holders": {
-        "title": "对于控件人",
-        "subtitle": "长期值",
-        "description": "健全的 tokenomics, DeFi 机会和为未来建立的可持续的生态系统："
+        "title": "持有者专区",
+        "subtitle": "长期价值",
+        "description": "健全的代币经济学、DeFi 机会，以及为未来而建的可持续生态系统"
       },
       "builders": {
-        "title": "对于生成器",
-        "subtitle": "强大的智能合同",
-        "description": "ErgoScript, eUTXO 模型, SDKs 和开发者赠与来构建下一代的 dapp"
+        "title": "建设者专区",
+        "subtitle": "强大的智能合约",
+        "description": "ErgoScript、eUTXO 模型、SDK 和开发者补助金，用于建构下一代 dApps"
       }
     },
     "whatsNext": {
-      "title": "是什么",
-      "titleHighlight": "下一个",
-      "subtitle": "开始探索Ergo生态系统",
+      "title": "下一步",
+      "titleHighlight": "是什么",
+      "subtitle": "开始探索 Ergo 生态系统",
       "wallet": {
-        "title": "获取 Ergo 钱包",
-        "subtitle": "安全起步",
-        "description": "下载一个安全的钱包来存储ERG并与 dApps 互动"
+        "title": "取得 Ergo 钱包",
+        "subtitle": "安全入门",
+        "description": "下载安全的钱包以存储 ERG 并与 dApps 互动"
       },
       "ecosystem": {
-        "title": "探索Ecosystem",
-        "subtitle": "发现应用程序",
-        "description": "找到 Defi 协议、 钱包、 NFT 平台和其他在 Ergo 上构建的 dApps"
+        "title": "探索生态系统",
+        "subtitle": "探索应用程序",
+        "description": "寻找在 Ergo 上建构的 DeFi 协议、钱包、NFT 平台和其他 dApps"
       },
       "compare": {
-        "title": "比较Blockchains",
-        "subtitle": "为什么Ergo vs others",
-        "description": "查看Ergo's PoW, eUTXO, 隐私和可持续性如何与比特币、 Etherum、 Cardano和其他人搭配。"
+        "title": "比较区块链",
+        "subtitle": "为何选择 Ergo 而非其他",
+        "description": "了解 Ergo 的 PoW、eUTXO、隐私保护和可持续性相较于比特币、以太坊、Cardano 等的优势"
       }
     },
     "emailCapture": {
-      "title": "开始你的埃尔戈旅程",
-      "description": "获取初学者友好指南、教程以及发送到您的收件箱的更新。"
+      "title": "开始您的 Ergo 之旅",
+      "description": "获取适合初学者的指南、教学和更新，直接发送至您的信箱。"
+    },
+    "headings": {
+      "principles": "核心原则",
+      "technologies": "关键技术",
+      "different": "Ergo 有何不同",
+      "references": "参考资料"
     }
   },
   "comparison": {
     "hero": {
       "title": "平台",
       "analysis": "分析",
-      "subtitle": "理解Ergo的技术优势",
-      "description": "Ergo将eUTXO模型的安全性和可预测性与复杂智能合约所需的可编程性结合起来，并通过NIPoPoW支持轻型客户端。",
+      "subtitle": "了解 Ergo 的技术优势",
+      "description": "Ergo 将 eUTXO 模型的安全性与可预测性，与复杂智能合约所需的可编程能力相结合，并通过 NIPoPoWs 支持轻量客户端。",
       "buttons": {
-        "start_building": "开始Building",
+        "start_building": "开始建构",
         "view_comparison": "查看比较"
       }
     },
     "key_features": {
       "predictable_security": {
-        "title": "可预测和可审计的安全",
-        "description": "没有已知协议级别的再入级；确定性执行界限；方便审计"
+        "title": "可预测且可审计的安全性",
+        "description": "协议层面无已知的重入漏洞类别；确定性执行边界；易于审计"
       },
       "parallel_execution": {
         "title": "并行执行",
-        "description": "独立的 UTXOs 启用并行执行；共享框模式可能引起争议。"
+        "description": "独立的 UTXO 支持并行执行；共享盒子模式可能引入竞争"
       },
       "native_privacy": {
         "title": "原生隐私",
-        "description": "在协议层中的 x-protocols 和 UTXO 混合的"
+        "description": "Σ 协议与协议层的 UTXO 混合"
       },
       "native_assets": {
-        "title": "原生的L1资产",
-        "description": "原生L1令牌/NFTs (无包装合同)"
-      }
-    },
-    "vision": {
-      "title": "为什么开发者选择 Ergo",
-      "description": "Ergo 将可预测的执行费用、按设计保障的安全性与原生隐私功能相结合，为开发者打造真正强大的构建平台。"
-    },
-    "stats": {
-      "predictable": {
-        "title": "可预测的",
-        "description": "费用；无气体价格"
-      },
-      "no_class": {
-        "title": "无类",
-        "description": "协议级别重新入门"
-      },
-      "native": {
-        "title": "原生的",
-        "description": "L1 令牌/NFTs"
-      },
-      "light": {
-        "title": "亮色的",
-        "description": "客户端(NIPPoWs)"
-      }
-    },
-    "problems_vs_solutions": {
-      "title": "问题",
-      "current_platforms": "当前平台",
-      "development_nightmares": {
-        "title": "开发夜晚会",
-        "items": {
-          "unpredictable_gas": "无法预测的气体成本",
-          "reentrancy_attacks": "退场攻击流失协议",
-          "complex_languages": "复杂的语言创建安全漏洞。",
-          "vc_controlled": "VC控制平台更改规则"
-        }
-      },
-      "ergo_solution": {
-        "title": "Ergo 解决办法",
-        "items": {
-          "predictable_fees": "可预测的收费；可审计的执行限制",
-          "security_by_design": "eUTXO 模型中的安全设计",
-          "ergoscript": "ErgoScript: 声明、 明确的状态转换",
-          "community_owned": "社区所有、公平的发射原则"
-        }
+        "title": "原生 L1 资产",
+        "description": "原生 L1 代币/NFT（无需包装合约）"
       }
     },
     "differentiators": {
       "title": "什么损益",
-      "ergo": "Ergo",
-      "different": "不同的",
-      "key_advantage": "密钥优势",
-      "ergo_advantage": "Ergo 优势",
       "others": "其 他",
-      "vs": "vs",
-      "items": {
-        "predictable_security": {
-          "title": "可预测和可审计的安全",
-          "ergo": "没有已知的协议级别重置类别；可预见的执行费用",
-          "others": "在账户模型中常见的回购模式和天然气价格拍卖方式"
-        },
-        "native_privacy": {
-          "title": "原生隐私",
-          "ergo": "临界值/多sig 和隐私的西格协议；可以进行环状构造。",
-          "others": "通常需要外部附加组件或信任的服务"
-        },
-        "developer_experience": {
-          "title": "开发者体验",
-          "ergo": "带有eUTXO推理的 Declarative ErgoScript",
-          "others": "易变的全球状况；复杂的重返安全模式"
-        },
-        "fair_decentralized": {
-          "title": "公平与分权化",
-          "ergo": "Fair PoW launch, ASIC-endered (GPU-friendly)",
-          "others": "ICO 配置或验证门"
-        }
-      },
-      "bottom_cta": {
-        "description": "体验建立在为未来设计的平台上的差异",
-        "button": "探索技术"
-      }
+      "vs": "vs"
     },
     "comparison_table": {
-      "title": "区块链",
-      "platform": "平台",
-      "comparison": "比较",
-      "caption": "比较(EN)：Ergo Vs BTC/ETH/ADA/SOL/SUI",
       "headers": {
-        "parameter": "参数",
-        "ergo": "Ergo",
         "bitcoin": "比特币",
         "ethereum": "Ethereum",
         "cardano": "卡多诺文",
@@ -2737,14 +1446,14 @@
         "sui": "Sui"
       },
       "features": {
-        "consensus": "十二. 协商一致意见：",
-        "state_model": "状态模式",
-        "smart_contract_languages": "智能合同语言",
-        "issuance_max_supply": "发行量/最大供应量",
-        "target_block_time": "目标区块/时段时间",
-        "finality": "终结(普通)",
-        "distinctive_features": "独特功能",
-        "privacy_features": "隐私 / L1 特殊功能"
+        "consensus": "共识机制",
+        "state_model": "状态模型",
+        "smart_contract_languages": "智能合约语言",
+        "issuance_max_supply": "发行量／最大供应量",
+        "target_block_time": "目标区块／插槽时间",
+        "finality": "最终确定性（典型）",
+        "distinctive_features": "特色功能",
+        "privacy_features": "隐私／L1 特殊功能"
       },
       "values": {
         "ergo": {
@@ -2800,920 +1509,37 @@
         "sui": {
           "consensus": "PoS (Narwhal/Bullshark → Mysticeti)",
           "state_model": "以目标为中心(运动)",
-          "smart_contracts": "移动",
+          "smart_contracts": "Move",
           "issuance": "最大 10B SUI (预定分配)",
           "block_time": "秒(简单tx的最后一次)",
           "finality": "BFT 终局性; 一般秒",
           "distinctive": "对象/所有权，并行tx，移动安全",
           "privacy": "Basel L1; 隐私通过应用程序"
         }
-      },
-      "footer": "主要区块链平台的全面比较，包括共识机制、状态模型、智能合约能力和独特功能。更新日期：{date}。"
-    },
-    "trust_indicators": {
-      "title": "信任的",
-      "indicators": "指标",
-      "battle_tested": {
-        "title": "战斗机自2019年以来测试",
-        "description": "经证实的安全跟踪记录"
-      },
-      "developers": {
-        "title": "100+开发者",
-        "description": "日益活跃的社区"
-      },
-      "no_incidents": {
-        "title": "没有严重的协议级事件",
-        "description": "截止 {date}"
       }
     },
     "faq": {
       "title": "常见问题",
       "items": {
         "eutxo_reentrancy": {
-          "question": "eUTXO 如何降低重新输入风险？",
-          "answer": "交易消耗指定的 UTXOs ，不能重新输入；重新输入后的共享状态模式不存在。"
+          "question": "eUTXO 如何降低重入风险？",
+          "answer": "交易消耗指定的 UTXO 且无法被重新进入；账户模型中重入漏洞背后的共享状态模式在此并不存在。"
         },
         "predictable_fees": {
-          "question": "埃尔戈是否可以预测费用？",
-          "answer": "脚本成本是有限制的，费用是可以预测的；没有天然气价格拍卖(最终费用取决于记忆库的条件)。"
+          "question": "Ergo 上的费用是否可预测？",
+          "answer": "脚本成本有上限，费用可预测；不存在 Gas 竞价拍卖（最终费用取决于内存池状况）。"
         },
         "light_clients": {
-          "question": "Ergo 有轻型客户端吗？",
-          "answer": "是的。NIPPoWs 启用简洁的验证来为可信的最小化的轻型客户端服务。"
+          "question": "Ergo 是否支持轻量客户端？",
+          "answer": "是的。NIPoPoWs 为最小化信任的轻量客户端提供简洁的证明。"
         }
       }
     },
     "cta": {
-      "title": "准备好体验差异吗？",
-      "description": "加入不断增长的开发者社区，在埃尔戈建立安全、可预测和以隐私为重点的应用程序。",
-      "buttons": {
-        "start_building": "今天开始建筑",
-        "explore_ecosystem": "探索Ecosystem"
-      },
-      "footer": "最后更新：{date}。来源：",
       "links": {
         "autolykos": "Autolykos v2",
-        "github": "ergo (GitHub)"
+        "github": "ergo（GitHub）"
       }
     }
-  },
-  "quiz": {
-    "intro": {
-      "title": "ERGO 路径探索",
-      "subtitle": "发现你在生态系统中的位置",
-      "description": "欢迎来到 Ergo！对我们广阔的生态系统还不熟悉，不知道从哪里开始？这个简短的测验将帮助您确定 Ergo 的哪些方面最吸引您，并为您提供个性化资源指引。",
-      "path_description": "回答几个简单问题，找到您的路径：您是未来的投资者、开发者、矿工、NFT 爱好者、DeFi 用户，还是其他？",
-      "start_button": "开始测验"
-    },
-    "progress": {
-      "question": "问题",
-      "of": "共",
-      "complete": "已完成"
-    },
-    "navigation": {
-      "previous": "上一个",
-      "restart": "重新启动"
-    },
-    "questions": {
-      "q1": {
-        "question": "什么主要吸引你到 blockchain 技术和 Ergo ？",
-        "options": {
-          "investment": "投资潜力和财政机会",
-          "building": "开发应用和促进新技术",
-          "mining": "支持网络安全并通过硬件获得奖励",
-          "nft": "收集、创建或交易独特的数字物品和艺术品",
-          "defi": "使用新的金融工具进行借贷、借贷或交易",
-          "privacy": "加强我的财务隐私和匿名性",
-          "learning": "我是新的，只想先学习基础知识！"
-        }
-      },
-      "q2": {
-        "question": "你将如何描述你的技术舒适程度？",
-        "options": {
-          "very_comfortable": "非常舒适；我可以编程或管理复杂的系统",
-          "moderately_comfortable": "适度舒适；我可以学习新软件并跟随指南",
-          "not_technical": "技术性不强；我喜欢简单和方便用户的应用程序"
-        }
-      },
-      "q3": {
-        "question": "你对埃尔戈的哪种活动最感兴趣？",
-        "options": {
-          "growing_assets": "增加我的资产并探索金融工具",
-          "creating_tools": "创建新工具、dApp或智能合同",
-          "securing_network": "确保网络安全和赚取ERG",
-          "digital_art": "探索数字艺术和收藏品",
-          "understanding_tech": "深入了解技术及其原则",
-          "financial_privacy": "保护我的财务隐私"
-        }
-      },
-      "q4": {
-        "question": "如果你对融资/投资感兴趣，你对新的金融技术采取什么办法？",
-        "options": {
-          "established_low_risk": "寻找既定的、风险较低的参与方式",
-          "defi_opportunities": "在了解风险的同时探索DeFi机会",
-          "cutting_edge": "对切割边缘感兴趣，实验性金融工具",
-          "not_interested": "对财务方面不特别感兴趣。"
-        }
-      },
-      "q5": {
-        "question": "如果你想要作出贡献，哪一种参与最激发你？",
-        "options": {
-          "writing_code": "写入代码和构建软件",
-          "creating_content": "创建教育内容、艺术或营销材料",
-          "helping_community": "帮助社区中的其他人并回答问题",
-          "governance": "参与治理讨论和建议",
-          "network_infrastructure": "支持网络基础设施"
-        }
-      }
-    },
-    "profiles": {
-      "developer": {
-        "name": "激情开发者",
-        "title": "构建未来",
-        "description": "您正在创建创新应用程序并为尖端技术做出贡献！Ergo 强大的 ErgoScript 和 eUTXO 模型为构建安全高效的 dApp 提供了独特机会。",
-        "tools": {
-          "documentation": {
-            "category": "文档与学习",
-            "items": {
-              "ergodocs": {
-                "name": "ErgoDocs",
-                "description": "开发者的全面文档"
-              },
-              "ergoscript": {
-                "name": "ErgoScript 入门",
-                "description": "学习 Ergo 的智能合约语言"
-              },
-              "playground": {
-                "name": "Ergo 游乐场",
-                "description": "交互式编码环境"
-              }
-            }
-          },
-          "development": {
-            "category": "开发工具",
-            "items": {
-              "appkit": {
-                "name": "AppKit",
-                "description": "JavaScript 开发工具包"
-              },
-              "fleet": {
-                "name": "Fleet SDK",
-                "description": "Ergo 的 TypeScript SDK"
-              },
-              "sigma_rust": {
-                "name": "Sigma-Rust",
-                "description": "Sigma 协议的 Rust 实现"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "docs": "探索开发者文档",
-          "playground": "尝试 ErgoScript 游乐场",
-          "discord": "加入开发者 Discord 频道",
-          "grants": "了解开发者补助金"
-        },
-        "community": {
-          "discord": "开发者Discord",
-          "forum": "ErgoForum - 开发",
-          "github": "GitHub 组织"
-        }
-      },
-      "defi": {
-        "name": "DeFi 探索者",
-        "title": "去中心化金融先驱",
-        "description": "你已准备好探索 Ergo 去中心化世界所提供的创新金融工具和机会！探索管理资产、赚取收益和参与金融未来的新方式。",
-        "tools": {
-          "wallets": {
-            "category": "钱包",
-            "items": {
-              "nautilus": {
-                "name": "Nautilus 钱包",
-                "description": "浏览器扩展钱包"
-              },
-              "mobile": {
-                "name": "官方移动钱包",
-                "description": "iOS 和 Android 应用程序"
-              }
-            }
-          },
-          "platforms": {
-            "category": "DeFi 平台",
-            "items": {
-              "spectrum": {
-                "name": "Spectrum Finance",
-                "description": "去中心化交易所（DEX）"
-              },
-              "sigmausd": {
-                "name": "SigmaUSD",
-                "description": "算法稳定币协议"
-              },
-              "duckpools": {
-                "name": "Duckpools",
-                "description": "借贷平台"
-              }
-            }
-          },
-          "analytics": {
-            "category": "分析",
-            "items": {
-              "ergo_watch": {
-                "name": "Ergo Watch",
-                "description": "网络和 DeFi 分析"
-              },
-              "explorer": {
-                "name": "Ergo 浏览器",
-                "description": "区块链浏览器"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "wallet": "安装 Nautilus 钱包",
-          "sigmausd": "了解 SigmaUSD 稳定币",
-          "spectrum": "Review current DeFi venues",
-          "discord": "在 Discord 上加入 DeFi 讨论"
-        },
-        "community": {
-          "discord": "DeFi Discord 频道",
-          "spectrum": "Review current DeFi venues",
-          "sigmausd": "SigmaUSD 社区"
-        }
-      },
-      "investor": {
-        "name": "战略投资者",
-        "title": "长期价值构建者",
-        "description": "你对Ergo的长期潜力感兴趣，想在作出投资决定之前了解基本要素。集中学习技术和生态系统增长。",
-        "tools": {
-          "getting_started": {
-            "category": "正在开始",
-            "items": {
-              "wallets": {
-                "name": "官方钱包",
-                "description": "安全ERG存储"
-              },
-              "exchanges": {
-                "name": "交易列表",
-                "description": "从哪里购买ERG"
-              }
-            }
-          },
-          "research": {
-            "category": "研究与分析",
-            "items": {
-              "whitepaper": {
-                "name": "Ergo 白皮书",
-                "description": "技术基础"
-              },
-              "ecosystem": {
-                "name": "生态系统概览",
-                "description": "项目和增长"
-              },
-              "stats": {
-                "name": "网络统计",
-                "description": "实时指标"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "whitepaper": "阅读Ergo Whitepaper",
-          "ecosystem": "探索Ecosystem",
-          "tokenomics": "了解ERG Tokenomics",
-          "discord": "加入投资者讨论"
-        },
-        "community": {
-          "discord": "常规Discord",
-          "reddit": "Reddit 社区",
-          "telegram": "Telegram 群組"
-        }
-      },
-      "miner": {
-        "name": "网络守护者",
-        "title": "保护区块链安全",
-        "description": "你有兴趣支持 Ergo 的网络安全，同时获得奖励！Ergo 使用 Autolykos v2 算法，该算法具有 ASIC 抗性，专为公平挖矿而设计。",
-        "tools": {
-          "information": {
-            "category": "挖矿信息",
-            "items": {
-              "autolykos": {
-                "name": "Autolykos v2 指南",
-                "description": "理解算法"
-              },
-              "pools": {
-                "name": "矿池",
-                "description": "热门的Ergo矿库"
-              },
-              "calculator": {
-                "name": "利润计算器",
-                "description": "估计矿产回报率"
-              }
-            }
-          },
-          "software": {
-            "category": "挖掘软件",
-            "items": {
-              "official": {
-                "name": "官方矿工",
-                "description": "参考资料落实情况"
-              },
-              "community": {
-                "name": "社区矿工",
-                "description": "第三方采矿软件"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "autolykos": "学习 Autolykos v2",
-          "pools": "查找矿库",
-          "calculator": "计算采矿获益",
-          "community": "加入采矿社区"
-        },
-        "community": {
-          "discord": "挖掘Discord 频道",
-          "pools": "采矿池社区",
-          "support": "技术支助"
-        }
-      },
-      "nft": {
-        "name": "NFT 爱好者",
-        "title": "数字艺术收藏家",
-        "description": "你对独特的数字资产、艺术品和收藏品感到兴奋！Ergo 的 NFT 生态系统提供了低费用、高安全性的创新市场和创作工具。",
-        "tools": {
-          "marketplaces": {
-            "category": "NFT 市场",
-            "items": {
-              "auction_house": {
-                "name": "Ergo 拍卖行",
-                "description": "顶级 NFT 市场"
-              },
-              "skyharbor": {
-                "name": "SkyHarbor",
-                "description": "NFT 交易平台"
-              }
-            }
-          },
-          "creation": {
-            "category": "创建工具",
-            "items": {
-              "tokenjay": {
-                "name": "TokenJay",
-                "description": "NFT 铸造平台"
-              },
-              "utils": {
-                "name": "Ergo Utils",
-                "description": "NFT 创建工具"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "auction_house": "探索Ergo Auction House",
-          "creation": "了解NFT 创建",
-          "collections": "浏览 NFT 收藏",
-          "community": "加入 NFT 社区"
-        },
-        "community": {
-          "discord": "NFT Discord 频道",
-          "artists": "艺术家社区",
-          "collectors": "收藏者组"
-        }
-      },
-      "privacy": {
-        "name": "隐私倡导者",
-        "title": "金融隐私卫士",
-        "description": "您重视财务隐私，想要保护您的交易记录！Ergo 基于 Sigma 协议提供尖端隐私工具，实现无需信任的安全隐私增强。",
-        "tools": {
-          "privacy_tools": {
-            "category": "隐私工具",
-            "items": {
-              "ergomixer": {
-                "name": "ErgoMixer",
-                "description": "非监管交易混合器"
-              },
-              "stealth": {
-                "name": "隐身地址",
-                "description": "强化地址隐私"
-              }
-            }
-          },
-          "educational": {
-            "category": "教育资源",
-            "items": {
-              "sigma": {
-                "name": "Sigma 协议指南",
-                "description": "了解隐私技术"
-              },
-              "best_practices": {
-                "name": "隐私最佳做法",
-                "description": "如何保持私人状态"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "ergomixer": "学习 ErgoMixer",
-          "sigma": "理解西格玛协议",
-          "best_practices": "读取隐私最佳做法",
-          "discussions": "加入隐私讨论"
-        },
-        "community": {
-          "discord": "隐私Discord 频道",
-          "ergomixer": "ErgoMixer 社区",
-          "technical": "技术讨论"
-        }
-      },
-      "learner": {
-        "name": "好奇的学习者",
-        "title": "知识探索者",
-        "description": "你刚刚接触 Ergo，想先了解基础知识！非常好——学习基础知识将帮助你对如何参与生态系统做出明智的决定。",
-        "tools": {
-          "educational": {
-            "category": "教育资源",
-            "items": {
-              "faq": {
-                "name": "给初学者的常见问题",
-                "description": "常见问题已回答"
-              },
-              "introduction": {
-                "name": "快速介绍",
-                "description": "Ergo 概述"
-              },
-              "handbook": {
-                "name": "Ergonaut 手册",
-                "description": "全面指南"
-              }
-            }
-          },
-          "community": {
-            "category": "社区支持",
-            "items": {
-              "newcomer": {
-                "name": "新移民频道",
-                "description": "方便开始的讨论"
-              },
-              "learning_groups": {
-                "name": "学习小组",
-                "description": "研究组和指导"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "faq": "为初学者阅读常见问题",
-          "introduction": "做快速介绍",
-          "community": "加入新来客社区",
-          "learning_hub": "探索学习中心"
-        },
-        "community": {
-          "discord": "常规Discord",
-          "newcomer": "新人支持",
-          "learning_groups": "学习小组"
-        }
-      }
-    },
-    "results": {
-      "your_path": "您的 Ergo 路径",
-      "next_steps": "您的下一步",
-      "community": {
-        "title": "与您的社区连接",
-        "description": "加入其他分享您的兴趣的人并在您的Ergo 旅程中获得支持"
-      },
-      "explore_more": {
-        "title": "想探索 Ergo 的其他方面吗？",
-        "ecosystem": "探索整个星系",
-        "faq": "阅读完整常见问题",
-        "community": "加入主社区"
-      },
-      "take_again": "再次进行测验"
-    },
-    "quiz": {
-      "title": "在Ergo查找您的路径",
-      "subtitle": "基于您的兴趣的个性化建议",
-      "description": "探索你如何能够最好地为Ergo生态系统做出贡献并从中获益。",
-      "questions": [
-        {
-          "question": "What primarily attracts you to blockchain technology and Ergo?",
-          "options": [
-            {
-              "text": "Investment potential and financial opportunities",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
-            },
-            {
-              "text": "Building applications and contributing to new technologies",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Supporting network security and earning rewards through hardware",
-              "profiles": [
-                "miner"
-              ]
-            },
-            {
-              "text": "Collecting, creating, or trading unique digital items and art",
-              "profiles": [
-                "nft"
-              ]
-            },
-            {
-              "text": "Using new financial tools for borrowing, lending, or trading",
-              "profiles": [
-                "defi"
-              ]
-            },
-            {
-              "text": "Enhancing my financial privacy and anonymity",
-              "profiles": [
-                "privacy"
-              ]
-            },
-            {
-              "text": "I'm new and just want to learn the basics first!",
-              "profiles": [
-                "beginner"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "How would you describe your technical comfort level?",
-          "options": [
-            {
-              "text": "Very comfortable; I can code or manage complex systems",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Moderately comfortable; I can learn new software and follow guides",
-              "profiles": [
-                "miner",
-                "defi"
-              ]
-            },
-            {
-              "text": "Not very technical; I prefer simple and user-friendly applications",
-              "profiles": [
-                "beginner",
-                "investor"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "What are you most interested in doing with Ergo?",
-          "options": [
-            {
-              "text": "Growing my assets and exploring financial instruments",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
-            },
-            {
-              "text": "Creating new tools, dApps, or smart contracts",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Securing the network and earning ERG",
-              "profiles": [
-                "miner"
-              ]
-            },
-            {
-              "text": "Exploring digital art and collectibles",
-              "profiles": [
-                "nft"
-              ]
-            },
-            {
-              "text": "Deeply understanding the technology and its principles",
-              "profiles": [
-                "beginner"
-              ]
-            },
-            {
-              "text": "Protecting my financial privacy",
-              "profiles": [
-                "privacy"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "What's your risk tolerance when it comes to new financial tools?",
-          "options": [
-            {
-              "text": "Looking for established, lower-risk ways to engage",
-              "profiles": [
-                "investor"
-              ]
-            },
-            {
-              "text": "Exploring DeFi opportunities while understanding the risks",
-              "profiles": [
-                "defi"
-              ]
-            },
-            {
-              "text": "Interested in cutting-edge, experimental financial tools",
-              "profiles": [
-                "developer",
-                "privacy"
-              ]
-            },
-            {
-              "text": "Not particularly interested in financial aspects",
-              "profiles": [
-                "beginner",
-                "miner",
-                "nft"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "How do you prefer to contribute to projects you care about?",
-          "options": [
-            {
-              "text": "Writing code and building software",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Creating educational content, art, or marketing materials",
-              "profiles": [
-                "nft",
-                "beginner"
-              ]
-            },
-            {
-              "text": "Helping others in the community and answering questions",
-              "profiles": [
-                "beginner"
-              ]
-            },
-            {
-              "text": "Participating in governance discussions and proposals",
-              "profiles": [
-                "investor",
-                "privacy"
-              ]
-            },
-            {
-              "text": "Supporting network infrastructure",
-              "profiles": [
-                "miner"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "comparison": {
-      "title": "平台比较",
-      "subtitle": "如何将Ergo 与其他区块链比较",
-      "description": "理解Ergo的独特优势",
-      "keyDifferentiators": [
-        {
-          "title": "Predictable & Auditable Security",
-          "ergo": "No known protocol-level reentrancy class; predictable execution costs",
-          "others": "Reentrancy patterns and gas price auctions common in account models"
-        },
-        {
-          "title": "Native Privacy",
-          "ergo": "Sigma protocols for threshold/multisig and privacy; ring-like constructions possible",
-          "others": "Often requires external add-ons or trusted services"
-        },
-        {
-          "title": "Developer Experience",
-          "ergo": "Declarative ErgoScript with eUTXO reasoning",
-          "others": "Mutable global state; complex reentrancy-safe patterns"
-        },
-        {
-          "title": "Fair & Decentralized",
-          "ergo": "Fair PoW launch, ASIC-resistant (GPU-friendly)",
-          "others": "ICO allocations or validator gating"
-        }
-      ]
-    },
-    "community": {
-      "title": "加入社区",
-      "subtitle": "与世界各地的Ergo爱好者联系",
-      "description": "成为不断增长的埃尔戈生态系统的一部分",
-      "contributions": [
-        {
-          "title": "Development",
-          "description": "Build dApps, tools, and infrastructure",
-          "tasks": "Smart Contracts, Frontend Apps, Tools & Libraries"
-        },
-        {
-          "title": "Content Creation",
-          "description": "Articles, videos, tutorials, documentation",
-          "tasks": "Technical Writing, Video Content, Tutorials"
-        },
-        {
-          "title": "Community Support",
-          "description": "Help newcomers and answer questions",
-          "tasks": "User Support, Onboarding, Mentoring"
-        },
-        {
-          "title": "Governance",
-          "description": "Participate in protocol decisions",
-          "tasks": "EIP Reviews, Voting, Proposals"
-        },
-        {
-          "title": "Infrastructure",
-          "description": "Run nodes, mining, network support",
-          "tasks": "Node Operation, Mining, Network Security"
-        },
-        {
-          "title": "Research",
-          "description": "Protocol research and improvements",
-          "tasks": "Academic Papers, Protocol Analysis, Innovation"
-        }
-      ]
-    }
-  },
-  "introduction": {
-    "hero": {
-      "title": "Ergo — PoW 智能合同平台与 eUTXO & Sigma 协议",
-      "subtitle": "这是一个随后一代，具有可预测、可审计的智能合同和本土隐私的ASICC 抗腐性工作平台。"
-    },
-    "breadcrumb": {
-      "home": "首页",
-      "introduction": "一. 导言"
-    },
-    "schema": {
-      "tech_article": {
-        "headline": "Ergo — PoW 智能合同平台(eUTXO & Sigma Protocols)",
-        "description": "Ergo介绍：ASIC耐用PoW、eUTXO 智能合同、Sigma (ZK) 协议、存储租赁、NIPPoWs。"
-      }
-    },
-    "what_is_ergo": {
-      "title": "什么是",
-      "description_1": "Ergo的设计是为了开发安全和强大的分散式应用程序(dApps)和金融合同。 它建立在区块链理论和发展的十年基础上，将既定原则与新的研究结合起来。",
-      "description_2": "它的任务是为分散和容易获得的金融系统提供工具——使人们能够在没有中间人的情况下获得经济自由。",
-      "and": "和",
-      "links": {
-        "eutxo_model": "eUTXO 智能合同模型",
-        "autolykos": "Autolykos (ASIC‐resistant PoW)",
-        "storage_rent": "存储出租器",
-        "sigma_privacy": "Sigmacropower隐私"
-      }
-    },
-    "why_ergo": {
-      "title": "为什么要埃尔戈？",
-      "items": {
-        "eutxo_contracts": "eUTXO 智能合约，并且可以预测执行",
-        "sigma_protocols": "Sigma (ZK) 阈值/multisig 和隐私协议",
-        "autolykos_pow": "Autolykos - AICChisticant, GPUcrotfriendly PoW",
-        "storage_rent_nipopows": "存储租金和 NIPPoWs (简明证明)"
-      }
-    },
-    "key_innovation": {
-      "title": "核心创新",
-      "description": "Ergo 将比特币 UTXO 模型的安全性与以太坊智能合约的表达力相结合，为复杂的金融应用程序创建了一个独特的平台。"
-    },
-    "references": {
-      "label": "参考资料",
-      "autolykos_v2": "Autolykos v2",
-      "ergo_github": "ergo (GitHub)"
-    },
-    "features": {
-      "privacy_first": {
-        "title": "隐私居前",
-        "description": "内置协议一级的隐私"
-      },
-      "storage_rent": {
-        "title": "存储出租器",
-        "description": "长期生存能力的可持续经济模式"
-      },
-      "light_clients": {
-        "title": "轻型客户端",
-        "description": "简洁证明(NIPPoWs)，接近全节点保证"
-      },
-      "fair_launch": {
-        "title": "公平启动",
-        "description": "没有预谋，没有ICO，社区驱动的"
-      }
-    },
-    "principles": {
-      "decentralized_first": {
-        "title": "分散在前",
-        "description": "以社区为动力，实现最大程度的权力下放。"
-      },
-      "secure_reliable": {
-        "title": "安全可靠的",
-        "description": "建立在工作证明共识（奥托利科斯）和创新的eUTXO模式。"
-      },
-      "powerful_contracts": {
-        "title": "强大的合同",
-        "description": "ErgoScript 启用了安全的财务应用，这些应用很难在基于账户的模型中安全执行。"
-      },
-      "long_term_focus": {
-        "title": "长期重点",
-        "description": "设计用于复原力，注重现实世界的效用而不是投机。"
-      }
-    },
-    "core_principles": {
-      "title": "核心",
-      "principles": "原则",
-      "subtitle": "建立在确保长期可持续性和现实世界效用的基本价值观基础上"
-    },
-    "technologies": {
-      "proof_of_work": {
-        "title": "工作证明(PoW)",
-        "subtitle": "最大安全度",
-        "description": "Autolykos 算法是一个抵制ASIC的系统，确保公平分配和可靠的安全性。"
-      },
-      "extended_utxo": {
-        "title": "扩展 UTXO",
-        "subtitle": "智能钱",
-        "description": "允许复杂的智能合约，并且有更高的可调整性和可预测的费用。"
-      },
-      "sigma_protocols": {
-        "title": "Sigma Protocols",
-        "subtitle": "高级加密",
-        "description": "启用隐私和高级加密原始(阈值/多签名，环状构建)。"
-      }
-    },
-    "key_technologies": {
-      "title": "关键",
-      "technologies": "技术",
-      "subtitle": "高级加密技术和创新共识机制为Ergo平台提供功率"
-    },
-    "learn_more": "了解更多",
-    "code_example": {
-      "title": "ErgoScript 示例：时间锁定的合同",
-      "comment_after": "截止日期过后，只有收款人可以支出",
-      "comment_before": "在截止日期之前，只有发件人可以支出"
-    },
-    "what_makes_different": {
-      "what_makes": "是什么让",
-      "ergo_different": "ERGO 与众不同",
-      "subtitle": "Ergo 将经过验证的加密技术与创新的区块链设计相结合，创建一个安全、可扩展和可持续的平台"
-    },
-    "pillars": {
-      "fair_launch_pow": {
-        "title": "公平发行与工作量证明",
-        "description": "由无ICO或伪装发射， 由 Autolykos v2 保护——一种能效高的ASIC工作证明算法，以确保公平分配和从第一天起安全可靠。"
-      },
-      "eutxo_ergoscript": {
-        "title": "eUTXO & ErgoScript 驱动的高级 DeFi",
-        "description": "扩展的 UTXO 模型与我们强大的语言ErgoScript 相结合，能够提供高度安全、可预测和表达式的金融应用，推送DeFi的边界。"
-      },
-      "storage_rent_sustainability": {
-        "title": "存储租金：保障长期可持续性",
-        "description": "存储租金机制防止区块链状态无限膨胀，并确保矿工在区块奖励结束后仍有持续激励。"
-      },
-      "research_driven": {
-        "title": "研究驱动的创新",
-        "description": "埃尔戈建立在经同行审查的学术研究和第一项原则基础上，促进为现实世界的长期性而设计的强有力和开拓性的解决办法。"
-      },
-      "optional_privacy": {
-        "title": "强大的可选隐私（Σ-协议）",
-        "description": "Ergo提供由Sigma协议驱动的灵活的隐私功能，能够使用安全的多签名、环形签名和零知识证明，用于特定交易中的保密选项。"
-      },
-      "community_led": {
-        "title": "社区主导的开发",
-        "description": "一个真正分散的开放源码项目，由世界各地充满激情的社区成员和开发者牵头，确保协议不受集中控制。"
-      }
-    },
-    "faq": {
-      "title": "常见问题",
-      "eutxo_model": {
-        "question": "eUTXO 模型是什么？",
-        "answer": "eUTXO 是比特币的 UTXO 启用表达式、可并行的智能合约和可预测的执行成本的扩展。"
-      },
-      "sigma_protocols": {
-        "question": "Ergo上的 Sigma 协议是什么？",
-        "answer": "Sigma 协议是本机加密校验，启用阈值/mulsig 和隐私不受信任的设置。"
-      },
-      "proof_of_work": {
-        "question": "为什么要为Ergo做出证明？",
-        "answer": "PoW（Autolykos）使采矿能够进入（ASIC抵抗力），支持权力下放，并且有可靠的安全记录。"
-      }
-    },
-    "cta": {
-      "title": "准备好",
-      "dive_in": "潜入中",
-      "description": "你进入埃尔戈生态系统的旅程只是几次点击。获得一个安全的钱包，并开始探索融资的未来。",
-      "buttons": {
-        "get_wallet": "获取一个Ergo Wallet",
-        "explore_ecosystem": "探索Ecosystem",
-        "documentation": "文件"
-      }
-    },
-    "last_updated": "上次更新"
   }
 }

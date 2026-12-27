@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs"
 import { readdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -42,7 +43,9 @@ async function collect(directory) {
     if (entry.name !== "page.tsx") continue
     const route = ["/docs", ...path.relative(root, directory).split(path.sep).filter(Boolean)].join("/")
     const segments = route.split("/")
-    const source = ts.createSourceFile(file, await readFile(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+    // Interactive pages keep their text in client.tsx next to a small server page.
+    const client = path.join(directory, "client.tsx")
+    const source = ts.createSourceFile(file, await readFile(existsSync(client) ? client : file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
     let title = "", lead = ""
     const headings = []
     function visit(node) {

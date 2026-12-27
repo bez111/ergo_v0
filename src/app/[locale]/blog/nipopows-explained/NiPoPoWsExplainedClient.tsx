@@ -1,31 +1,19 @@
-"use client"
-
 /* eslint-disable react/no-unescaped-entities */
 
-import { useState } from "react"
-import { motion } from "framer-motion"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { ShareCTA } from "@/components/blog/share-cta"
 import { ShareInline } from "@/components/blog/share-inline"
 import { ExpandableInfographic } from "@/components/blog/expandable-infographic"
 import { StickyTOC } from "@/components/blog/sticky-toc"
-import { 
-  ChevronDown,
-  Shield,
-  Smartphone,
-  Link as LinkIcon,
-  Eye,
-  CheckCircle
-} from "lucide-react"
+import { Shield, Smartphone, Link as LinkIcon, Eye, CheckCircle } from "lucide-react"
 import { Link } from "@/i18n/navigation"
+import { FaqList } from "@/components/faq-list"
 
 export default function NiPoPoWsExplainedClient() {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
 
   const tldrItems = [
     {
@@ -156,12 +144,7 @@ export default function NiPoPoWsExplainedClient() {
           />
           
           {/* Hero Section - Compact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-12"
-          >
+          <div className="mb-12">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight">
               How NiPoPoWs Enable Trustless Light Clients And Cross-Chain Bridges On Ergo
             </h1>
@@ -176,27 +159,17 @@ export default function NiPoPoWsExplainedClient() {
                 url="https://www.ergoblockchain.org/blog/nipopows-explained" 
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* TL;DR Section - Compact */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">
               TL;DR
             </h2>
             
             <div className="grid gap-2">
-              {tldrItems.map((item, index) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                >
+              {tldrItems.map((item) => (
+                <div key={item.title}>
                   <Card className="bg-black border border-white/10 rounded-xl">
                     <CardContent className="p-3">
                       <div className="flex items-start gap-3">
@@ -214,18 +187,13 @@ export default function NiPoPoWsExplainedClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Article Contents - Hidden on 2xl where sticky TOC shows */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-12 2xl:hidden"
-          >
+          <section className="mb-12 2xl:hidden">
             <Card className="bg-black/80 border border-orange-500/20 rounded-2xl">
               <CardHeader className="pb-4">
                 <CardTitle className="text-lg text-white flex items-center gap-2">
@@ -247,16 +215,10 @@ export default function NiPoPoWsExplainedClient() {
                 </nav>
               </CardContent>
             </Card>
-          </motion.section>
+          </section>
 
           {/* Main Content */}
-          <motion.section
-            id="introduction"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mb-12"
-          >
+          <section id="introduction" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">The Blockchain Size Problem</h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 mb-12">
               <p className="text-gray-300 leading-relaxed mb-6">
@@ -278,29 +240,18 @@ export default function NiPoPoWsExplainedClient() {
                 </p>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* NiPoPoWs Infographic */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <ExpandableInfographic
               src="/og/infographics/nipopows-explained.avif"
               alt="NiPoPoWs Explained: Compact Proofs for Light Clients & Interoperability"
             />
-          </motion.section>
+          </section>
 
           {/* What Are NiPoPoWs */}
-          <motion.section
-            id="what-are-nipopows"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mb-12"
-          >
+          <section id="what-are-nipopows" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">What Are NiPoPoWs?</h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
@@ -329,16 +280,10 @@ export default function NiPoPoWsExplainedClient() {
                 offer ordinary users robust security guarantees.
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* Superblocks Diagram */}
-          <motion.section
-            id="superblocks"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mb-12"
-          >
+          <section id="superblocks" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">How NiPoPoWs Work</h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 mb-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
@@ -389,19 +334,13 @@ export default function NiPoPoWsExplainedClient() {
                 guarantees the underlying work and security of the original blockchain.
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* Comparison Table */}
-          <motion.section
-            id="comparison"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="mb-12"
-          >
+          <section id="comparison" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Size Comparison: Full Blockchain vs SPV vs NiPoPoWs</h2>
             
-            <div className="overflow-x-auto mb-8">
+            <div tabIndex={0} className="overflow-x-auto mb-8">
               <Card className="bg-black border border-white/10 rounded-xl">
                 <table className="w-full">
                   <thead>
@@ -446,16 +385,10 @@ export default function NiPoPoWsExplainedClient() {
                 without the trusted setup on which ZK proofs often rely.
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* Benefits */}
-          <motion.section
-            id="benefits"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="mb-12"
-          >
+          <section id="benefits" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Why NiPoPoWs Matter For Ergo</h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 mb-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
@@ -471,12 +404,7 @@ export default function NiPoPoWsExplainedClient() {
 
             <div className="grid md:grid-cols-2 gap-6">
               {benefits.map((benefit, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
+                <div key={index}>
                   <Card className="h-full bg-gradient-to-br from-neutral-900 to-black border border-white/10 rounded-3xl p-6 hover:border-orange-400/40 transition-all duration-300">
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center flex-shrink-0">
@@ -488,18 +416,13 @@ export default function NiPoPoWsExplainedClient() {
                       </div>
                     </div>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Conclusion */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="mb-12"
-          >
+          <section className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Conclusion</h2>
             <div className="bg-black border border-white/20 rounded-3xl p-8 space-y-6">
               <p className="text-gray-300 leading-relaxed">
@@ -512,50 +435,16 @@ export default function NiPoPoWsExplainedClient() {
                 and secure cross-chain bridges.
               </p>
             </div>
-          </motion.section>
+          </section>
 
           {/* FAQ */}
-          <motion.section
-            id="faq"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-            className="mb-12"
-          >
+          <section id="faq" className="mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-white">Frequently Asked Questions</h2>
             
             <div className="space-y-4">
-              {faqItems.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                >
-                  <Collapsible 
-                    open={openFAQ === index} 
-                    onOpenChange={() => setOpenFAQ(openFAQ === index ? null : index)}
-                  >
-                    <CollapsibleTrigger className="w-full">
-                      <Card className="bg-black border border-white/10 rounded-xl hover:border-orange-400/40 transition-colors cursor-pointer">
-                        <CardContent className="p-4">
-                          <div className="flex items-center justify-between">
-                            <h3 className="text-left text-white font-semibold">{item.question}</h3>
-                            <ChevronDown className={`w-5 h-5 text-orange-400 transition-transform ${openFAQ === index ? 'rotate-180' : ''}`} />
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <div className="mt-2 p-4 bg-black border border-white/5 rounded-xl">
-                        <p className="text-gray-300 leading-relaxed">{item.answer}</p>
-                      </div>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </motion.div>
-              ))}
+              <FaqList items={faqItems} />
             </div>
-          </motion.section>
+          </section>
 
           {/* Share CTA */}
           <ShareCTA 
@@ -565,12 +454,7 @@ export default function NiPoPoWsExplainedClient() {
           />
 
           {/* Continue Learning */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">Continue Learning</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <Link href="/blog/eutxo-vs-accounts" className="group">
@@ -611,7 +495,7 @@ export default function NiPoPoWsExplainedClient() {
                 </Card>
               </Link>
             </div>
-          </motion.section>
+          </section>
 
           {/* Final CTA */}
           <FinalCTASimple />

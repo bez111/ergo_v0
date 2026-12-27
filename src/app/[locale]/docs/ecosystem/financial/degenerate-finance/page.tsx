@@ -1,9 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { Info, Flame, AlertTriangle, ExternalLink } from "lucide-react";
 
-import React from "react";
-import { Info, Zap, Flame, AlertTriangle, ExternalLink } from "lucide-react";
+export const metadata = docsMetadata("/docs/ecosystem/financial/degenerate-finance")
 
 const degfiProjects = [
   {
@@ -76,13 +77,13 @@ export default function DegenerateFinancePage() {
           Explore high-risk, high-reward protocols and experimental financial games on Ergo. Not for the faint of heart!
         </p>
         <div className="flex flex-wrap gap-4">
-          <a
+          <Link
             href="/docs/ecosystem/financial"
             className="inline-flex items-center px-6 py-3 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105"
           >
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"></path></svg>
             Back to Financial
-          </a>
+          </Link>
         </div>
       </div>
       {/* Overview Section */}
@@ -127,9 +128,9 @@ export default function DegenerateFinancePage() {
                     href={proj.more}
                     className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                   >
-                    More
+                    More<span className="sr-only">: {proj.name}</span>
                   </a>
-                ) : <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">More</span>}
+                ) : <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">More</span>}
                 {proj.link ? (
                   <a
                     href={proj.link}
@@ -139,7 +140,7 @@ export default function DegenerateFinancePage() {
                   >
                     Visit <ExternalLink className="w-4 h-4 ml-1" />
                   </a>
-                ) : <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">Visit <ExternalLink className="w-4 h-4 ml-1" /></span>}
+                ) : <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">Visit <ExternalLink className="w-4 h-4 ml-1" /></span>}
               </div>
             </div>
           ))}

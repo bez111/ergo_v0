@@ -1,15 +1,11 @@
+import { ClientMessages } from "@/components/i18n/client-messages"
 import { Metadata } from 'next'
-import { QuestionsHubClient } from './QuestionsHubClient'
-import { questions, questionCategories, questionPersonas, type QuestionEntry } from '@/data/questions'
+import { QuestionsHubClient,type QuestionCardData } from './QuestionsHubClient'
+import { questions,questionCategories,type QuestionEntry } from '@/data/questions'
 import { type QuestionsTranslations } from '@/data/questions-i18n'
 import { siteConfig } from '@/config/site-config'
-import { getScopedMessages, getTranslations } from '@/lib/messages'
-import type { Locale } from '@/i18n/request'
-import {
-  createBreadcrumbSchema,
-  createFAQSchema,
-  createCollectionSchema,
-} from "@/lib/seo"
+import { getMessages,getTranslations } from 'next-intl/server'
+import { createBreadcrumbSchema,createFAQSchema,createCollectionSchema } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 interface Props {
@@ -35,8 +31,7 @@ function applyTranslations(qs: QuestionEntry[], translations?: QuestionsTranslat
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const messages = await getScopedMessages(locale as Locale, ['content-hubs'])
-  const t = getTranslations(messages, 'questionsPage.seo')
+  const t = await getTranslations({ locale, namespace: 'questionsPage.seo' })
 
   const title = t('title')
   const description = t('description')
@@ -68,27 +63,20 @@ export default async function QuestionsPage({ params }: Props) {
   let localizedQuestions = questions
   if (locale !== 'en') {
     try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs']) as { questionsData?: QuestionsTranslations }
+      const messages = await getMessages({ locale }) as { questionsData?: QuestionsTranslations }
       localizedQuestions = applyTranslations(questions, messages?.questionsData)
     } catch {
       // Fallback to English if translations fail
     }
   }
 
-  // Group questions by category
-  const questionsByCategory = questionCategories
-    .filter(cat => cat.id !== 'all')
-    .map(category => ({
-      category: category,
-      questions: localizedQuestions.filter(q => q.category === category.id)
-    }))
-    .filter(group => group.questions.length > 0)
-
   // Featured questions (priority 1)
   const featuredQuestions = localizedQuestions.filter(q => q.priority === 1)
+  // The browser gets only what the cards and the search use
+  const toCard = ({ slug, query, shortAnswer, category, intent }: QuestionEntry): QuestionCardData => ({ slug, query, shortAnswer, category, intent })
 
-  // Build FAQ from featured questions
-  const faqItems = featuredQuestions.slice(0, 10).map(q => ({
+  // The hub shows these six with their short answers
+  const faqItems = featuredQuestions.slice(0, 6).map(q => ({
     question: q.query,
     answer: q.shortAnswer
   }))
@@ -130,13 +118,13 @@ export default async function QuestionsPage({ params }: Props) {
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <QuestionsHubClient 
-        questions={localizedQuestions}
-        questionsByCategory={questionsByCategory}
-        featuredQuestions={featuredQuestions}
-        categories={questionCategories}
-        personas={questionPersonas}
-      />
+      <ClientMessages locale={locale} pick={["questionsHub"]}>
+        <QuestionsHubClient 
+          questions={localizedQuestions.map(toCard)}
+          featuredQuestions={featuredQuestions.map(toCard)}
+          categories={questionCategories}
+        />
+      </ClientMessages>
     </>
   )
 }

@@ -1,11 +1,8 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import {
-  createTechArticleSchema,
-  getAlternates,
-  getCanonicalUrl
-} from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { TechnologyFrame } from "@/components/technology/TechnologyFrame"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -17,7 +14,7 @@ const SEO = {
   ogImage: "/og/technology/sigma-protocols-explained.jpg",
   keywords: [
     "Sigma protocols", "zero knowledge proofs", "ZKP", "ring signatures",
-    "ErgoMixer", "blockchain privacy", "confidential transactions",
+    "ErgoMixer", "blockchain privacy", "stealth addresses",
     "privacy coins", "optional privacy", "cryptographic privacy"
   ],
 }
@@ -45,7 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function PrivacyFeaturesLayout({ children }: { children: React.ReactNode }) {
+export default async function PrivacyFeaturesLayout({ children, params }: Props) {
+  const { locale } = await params
   const schemas = [
     createTechArticleSchema(`/technology/${SEO.slug}`, {
       headline: "Sigma Protocols: Zero-Knowledge Privacy on Ergo",
@@ -66,7 +64,7 @@ export default function PrivacyFeaturesLayout({ children }: { children: React.Re
   return (
     <>
       {renderSchemaScripts(schemas)}
-      {children}
+      <TechnologyFrame locale={locale} slug={SEO.slug}>{children}</TechnologyFrame>
     </>
   )
 }

@@ -1,8 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React, { useState } from "react";
+import type { ReactNode } from "react";
+import { Tabs,TabsContent,TabsList,TabsTrigger } from "@/components/ui/tabs";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+
+export const metadata = docsMetadata("/docs/resources")
 
 const tabs = [
   { id: "social", label: "Social Contract" },
@@ -13,7 +15,7 @@ const tabs = [
   { id: "cbdc", label: "A CBDC For All" },
 ];
 
-const tabContent: Record<string, React.ReactNode> = {
+const tabContent: Record<string, ReactNode> = {
   social: (
     <div>
       <h2 className="text-2xl font-bold mb-6 bg-gradient-to-r from-orange-400 to-cyan-400 bg-clip-text text-transparent">Ergo's Social Contract</h2>
@@ -470,7 +472,6 @@ const tabContent: Record<string, React.ReactNode> = {
 };
 
 export default function ResourcesPage() {
-  const [active, setActive] = useState("social");
   return (
     <div className="max-w-4xl mx-auto py-10 px-2 sm:px-4">
       {/* Hero Section */}
@@ -482,25 +483,12 @@ export default function ResourcesPage() {
           <p className="text-xl text-gray-400 max-w-2xl">Explore key documents and guides for the Ergo ecosystem. Use the tabs below to navigate between important resources and reference materials.</p>
         </div>
       </div>
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-3 mb-8">
-        {tabs.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => setActive(tab.id)}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors border
-              ${active === tab.id
-                ? "bg-orange-400 text-white border-orange-400"
-                : "bg-neutral-900 text-gray-300 border-neutral-700 hover:bg-orange-300 hover:text-white"}`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-      {/* Content */}
-      <div>
-        {tabContent[active]}
-      </div>
+      <Tabs defaultValue="social">
+        <TabsList className="mb-8 w-full border border-neutral-700/50 bg-neutral-900/50">
+          {tabs.map(({ id, label }) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
+        </TabsList>
+        {tabs.map(({ id }) => <TabsContent key={id} value={id}>{tabContent[id]}</TabsContent>)}
+      </Tabs>
     </div>
   );
 } 

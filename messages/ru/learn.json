@@ -1,47 +1,15 @@
 {
   "learn": {
-    "title": "Учить",
+    "title": "Обучение",
     "subtitle": "Образовательные ресурсы для всех",
     "description": "Учебные ресурсы для блокчейна Ergo",
-    "schema": "Изучить Ergo Blockchain - образовательные ресурсы",
-    "seo": {
-      "title": "Обучение - Ergo Blockchain Обучение | Платформа Ergo",
-      "description": "Узнайте о технологии блокчейна Ergo, смарт-контрактах и разработке.",
-      "keywords": "Ergo обучение, обучение блокчейну, учебники, документация",
-      "ogTitle": "Изучить Ergo Blockchain",
-      "ogDescription": "Обучающие ресурсы, уроки и руководства по изучению технологии Ergo blockchain.",
-      "twitterTitle": "Изучить Ergo Blockchain",
-      "twitterDescription": "Учебные ресурсы, уроки и руководства по изучению Ergo blockchain."
-    },
-    "glossaryTermPage": {
-      "seo": {
-        "notFound": {
-          "title": "Термин не найден",
-          "description": "Запрошенный термин глоссария не найден."
-        },
-        "titleTemplate": "Что такое {term}? | Глоссарий Ergo",
-        "imageAltTemplate": "{term} — глоссарий Ergo"
-      },
-      "schema": {
-        "definedTermSetName": "Глоссарий Ergo Blockchain",
-        "headlineTemplate": "Что такое {term}?",
-        "proficiency": {
-          "beginner": "Начальный",
-          "intermediate": "Средний",
-          "advanced": "Продвинутый"
-        }
-      }
-    },
-    "common": {
-      "learnMore": "Узнать больше"
-    },
     "resources": {
       "tutorials": "Уроки",
       "videos": "Видео",
       "articles": "Статьи",
       "documentation": "Документация",
       "faq": {
-        "title": "Часто задаваемые вопросы",
+        "title": "Частые вопросы",
         "description": "Общие вопросы о блокчейне Ergo",
         "difficulty": "Новичок",
         "duration": "15 минут"
@@ -53,703 +21,230 @@
         "duration": "60 + минут"
       }
     },
-    "faq": {
-      "categories": {
-        "title": "Категории",
-        "general": "Общие положения",
-        "technology": "Технология",
-        "economics": "Экономика",
-        "ecosystem": "Экосистема",
-        "wallets": "Кошельки",
-        "troubleshooting": "Устранение проблем"
-      },
-      "searchPlaceholder": "Поиск по FAQ...",
-      "expandAll": "Развернуть все",
-      "collapseAll": "Свернуть все"
-    },
     "research": {
-      "research_by_category": "Исследование по категориям",
-      "join_the_discussion": "Присоединиться к обсуждению",
-      "ring_signatures_for_blockchain_privacy": "Подписи кольца для Конфиденциальности Блокчейна",
-      "the_core_technical_paper_describing_ergo": "Основные технические документы, описывающие Эрго",
-      "extended_utxo_eutxo_model": "Расширенная модель UTXO (eUTXO)",
-      "by_iohk_cardano_ergo_researchers": "По исследователям IOHK/Cardano & Ergo - окончательный документ по eUTXO парадигмы.",
-      "the_cryptographic_backbone_of_privacy": "Криптографический справочник конфиденциальности и ринговых подписей в Эрго.",
-      "autolykos_ergo_pow_algorithm": "Autolykos: Ergo PoW Algorithm",
-      "a_novel_asic_resistant_proof": "Новинка, устойчивый к сопротивлению практике механизм консенсуса.",
-      "research_on_cross_chain_lightweight": "Исследование кросс-цепных протоколов проверки для бесперебойной совместимости.",
-      "formal_security_protocol_analysis": "Формальная безопасность и анализ протокола",
-      "ergoscript_foundations_and_security": "ErgoScript: основы и безопасность",
-      "security_properties_of_eutxo_based_smart_contracts": "Свойства безопасности смарт-контрактов на основе eUTXO",
-      "privacy_zero_knowledge": "Конфиденциальность и нулевые знания",
-      "zero_knowledge_proofs_in_sigma_protocols": "Показатели нулевого знания в протоколах сигмы",
-      "defi_economic_models": "Модели DeFi и экономики",
-      "composable_defi_primitives_on_eutxo": "Композиционные примитивы DeFi на eUTXO",
-      "on_chain_lending_lets_and_oracles": "On-chain Lending, LETS и Oracles",
-      "storage_rent_blockchain_sustainability": "Аренда хранилища и обеспечение устойчивости блокчейна",
-      "ergo_storage_rent_model": "Модель аренды хранилища Ergo",
-      "efficient_blockchain_state_management": "Эффективное управление состоянием блокчейна",
-      "ergoscript_documentation": "Документация ErgoScript",
-      "sigma_rust_cryptography_library": "Криптографическая библиотека Sigma-Rust",
-      "ergomixer_technical_overview": "Технический обзор ErgoMixer",
-      "core_protocol_design_and_philosophy": "Основной проект протокола и философия",
-      "cryptography_consensus_and_architecture": "Криптография, консенсус и архитектура",
-      "discuss_research_and_collaborate": "Обсудить исследования и сотрудничать",
-      "academic_groundwork_and_technical_papers": "Научные основы и технические материалы, лежащие в основе протокола, безопасности и экономики Эрго.",
-      "curated_links_to_whitepapers_formal": "Курированные ссылки на белые статьи, формальный анализ и ресурсы разработчиков.",
-      "have_an_idea_or_want": "Есть идея или хотите внести свой вклад? Присоединяйтесь к каналам сообщества для обсуждения исследований и сотрудничества.",
-      "blockchain_cryptography_consensus_algorithms_smart": "Блокчейн\", \"Криптография\", \"Алгоритмы консенсуса\", \"Умные контракты\"",
-      "ergo_research_papers_blockchain_academic": "Документы для исследований Ergo | Академические публикации блокчейн",
-      "ergo_research_academic_blockchain_papers": "Ergo Research | Academic Blockchain Papers",
-      "peer_reviewed_research_publications_on_ergo": "Аналитические исследовательские публикации на Ergo",
-      "ergo_research_papers_academic_publications": "Научно-исследовательские документы Эрго | Академические публикации",
-      "collection_of_academic_research_papers": "Коллекция научных научных документов по технологии блокчейна Ergo",
-      "collection_of_peer_reviewed_papers": "Коллекция рецензируемых документов на блокчейне Ergo"
+      "research_by_category": "Исследования по темам",
+      "academic_groundwork_and_technical_papers": "Научные работы и технические статьи, на которых держатся протокол, безопасность и экономика Ergo.",
+      "curated_links_to_whitepapers_formal": "Подборка научных статей, формальных разборов и материалов для разработчиков."
     },
-    "guides": {
-      "confidential_transactions": "Конфиденциальные транзакции",
-      "practical_use_cases": "Варианты практического использования",
-      "confidential_defi_protocols": "Конфиденциальные протоколы DeFi",
-      "sigma_protocols_are_advanced_cryptographic": "Протоколы Sigma - это продвинутые криптографические инструменты, которые позволяют выверять нулевые знания, позволяя пользователям доказать операторы без раскрытия информации. Это фундамент для сохранения конфиденциальности в контрактах компании Ergo.",
-      "ergomixer_is_a_privacy_tool": "ErgoMixer - это инструмент приватности, позволяющий пользователям смешивать свои ERG и токены, нарушая цепную связь между отправителем и получателем. Это повышает конфиденциальность и похвальность транзакций.",
-      "using_sigma_protocols_and_custom": "Используя протоколы Sigma и пользовательские скрипты, пользователи могут создавать конфиденциальные транзакции и dApps с сохранением конфиденциальности на Ergo.",
-      "ergo_s_privacy_features_empower": "Конфиденциальность Эрго дает возможность пользователям контролировать свои данные и финансовую конфиденциальность в блокчейне.",
-      "consensus": {
-        "consensus_in_ergo": "Консенсус в Эрго",
-        "what_is_autolykos": "Что такое Автоликос?",
-        "prevents_centralization_of_mining_power": "Предотвращает централизацию полезной мощности",
-        "ensures_network_security_through_fair_competition": "Обеспечивает безопасность сети посредством честной конкуренции",
-        "energy_efficient_compared_to_traditional_pow": "Энергоэффективность по сравнению с традиционным PoW",
-        "why_pow": "Почему PoW?",
-        "ergo_uses_autolykos_a_unique": "В Ergo используется уникальный алгоритм \"Autolykos\", устойчивый к воздействию ASIC, что обеспечивает справедливую добычу и децентрализацию, сохраняя при этом безопасность сети и энергоэффективность.",
-        "autolykos_is_a_memory_hard": "Autolykos — мощный в памяти PoW алгоритм, разработанный для устойчивости к ASIC и пользу майнеров GPU. Он помогает поддерживать децентрализацию и предотвращает централизацию добычи.",
-        "proof_of_work_is_a": "Доказательством работы является проверенный консенсусный механизм, обеспечивающий сеть, позволяющий беспрепятственное участие и выравнивание стимулов за честное поведение."
-      },
-      "oraclePool": {
-        "how_oracle_pools_work": "Как работают пулы Oracle",
-        "multiple_oracles_submit_data_e": "Несколько оракулов представляют данные (например, ценовые фиды) в пул.",
-        "decentralized_and_trustless_data_feeds": "Децентрализованные и безправные каналы данных",
-        "lower_costs_for_dapps": "Снижение расходов на dApps",
-        "resistant_to_manipulation_and_single": "Устойчивость к манипуляциям и одиночным точкам сбоя",
-        "practical_use_cases": "Варианты практического использования",
-        "stablecoins_e_g_sigmausd": "Stablecoins (e.g., SigmaUSD)",
-        "oracles_bring_real_world_data": "Oracles доводит до блокчейна реальные данные. Эрго пионерировал Oracle пулы, делая децентрализованные каналы данных, безопасные и доступные для dApps.",
-        "oracle_pools_are_a_core": "«Oracle Pool» является одним из основных новшеств в эпоху Эрго, что дает возможность новому поколению децентрализованных видов применения."
-      },
-      "storageRent": {
-        "how_storage_rent_works": "Как работает аренда хранилища",
-        "fees_are_collected_by_miners": "Комиссионные собираются майнерами, стимулируя их к поддержке сети.",
-        "unclaimed_or_abandoned_boxes_are": "Невостребованные или заброшенные ящики в конечном итоге будут восстановлены, освободить место.",
-        "prevents_blockchain_bloat": "Предотвращает Блокчейн Блокчейн",
-        "encourages_active_participation": "Содействие активному участию",
-        "ensures_long_term_sustainability": "Гарантирует долгосрочную устойчивость",
-        "storage_rent_is_a_unique": "Аренда хранилища – уникальная функция, которая помогает Ergo оставаться эффективным и устойчивым на протяжении многих лет."
-      },
-      "what_is_a_utxo": "Что такое UTXO?",
-      "unspent_transaction_output": "Неизрасходованный вывод транзакции",
-      "what_is_eutxo": "Что такое eUTXO?",
-      "high": "Высокий",
-      "the_extended_utxo_eutxo_model": "Расширенная модель UTXO (eUTXO) является основой Ergo.",
-      "utxo_stands_for": "UTXO означает",
-      "in_ergo_a_simple_payment": "Простой платеж в Ergo - это окно, блокируемое скриптом, который может разблокировать только получатель. Более сложные контракты (например, несколько знаков, оракулов или DeFi) возможны путем добавления логики в бокс-скрипт и хранения дополнительных данных.",
-      "ergo_educational_guides": "Учебные руководства по Эрго",
-      "want_to_suggest_your_own": "Хотите предложить вам собственный путеводитель или улучшить существующие материалы?",
-      "contribute_to_the_documentation": "Внести вклад в документацию",
-      "how_ergoscript_works_the_basics": "Как работает ErgoScript: Основы",
-      "what_is_an_oracle_pool": "Что такое Oracle Пул?",
-      "how_fees_work_in_ergo": "Как работают сборы в Ergo",
-      "history_and_mission_of_ergo": "История и миссия Эрго",
-      "what_is_eutxo_and_why_does_it_matter": "Что такое eUTXO и почему это имеет значение?",
-      "a_deep_dive_into_the": "Глубокое погружение в расширенную модель UTXO в сердце Эрго.",
-      "an_explanation_of_ergoscript_syntax": "Объяснение синтаксиса ErgoScript и возможностей смарт-контрактов.",
-      "the_role_and_structure_of": "Роль и структура оракулов в экосистеме Эрго.",
-      "principles_of_fee_calculation_and": "Принципы расчёта платы и распределения в сети.",
-      "ergo_vs_cardano_a_comparison": "Эрго против Кардано: Сравнение",
-      "terms_and_definitions_every_ecosystem": "Необходимо знать термины и определения каждого участника экосистемы.",
-      "the_project": "Проект",
-      "dive_into_the_fundamental_concepts": "Погрузитесь в фундаментальные концепции, архитектуру и технологии блокчейна Эрго. Здесь вы найдете пояснения, сравнения, глоссарий и лучшие учебные материалы.",
-      "how_ergoscript_works": "Как работает ErgoScript",
-      "simple_auditable_syntax": "Простой и проверенный синтаксис",
-      "native_support_for_zero_knowledge_proofs": "Родная поддержка доказательств нулевого уровня знаний",
-      "flexible_and_secure_smart_contracts": "Гибкие и безопасные смарт-контракты",
-      "efficient_execution_and_low_fees": "Эффективное выполнение и низкие комиссии",
-      "example_basic_ownership": "Пример: Базовая собственность",
-      "decentralized_exchanges": "Децентрализованные биржи",
-      "privacy_preserving_contracts": "Контракты, обеспечивающие сохранение конфиденциальности",
-      "oracles_and_data_feeds": "Oracles и каналы данных",
-      "ergoscript_is_a_powerful_yet": "ErgoScript - мощный, но простой и умный язык контракта для блокчейна Ergo. Он основан на протоколах Sigma, позволяющих продвинутую криптографию и конфиденциальность.",
-      "ergoscript_s_design_makes_it": "Дизайн ErgoScript позволяет создавать безопасные, эффективные и ориентированные на конфиденциальность приложения на Ergo.",
-      "how_storage_rent_works": "Как работает аренда хранилища",
-      "fees_are_collected_by_miners": "Комиссионные собираются майнерами, стимулируя их к поддержке сети.",
-      "unclaimed_or_abandoned_boxes_are": "Невостребованные или заброшенные ящики в конечном итоге будут восстановлены, освободить место.",
-      "prevents_blockchain_bloat": "Предотвращает Блокчейн Блокчейн",
-      "encourages_active_participation": "Содействие активному участию",
-      "ensures_long_term_sustainability": "Гарантирует долгосрочную устойчивость",
-      "storage_rent_is_a_unique": "Аренда хранилища – уникальная функция, которая помогает Ergo оставаться эффективным и устойчивым на протяжении многих лет.",
-      "privacy": {
-        "confidential_transactions": "Конфиденциальные транзакции",
-        "practical_use_cases": "Варианты практического использования",
-        "confidential_defi_protocols": "Конфиденциальные протоколы DeFi",
-        "sigma_protocols_are_advanced_cryptographic": "Протоколы Sigma - это продвинутые криптографические инструменты, которые позволяют выверять нулевые знания, позволяя пользователям доказать операторы без раскрытия информации. Это фундамент для сохранения конфиденциальности в контрактах компании Ergo.",
-        "ergomixer_is_a_privacy_tool": "ErgoMixer - это инструмент приватности, позволяющий пользователям смешивать свои ERG и токены, нарушая цепную связь между отправителем и получателем. Это повышает конфиденциальность и похвальность транзакций.",
-        "using_sigma_protocols_and_custom": "Используя протоколы Sigma и пользовательские скрипты, пользователи могут создавать конфиденциальные транзакции и dApps с сохранением конфиденциальности на Ergo.",
-        "ergo_s_privacy_features_empower": "Конфиденциальность Эрго дает возможность пользователям контролировать свои данные и финансовую конфиденциальность в блокчейне."
-      },
-      "how_oracle_pools_work": "Как работают пулы Oracle",
-      "multiple_oracles_submit_data_e": "Несколько оракулов представляют данные (например, ценовые фиды) в пул.",
-      "decentralized_and_trustless_data_feeds": "Децентрализованные и безправные каналы данных",
-      "lower_costs_for_dapps": "Снижение расходов на dApps",
-      "resistant_to_manipulation_and_single": "Устойчивость к манипуляциям и одиночным точкам сбоя",
-      "stablecoins_e_g_sigmausd": "Stablecoins (e.g., SigmaUSD)",
-      "oracles_bring_real_world_data": "Oracles доводит до блокчейна реальные данные. Эрго пионерировал Oracle пулы, делая децентрализованные каналы данных, безопасные и доступные для dApps.",
-      "oracle_pools_are_a_core": "«Oracle Pool» является одним из основных новшеств в эпоху Эрго, что дает возможность новому поколению децентрализованных видов применения.",
-      "consensus_in_ergo": "Консенсус в Эрго",
-      "what_is_autolykos": "Что такое Автоликос?",
-      "prevents_centralization_of_mining_power": "Предотвращает централизацию полезной мощности",
-      "ensures_network_security_through_fair_competition": "Обеспечивает безопасность сети посредством честной конкуренции",
-      "energy_efficient_compared_to_traditional_pow": "Энергоэффективность по сравнению с традиционным PoW",
-      "why_pow": "Почему PoW?",
-      "ergo_uses_autolykos_a_unique": "В Ergo используется уникальный алгоритм \"Autolykos\", устойчивый к воздействию ASIC, что обеспечивает справедливую добычу и децентрализацию, сохраняя при этом безопасность сети и энергоэффективность.",
-      "autolykos_is_a_memory_hard": "Autolykos — мощный в памяти PoW алгоритм, разработанный для устойчивости к ASIC и пользу майнеров GPU. Он помогает поддерживать децентрализацию и предотвращает централизацию добычи.",
-      "proof_of_work_is_a": "Доказательством работы является проверенный консенсусный механизм, обеспечивающий сеть, позволяющий беспрепятственное участие и выравнивание стимулов за честное поведение.",
-      "in_depth_technical_guides_for": "Углубленные технические руководства по блокчейну Ergo. Изучите модель eUTXO, механизмы консенсуса, функции конфиденциальности, пулы oracle и аренду за хранение. Экспертные уроки для разработчиков.",
-      "expert_tutorials_on_eutxo_consensus": "Экспертные уроки по eUTXO, консенсусу, конфиденциальности и многое другое.",
-      "ergo_technical_guides_defi_mining": "Технические руководства по Эрго | Учебники по добыче и развитию",
-      "ergo_technical_guides_expert_blockchain_tutorials": "Технические руководства по Эрго | Учебники по блокчейну",
-      "ergo_technical_guides_learn_blockchain": "Технические руководства по Эрго | Изучите блокчейн",
-      "collection_of_technical_guides_and": "Коллекция технических руководств и учебников для блокчейна Ergo"
-    },
-    "learnErgoscript": {
-      "title": "Изучить ErgoScript",
-      "subtitle": "Язык умных контрактов мастера Эрго",
-      "description": "Полное руководство по изучению ErgoScript, мощный умный язык программирования Эрго.",
-      "lastUpdated": "Последнее обновление",
-      "features": {
-        "title": "Зачем изучать ErgoScript?",
-        "subtitle": "Мощные функции для разработки блокчейна",
-        "secure": {
-          "title": "Безопасность по дизайну",
-          "description": "Встроенные функции безопасности и формальные возможности проверки"
-        }
-      },
-      "buttons": {
-        "startTutorial": "Начать обучение",
-        "documentation": "Документация"
-      },
-      "cta": {
-        "title": "Готовы начать программирование?",
-        "subtitle": "Начните путешествие на ErgoScript сегодня",
-        "buttons": {
-          "startLearning": "Начать обучение",
-          "joinCommunity": "Присоединиться к сообществу"
-        }
-      }
-    },
-    "browseFaq": "Просмотреть FAQ",
-    "sections": {
-      "basics": "Основы блокчейна",
-      "ergoScript": "ErgoScript",
-      "development": "Развитие",
-      "research": "Исследование"
-    },
-    "categories": {
-      "basics": {
-        "title": "Основы",
-        "description": "Начните путешествие с основ блокчейна"
-      },
-      "advanced": {
-        "title": "Расширенные",
-        "description": "Глубоко погрузитесь в технические концепции"
-      },
-      "development": {
-        "title": "Развитие",
-        "description": "Научитесь строить на Ergo"
-      },
-      "economics": {
-        "title": "Экономика",
-        "description": "Понимание экономической модели Эрго"
-      }
-    },
-    "paths": {
-      "beginner": {
-        "title": "Путь для начинающих",
-        "description": "Новый блокчейн? Начните здесь"
-      },
-      "developer": {
-        "title": "Путь разработчика",
-        "description": "Научитесь создавать dApps на Ergo"
-      },
-      "trader": {
-        "title": "Путь Трейдера",
-        "description": "Опыт работы с DeFi и трейдингом"
-      }
-    },
-    "learn_more": "Узнать больше",
-    "start_your_journey_with_our": "Начните свое путешествие с нашего начинающего",
-    "new_to_ergo": "Впервые в Ergo?",
-    "get_started": "Начать работу",
-    "join_the_community": "Присоединиться к сообществу",
-    "connect_with_other_developers_and_get_help": "Связаться с другими разработчиками и получить помощь",
-    "connect_with_other_developers_and": "Связаться с другими разработчиками и получить помощь от сообщества Ergo",
-    "ergoscript": {
-      "your_path_to_ergoscript_mastery": "Ваш путь к ErgoScript мастерству",
-      "ergoscript_language_fundamentals": "Основы языка ErgoScript",
-      "advanced_contract_logic_patterns": "Расширенные шаблоны логики контракта",
-      "tokens_nfts_and_sigma_protocols": "Токен, NFT, и Sigma-протоколы",
-      "multi_stage_dapps_and_defi": "Многоступенчатые приложения и DeFi",
-      "testing_and_security_best_practices": "Наилучшие методы тестирования и обеспечения безопасности",
-      "blockchain_basics_smart_contract_fundamentals": "Основы блокчейн\", \"Умные основы контракта\", \"eUTXO введение",
-      "security_best_practices_advanced_cryptography": "Лучшие методы безопасности», «Расширенная криптография",
-      "functional_paradigms_type_safety_immutable": "Функциональные парадигмы\", \"Безопасность типов\", \"Неизменяемые структуры данных",
-      "dex_protocols_lending_platforms_algorithmic": "Протокол DEX\", \"Кредиторские платформы\", \"Алгоритмическая стойкость",
-      "foundations_of_ergo_and_ergoscript": "Основы Ergo и ErgoScript",
-      "introduction_to_ergo_the_eutxo_model_duration": "Введение в модель Ergo и eUTXO\", продолжительность:",
-      "what_is_ergoscript_philosophy_and": "Что такое Эргоскрипт? Философия и цели дизайна\", продолжительность:",
-      "setting_up_your_ergoscript_development": "Настройка среды разработки ErgoScript\", продолжительность:",
-      "basic_syntax_data_types_operators_duration": "Базовый синтаксис, типы данных, операторы\", продолжительность:",
-      "boxes_registers_context_variables_duration": "Ящики, регистры, контекстные переменные\", продолжительность:",
-      "anatomy_of_an_ergo_transaction_duration": "Анатомия транзакции Ergo\", продолжительность:",
-      "creating_basic_contracts": "Создание основных контрактов",
-      "always_true_duration": "Всегда верно\", продолжительность:",
-      "time_locked_contracts_duration": "Временные контракты\", продолжительность:",
-      "ergotree_compilation_duration": "ErgoTree & Compilation\", продолжительность:",
-      "fees_transaction_size_duration": "Размер комиссии и транзакции\", продолжительность:",
-      "working_with_data_and_tokens": "Работа с данными и токенами",
-      "reading_writing_registers_duration": "Чтение/Написание регистров\", продолжительность:",
-      "handling_erg_native_tokens_duration": "Обработка токенов ERG и Native \", продолжительность:",
-      "minting_burning_tokens_duration": "Лекарства/Жетоны горения\", продолжительность:",
-      "nfts_in_ergoscript_duration": "NFTs в ErgoScript\", продолжительность:",
-      "intermediate_contract_logic": "Логика промежуточного контракта",
-      "multi_stage_contracts_state_transitions_duration": "Многоэтапные контракты и переходные режимы\", продолжительность:",
-      "using_oracles_duration": "Длительность использования Oracles:",
-      "basic_escrow_duration": "Базовая проверка\", продолжительность:",
-      "sigma_protocols_proofs_of_knowledge_duration": "Протоколы Sigma & Доказания знаний\", продолжительность:",
-      "daos_voting_duration": "DAO и голосование\", продолжительность:",
-      "advanced_ergoscript_cryptography": "Расширенный ErgoScript и Cryptography",
-      "ring_signatures_mixing_duration": "Подписание звонков, смешивание\", продолжительность:",
-      "threshold_signatures_duration": "Пороговые сигнализации\", продолжительность:",
-      "designing_defi_primitives_duration": "Проектирование примитивов DeFi\", продолжительность:",
-      "gas_optimization_script_complexity_duration": "Оптимизация газа и сложность сценариев\", продолжительность:",
-      "advanced_context_extensions_duration": "Расширения контекста\", продолжительность:",
-      "testing_debugging_best_practices": "Тестирование, отладка и лучшая практика",
-      "unit_integration_testing_duration": "Модульное и Интеграционное тестирование\", продолжительность:",
-      "debugging_techniques_duration": "Продолжительность отладки методов:",
-      "pitfalls_vulnerabilities_duration": "Продолжительность наводнения и уязвимости:",
-      "secure_development_best_practices_duration": "Продолжительность безопасного развития:",
-      "practical_projects_dapp_examples": "Практические проекты и примеры dApp",
-      "nft_marketplace_duration": "Рынок NFT\", продолжительность:",
-      "decentralized_lottery_duration": "Децентрализованная лотерея\", продолжительность:",
-      "defi_lending_protocol_duration": "Стандарт кредитования DeFi \", продолжительность:",
-      "privacy_preserving_payment_channel_duration": "Приватность-Сохранение канала платежей\", продолжительность:",
-      "custom_oracle_implementation_duration": "Пользовательская реализация Oracle\", продолжительность:",
-      "your_first_contract_always_true": "Ваш первый контракт: \"Всегда верный\"",
-      "secure_by_design": "Безопасность по дизайну",
-      "powerful_expressive": "Мощный и выразительный",
-      "enables_complex_defi_multi_stage": "Включает сложные DeFi, многоэтапные протоколы и уникальные dApps",
-      "only_ergoscript_unlocks_the_full": "Только ErgoScript разблокирует полную мощь eUTXO: предсказуемые затраты, местное состояние, композиционная способность",
-      "built_in_cryptography": "Встроенная криптография",
-      "native_support_for_sigma_protocols": "Родная поддержка протоколов Sigma-протоколов, приватности и расширенных схем доступа",
-      "new_to_smart_contracts": "Новичок в смарт-контрактах",
-      "step_by_step_explanations_of": "Пошаговое объяснение концепций ядра блокчейна и смарт-контрактов",
-      "experienced_blockchain_developers": "Опытные разработчики блокчейна",
-      "discover_eutxo_new_safe_patterns": "Откройте для себя eUTXO, новые безопасные шаблоны и расширенный дизайн контрактов",
-      "scala_functional_programmers": "Скала/Функциональные программисты",
-      "build_the_next_generation_of": "Построить следующее поколение децентрализованных финансовых приложений",
-      "introduction_to_ergo_the_eutxo_model": "Введение в модель eUTXO",
-      "what_is_ergoscript_philosophy_and_design_goals": "Что такое ErgoScript? Цели философии и дизайна",
-      "setting_up_your_ergoscript_development_environment": "Настройка среды разработки ErgoScript",
-      "basic_syntax_data_types_operators": "Базовый синтаксис, типы данных, операторы",
-      "boxes_registers_context_variables": "Коробки, регистры, контекстные переменные",
-      "anatomy_of_an_ergo_transaction": "Анатомия транзакции Ergo",
-      "your_first_contract": "Ваш первый контракт:",
-      "time_locked_contracts": "Заблокированные контракты",
-      "ergotree_compilation": "ErgoTree и компиляция",
-      "fees_transaction_size": "Размер комиссий и транзакций",
-      "reading_writing_registers": "Чтение/письменные регистры",
-      "handling_erg_native_tokens": "Обработка ERG и Native токенов",
-      "minting_burning_tokens": "Лекарства/Жетоны горения",
-      "nfts_in_ergoscript": "NFTs в ErgoScript",
-      "token_standards_eip_004": "Токен стандартов (EIP-004)",
-      "multi_stage_contracts_state_transitions": "Многоэтапные контракты и переходные периоды",
-      "sigma_protocols_proofs_of_knowledge": "Протоколы Sigma & Знания",
-      "ring_signatures_mixing": "Подписание звонков, смешение",
-      "designing_defi_primitives": "Проектирование примитивов DeFi",
-      "gas_optimization_script_complexity": "Оптимизация газа и сложность скрипта",
-      "advanced_context_extensions": "Расширения контекста",
-      "unit_integration_testing": "Тестирование модуля и интеграции",
-      "pitfalls_vulnerabilities": "Лист и Уязвимость",
-      "secure_development_best_practices": "Наилучшая практика безопасного развития",
-      "decentralized_lottery": "Децентрализованная лотерея",
-      "defi_lending_protocol": "Протокол кредитования DeFi",
-      "privacy_preserving_payment_channel": "Приватность-Сохранение канала оплаты",
-      "custom_oracle_implementation": "Пользовательская реализация Oracle",
-      "your_first_contract_always_true_duration": "Ваш первый контракт: \"Всегда верны\", продолжительность:",
-      "ergoscript_tutorial_series": "Учебное пособие по ErgoScript",
-      "master_ergoscript_your_path_to": "Опыт ErgoScript: Ваш путь к созданию надежных и мощных смарт-контрактов на Ergo",
-      "step_by_step_tutorials_covering": "Пошаговые уроки, охватывающие все — от основ до продвинутых протоколов DeFi, разработанных для разработчиков всех уровней опыта.",
-      "your_first_ergoscript_contract": "Ваш первый контракт на ErgoScript",
-      "why_learn_ergoscript": "Зачем изучать ErgoScript?",
-      "who_is_this_tutorial_series_for": "Для кого это учебное пособие?",
-      "what_you_will_learn": "Что вы научитесь",
-      "tutorial_series_structure": "Структура учебной серии",
-      "frequently_asked_questions": "Часто задаваемые вопросы",
-      "ready_to_master_ergoscript": "Готовы к мастеру ErgoScript?",
-      "join_our_community_of_developers": "Присоединяйтесь к нашему сообществу разработчиков, создающих будущее децентрализованных приложений на Ergo. Начните свое путешествие от новичка до профессионала с нашим подробным учебным пособием.",
-      "start_learning_now": "Начать обучение сейчас",
-      "master_ergoscript_programming_language_build": "Освойте язык программирования ErgoScript. Создавайте интеллектуальные контракты на блокчейне Ergo с корректорами нулевого знания, многоступенчатыми протоколами и продвинутой криптографией.",
-      "build_powerful_defi_applications_with": "Создавайте мощные приложения DeFi с расширенными возможностями ErgoScript.",
-      "smart_contracts_blockchain_programming_ergoscript": "Смарт-контракты\", \"Программирование блокчейн\", \"ErgoScript\", \"Разработка DeFi",
-      "courseinstance_coursemode_online_courseworkload": "Экземпляр курса\",\n      курс Режим: \"Онлайн\",\n      курс:",
-      "learn_ergoscript_smart_contract_programming": "Изучите ErgoScript | Умное пособие по программированию контракта",
-      "ergoscript_programming_tutorial_build_on_ergo": "Учебное пособие по программированию ErgoScript | Создание на Ergo",
-      "learn_ergoscript_smart_contract_development": "Изучите ErgoScript | Умная разработка контрактов",
-      "build_powerful_defi_applications_with_ergoscript": "Создавайте мощные приложения DeFi с помощью ErgoScript",
-      "learn_to_build_smart_contracts_with_ergoscript": "Научитесь создавать смарт-контракты с ErgoScript"
-    },
-    "learn_ergo_educational_resources": "Научитесь Ergo - образовательные ресурсы",
-    "learn_ergo_master_blockchain_development": "Изучить Ergo — освойте разработку на блокчейне",
-    "audience_audiencetype_developers_crypto_enthusiasts": "Аудио\",\n      аудитория: 'Разработчики, Крипто энтузиасты, Студенты блокчейна",
-    "beginner_to_expert": "От новичка к эксперту",
-    "beginner_to_expert_teaches_ergoscript": "Beginner to Expert',\n          teaches: 'ErgoScript smart contract development",
-    "comprehensive_learning_resources_for_ergo": "Полные учебные ресурсы для блокчейна Ergo. От руководств для начинающих до продвинутой разработки на ErgoScript.",
-    "ergoscript_tutorials_faq_research_papers": "Уроки ErgoScript, FAQ, исследовательские статьи и подробные руководства для всех уровней.",
-    "comprehensive_education_on_ergo_blockchain": "Всестороннее обучение технологии блокчейна Ergo, от основ до продвинутой разработки",
-    "master_ergoscript_your_path_to": "Освойте ErgoScript: пошаговый путь к созданию надёжных и мощных смарт-контрактов на Ergo.",
-    "everything_you_need_to_know": "Всё, что нужно знать о блокчейне Ergo, технологии и экосистеме — в одном месте.",
-    "deep_dive_into_the_academic": "Глубоко погрузитесь в научные исследования и технические материалы, позади Ergo\\",
     "hub": {
-      "badge": "Центр изучения Эрго",
-      "title": "Опытный разработчик Ergo",
-      "subtitle": "Изучите смарт-контракты ErgoScript, eUTXO и протоколы Sigma с помощью практического и экспертного наставничества.",
-      "description": "От начинающих настроек кошелька до расширенных dApps с структурированными путями с реальными проектами и поддержкой сообщества.",
+      "badge": "Центр обучения Ergo",
+      "title": "Освойте разработку на Ergo",
+      "subtitle": "Изучайте ErgoScript, смарт-контракты eUTXO и сигма-протоколы на практических уроках и с поддержкой сообщества.",
+      "description": "От первого кошелька до сложных dApp с приватностью: понятные маршруты, реальные проекты и поддержка сообщества.",
       "seo": {
-        "title": "Обучение разработке в Ergo — уроки ErgoScript и смарт‑контракты",
-        "description": "Освойте ErgoScript, eUTXO‑смарт‑контракты и Sigma‑протоколы через практические уроки, структурированные треки и поддержку сообщества.",
-        "keywords": "уроки ergoscript, смарт-контракты ergo, программирование eutxo, sigma протоколы, разработка блокчейна, обучение разработчика ergo, dapp ergo",
-        "ogImageAlt": "Ergo Learn — создавайте с Sigma‑протоколами"
-      },
-      "schema": {
-        "course": {
-          "name": "Обучающий хаб Ergo",
-          "description": "Структурированные треки по основам Ergo, инструментам разработчика, приватности и исследовательской экономике.",
-          "audienceType": "Разработчики, фаундеры, исследователи, privacy‑builders",
-          "educationalLevel": "От начального до продвинутого",
-          "instances": [
-            {
-              "name": "Трек ErgoScript",
-              "description": "Практические уроки по паттернам ErgoScript, детерминизму и деплою.",
-              "duration": "PT20H"
-            },
-            {
-              "name": "Приватность и Sigma‑протоколы",
-              "description": "Понятные объяснения Σ‑протоколов, миксеров и селективного раскрытия."
-            },
-            {
-              "name": "Исследования и токеномика",
-              "description": "Оригинальные papers, модели Storage Rent и исследования Autolykos."
-            }
-          ]
-        }
+        "title": "Обучение разработке на Ergo — уроки ErgoScript и смарт-контракты",
+        "description": "Освойте ErgoScript, смарт-контракты eUTXO и сигма-протоколы: практические уроки, учебные маршруты и поддержка сообщества.",
+        "keywords": "уроки ergoscript, смарт-контракты ergo, программирование eutxo, sigma протоколы, разработка блокчейна, обучение разработчика ergo, dapp ergo"
       },
       "startButton": "Начать",
       "quickReference": {
-        "title": "Быстрая ссылка",
+        "title": "Быстрые ссылки",
         "items": {
           "visualGuides": {
-            "name": "Визуальные руководства",
-            "subtitle": "Инфографика, объясняющая Эрго на взгляд"
+            "name": "Инфографика",
+            "subtitle": "Инфографика, которая коротко объясняет Ergo"
           },
           "glossary": {
             "name": "Глоссарий",
-            "subtitle": "Терминология и понятие \"Эрго\""
+            "subtitle": "Термины и основные понятия Ergo"
           },
           "playbooks": {
-            "name": "Плейлисты",
-            "subtitle": "Пошаговые пути для DeFi, приватность, добыча"
+            "name": "Плейбуки",
+            "subtitle": "Пошаговые маршруты: DeFi, приватность, майнинг"
           },
           "devPatterns": {
-            "name": "Шаблоны разработчика",
-            "subtitle": "Шаблоны смарт-контрактов и схемы повторного использования"
+            "name": "Шаблоны для разработчиков",
+            "subtitle": "Шаблоны смарт-контрактов и готовые заготовки"
           }
         }
       },
       "tracks": {
-        "curatedPathway": "Курируемый путь",
-        "stackTitle": "Собери вы коснетесь",
+        "curatedPathway": "Подобранный маршрут",
+        "stackTitle": "Что вы изучите",
         "stackLabels": {
           "core": "Основа",
           "tooling": "Инструменты",
           "mentors": "Наставники",
-          "deliverable": "Доставляется"
+          "deliverable": "Результат"
         },
         "foundations": {
-          "label": "Фундаменты",
-          "badge": "Начать здесь",
-          "description": "Узнайте, что делает Ergo разными, как кошельки оставаться суверенными, и почему Storage Rent хранит цепочку устойчивой.",
+          "label": "Основы",
+          "badge": "Начните здесь",
+          "description": "Узнайте, чем отличается Ergo, как кошелёк остаётся под вашим контролем и почему плата за хранение делает сеть устойчивой.",
           "bullets": [
-            "ДНК фермы + ключевые принципы",
-            "Безопасность кошелька + во время цепочки",
-            "сдвиг сознания eUTXO и аккаунта"
+            "Честный запуск и главные принципы",
+            "Безопасность кошелька и привычки в блокчейне",
+            "Переход от аккаунтов к eUTXO"
           ],
-          "cta": "Путь для начинающих",
+          "cta": "Маршрут новичка",
           "stack": {
-            "core": "Кошельки · Аренда накопителей · eUTXO",
-            "tooling": "Nautilus · SAFEW · Исследователь",
+            "core": "Кошельки · Плата за хранение · eUTXO",
+            "tooling": "Nautilus · SAFEW · Обозреватель",
             "mentors": "Каналы сообщества",
-            "deliverable": "Настройка безопасного кошелька"
+            "deliverable": "Безопасно настроенный кошелёк"
           }
         },
         "developer": {
-          "label": "Разработчики",
+          "label": "Разработчикам",
           "badge": "Код",
-          "description": "Учебники по ErgoScript, сниппеты кода VS и полные ссылки на dApps.",
+          "description": "Практические уроки по ErgoScript, фрагменты для VS Code и примеры dApp целиком.",
           "bullets": [
-            "Рабочий процесс Playground + AppKit",
-            "Шаблоны контрактов можно форкнуть",
-            "Интеграция с Wallet + explorer"
+            "Работа в песочнице и с AppKit",
+            "Шаблоны контрактов, которые можно взять за основу",
+            "Подключение кошелька и обозревателя"
           ],
-          "cta": "Открыть руководство по разработчику",
+          "cta": "Открыть руководство",
           "stack": {
             "core": "eUTXO · ErgoScript · Sigma",
-            "tooling": "Playground · AppKit · Исследователь",
-            "mentors": "Часы работы Discord",
-            "deliverable": "Отправьте приложение в соответствии с dApp"
+            "tooling": "Песочница · AppKit · Обозреватель",
+            "mentors": "Сообщество разработчиков",
+            "deliverable": "Прототип dApp, готовый к проверке"
           }
         },
         "topics": {
           "label": "Темы",
-          "badge": "Исследовать",
-          "description": "Курируемые темы кластеров, которые объединяют связанные понятия, статьи и ресурсы вместе.",
+          "badge": "Открыть",
+          "description": "Темы, в которых собраны связанные понятия, статьи и материалы.",
           "bullets": [
-            "Конфиденциальность и Протоколы сигмы",
+            "Приватность и сигма-протоколы",
             "Mining & Autolykos",
-            "DeFi и Smart Contracts"
+            "DeFi и смарт-контракты"
           ],
-          "cta": "Просмотр тем",
+          "cta": "Посмотреть темы",
           "stack": {
-            "core": "Кластеры тем · Содержание",
-            "tooling": "Статьи - Глоссарий - руководства",
+            "core": "Темы · Связанные материалы",
+            "tooling": "Статьи · Глоссарий · Руководства",
             "mentors": "Кураторы сообщества",
-            "deliverable": "Глубокое понимание тем"
+            "deliverable": "Глубокое понимание темы"
           }
         },
         "privacy": {
           "label": "Приватность",
           "badge": "Sigma",
-          "description": "Опытные протоколы, миксеры и избирательные потоки раскрытия информации для похвальной конфиденциальности.",
+          "description": "Освойте Σ-протоколы, миксеры и выборочное раскрытие для приватности, которую можно проверить.",
           "bullets": [
-            "Протоколы Sigma описаны наглядно",
-            "ErgoMixer + инструментарий по совместимости",
-            "Выборочная плейлистовая книга раскрытия"
+            "Сигма-протоколы наглядно",
+            "ErgoMixer и инструменты для соблюдения правил",
+            "Руководство по выборочному раскрытию"
           ],
-          "cta": "Исследуйте стек конфиденциальности",
+          "cta": "Изучить приватность",
           "stack": {
-            "core": "Σ-протоколы · ZK доказательства · Mixers",
-            "tooling": "ErgoMixer · Пулы Stealth",
-            "mentors": "Приватные исследователи",
-            "deliverable": "Удобная конфиденциальность dApp"
+            "core": "Σ-протоколы · Доказательства ZK · Миксеры",
+            "tooling": "ErgoMixer · Примеры сигма-протоколов",
+            "mentors": "Исследователи приватности",
+            "deliverable": "Прототип dApp с приватностью"
           }
         },
         "research": {
           "label": "Исследование",
-          "badge": "Глубокое погружение",
-          "description": "Белые бумаги, модели хранения и исследовательские палубы автоликоса.",
+          "badge": "Подробно",
+          "description": "Научные статьи, модели платы за хранение и исследования Autolykos.",
           "bullets": [
-            "Tokenomics + демораж модели",
-            "Автоликос и документы NiPoPoWs",
+            "Токеномика и модели демереджа",
+            "Статьи об Autolykos и NIPoPoW",
             "Архив предложений по управлению"
           ],
-          "cta": "Скачать документы",
+          "cta": "Скачать статьи",
           "stack": {
             "core": "Economics · Consensus · NIPoWs",
-            "tooling": "Исследовательские документы · Модели",
-            "mentors": "Основные исследователи",
-            "deliverable": "Участие в исследованиях"
+            "tooling": "Научные статьи · Модели",
+            "mentors": "Ведущие исследователи",
+            "deliverable": "Вклад в исследования"
           }
         }
       },
       "faq": {
-        "title": "Часто задаваемые вопросы",
+        "title": "Частые вопросы",
         "items": [
           {
-            "question": "Как начать, если я новичка?",
-            "answer": "Установите Nautilus или SAFEW, сделайте резервную копию вашего seed оффлайн, захватите небольшое количество ERG и пройдите через Beginner Path. В ней описываются гигиена кошелька, основы хранения данных и методы безопасного взаимодействия с dApps."
+            "question": "С чего начать, если я совсем новичок?",
+            "answer": "Установите Nautilus или SAFEW, сохраните сид-фразу офлайн, купите немного ERG и пройдите маршрут новичка. В нём есть безопасность кошелька, основы платы за хранение и работа с dApp."
           },
           {
-            "question": "Что делает Ergo отличным от других L1?",
-            "answer": "Эрго сочетает в себе исследовательскую карту первого пути с реальным инструментарием. Вы получаете детерминированные контракты (eUTXO), необязательную конфиденциальность (Σ-протоколы), и устойчивую экономику (Storage Rent) без корпоративных хранителей."
+            "question": "Чем обучение Ergo отличается от других L1?",
+            "answer": "В Ergo научный подход сочетается с рабочими инструментами: детерминированные контракты (eUTXO), приватность по желанию (Σ-протоколы) и устойчивая экономика (плата за хранение) без корпоративных посредников."
           },
           {
-            "question": "Трудно ли узнать ErgoScript?",
-            "answer": "Если вы написали Solidity или Rust, ErgoScript будет знакомым. Курируемый конструкторский путь проходит по узорам, и AppKit обрабатывает большую часть бойлера, чтобы вы могли сосредоточиться на бизнес-логике."
+            "question": "Трудно ли выучить ErgoScript?",
+            "answer": "Если вы писали на Solidity или Rust, ErgoScript покажется знакомым. Маршрут разработчика проведёт по шаблонам, а AppKit возьмёт на себя рутину, чтобы вы занимались логикой приложения."
           },
           {
-            "question": "Где я могу задавать вопросы?",
-            "answer": "Присоединяйтесь к недельному наставническому часу в Discord или появляйтесь в каналах #dev или #academy в любое время. Основные разработчики висит там и часто просматривают репозитории."
+            "question": "Где задать вопросы вживую?",
+            "answer": "Заходите в Discord, в каналы #dev или #academy. Участники сообщества подскажут документацию, примеры и где получить отзыв о коде."
           }
         ]
       },
       "nextSteps": {
         "badge": "Следующие шаги",
-        "title": "Продолжить поездку",
+        "title": "Продолжайте путь",
         "exploreEcosystem": {
-          "title": "Исследовать Экосистему",
-          "subtitle": "Откройте для себя приложения",
-          "description": "Найдите протоколы DeFi, кошельки, платформы NFT и другие dApp, построенные на Ergo"
+          "title": "Открыть экосистему",
+          "subtitle": "Откройте приложения",
+          "description": "DeFi-протоколы, кошельки, NFT-площадки и другие dApp на Ergo"
         },
         "useErgo": {
-          "title": "Использовать Эрго",
+          "title": "Пользуйтесь Ergo",
           "subtitle": "Практические руководства",
-          "description": "Пошаговые руководства для кошельков, DeFi, майнинг, мостов и многое другое"
+          "description": "Пошаговые руководства: кошельки, DeFi, майнинг, мосты и многое другое"
         }
       },
       "cta": {
-        "title": "Повысьте уровень навыков блокчейна",
-        "description": "Получайте уведомления о новых уроках, семинарах и об учебных материалах для разработки Ergo"
-      }
-    },
-    "glossaryHub": {
-      "title": "Ergo",
-      "titleHighlight": "Глоссарий",
-      "termsCount": "+ термины",
-      "categoriesCount": "категории",
-      "subtitle": "Освойте терминологию Ergo в одной поисковой ссылке.",
-      "searchPlaceholder": "Поиск терминов...",
-      "allCategories": "Все категории",
-      "level": "Уровень:",
-      "allLevels": "Все уровни",
-      "beginner": "Новичок",
-      "intermediate": "Промежуточный",
-      "advanced": "Расширенные",
-      "popular": "Популярный:",
-      "noResults": {
-        "title": "Термины не найдены",
-        "description": "Попробуйте изменить условия поиска или фильтры"
+        "title": "Развивайте навыки в блокчейне",
+        "description": "Новые уроки, мастер-классы и материалы по разработке на Ergo"
       },
-      "viewDetails": "Детали",
-      "cta": {
-        "title": "Начать строительство на Эрго",
-        "description": "Готовы внедрить свои знания на практике? Изучите нашу документацию по разработчикам и начните строительство."
+      "agentBanner": {
+        "title": "Готовы собирать проверяемые квитанции агентов?",
+        "text": "Изучите предикаты приёмки ErgoScript, Note, резервы и работу с квитанциями: всё это уже работает в тестовой сети, есть демо.",
+        "cta": "Стек квитанций"
       }
     },
     "glossaryPage": {
       "seo": {
-        "title": "Глоссарий Ergo — 250+ терминов блокчейна простыми словами | Ergo",
-        "description": "250+ терминов блокчейна простыми словами. От eUTXO до Sigma‑протоколов — полный глоссарий по Ergo и крипте. Поиск, фильтры, обучение.",
-        "keywords": "глоссарий ergo, термины блокчейна, eutxo, nipopows, sigma протоколы, ergoscript, storage rent, определения криптовалют",
-        "imageAlt": "Глоссарий Ergo Blockchain"
-      },
-      "schema": {
-        "definedTermSet": {
-          "name": "Глоссарий Ergo Blockchain",
-          "description": "Глоссарий терминов и ключевых понятий экосистемы Ergo."
-        },
-        "itemList": {
-          "name": "Термины Ergo",
-          "description": "Список ключевых терминов и понятий экосистемы Ergo."
-        }
+        "description": "250+ терминов блокчейна простыми словами. От eUTXO до Sigma‑протоколов — полный глоссарий по Ergo и крипте. Поиск, фильтры, обучение."
       }
     },
     "researchPage": {
-      "title": "Материалы для исследований",
-      "titleHighlight": "& Документация",
-      "subtitle": "Изучите академические основы инновационной технологии блокчейна Ergo",
-      "seo": {
-        "title": "Исследовательские материалы Ergo | Академические публикации",
-        "description": "Научные материалы об Ergo. Публикации о консенсусе, криптографии, смарт‑контрактах и распределённых системах.",
-        "keywords": "исследования блокчейна, ergo papers, академические публикации, криптография, алгоритмы консенсуса, распределенные системы",
-        "openGraph": {
-          "title": "Ergo Research | Академические материалы",
-          "description": "Рецензируемые исследовательские публикации о технологии Ergo.",
-          "imageAlt": "Ergo Research"
-        },
-        "twitter": {
-          "title": "Исследовательские материалы Ergo",
-          "description": "Научные материалы о консенсусе, криптографии и смарт‑контрактах."
-        }
-      },
+      "title": "Научные статьи",
       "schema": {
         "breadcrumbs": {
           "research": "Исследования"
-        },
-        "scholarlyArticle": {
-          "name": "Коллекция исследовательских материалов Ergo",
-          "description": "Коллекция академических материалов о технологии блокчейна Ergo",
-          "authorName": "Ergo Research Team",
-          "about": "Блокчейн, Криптография, Алгоритмы консенсуса, Смарт‑контракты"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Какие темы покрывают исследования Ergo?",
-              "answer": "Консенсус (Autolykos), криптография (Sigma‑протоколы), смарт‑контракты (ErgoScript), экономика Storage Rent и NiPoPoWs."
-            },
-            {
-              "question": "Есть ли рецензируемые публикации?",
-              "answer": "Да, ключевые работы опубликованы и/или проходят научную экспертизу в академических сообществах."
-            },
-            {
-              "question": "Можно ли внести вклад в исследования Ergo?",
-              "answer": "Да. Если вы занимаетесь исследованием блокчейнов — присоединяйтесь к сообществу и обсуждениям."
-            }
-          ]
         }
       },
-      "badges": {
-        "papers": "бумаги",
-        "resources": "ресурсы"
-      },
       "categories": {
-        "all": "Все",
-        "coreProtocol": "Базовый протокол и архитектура",
-        "privacy": "Конфиденциальность и нулевые знания",
-        "economics": "Экономические модели & DeFi",
-        "consensus": "Консенсус и Добыча",
-        "advanced": "Расширенные темы и теории"
-      },
-      "featuredPapers": {
-        "title": "Избранные бумаги",
-        "downloadPdf": "Скачать PDF"
+        "coreProtocol": "Протокол и архитектура",
+        "privacy": "Приватность и нулевое разглашение",
+        "economics": "Экономические модели и DeFi",
+        "consensus": "Консенсус и майнинг",
+        "advanced": "Сложные темы и теория"
       },
       "keyPapers": [
         {
-          "title": "Эрго: Устойчивая платформа для договорных денег",
-          "description": "Материал с описанием архитектуры Эрго, модели eUTXO и ключевых инноваций.",
-          "category": "Основной протокол"
+          "title": "Ergo: надёжная платформа для контрактных денег",
+          "description": "Основной документ: архитектура Ergo, модель eUTXO и ключевые нововведения."
         },
         {
-          "title": "ErgoScript языковые и эгма протоколы",
-          "description": "Техническая статья о разработке языка ErgoScript и интегрировании с нулевыми знаниями.",
-          "category": "Криптография"
+          "title": "Язык ErgoScript и сигма-протоколы",
+          "description": "Техническая статья об устройстве языка ErgoScript и встроенных доказательствах с нулевым разглашением."
         },
         {
           "title": "Многоэтапные контракты в модели UTXO",
-          "description": "Исследования по внедрению сложных многоэтапных контрактов с использованием модели UTXO.",
-          "category": "Архитектура"
+          "description": "Исследование о том, как строить сложные многоэтапные контракты в модели UTXO."
         },
         {
-          "title": "Руководство по расширенному ErgoScript",
-          "description": "Всеобъемлющее руководство по усовершенствованным шаблонам программирования ErgoScript и лучшим практикам.",
-          "category": "Развитие"
+          "title": "ErgoScript: продвинутое руководство",
+          "description": "Подробное руководство по продвинутым приёмам и хорошим практикам ErgoScript."
         },
         {
-          "title": "Zerojoin: Приватное Сохранение Смешивания",
-          "description": "Исследование по объединению Zerocoin и CoinJoin для повышения конфиденциальности транзакций.",
-          "category": "Приватность"
+          "title": "Zerojoin: приватное смешивание",
+          "description": "Исследование, которое объединяет Zerocoin и CoinJoin для большей приватности транзакций."
         },
         {
-          "title": "Неинтерактивные доказательства проверки работы",
-          "description": "Фундаментальное исследование NIPoW, позволяющее легким клиентам и перекрестной верификации.",
-          "category": "Криптография"
+          "title": "Неинтерактивные доказательства доказательства работы",
+          "description": "Основополагающая работа о NIPoPoW: лёгкие клиенты и проверка между блокчейнами."
         }
       ],
-      "browseByCategory": {
-        "title": "Поиск по категориям",
-        "viewPaper": "Просмотр бумаги"
-      },
       "developerResources": {
-        "title": "Ресурсы для разработчиков",
-        "subtitle": "Техническая документация и рекомендации по осуществлению",
+        "title": "Материалы для разработчиков",
         "items": [
           {
             "title": "Документация ErgoScript"
@@ -768,405 +263,244 @@
           }
         ]
       },
-      "communityResearch": {
-        "title": "Общинные исследования",
-        "subtitle": "Внести вклад в исследовательскую экосистему Эрго",
-        "items": [
-          {
-            "title": "Научные премии",
-            "description": "Зарабатывайте награды за исследование"
-          },
-          {
-            "title": "Процесс EIP",
-            "description": "Участвовать в инициативах по улучшению Эрго"
-          },
-          {
-            "title": "Академическое сотрудничество",
-            "description": "Партнеры с университетами и научно-исследовательскими учреждениями"
-          }
-        ],
-        "joinResearch": "Присоединиться к исследовательскому сообществу",
-        "viewEips": "Просмотр EIP"
-      },
-      "cta": {
-        "title": "Погрузитесь в исследования Ergo",
-        "description": "Получайте обновления о новых исследовательских документах, академическом сотрудничестве и прорыве в технологии блокчейна."
-      },
-      "curatedLinks": "Курированные ссылки на белые статьи, формальный анализ и ресурсы разработчиков.",
-      "keyDocuments": "Ключевые документы",
-      "readPaper": "Читать бумагу",
+      "keyDocuments": "Главные документы",
+      "readPaper": "Читать статью",
       "quickStart": {
         "title": "Быстрый старт",
-        "readWhitepaper": "Читать белую бумагу Ergo",
-        "exploreLibrary": "Исследовать библиотеку исследований",
-        "joinCommunity": "Присоединиться к сообществу"
+        "readWhitepaper": "Читать whitepaper Ergo",
+        "exploreLibrary": "Открыть библиотеку исследований",
+        "joinCommunity": "Вступить в сообщество"
       },
       "buttons": {
-        "keyDocuments": "Ключевые документы",
         "community": "Сообщество"
+      },
+      "next": {
+        "subtitle": "Читайте дальше или присоединяйтесь к обсуждению",
+        "community": {
+          "title": "Вступите в сообщество",
+          "subtitle": "Обсуждайте и работайте вместе",
+          "description": "Обсудите исследования Ergo с разработчиками, учёными и энтузиастами"
+        },
+        "github": {
+          "title": "Код на GitHub",
+          "subtitle": "Помогите проекту",
+          "description": "Изучите открытые реализации и помогите их улучшить"
+        }
+      },
+      "email": {
+        "title": "Следите за исследованиями Ergo",
+        "description": "Новые статьи и технические работы — на почту."
+      },
+      "faq": {
+        "items": [
+          {
+            "question": "Какие темы исследуют в Ergo?",
+            "answer": "Алгоритмы консенсуса (Autolykos), криптографию (сигма-протоколы), смарт-контракты (ErgoScript), экономику платы за хранение и NiPoPoW."
+          },
+          {
+            "question": "Проходят ли статьи Ergo рецензирование?",
+            "answer": "Многие основные работы прошли рецензирование и были представлены на научных конференциях и семинарах. Другие — препринты или рабочие заметки, поэтому проверяйте источник каждой статьи."
+          },
+          {
+            "question": "Могу ли я участвовать в исследованиях Ergo?",
+            "answer": "Да. Расскажите о своей идее на форуме Ergo или напишите команде."
+          }
+        ]
       }
     },
     "ergoscriptPage": {
       "title": "ErgoScript",
-      "subtitle": "Умный язык контракта для будущего",
+      "subtitle": "Язык смарт-контрактов для будущего",
       "description": "ErgoScript - это мощный и безопасный смарт-язык для контрактов на основе протоколов Sigma и расширенной модели UTXO. Создавать сложные финансовые контракты со встроенной конфиденциальностью, предсказуемыми комиссиями и математическими гарантиями.",
-      "seo": {
-        "title": "Изучение ErgoScript | Учебник по смарт‑контрактам",
-        "description": "Освойте ErgoScript. Создавайте безопасные смарт‑контракты в Ergo на основе Sigma‑протоколов и модели eUTXO.",
-        "keywords": "ergoscript, смарт-контракты, разработка блокчейна, ergo coding, defi разработка, sigma протоколы, нулевое знание",
-        "openGraph": {
-          "title": "Учебник по ErgoScript | Разработка на Ergo",
-          "description": "Полный гайд по разработке смарт‑контрактов на ErgoScript — от базовых концепций до продвинутых сценариев.",
-          "imageAlt": "ErgoScript Tutorial"
-        },
-        "twitter": {
-          "title": "Изучение ErgoScript | Разработка смарт‑контрактов",
-          "description": "Создавайте DeFi‑приложения на ErgoScript с продвинутыми возможностями."
-        }
-      },
-      "schema": {
-        "breadcrumbs": {
-          "ergoscript": "ErgoScript"
-        },
-        "course": {
-          "name": "Курс по ErgoScript",
-          "description": "Как создавать смарт‑контракты с ErgoScript",
-          "educationalLevel": "Средний",
-          "teaches": "Смарт‑контракты, Программирование блокчейна, ErgoScript, DeFi‑разработка",
-          "timeRequired": "PT40H"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Что такое ErgoScript?",
-              "answer": "ErgoScript — язык смарт‑контрактов, основанный на Sigma‑протоколах и eUTXO, с поддержкой ZK‑примитивов."
-            },
-            {
-              "question": "Сложно ли изучать ErgoScript?",
-              "answer": "Есть кривая обучения, но модель даёт сильные гарантии безопасности. Если знакомы с функциональными идеями — будет проще."
-            },
-            {
-              "question": "Что можно построить на ErgoScript?",
-              "answer": "DEX, лендинг, NFT‑маркетплейсы, DAO, oracle pools, инструменты приватности и другие финансовые контракты."
-            }
-          ]
-        }
-      },
-      "heroDescription": "Тип безопасности, родительный протокол Sigma и предназначенный для заключения финансовых контрактов.",
       "buttons": {
         "startLearning": "Начать обучение",
-        "viewOnGithub": "Посмотреть на GitHub"
+        "viewOnGithub": "Открыть на GitHub"
       },
       "quickStart": {
         "title": "Быстрый старт",
-        "playgroundTitle": "Попробуйте Playground",
-        "playgroundDescription": "Интерактивная среда ErgoScript",
-        "documentationTitle": "Чтение руководства",
-        "documentationDescription": "Пошаговое руководство",
-        "examplesTitle": "Просмотреть примеры",
-        "examplesDescription": "Шаблоны контрактов на недвижимое"
+        "playgroundTitle": "Открыть песочницу",
+        "documentationTitle": "Читать руководство",
+        "examplesTitle": "Смотреть примеры"
       },
       "features": {
         "title": "Почему ErgoScript?",
-        "subtitle": "Цель создания безопасных смарт-контрактов",
+        "subtitle": "Создан для безопасности, приватности и удобной разработки",
         "items": [
           {
-            "title": "Sigma-протоколы",
-            "description": "Встроенная коррекция нулевых знаний для конфиденциальных и сложных контрактов с несколькими сторонами",
-            "icon": "Shield"
+            "title": "Сигма-протоколы",
+            "description": "Встроенные доказательства с нулевым разглашением для приватности и сложных многосторонних контрактов"
           },
           {
             "title": "Модель UTXO",
-            "description": "Расширенная модель UTXO с прикрепленными к коробкам данными и логикой для повышенной безопасности",
-            "icon": "Box"
+            "description": "Расширенная модель UTXO: данные и логика хранятся в самих боксах, что повышает безопасность"
           },
           {
             "title": "Функциональное программирование",
-            "description": "Неизменяемые структуры данных и функциональные парадигмы для более безопасных смарт-контрактов",
-            "icon": "Code"
+            "description": "Неизменяемые структуры данных и функциональный подход делают смарт-контракты надёжнее"
           },
           {
-            "title": "Интеграция Oracle",
-            "description": "Оригинальная поддержка интеграции данных в реальном мире без внешних зависимостей",
-            "icon": "Database"
+            "title": "Работа с оракулами",
+            "description": "Встроенная поддержка оракулов: данные из внешнего мира без сторонних зависимостей"
           },
           {
-            "title": "Многоступенчатые контракты",
-            "description": "Комплексные контракты, которые развиваются через несколько этапов с различными условиями",
-            "icon": "Layers"
+            "title": "Многоэтапные контракты",
+            "description": "Сложные контракты, которые проходят несколько этапов с разными условиями"
           },
           {
-            "title": "Прогнозируемые сборы",
-            "description": "Знать точную стоимость выполнения перед установкой с детерминированной комиссией",
-            "icon": "Zap"
+            "title": "Предсказуемые комиссии",
+            "description": "Точная стоимость исполнения известна до запуска: расчёт комиссии детерминирован"
           }
         ]
       },
       "codeExamples": {
-        "title": "Изучить на примере",
+        "title": "Учитесь на примерах",
         "tabs": {
           "basics": "Основы",
-          "advanced": "Расширенные",
+          "advanced": "Продвинутый уровень",
           "defi": "DeFi"
-        }
-      },
-      "learningPath": {
-        "title": "Путь обучения",
-        "subtitle": "От новичка до продвинутого разработчика ErgoScript",
-        "beginner": {
-          "badge": "Новичок",
-          "title": "Фундаменты",
-          "description": "Начните с основ ErgoScript и UTXO модели"
         },
-        "intermediate": {
-          "badge": "Промежуточный",
-          "title": "Шаблоны и протоколы",
-          "description": "Изучайте общие шаблоны и создавайте реальные приложения"
+        "subtitle": "Посмотрите, как контракты выглядят на практике",
+        "basic": {
+          "title": "Простой платёжный контракт",
+          "text": "Средства можно отправить только заданному получателю и только не меньше минимальной суммы."
         },
-        "advanced": {
-          "badge": "Расширенные",
-          "title": "Комплексные системы",
-          "description": "Освойте передовые техники и дизайн протокола"
+        "multisig": {
+          "title": "Мультиподпись с отложенным доступом",
+          "text": "Нужны две подписи из трёх или одна подпись после истечения срока."
+        },
+        "dex": {
+          "title": "Контракт ордера на бирже",
+          "text": "Токены можно купить только по цене, которую задал продавец, одной транзакцией."
         }
       },
       "resources": {
-        "title": "Ресурсы",
+        "title": "материалы",
         "documentation": "Документация",
         "tutorials": "Уроки",
         "examples": "Примеры"
       },
       "faq": {
-        "title": "Часто задаваемые вопросы"
-      },
-      "cta": {
-        "title": "Готовы строить?",
-        "description": "Загрузите обновления, учебники и советы по разработке ErgoScript в ваш почтовый ящик."
+        "title": "Частые вопросы"
       },
       "tutorials": {
         "title": "Уроки",
         "items": [
           {
-            "title": "Привет мирный договор",
-            "description": "Ваш первый контракт на ErgoScript - базовый синтаксис и структура",
-            "difficulty": "Новичок",
-            "time": "15 мин",
-            "link": "/docs/developers/ergoscript-languages/examples/simple-p2s-app"
+            "title": "Первый контракт",
+            "description": "Ваш первый контракт на ErgoScript: базовый синтаксис и структура",
+            "difficulty": "Начальный",
+            "time": "15 мин"
           },
           {
-            "title": "Минтинг токенов",
-            "description": "Создание и управление пользовательскими токенами на блокчейне Ergo",
-            "difficulty": "Промежуточный",
-            "time": "30 мин",
-            "link": "/patterns/ergo-fungible-token-minting-eip4"
+            "title": "Выпуск токенов",
+            "description": "Создание своих токенов в блокчейне Ergo и управление ими",
+            "difficulty": "Средний уровень",
+            "time": "30 мин"
           },
           {
-            "title": "Кошелек с мульти-подписью",
-            "description": "Создайте безопасный многосторонний кошелек с ErgoScript",
-            "difficulty": "Расширенные",
-            "time": "45 мин",
-            "link": "/docs/developers/infrastructure/wallets/multisig"
+            "title": "Кошелёк с мультиподписью",
+            "description": "Создайте безопасный кошелёк с мультиподписью на ErgoScript",
+            "difficulty": "Продвинутый уровень",
+            "time": "45 мин"
           },
           {
-            "title": "Использование данных Oracle",
-            "description": "Интеграция внешних источников данных в Ваши контракты",
-            "difficulty": "Промежуточный",
-            "time": "25 мин",
-            "link": "/technology/oracle-pools"
+            "title": "Данные оракулов",
+            "description": "Подключите внешние данные к своим контрактам",
+            "difficulty": "Средний уровень",
+            "time": "25 мин"
           }
-        ]
+        ],
+        "subtitle": "Пошаговые руководства по ErgoScript"
       },
       "faqs": [
         {
-          "question": "Что отличает ErgoScript от солидарности?",
-          "answer": "ErgoScript основан на расширенной модели UTXO, что делает ее более безопасной и предсказуемой, чем пользовательские модели. Он использует принципы функционального программирования, имеет встроенные доказательства нулевого знания и предлагает вычисление детерминированной комиссии."
+          "question": "Чем ErgoScript отличается от Solidity?",
+          "answer": "ErgoScript работает на расширенной модели UTXO, поэтому он безопаснее и предсказуемее моделей на основе аккаунтов. В нём функциональный подход, встроенные доказательства с нулевым разглашением и детерминированный расчёт комиссий."
         },
         {
-          "question": "Нужно ли мне знать Scala для написания ErgoScript?",
-          "answer": "Несмотря на то, что ErgoScript вдохновляет Scala, вам не нужны предыдущие знания Scala. Синтаксис разработан для тех разработчиков, которые знакомы с любым современным языком программирования. Однако, понимание понятий функционального программирования помогает разработчикам."
+          "question": "Нужно ли знать Scala, чтобы писать на ErgoScript?",
+          "answer": "ErgoScript вдохновлён языком Scala, но знать Scala заранее не нужно. Синтаксис понятен тем, кто знаком с любым современным языком программирования. При этом знание основ функционального программирования поможет."
         },
         {
-          "question": "Как проверить контракты на ErgoScript?",
-          "answer": "Вы можете протестировать контракты с помощью Ergo Playground, локальной тестовой сети или официальной среды тестирования Ergo. Ergo SDK предоставляет комплексные инструменты тестирования для разработки контрактов и отладки."
+          "question": "Как тестировать контракты на ErgoScript?",
+          "answer": "Контракты можно проверять в Ergo Playground, в локальной тестовой сети или в официальном фреймворке для тестирования. В Ergo SDK есть всё нужное для разработки и отладки контрактов."
         },
         {
-          "question": "Каковы газовые сборы для ErgoScript?",
-          "answer": "Контракты ErgoScript имеют предсказуемые низкие комиссии обычно до $0,01. Расширенная модель UTXO позволяет эффективно выполнять и рассчитывать точные затраты перед внедрением."
+          "question": "Какие комиссии у ErgoScript?",
+          "answer": "Комиссии контрактов ErgoScript предсказуемы и обычно меньше $0,01. Расширенная модель UTXO исполняется эффективно, а точную стоимость можно посчитать до запуска."
         },
         {
-          "question": "Могу ли я создавать протоколы DeFi с ErgoScript?",
-          "answer": "Да. ErgoScript хорошо подходит для DeFi, потому что поддерживает детерминированные predicate-based контракты на eUTXO. Примеры включают SigmaUSD, исторические DEX-дизайны вроде ErgoDEX/Spectrum и будущие или текущие DeFi-примитивы. Каждый деплой нужно проверять отдельно перед использованием средств."
+          "question": "Можно ли строить DeFi-протоколы на ErgoScript?",
+          "answer": "Да. Контракты в модели eUTXO детерминированы, поэтому результат можно проверить до отправки транзакции. Примеры — стейблкоин SigmaUSD и прежние биржи ErgoDEX и Spectrum. Прежде чем вносить средства, проверьте текущий статус проекта."
         }
       ],
-      "viewExamples": "Просмотреть примеры",
-      "faqTitle": "Часто задаваемые вопросы"
+      "intro": "ErgoScript — язык смарт-контрактов на основе сигма-протоколов и расширенной модели UTXO. На нём пишут финансовые контракты с понятными правилами, предсказуемыми комиссиями и доказательствами, которые защищают приватность.",
+      "next": {
+        "subtitle": "Начните писать на ErgoScript уже сегодня",
+        "playground": {
+          "subtitle": "Учитесь на практике",
+          "description": "Попробуйте ErgoScript прямо в браузере"
+        },
+        "docs": {
+          "title": "Полная документация",
+          "subtitle": "Подробное руководство",
+          "description": "Справочник, API и сложные темы, на английском"
+        }
+      },
+      "email": {
+        "title": "Больше уроков по ErgoScript",
+        "description": "Новые руководства и материалы для разработчиков — на почту."
+      }
     }
   },
   "learnErgoscript": {
     "title": "Изучить ErgoScript",
-    "description": "Полное руководство на умном языке контракта Эрго",
-    "subtitle": "Освойте программирование блокчейна с ErgoScript",
-    "whyLearnFeatures": {
-      "secureByDesign": {
-        "title": "Безопасность по дизайну",
-        "description": "Встроенная безопасность и формальная проверка, сведение к минимуму интеллектуальных рисков контрактов"
-      },
-      "powerfulExpressive": {
-        "title": "Мощный и выразительный",
-        "description": "Включает сложные DeFi, многоэтапные протоколы и уникальные dApps"
-      },
-      "leverageEutxo": {
-        "title": "Используйте eUTXO",
-        "description": "Только ErgoScript разблокирует полную мощь eUTXO: предсказуемые затраты, местное состояние, композиционная способность"
-      },
-      "builtInCryptography": {
-        "title": "Встроенная криптография",
-        "description": "Родная поддержка протоколов Sigma-протоколов, приватности и расширенных схем доступа"
-      }
-    },
-    "faqs": {
-      "needPriorExperience": {
-        "question": "Нужен ли мне предыдущий опыт работы в блокчейне, чтобы начать?",
-        "answer": "Нет! Наш учебный курс начинается с основ и постепенно развивается сложность. Мы объясняем концепции блокчейна и смарт-контрактов как в игре, так и делаем их доступными для всех начинающих."
-      },
-      "ergoScriptDifferentFromSolidity": {
-        "question": "Чем ErgoScript отличается от солидарности?",
-        "answer": "ErgoScript основан на Scala и разработан для модели eUTXO, предлагающей лучшие гарантии безопасности, предсказуемые расходы, а также поддержка передовых технологий криптографии, таких как протоколы Sigma. Это более функциональный и математически жесткий, чем солидарность."
-      },
-      "developmentTools": {
-        "question": "Какие инструменты для разработки мне нужны?",
-        "answer": "Вам понадобится текстовый редактор, программное обеспечение для узла Ergo и компилятор ErgoScript. Мы предоставляем подробные инструкции по настройке модуля 1.3, чтобы начать работу с полной средой разработки."
-      },
-      "completeSeriesDuration": {
-        "question": "Сколько времени требуется для завершения всей серии?",
-        "answer": "Полная серия содержит около 32 часов содержания. В зависимости от вашего темпа и предыдущего опыта, вы можете ожидать его завершения через 4-8 недель с постоянной учебой."
-      }
-    },
-    "targetAudience": {
-      "newToSmartContracts": {
-        "title": "Новичок в смарт-контрактах",
-        "description": "Пошаговое объяснение концепций ядра блокчейна и смарт-контрактов",
-        "examples": "Основы блокчейн, умные основы контракта, введение eUTXO"
-      },
-      "experiencedDevelopers": {
-        "title": "Опытные разработчики блокчейна",
-        "description": "Откройте для себя eUTXO, новые безопасные шаблоны и расширенный дизайн контрактов",
-        "examples": "eUTXO шаблоны, лучшие методы безопасности, Расширенная криптография"
-      },
-      "scalaFunctionalProgrammers": {
-        "title": "Скала/Функциональные программисты",
-        "description": "Синтаксис и философия ErgoScript будут знакомы — легко применить ваши навыки",
-        "examples": "Функциональные парадигмы, безопасность типа, неизменяемые структуры данных"
-      },
-      "defiEnthusiasts": {
-        "title": "DeFi энтузиастов",
-        "description": "Построить следующее поколение децентрализованных финансовых приложений",
-        "examples": "Протоколы DEX, Кредиторские платформы, Алгоритмическая Стабель"
-      }
-    },
-    "modules": {
-      "foundations": {
-        "title": "Основы Ergo и ErgoScript",
-        "number": 1,
-        "totalDuration": "185 мин",
-        "lessons": {
-          "0": {
-            "title": "Введение в модель eUTXO",
-            "duration": "20 мин",
-            "level": "Новичок"
-          },
-          "1": {
-            "title": "Что такое ErgoScript? Цели философии и дизайна",
-            "duration": "15 мин",
-            "level": "Новичок"
-          },
-          "2": {
-            "title": "Настройка среды разработки ErgoScript",
-            "duration": "30 мин",
-            "level": "Новичок"
-          },
-          "3": {
-            "title": "Базовый синтаксис, типы данных, операторы",
-            "duration": "40 мин",
-            "level": "Новичок"
-          },
-          "4": {
-            "title": "Коробки, регистры, контекстные переменные",
-            "duration": "45 мин",
-            "level": "Новичок"
-          }
-        }
-      }
-    }
-  },
-  "learnGuides": {
-    "title": "Учебные руководства",
-    "description": "Пошаговые уроки и образовательный контент",
-    "subtitle": "Комплексные учебные ресурсы"
-  },
-  "learnGuidesConsensus": {
-    "title": "Руководство по консенсусу",
-    "description": "Понимание консенсусного механизма Эрго и автоликоса",
-    "subtitle": "Глубоко погрузиться в доказательство рабочего консенсуса"
-  },
-  "learnGuidesOraclePool": {
-    "title": "Инструкция по Oracle",
-    "description": "Как использовать и создавать пулы оракула на Ergo",
-    "subtitle": "Обучение по децентрализованным каналам данных"
-  },
-  "learnGuidesPrivacyFeatures": {
-    "title": "Инструкция по использованию личных функций",
-    "description": "Использование Sigma протоколов и инструментов конфиденциальности на Ergo",
-    "subtitle": "Защитите вашу финансовую конфиденциальность"
-  },
-  "learnGuidesStorageRent": {
-    "title": "Руководство по аренде хранилища",
-    "description": "Понимание механизма хранения Ergo",
-    "subtitle": "Устойчивая экономика хранения блокчейна"
+    "description": "Полное руководство по языку смарт-контрактов Ergo",
+    "subtitle": "Освойте программирование блокчейна с ErgoScript"
   },
   "learnResearch": {
     "title": "Материалы для исследований",
-    "description": "Научные исследования и белые статьи о Ergo",
-    "subtitle": "Научный фундамент технологии Эрго"
+    "description": "Научные статьи и технические документы об Ergo"
   },
   "glossary": {
     "seo": {
-      "title": "Глоссарий Ergo - 250+ терминов блокчейна | Ergo",
-      "description": "250+ терминов блокчейна простым языком. От eUTXO до Sigma Protocols - полный глоссарий Ergo и криптовалют. Поиск, фильтрация, обучение.",
+      "title": "Глоссарий Ergo — более 250 терминов блокчейна",
+      "description": "Более 250 терминов простыми словами: от eUTXO до сигма-протоколов. Ищите, отбирайте, изучайте.",
       "keywords": "глоссарий Ergo, терминология блокчейна, eUTXO объяснение, NiPoPoWs значение, Sigma Protocols определение, ErgoScript руководство, storage rent объяснение, криптовалютные термины, определения блокчейна"
     },
     "title": "Глоссарий",
     "titleHighlight": "Ergo",
-    "subtitle": "Освойте терминологию Ergo в одном удобном справочнике.",
+    "subtitle": "Вся терминология Ergo в одном справочнике с поиском.",
     "stats": {
       "terms": "терминов",
       "categories": "категорий"
     },
     "search": {
-      "placeholder": "Поиск терминов...",
+      "placeholder": "Найти термин…",
       "ariaLabel": "Поиск терминов глоссария"
     },
     "filters": {
       "allCategories": "Все категории",
       "level": "Уровень:",
       "allLevels": "Все уровни",
-      "beginner": "Начинающий",
+      "beginner": "Начальный",
       "intermediate": "Средний",
       "advanced": "Продвинутый"
     },
     "popular": "Популярные:",
     "noResults": {
-      "message": "Термины не найдены по вашим критериям.",
+      "message": "По вашему запросу термины не найдены.",
       "clearFilters": "Сбросить фильтры"
     },
     "cta": {
       "title": "Готовы строить на Ergo?",
-      "description": "Теперь, когда вы понимаете терминологию, погрузитесь в документацию и начните создавать децентрализованные приложения.",
+      "description": "Термины понятны — откройте документацию и начните создавать децентрализованные приложения.",
       "devDocs": "Документация для разработчиков",
-      "learningHub": "Учебный центр"
+      "learningHub": "Центр обучения"
     },
     "emailCapture": {
       "title": "Узнайте больше об Ergo",
-      "description": "Получайте образовательный контент, руководства по терминологии и инсайты о блокчейне на вашу почту."
+      "description": "Учебные материалы, термины и разборы блокчейна — в вашей почте."
     },
     "breadcrumbs": {
       "learn": "Обучение",
@@ -1175,41 +509,36 @@
   },
   "glossaryTermPage": {
     "whatIs": "Что такое",
-    "share": {
-      "titleTemplate": "Что такое {term}?",
-      "tweetTextTemplate": "Что такое {term}?"
-    },
     "buttons": {
       "share": "Поделиться",
-      "copy": "Копировать ссылку",
+      "copy": "Скопировать ссылку",
       "copied": "Скопировано"
     },
     "sections": {
-      "keyPoints": "Ключевые точки",
-      "useCases": "Варианты использования",
-      "technicalDetails": "Технические детали",
-      "relatedInfographics": "Связанные",
-      "relatedInfographicsHighlight": "Инфографика",
-      "relatedArticles": "Связанные",
-      "relatedArticlesHighlight": "Статьи",
-      "faq": "Часто задаваемые вопросы",
-      "faqHighlight": "Вопросы",
-      "questionsAbout": "Вопросы о",
-      "relatedTopics": "Связанные",
-      "relatedTopicsHighlight": "Темы",
-      "exploreTopic": "Изучить тему",
-      "exploreMoreTerms": "Подробнее",
-      "exploreMoreTermsHighlight": "Условия"
+      "keyPoints": "Главное",
+      "useCases": "Применение",
+      "technicalDetails": "Технические подробности",
+      "relatedInfographics": "Инфографика",
+      "relatedInfographicsHighlight": "по теме",
+      "relatedArticles": "Статьи",
+      "relatedArticlesHighlight": "по теме",
+      "faq": "Частые",
+      "faqHighlight": "вопросы",
+      "relatedTopics": "Похожие",
+      "relatedTopicsHighlight": "темы",
+      "exploreTopic": "Перейти к теме",
+      "exploreMoreTerms": "Другие",
+      "exploreMoreTermsHighlight": "термины"
     },
     "boxesCta": {
-      "title": "Готовы создавать ящики с Ergo?",
-      "description": "Примените то, что вы узнали о коробках и начните создавать настоящие DeFi на Эрго.",
+      "title": "Готовы строить на боксах Ergo?",
+      "description": "Примените то, что узнали о боксах, и начните создавать настоящий DeFi на Ergo.",
       "documentation": "Документация",
       "glossary": "Глоссарий"
     },
     "emailCapture": {
-      "title": "Освойте терминологию Ergo",
-      "description": "Получите больше образовательного контента и глубокие погружения в технологию Ergo, поставляемую в ваш почтовый ящик."
+      "title": "Разберитесь в терминах Ergo",
+      "description": "Новые учебные материалы и подробные разборы технологий Ergo — в вашей почте."
     }
   }
 }

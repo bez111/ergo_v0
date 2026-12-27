@@ -1,17 +1,15 @@
-/* eslint-disable react/no-unescaped-entities */
+ 
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Link } from "@/i18n/navigation"
 import { Download, ShoppingCart, Send, Shield, CheckCircle, Smartphone, Globe } from 'lucide-react'
+import { FaqSection } from "@/components/faq-section"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { EnhancedButton } from "@/components/ui/enhanced-button"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { getTranslations } from 'next-intl/server'
 import { getMetadata } from './metadata'
 import { howToSchema, knowledgeGraph } from './json-ld'
-import {
-  createBreadcrumbSchema,
-  createFAQSchema,
-} from "@/lib/seo"
+import { createBreadcrumbSchema } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { getWalletById } from "@/data/wallets"
 
@@ -33,7 +31,7 @@ const WALLET_VERIFIED = {
 const EXCHANGE_LINKS = {
   kucoin: "https://www.kucoin.com/trade/ERG-USDT?utm_source=ergo_start",
   gateio: "https://www.gate.io/trade/ERG_USDT?utm_source=ergo_start",
-  ergodex: "https://docs.ergoplatform.com/eco/spectrum/"
+  dex: "/use/defi",
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -114,10 +112,10 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
           recommended: false 
         },
         { 
-          name: "ErgoDEX", 
+          name: "DEX", 
           type: t('page.steps.1.exchanges.2.type'), 
           description: t('page.steps.1.exchanges.2.description'), 
-          link: EXCHANGE_LINKS.ergodex, 
+          link: EXCHANGE_LINKS.dex, 
           buttonText: t('page.steps.1.exchanges.2.buttonText'), 
           recommended: false 
         }
@@ -178,13 +176,12 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
     howToSchema(),
     knowledgeGraph,
     createBreadcrumbSchema([{ name: t('page.breadcrumbs.start'), href: "/start" }]),
-    createFAQSchema(faqItems),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <main className="min-h-screen bg-black text-white relative overflow-hidden">
+      <div className="min-h-screen bg-black text-white relative overflow-hidden">
         <BackgroundWrapper>
           {/* Hero Section */}
           <section className="pt-28 pb-10 px-4">
@@ -203,7 +200,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
                 </div>
                 <div className="relative z-10">
                   <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                    <h3 className="text-2xl font-bold mb-6 text-center text-white">{t('page.quickFacts.title')}</h3>
+                    <h2 className="text-2xl font-bold mb-6 text-center text-white">{t('page.quickFacts.title')}</h2>
                     <div className="grid grid-cols-1 gap-4">
                       {localizedQuickFacts.map((fact, index) => (
                         <div key={index} className="p-4 rounded-2xl bg-black/60 border border-white/20 hover:bg-black/70 hover:border-orange-400/40 transition-all duration-300">
@@ -212,7 +209,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
                               <fact.icon className="w-6 h-6" />
                             </div>
                             <div>
-                              <h4 className="font-semibold text-white text-lg">{fact.title}</h4>
+                              <h3 className="font-semibold text-white text-lg">{fact.title}</h3>
                               <p className="text-gray-400 text-sm">{fact.description}</p>
                             </div>
                           </div>
@@ -233,7 +230,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
                   {localizedSteps.map((step, index) => (
                     <div key={index} className="relative">
                       <div className="flex items-center gap-6 mb-12">
-                        <div className="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center text-xl font-bold text-black">{step.number}</div>
+                        <div className="w-12 h-12 shrink-0 rounded-lg bg-orange-500 flex items-center justify-center text-xl font-bold text-black">{step.number}</div>
                         <div>
                           <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">{step.title}</h2>
                           <p className="text-lg text-gray-400">{step.description}</p>
@@ -256,7 +253,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
                                 </div>
                                 <p className="text-gray-400 leading-relaxed mb-3">{wallet.description}</p>
                                 <p className="text-[11px] text-neutral-400 font-mono mb-4">Verified {wallet.lastVerified}</p>
-                                <EnhancedButton href={wallet.link} external={true} variant="primary" size="lg" className="w-full" icon={<wallet.icon className="h-5 w-5" />} ariaLabel={`Download ${wallet.name} wallet`}>{wallet.buttonText}</EnhancedButton>
+                                <EnhancedButton href={wallet.link} variant="primary" className="w-full" icon={<wallet.icon className="h-5 w-5" />}>{wallet.buttonText}</EnhancedButton>
                               </div>
                             ))}
                           </div>
@@ -277,7 +274,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
                                     </div>
                                   </div>
                                   <p className="text-gray-400 leading-relaxed mb-6">{exchange.description}</p>
-                                  <EnhancedButton href={exchange.link} external={true} variant="secondary" size="lg" className="w-full" icon={<ShoppingCart className="h-5 w-5" />} ariaLabel={`Trade ERG on ${exchange.name}`}>{exchange.buttonText}</EnhancedButton>
+                                  <EnhancedButton href={exchange.link} variant="secondary" className="w-full" icon={<ShoppingCart className="h-5 w-5" />}>{exchange.buttonText}</EnhancedButton>
                                 </div>
                               ))}
                             </div>
@@ -344,8 +341,9 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
           </section>
 
           <FinalCTASimple title={ctaTitle} description={ctaDescription} />
+          <FaqSection items={faqItems} />
         </BackgroundWrapper>
-      </main>
+      </div>
     </>
   )
 }

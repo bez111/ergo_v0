@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
+import { ClientMessages } from "@/components/i18n/client-messages"
 import QuizClient from "./QuizClient"
-import { createBreadcrumbSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { getAlternates,getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 interface Props {
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: t('seo.ogTitle'),
       description: t('seo.ogDescription'),
       url: getCanonicalUrl('/start/quiz', locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       images: [{ url: "https://www.ergoblockchain.org/og/quiz.jpg", width: 1200, height: 630, alt: "Ergo Quiz" }],
       type: "website",
     },
@@ -56,16 +57,14 @@ export default async function QuizPage({ params }: Props) {
   
   const schemas = [
     quizSchema,
-    createBreadcrumbSchema([
-      { name: t('schema.breadcrumbs.start'), href: "/start" },
-      { name: t('schema.breadcrumbs.quiz'), href: "/start/quiz" },
-    ]),
   ]
   
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <QuizClient />
+      <ClientMessages locale={locale} pick={["start.quiz"]}>
+        <QuizClient />
+      </ClientMessages>
     </>
   )
 }

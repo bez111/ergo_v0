@@ -1,15 +1,13 @@
 {
   "start": {
     "title": "Commencer",
-    "subtitle": "Débutez votre parcours avec Ergo",
     "description": "Débutez votre parcours avec Ergo",
     "seo": {
-      "title": "Commencer - Débuter avec Ergo | Ergo Platform",
+      "title": "Commencer - Débuter avec Ergo",
       "description": "Commencez à utiliser la blockchain Ergo : portefeuilles, échanges et ressources pour les débutants.",
       "keywords": "commencer Ergo, guide débutant, portefeuille Ergo, comment démarrer"
     },
     "schema": {
-      "name": "Débuter avec la blockchain Ergo",
       "faq": {
         "items": [
           {
@@ -35,13 +33,8 @@
       "breadcrumbs": {
         "start": "Démarrer"
       },
-      "aria": {
-        "downloadWallet": "Télécharger le portefeuille {wallet}",
-        "tradeErgOn": "Échanger des ERG sur {exchange}"
-      },
       "disclaimer": {
-        "title": "Avertissement",
-        "text": "Les liens sont fournis à titre informatif. Faites vos propres recherches. Le trading comporte des risques."
+        "title": "Avertissement"
       },
       "hero": {
         "title": "Commencer à utiliser",
@@ -73,24 +66,18 @@
           "description": "Choisissez un portefeuille sécurisé pour stocker vos tokens ERG",
           "wallets": [
             {
-              "name": "Nautilus",
               "type": "Extension de navigateur",
               "description": "Portefeuille Ergo le plus populaire avec support dApp et fonctionnalités avancées",
-              "recommended": true,
               "buttonText": "Télécharger Nautilus"
             },
             {
-              "name": "Ergo Mobile",
               "type": "iOS & Android",
               "description": "Portefeuille mobile officiel avec stockage sécurisé et transactions faciles",
-              "recommended": false,
               "buttonText": "Obtenir Ergo Mobile"
             },
             {
-              "name": "SAFEW",
               "type": "Portefeuille Web (Avancé)",
               "description": "Portefeuille web avancé — vérifiez soigneusement l'URL avant de vous connecter (les portefeuilles web présentent un risque de phishing).",
-              "recommended": false,
               "buttonText": "Ouvrir SAFEW"
             }
           ]
@@ -101,22 +88,19 @@
           "description": "Acheter des ERG sur des échanges ou des DEX",
           "exchanges": [
             {
-              "name": "KuCoin",
               "type": "Spot - ~0,1 % de frais",
               "description": "Grand échange centralisé avec une forte liquidité et la paire ERG/USDT",
               "buttonText": "Échanger des ERG sur KuCoin"
             },
             {
-              "name": "Gate.io",
               "type": "Spot - ~0,2 % de frais",
               "description": "Échange mondial avec plusieurs paires de trading ERG et un bon volume",
               "buttonText": "Échanger des ERG sur Gate.io"
             },
             {
-              "name": "ErgoDEX",
-              "type": "Sans KYC - ~0,3 % de frais",
-              "description": "DEX natif Ergo avec décentralisation complète et confidentialité",
-              "buttonText": "Review current DeFi venues"
+              "type": "Sans dépositaire",
+              "description": "Spectrum Finance a annoncé sa fermeture et gelé ses contrats en février 2024. Avant d'échanger, vérifiez quelles plateformes sont actives aujourd'hui et leur liquidité.",
+              "buttonText": "Voir les projets DeFi actuels"
             }
           ],
           "disclaimer": "Les liens sont fournis à titre informatif. Faites vos propres recherches. Le trading comporte des risques."
@@ -161,15 +145,12 @@
     },
     "quiz": {
       "title": "Découvrez votre profil Ergo",
-      "subtitle": "Trouvez votre voie",
       "description": "Répondez à quelques questions pour obtenir des recommandations personnalisées pour votre parcours Ergo.",
       "seo": {
         "title": "Quiz Ergo | Trouvez votre voie dans la blockchain",
         "description": "Passez notre quiz interactif pour découvrir votre parcours idéal dans l'écosystème Ergo. Que vous soyez développeur, mineur, investisseur ou passionné, obtenez des recommandations personnalisées.",
-        "keywords": "quiz ergo, quiz blockchain, test de personnalité crypto, trouver sa voie, écosystème ergo, quiz interactif",
         "ogTitle": "Quiz Ergo — Découvrez votre voie blockchain",
         "ogDescription": "Quiz interactif pour trouver votre rôle parfait dans l'écosystème Ergo.",
-        "ogAlt": "Quiz Ergo",
         "twitterTitle": "Trouvez votre voie dans Ergo | Quiz interactif",
         "twitterDescription": "Développeur ? Mineur ? Investisseur ? Passez le quiz pour trouver votre correspondance parfaite."
       },
@@ -186,245 +167,129 @@
           "timeRequired": "PT5M"
         }
       },
-      "startButton": "Commencer le quiz",
-      "restartButton": "Recommencer le quiz",
       "previousButton": "Précédent",
-      "nextButton": "Suivant",
-      "progress": "Question {current} sur {total}",
-      "results": {
-        "title": "Vos résultats",
-        "yourProfile": "Votre profil",
-        "matchScore": "{score}% de correspondance",
-        "recommendedTools": "Outils recommandés",
-        "nextSteps": "Prochaines étapes",
-        "communityChannels": "Canaux communautaires"
-      },
-      "cta": {
-        "title": "Prêt à commencer votre parcours ?",
-        "description": "Recevez des mises à jour et des conseils adaptés à votre profil Ergo."
-      },
       "questions": [
         {
-          "id": "q1",
           "question": "Qu'est-ce qui vous attire principalement dans la technologie blockchain et Ergo ?",
           "options": [
             {
-              "text": "Le potentiel d'investissement et les opportunités financières",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
+              "text": "Le potentiel d'investissement et les opportunités financières"
             },
             {
-              "text": "Créer des applications et contribuer aux nouvelles technologies",
-              "profiles": [
-                "developer"
-              ]
+              "text": "Créer des applications et contribuer aux nouvelles technologies"
             },
             {
-              "text": "Soutenir la sécurité du réseau et gagner des récompenses grâce au matériel",
-              "profiles": [
-                "miner"
-              ]
+              "text": "Soutenir la sécurité du réseau et gagner des récompenses grâce au matériel"
             },
             {
-              "text": "Collectionner, créer ou échanger des objets numériques uniques et de l'art",
-              "profiles": [
-                "nft"
-              ]
+              "text": "Collectionner, créer ou échanger des objets numériques uniques et de l'art"
             },
             {
-              "text": "Utiliser de nouveaux outils financiers pour emprunter, prêter ou trader",
-              "profiles": [
-                "defi"
-              ]
+              "text": "Utiliser de nouveaux outils financiers pour emprunter, prêter ou trader"
             },
             {
-              "text": "Améliorer ma confidentialité financière et mon anonymat",
-              "profiles": [
-                "privacy"
-              ]
+              "text": "Améliorer ma confidentialité financière et mon anonymat"
             },
             {
-              "text": "Je suis nouveau et je veux juste apprendre les bases d'abord !",
-              "profiles": [
-                "learner"
-              ]
+              "text": "Je suis nouveau et je veux juste apprendre les bases d'abord !"
             }
           ]
         },
         {
-          "id": "q2",
           "question": "Comment décririez-vous votre niveau de confort technique ?",
           "options": [
             {
-              "text": "Très à l'aise ; je peux coder ou gérer des systèmes complexes",
-              "profiles": [
-                "developer",
-                "miner",
-                "privacy"
-              ]
+              "text": "Très à l'aise ; je peux coder ou gérer des systèmes complexes"
             },
             {
-              "text": "Modérément à l'aise ; je peux apprendre de nouveaux logiciels et suivre des guides",
-              "profiles": [
-                "defi",
-                "nft",
-                "miner"
-              ]
+              "text": "Modérément à l'aise ; je peux apprendre de nouveaux logiciels et suivre des guides"
             },
             {
-              "text": "Pas très technique ; je préfère des applications simples et conviviales",
-              "profiles": [
-                "investor",
-                "learner",
-                "nft"
-              ]
+              "text": "Pas très technique ; je préfère des applications simples et conviviales"
             }
           ]
         },
         {
-          "id": "q3",
           "question": "Quel type d'activité dans Ergo vous intéresse le plus ?",
           "options": [
             {
-              "text": "Faire croître mes actifs et explorer les instruments financiers",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
+              "text": "Faire croître mes actifs et explorer les instruments financiers"
             },
             {
-              "text": "Créer de nouveaux outils, dApps ou smart contracts",
-              "profiles": [
-                "developer"
-              ]
+              "text": "Créer de nouveaux outils, dApps ou smart contracts"
             },
             {
-              "text": "Sécuriser le réseau et gagner des ERG",
-              "profiles": [
-                "miner"
-              ]
+              "text": "Sécuriser le réseau et gagner des ERG"
             },
             {
-              "text": "Explorer l'art numérique et les objets de collection",
-              "profiles": [
-                "nft"
-              ]
+              "text": "Explorer l'art numérique et les objets de collection"
             },
             {
-              "text": "Comprendre en profondeur la technologie et ses principes",
-              "profiles": [
-                "learner",
-                "developer"
-              ]
+              "text": "Comprendre en profondeur la technologie et ses principes"
             },
             {
-              "text": "Protéger ma confidentialité financière",
-              "profiles": [
-                "privacy"
-              ]
+              "text": "Protéger ma confidentialité financière"
             }
           ]
         },
         {
-          "id": "q4",
           "question": "Si vous êtes intéressé par la finance/l'investissement, quelle est votre approche des nouvelles technologies financières ?",
           "options": [
             {
-              "text": "Je cherche des façons établies et à moindre risque de m'engager",
-              "profiles": [
-                "investor"
-              ]
+              "text": "Je cherche des façons établies et à moindre risque de m'engager"
             },
             {
-              "text": "Explorer les opportunités DeFi tout en comprenant les risques",
-              "profiles": [
-                "defi"
-              ]
+              "text": "Explorer les opportunités DeFi tout en comprenant les risques"
             },
             {
-              "text": "Intéressé par des outils financiers de pointe et expérimentaux",
-              "profiles": [
-                "defi",
-                "developer"
-              ]
+              "text": "Intéressé par des outils financiers de pointe et expérimentaux"
             },
             {
-              "text": "Pas particulièrement intéressé par les aspects financiers",
-              "profiles": [
-                "learner",
-                "nft",
-                "miner"
-              ]
+              "text": "Pas particulièrement intéressé par les aspects financiers"
             }
           ]
         },
         {
-          "id": "q5",
           "question": "Si vous souhaitez contribuer, quel type de participation vous inspire le plus ?",
           "options": [
             {
-              "text": "Écrire du code et développer des logiciels",
-              "profiles": [
-                "developer"
-              ]
+              "text": "Écrire du code et développer des logiciels"
             },
             {
-              "text": "Créer du contenu éducatif, de l'art ou des supports marketing",
-              "profiles": [
-                "nft",
-                "learner"
-              ]
+              "text": "Créer du contenu éducatif, de l'art ou des supports marketing"
             },
             {
-              "text": "Aider les autres dans la communauté et répondre aux questions",
-              "profiles": [
-                "learner"
-              ]
+              "text": "Aider les autres dans la communauté et répondre aux questions"
             },
             {
-              "text": "Participer aux discussions de gouvernance et aux propositions",
-              "profiles": [
-                "developer",
-                "privacy"
-              ]
+              "text": "Participer aux discussions de gouvernance et aux propositions"
             },
             {
-              "text": "Soutenir l'infrastructure du réseau",
-              "profiles": [
-                "miner"
-              ]
+              "text": "Soutenir l'infrastructure du réseau"
             }
           ]
         }
       ],
       "profiles": {
         "developer": {
-          "id": "developer",
           "name": "Développeur en herbe",
           "title": "CONSTRUIRE L'AVENIR",
           "description": "Vous êtes attiré par la création d'applications innovantes et la contribution aux technologies de pointe ! Le puissant ErgoScript d'Ergo et le modèle eUTXO offrent des opportunités uniques pour construire des dApps sécurisées et efficaces.",
-          "icon": "💻",
-          "color": "from-primary to-orange-500",
           "tools": [
             {
               "category": "Documentation & Apprentissage",
               "items": [
                 {
                   "name": "ErgoDocs",
-                  "description": "Documentation complète pour les développeurs",
-                  "link": "/docs/developers"
+                  "description": "Documentation complète pour les développeurs"
                 },
                 {
                   "name": "ErgoScript Primer",
-                  "description": "Apprendre le langage de smart contracts d'Ergo",
-                  "link": "/docs/developers/tutorials"
+                  "description": "Apprendre le langage de smart contracts d'Ergo"
                 },
                 {
                   "name": "Ergo Playgrounds",
-                  "description": "Environnement de codage interactif",
-                  "link": "/docs/developers/tooling/playgrounds"
+                  "description": "Environnement de codage interactif"
                 }
               ]
             },
@@ -433,75 +298,60 @@
               "items": [
                 {
                   "name": "AppKit",
-                  "description": "Boîte à outils de développement Java/Scala",
-                  "link": "/docs/developers/tooling/frameworks/appkit"
+                  "description": "Boîte à outils de développement Java/Scala"
                 },
                 {
                   "name": "Fleet SDK",
-                  "description": "SDK TypeScript pour Ergo",
-                  "link": "/docs/developers/tooling/fleet"
+                  "description": "SDK TypeScript pour Ergo"
                 },
                 {
                   "name": "Sigma-Rust",
-                  "description": "Implémentation Rust des protocoles Sigma",
-                  "link": "/docs/developers/tooling/sigma-rust"
+                  "description": "Implémentation Rust des protocoles Sigma"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Explorer la documentation développeur",
-              "link": "/docs/developers"
+              "text": "Explorer la documentation développeur"
             },
             {
-              "text": "Essayer le playground ErgoScript",
-              "link": "/docs/developers/tooling/playgrounds"
+              "text": "Essayer le playground ErgoScript"
             },
             {
-              "text": "Rejoindre les canaux Discord pour développeurs",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "Rejoindre les canaux Discord pour développeurs"
             },
             {
-              "text": "Consulter les subventions pour développeurs",
-              "link": "/ecosystem/grants"
+              "text": "Consulter les subventions pour développeurs"
             }
           ],
           "communityChannels": [
             {
-              "name": "Discord développeurs",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "Discord développeurs"
             },
             {
-              "name": "ErgoForum - Développement",
-              "link": "https://ergoforum.org"
+              "name": "ErgoForum - Développement"
             },
             {
-              "name": "Organisation GitHub",
-              "link": "https://github.com/ergoplatform"
+              "name": "Organisation GitHub"
             }
           ]
         },
         "defi": {
-          "id": "defi",
           "name": "Explorateur DeFi",
           "title": "PIONNIER DE LA FINANCE DÉCENTRALISÉE",
           "description": "Vous êtes prêt à explorer les instruments et opportunités financiers innovants qu'offre le monde décentralisé d'Ergo ! Découvrez de nouvelles façons de gérer des actifs, générer des rendements et participer à l'avenir de la finance.",
-          "icon": "🏦",
-          "color": "from-primary to-amber-500",
           "tools": [
             {
               "category": "Portefeuilles",
               "items": [
                 {
                   "name": "Nautilus Wallet",
-                  "description": "Portefeuille en extension de navigateur",
-                  "link": "/wallet"
+                  "description": "Portefeuille en extension de navigateur"
                 },
                 {
                   "name": "Portefeuilles mobiles officiels",
-                  "description": "Applications iOS et Android",
-                  "link": "/wallet"
+                  "description": "Applications iOS et Android"
                 }
               ]
             },
@@ -509,19 +359,16 @@
               "category": "Plateformes DeFi",
               "items": [
                 {
-                  "name": "Spectrum Finance",
-                  "description": "Échange décentralisé (DEX)",
-                  "link": "https://spectrum.fi"
+                  "name": "Tous les projets DeFi",
+                  "description": "Ce qui fonctionne, ce qui est en test et ce qui a fermé"
                 },
                 {
                   "name": "SigmaUSD",
-                  "description": "Protocole de stablecoin algorithmique",
-                  "link": "/ecosystem/sigmausd"
+                  "description": "Protocole de stablecoin algorithmique"
                 },
                 {
                   "name": "Duckpools",
-                  "description": "Plateforme de prêt et d'emprunt",
-                  "link": "/ecosystem/duckpools"
+                  "description": "Plateforme de prêt (en test)"
                 }
               ]
             },
@@ -530,157 +377,119 @@
               "items": [
                 {
                   "name": "ergo.watch",
-                  "description": "Analytiques réseau et DeFi",
-                  "link": "https://ergo.watch"
+                  "description": "Analytiques réseau et DeFi"
                 },
                 {
                   "name": "Ergo Explorer",
-                  "description": "Explorateur de blockchain",
-                  "link": "/ecosystem/ergo-explorer"
+                  "description": "Explorateur de blockchain"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Obtenir un portefeuille",
-              "link": "/wallet"
+              "text": "Obtenir un portefeuille"
             },
             {
-              "text": "Review current DeFi venues",
-              "link": "https://spectrum.fi"
+              "text": "Voir les projets DeFi actuels"
             },
             {
-              "text": "En savoir plus sur SigmaUSD",
-              "link": "/ecosystem/sigmausd"
+              "text": "En savoir plus sur SigmaUSD"
             },
             {
-              "text": "Rejoindre les discussions DeFi",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "Rejoindre les discussions DeFi"
             }
           ],
           "communityChannels": [
             {
-              "name": "Canaux Discord DeFi",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "Canaux Discord DeFi"
             },
             {
-              "name": "Communauté trading",
-              "link": "/start/community"
+              "name": "Communauté trading"
             },
             {
-              "name": "Discussions DeFi",
-              "link": "https://ergoforum.org"
+              "name": "Discussions DeFi"
             }
           ]
         },
         "investor": {
-          "id": "investor",
           "name": "Investisseur stratégique",
-          "title": "DÉVELOPPER VOTRE PORTEFEUILLE",
-          "description": "Vous êtes intéressé par le potentiel d'investissement d'Ergo ! Que vous souhaitiez détenir, trader ou miser, Ergo offre des opportunités uniques dans l'espace des cryptomonnaies.",
-          "icon": "📈",
-          "color": "from-primary to-amber-600",
+          "title": "BÂTISSEUR DE VALEUR À LONG TERME",
+          "description": "Vous vous intéressez au potentiel à long terme d’Ergo et souhaitez comprendre les fondamentaux avant toute décision d’investissement. Commencez par la technologie et la croissance de l’écosystème.",
           "tools": [
             {
-              "category": "Échanges",
+              "category": "Premiers pas",
               "items": [
                 {
-                  "name": "KuCoin",
-                  "description": "Grand échange listant ERG",
-                  "link": "https://www.kucoin.com"
+                  "name": "Portefeuilles officiels",
+                  "description": "Stockage sécurisé des ERG"
                 },
                 {
-                  "name": "Gate.io",
-                  "description": "Échange populaire pour ERG",
-                  "link": "https://www.gate.io"
-                },
-                {
-                  "name": "Spectrum DEX",
-                  "description": "Trading décentralisé",
-                  "link": "https://spectrum.fi"
+                  "name": "Plateformes d’échange avec ERG",
+                  "description": "Où acheter des ERG"
                 }
               ]
             },
             {
-              "category": "Recherche & Analyse",
+              "category": "Recherche et analyse",
               "items": [
                 {
-                  "name": "Ergo Watch",
-                  "description": "Analytiques réseau",
-                  "link": "https://ergo.watch"
+                  "name": "Livre blanc d’Ergo",
+                  "description": "Fondements techniques"
                 },
                 {
-                  "name": "Économie des tokens",
-                  "description": "Infos tokenomics ERG",
-                  "link": "/technology/adaptive-emission"
+                  "name": "Vue d’ensemble de l’écosystème",
+                  "description": "Projets et croissance"
                 },
                 {
-                  "name": "Calendrier d'émission",
-                  "description": "Plan de distribution ERG",
-                  "link": "/technology/adaptive-emission#emission"
+                  "name": "Statistiques du réseau",
+                  "description": "Indicateurs en temps réel"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "En savoir plus sur les tokenomics ERG",
-              "link": "/technology/adaptive-emission"
+              "text": "En savoir plus sur les tokenomics ERG"
             },
             {
-              "text": "Trouver les listings d'échanges",
-              "link": "/use/get-erg"
+              "text": "Lire le livre blanc d’Ergo"
             },
             {
-              "text": "Comprendre les options de mise",
-              "link": "/use/defi"
+              "text": "Explorer l’écosystème"
             },
             {
-              "text": "Rejoindre la communauté des investisseurs",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "Rejoindre les discussions"
             }
           ],
           "communityChannels": [
             {
-              "name": "Discord trading",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "Communauté Reddit"
             },
             {
-              "name": "Discussion sur les prix",
-              "link": "/start/community"
-            },
-            {
-              "name": "Chat investisseurs",
-              "link": "https://t.me/ergoplatform"
+              "name": "Groupe Telegram"
             }
           ]
         },
         "miner": {
-          "id": "miner",
           "name": "Gardien du réseau",
           "title": "SÉCURISER LA BLOCKCHAIN",
           "description": "Vous souhaitez soutenir la sécurité du réseau Ergo tout en gagnant des récompenses ! Ergo utilise l'algorithme Autolykos v2, qui est résistant aux ASIC et conçu pour un minage équitable.",
-          "icon": "⛏️",
-          "color": "from-primary to-amber-600",
           "tools": [
             {
               "category": "Informations sur le minage",
               "items": [
                 {
                   "name": "Guide Autolykos v2",
-                  "description": "Comprendre l'algorithme",
-                  "link": "/miners"
+                  "description": "Comprendre l'algorithme"
                 },
                 {
                   "name": "Pools de minage",
-                  "description": "Pools de minage Ergo populaires",
-                  "link": "/miners#pools"
+                  "description": "Pools de minage Ergo populaires"
                 },
                 {
                   "name": "Calculateur de rentabilité",
-                  "description": "Estimer les rendements du minage",
-                  "link": "/miners#calculator"
+                  "description": "Estimer les rendements du minage"
                 }
               ]
             },
@@ -689,70 +498,56 @@
               "items": [
                 {
                   "name": "Mineur officiel",
-                  "description": "Implémentation de référence",
-                  "link": "/miners#mining-guide"
+                  "description": "Implémentation de référence"
                 },
                 {
                   "name": "Mineurs communautaires",
-                  "description": "Logiciels de minage tiers",
-                  "link": "/miners#mining-guide"
+                  "description": "Logiciels de minage tiers"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "En savoir plus sur Autolykos v2",
-              "link": "/technology/secure-pow"
+              "text": "En savoir plus sur Autolykos v2"
             },
             {
-              "text": "Trouver des pools de minage",
-              "link": "/miners#pools"
+              "text": "Trouver des pools de minage"
             },
             {
-              "text": "Calculer la rentabilité du minage",
-              "link": "/miners#calculator"
+              "text": "Calculer la rentabilité du minage"
             },
             {
-              "text": "Rejoindre la communauté des mineurs",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "Rejoindre la communauté des mineurs"
             }
           ],
           "communityChannels": [
             {
-              "name": "Canaux Discord minage",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "Canaux Discord minage"
             },
             {
-              "name": "Communauté des pools de minage",
-              "link": "/miners#pools"
+              "name": "Communauté des pools de minage"
             },
             {
-              "name": "Support technique",
-              "link": "https://ergoforum.org"
+              "name": "Support technique"
             }
           ]
         },
         "nft": {
-          "id": "nft",
           "name": "Passionné de NFT",
           "title": "COLLECTIONNEUR D'ART NUMÉRIQUE",
           "description": "Vous êtes enthousiaste à l'idée d'objets numériques uniques, d'art et d'objets de collection ! L'écosystème NFT d'Ergo offre des marchés innovants et des outils de création avec des frais réduits et une haute sécurité.",
-          "icon": "🎨",
-          "color": "from-primary to-amber-500",
           "tools": [
             {
               "category": "Marchés NFT",
               "items": [
                 {
                   "name": "Ergo Auction House",
-                  "description": "Principal marché NFT",
-                  "link": "/docs/ecosystem/financial/dex/trade-house"
+                  "description": "Principal marché NFT"
                 },
                 {
                   "name": "SkyHarbor",
-                  "description": "Plateforme de trading NFT",
-                  "link": "/docs/ecosystem/nfts/skyharbor"
+                  "description": "Plateforme de trading NFT"
                 }
               ]
             },
@@ -761,70 +556,56 @@
               "items": [
                 {
                   "name": "TokenJay",
-                  "description": "Plateforme de minting NFT",
-                  "link": "/ecosystem/tokenjay"
+                  "description": "Plateforme de minting NFT"
                 },
                 {
                   "name": "Ergo Utils",
-                  "description": "Utilitaires de création NFT",
-                  "link": "/docs/ecosystem/tooling"
+                  "description": "Utilitaires de création NFT"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Explorer Ergo Auction House",
-              "link": "/docs/ecosystem/financial/dex/trade-house"
+              "text": "Explorer Ergo Auction House"
             },
             {
-              "text": "En savoir plus sur la création de NFT",
-              "link": "/ecosystem/tokenjay"
+              "text": "En savoir plus sur la création de NFT"
             },
             {
-              "text": "Parcourir les collections NFT",
-              "link": "/docs/ecosystem/nfts"
+              "text": "Parcourir les collections NFT"
             },
             {
-              "text": "Rejoindre la communauté NFT",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "Rejoindre la communauté NFT"
             }
           ],
           "communityChannels": [
             {
-              "name": "Canaux Discord NFT",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "Canaux Discord NFT"
             },
             {
-              "name": "Communauté des artistes",
-              "link": "/start/community"
+              "name": "Communauté des artistes"
             },
             {
-              "name": "Groupes de collectionneurs",
-              "link": "/start/community"
+              "name": "Groupes de collectionneurs"
             }
           ]
         },
         "privacy": {
-          "id": "privacy",
           "name": "Défenseur de la confidentialité",
           "title": "CHAMPION DE LA CONFIDENTIALITÉ FINANCIÈRE",
           "description": "Vous attachez de l'importance à la confidentialité financière et souhaitez protéger l'historique de vos transactions ! Ergo offre des outils de confidentialité de pointe construits sur les protocoles Sigma pour une amélioration de la confidentialité sans confiance et sécurisée.",
-          "icon": "🔒",
-          "color": "from-primary to-amber-600",
           "tools": [
             {
               "category": "Outils de confidentialité",
               "items": [
                 {
                   "name": "ErgoMixer",
-                  "description": "Mélangeur de transactions non-custodial",
-                  "link": "/ecosystem/ergomixer"
+                  "description": "Mélangeur de transactions non-custodial"
                 },
                 {
                   "name": "Adresses furtives",
-                  "description": "Confidentialité d'adresse renforcée",
-                  "link": "/technology/privacy-features"
+                  "description": "Confidentialité d'adresse renforcée"
                 }
               ]
             },
@@ -833,75 +614,60 @@
               "items": [
                 {
                   "name": "Guide des protocoles Sigma",
-                  "description": "Comprendre la technologie de confidentialité",
-                  "link": "/technology/privacy-features"
+                  "description": "Comprendre la technologie de confidentialité"
                 },
                 {
                   "name": "Meilleures pratiques de confidentialité",
-                  "description": "Comment rester privé",
-                  "link": "/use/privacy"
+                  "description": "Comment rester privé"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "En savoir plus sur ErgoMixer",
-              "link": "/ecosystem/ergomixer"
+              "text": "En savoir plus sur ErgoMixer"
             },
             {
-              "text": "Comprendre les protocoles Sigma",
-              "link": "/technology/privacy-features"
+              "text": "Comprendre les protocoles Sigma"
             },
             {
-              "text": "Lire les meilleures pratiques de confidentialité",
-              "link": "/use/privacy"
+              "text": "Lire les meilleures pratiques de confidentialité"
             },
             {
-              "text": "Rejoindre les discussions sur la confidentialité",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "text": "Rejoindre les discussions sur la confidentialité"
             }
           ],
           "communityChannels": [
             {
-              "name": "Canaux Discord confidentialité",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "Canaux Discord confidentialité"
             },
             {
-              "name": "Communauté ErgoMixer",
-              "link": "/ecosystem/ergomixer"
+              "name": "Communauté ErgoMixer"
             },
             {
-              "name": "Discussions techniques",
-              "link": "https://ergoforum.org"
+              "name": "Discussions techniques"
             }
           ]
         },
         "learner": {
-          "id": "learner",
           "name": "Apprenant curieux",
           "title": "CHERCHEUR DE CONNAISSANCES",
           "description": "Vous êtes nouveau sur Ergo et souhaitez d'abord comprendre les fondamentaux ! Parfait - apprendre les bases vous aidera à prendre des décisions éclairées sur la façon de vous engager dans l'écosystème.",
-          "icon": "📚",
-          "color": "from-primary to-amber-500",
           "tools": [
             {
               "category": "Ressources éducatives",
               "items": [
                 {
                   "name": "FAQ pour débutants",
-                  "description": "Réponses aux questions courantes",
-                  "link": "/start/faq"
+                  "description": "Réponses aux questions courantes"
                 },
                 {
                   "name": "Introduction rapide",
-                  "description": "Vue d'ensemble d'Ergo",
-                  "link": "/start/introduction"
+                  "description": "Vue d'ensemble d'Ergo"
                 },
                 {
                   "name": "Manuel de l'Ergonaute",
-                  "description": "Guide complet",
-                  "link": "/learn"
+                  "description": "Guide complet"
                 }
               ]
             },
@@ -910,47 +676,38 @@
               "items": [
                 {
                   "name": "Canaux pour nouveaux venus",
-                  "description": "Discussions adaptées aux débutants",
-                  "link": "/start/community"
+                  "description": "Discussions adaptées aux débutants"
                 },
                 {
                   "name": "Groupes d'apprentissage",
-                  "description": "Groupes d'étude et mentorat",
-                  "link": "/learn"
+                  "description": "Groupes d'étude et mentorat"
                 }
               ]
             }
           ],
           "nextSteps": [
             {
-              "text": "Lire la FAQ pour débutants",
-              "link": "/start/faq"
+              "text": "Lire la FAQ pour débutants"
             },
             {
-              "text": "Suivre l'introduction rapide",
-              "link": "/start/introduction"
+              "text": "Suivre l'introduction rapide"
             },
             {
-              "text": "Rejoindre la communauté des nouveaux venus",
-              "link": "/start/community"
+              "text": "Rejoindre la communauté des nouveaux venus"
             },
             {
-              "text": "Explorer le hub d'apprentissage",
-              "link": "/learn"
+              "text": "Explorer le hub d'apprentissage"
             }
           ],
           "communityChannels": [
             {
-              "name": "Discord général",
-              "link": "https://discord.gg/ergo-platform-668903786361651200"
+              "name": "Discord général"
             },
             {
-              "name": "Support pour nouveaux venus",
-              "link": "/start/community"
+              "name": "Support pour nouveaux venus"
             },
             {
-              "name": "Groupes d'apprentissage",
-              "link": "/learn"
+              "name": "Groupes d'apprentissage"
             }
           ]
         }
@@ -969,17 +726,6 @@
         },
         "orSomethingElse": "ou autre chose ?",
         "startButton": "COMMENCER LE QUIZ",
-        "questionOf": "QUESTION {current} SUR {total}",
-        "percentComplete": "{percent}% COMPLÉTÉ",
-        "previousButton": "PRÉCÉDENT",
-        "nextButton": "SUIVANT",
-        "restartButton": "RECOMMENCER LE QUIZ",
-        "resultsTitle": "VOTRE PROFIL ERGO",
-        "matchPercentage": "{percent}% DE CORRESPONDANCE",
-        "recommendedTools": "OUTILS RECOMMANDÉS",
-        "yourNextSteps": "VOS PROCHAINES ÉTAPES",
-        "joinCommunity": "REJOINDRE LA COMMUNAUTÉ",
-        "takeQuizAgain": "Repasser le quiz",
         "exploreEcosystem": {
           "title": "Explorer l'écosystème",
           "subtitle": "Découvrir des projets",
@@ -992,8 +738,6 @@
         "quickStart": "Démarrage rapide",
         "recommendedToolsResources": "Outils & Ressources recommandés",
         "whatsNextTitle": "Et",
-        "whatsNextDescription": "Explorez davantage ce qu'Ergo a à offrir",
-        "viewFullEcosystem": "Voir l'écosystème complet",
         "whatsNextTitleHighlight": "ensuite",
         "whatsNextSubtitle": "Rejoignez la communauté Ergo et connectez-vous avec d'autres personnes partageant vos intérêts",
         "continueLearning": {
@@ -1013,27 +757,6 @@
         "ogAlt": "Tableau de comparaison de la blockchain Ergo",
         "twitterTitle": "Ergo vs Autres Blockchains - Comparaison détaillée",
         "twitterDescription": "Comparez Ergo avec Bitcoin, Ethereum et Cardano. Comprenez les avantages uniques de l'eUTXO étendu et des Sigma Protocols."
-      },
-      "schema": {
-        "breadcrumbs": {
-          "comparison": "Comparaison"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "En quoi Ergo est-il différent de Bitcoin ?",
-              "answer": "Tout en partageant le modèle UTXO de Bitcoin et le consensus PoW, Ergo ajoute des smart contracts, le Storage Rent et les NIPoPoWs pour des fonctionnalités avancées."
-            },
-            {
-              "question": "Quels avantages Ergo a-t-il sur Ethereum ?",
-              "answer": "Ergo offre des frais prévisibles, l'absence d'attaques de réentrance, le traitement parallèle des transactions et un minage PoW économe en énergie."
-            },
-            {
-              "question": "Comment Ergo se compare-t-il à Cardano ?",
-              "answer": "Les deux utilisent l'eUTXO, mais Ergo dispose du consensus PoW, du Storage Rent et d'aucun financement en capital-risque, ce qui le rend plus décentralisé et durable."
-            }
-          ]
-        }
       },
       "keyDifferentiators": {
         "0": {
@@ -1058,18 +781,6 @@
         }
       }
     },
-    "faq": {
-      "seo": {
-        "title": "FAQ Ergo - Questions fréquemment posées",
-        "description": "Trouvez des réponses aux questions courantes sur la blockchain Ergo, les portefeuilles, le minage, les smart contracts et plus encore.",
-        "keywords": "FAQ Ergo, questions blockchain, FAQ cryptomonnaie, FAQ smart contracts, FAQ minage",
-        "ogTitle": "FAQ Ergo - Questions fréquemment posées",
-        "ogDescription": "Trouvez des réponses aux questions courantes sur la blockchain Ergo, les portefeuilles, le minage, les smart contracts et plus encore.",
-        "ogAlt": "FAQ Ergo - Questions fréquemment posées",
-        "twitterTitle": "FAQ Ergo - Questions fréquemment posées",
-        "twitterDescription": "Trouvez des réponses aux questions courantes sur la blockchain Ergo, les portefeuilles, le minage, les smart contracts et plus encore."
-      }
-    },
     "community": {
       "seo": {
         "title": "Communauté Ergo - Rejoindre l'écosystème",
@@ -1082,9 +793,6 @@
         "twitterDescription": "Rejoignez des milliers de développeurs, mineurs et passionnés dans l'écosystème Ergo"
       },
       "schema": {
-        "breadcrumbs": {
-          "community": "Communauté"
-        },
         "faq": {
           "items": [
             {
@@ -1139,384 +847,57 @@
         }
       },
       "marketingGuide": {
-        "seo": {
-          "title": "Guide marketing communautaire | Ergo Platform",
-          "description": "Apprenez à amplifier le contenu Ergo sur tous les canaux. 7 canaux marketing principaux, tactiques d'engagement éprouvées, stratégies de timing optimales et métriques de succès."
-        },
         "breadcrumbs": {
           "start": "Démarrer",
-          "community": "Communauté",
-          "marketing": "Guide marketing"
+          "community": "Communauté"
         },
-        "hero": {
-          "title": "Guide marketing communautaire",
-          "subtitle": "Vous voulez aider Ergo à se développer ? Ce guide vous montre comment amplifier le contenu Ergo sur tous les canaux et transformer chaque annonce en un effort communautaire coordonné qui génère un véritable engagement.",
-          "description": "Vous apprendrez 7 canaux marketing principaux, des tactiques d'engagement éprouvées, des stratégies de timing optimales et des métriques de succès. Tout ce dont vous avez besoin pour commencer à contribuer au marketing d'Ergo aujourd'hui.",
-          "buttons": {
-            "startBlog": "Commencer avec le contenu de blog",
-            "exploreInfographics": "Explorer les infographies"
-          },
-          "coreChannelsTitle": "Canaux principaux"
-        },
-        "quickStart": {
-          "title": "Commencer en 3 étapes",
-          "steps": [
-            {
-              "title": "Étape 1",
-              "subtitle": "Rejoindre Discord + Telegram",
-              "description": "Commencez par rejoindre les communautés principales où vous pouvez apprendre des marketeurs expérimentés et coordonner vos efforts avec les autres.",
-              "hoverText": "Commencer ici"
-            },
-            {
-              "title": "Étape 2",
-              "subtitle": "Choisir UN canal (Twitter / Reddit)",
-              "description": "Choisissez une plateforme avec laquelle vous êtes à l'aise et maîtrisez-la avant de vous étendre. Un engagement de qualité sur un canal vaut mieux que se disperser.",
-              "hoverText": "Se concentrer d'abord"
-            },
-            {
-              "title": "Étape 3",
-              "subtitle": "Suivre le workflow en 5 étapes ci-dessous",
-              "description": "Utilisez la stratégie d'amplification éprouvée pour transformer chaque article de blog en une conversation communautaire coordonnée qui aide Ergo à se développer.",
-              "hoverText": "Monter en puissance"
-            }
-          ]
-        },
-        "navigation": {
-          "title": "Sur cette page :",
-          "jumpTo": "Aller à"
-        },
-        "guideTitle": "Votre guide étape par étape",
         "coreChannels": [
           {
             "name": "ergoblockchain.org",
-            "description": "Article de blog + liens internes",
-            "actionText": "Visiter le blog"
+            "description": "Article de blog + liens internes"
           },
           {
             "name": "Beehiiv Newsletter",
-            "description": "Digest ou numéro dédié",
-            "actionText": "S'abonner"
+            "description": "Digest ou numéro dédié"
           },
           {
             "name": "Telegram",
-            "description": "Communauté marketing",
-            "actionText": "Rejoindre le canal"
+            "description": "Communauté marketing"
           },
           {
             "name": "Ergo Discord",
-            "description": "#annonces, #général, #dev, #recherche",
-            "actionText": "Rejoindre Discord"
+            "description": "#annonces, #général, #dev, #recherche"
           },
           {
             "name": "Reddit r/ergonauts",
-            "description": "Discussions communautaires",
-            "actionText": "Visiter le subreddit"
+            "description": "Discussions communautaires"
           },
           {
-            "name": "X (Twitter)",
-            "description": "Fil/série de tweets + lien",
-            "actionText": "Suivre @BuildOnErgo"
-          }
-        ],
-        "guideSteps": {
-          "whyMatters": {
-            "title": "Pourquoi votre aide est importante",
-            "description": "Comment des membres de la communauté comme vous stimulent la croissance d'Ergo",
-            "intro": "Votre voix compte. Le marketing communautaire est la colonne vertébrale de la croissance d'Ergo. Contrairement au marketing traditionnel, vos contributions authentiques créent de véritables relations et de la confiance.",
-            "keyBenefitsTitle": "Avantages clés :",
-            "points": [
-              "Votre voix authentique a plus de poids que les messages corporate",
-              "Vous comprenez profondément la technologie d'Ergo et pouvez mieux l'expliquer",
-              "Vos efforts décentralisés correspondent à la philosophie décentralisée d'Ergo",
-              "Vous pouvez atteindre des audiences que le marketing traditionnel ne peut pas",
-              "Vous créez un engagement durable grâce à des conversations authentiques"
-            ],
-            "checklistTitle": "Liste de démarrage rapide :",
-            "actionItems": [
-              {
-                "text": "Rejoindre Ergo Discord pour les discussions communautaires en temps réel",
-                "priority": "high"
-              },
-              {
-                "text": "Suivre @BuildOnErgo sur Twitter pour les mises à jour des développeurs",
-                "priority": "high"
-              },
-              {
-                "text": "Rejoindre ErgoSocials Telegram pour la coordination marketing",
-                "priority": "high"
-              },
-              {
-                "text": "S'abonner au blog ergoblockchain.org pour le contenu source",
-                "priority": "medium"
-              },
-              {
-                "text": "Rejoindre le subreddit r/ergonauts pour la pratique du marketing Reddit",
-                "priority": "medium"
-              },
-              {
-                "text": "S'abonner à la newsletter Beehiiv pour le digest de contenu hebdomadaire",
-                "priority": "low"
-              }
-            ],
-            "priorityLabels": {
-              "high": "priorité haute",
-              "medium": "priorité moyenne",
-              "low": "priorité basse"
-            }
-          },
-          "coreChannels": {
-            "title": "Où partager le contenu Ergo",
-            "description": "Commencez par ces canaux essentiels",
-            "intro": "Voici les canaux principaux où vous pouvez partager du contenu Ergo. Commencez ici, puis explorez les canaux de distribution étendus ci-dessous :",
-            "strategyTitle": "Stratégie pro :",
-            "strategy": "Quand un nouveau contenu est publié sur ergoblockchain.org, partagez-le sur ces canaux dans les 24-48 heures pour un impact maximal.",
-            "tips": [
-              "Adaptez votre contenu à l'audience de chaque plateforme",
-              "Utilisez les fonctionnalités spécifiques à chaque plateforme (fils Twitter, formatage Reddit)",
-              "Faites des références croisées entre les canaux pour construire un récit cohérent",
-              "Suivez l'engagement pour voir ce qui fonctionne le mieux pour vous"
-            ]
-          },
-          "contentStrategy": {
-            "title": "Comment amplifier le nouveau contenu",
-            "description": "Transformer chaque article de blog en une conversation à l'échelle de la communauté",
-            "intro": "Quand un nouveau contenu Ergo est publié, voici comment vous pouvez aider à l'amplifier au sein de la communauté :",
-            "workflowTitle": "Workflow en 5 étapes :",
-            "workflow": [
-              {
-                "title": "Contenu source",
-                "description": "Commencer par un article de blog ou une annonce sur ergoblockchain.org",
-                "time": "Jour 0"
-              },
-              {
-                "title": "Intégration newsletter",
-                "description": "Inclure dans le prochain digest Beehiiv ou créer un numéro dédié",
-                "time": "Jours 1-2"
-              },
-              {
-                "title": "Cascade sur les réseaux sociaux",
-                "description": "Partager sur Telegram, Discord, Twitter avec des angles spécifiques à chaque plateforme",
-                "time": "Jours 1-3"
-              },
-              {
-                "title": "Stratégie Reddit",
-                "description": "Publier en croix sur des subreddits pertinents avec un contexte spécifique à la communauté",
-                "time": "Jours 2-7"
-              },
-              {
-                "title": "Contenu long format",
-                "description": "Créer des articles Twitter ou des posts LinkedIn pour un engagement plus profond",
-                "time": "Semaines 1-2"
-              }
-            ],
-            "examplesTitle": "Exemples réels :",
-            "examples": [
-              "Nouveau tutoriel ErgoScript -> Posts Reddit axés développeurs + discussion Discord #dev",
-              "Mise à jour minage -> r/gpumining + r/cryptomining avec analyse de rentabilité",
-              "Lancement protocole DeFi -> r/defi + fil Twitter avec graphiques de comparaison"
-            ]
-          },
-          "redditMastery": {
-            "title": "Comment partager sur Reddit",
-            "description": "Naviguer dans la culture unique de Reddit pour aider Ergo à se développer",
-            "intro": "Reddit nécessite une approche différente. Votre succès vient de l'apport de valeur à la communauté, pas seulement de la promotion d'Ergo.",
-            "bestPracticesTitle": "Meilleures pratiques :",
-            "bestPractices": [
-              "Lisez toujours les règles de la communauté avant de publier",
-              "Engagez-vous avec d'autres posts avant de partager les vôtres",
-              "Utilisez des titres descriptifs et non promotionnels",
-              "Expliquez pourquoi votre contenu est pertinent pour cette communauté",
-              "Répondez aux commentaires dans les 2-4 heures",
-              "Suivez la règle 80/20 : 80 % d'engagement, 20 % de promotion"
-            ],
-            "timingTitle": "Timing optimal :",
-            "timing": {
-              "General Crypto": "En semaine 9h-11h EST, 14h-16h EST",
-              "Technical/Dev": "Mardi-Jeudi, éviter les lundis et vendredis",
-              "Mining": "Dimanche soir, mercredi matin",
-              "Economics": "Lundi-Mercredi pour les discussions sérieuses"
-            },
-            "showMoreSubreddits": "+{count} autres subreddits",
-            "showLess": "Voir moins"
-          },
-          "engagementTactics": {
-            "title": "Comment créer du contenu engageant",
-            "description": "Construire des conversations significatives qui aident les gens à découvrir Ergo",
-            "intro": "Un bon marketing suscite des conversations. Voici comment vous pouvez créer du contenu engageant qui aide les gens à découvrir Ergo :",
-            "tactics": [
-              {
-                "name": "Posts axés sur les questions",
-                "description": "Commencer par des questions stimulantes",
-                "examples": [
-                  "Quel est votre plus grand défi avec les protocoles DeFi actuels ?",
-                  "Comment pensez-vous que les coins de confidentialité évolueront dans les 5 prochaines années ?",
-                  "Qu'est-ce qui vous convaincrait de passer d'Ethereum à Ergo ?"
-                ]
-              },
-              {
-                "name": "Contenu comparatif",
-                "description": "Positionner Ergo par rapport aux alternatives",
-                "examples": [
-                  "Ergo vs Ethereum : Analyse détaillée des coûts de transaction",
-                  "eUTXO vs modèle de compte : Implications en matière de sécurité",
-                  "Autolykos vs autres algorithmes de minage : Analyse d'efficacité"
-                ]
-              },
-              {
-                "name": "Série éducative",
-                "description": "Créer du contenu en plusieurs parties qui fidélise le public",
-                "examples": [
-                  "Les bases d'ErgoScript : Série de tutoriels en 5 parties",
-                  "Histoire de la monnaie : Plongées en profondeur hebdomadaires",
-                  "Sécurité DeFi : Études de cas et leçons"
-                ]
-              }
-            ],
-            "responseStrategyTitle": "Stratégie de réponse :",
-            "responseStrategy": [
-              "Accusez réception de chaque commentaire dans les 4 heures",
-              "Posez des questions de suivi pour prolonger les conversations",
-              "Mentionnez des experts pertinents quand des questions techniques se posent",
-              "Partagez des ressources supplémentaires dans les commentaires",
-              "Créez des posts de suivi basés sur les questions populaires"
-            ]
-          },
-          "timingOptimization": {
-            "title": "Quand publier pour un impact maximal",
-            "description": "Stratégies de timing pour maximiser votre portée",
-            "intro": "Quand vous publiez est important. Voici quand partager du contenu pour une visibilité maximale :",
-            "scheduleTitle": "Planning optimal :",
-            "schedule": {
-              "Blog Posts": "Mardis 10h EST - engagement le plus élevé pour le contenu technique",
-              "Newsletter": "Jeudis bihebdomadaires - laisse du temps pour l'intégration du contenu de blog",
-              "Twitter": "Quotidien 9h, 13h, 18h EST - correspond aux pics d'audience mondiaux",
-              "Reddit": "Timing spécifique à la plateforme basé sur les analyses du subreddit",
-              "Discord": "Engagement en temps réel, heures de pointe 19h-22h EST",
-              "Telegram": "Suivre le cycle d'actualité, immédiat pour les mises à jour urgentes"
-            },
-            "frequencyTitle": "Lignes directrices sur la fréquence :",
-            "frequency": [
-              "La qualité prime sur la quantité - mieux vaut publier moins fréquemment avec une haute valeur",
-              "Maintenir une présence constante sans submerger le public",
-              "Créer du contenu par lots pour plus d'efficacité",
-              "Laisser des espaces pour les discussions générées par la communauté",
-              "Ajuster la fréquence en fonction des métriques d'engagement"
-            ],
-            "toolsTitle": "Outils recommandés :",
-            "tools": [
-              "Buffer/Hootsuite pour la planification",
-              "Analyses Reddit pour les horaires de publication optimaux",
-              "Twitter Analytics pour les insights sur l'audience",
-              "Bots Discord pour le suivi de l'engagement"
-            ]
-          },
-          "measurementSuccess": {
-            "title": "Comment savoir si vous aidez",
-            "description": "Suivre votre impact et voir ce qui fonctionne",
-            "intro": "Vous voulez savoir si vos efforts font une différence ? Concentrez-vous sur ces métriques qui indiquent une vraie croissance communautaire :",
-            "keyMetrics": [
-              {
-                "category": "Qualité de l'engagement",
-                "metrics": [
-                  "Profondeur et réflexion des commentaires",
-                  "Qualité des questions dans les réponses",
-                  "Continuation des conversations entre plateformes"
-                ]
-              },
-              {
-                "category": "Croissance de la communauté",
-                "metrics": [
-                  "Nouveaux membres Discord/Telegram",
-                  "Activité GitHub des développeurs",
-                  "Mentions de projets de l'écosystème"
-                ]
-              },
-              {
-                "category": "Performance du contenu",
-                "metrics": [
-                  "Temps passé à lire",
-                  "Ratio partage/vue",
-                  "Génération de questions de suivi"
-                ]
-              },
-              {
-                "category": "Impact commercial",
-                "metrics": [
-                  "Trafic du site web depuis les réseaux sociaux",
-                  "Téléchargements d'outils pour développeurs",
-                  "Métriques d'adoption de l'écosystème"
-                ]
-              }
-            ],
-            "analyticsToolsTitle": "Outils d'analyse :",
-            "analyticsTools": [
-              "Google Analytics pour l'attribution du trafic du site web",
-              "Analyses natives des réseaux sociaux",
-              "Suivi de la croissance des membres Discord/Telegram",
-              "Surveillance de l'activité GitHub pour l'intérêt des développeurs"
-            ],
-            "optimizationTitle": "Processus d'optimisation :",
-            "optimization": [
-              "Revue hebdomadaire des contenus les plus performants",
-              "Analyse mensuelle de l'efficacité des canaux",
-              "Ajustements trimestriels de la stratégie basés sur les données",
-              "Tests A/B pour les formats de contenu et le timing"
-            ]
-          }
-        },
-        "redditCategories": [
-          {
-            "title": "Crypto générale",
-            "description": "Pour les comparaisons crypto, DeFi, PoW, économie du réseau"
-          },
-          {
-            "title": "Confidentialité / Cypherpunk",
-            "description": "Confidentialité, confidentialité programmable, crypto-anarchie"
-          },
-          {
-            "title": "Minage & PoW",
-            "description": "Minage ERG, PoW vs PoS, économie du minage"
-          },
-          {
-            "title": "Économie & Histoire",
-            "description": "Parfait pour la série Histoire de la monnaie"
-          },
-          {
-            "title": "Dev & Tech",
-            "description": "eUTXO, ErgoScript, protocoles Sigma, guides dev"
+            "name": "X (Twitter)"
           }
         ],
         "additionalPlatforms": {
-          "title": "D'autres endroits pour partager",
-          "subtitle": "Une fois à l'aise avec les canaux principaux, explorez ces plateformes supplémentaires. Chacune nécessite une approche différente - adaptez votre contenu à l'audience de chaque plateforme.",
           "categories": [
             {
-              "title": "Plateformes crypto-natives",
               "platforms": [
                 {
                   "name": "Bitcointalk.org",
-                  "description": "Fils d'annonces, posts de recherche, guides minage/portefeuille",
-                  "actionText": "Visiter le forum"
+                  "description": "Fils d'annonces, posts de recherche, guides minage/portefeuille"
                 },
                 {
-                  "name": "Medium",
-                  "description": "Miroir des meilleurs articles avec lien canonique",
-                  "actionText": "Publier un article"
+                  "name": "Medium"
                 },
                 {
                   "name": "Mirror.xyz",
-                  "description": "Blog natif Web3 pour la recherche/essais",
-                  "actionText": "Créer un post"
+                  "description": "Blog natif Web3 pour la recherche/essais"
                 },
                 {
                   "name": "HackerNoon",
-                  "description": "Recherche long format dans la section crypto/blockchain",
-                  "actionText": "Soumettre un article"
+                  "description": "Recherche long format dans la section crypto/blockchain"
                 },
                 {
                   "name": "Dev.to",
-                  "description": "Articles techniques pour les constructeurs (eUTXO, hors chaîne, oracles)",
-                  "actionText": "Publier un tutoriel"
+                  "description": "Articles techniques pour les constructeurs (eUTXO, hors chaîne, oracles)"
                 }
               ]
             },
@@ -1525,118 +906,156 @@
               "platforms": [
                 {
                   "name": "Hacker News",
-                  "description": "Articles solides, non-clickbait (histoire de la monnaie, eUTXO, confidentialité)",
-                  "actionText": "Soumettre une histoire"
+                  "description": "Articles solides, non-clickbait (histoire de la monnaie, eUTXO, confidentialité)"
                 },
                 {
                   "name": "Lobsters",
-                  "description": "Posts techniques sur la cryptographie, PoW, les protocoles",
-                  "actionText": "Soumettre un lien"
+                  "description": "Posts techniques sur la cryptographie, PoW, les protocoles"
                 },
                 {
                   "name": "Indie Hackers",
-                  "description": "Articles sur la création d'outils et d'écosystèmes",
-                  "actionText": "Partager une histoire"
+                  "description": "Articles sur la création d'outils et d'écosystèmes"
                 },
                 {
                   "name": "Stack Overflow / Bitcoin.SE",
-                  "description": "Q&R avec des liens comme sources (pas pour publier des articles)",
-                  "actionText": "Répondre aux questions"
+                  "description": "Q&R avec des liens comme sources (pas pour publier des articles)"
                 }
               ]
             },
             {
-              "title": "Plateformes sociales & de contenu",
               "platforms": [
                 {
                   "name": "Farcaster",
-                  "description": "Canaux : /crypto, /bitcoin, /defi, /privacy",
-                  "actionText": "Rejoindre le réseau"
+                  "description": "Canaux : /crypto, /bitcoin, /defi, /privacy"
                 },
                 {
                   "name": "Nostr",
-                  "description": "Notes avec points clés et lien",
-                  "actionText": "Publier une note"
+                  "description": "Notes avec points clés et lien"
                 },
                 {
                   "name": "Lens Protocol",
-                  "description": "Audience native Web3 pour le contenu de recherche",
-                  "actionText": "Créer un post"
+                  "description": "Audience native Web3 pour le contenu de recherche"
                 },
                 {
-                  "name": "YouTube",
-                  "description": "Courtes vidéos récapitulatives (2-5 min) par article clé",
-                  "actionText": "Créer une vidéo"
+                  "name": "YouTube"
                 }
               ]
             }
-          ],
-          "tipsTitle": "Conseils pour utiliser les canaux étendus :",
-          "tips": [
-            {
-              "strong": "Adaptez votre angle :",
-              "text": "Partagez les articles sur l'histoire de la monnaie dans les subreddits d'économie/philosophie ; le contenu sur la confidentialité dans les communautés confidentialité/cypherpunk ; le contenu eUTXO sur les plateformes dev et Hacker News"
-            },
-            {
-              "strong": "Variez vos formats :",
-              "text": "Essayez des publications croisées complètes (Reddit, Mirror, Medium), des résumés en fil avec des liens, ou du contenu visuel (diagrammes, citations) avec des liens sources"
-            },
-            {
-              "strong": "Prenez votre temps :",
-              "text": "N'essayez pas de tout partager en un jour. Cultivez une habitude : pour chaque nouvel article, faites 5 à 10 publications significatives dans différents endroits sur quelques jours"
-            }
           ]
-        },
-        "faq": {
-          "title": "Questions fréquemment posées",
-          "usefulLinksTitle": "Liens utiles :",
-          "questions": [
-            {
-              "question": "Je suis nouveau dans le marketing. Par où commencer ?",
-              "answer": "Commencez par l'étape 1 : Rejoignez Discord (discord.gg/ergo-platform-668903786361651200) et observez comment les autres membres de la communauté partagent du contenu. Ensuite, choisissez UN canal avec lequel vous êtes à l'aise - généralement Twitter ou Reddit - et pratiquez les stratégies de ce guide pendant 2 semaines avant de vous étendre."
-            },
-            {
-              "question": "Où puis-je trouver du contenu à partager ?",
-              "answer": "Commencez par ergoblockchain.org/blog pour le contenu officiel. Abonnez-vous à la newsletter Beehiiv pour les digests hebdomadaires. Suivez @BuildOnErgo pour les mises à jour des développeurs. Rejoignez ErgoSocials Telegram pour coordonner avec d'autres marketeurs. Ne partagez jamais du contenu que vous ne comprenez pas - posez des questions sur Discord d'abord."
-            },
-            {
-              "question": "Comment réussir sur Reddit sans être banni ?",
-              "answer": "Suivez la règle 80/20 : passez 80 % de votre temps à commenter les posts des autres, 20 % à partager votre propre contenu. Lisez attentivement les règles du subreddit - chacun a des exigences différentes. Commencez par r/ergonauts pour vous exercer, puis étendez-vous aux subreddits crypto comme r/CryptoCurrency. Expliquez toujours pourquoi votre contenu est important pour cette communauté spécifique."
-            },
-            {
-              "question": "Combien de temps dois-je consacrer ?",
-              "answer": "Commencez par seulement 30 minutes par jour : 10 minutes à lire du nouveau contenu, 10 minutes à vous engager sur Discord/Twitter, 10 minutes à publier/commenter. À mesure que vous vous sentez à l'aise, vous pouvez créer du contenu par lots (1 heure hebdomadaire) et vous concentrer sur l'engagement en temps réel. La qualité bat la quantité - il vaut mieux faire moins de manière constante que de s'épuiser."
-            },
-            {
-              "question": "Comment savoir si je fais une différence ?",
-              "answer": "Concentrez-vous sur la qualité de l'engagement : les gens posent-ils des questions de suivi ? Vos posts génèrent-ils des discussions ? Les membres de la communauté mentionnent-ils Ergo plus souvent ? Suivez la croissance des membres Discord, les taux d'engagement Twitter et les ratios de votes positifs Reddit. Le succès signifie que plus de personnes apprennent à connaître Ergo, pas seulement plus de vues."
-            },
-            {
-              "question": "Quelles erreurs dois-je éviter ?",
-              "answer": "Ne spammez pas le même contenu sur toutes les plateformes sans personnalisation. N'argumentez pas avec les critiques - engagez-vous de manière constructive ou ignorez. Ne partagez pas du contenu que vous ne pouvez pas expliquer. Ne négligez pas les règles de la communauté. N'attendez pas de résultats immédiats - la construction de communauté prend des mois, pas des jours."
-            }
-          ]
-        },
-        "finalCta": {
-          "title": "Prêt à",
-          "titleHighlight": "aider",
-          "titleEnd": "Ergo à se développer ?",
-          "subtitle": "Commencez à mettre en œuvre ces stratégies aujourd'hui et ayez un vrai impact sur la croissance d'Ergo",
-          "discord": {
-            "title": "Rejoindre le Discord marketing",
-            "members": "15K+ membres actifs",
-            "description": "Connectez-vous avec des marketeurs communautaires expérimentés, partagez des stratégies et obtenez des retours sur vos campagnes dans le canal #marketing"
-          },
-          "sourceContent": {
-            "title": "Obtenir du contenu source",
-            "frequency": "Posts frais hebdomadaires",
-            "description": "Commencez par les articles de blog et les annonces d'ergoblockchain.org - votre source principale pour du contenu authentique et de haute qualité à amplifier"
-          }
-        },
-        "emailCta": {
-          "title": "Rester à jour sur le marketing",
-          "description": "Soyez notifié des nouvelles stratégies marketing, des tactiques de croissance communautaire et des meilleures pratiques d'engagement"
         }
+      },
+      "channels": {
+        "discord": {
+          "description": "Aide en direct, sessions AMA, salons sur le minage et le matériel",
+          "features": [
+            "Aide en direct",
+            "Sessions AMA",
+            "Salons sur le minage",
+            "Discussions sur les pools"
+          ]
+        },
+        "telegram": {
+          "description": "Nouvelles brèves et notifications sur mobile",
+          "features": [
+            "Nouvelles brèves",
+            "Alertes sur mobile",
+            "Actualités",
+            "Communauté mondiale"
+          ]
+        },
+        "x": {
+          "description": "État du réseau, annonces et actualités",
+          "features": [
+            "Actualités",
+            "État du réseau",
+            "Annonces",
+            "Nouvelles brèves"
+          ]
+        },
+        "youtube": {
+          "description": "Tutoriels, guides et analyses techniques",
+          "features": [
+            "Tutoriels",
+            "Guides pour débutants",
+            "Analyses techniques",
+            "Vidéos pratiques"
+          ]
+        },
+        "medium": {
+          "description": "Essais approfondis, comparaisons et guides pratiques",
+          "features": [
+            "Essais",
+            "Infographies expliquées",
+            "Guides pour développeurs",
+            "Analyse technique"
+          ]
+        },
+        "forum": {
+          "description": "EIP, articles de recherche et gouvernance",
+          "features": [
+            "Discussions sur les EIP",
+            "Articles de recherche",
+            "Gouvernance",
+            "Sujets avancés"
+          ]
+        },
+        "reddit": {
+          "description": "Longues discussions et récits de la communauté",
+          "features": [
+            "Longues discussions",
+            "Expérience des utilisateurs",
+            "Votes de la communauté",
+            "Récits partagés"
+          ]
+        },
+        "instagram": {
+          "description": "Récits en images et coulisses",
+          "features": [
+            "Récits en images",
+            "Coulisses",
+            "Nouvelles de l’équipe",
+            "Moments forts de la communauté"
+          ]
+        },
+        "tiktok": {
+          "description": "Moments courts et clips populaires",
+          "features": [
+            "Moments courts",
+            "Conseils rapides",
+            "Clips populaires",
+            "Mèmes de la communauté"
+          ]
+        }
+      },
+      "activity": {
+        "active": "Actif",
+        "daily": "Chaque jour",
+        "weekly": "Chaque semaine",
+        "regular": "Régulièrement"
+      },
+      "findPath": "Trouvez votre façon de contribuer",
+      "path": {
+        "eyebrow": "Parcours communauté",
+        "title": "Trouvez le bon endroit pour contribuer.",
+        "description": "Un parcours pour celles et ceux qui tiennent au lancement équitable, aux biens communs, à la culture et à la gouvernance, et qui veulent construire avec la communauté.",
+        "steps": [
+          {
+            "label": "Rejoindre les canaux",
+            "description": "Commencez par Discord, Telegram, X, le forum et des lectures plus longues."
+          },
+          {
+            "label": "Explorer les projets",
+            "description": "Découvrez portefeuilles, DeFi, outils, mineurs et autres applications de l’écosystème."
+          },
+          {
+            "label": "Lire le manifeste",
+            "description": "Comprenez les valeurs d’une monnaie ergonomique et d’une communauté qui passe avant tout."
+          },
+          {
+            "label": "Contribuer",
+            "description": "Choisissez une voie claire : développement, documentation, assistance, gouvernance ou marketing."
+          }
+        ]
       }
     },
     "introduction": {
@@ -1653,439 +1072,13 @@
       "schema": {
         "breadcrumbs": {
           "introduction": "Introduction"
-        },
-        "learningResource": {
-          "name": "Introduction à la blockchain Ergo",
-          "description": "Ressource éducative pour apprendre les fondamentaux de la blockchain Ergo",
-          "learningResourceType": "Présentation",
-          "educationalLevel": "Débutant",
-          "teaches": [
-            "Blockchain",
-            "Smart Contracts",
-            "DeFi",
-            "Cryptomonnaie"
-          ],
-          "timeRequired": "PT30M"
-        },
-        "techArticle": {
-          "headline": "Introduction à la blockchain Ergo",
-          "description": "Guide complet pour les débutants pour comprendre Ergo",
-          "datePublished": "2024-01-01",
-          "proficiencyLevel": "Débutant"
         }
       }
-    },
-    "journeys": {
-      "new": {
-        "title": "Nouveau en crypto",
-        "subtitle": "Partir des bases",
-        "steps": {
-          "why": {
-            "title": "Pourquoi Ergo ?",
-            "description": "Découvrez ce qui rend Ergo unique"
-          },
-          "wallet": {
-            "title": "Obtenir un portefeuille",
-            "description": "Configurez votre premier portefeuille Ergo"
-          },
-          "testnet": {
-            "title": "Essayer le testnet",
-            "description": "S'exercer avec des coins de test"
-          },
-          "send": {
-            "title": "Envoyer une transaction",
-            "description": "Apprendre en effectuant votre première transaction"
-          },
-          "security": {
-            "title": "Meilleures pratiques de sécurité",
-            "description": "Gardez vos actifs en sécurité"
-          }
-        }
-      },
-      "explore": {
-        "title": "Explorer l'écosystème",
-        "subtitle": "Découvrez ce qui est possible",
-        "steps": {
-          "compare": {
-            "title": "Comparer les plateformes",
-            "description": "Voir comment Ergo diffère des autres blockchains"
-          },
-          "features": {
-            "title": "Fonctionnalités clés",
-            "description": "Comprendre les capacités uniques d'Ergo"
-          },
-          "privacy": {
-            "title": "Fonctionnalités de confidentialité",
-            "description": "Apprendre à connaître les protocoles Sigma"
-          },
-          "stories": {
-            "title": "Témoignages de succès",
-            "description": "Applications et cas d'usage du monde réel"
-          }
-        }
-      },
-      "build": {
-        "title": "Commencer à construire",
-        "subtitle": "Développer sur Ergo",
-        "steps": {
-          "hello": {
-            "title": "Hello World",
-            "description": "Votre premier contrat ErgoScript"
-          },
-          "playground": {
-            "title": "Utiliser le playground",
-            "description": "Environnement de codage interactif"
-          },
-          "sdk": {
-            "title": "Choisir un SDK",
-            "description": "Choisissez vos outils de développement"
-          },
-          "community": {
-            "title": "Rejoindre les développeurs",
-            "description": "Connectez-vous avec la communauté dev"
-          }
-        }
-      },
-      "mine": {
-        "title": "Commencer à miner",
-        "subtitle": "Sécuriser le réseau",
-        "steps": {
-          "hardware": {
-            "title": "Vérifier le matériel",
-            "description": "Assurez-vous que votre GPU est compatible"
-          },
-          "pool": {
-            "title": "Choisir un pool",
-            "description": "Trouvez un pool de minage fiable"
-          },
-          "software": {
-            "title": "Configurer le logiciel",
-            "description": "Configurez votre logiciel de minage"
-          },
-          "monitor": {
-            "title": "Surveiller les performances",
-            "description": "Suivez vos résultats de minage"
-          }
-        }
-      },
-      "invest": {
-        "title": "Apprendre à investir",
-        "subtitle": "Comprendre les fondamentaux",
-        "steps": {
-          "research": {
-            "title": "Rechercher Ergo",
-            "description": "Étudier la technologie et les tokenomics"
-          },
-          "exchange": {
-            "title": "Trouver des échanges",
-            "description": "Où acheter et trader des ERG"
-          },
-          "storage": {
-            "title": "Stockage sécurisé",
-            "description": "Meilleures pratiques pour détenir des ERG"
-          },
-          "defi": {
-            "title": "Explorer la DeFi",
-            "description": "Découvrir les opportunités de rendement"
-          }
-        }
-      }
-    },
-    "steps": {
-      "wallet": {
-        "title": "Configurer le portefeuille",
-        "description": "Choisissez et configurez votre portefeuille Ergo"
-      },
-      "getErg": {
-        "title": "Obtenir des ERG",
-        "description": "Acheter des ERG sur des échanges"
-      },
-      "explore": {
-        "title": "Explorer les dApps",
-        "description": "Découvrir les applications Ergo"
-      },
-      "build": {
-        "title": "Commencer à construire",
-        "description": "Développer sur Ergo"
-      }
-    },
-    "quickLinks": {
-      "title": "Liens rapides",
-      "wallet": "Télécharger un portefeuille",
-      "exchange": "Acheter des ERG",
-      "documentation": "Documentation",
-      "community": "Rejoindre la communauté"
-    },
-    "faqContent": {
-      "all_basics_technology_getting_started": "Tous\", \"Bases\", \"Technologie\", \"Premiers pas\", \"Écosystème\", \"Communauté",
-      "ergo_is_a_secure_proof": "Ergo est une blockchain Proof-of-Work sécurisée pour des smart contracts puissants, permettant des applications financières décentralisées. Pensez-y comme de l'argent numérique (ERG) avec des règles programmables.",
-      "the_extended_utxo_model_attaches": "Le modèle UTXO étendu attache des données et de la logique directement aux «boîtes» d'argent. Cela améliore la sécurité des smart contracts, la prévisibilité des frais et permet une meilleure évolutivité par rapport au modèle de compte.",
-      "find_answers_to_common_questions": "Trouvez des réponses aux questions courantes sur Ergo, sa technologie et l'écosystème. Si vous ne trouvez pas ce que vous cherchez, rejoignez nos canaux communautaires.",
-      "everything_you_need_to_know": "Tout ce que vous devez savoir sur la blockchain Ergo en un seul endroit.",
-      "answer_text_ergo_is_a": "Answer\",\n          text: \"Ergo est une plateforme blockchain Proof-of-Work de nouvelle génération avec des smart contracts, conçue pour les contrats financiers et les applications DeFi.",
-      "answer_text": "Answer\",\n          text:",
-      "ergo_faq_frequently_asked_questions": "FAQ Ergo | Questions fréquemment posées sur la blockchain",
-      "ergo_faq_all_your_questions_answered": "FAQ Ergo - Toutes vos questions ont une réponse",
-      "ergo_faq_quick_answers_to_common_questions": "FAQ Ergo | Réponses rapides aux questions courantes"
-    },
-    "introductionMeta": {
-      "ergo_introduction_pow_smart_contracts": "Introduction à Ergo — Smart contracts PoW, eUTXO, Sigma Protocols",
-      "meet_ergo_a_pow_smart": "Découvrez Ergo : une plateforme de smart contracts PoW utilisant le modèle eUTXO et les protocoles Sigma. Construisez des dApps respectant la confidentialité et auditables avec des coûts prévisibles.",
-      "pow_smart_contracts_with_eutxo_sigma_protocols": "Smart contracts PoW avec eUTXO et Sigma Protocols.",
-      "answer_text_t": "Answer\",\n                text: t(",
-      "blockchain_smart_contracts_defi_cryptocurrency": "Blockchain\", \"Smart Contracts\", \"DeFi\", \"Cryptomonnaie",
-      "introduction_to_ergo_beginner": "Introduction à Ergo | Débutant",
-      "introduction_to_ergo_start_your_blockchain_journey": "Introduction à Ergo - Commencez votre parcours blockchain",
-      "beginner_friendly_guide_to_understanding": "Guide convivial pour les débutants pour comprendre la blockchain Ergo, sa technologie et son écosystème.",
-      "introduction_to_ergo_blockchain": "Introduction à la blockchain Ergo",
-      "learn_the_fundamentals_of_ergo": "Apprenez les fondamentaux d'Ergo - l'avenir de la monnaie programmable.",
-      "comprehensive_guide_for_beginners_to": "Guide complet pour les débutants pour comprendre Ergo",
-      "educational_resource_for_learning_ergo": "Ressource éducative pour apprendre les fondamentaux de la blockchain Ergo"
-    },
-    "quizContent": {
-      "connect_with_your_community": "CONNECTEZ-VOUS AVEC VOTRE COMMUNAUTÉ",
-      "what_primarily_attracts_you_to": "Qu'est-ce qui vous attire principalement dans la technologie blockchain et Ergo ?",
-      "investment_potential_and_financial_opportunities": "Le potentiel d'investissement et les opportunités financières",
-      "building_applications_and_contributing_to": "Créer des applications et contribuer aux nouvelles technologies",
-      "supporting_network_security_and_earning": "Soutenir la sécurité du réseau et gagner des récompenses grâce au matériel",
-      "collecting_creating_or_trading_unique": "Collectionner, créer ou échanger des objets numériques uniques et de l'art",
-      "using_new_financial_tools_for": "Utiliser de nouveaux outils financiers pour emprunter, prêter ou trader",
-      "enhancing_my_financial_privacy_and_anonymity": "Améliorer ma confidentialité financière et mon anonymat",
-      "i_m_new_and_just_want_to_learn_the_basics_first": "Je suis nouveau et je veux juste apprendre les bases d'abord !",
-      "how_would_you_describe_your": "Comment décririez-vous votre niveau de confort technique ?",
-      "very_comfortable_i_can_code": "Très à l'aise ; je peux coder ou gérer des systèmes complexes",
-      "moderately_comfortable_i_can_learn": "Modérément à l'aise ; je peux apprendre de nouveaux logiciels et suivre des guides",
-      "not_very_technical_i_prefer": "Pas très technique ; je préfère des applications simples et conviviales",
-      "what_kind_of_activity_within": "Quel type d'activité dans Ergo vous intéresse le plus ?",
-      "growing_my_assets_and_exploring": "Faire croître mes actifs et explorer les instruments financiers",
-      "creating_new_tools_dapps_or_smart_contracts": "Créer de nouveaux outils, dApps ou smart contracts",
-      "securing_the_network_and_earning_erg": "Sécuriser le réseau et gagner des ERG",
-      "exploring_digital_art_and_collectibles": "Explorer l'art numérique et les objets de collection",
-      "deeply_understanding_the_technology_and": "Comprendre en profondeur la technologie et ses principes",
-      "protecting_my_financial_privacy": "Protéger ma confidentialité financière",
-      "if_you_re_interested_in": "Si vous êtes intéressé par la finance/l'investissement, quelle est votre approche des nouvelles technologies financières ?",
-      "looking_for_established_lower_risk_ways_to_engage": "Je cherche des façons établies et à moindre risque de m'engager",
-      "exploring_defi_opportunities_while_understanding": "Explorer les opportunités DeFi tout en comprenant les risques",
-      "interested_in_cutting_edge_experimental": "Intéressé par des outils financiers de pointe et expérimentaux",
-      "not_particularly_interested_in_financial_aspects": "Pas particulièrement intéressé par les aspects financiers",
-      "if_you_want_to_contribute": "Si vous souhaitez contribuer, quel type de participation vous inspire le plus ?",
-      "writing_code_and_building_software": "Écrire du code et développer des logiciels",
-      "creating_educational_content_art_or": "Créer du contenu éducatif, de l'art ou des supports marketing",
-      "helping_others_in_the_community": "Aider les autres dans la communauté et répondre aux questions",
-      "participating_in_governance_discussions_and": "Participer aux discussions de gouvernance et aux propositions",
-      "supporting_network_infrastructure": "Soutenir l'infrastructure du réseau",
-      "documentation_learning": "Documentation & Apprentissage",
-      "explore_developer_documentation_link_build_docs": "Explorer la documentation développeur\", link: \"/docs/developers",
-      "try_the_ergoscript_playground_link": "Essayer le playground ErgoScript\", link: \"/docs/developers/tooling/playgrounds",
-      "join_developer_discord_channels_link": "Rejoindre les canaux Discord pour développeurs\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "check_out_developer_grants_link_build_grants": "Consulter les subventions pour développeurs\", link: \"/ecosystem/grants",
-      "developer_discord_link_https_discord": "Discord développeurs\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "ergoforum_development_link_https_ergoforum_org": "ErgoForum - Développement\", link: \"https://ergoforum.org",
-      "github_organization_link_https_github": "Organisation GitHub\", link: \"https://github.com/ergoplatform",
-      "network_and_defi_analytics_link_https_ergo_watch": "Analytiques réseau et DeFi\", link: \"https://ergo.watch",
-      "learn_about_sigmausd_stablecoin_link": "En savoir plus sur le stablecoin SigmaUSD\", link: \"/ecosystem/sigmausd",
-      "try_trading_on_spectrum_finance": "Review Current DeFi Venues\", link: \"/use/defi",
-      "join_defi_discussions_on_discord": "Rejoindre les discussions DeFi sur Discord\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "defi_discord_channels_link_https": "Canaux Discord DeFi\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "spectrum_finance_community_link_https_spectrum_fi": "Spectrum Finance Historical Notice\", link: \"https://spectrum.fi/sunset-notice",
-      "sigmausd_community_link_ecosystem_projects": "Communauté SigmaUSD\", link: \"/ecosystem/sigmausd",
-      "read_the_ergo_whitepaper_link": "Lire le livre blanc Ergo\", link: \"/docs/introduction/research-whitepapers",
-      "explore_the_ecosystem_link_ecosystem": "Explorer l'écosystème\", link: \"/ecosystem",
-      "learn_about_erg_tokenomics_link_learn_tokenomics": "En savoir plus sur les tokenomics ERG\", link: \"/technology/adaptive-emission",
-      "join_investor_discussions_link_https": "Rejoindre les discussions investisseurs\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "general_discord_link_https_discord": "Discord général\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "reddit_community_link_https_reddit_com_r_ergonauts": "Communauté Reddit\", link: \"https://reddit.com/r/ergonauts",
-      "telegram_group_link_https_t_me_ergoplatform": "Groupe Telegram\", link: \"https://t.me/ergoplatform",
-      "understanding_the_algorithm_link_use_mining": "Comprendre l'algorithme\", link: \"/miners",
-      "find_mining_pools_link_ecosystem_mining": "Trouver des pools de minage\", link: \"/ecosystem/mining",
-      "calculate_mining_profitability_link_use": "Calculer la rentabilité du minage\", link: \"/miners",
-      "join_mining_community_link_https": "Rejoindre la communauté des mineurs\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "mining_discord_channels_link_https": "Canaux Discord minage\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "mining_pools_community_link_ecosystem_mining": "Communauté des pools de minage\", link: \"/ecosystem/mining",
-      "technical_support_link_https_ergoforum_org": "Support technique\", link: \"https://ergoforum.org",
-      "explore_ergo_auction_house_link": "Explorer Ergo Auction House\", link: \"/docs/ecosystem/financial/dex/trade-house",
-      "learn_about_nft_creation_link": "En savoir plus sur la création de NFT\", link: \"/ecosystem/tokenjay",
-      "browse_nft_collections_link_ecosystem_nfts": "Parcourir les collections NFT\", link: \"/docs/ecosystem/nfts",
-      "join_nft_community_link_https": "Rejoindre la communauté NFT\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "nft_discord_channels_link_https": "Canaux Discord NFT\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "artist_community_link_community_artists": "Communauté des artistes\", link: \"/start/community",
-      "collector_groups_link_community_collectors": "Groupes de collectionneurs\", link: \"/start/community",
-      "educational_resources": "Ressources éducatives",
-      "learn_about_ergomixer_link_ecosystem": "En savoir plus sur ErgoMixer\", link: \"/ecosystem/ergomixer",
-      "understand_sigma_protocols_link_technology": "Comprendre les protocoles Sigma\", link: \"/technology/privacy-features",
-      "read_privacy_best_practices_link_learn_privacy": "Lire les meilleures pratiques de confidentialité\", link: \"/use/privacy",
-      "join_privacy_discussions_link_https": "Rejoindre les discussions sur la confidentialité\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "privacy_discord_channels_link_https": "Canaux Discord confidentialité\", link: \"https://discord.gg/ergo-platform-668903786361651200",
-      "ergomixer_community_link_ecosystem_projects": "Communauté ErgoMixer\", link: \"/ecosystem/ergomixer",
-      "technical_discussions_link_https_ergoforum_org": "Discussions techniques\", link: \"https://ergoforum.org",
-      "read_the_faq_for_beginners_link_start_faq": "Lire la FAQ pour débutants\", link: \"/start/faq",
-      "take_the_quick_introduction_link": "Suivre l'introduction rapide\", link: \"/start/introduction",
-      "join_newcomer_community_link_community": "Rejoindre la communauté des nouveaux venus\", link: \"/start/community",
-      "explore_the_learning_hub_link_learn": "Explorer le hub d'apprentissage\", link: \"/learn",
-      "newcomer_support_link_community_newcomers": "Support pour nouveaux venus\", link: \"/start/community",
-      "learning_groups_link_community_learning": "Groupes d'apprentissage\", link: \"/learn",
-      "your_next_steps": "VOS PROCHAINES ÉTAPES",
-      "build_the_future": "CONSTRUIRE L'AVENIR",
-      "comprehensive_developer_documentation": "Documentation complète pour les développeurs",
-      "interactive_coding_environment": "Environnement de codage interactif",
-      "java_scala_development_toolkit": "Boîte à outils de développement Java/Scala",
-      "typescript_sdk_for_ergo": "SDK TypeScript pour Ergo",
-      "rust_implementation_of_sigma_protocols": "Implémentation Rust des protocoles Sigma",
-      "decentralized_finance_pioneer": "PIONNIER DE LA FINANCE DÉCENTRALISÉE",
-      "ios_and_android_apps": "Applications iOS et Android",
-      "decentralized_exchange_dex": "Échange décentralisé (DEX)",
-      "algorithmic_stablecoin_protocol": "Protocole de stablecoin algorithmique",
-      "lending_and_borrowing_platform": "Plateforme de prêt et d'emprunt",
-      "network_and_defi_analytics": "Analytiques réseau et DeFi",
-      "long_term_value_builder": "CONSTRUCTEUR DE VALEUR À LONG TERME",
-      "where_to_buy_erg": "Où acheter des ERG",
-      "projects_and_growth": "Projets et croissance",
-      "securing_the_blockchain": "SÉCURISER LA BLOCKCHAIN",
-      "understanding_the_algorithm": "Comprendre l'algorithme",
-      "popular_ergo_mining_pools": "Pools de minage Ergo populaires",
-      "reference_implementation": "Implémentation de référence",
-      "third_party_mining_software": "Logiciels de minage tiers",
-      "digital_art_collector": "COLLECTIONNEUR D'ART NUMÉRIQUE",
-      "premier_nft_marketplace": "Principal marché NFT",
-      "nft_creation_utilities": "Utilitaires de création NFT",
-      "financial_privacy_champion": "CHAMPION DE LA CONFIDENTIALITÉ FINANCIÈRE",
-      "you_value_financial_privacy_and": "Vous attachez de l'importance à la confidentialité financière et souhaitez protéger l'historique de vos transactions ! Ergo offre des outils de confidentialité de pointe construits sur les protocoles Sigma pour une amélioration de la confidentialité sans confiance et sécurisée.",
-      "non_custodial_transaction_mixer": "Mélangeur de transactions non-custodial",
-      "enhanced_address_privacy": "Confidentialité d'adresse renforcée",
-      "understanding_privacy_tech": "Comprendre la technologie de confidentialité",
-      "how_to_stay_private": "Comment rester privé",
-      "common_questions_answered": "Réponses aux questions courantes",
-      "beginner_friendly_discussions": "Discussions adaptées aux débutants",
-      "study_groups_and_mentorship": "Groupes d'étude et mentorat",
-      "discover_your_place_in_the_ecosystem": "DÉCOUVREZ VOTRE PLACE DANS L'ÉCOSYSTÈME",
-      "join_others_who_share_your": "Rejoignez des personnes partageant vos intérêts et obtenez du soutien dans votre parcours Ergo",
-      "want_to_explore_other_aspects_of_ergo": "VOUS SOUHAITEZ EXPLORER D'AUTRES ASPECTS D'ERGO ?",
-      "explore_entire_ecosystem": "Explorer l'écosystème entier",
-      "take_quiz_again": "Repasser le quiz",
-      "take_our_interactive_quiz_to": "Passez notre quiz interactif pour découvrir votre parcours idéal dans l'écosystème Ergo. Que vous",
-      "developer_miner_investor_take_the": "Développeur ? Mineur ? Investisseur ? Passez le quiz pour trouver votre correspondance parfaite.",
-      "ergo_quiz_find_your_path_in_blockchain": "Quiz Ergo | Trouvez votre voie dans la blockchain",
-      "ergo_quiz_discover_your_blockchain_path": "Quiz Ergo - Découvrez votre voie blockchain",
-      "interactive_quiz_to_find_your": "Quiz interactif pour trouver votre rôle parfait dans l'écosystème Ergo.",
-      "find_your_path_in_ergo_interactive_quiz": "Trouvez votre voie dans Ergo | Quiz interactif",
-      "interactive_quiz_to_help_users": "Quiz interactif pour aider les utilisateurs à trouver leur parcours idéal dans l'écosystème Ergo"
-    },
-    "skip_to_docs": "Aller à la documentation",
-    "choose_your_path_into_ergo": "Choisissez votre voie vers Ergo",
-    "pick_what_describes_you_best": "Choisissez ce qui vous décrit le mieux, et nous vous guiderons à travers tout ce que vous devez savoir.",
-    "start_from_the_basics": "Partir des bases",
-    "why_ergo_exists": "Pourquoi Ergo existe",
-    "understand_the_problems_we_solve": "Comprendre les problèmes que nous résolvons",
-    "download_and_set_up_securely": "Télécharger et configurer en toute sécurité",
-    "try_test_coins": "Essayer les coins de test",
-    "get_free_testnet_erg_to_practice": "Obtenez des ERG testnet gratuits pour vous entraîner",
-    "send_first_transaction": "Envoyer la première transaction",
-    "learn_by_doing_send_erg": "Apprendre par la pratique - envoyer des ERG",
-    "essential_security_practices": "Pratiques de sécurité essentielles",
-    "i_want_to_learn": "Je veux apprendre",
-    "compare_with_bitcoin_ethereum_monero": "Comparer avec Bitcoin, Ethereum, Monero",
-    "eutxo_sigma_protocols_explained": "eUTXO, Sigma Protocols expliqués",
-    "how_ergo_protects_your_data": "Comment Ergo protège vos données",
-    "real_use_cases": "Cas d'usage réels",
-    "community_success_stories": "Témoignages de succès de la communauté",
-    "build_on_ergo": "Construire sur Ergo",
-    "your_first_ergoscript_contract": "Votre premier contrat ErgoScript",
-    "try_playground": "Essayer le playground",
-    "interactive_contract_editor": "Éditeur de contrats interactif",
-    "libraries_for_your_language": "Bibliothèques pour votre langage",
-    "get_help_from_core_devs": "Obtenir de l'aide des développeurs principaux",
-    "i_want_to_mine": "Je veux miner",
-    "secure_the_network": "Sécuriser le réseau",
-    "autolykos_v2_for_gpus": "Autolykos v2 pour GPU",
-    "choose_a_pool": "Choisir un pool",
-    "compare_pools_and_fees": "Comparer les pools et les frais",
-    "run_a_node": "Exécuter un nœud",
-    "advanced_full_node_setup": "Avancé : configuration d'un nœud complet",
-    "understand_the_asset": "Comprendre l'actif",
-    "what": "Ce qui",
-    "supply_distribution_governance": "Offre, distribution, gouvernance",
-    "major_integrations_and_users": "Intégrations majeures et utilisateurs",
-    "price_volume_analytics": "Prix, volume, analytiques",
-    "take_the_quiz": "Passer le quiz",
-    "comparisonMeta": {
-      "comparison_of_eutxo_vs_account": "Comparaison des modèles eUTXO vs compte, PoW vs PoS, confidentialité et frais : Ergo, Ethereum, Bitcoin, Cardano.",
-      "answer_text_script_cost_is": "Answer\",\n                      text: \"Le coût du script est borné et les frais sont prévisibles ; il n'y a pas d'enchères sur le prix du gas (les frais finaux dépendent des conditions du mempool).",
-      "answer_text_yes_nipopows_enable": "Answer\",\n                      text: \"Oui. Les NIPoPoWs permettent des preuves succinctes pour des clients légers minimisant la confiance.",
-      "ergo_vs_others_practical_comparison": "Ergo vs les autres — Comparaison pratique",
-      "quick_comparison_of_ergo_vs": "Comparaison rapide d'Ergo vs les chaînes basées sur les comptes : eUTXO, PoW résistant aux ASIC (Autolykos), protocoles Sigma, frais prévisibles, tokens natifs L1 et clients légers (NIPoPoWs).",
-      "eutxo_autolykos_pow_sigma_protocols": "eUTXO, Autolykos PoW, protocoles Sigma, frais prévisibles.",
-      "compare_ergo_with_bitcoin_ethereum": "Comparez Ergo avec Bitcoin, Ethereum et Cardano. Spécifications techniques, mécanismes de consensus, smart contracts, évolutivité et fonctionnalités uniques côte à côte.",
-      "compare_ergo_with_leading_blockchains": "Comparez Ergo avec les principales blockchains",
-      "blockchain_comparison": "Comparaison de blockchains",
-      "ergo_vs_bitcoin_ethereum_cardano": "Ergo vs Bitcoin, Ethereum, Cardano",
-      "technical_comparison_of_ergo_vs": "Comparaison technique d'Ergo vs Bitcoin, Ethereum, Cardano. Découvrez pourquoi Ergo se démarque.",
-      "technical_comparison_of_ergo_with": "Comparaison technique d'Ergo avec d'autres plateformes blockchain"
-    },
-    "get_started": "Commencer",
-    "communityMeta": {
-      "connect_with_developers_miners_traders": "Connectez-vous avec des développeurs, des mineurs, des traders et des passionnés. Discord, Telegram, Reddit et plus.",
-      "aggregaterating_ratingvalue": "AggregateRating\",\n      ratingValue:",
-      "ergo_community_join_discord_telegram_forums": "Communauté Ergo | Rejoindre Discord, Telegram & Forums",
-      "connect_with_the_ergo_community": "Connectez-vous avec la communauté Ergo. Rejoignez plus de 15K membres sur Discord, Telegram, Reddit. Obtenez du soutien, participez à la gouvernance, contribuez au développement et façonnez l'avenir d'Ergo.",
-      "join_the_ergo_community_15k_active_members": "Rejoignez la communauté Ergo | 15K+ membres actifs",
-      "ergo_community_global_blockchain_network": "Communauté Ergo | Réseau blockchain mondial",
-      "join_15k_members_building_the": "Rejoignez 15K+ membres qui construisent l'avenir de la DeFi. Discord actif, Telegram, groupes de développement.",
-      "global_community_of_developers_miners": "Communauté mondiale de développeurs, mineurs et passionnés qui construisent sur Ergo",
-      "main_community_hub_with_15k_members": "Hub communautaire principal avec 15K+ membres",
-      "quick_updates_and_global_chat": "Mises à jour rapides et chat mondial",
-      "discussions_and_community_content": "Discussions et contenu communautaire",
-      "open_source_development": "Développement open source"
-    },
-    "start_with_ergo_learning_paths": "Commencer avec Ergo - Parcours d'apprentissage",
-    "start_your_journey_with_ergo_blockchain": "Commencez votre parcours avec Ergo Blockchain",
-    "personalized_learning_paths_for_beginners": "Parcours d'apprentissage personnalisés pour les débutants, les développeurs, les mineurs et les investisseurs. Trouvez votre voie vers Ergo.",
-    "start_your_ergo_journey_choose_your_path": "Commencez votre parcours Ergo - Choisissez votre voie",
-    "beginner_developer_miner_investor_find": "Débutant ? Développeur ? Mineur ? Investisseur ? Trouvez votre chemin personnalisé vers Ergo.",
-    "for_those_new_to_cryptocurrency_and_blockchain": "Pour les nouveaux venus dans le monde des cryptomonnaies et de la blockchain",
-    "for_programmers_wanting_to_build_on_ergo": "Pour les programmeurs souhaitant construire sur Ergo",
-    "for_those_interested_in_mining_erg": "Pour ceux qui souhaitent miner des ERG",
-    "for_understanding_ergo_as_an_investment": "Pour comprendre Ergo comme investissement",
-    "deep_dive_into_ergo_technology_and_ecosystem": "Plongée approfondie dans la technologie et l'écosystème Ergo"
+    }
   },
   "startIntroduction": {
     "title": "Introduction à Ergo",
     "description": "Vue d'ensemble rapide des fondamentaux de la blockchain Ergo",
-    "subtitle": "Ce qui rend Ergo unique",
-    "coreValues": {
-      "decentralizedFirst": {
-        "title": "Décentralisation en premier",
-        "description": "Pas d'autorité centrale, pas de points de défaillance uniques"
-      },
-      "secureReliable": {
-        "title": "Sécurisé & fiable",
-        "description": "Cryptographie éprouvée au combat et consensus validé"
-      },
-      "powerfulContracts": {
-        "title": "Contrats puissants",
-        "description": "Capacités avancées de smart contracts avec ErgoScript"
-      },
-      "longTermFocus": {
-        "title": "Vision à long terme",
-        "description": "Économie durable et conception à l'épreuve du temps"
-      }
-    },
-    "keyInnovations": {
-      "proofOfWork": {
-        "title": "Proof-of-Work (PoW)",
-        "subtitle": "Sécurité maximale",
-        "description": "L'algorithme Autolykos résistant aux ASIC garantit un minage équitable"
-      },
-      "extendedUtxo": {
-        "title": "UTXO étendu",
-        "subtitle": "Argent intelligent",
-        "description": "Combine la sécurité de Bitcoin avec la programmabilité d'Ethereum"
-      },
-      "sigmaProtocols": {
-        "title": "Protocoles Sigma",
-        "subtitle": "Cryptographie avancée",
-        "description": "Preuves à divulgation nulle de connaissance et fonctionnalités de confidentialité intégrées"
-      }
-    },
     "introduction": {
       "faq": {
         "eutxoModel": {
@@ -2101,24 +1094,7 @@
           "answer": "Le Proof-of-Work offre une sécurité et une décentralisation maximales. L'algorithme Autolykos d'Ergo est résistant aux ASIC et économe en énergie."
         }
       },
-      "cta": {
-        "readyToDiveIn": {
-          "title": "Prêt à plonger ?",
-          "description": "Choisissez votre voie pour commencer à explorer l'écosystème Ergo."
-        },
-        "getErgoWallet": {
-          "button": "Obtenir un portefeuille Ergo"
-        },
-        "exploreEcosystem": {
-          "button": "Explorer l'écosystème"
-        },
-        "documentation": {
-          "button": "Lire la documentation"
-        },
-        "lastUpdated": "Dernière mise à jour : décembre 2024"
-      },
       "whatMakesErgoDifferent": {
-        "title": "CE QUI REND",
         "fairLaunch": {
           "title": "Lancement équitable",
           "description": "Pas d'ICO, pas de prémine, pas de financement en capital-risque. Ergo a été lancé équitablement avec des chances égales pour tous les participants."
@@ -2161,13 +1137,6 @@
           "title": "Storage Rent",
           "description": "Économie durable prévenant le gonflement de la blockchain et garantissant la viabilité à long terme"
         }
-      },
-      "corePrinciples": {
-        "title": "Principes"
-      },
-      "keyTechnologies": {
-        "title": "Technologies",
-        "learnMore": "En savoir plus"
       },
       "ergoScriptExample": {
         "title": "Exemple de smart contract ErgoScript",
@@ -2233,110 +1202,11 @@
       }
     }
   },
-  "startCommunity": {
-    "title": "Rejoindre la communauté",
-    "description": "Connectez-vous avec la communauté Ergo sur diverses plateformes",
-    "subtitle": "Discord, Telegram, Reddit et plus"
-  },
-  "startComparison": {
-    "title": "Comparaison des plateformes",
-    "description": "Comment Ergo se compare aux autres plateformes blockchain",
-    "subtitle": "Comparaison technique et des fonctionnalités"
-  },
-  "startQuiz": {
-    "title": "Quiz d'intégration",
-    "description": "Testez vos connaissances sur la blockchain Ergo",
-    "subtitle": "Expérience d'apprentissage interactive"
-  },
-  "startClient": {
-    "loading": "Chargement...",
-    "skipToDocs": "Aller à la documentation",
-    "recommended": "Recommandé",
-    "steps": "étapes",
-    "minTotal": "min au total",
-    "changePath": "Changer de voie",
-    "journeyProgress": "Progression du parcours",
-    "ofCompleted": "sur",
-    "completed": "complété",
-    "journeyComplete": "Parcours terminé !",
-    "start": "Commencer",
-    "review": "Réviser",
-    "congratulations": "Félicitations !",
-    "completedJourneyMessage": "Vous avez terminé le parcours {journey}. Prêt pour le prochain défi ?",
-    "chooseAnotherPath": "Choisir une autre voie",
-    "exploreDocs": "Explorer la documentation",
-    "developerManifesto": "Manifeste du développeur",
-    "stats": {
-      "learningPaths": {
-        "value": "5",
-        "label": "Parcours d'apprentissage"
-      },
-      "quickStart": {
-        "value": "< 30min",
-        "label": "Démarrage rapide"
-      },
-      "openSource": {
-        "value": "100%",
-        "label": "Open Source"
-      },
-      "community": {
-        "value": "24/7",
-        "label": "Communauté"
-      }
-    },
-    "tailoredGuides": {
-      "title": "Guides",
-      "titleHighlight": "personnalisés",
-      "subtitle": "Ressources approfondies pour des types d'utilisateurs spécifiques",
-      "miners": {
-        "title": "Pour les mineurs",
-        "description": "PoW Autolykos adapté aux GPU, récompenses équitables"
-      },
-      "holders": {
-        "title": "Pour les détenteurs",
-        "description": "Tokenomics sains, DeFi, valeur à long terme"
-      },
-      "builders": {
-        "title": "Pour les constructeurs",
-        "description": "ErgoScript, SDKs, subventions pour les développeurs"
-      }
-    },
-    "quickLinks": {
-      "faq": "FAQ",
-      "joinCommunity": "Rejoindre la communauté",
-      "takeQuiz": "Passer le quiz"
-    },
-    "emailCapture": {
-      "title": "Commencer avec Ergo",
-      "description": "Recevez les dernières mises à jour, guides pour débutants et tutoriels étape par étape dans votre boîte mail"
-    }
-  },
   "comparisonClient": {
     "hero": {
       "title": "Analyse de",
-      "titleHighlight": "plateforme",
       "subtitle": "Comprendre les avantages techniques d'Ergo",
-      "description": "Ergo combine la sécurité et la prévisibilité du modèle eUTXO avec la programmabilité nécessaire pour des smart contracts complexes, et prend en charge les clients légers via les NIPoPoWs.",
-      "startBuilding": "Commencer à construire",
-      "viewComparison": "Voir la comparaison"
-    },
-    "cards": {
-      "predictableSecurity": {
-        "title": "Sécurité prévisible & auditable",
-        "description": "Pas de classe de réentrance connue au niveau du protocole ; limites d'exécution déterministes ; favorable aux audits"
-      },
-      "parallelExecution": {
-        "title": "Exécution parallèle",
-        "description": "Les UTXOs indépendants permettent l'exécution parallèle ; les schémas de boîtes partagées peuvent introduire de la contention"
-      },
-      "nativePrivacy": {
-        "title": "Confidentialité native",
-        "description": "Protocoles Sigma et mixage UTXO au niveau de la couche protocole"
-      },
-      "nativeAssets": {
-        "title": "Actifs L1 natifs",
-        "description": "Tokens/NFTs natifs L1 (pas de contrats d'enveloppe)"
-      }
+      "description": "Ergo combine la sécurité et la prévisibilité du modèle eUTXO avec la programmabilité nécessaire pour des smart contracts complexes, et prend en charge les clients légers via les NIPoPoWs."
     },
     "whyDevelopers": {
       "title": "Pourquoi les développeurs choisissent",
@@ -2347,7 +1217,7 @@
         "points": [
           "Coûts d'exécution prévisibles",
           "Sécurité par conception",
-          "Pas d'attaques de réentrance"
+          "Pas de réentrance au niveau du protocole par construction (des bugs d’application restent possibles)"
         ]
       },
       "productivity": {
@@ -2358,10 +1228,6 @@
           "Support de vérification formelle",
           "Primitives cryptographiques riches"
         ]
-      },
-      "testimonial": {
-        "quote": "Construire sur Ergo, c'est comme avoir des super-pouvoirs. Le modèle eUTXO élimine des catégories entières de bugs, et ErgoScript rend les opérations cryptographiques complexes naturelles.",
-        "attribution": "Communauté des développeurs Ergo"
       }
     },
     "stats": {
@@ -2431,30 +1297,15 @@
         "subtitle": "Bilan de sécurité prouvé"
       },
       "developers": {
-        "title": "100+ développeurs",
-        "subtitle": "Communauté active en croissance"
+        "title": "100+ développeurs"
       },
       "noIncidents": {
-        "title": "Aucun incident critique au niveau du protocole",
+        "title": "Aucun incident critique connu au niveau du protocole",
         "subtitle": "Au"
       }
     },
     "faq": {
-      "title": "FAQ",
-      "questions": [
-        {
-          "q": "Comment l'eUTXO réduit-il le risque de réentrance ?",
-          "a": "Les transactions consomment des UTXOs spécifiés et ne peuvent pas être réentrées ; le schéma d'état partagé à l'origine de la réentrance est absent."
-        },
-        {
-          "q": "Les frais sont-ils prévisibles sur Ergo ?",
-          "a": "Le coût du script est borné et les frais sont prévisibles ; il n'y a pas d'enchères sur le prix du gas (les frais finaux dépendent des conditions du mempool)."
-        },
-        {
-          "q": "Ergo dispose-t-il de clients légers ?",
-          "a": "Oui. Les NIPoPoWs permettent des preuves succinctes pour des clients légers minimisant la confiance."
-        }
-      ]
+      "title": "FAQ"
     },
     "whatsNext": {
       "title": "Et",
@@ -2470,8 +1321,7 @@
         "subtitle": "Découvrir des projets",
         "description": "Découvrez l'écosystème croissant d'applications, d'outils et de services construits sur Ergo"
       },
-      "sourcesLabel": "Dernière mise à jour :",
-      "sourcesText": "Sources :"
+      "sourcesLabel": "Dernière mise à jour :"
     },
     "emailCapture": {
       "title": "Rester informé",
@@ -2487,87 +1337,20 @@
       "title": "Qu'est-ce",
       "titleHighlight": "qu'Ergo",
       "description1": "Ergo est conçu pour développer des applications décentralisées (dApps) et des contrats financiers sécurisés et puissants. Il s'appuie sur une décennie de théorie et de développement blockchain, combinant des principes établis avec de nouvelles recherches.",
-      "description2": "Sa mission est de fournir des outils pour des systèmes financiers décentralisés et accessibles - donnant aux gens la liberté économique sans intermédiaires. En savoir plus sur le",
-      "eutxoLink": "modèle eUTXO",
-      "powLink": "Proof of Work",
-      "storageRentLink": "storage rent",
-      "privacyLink": "fonctionnalités de confidentialité"
-    },
-    "whyErgo": {
-      "title": "Pourquoi Ergo ?",
-      "eutxo": "UTXO étendu (eUTXO) pour des contrats prévisibles et auditables",
-      "sigma": "Protocoles Sigma pour une confidentialité composable",
-      "pow": "Proof of Work résistant aux ASIC (Autolykos v2)",
-      "storageRent": "Storage Rent pour la durabilité de la blockchain"
+      "description2": "Sa mission est de fournir des outils pour des systèmes financiers décentralisés et accessibles - donnant aux gens la liberté économique sans intermédiaires. En savoir plus sur le"
     },
     "keyInnovation": {
-      "title": "Innovation clé",
       "description": "Ergo combine la sécurité du modèle UTXO de Bitcoin avec l'expressivité des smart contracts d'Ethereum, créant une plateforme unique pour les applications financières complexes."
     },
-    "references": {
-      "autolykos": "Autolykos v2",
-      "ergoGithub": "ergo (GitHub)"
-    },
-    "featureHighlights": {
-      "privacyFirst": {
-        "title": "Confidentialité en premier",
-        "description": "Protocoles Sigma pour une confidentialité optionnelle"
-      },
-      "storageRent": {
-        "title": "Storage Rent",
-        "description": "Économie blockchain durable"
-      },
-      "lightClients": {
-        "title": "Clients légers",
-        "description": "NIPoPoWs pour la vérification mobile"
-      },
-      "fairLaunch": {
-        "title": "Lancement équitable",
-        "description": "Pas de prémine, pas d'ICO, pas de capital-risque"
-      }
-    },
     "corePrinciples": {
-      "title": "Principes",
       "subtitle": "Fondé sur des valeurs fondamentales garantissant la durabilité à long terme et l'utilité dans le monde réel",
-      "soundMoney": "Monnaie saine",
-      "openMoney": "Monnaie ouverte",
-      "description": "Ergo combine la {soundMoney} (offre difficile et prévisible) avec la {openMoney} (accès sans permission et vérifiable) - créant les fondations d'une finance véritablement libre."
+      "description": "Ergo combine la <b>monnaie saine</b> (offre rigide et prévisible) et la <b>monnaie ouverte</b> (accès sans permission et vérifiable) : la base d’une finance vraiment libre."
     },
     "keyTechnologies": {
-      "title": "Technologies",
       "subtitle": "Une cryptographie avancée et des mécanismes de consensus innovants alimentent la plateforme Ergo"
     },
-    "ergoScriptExample": {
-      "title": "Exemple de contrat ErgoScript avec verrouillage temporel",
-      "filename": "time-lock.ergo"
-    },
     "whatMakesErgoDifferent": {
-      "title": "CE QUI REND",
-      "subtitle": "Ergo combine des techniques cryptographiques éprouvées avec une conception blockchain innovante pour créer une plateforme sécurisée, évolutive et durable",
-      "fairLaunch": {
-        "title": "Lancement équitable",
-        "description": "Pas de prémine, pas d'ICO, pas de capital-risqueurs. Propriété communautaire dès le premier jour avec une distribution transparente."
-      },
-      "eutxoErgoScript": {
-        "title": "eUTXO + ErgoScript",
-        "description": "Exécution prévisible, pas de réentrance et de puissantes primitives cryptographiques intégrées."
-      },
-      "storageRent": {
-        "title": "Storage Rent",
-        "description": "Économie blockchain durable garantissant la viabilité à long terme et prévenant le gonflement de l'état."
-      },
-      "researchDriven": {
-        "title": "Basé sur la recherche",
-        "description": "Construit par des cryptographes expérimentés avec des fondements académiques évalués par des pairs."
-      },
-      "robustPrivacy": {
-        "title": "Confidentialité robuste",
-        "description": "Les protocoles Sigma permettent une confidentialité optionnelle au niveau du protocole, pas comme une réflexion après coup."
-      },
-      "communityLed": {
-        "title": "Guidé par la communauté",
-        "description": "Gouvernance décentralisée sans point unique de contrôle ou de défaillance."
-      }
+      "subtitle": "Ergo combine des techniques cryptographiques éprouvées avec une conception blockchain innovante pour créer une plateforme sécurisée, évolutive et durable"
     },
     "chooseYourPath": {
       "title": "Choisissez votre",
@@ -2612,6 +1395,12 @@
     "emailCapture": {
       "title": "Commencez votre parcours Ergo",
       "description": "Recevez des guides pour débutants, des tutoriels et des mises à jour dans votre boîte mail."
+    },
+    "headings": {
+      "principles": "Principes fondamentaux",
+      "technologies": "Technologies clés",
+      "different": "Ce qui distingue Ergo",
+      "references": "Références"
     }
   },
   "comparison": {
@@ -2643,93 +1432,13 @@
         "description": "Tokens/NFTs natifs L1 (pas de contrats d'enveloppe)"
       }
     },
-    "vision": {
-      "title": "Pourquoi les développeurs choisissent Ergo",
-      "description": "«Les autres plateformes vous obligent à contourner leurs limitations. Ergo contourne les vôtres.» Découvrez la différence de construire sur une plateforme conçue pour la sécurité, la prévisibilité et la productivité des développeurs."
-    },
-    "stats": {
-      "predictable": {
-        "title": "Prévisibles",
-        "description": "Frais ; pas d'enchères sur le prix du gas"
-      },
-      "no_class": {
-        "title": "Pas de classe",
-        "description": "de réentrance au niveau du protocole"
-      },
-      "native": {
-        "title": "Natifs",
-        "description": "Tokens/NFTs L1"
-      },
-      "light": {
-        "title": "Légers",
-        "description": "clients (NIPoPoWs)"
-      }
-    },
-    "problems_vs_solutions": {
-      "title": "Le problème avec",
-      "current_platforms": "les plateformes actuelles",
-      "development_nightmares": {
-        "title": "Cauchemars de développement",
-        "items": {
-          "unpredictable_gas": "Coûts de gas imprévisibles ruinant les utilisateurs",
-          "reentrancy_attacks": "Attaques de réentrance vidant les protocoles",
-          "complex_languages": "Langages complexes créant des failles de sécurité",
-          "vc_controlled": "Plateformes contrôlées par des capital-risqueurs changeant les règles"
-        }
-      },
-      "ergo_solution": {
-        "title": "La solution Ergo",
-        "items": {
-          "predictable_fees": "Frais prévisibles ; limites d'exécution auditables",
-          "security_by_design": "Sécurité par conception dans le modèle eUTXO",
-          "ergoscript": "ErgoScript : déclaratif, transitions d'état explicites",
-          "community_owned": "Propriété communautaire, principes de lancement équitable"
-        }
-      }
-    },
     "differentiators": {
       "title": "Ce qui rend",
-      "ergo": "Ergo",
-      "different": "différent",
-      "key_advantage": "Avantage clé",
-      "ergo_advantage": "Avantage Ergo",
       "others": "Autres",
-      "vs": "VS",
-      "items": {
-        "predictable_security": {
-          "title": "Sécurité prévisible & auditable",
-          "ergo": "Pas de classe de réentrance connue au niveau du protocole ; coûts d'exécution prévisibles",
-          "others": "Schémas de réentrance et enchères sur le prix du gas courants dans les modèles de compte"
-        },
-        "native_privacy": {
-          "title": "Confidentialité native",
-          "ergo": "Protocoles Sigma pour seuil/multisig et confidentialité ; constructions de type ring possibles",
-          "others": "Nécessite souvent des modules complémentaires externes ou des services de confiance"
-        },
-        "developer_experience": {
-          "title": "Expérience développeur",
-          "ergo": "ErgoScript déclaratif avec raisonnement eUTXO",
-          "others": "État global mutable ; schémas complexes sûrs contre la réentrance"
-        },
-        "fair_decentralized": {
-          "title": "Équitable & décentralisé",
-          "ergo": "Lancement PoW équitable, résistant aux ASIC (adapté aux GPU)",
-          "others": "Allocations ICO ou filtrage par validateurs"
-        }
-      },
-      "bottom_cta": {
-        "description": "Découvrez la différence de construire sur une plateforme conçue pour l'avenir",
-        "button": "Explorer la technologie"
-      }
+      "vs": "VS"
     },
     "comparison_table": {
-      "title": "Comparaison de",
-      "platform": "plateformes",
-      "comparison": "blockchain",
-      "caption": "Comparaison : Ergo vs BTC/ETH/ADA/SOL/SUI",
       "headers": {
-        "parameter": "Paramètre",
-        "ergo": "Ergo",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "cardano": "Cardano",
@@ -2807,23 +1516,6 @@
           "distinctive": "Objets/propriété, tx parallèles, sécurité Move",
           "privacy": "L1 de base ; confidentialité via applications"
         }
-      },
-      "footer": "Comparaison complète des principales plateformes blockchain incluant les mécanismes de consensus, les modèles d'état, les capacités de smart contracts et les fonctionnalités distinctives. Mis à jour : {date}."
-    },
-    "trust_indicators": {
-      "title": "Indicateurs de",
-      "indicators": "confiance",
-      "battle_tested": {
-        "title": "Éprouvé depuis 2019",
-        "description": "Bilan de sécurité prouvé"
-      },
-      "developers": {
-        "title": "100+ développeurs",
-        "description": "Communauté active en croissance"
-      },
-      "no_incidents": {
-        "title": "Aucun incident critique au niveau du protocole",
-        "description": "Au {date}"
       }
     },
     "faq": {
@@ -2844,876 +1536,10 @@
       }
     },
     "cta": {
-      "title": "Prêt à vivre la différence ?",
-      "description": "Rejoignez la communauté croissante de développeurs qui construisent des applications sécurisées, prévisibles et axées sur la confidentialité sur Ergo.",
-      "buttons": {
-        "start_building": "Commencer à construire aujourd'hui",
-        "explore_ecosystem": "Explorer l'écosystème"
-      },
-      "footer": "Dernière mise à jour : {date}. Sources :",
       "links": {
         "autolykos": "Autolykos v2",
         "github": "ergo (GitHub)"
       }
     }
-  },
-  "quiz": {
-    "intro": {
-      "title": "TROUVER VOTRE VOIE ERGO",
-      "subtitle": "DÉCOUVREZ VOTRE PLACE DANS L'ÉCOSYSTÈME",
-      "description": "Bienvenue sur Ergo ! Nouveau dans notre vaste écosystème et vous ne savez pas par où commencer ? Ce court quiz vous aidera à identifier les aspects d'Ergo qui pourraient vous intéresser le plus et vous guidera vers des ressources personnalisées.",
-      "path_description": "Répondez à quelques questions simples pour trouver votre voie : Êtes-vous un futur investisseur, développeur, mineur, passionné de NFT, utilisateur DeFi, ou autre chose ?",
-      "start_button": "COMMENCER LE QUIZ"
-    },
-    "progress": {
-      "question": "QUESTION",
-      "of": "SUR",
-      "complete": "COMPLÉTÉ"
-    },
-    "navigation": {
-      "previous": "Précédent",
-      "restart": "Recommencer"
-    },
-    "questions": {
-      "q1": {
-        "question": "Qu'est-ce qui vous attire principalement dans la technologie blockchain et Ergo ?",
-        "options": {
-          "investment": "Le potentiel d'investissement et les opportunités financières",
-          "building": "Créer des applications et contribuer aux nouvelles technologies",
-          "mining": "Soutenir la sécurité du réseau et gagner des récompenses grâce au matériel",
-          "nft": "Collectionner, créer ou échanger des objets numériques uniques et de l'art",
-          "defi": "Utiliser de nouveaux outils financiers pour emprunter, prêter ou trader",
-          "privacy": "Améliorer ma confidentialité financière et mon anonymat",
-          "learning": "Je suis nouveau et je veux juste apprendre les bases d'abord !"
-        }
-      },
-      "q2": {
-        "question": "Comment décririez-vous votre niveau de confort technique ?",
-        "options": {
-          "very_comfortable": "Très à l'aise ; je peux coder ou gérer des systèmes complexes",
-          "moderately_comfortable": "Modérément à l'aise ; je peux apprendre de nouveaux logiciels et suivre des guides",
-          "not_technical": "Pas très technique ; je préfère des applications simples et conviviales"
-        }
-      },
-      "q3": {
-        "question": "Quel type d'activité dans Ergo vous intéresse le plus ?",
-        "options": {
-          "growing_assets": "Faire croître mes actifs et explorer les instruments financiers",
-          "creating_tools": "Créer de nouveaux outils, dApps ou smart contracts",
-          "securing_network": "Sécuriser le réseau et gagner des ERG",
-          "digital_art": "Explorer l'art numérique et les objets de collection",
-          "understanding_tech": "Comprendre en profondeur la technologie et ses principes",
-          "financial_privacy": "Protéger ma confidentialité financière"
-        }
-      },
-      "q4": {
-        "question": "Si vous êtes intéressé par la finance/l'investissement, quelle est votre approche des nouvelles technologies financières ?",
-        "options": {
-          "established_low_risk": "Je cherche des façons établies et à moindre risque de m'engager",
-          "defi_opportunities": "Explorer les opportunités DeFi tout en comprenant les risques",
-          "cutting_edge": "Intéressé par des outils financiers de pointe et expérimentaux",
-          "not_interested": "Pas particulièrement intéressé par les aspects financiers"
-        }
-      },
-      "q5": {
-        "question": "Si vous souhaitez contribuer, quel type de participation vous inspire le plus ?",
-        "options": {
-          "writing_code": "Écrire du code et développer des logiciels",
-          "creating_content": "Créer du contenu éducatif, de l'art ou des supports marketing",
-          "helping_community": "Aider les autres dans la communauté et répondre aux questions",
-          "governance": "Participer aux discussions de gouvernance et aux propositions",
-          "network_infrastructure": "Soutenir l'infrastructure du réseau"
-        }
-      }
-    },
-    "profiles": {
-      "developer": {
-        "name": "Développeur en herbe",
-        "title": "CONSTRUIRE L'AVENIR",
-        "description": "Vous êtes attiré par la création d'applications innovantes et la contribution aux technologies de pointe ! Le puissant ErgoScript d'Ergo et le modèle eUTXO offrent des opportunités uniques pour construire des dApps sécurisées et efficaces.",
-        "tools": {
-          "documentation": {
-            "category": "Documentation & Apprentissage",
-            "items": {
-              "ergodocs": {
-                "name": "ErgoDocs",
-                "description": "Documentation complète pour les développeurs"
-              },
-              "ergoscript": {
-                "name": "ErgoScript Primer",
-                "description": "Apprendre le langage de smart contracts d'Ergo"
-              },
-              "playground": {
-                "name": "Ergo Playgrounds",
-                "description": "Environnement de codage interactif"
-              }
-            }
-          },
-          "development": {
-            "category": "Outils de développement",
-            "items": {
-              "appkit": {
-                "name": "AppKit",
-                "description": "Boîte à outils de développement Java/Scala"
-              },
-              "fleet": {
-                "name": "Fleet SDK",
-                "description": "SDK TypeScript pour Ergo"
-              },
-              "sigma_rust": {
-                "name": "Sigma-Rust",
-                "description": "Implémentation Rust des protocoles Sigma"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "docs": "Explorer la documentation développeur",
-          "playground": "Essayer le playground ErgoScript",
-          "discord": "Rejoindre les canaux Discord pour développeurs",
-          "grants": "Consulter les subventions pour développeurs"
-        },
-        "community": {
-          "discord": "Discord développeurs",
-          "forum": "ErgoForum - Développement",
-          "github": "Organisation GitHub"
-        }
-      },
-      "defi": {
-        "name": "Explorateur DeFi",
-        "title": "PIONNIER DE LA FINANCE DÉCENTRALISÉE",
-        "description": "Vous êtes prêt à explorer les instruments et opportunités financiers innovants qu'offre le monde décentralisé d'Ergo ! Découvrez de nouvelles façons de gérer des actifs, générer des rendements et participer à l'avenir de la finance.",
-        "tools": {
-          "wallets": {
-            "category": "Portefeuilles",
-            "items": {
-              "nautilus": {
-                "name": "Nautilus Wallet",
-                "description": "Portefeuille en extension de navigateur"
-              },
-              "mobile": {
-                "name": "Portefeuilles mobiles officiels",
-                "description": "Applications iOS et Android"
-              }
-            }
-          },
-          "platforms": {
-            "category": "Plateformes DeFi",
-            "items": {
-              "spectrum": {
-                "name": "Spectrum Finance",
-                "description": "Échange décentralisé (DEX)"
-              },
-              "sigmausd": {
-                "name": "SigmaUSD",
-                "description": "Protocole de stablecoin algorithmique"
-              },
-              "duckpools": {
-                "name": "Duckpools",
-                "description": "Plateforme de prêt et d'emprunt"
-              }
-            }
-          },
-          "analytics": {
-            "category": "Analytiques",
-            "items": {
-              "ergo_watch": {
-                "name": "ergo.watch",
-                "description": "Analytiques réseau et DeFi"
-              },
-              "explorer": {
-                "name": "Ergo Explorer",
-                "description": "Explorateur de blockchain"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "wallet": "Installer Nautilus Wallet",
-          "sigmausd": "En savoir plus sur le stablecoin SigmaUSD",
-          "spectrum": "Review current DeFi venues",
-          "discord": "Rejoindre les discussions DeFi sur Discord"
-        },
-        "community": {
-          "discord": "Canaux Discord DeFi",
-          "spectrum": "Review current DeFi venues",
-          "sigmausd": "Communauté SigmaUSD"
-        }
-      },
-      "investor": {
-        "name": "Investisseur stratégique",
-        "title": "CONSTRUCTEUR DE VALEUR À LONG TERME",
-        "description": "Vous êtes intéressé par le potentiel à long terme d'Ergo et souhaitez comprendre les fondamentaux avant de prendre des décisions d'investissement. Concentrez-vous sur l'apprentissage de la technologie et la croissance de l'écosystème.",
-        "tools": {
-          "getting_started": {
-            "category": "Premiers pas",
-            "items": {
-              "wallets": {
-                "name": "Portefeuilles officiels",
-                "description": "Stockage sécurisé des ERG"
-              },
-              "exchanges": {
-                "name": "Listings d'échanges",
-                "description": "Où acheter des ERG"
-              }
-            }
-          },
-          "research": {
-            "category": "Recherche & Analyse",
-            "items": {
-              "whitepaper": {
-                "name": "Livre blanc Ergo",
-                "description": "Fondement technique"
-              },
-              "ecosystem": {
-                "name": "Vue d'ensemble de l'écosystème",
-                "description": "Projets et croissance"
-              },
-              "stats": {
-                "name": "Statistiques réseau",
-                "description": "Métriques en temps réel"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "whitepaper": "Lire le livre blanc Ergo",
-          "ecosystem": "Explorer l'écosystème",
-          "tokenomics": "En savoir plus sur les tokenomics ERG",
-          "discord": "Rejoindre les discussions investisseurs"
-        },
-        "community": {
-          "discord": "Discord général",
-          "reddit": "Communauté Reddit",
-          "telegram": "Groupe Telegram"
-        }
-      },
-      "miner": {
-        "name": "Gardien du réseau",
-        "title": "SÉCURISER LA BLOCKCHAIN",
-        "description": "Vous souhaitez soutenir la sécurité du réseau Ergo tout en gagnant des récompenses ! Ergo utilise l'algorithme Autolykos v2, qui est résistant aux ASIC et conçu pour un minage équitable.",
-        "tools": {
-          "information": {
-            "category": "Informations sur le minage",
-            "items": {
-              "autolykos": {
-                "name": "Guide Autolykos v2",
-                "description": "Comprendre l'algorithme"
-              },
-              "pools": {
-                "name": "Pools de minage",
-                "description": "Pools de minage Ergo populaires"
-              },
-              "calculator": {
-                "name": "Calculateur de rentabilité",
-                "description": "Estimer les rendements du minage"
-              }
-            }
-          },
-          "software": {
-            "category": "Logiciels de minage",
-            "items": {
-              "official": {
-                "name": "Mineur officiel",
-                "description": "Implémentation de référence"
-              },
-              "community": {
-                "name": "Mineurs communautaires",
-                "description": "Logiciels de minage tiers"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "autolykos": "En savoir plus sur Autolykos v2",
-          "pools": "Trouver des pools de minage",
-          "calculator": "Calculer la rentabilité du minage",
-          "community": "Rejoindre la communauté des mineurs"
-        },
-        "community": {
-          "discord": "Canaux Discord minage",
-          "pools": "Communauté des pools de minage",
-          "support": "Support technique"
-        }
-      },
-      "nft": {
-        "name": "Passionné de NFT",
-        "title": "COLLECTIONNEUR D'ART NUMÉRIQUE",
-        "description": "Vous êtes enthousiaste à l'idée d'objets numériques uniques, d'art et d'objets de collection ! L'écosystème NFT d'Ergo offre des marchés innovants et des outils de création avec des frais réduits et une haute sécurité.",
-        "tools": {
-          "marketplaces": {
-            "category": "Marchés NFT",
-            "items": {
-              "auction_house": {
-                "name": "Ergo Auction House",
-                "description": "Principal marché NFT"
-              },
-              "skyharbor": {
-                "name": "SkyHarbor",
-                "description": "Plateforme de trading NFT"
-              }
-            }
-          },
-          "creation": {
-            "category": "Outils de création",
-            "items": {
-              "tokenjay": {
-                "name": "TokenJay",
-                "description": "Plateforme de minting NFT"
-              },
-              "utils": {
-                "name": "Ergo Utils",
-                "description": "Utilitaires de création NFT"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "auction_house": "Explorer Ergo Auction House",
-          "creation": "En savoir plus sur la création de NFT",
-          "collections": "Parcourir les collections NFT",
-          "community": "Rejoindre la communauté NFT"
-        },
-        "community": {
-          "discord": "Canaux Discord NFT",
-          "artists": "Communauté des artistes",
-          "collectors": "Groupes de collectionneurs"
-        }
-      },
-      "privacy": {
-        "name": "Défenseur de la confidentialité",
-        "title": "CHAMPION DE LA CONFIDENTIALITÉ FINANCIÈRE",
-        "description": "Vous attachez de l'importance à la confidentialité financière et souhaitez protéger l'historique de vos transactions ! Ergo offre des outils de confidentialité de pointe construits sur les protocoles Sigma pour une amélioration de la confidentialité sans confiance et sécurisée.",
-        "tools": {
-          "privacy_tools": {
-            "category": "Outils de confidentialité",
-            "items": {
-              "ergomixer": {
-                "name": "ErgoMixer",
-                "description": "Mélangeur de transactions non-custodial"
-              },
-              "stealth": {
-                "name": "Adresses furtives",
-                "description": "Confidentialité d'adresse renforcée"
-              }
-            }
-          },
-          "educational": {
-            "category": "Ressources éducatives",
-            "items": {
-              "sigma": {
-                "name": "Guide des protocoles Sigma",
-                "description": "Comprendre la technologie de confidentialité"
-              },
-              "best_practices": {
-                "name": "Meilleures pratiques de confidentialité",
-                "description": "Comment rester privé"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "ergomixer": "En savoir plus sur ErgoMixer",
-          "sigma": "Comprendre les protocoles Sigma",
-          "best_practices": "Lire les meilleures pratiques de confidentialité",
-          "discussions": "Rejoindre les discussions sur la confidentialité"
-        },
-        "community": {
-          "discord": "Canaux Discord confidentialité",
-          "ergomixer": "Communauté ErgoMixer",
-          "technical": "Discussions techniques"
-        }
-      },
-      "learner": {
-        "name": "Apprenant curieux",
-        "title": "CHERCHEUR DE CONNAISSANCES",
-        "description": "Vous êtes nouveau sur Ergo et souhaitez d'abord comprendre les fondamentaux ! Parfait - apprendre les bases vous aidera à prendre des décisions éclairées sur la façon de vous engager dans l'écosystème.",
-        "tools": {
-          "educational": {
-            "category": "Ressources éducatives",
-            "items": {
-              "faq": {
-                "name": "FAQ pour débutants",
-                "description": "Réponses aux questions courantes"
-              },
-              "introduction": {
-                "name": "Introduction rapide",
-                "description": "Vue d'ensemble d'Ergo"
-              },
-              "handbook": {
-                "name": "Manuel de l'Ergonaute",
-                "description": "Guide complet"
-              }
-            }
-          },
-          "community": {
-            "category": "Support communautaire",
-            "items": {
-              "newcomer": {
-                "name": "Canaux pour nouveaux venus",
-                "description": "Discussions adaptées aux débutants"
-              },
-              "learning_groups": {
-                "name": "Groupes d'apprentissage",
-                "description": "Groupes d'étude et mentorat"
-              }
-            }
-          }
-        },
-        "next_steps": {
-          "faq": "Lire la FAQ pour débutants",
-          "introduction": "Suivre l'introduction rapide",
-          "community": "Rejoindre la communauté des nouveaux venus",
-          "learning_hub": "Explorer le hub d'apprentissage"
-        },
-        "community": {
-          "discord": "Discord général",
-          "newcomer": "Support pour nouveaux venus",
-          "learning_groups": "Groupes d'apprentissage"
-        }
-      }
-    },
-    "results": {
-      "your_path": "VOTRE VOIE ERGO",
-      "next_steps": "VOS PROCHAINES ÉTAPES",
-      "community": {
-        "title": "CONNECTEZ-VOUS AVEC VOTRE COMMUNAUTÉ",
-        "description": "Rejoignez des personnes partageant vos intérêts et obtenez du soutien dans votre parcours Ergo"
-      },
-      "explore_more": {
-        "title": "VOUS SOUHAITEZ EXPLORER D'AUTRES ASPECTS D'ERGO ?",
-        "ecosystem": "Explorer l'écosystème entier",
-        "faq": "Lire la FAQ complète",
-        "community": "Rejoindre la communauté principale"
-      },
-      "take_again": "Repasser le quiz"
-    },
-    "quiz": {
-      "title": "Trouvez votre voie dans Ergo",
-      "subtitle": "Recommandations personnalisées basées sur vos intérêts",
-      "description": "Découvrez comment vous pouvez le mieux contribuer à l'écosystème Ergo et en bénéficier",
-      "questions": [
-        {
-          "question": "Qu'est-ce qui vous attire principalement dans la technologie blockchain et Ergo ?",
-          "options": [
-            {
-              "text": "Le potentiel d'investissement et les opportunités financières",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
-            },
-            {
-              "text": "Créer des applications et contribuer aux nouvelles technologies",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Soutenir la sécurité du réseau et gagner des récompenses grâce au matériel",
-              "profiles": [
-                "miner"
-              ]
-            },
-            {
-              "text": "Collectionner, créer ou échanger des objets numériques uniques et de l'art",
-              "profiles": [
-                "nft"
-              ]
-            },
-            {
-              "text": "Utiliser de nouveaux outils financiers pour emprunter, prêter ou trader",
-              "profiles": [
-                "defi"
-              ]
-            },
-            {
-              "text": "Améliorer ma confidentialité financière et mon anonymat",
-              "profiles": [
-                "privacy"
-              ]
-            },
-            {
-              "text": "Je suis nouveau et je veux juste apprendre les bases d'abord !",
-              "profiles": [
-                "beginner"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "Comment décririez-vous votre niveau de confort technique ?",
-          "options": [
-            {
-              "text": "Très à l'aise ; je peux coder ou gérer des systèmes complexes",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Modérément à l'aise ; je peux apprendre de nouveaux logiciels et suivre des guides",
-              "profiles": [
-                "miner",
-                "defi"
-              ]
-            },
-            {
-              "text": "Pas très technique ; je préfère des applications simples et conviviales",
-              "profiles": [
-                "beginner",
-                "investor"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "Qu'est-ce qui vous intéresse le plus à faire avec Ergo ?",
-          "options": [
-            {
-              "text": "Faire croître mes actifs et explorer les instruments financiers",
-              "profiles": [
-                "investor",
-                "defi"
-              ]
-            },
-            {
-              "text": "Créer de nouveaux outils, dApps ou smart contracts",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Sécuriser le réseau et gagner des ERG",
-              "profiles": [
-                "miner"
-              ]
-            },
-            {
-              "text": "Explorer l'art numérique et les objets de collection",
-              "profiles": [
-                "nft"
-              ]
-            },
-            {
-              "text": "Comprendre en profondeur la technologie et ses principes",
-              "profiles": [
-                "beginner"
-              ]
-            },
-            {
-              "text": "Protéger ma confidentialité financière",
-              "profiles": [
-                "privacy"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "Quelle est votre tolérance au risque concernant les nouveaux outils financiers ?",
-          "options": [
-            {
-              "text": "Je cherche des façons établies et à moindre risque de m'engager",
-              "profiles": [
-                "investor"
-              ]
-            },
-            {
-              "text": "Explorer les opportunités DeFi tout en comprenant les risques",
-              "profiles": [
-                "defi"
-              ]
-            },
-            {
-              "text": "Intéressé par des outils financiers de pointe et expérimentaux",
-              "profiles": [
-                "developer",
-                "privacy"
-              ]
-            },
-            {
-              "text": "Pas particulièrement intéressé par les aspects financiers",
-              "profiles": [
-                "beginner",
-                "miner",
-                "nft"
-              ]
-            }
-          ]
-        },
-        {
-          "question": "Comment préférez-vous contribuer aux projets qui vous tiennent à cœur ?",
-          "options": [
-            {
-              "text": "Écrire du code et développer des logiciels",
-              "profiles": [
-                "developer"
-              ]
-            },
-            {
-              "text": "Créer du contenu éducatif, de l'art ou des supports marketing",
-              "profiles": [
-                "nft",
-                "beginner"
-              ]
-            },
-            {
-              "text": "Aider les autres dans la communauté et répondre aux questions",
-              "profiles": [
-                "beginner"
-              ]
-            },
-            {
-              "text": "Participer aux discussions de gouvernance et aux propositions",
-              "profiles": [
-                "investor",
-                "privacy"
-              ]
-            },
-            {
-              "text": "Soutenir l'infrastructure du réseau",
-              "profiles": [
-                "miner"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "comparison": {
-      "title": "Comparaison des plateformes",
-      "subtitle": "Comment Ergo se compare aux autres blockchains",
-      "description": "Comprendre les avantages uniques d'Ergo",
-      "keyDifferentiators": [
-        {
-          "title": "Sécurité prévisible & auditable",
-          "ergo": "Pas de classe de réentrance connue au niveau du protocole ; coûts d'exécution prévisibles",
-          "others": "Schémas de réentrance et enchères sur le prix du gas courants dans les modèles de compte"
-        },
-        {
-          "title": "Confidentialité native",
-          "ergo": "Protocoles Sigma pour seuil/multisig et confidentialité ; constructions de type ring possibles",
-          "others": "Nécessite souvent des modules complémentaires externes ou des services de confiance"
-        },
-        {
-          "title": "Expérience développeur",
-          "ergo": "ErgoScript déclaratif avec raisonnement eUTXO",
-          "others": "État global mutable ; schémas complexes sûrs contre la réentrance"
-        },
-        {
-          "title": "Équitable & décentralisé",
-          "ergo": "Lancement PoW équitable, résistant aux ASIC (adapté aux GPU)",
-          "others": "Allocations ICO ou filtrage par validateurs"
-        }
-      ]
-    },
-    "community": {
-      "title": "Rejoindre la communauté",
-      "subtitle": "Connectez-vous avec des passionnés d'Ergo dans le monde entier",
-      "description": "Faites partie de l'écosystème Ergo en croissance",
-      "contributions": [
-        {
-          "title": "Développement",
-          "description": "Construire des dApps, des outils et de l'infrastructure",
-          "tasks": "Smart Contracts, Applications Frontend, Outils & Bibliothèques"
-        },
-        {
-          "title": "Création de contenu",
-          "description": "Articles, vidéos, tutoriels, documentation",
-          "tasks": "Rédaction technique, Contenu vidéo, Tutoriels"
-        },
-        {
-          "title": "Support communautaire",
-          "description": "Aider les nouveaux venus et répondre aux questions",
-          "tasks": "Support utilisateur, Intégration, Mentorat"
-        },
-        {
-          "title": "Gouvernance",
-          "description": "Participer aux décisions sur le protocole",
-          "tasks": "Révisions EIP, Vote, Propositions"
-        },
-        {
-          "title": "Infrastructure",
-          "description": "Gérer des nœuds, minage, support réseau",
-          "tasks": "Exploitation de nœuds, Minage, Sécurité réseau"
-        },
-        {
-          "title": "Recherche",
-          "description": "Recherche sur le protocole et améliorations",
-          "tasks": "Articles académiques, Analyse du protocole, Innovation"
-        }
-      ]
-    }
-  },
-  "introduction": {
-    "hero": {
-      "title": "Ergo — Plateforme de smart contracts PoW avec eUTXO & Sigma Protocols",
-      "subtitle": "Une plateforme Proof-of-Work de nouvelle génération, résistante aux ASIC, avec des smart contracts prévisibles et auditables et une confidentialité native."
-    },
-    "breadcrumb": {
-      "home": "Accueil",
-      "introduction": "Introduction"
-    },
-    "schema": {
-      "tech_article": {
-        "headline": "Ergo — Plateforme de smart contracts PoW (eUTXO & Sigma Protocols)",
-        "description": "Introduction à Ergo : PoW résistant aux ASIC, smart contracts eUTXO, protocoles Sigma (ZK), Storage Rent, NIPoPoWs."
-      }
-    },
-    "what_is_ergo": {
-      "title": "Qu'est-ce",
-      "description_1": "Ergo est conçu pour développer des applications décentralisées (dApps) et des contrats financiers sécurisés et puissants. Il s'appuie sur une décennie de théorie et de développement blockchain, combinant des principes établis avec de nouvelles recherches.",
-      "description_2": "Sa mission est de fournir des outils pour des systèmes financiers décentralisés et accessibles — donnant aux gens la liberté économique sans intermédiaires. En savoir plus sur le",
-      "and": "et",
-      "links": {
-        "eutxo_model": "modèle de smart contracts eUTXO",
-        "autolykos": "Autolykos (PoW résistant aux ASIC)",
-        "storage_rent": "Storage Rent",
-        "sigma_privacy": "confidentialité basée sur Sigma"
-      }
-    },
-    "why_ergo": {
-      "title": "Pourquoi Ergo ?",
-      "items": {
-        "eutxo_contracts": "Smart contracts eUTXO avec exécution prévisible",
-        "sigma_protocols": "Protocoles Sigma (ZK) pour seuil/multisig et confidentialité",
-        "autolykos_pow": "Autolykos — PoW résistant aux ASIC, adapté aux GPU",
-        "storage_rent_nipopows": "Storage Rent et NIPoPoWs (preuves succinctes)"
-      }
-    },
-    "key_innovation": {
-      "title": "Innovation clé",
-      "description": "Ergo combine la sécurité du modèle UTXO de Bitcoin avec l'expressivité des smart contracts d'Ethereum, créant une plateforme unique pour les applications financières complexes."
-    },
-    "references": {
-      "label": "Références",
-      "autolykos_v2": "Autolykos v2",
-      "ergo_github": "ergo (GitHub)"
-    },
-    "features": {
-      "privacy_first": {
-        "title": "Confidentialité en premier",
-        "description": "Confidentialité intégrée au niveau du protocole"
-      },
-      "storage_rent": {
-        "title": "Storage Rent",
-        "description": "Modèle économique durable pour la viabilité à long terme"
-      },
-      "light_clients": {
-        "title": "Clients légers",
-        "description": "Preuves succinctes (NIPoPoWs), garanties proches d'un nœud complet"
-      },
-      "fair_launch": {
-        "title": "Lancement équitable",
-        "description": "Pas de prémine, pas d'ICO, guidé par la communauté"
-      }
-    },
-    "principles": {
-      "decentralized_first": {
-        "title": "Décentralisation en premier",
-        "description": "Lancé équitablement sans prémine ni ICO. Guidé par la communauté pour une décentralisation maximale."
-      },
-      "secure_reliable": {
-        "title": "Sécurisé & fiable",
-        "description": "Construit sur le consensus Proof-of-Work (Autolykos) et le modèle eUTXO innovant."
-      },
-      "powerful_contracts": {
-        "title": "Contrats puissants",
-        "description": "ErgoScript permet des applications financières sécurisées difficiles à implémenter de manière sûre dans les modèles basés sur les comptes."
-      },
-      "long_term_focus": {
-        "title": "Vision à long terme",
-        "description": "Conçu pour la résilience avec un accent sur l'utilité dans le monde réel plutôt que la spéculation."
-      }
-    },
-    "core_principles": {
-      "title": "Principes",
-      "principles": "fondamentaux",
-      "subtitle": "Fondé sur des valeurs fondamentales garantissant la durabilité à long terme et l'utilité dans le monde réel"
-    },
-    "technologies": {
-      "proof_of_work": {
-        "title": "Proof-of-Work (PoW)",
-        "subtitle": "Sécurité maximale",
-        "description": "L'algorithme Autolykos est résistant aux ASIC, garantissant une distribution équitable et une sécurité robuste."
-      },
-      "extended_utxo": {
-        "title": "UTXO étendu",
-        "subtitle": "Argent intelligent",
-        "description": "Permet des smart contracts complexes avec une meilleure évolutivité et des frais prévisibles."
-      },
-      "sigma_protocols": {
-        "title": "Protocoles Sigma",
-        "subtitle": "Cryptographie avancée",
-        "description": "Permet la confidentialité et les primitives crypto avancées (seuil/multisig, constructions de type ring)."
-      }
-    },
-    "key_technologies": {
-      "title": "Technologies",
-      "technologies": "clés",
-      "subtitle": "Une cryptographie avancée et des mécanismes de consensus innovants alimentent la plateforme Ergo"
-    },
-    "learn_more": "En savoir plus",
-    "code_example": {
-      "title": "Exemple ErgoScript : Contrat à verrouillage temporel",
-      "comment_after": "Après l'échéance, seul le destinataire peut dépenser",
-      "comment_before": "Avant l'échéance, seul l'expéditeur peut dépenser"
-    },
-    "what_makes_different": {
-      "what_makes": "CE QUI REND",
-      "ergo_different": "ERGO DIFFÉRENT",
-      "subtitle": "Ergo combine des techniques cryptographiques éprouvées avec une conception blockchain innovante pour créer une plateforme sécurisée, évolutive et durable"
-    },
-    "pillars": {
-      "fair_launch_pow": {
-        "title": "LANCEMENT ÉQUITABLE & PROOF-OF-WORK",
-        "description": "Lancé sans ICO ni prémine, sécurisé par Autolykos v2 – un algorithme Proof-of-Work résistant aux ASIC et économe en énergie garantissant une distribution équitable et une sécurité robuste dès le premier jour."
-      },
-      "eutxo_ergoscript": {
-        "title": "eUTXO & ERGOSCRIPT POUR LA DEFI AVANCÉE",
-        "description": "Le modèle UTXO étendu combiné à notre puissant langage, ErgoScript, permet des applications financières hautement sécurisées, prévisibles et expressives, repoussant les limites de la DeFi."
-      },
-      "storage_rent_sustainability": {
-        "title": "STORAGE RENT POUR LA DURABILITÉ À LONG TERME",
-        "description": "Un mécanisme novateur garantissant la santé du réseau et des coûts opérationnels prévisibles en recyclant les frais des données inutilisées («poussière») vers les mineurs, prévenant le gonflement et maintenant l'efficacité de la chaîne."
-      },
-      "research_driven": {
-        "title": "INNOVATION BASÉE SUR LA RECHERCHE",
-        "description": "Construit sur des recherches académiques évaluées par des pairs et des premiers principes, Ergo favorise des solutions robustes et révolutionnaires conçues pour une longévité dans le monde réel."
-      },
-      "optional_privacy": {
-        "title": "CONFIDENTIALITÉ OPTIONNELLE ROBUSTE (Σ-PROTOCOLES)",
-        "description": "Ergo offre des fonctionnalités de confidentialité flexibles alimentées par les protocoles Sigma, permettant des multi-signatures sécurisées, des ring signatures et des preuves à divulgation nulle de connaissance pour des options de confidentialité sur mesure dans les transactions."
-      },
-      "community_led": {
-        "title": "DÉVELOPPEMENT GUIDÉ PAR LA COMMUNAUTÉ",
-        "description": "Un projet vraiment décentralisé et open source où le développement est mené par des membres passionnés de la communauté et des développeurs du monde entier, garantissant que le protocole reste libre de tout contrôle centralisé."
-      }
-    },
-    "faq": {
-      "title": "FAQ",
-      "eutxo_model": {
-        "question": "Qu'est-ce que le modèle eUTXO ?",
-        "answer": "L'eUTXO est une extension de l'UTXO de Bitcoin permettant des smart contracts expressifs et parallélisables avec des coûts d'exécution prévisibles."
-      },
-      "sigma_protocols": {
-        "question": "Que sont les protocoles Sigma sur Ergo ?",
-        "answer": "Les protocoles Sigma sont des preuves cryptographiques natives permettant le seuil/multisig et la confidentialité sans configuration de confiance."
-      },
-      "proof_of_work": {
-        "question": "Pourquoi le Proof-of-Work pour Ergo ?",
-        "answer": "Le PoW (Autolykos) maintient le minage accessible (résistant aux ASIC), soutient la décentralisation et possède un solide bilan de sécurité."
-      }
-    },
-    "cta": {
-      "title": "Prêt à",
-      "dive_in": "plonger",
-      "description": "Votre voyage dans l'écosystème Ergo n'est qu'à quelques clics. Obtenez un portefeuille sécurisé et commencez à explorer l'avenir de la finance.",
-      "buttons": {
-        "get_wallet": "Obtenir un portefeuille Ergo",
-        "explore_ecosystem": "Explorer l'écosystème",
-        "documentation": "Documentation"
-      }
-    },
-    "last_updated": "Dernière mise à jour"
   }
 }

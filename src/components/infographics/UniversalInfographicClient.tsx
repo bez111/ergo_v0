@@ -2,9 +2,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import React,{ useState } from 'react';
+import { Link } from '@/i18n/navigation';
+import { downloadAsPng } from '@/lib/download-image';
+import { shareImage } from '@/lib/seo/share-image';
 import {
   CalendarDays,
   Clock,
@@ -36,14 +38,10 @@ import { BackgroundWrapper } from '@/components/home/background-wrapper';
 import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { EmbedCode } from '@/components/infographics/EmbedCode';
-import { 
-  InfographicMeta, 
-  CATEGORY_LABELS, 
-  LEVEL_LABELS,
-} from '@/types/infographic';
+import { InfographicMeta, CATEGORY_LABELS, LEVEL_LABELS } from '@/types/infographic';
 
 interface UniversalInfographicClientProps {
   infographic: InfographicMeta;
@@ -79,18 +77,9 @@ const getIcon = (iconName?: string) => {
 export function UniversalInfographicClient({ infographic }: UniversalInfographicClientProps) {
   const [isImageExpanded, setIsImageExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [shareUrl, setShareUrl] = useState('');
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-    if (typeof window !== 'undefined') {
-      setShareUrl(window.location.href);
-    }
-  }, []);
+  const shareUrl = `https://www.ergoblockchain.org/infographics/${infographic.slug}`;
 
   const handleCopyLink = async () => {
-    if (!shareUrl || typeof navigator === 'undefined') return;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
@@ -101,7 +90,6 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
   };
 
   const openSharePopup = (url: string) => {
-    if (typeof window === 'undefined') return;
     const width = 600;
     const height = 400;
     const left = window.screenX + (window.outerWidth - width) / 2;
@@ -113,32 +101,10 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
     );
   };
 
-  // Get full image URL for sharing
-  const getImageUrl = () => {
-    if (typeof window === 'undefined') return '';
-    return `${window.location.origin}${infographic.fullImageUrl}`;
-  };
-
-  const handleDownload = async () => {
-    const imageUrl = getImageUrl();
-    if (!imageUrl) return;
-    
-    try {
-      const response = await fetch(imageUrl);
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `${infographic.slug}.png`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-    } catch {
-      // Fallback: open in new tab
-      window.open(imageUrl, '_blank');
-    }
-  };
+  const handleDownload = () =>
+    downloadAsPng(infographic.fullImageUrl, infographic.slug).catch(() => {
+      window.open(infographic.fullImageUrl, '_blank', 'noopener');
+    });
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -186,10 +152,7 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
           />
 
           {/* Header */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+          <header
             className="flex flex-col gap-4 border-b border-white/5 pb-6 mb-8"
           >
             {/* Meta info */}
@@ -246,59 +209,38 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                 ))}
               </div>
             )}
-          </motion.header>
+          </header>
 
           {/* Main infographic image */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-12"
-          >
-            <div 
-              className="overflow-hidden rounded-xl border border-white/10 bg-black/40 shadow-xl shadow-black/40 cursor-pointer group relative"
+          <section className="mb-12">
+            <button
+              type="button"
+              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-black/40 shadow-xl shadow-black/40"
               onClick={() => setIsImageExpanded(true)}
+              aria-haspopup="dialog"
             >
-              <div className="relative w-full">
-                {/* Using picture element for WebP/AVIF with PNG fallback */}
-                <picture>
-                  <source 
-                    srcSet={fullImageUrl.replace(/\.(png|jpg|jpeg)$/i, '.avif')} 
-                    type="image/avif" 
-                  />
-                  <source 
-                    srcSet={fullImageUrl.replace(/\.(png|jpg|jpeg)$/i, '.webp')} 
-                    type="image/webp" 
-                  />
-                  <img
-                    src={fullImageUrl}
-                    alt={imageAlt}
-                    width={1600}
-                    height={900}
-                    loading="eager"
-                    decoding="async"
-                    className="h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                    style={{ aspectRatio: '16/9' }}
-                  />
-                </picture>
-                {/* Hover overlay */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <div className="flex items-center gap-2 text-white text-lg font-semibold">
-                    <ZoomIn className="w-6 h-6" />
-                    <span>Click to Enlarge</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.section>
+              <Image
+                src={fullImageUrl}
+                alt={imageAlt}
+                width={2752}
+                height={1536}
+                priority
+                sizes="(min-width: 1088px) 1024px, 100vw"
+                className="h-auto w-full"
+              />
+              <span className="absolute inset-0 flex items-center justify-center gap-2 bg-black/50 text-lg font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <ZoomIn className="h-6 w-6" aria-hidden="true" />
+                Click to Enlarge
+              </span>
+            </button>
+          </section>
 
-          {/* Share bar - suppressHydrationWarning to handle client-only content */}
-          <section className="mb-10" suppressHydrationWarning>
-            {isMounted ? (
+          {/* Share bar */}
+          <section className="mb-10">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="text-sm text-neutral-400">
                   <span className="font-medium text-neutral-100">Share this infographic</span>
-                  <span className="hidden sm:inline text-neutral-500"> — help others discover Ergo</span>
+                  <span className="hidden sm:inline text-neutral-400"> — help others discover Ergo</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button
@@ -336,12 +278,11 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                     variant="outline"
                     size="sm"
                     className="border-white/10 bg-black/60 text-xs hover:bg-white/10 hover:border-orange-500/50"
-                    onClick={() => {
-                      const imageUrl = getImageUrl();
+                    onClick={() =>
                       openSharePopup(
-                        `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(shareUrl)}&media=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(title)}`
-                      );
-                    }}
+                        `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(shareUrl)}&media=${encodeURIComponent(`https://www.ergoblockchain.org${shareImage(fullImageUrl)}`)}&description=${encodeURIComponent(title)}`
+                      )
+                    }
                   >
                     <Share2 className="h-3.5 w-3.5" />
                     <span>Pinterest</span>
@@ -370,32 +311,15 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                   </Button>
                 </div>
               </div>
-            ) : (
-              <div className="h-12" /> 
-            )}
           </section>
 
           {/* Expanded image dialog */}
           <Dialog open={isImageExpanded} onOpenChange={setIsImageExpanded}>
             <DialogContent className="max-w-[95vw] max-h-[95vh] p-4 bg-black/95 border-white/10">
               <DialogTitle className="sr-only">{title} - Full Size</DialogTitle>
-              <div className="relative w-full h-full flex items-center justify-center">
-                <picture>
-                  <source 
-                    srcSet={fullImageUrl.replace(/\.(png|jpg|jpeg)$/i, '.avif')} 
-                    type="image/avif" 
-                  />
-                  <source 
-                    srcSet={fullImageUrl.replace(/\.(png|jpg|jpeg)$/i, '.webp')} 
-                    type="image/webp" 
-                  />
-                  <img
-                    src={fullImageUrl}
-                    alt={imageAlt}
-                    className="max-w-full max-h-[85vh] object-contain"
-                  />
-                </picture>
-              </div>
+              {/* The original file, so that small print stays readable. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={fullImageUrl} alt={imageAlt} className="mx-auto max-h-[85vh] max-w-full object-contain" />
             </DialogContent>
           </Dialog>
 
@@ -405,17 +329,13 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
               
               {/* About section */}
               {aboutContent && aboutContent.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                >
+                <div>
                   <Card className="border-white/10 bg-black/40">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-lg font-semibold text-white">
+                      <h2 className="flex items-center gap-2 text-lg font-semibold leading-none tracking-tight text-white">
                         <Shield className="h-5 w-5 text-orange-400" />
                         About This Infographic
-                      </CardTitle>
+                      </h2>
                     </CardHeader>
                     <CardContent className="space-y-3 text-sm text-neutral-300">
                       {aboutContent.map((paragraph, index) => (
@@ -423,22 +343,18 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                       ))}
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               )}
 
               {/* Comparison Systems (for vs-style infographics) */}
               {comparisonSystems && comparisonSystems.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.35 }}
-                >
+                <div>
                   <Card className="border-white/10 bg-black/40">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-lg font-semibold text-white">
+                      <h2 className="flex items-center gap-2 text-lg font-semibold leading-none tracking-tight text-white">
                         <Scale className="h-5 w-5 text-orange-400" />
                         Systems Compared
-                      </CardTitle>
+                      </h2>
                     </CardHeader>
                     <CardContent>
                       <div className="grid md:grid-cols-3 gap-6">
@@ -453,11 +369,11 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                                 <p className="text-xs text-neutral-400">{system.subtitle}</p>
                               </div>
                               {system.isHighlighted ? (
-                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-500/20 border border-orange-500/40">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-500/20 border border-orange-500/40">
                                   <Banknote className="w-5 h-5 text-orange-400" />
                                 </div>
                               ) : (
-                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 border border-white/20">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/20">
                                   <Scale className="w-5 h-5 text-neutral-300" />
                                 </div>
                               )}
@@ -478,25 +394,20 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               )}
 
               {/* Custom sections */}
               {customSections && customSections.map((section, index) => {
                 const IconComponent = getIcon(section.icon);
                 return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.35 + index * 0.05 }}
-                  >
+                  <div key={index}>
                     <Card className="border-white/10 bg-black/40">
                       <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-lg font-semibold text-white">
+                        <h2 className="flex items-center gap-2 text-lg font-semibold leading-none tracking-tight text-white">
                           <IconComponent className="h-5 w-5 text-orange-400" />
                           {section.title}
-                        </CardTitle>
+                        </h2>
                       </CardHeader>
                       <CardContent className="text-sm text-neutral-300">
                         {Array.isArray(section.content) ? (
@@ -513,23 +424,19 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                         )}
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 );
               })}
 
               {/* Key Points */}
               {keyPoints && keyPoints.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
-                >
+                <div>
                   <Card className="border-white/10 bg-black/40">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-lg font-semibold text-white">
+                      <h2 className="flex items-center gap-2 text-lg font-semibold leading-none tracking-tight text-white">
                         <CheckCircle className="h-5 w-5 text-orange-400" />
                         Key Points
-                      </CardTitle>
+                      </h2>
                     </CardHeader>
                     <CardContent>
                       <div className="grid gap-3">
@@ -542,22 +449,18 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               )}
 
               {/* How to Read */}
               {howToRead && howToRead.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.45 }}
-                >
+                <div>
                   <Card className="border-white/10 bg-black/40">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-lg font-semibold text-white">
+                      <h2 className="flex items-center gap-2 text-lg font-semibold leading-none tracking-tight text-white">
                         <Eye className="h-5 w-5 text-orange-400" />
                         How to Read This Infographic
-                      </CardTitle>
+                      </h2>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-2">
@@ -572,22 +475,18 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               )}
 
               {/* Related Topics */}
               {relatedTopics && relatedTopics.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.5 }}
-                >
+                <div>
                   <Card className="border-white/10 bg-black/40">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-lg font-semibold text-white">
+                      <h2 className="flex items-center gap-2 text-lg font-semibold leading-none tracking-tight text-white">
                         <Target className="h-5 w-5 text-orange-400" />
                         Related Topics
-                      </CardTitle>
+                      </h2>
                     </CardHeader>
                     <CardContent>
                       <div className="flex flex-wrap gap-2">
@@ -603,28 +502,18 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               )}
             </div>
           )}
 
           {/* Embed code section */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-12 mb-12"
-          >
+          <section className="mt-12 mb-12">
             <EmbedCode infographic={infographic} />
-          </motion.section>
+          </section>
 
           {/* Bottom CTA */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-center"
-          >
+          <section className="text-center">
             <div className="bg-black/60 border border-white/10 rounded-2xl p-8">
               <h2 className="text-2xl font-bold text-white mb-4">
                 Explore More Ergo Infographics
@@ -643,12 +532,10 @@ export function UniversalInfographicClient({ infographic }: UniversalInfographic
                 </Link>
               </Button>
             </div>
-          </motion.section>
+          </section>
 
         </div>
       </div>
     </BackgroundWrapper>
   );
 }
-
-export default UniversalInfographicClient;

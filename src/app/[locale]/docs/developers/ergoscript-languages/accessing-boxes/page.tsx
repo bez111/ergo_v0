@@ -1,42 +1,10 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/accessing-boxes")
 
 export default function AccessingBoxesPage() {
   return (
@@ -110,7 +78,7 @@ export default function AccessingBoxesPage() {
         </div>
 
         <h3 className="text-xl font-bold text-cyan-400 mb-3">Basic Box Properties</h3>
-        <CodeBlock>{`// Accessing basic box properties
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`// Accessing basic box properties
 val boxValue = SELF.value                    // Get the ERG value in NanoERGs
 val boxId = SELF.id                         // Get the unique box ID
 val boxBytes = SELF.bytes                   // Get serialized box content
@@ -122,7 +90,7 @@ val propositionBytes = SELF.propositionBytes // Get the spending condition`}</Co
           Registers R4-R9 can store arbitrary typed data. Here's how to access them safely:
         </div>
 
-        <CodeBlock>{`// Accessing registers with type checking
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`// Accessing registers with type checking
 val r4Data = SELF.R4[Coll[Byte]].get       // Get R4 as byte collection (throws if empty)
 val r5Value = SELF.R5[Long].get             // Get R5 as Long (throws if empty)
 val r6Option = SELF.R6[Int]                 // Get R6 as Option[Int] (safe)
@@ -140,7 +108,7 @@ val hasR5 = SELF.R5[Long].isDefined`}</CodeBlock>
           Tokens are stored as a collection of (TokenId, Amount) pairs:
         </div>
 
-        <CodeBlock>{`// Accessing tokens
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`// Accessing tokens
 val allTokens = SELF.tokens                 // Get all tokens as Coll[(Coll[Byte], Long)]
 val tokenCount = SELF.tokens.size           // Number of different tokens
 
@@ -161,7 +129,7 @@ val tokenExists = SELF.tokens.exists { (tokenPair: (Coll[Byte], Long)) =>
           Contracts often need to examine other boxes in the transaction:
         </div>
 
-        <CodeBlock>{`// Accessing transaction boxes
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`// Accessing transaction boxes
 val allInputs = INPUTS                      // All input boxes
 val allOutputs = OUTPUTS                    // All output boxes
 val firstInput = INPUTS(0)                  // First input box
@@ -181,7 +149,7 @@ val boxesWithTokens = OUTPUTS.filter { (box: Box) => box.tokens.size > 0 }`}</Co
         </div>
 
         <h3 className="text-xl font-bold text-cyan-400 mb-3">Data Storage and Retrieval</h3>
-        <CodeBlock>{`// Example: Oracle box storing price data
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`// Example: Oracle box storing price data
 val oracleBox = CONTEXT.dataInputs(0)      // Reference oracle as data input
 val currentPrice = oracleBox.R4[Long].get  // Price stored in R4
 val timestamp = oracleBox.R5[Long].get     // Timestamp in R5
@@ -190,7 +158,7 @@ val isValidPrice = timestamp > HEIGHT - 10 // Price is recent (within 10 blocks)
 sigmaProp(isValidPrice && currentPrice > 1000000L)`}</CodeBlock>
 
         <h3 className="text-xl font-bold text-cyan-400 mb-3">Token Validation</h3>
-        <CodeBlock>{`// Example: Ensuring specific token is preserved
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`// Example: Ensuring specific token is preserved
 val requiredTokenId = fromBase16("1234567890abcdef...")
 val inputTokenAmount = SELF.tokens.fold(0L, { (acc: Long, token: (Coll[Byte], Long)) =>
   if (token._1 == requiredTokenId) acc + token._2 else acc

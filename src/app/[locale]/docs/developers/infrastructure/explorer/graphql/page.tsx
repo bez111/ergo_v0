@@ -1,20 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import {
-  Globe,
-  Code,
-  Server,
-  Package,
-  GitBranch,
-  Info,
-  ChevronRight,
-  ExternalLink,
-  Zap,
-  Settings,
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Code, Server, Package, Info, ChevronRight, ExternalLink, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/explorer/graphql")
 
 export default function GraphQLPage() {
   return (
@@ -139,7 +129,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-blue-300 mb-2">Fetching Box Details with Assets</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`query {
   boxes(boxId: "your_box_id") {
     boxId
@@ -157,7 +147,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-blue-300 mb-2">Fetching Transactions for Specific Addresses</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`query {
   transactions(addresses: ["address1", "address2"]) {
     transactionId
@@ -170,7 +160,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-blue-300 mb-2">Fetching Balance for a List of Addresses</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`query {
   addresses(addresses: ["address1", "address2"]) {
     address
@@ -188,7 +178,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-blue-300 mb-2">Fetching Details of Specific Tokens</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`query {
   tokens(tokenIds: ["token_id1", "token_id2"]) {
     tokenId
@@ -202,7 +192,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-blue-300 mb-2">Fetching State of the Blockchain</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`query {
   state {
     blockId
@@ -218,7 +208,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-blue-300 mb-2">Fetching the First 10 Transactions</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`query {
   transactions(take: 10) {
     transactionId
@@ -240,7 +230,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-blue-300 mb-2">Advanced: Boxes Created Between Block Heights</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`query {
   boxes(minHeight: 1000, maxHeight: 2000) {
     boxId
@@ -254,7 +244,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-blue-300 mb-2">Advanced: First 5 Transactions & Their Boxes</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`query {
   transactions(take: 5) {
     transactionId
@@ -274,7 +264,7 @@ export default function GraphQLPage() {
 
           <div className="mb-6">
             <h3 className="text-lg font-semibold text-purple-300 mb-2">Mutation: Submit Transaction</h3>
-            <pre className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
+            <pre tabIndex={0} className="text-green-400 text-sm bg-neutral-900 p-3 rounded overflow-x-auto mb-2">
 {`mutation {
   submitTransaction(signedTransaction: {
     id: "your_transaction_id",

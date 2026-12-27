@@ -1,17 +1,10 @@
 {
   "wallet": {
     "title": "Carteiras",
-    "subtitle": "Proteja seu ERG",
     "description": "Carteiras seguras para Ergo",
-    "download": "Baixar",
-    "webWallet": "Carteira Web",
-    "mobileWallet": "Carteira Móvel",
-    "desktopWallet": "Carteira Desktop",
-    "hardwareWallet": "Carteira Hardware",
     "seo": {
-      "title": "Carteiras - Armazenamento Seguro de ERG | Plataforma Ergo",
+      "title": "Carteiras - Armazenamento Seguro de ERG",
       "description": "Encontre as melhores carteiras Ergo para armazenamento seguro e transações de ERG.",
-      "keywords": "carteira Ergo, armazenamento ERG, Nautilus, SAFEW, carteira móvel",
       "ogTitle": "Carteiras Ergo - Armazenamento Seguro de ERG",
       "ogDescription": "Encontre as melhores carteiras Ergo para armazenamento seguro e transações de ERG.",
       "twitterTitle": "Carteiras Ergo - Armazenamento Seguro de ERG",
@@ -19,55 +12,27 @@
     },
     "types": {
       "mobile": {
-        "title": "Carteiras Móveis",
         "description": "Carteiras para iOS e Android"
       },
       "desktop": {
-        "title": "Carteiras Desktop",
         "description": "Carteiras para Windows, Mac e Linux"
       },
       "hardware": {
-        "title": "Carteiras Hardware",
         "description": "Soluções de armazenamento frio"
       },
       "web": {
-        "title": "Carteiras Web",
         "description": "Carteiras baseadas em navegador"
       }
     },
-    "features": {
-      "security": "Segurança",
-      "usability": "Facilidade de Uso",
-      "features": "Recursos",
-      "platforms": "Plataformas"
-    },
     "recommended": {
-      "title": "Carteiras Recomendadas",
       "description": "Nossas melhores escolhas para diferentes casos de uso"
     },
-    "security_first": "Segurança em Primeiro Lugar",
-    "desktop_mobile_mobile_browser_extension_browser": "Desktop\",\n  mobile: \"Mobile\",\n  \"browser-extension\": \"Browser",
-    "hardware_paper_paper_node_node": "Hardware\",\n  paper: \"paper\",\n  node: \"node",
-    "chrome_firefox_android_ios": "Chrome\", \"Firefox\", \"Android\", \"iOS",
-    "windows_macos_linux": "Windows\", \"macOS\", \"Linux",
-    "full_node_integration_enhanced_privacy": "Integração com Nó Completo\", \"Privacidade Aprimorada\", \"Cofre Offline\", \"Gerenciamento de Tokens",
-    "desktop_isofficial_true_isrecommended_true": "Desktop\",\n    isOfficial: true,\n    isRecommended: true,\n    websiteUrl: \"https://satergo.com/",
-    "ergomixer_privacy_quick_setup_no_download_required": "Privacidade com ErgoMixer\", \"Configuração Rápida\", \"Sem Download Necessário",
-    "browser_websiteurl_https_safew_org": "Browser\",\n    websiteUrl: \"https://safew.org/",
-    "multi_signature_mobile_first_user_friendly": "Múltiplas Assinaturas\", \"Prioridade Mobile\", \"Fácil de Usar",
-    "cold_storage_physical_confirmation_recovery_phrase": "Armazenamento Frio\", \"Confirmação Física\", \"Frase de Recuperação",
-    "hardware_websiteurl_https_www_ledger_com": "Hardware\",\n    websiteUrl: \"https://www.ledger.com/",
-    "cold_storage_no_internet_required_printable_keys": "Armazenamento Frio\", \"Sem Internet Necessária\", \"Chaves Imprimíveis",
-    "full_node_integration_cli_api_access_cold_storage": "Integração com Nó Completo\", \"Acesso CLI/API\", \"Armazenamento Frio",
-    "offline_key_generation_and_storage": "Geração e armazenamento de chaves offline para máxima segurança.",
-    "offer_price": "Offer',\n            price:",
-    "aggregaterating_ratingvalue": "AggregateRating',\n            ratingValue:",
     "schema": {
       "name": "Carteiras Ergo",
       "description": "Coleção de carteiras seguras para a blockchain Ergo",
       "wallets": {
         "nautilus": {
-          "name": "Carteira Nautilus",
+          "name": "Nautilus Wallet",
           "description": "Carteira extensão de navegador repleta de recursos para Ergo com conectividade dApp"
         },
         "satergo": {
@@ -99,35 +64,19 @@
           "answer": "Nautilus é uma escolha popular para NFTs Ergo graças às integrações com marketplaces (ex.: SkyHarbor). SAFEW também suporta NFTs com um visualizador avançado de tokens."
         }
       ]
-    },
-    "ui": {
-      "features": "Recursos",
-      "visitWebsite": "Visitar Site",
-      "download": "Baixar",
-      "securityTitle": "Segurança em Primeiro Lugar",
-      "securityNote": "Sempre baixe carteiras de fontes oficiais e verifique checksums para máxima segurança.",
-      "platforms": "Plataformas",
-      "users": "Usuários",
-      "rating": "Avaliação",
-      "recommended": "Recomendado",
-      "official": "Oficial",
-      "allWallets": "Todas as Carteiras",
-      "filterBy": "Filtrar por:",
-      "searchWallets": "Buscar carteiras...",
-      "noWalletsFound": "Nenhuma carteira encontrada com os seus critérios."
     }
   },
   "walletClient": {
     "hero": {
       "title": "Carteiras",
       "titleHighlight": "Ergo",
-      "subtitle": "Proteja seu ERG com carteiras prontas para produção",
+      "subtitle": "Proteja seu ERG com carteiras consolidadas e não custodiais",
       "description": "De extensões de navegador a dispositivos hardware — escolha a carteira perfeita para suas necessidades de segurança. Todas as carteiras são não custodiais, dando a você controle total dos seus fundos."
     },
     "quickStart": {
       "title": "Início Rápido",
       "nautilus": {
-        "name": "Carteira Nautilus",
+        "name": "Nautilus Wallet",
         "subtitle": "Navegador - Mais Popular"
       },
       "satergo": {
@@ -151,11 +100,10 @@
     },
     "allWallets": {
       "title": "Todas as Carteiras",
-      "subtitle": "opções seguras para armazenar seu ERG"
+      "subtitle": "{count, plural, one {# opção segura} other {# opções seguras}} para guardar seus ERG"
     },
     "labels": {
       "recommended": "Recomendado",
-      "loading": "Carregando carteiras...",
       "download": "Baixar",
       "visit": "Visitar",
       "securityLevels": {
@@ -168,7 +116,15 @@
         "cold": "Fria",
         "hybrid": "Híbrida"
       },
-      "verified": "Verificado em"
+      "verified": "Verificado em",
+      "categories": {
+        "browser": "Navegador",
+        "desktop": "Computador",
+        "mobile": "Celular",
+        "hardware": "Hardware",
+        "paper": "Papel"
+      },
+      "phishingWarning": "Confira o endereço do site antes de instalar ou conectar. Páginas falsas de carteiras são comuns."
     },
     "whatsNext": {
       "title": "O que vem",
@@ -191,129 +147,33 @@
     },
     "wallets": {
       "nautilus": {
-        "name": "Carteira Nautilus",
-        "description": "Carteira extensão de navegador repleta de recursos com conectividade dApp e recursos DeFi avançados",
-        "features": [
-          "Integração com dApps",
-          "Suporte a Carteira Hardware",
-          "Multi-assinatura",
-          "Gestão de Tokens",
-          "Pronta para DeFi"
-        ]
+        "name": "Nautilus Wallet",
+        "description": "Carteira extensão de navegador repleta de recursos com conectividade dApp e recursos DeFi avançados"
       },
       "satergo": {
         "name": "Carteira Satergo",
-        "description": "Carteira desktop com integração de nó completo e recursos avançados de privacidade",
-        "features": [
-          "Nó Completo",
-          "Integração ErgoMixer",
-          "Privacidade Avançada",
-          "Multi-conta",
-          "Armazenamento Frio"
-        ]
+        "description": "Carteira desktop com integração de nó completo e recursos avançados de privacidade"
       },
       "ergo-wallet-android": {
         "name": "Carteira Ergo (Android)",
-        "description": "Carteira móvel oficial para Android com leitura de QR e interface simples",
-        "features": [
-          "Leitura de QR",
-          "Interface Simples",
-          "Backup e Restauração",
-          "Multilíngue",
-          "Assinatura Offline"
-        ]
+        "description": "Carteira móvel oficial para Android com leitura de QR e interface simples"
       },
       "ergo-wallet-ios": {
         "name": "Carteira Ergo (iOS)",
-        "description": "Carteira móvel oficial para iOS com design intuitivo e armazenamento seguro",
-        "features": [
-          "Touch ID",
-          "Face ID",
-          "Backup iCloud",
-          "Interface Simples",
-          "Enclave Seguro"
-        ]
+        "description": "Carteira móvel oficial para iOS com design intuitivo e armazenamento seguro"
       },
       "safew": {
         "name": "SAFEW",
-        "description": "Carteira Ergo Simples e Rápida — carteira desktop leve com recursos essenciais",
-        "features": [
-          "Leve",
-          "Sincronização Rápida",
-          "Múltiplas Contas",
-          "Suporte a Tokens",
-          "Interface Simples"
-        ]
+        "description": "Carteira Ergo Simples e Rápida — carteira desktop leve com recursos essenciais"
       },
       "ledger": {
         "name": "Carteira Hardware Ledger",
-        "description": "Solução de armazenamento frio com suporte Ergo para máxima segurança",
-        "features": [
-          "Armazenamento Frio",
-          "Segurança Hardware",
-          "Proteção por PIN",
-          "Frase de Recuperação",
-          "Assinatura Offline"
-        ]
+        "description": "Solução de armazenamento frio com suporte Ergo para máxima segurança"
       },
       "ergo-paper-wallet": {
         "name": "Carteira de Papel Ergo",
-        "description": "Gere carteiras de papel seguras para armazenamento frio de ERG",
-        "features": [
-          "Geração Offline",
-          "Armazenamento Frio",
-          "Sem Cadastro",
-          "Código Aberto",
-          "Segurança Máxima"
-        ]
+        "description": "Gere carteiras de papel seguras para armazenamento frio de ERG"
       }
-    },
-    "categories": {
-      "Desktop": "Desktop",
-      "Mobile": "Móvel",
-      "Browser": "Navegador",
-      "Hardware": "Hardware",
-      "Paper": "Papel"
-    },
-    "securityLevels": {
-      "High": "Alto",
-      "Very High": "Muito Alto",
-      "Maximum": "Máximo"
-    },
-    "walletTypes": {
-      "Hot": "Quente",
-      "Cold": "Fria",
-      "Hybrid": "Híbrida"
-    }
-  },
-  "walletsData": {
-    "nautilus": {
-      "description": "Carteira extensão de navegador repleta de recursos com conectividade dApp e recursos DeFi avançados",
-      "name": "Carteira Nautilus"
-    },
-    "satergo": {
-      "description": "Carteira desktop com integração de nó completo e recursos avançados de privacidade",
-      "name": "Carteira Satergo"
-    },
-    "ergo-wallet-android": {
-      "description": "Carteira móvel oficial para Android com leitura de QR e interface simples",
-      "name": "Carteira Ergo (Android)"
-    },
-    "ergo-wallet-ios": {
-      "description": "Carteira móvel oficial para iOS com design intuitivo e armazenamento seguro",
-      "name": "Carteira Ergo (iOS)"
-    },
-    "safew": {
-      "description": "Carteira Ergo Simples e Rápida — carteira desktop leve com recursos essenciais",
-      "name": "SAFEW"
-    },
-    "ledger": {
-      "description": "Solução de armazenamento frio com suporte Ergo para máxima segurança",
-      "name": "Carteira Hardware Ledger"
-    },
-    "ergo-paper-wallet": {
-      "description": "Gere carteiras de papel seguras para armazenamento frio de ERG",
-      "name": "Carteira de Papel Ergo"
     }
   }
 }

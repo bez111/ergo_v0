@@ -23,7 +23,7 @@ export const useCases: UseCase[] = [
     icon: "shield",
     title: "Privacy & Confidentiality",
     subtitle: "Financial privacy in an increasingly surveilled world",
-    description: "Non-custodial mixers, stealth addresses, zero-knowledge proofs for complete privacy.",
+    description: "Non-custodial mixing, stealth addresses and zero-knowledge proofs: privacy tools that you choose to use.",
     tags: ["Mixer", "Stealth", "Zero-Knowledge"],
     supportedProjects: ["ErgoMixer"],
   },

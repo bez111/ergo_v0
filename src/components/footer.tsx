@@ -1,5 +1,3 @@
-"use client"
-
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { Github } from "lucide-react"
@@ -60,58 +58,67 @@ interface FooterColumn {
 }
 
 export function Footer() {
-  const portalName = useTranslations("interfaceLabels")
   const navigation = useTranslations("navigation")
+  const menu = useTranslations("navigation.menu")
   const t = useTranslations("footer")
+  const common = useTranslations("common")
+  const miners = useTranslations("minersPage.breadcrumbs")
+
+  const legal = [
+    ["privacy", common("privacy")],
+    ["terms", t("terms")],
+    ["risk", t("risk")],
+    ["security", t("security")],
+    ["official-domains", t("officialDomains")],
+  ]
 
   const columns: FooterColumn[] = [
     {
-      title: t("platform") || "Platform",
+      title: t("agentsTitle"),
       links: [
-        { label: t("technology") || "Technology", href: "/technology" },
-        { label: t("useCases") || "Use Cases", href: "/use" },
-        { label: t("ecosystem") || "Ecosystem", href: "/ecosystem" },
+        { label: menu("how"), href: "/agent-economy" },
+        { label: menu("quickstart"), href: "/build/quickstart" },
+        { label: menu("compare"), href: "/agent-economy/vs" },
+        { label: menu("projects"), href: "/agent-economy/projects" },
+        { label: menu("status"), href: "/agent-economy/status" },
+        { label: t("demos"), href: "/demos" },
+        { label: t("agents"), href: "/agents" },
+      ],
+    },
+    {
+      title: t("build"),
+      links: [
+        { label: menu("playground"), href: "/build/playground" },
+        { label: menu("patterns"), href: "/patterns" },
+        { label: menu("tools"), href: "/build/services" },
+        { label: common("developers"), href: "/developers" },
+        { label: menu("docs"), href: "/docs" },
+        { label: t("grants"), href: "/ecosystem/grants" },
+      ],
+    },
+    {
+      title: t("aboutErgo"),
+      links: [
+        { label: "ergoplatform.org", href: "https://ergoplatform.org/", external: true },
+        { label: menu("ergoDocs"), href: "https://docs.ergoplatform.com/", external: true },
+        { label: t("startHere"), href: "/start" },
+        { label: t("wallets"), href: "/wallet" },
+        { label: t("ecosystem"), href: "/ecosystem" },
+        { label: t("technology"), href: "/technology" },
+        { label: miners("miners"), href: "/miners" },
+        { label: t("glossary"), href: "/learn/glossary" },
+      ],
+    },
+    {
+      title: t("thisSite"),
+      links: [
+        { label: t("blog"), href: "/blog" },
+        { label: navigation("community"), href: "/start/community" },
+        { label: t("faq"), href: "/faq" },
+        { label: t("compare"), href: "/compare" },
+        { label: t("infographics"), href: "/infographics" },
+        { label: t("playbooks"), href: "/playbooks" },
         { label: "Ergo Watch", href: "/ergo-watch" },
-        { label: t("compare") || "Compare", href: "/compare" },
-        { label: t("wallets") || "Wallets", href: "/wallet" },
-        { label: t("infographics") || "Infographics", href: "/infographics" },
-      ],
-    },
-    {
-      title: t("learnTitle") || "Learn",
-      links: [
-        { label: t("startHere") || "Start Here", href: "/start" },
-        { label: t("documentation") || "Documentation", href: "/docs" },
-        { label: t("glossary") || "Glossary", href: "/learn/glossary" },
-        { label: t("faq") || "FAQ", href: "/faq" },
-        { label: t("playbooks") || "Playbooks", href: "/playbooks" },
-        { label: t("patterns") || "Dev Patterns", href: "/patterns" },
-      ],
-    },
-    {
-      title: t("community") || "Community",
-      links: [
-        { label: navigation("join the community"), href: "/start/community" },
-        { label: t("blog") || "Blog", href: "/blog" },
-        { label: "Hodlers", href: "/hodlers" },
-        { label: "Miners", href: "/miners" },
-        { label: "Developers", href: "/developers" },
-      ],
-    },
-    {
-      title: "Build",
-      links: [
-        { label: "Agents", href: "/agents" },
-        { label: "Agent Economy", href: "/agent-economy" },
-        { label: "First Receipt", href: "/agent-economy/first-receipt" },
-        { label: "Publish Service", href: "/agents/publish" },
-        { label: "Reputation", href: "/agents/reputation" },
-        { label: "Accept Job", href: "/jobs/accept" },
-        { label: "Quote Job", href: "/jobs/quote" },
-        { label: "ErgoConnect", href: "/build/ergo-connect" },
-        { label: "Demos", href: "/demos" },
-        { label: t("grants") || "Grants", href: "/ecosystem/grants" },
-        { label: "GitHub", href: "https://github.com/ergoplatform", external: true },
       ],
     },
   ]
@@ -143,7 +150,7 @@ export function Footer() {
     <footer
       className="border-t border-primary/30 bg-black relative overflow-hidden z-50"
       role="contentinfo"
-      aria-label="Site footer"
+      aria-label={t("label")}
     >
       {/* Subtle grid texture, faded at the edges so the footer doesn't feel
           like a stark cut-off from the section above. */}
@@ -158,17 +165,19 @@ export function Footer() {
             opening, not a wall of links. */}
         <div className="flex flex-col gap-5 mb-10 md:mb-12 md:flex-row md:items-start md:justify-between md:gap-8">
           <div className="flex flex-col gap-3 max-w-md">
-            <Link href="/" aria-label="Ergo home" className="inline-flex items-center gap-2.5 self-start">
+            <Link href="/" aria-label={navigation("menu.home")} className="inline-flex items-center gap-2.5 self-start">
               <ErgoMark className="h-7 w-8" />
               <span className="font-mono font-bold text-lg text-primary tracking-wider">ERGO</span>
             </Link>
             <p className="text-sm text-gray-300 leading-relaxed">
-              Money without masters. Programmable settlement for autonomous agents — censorship-resistant, deterministic, eUTXO-native.
+              {t.rich("tagline", {
+                main: (site) => <a href="https://ergoplatform.org/" className="text-orange-300 underline underline-offset-2 hover:text-orange-100">{site}</a>,
+              })}
             </p>
           </div>
 
           {/* Social row — icon-only, 44px tap targets */}
-          <nav aria-label="Ergo on social platforms" className="flex items-center gap-2 md:gap-3">
+          <nav aria-label={t("socials")} className="flex items-center gap-2 md:gap-3">
             {socials.map((s) => (
               <a
                 key={s.label}
@@ -215,46 +224,33 @@ export function Footer() {
           on mobile (single column, centered) and inlined on desktop. */}
       <div className="border-t border-primary/15 relative z-20">
         <div className="container px-4 sm:px-6 py-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-gray-500 font-mono text-center md:text-left">
-            © {new Date().getFullYear()} {portalName("publisher")}.{" "}
-            <span className="text-gray-600">·</span>{" "}
-            {t("openSource") || "Open source"}{" "}
-            <span className="text-gray-600">·</span>{" "}
+          <p className="text-xs text-gray-400 font-mono text-center md:text-left">
+            © {new Date().getFullYear()} ergoblockchain.org{" "}
+            <span className="text-gray-400">·</span>{" "}
+            {t("openSource")}{" "}
+            <span className="text-gray-400">·</span>{" "}
             <Link
               href="https://github.com/ergoplatform"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary/80 hover:text-primary hover:underline"
             >
-              {t("contributeOnGithub") || "Contribute on GitHub"}
+              {t("contributeOnGithub")}
             </Link>
           </p>
           <nav
-            aria-label="Legal"
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-mono md:justify-end"
+            aria-label={t("legal")}
+            className="flex flex-wrap items-center justify-center gap-x-6 text-xs font-mono md:justify-end"
           >
-            <Link href="/legal/privacy" className="text-gray-500 hover:text-primary transition-colors">
-              Privacy
-            </Link>
-            <span className="text-gray-700" aria-hidden="true">·</span>
-            <Link href="/legal/terms" className="text-gray-500 hover:text-primary transition-colors">
-              Terms
-            </Link>
-            <span className="text-gray-700" aria-hidden="true">·</span>
-            <Link href="/legal/risk" className="text-gray-500 hover:text-primary transition-colors">
-              Risk
-            </Link>
-            <span className="text-gray-700" aria-hidden="true">·</span>
-            <Link href="/legal/security" className="text-gray-500 hover:text-primary transition-colors">
-              Security
-            </Link>
-            <span className="text-gray-700" aria-hidden="true">·</span>
-            <Link
-              href="/legal/official-domains"
-              className="text-gray-500 hover:text-primary transition-colors"
-            >
-              Official Domains
-            </Link>
+            {legal.map(([page, label]) => (
+              <Link
+                key={page}
+                href={`/legal/${page}`}
+                className="inline-flex min-w-0 items-center text-gray-400 transition-colors hover:text-primary"
+              >
+                {label}
+              </Link>
+            ))}
           </nav>
         </div>
       </div>

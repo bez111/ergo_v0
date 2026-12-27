@@ -1,52 +1,23 @@
 {
   "seo": {
-    "defaultTitle": "Ergo — Public Proof Surface für autonome Arbeit",
-    "defaultDescription": "Ergo ist eine PoW/eUTXO-Clearing-Schicht und öffentliche Proof Surface für autonome Arbeit: programmierbare Annahmeregeln, Receipt-Bundles, Wallet Policy, DeFi und audit-gesteuerte Abwicklung.",
+    "defaultTitle": "Ergo-Blockchain: Zahlungen für KI-Agenten und offenes Geld",
+    "defaultDescription": "Bezahlen Sie KI-Agenten nur für abgenommene Arbeit und lernen Sie die Ergo-Blockchain kennen: Verträge, Wallets, Mining und Anleitungen.",
     "keywords": "autonome Arbeit Abwicklung, public proof surface, verifizierbare receipts, wallet policy, agent economy, agentic blockchain, Blockchain für KI-Agenten, ergo blockchain, Kryptowährung, DeFi, Smart Contracts, Ergo, eUTXO, Proof of Work",
     "home": {
       "meta": {
-        "title": "Ergo — Wo autonome Arbeit bezahlt, bewiesen und abgewickelt wird",
-        "description": "Eine PoW/eUTXO-Clearing-Schicht und öffentliche Proof Surface für autonome Arbeit: Angebote, programmierbare Annahme, Receipt-Bundles, Wallet Policy und audit-gesteuerte Abwicklung.",
-        "keywords": "agentic blockchain, Blockchain für KI-Agenten, autonome KI-Zahlungen Blockchain, KI-Agentenzahlungen, ergo blockchain, dezentralisierte Finanzen, MEV-resistente Blockchain, eUTXO-Modell, zensurresistentes Geld, ASIC-resistentes Mining, Fair-Launch-Kryptowährung, programmierbares Geld, finanzielle Souveränität, Cypherpunk-Blockchain, DeFi, Datenschutz, solides Geld, ergo agent economy",
+        "title": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist | Ergo-Blockchain",
+        "description": "Das Geld liegt in einem Vertrag auf der Ergo-Blockchain. Der Agent wird bezahlt, wenn zwei von drei Prüfern das Ergebnis annehmen. Verstreicht die Frist, holen Sie es zurück.",
+        "keywords": "KI-Agenten bezahlen, Zahlungen für KI-Agenten, Treuhand für KI-Agenten, Zahlung nach Abnahme, Vertrag mit Prüfern, x402, ERC-8183, Ergo-Blockchain, ErgoScript",
         "og": {
-          "title": "Ergo — Public Proof Surface für autonome Arbeit",
-          "description": "PoW + eUTXO + ErgoScript für programmierbaren Kredit, verifizierbare Receipts, Wallet Policy und audit-gesteuerte Agenten-Abwicklung.",
+          "title": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist",
+          "description": "Ein Vertrag auf der Ergo-Blockchain hält das Geld, bis zwei von drei Prüfern das Ergebnis annehmen.",
           "siteName": "Ergo Blockchain",
-          "imageAlt": "Ergo — Public Proof Surface für autonome Arbeit"
+          "imageAlt": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist. Ergo-Blockchain."
         },
         "twitter": {
-          "title": "Ergo — Public Proof Surface für autonome Arbeit",
-          "description": "PoW + eUTXO für autonome Arbeitsabwicklung: programmierbarer Kredit, Receipt-Bundles, Wallet Policy und audit-gesteuerte Mainnet-Claims."
-        },
-        "heroImageAlt": "Ergo Platform — Public Proof Surface für autonome Arbeit"
-      },
-      "faq": {
-        "items": [
-          {
-            "question": "Was ist Ergo?",
-            "answer": "Ergo ist eine sichere, quelloffene Proof-of-Work-Blockchain für programmierbares, zensurresistentes Geld. Es verwendet das eUTXO-Modell, das Bitcoins Sicherheit mit Smart-Contract-Funktionen, optionaler Privatsphäre und vorhersehbaren niedrigen Gebühren (~0,01 $) kombiniert."
-          },
-          {
-            "question": "Wie kauft man ERG?",
-            "answer": "You can buy ERG on exchanges like KuCoin, Gate.io, or Bitpanda, and through verified non-custodial routes where active liquidity exists. Spectrum Finance is a historical Ergo DEX reference with a 2024 sunset notice, so verify current venues before trading. First get a wallet, then purchase ERG and withdraw to your wallet address."
-          },
-          {
-            "question": "Ist Ergo eine gute Investition?",
-            "answer": "Ergo hat ein festes Angebot von 97,7 Mio. ERG ohne Pre-Mine und mit einem fairen Launch. Es ist eine Proof-of-Work-Blockchain mit einzigartiger Technologie (eUTXO, Sigma Protocols). Wie bei jeder Kryptowährung gilt: Recherchieren Sie selbst und investieren Sie nur, was Sie sich leisten können zu verlieren."
-          },
-          {
-            "question": "Warum passt Ergo gut zur Abwicklung autonomer Arbeit?",
-            "answer": "Ergos eUTXO-Modell liefert deterministische Kosten, ErgoScript kann Annahmeregeln codieren, Babel Fees reduzieren Native-Token-Bootstrapping, und Receipt-Workflows verbinden Zahlung, Verifikation und Abwicklung. Der aktuelle Agent-Economy-Stack bleibt testnet-first, bis die Audit-Gates geöffnet sind."
-          },
-          {
-            "question": "Wie fängt man mit Ergo an?",
-            "answer": "1) Download a wallet. 2) Back up your seed phrase securely. 3) Get ERG from an exchange or verified non-custodial route. 4) Explore SigmaUSD, ErgoMixer, NFTs, mining, and current DeFi venues after checking each project status."
-          },
-          {
-            "question": "Welche Wallets unterstützen Ergo?",
-            "answer": "Beliebte Ergo-Wallets sind Nautilus (Browser-Erweiterung), SAFEW (vollwertiges Web-Wallet), Ergo Mobile Wallet (iOS/Android), Terminus (mobil) und Satergo (Desktop). Hardware-Wallet-Unterstützung ist durch Ledger-Integration verfügbar."
-          }
-        ]
+          "title": "Bezahlen Sie einen KI-Agenten erst, wenn die Arbeit abgenommen ist",
+          "description": "Ein Vertrag auf der Ergo-Blockchain hält das Geld, bis zwei von drei Prüfern das Ergebnis annehmen."
+        }
       }
     }
   },
@@ -66,15 +37,23 @@
     "faq": "FAQ",
     "playbooks": "Playbooks",
     "patterns": "Dev-Muster",
-    "github": "GitHub",
     "grants": "Förderungen",
     "blog": "Blog",
-    "discord": "Discord",
-    "telegram": "Telegram",
-    "twitter": "Twitter",
-    "allRightsReserved": "ALLE RECHTE VORBEHALTEN.",
-    "copyright": "© {{year}} ERGO PLATFORM. ALLE RECHTE VORBEHALTEN.",
     "openSource": "ERGO IST EIN OPEN-SOURCE-PROJEKT.",
-    "contributeOnGithub": "AUF GITHUB MITWIRKEN"
+    "contributeOnGithub": "AUF GITHUB MITWIRKEN",
+    "tagline": "Auf dieser Website geht es darum, KI-Agenten auf der Ergo-Blockchain zu bezahlen. Die Hauptseite von Ergo mit Wallets, Börsen und Neuigkeiten ist <main>ergoplatform.org</main>.",
+    "socials": "Ergo in sozialen Netzwerken",
+    "label": "Fußbereich der Website",
+    "build": "Entwickeln",
+    "agents": "Agenten",
+    "demos": "Demos",
+    "legal": "Rechtliches",
+    "terms": "Nutzungsbedingungen",
+    "risk": "Risiken",
+    "security": "Sicherheit",
+    "officialDomains": "Offizielle Domains",
+    "agentsTitle": "Agenten bezahlen",
+    "aboutErgo": "Über Ergo",
+    "thisSite": "Diese Website"
   }
 }

@@ -1,8 +1,21 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Database, Terminal, Settings, CheckCircle, AlertTriangle, ExternalLink, Download, Play, FileText, Folder } from "lucide-react";
+import {
+  ArrowLeft,
+  Database,
+  Terminal,
+  Settings,
+  CheckCircle,
+  AlertTriangle,
+  ExternalLink,
+  Download,
+  Play,
+  FileText,
+} from "lucide-react";
 import { CopyButton } from "@/components/ui/copy-button";
+
+export const metadata = docsMetadata("/docs/miners/mining-guides/solo-mining/miningcore/windows")
 
 export default function MiningCoreWindowsPage() {
   return (
@@ -39,7 +52,7 @@ export default function MiningCoreWindowsPage() {
         <div className="flex items-start gap-3">
           <AlertTriangle className="w-6 h-6 text-yellow-400 mt-1 flex-shrink-0" />
           <div>
-            <h3 className="text-xl font-bold text-yellow-400 mb-2">Important Notes</h3>
+            <h2 className="text-xl font-bold text-yellow-400 mb-2">Important Notes</h2>
             <ul className="text-gray-300 space-y-1">
               <li>• During PostgreSQL installation, you do <strong>not</strong> need to install StackBuilder</li>
               <li>• Ensure your coin's node is fully synced before launching the pool</li>
@@ -52,7 +65,7 @@ export default function MiningCoreWindowsPage() {
       {/* Step 1: Install PostgreSQL */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-blue-500 text-black rounded-full flex items-center justify-center font-bold">1</div>
+          <div className="w-8 h-8 shrink-0 bg-blue-500 text-black rounded-full flex items-center justify-center font-bold">1</div>
           <h2 className="text-2xl font-bold">Install PostgreSQL</h2>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
@@ -79,7 +92,7 @@ export default function MiningCoreWindowsPage() {
       {/* Step 2: Launch pSQL Shell */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-green-500 text-black rounded-full flex items-center justify-center font-bold">2</div>
+          <div className="w-8 h-8 shrink-0 bg-green-500 text-black rounded-full flex items-center justify-center font-bold">2</div>
           <h2 className="text-2xl font-bold">Launch pSQL Shell</h2>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
@@ -104,7 +117,7 @@ export default function MiningCoreWindowsPage() {
       {/* Step 3: Create Database Role and Schema */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-purple-500 text-black rounded-full flex items-center justify-center font-bold">3</div>
+          <div className="w-8 h-8 shrink-0 bg-purple-500 text-black rounded-full flex items-center justify-center font-bold">3</div>
           <h2 className="text-2xl font-bold">Create Database Role and Schema</h2>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
@@ -121,7 +134,7 @@ CREATE DATABASE miningcore OWNER miningcore;"
                   size="sm"
                   className="absolute top-2 right-2 z-10"
                 />
-                <pre className="text-green-400 font-mono text-sm overflow-x-auto">
+                <pre tabIndex={0} className="text-green-400 font-mono text-sm overflow-x-auto">
 {`CREATE ROLE miningcore WITH LOGIN ENCRYPTED PASSWORD 'myPassword';
 CREATE DATABASE miningcore OWNER miningcore;`}
                 </pre>
@@ -134,7 +147,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
       {/* Step 4: Run Database Setup Scripts */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-red-500 text-black rounded-full flex items-center justify-center font-bold">4</div>
+          <div className="w-8 h-8 shrink-0 bg-red-500 text-black rounded-full flex items-center justify-center font-bold">4</div>
           <h2 className="text-2xl font-bold">Run Database Setup Scripts</h2>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
@@ -158,7 +171,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
                   size="sm"
                   className="absolute top-2 right-2 z-10"
                 />
-                <pre className="text-green-400 font-mono text-sm overflow-x-auto">
+                <pre tabIndex={0} className="text-green-400 font-mono text-sm overflow-x-auto">
 {`\\i c:/Users/YourUser/Desktop/miningcore/src/Miningcore/Persistence/Postgres/Scripts/createdb.sql
 \\i c:/Users/YourUser/Desktop/miningcore/src/Miningcore/Persistence/Postgres/Scripts/createdb_postgresql_11_appendix.sql`}
                 </pre>
@@ -171,7 +184,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
       {/* Step 5: Create Pool Table */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-orange-500 text-black rounded-full flex items-center justify-center font-bold">5</div>
+          <div className="w-8 h-8 shrink-0 bg-orange-500 text-black rounded-full flex items-center justify-center font-bold">5</div>
           <h2 className="text-2xl font-bold">Create Pool Table</h2>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
@@ -187,7 +200,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
                   size="sm"
                   className="absolute top-2 right-2 z-10"
                 />
-                <pre className="text-green-400 font-mono text-sm overflow-x-auto">
+                <pre tabIndex={0} className="text-green-400 font-mono text-sm overflow-x-auto">
 {`CREATE TABLE shares_coinName PARTITION OF shares FOR VALUES IN ('coinName');`}
                 </pre>
               </div>
@@ -202,7 +215,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
       {/* Step 6: Configure the Pool */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-cyan-500 text-black rounded-full flex items-center justify-center font-bold">6</div>
+          <div className="w-8 h-8 shrink-0 bg-cyan-500 text-black rounded-full flex items-center justify-center font-bold">6</div>
           <h2 className="text-2xl font-bold">Configure the Pool</h2>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
@@ -238,7 +251,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
       {/* Step 7: Create a Startup Batch File */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-pink-500 text-black rounded-full flex items-center justify-center font-bold">7</div>
+          <div className="w-8 h-8 shrink-0 bg-pink-500 text-black rounded-full flex items-center justify-center font-bold">7</div>
           <h2 className="text-2xl font-bold">Create a Startup Batch File</h2>
         </div>
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
@@ -255,7 +268,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
                   size="sm"
                   className="absolute top-2 right-2 z-10"
                 />
-                <pre className="text-green-400 font-mono text-sm overflow-x-auto">
+                <pre tabIndex={0} className="text-green-400 font-mono text-sm overflow-x-auto">
 {`cd build
 ./Miningcore -c coinName.json`}
                 </pre>
@@ -268,7 +281,7 @@ CREATE DATABASE miningcore OWNER miningcore;`}
       {/* Step 8: All Done */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-green-500 text-black rounded-full flex items-center justify-center font-bold">8</div>
+          <div className="w-8 h-8 shrink-0 bg-green-500 text-black rounded-full flex items-center justify-center font-bold">8</div>
           <h2 className="text-2xl font-bold">All Done!</h2>
         </div>
         <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">

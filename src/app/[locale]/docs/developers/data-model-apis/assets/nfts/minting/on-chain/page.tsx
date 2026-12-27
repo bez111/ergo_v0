@@ -1,9 +1,10 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, jsx-a11y/alt-text */
-import React from 'react';
-import Link from 'next/link';
+/* eslint-disable react/no-unescaped-entities, jsx-a11y/alt-text */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import NextImage from 'next/image';
-import { ArrowLeft, Database, AlertTriangle, Info, FileText, ExternalLink, Image, History, Code } from 'lucide-react';
+import { ArrowLeft, Database, AlertTriangle, Info, FileText, Image, History, Code } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/nfts/minting/on-chain")
 
 export default function OnChainNFTPage() {
   return (
@@ -11,7 +12,7 @@ export default function OnChainNFTPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-cyan-500/20 rounded-xl flex items-center justify-center">
             <Database className="w-8 h-8 text-cyan-400" />
           </div>
           <div>
@@ -40,7 +41,7 @@ export default function OnChainNFTPage() {
         <div className="flex items-start gap-4">
           <AlertTriangle className="w-6 h-6 text-yellow-400 mt-1" />
           <div>
-            <h3 className="text-xl font-semibold text-yellow-400 mb-2">Warning</h3>
+            <h2 className="text-xl font-semibold text-yellow-400 mb-2">Warning</h2>
             <p className="text-gray-300">
               This method is not yet incorporated in <Link href="/docs/developers/data-model-apis/assets/nfts" className="text-cyan-400 hover:underline">EIP-0004: Asset Standard</Link>. For more information, refer to this discussion <a href="https://discord.com/channels/668903786361651200/940209605299036170/942656843619106827" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">on Discord</a>.
             </p>
@@ -140,7 +141,7 @@ export default function OnChainNFTPage() {
             <div className="flex items-start gap-3">
               <Info className="w-5 h-5 text-blue-400 mt-1" />
               <div>
-                <h4 className="text-lg font-semibold text-blue-400 mb-2">Size Restrictions</h4>
+                <h3 className="text-lg font-semibold text-blue-400 mb-2">Size Restrictions</h3>
                 <p className="text-gray-300">
                   There are no size restrictions for a register, only for the entire box itself, which is limited to <strong>4 Kb</strong>.
                 </p>

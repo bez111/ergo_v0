@@ -1,22 +1,13 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Code2, Copy, Check } from "lucide-react";
+import { ArrowLeft, Code2 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/examples/reversible-address")
 
 export default function ReversibleAddressPage() {
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
-
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    });
-  };
 
   return (
     <div className="space-y-8">
@@ -90,7 +81,7 @@ export default function ReversibleAddressPage() {
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// Get Bob's public key (the recipient) from register R4
 val bob = SELF.R4[SigmaProp].get 
@@ -105,8 +96,7 @@ val bobDeadline = SELF.R5[Int].get
 sigmaProp((bob && HEIGHT > bobDeadline) || (carol && HEIGHT <= bobDeadline))`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// Get Bob's public key (the recipient) from register R4
+              <CopyButton text={`// Get Bob's public key (the recipient) from register R4
 val bob = SELF.R4[SigmaProp].get 
 
 // Get the deadline height (when Bob can spend) from register R5
@@ -116,16 +106,7 @@ val bobDeadline = SELF.R5[Int].get
 // 1. Bob is spending AND the deadline has passed (HEIGHT > bobDeadline)
 // OR
 // 2. Carol (trusted party) is spending AND the deadline has NOT passed (HEIGHT <= bobDeadline)
-sigmaProp((bob && HEIGHT > bobDeadline) || (carol && HEIGHT <= bobDeadline))`, 'withdrawScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['withdrawScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+sigmaProp((bob && HEIGHT > bobDeadline) || (carol && HEIGHT <= bobDeadline))`} className="absolute right-2 top-2" />
             </div>
           </div>
         </section>
@@ -138,7 +119,7 @@ sigmaProp((bob && HEIGHT > bobDeadline) || (carol && HEIGHT <= bobDeadline))`, '
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// Define a function \`isChange\` that checks if an output box \`b\` is a change box 
 // (i.e., returns funds to the hot wallet itself).
@@ -158,8 +139,7 @@ val isWithdraw = {(b: Box) =>
 sigmaProp(alice && OUTPUTS.forall({(b: Box) => isChange(b) || isWithdraw(b)}))`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// Define a function \`isChange\` that checks if an output box \`b\` is a change box 
+              <CopyButton text={`// Define a function \`isChange\` that checks if an output box \`b\` is a change box 
 // (i.e., returns funds to the hot wallet itself).
 val isChange = {(b: Box) => b.propositionBytes == SELF.propositionBytes} 
 
@@ -174,16 +154,7 @@ val isWithdraw = {(b: Box) =>
 // The final condition requires:
 // 1. Alice's signature (the hot wallet owner).
 // 2. ALL outputs must satisfy EITHER the isChange condition OR the isWithdraw condition.
-sigmaProp(alice && OUTPUTS.forall({(b: Box) => isChange(b) || isWithdraw(b)}))`, 'hotWalletScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['hotWalletScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+sigmaProp(alice && OUTPUTS.forall({(b: Box) => isChange(b) || isWithdraw(b)}))`} className="absolute right-2 top-2" />
             </div>
           </div>
         </section>

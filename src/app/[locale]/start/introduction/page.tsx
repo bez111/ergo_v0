@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import IntroductionClient from "./IntroductionClient"
-import { createBreadcrumbSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -11,13 +11,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t('title'),
     description: t('description'),
-    keywords: t('keywords'),
     alternates: getAlternates('/start/introduction', locale),
     openGraph: {
       title: t('ogTitle'),
       description: t('ogDescription'),
       url: getCanonicalUrl('/start/introduction', locale),
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       images: [{ url: "https://www.ergoblockchain.org/og/introduction.jpg", width: 1200, height: 630, alt: t('ogAlt') }],
       type: "article",
       locale: getOgLocale(locale)
@@ -53,10 +52,6 @@ export default function IntroductionPage() {
       proficiencyLevel: "Beginner",
     }),
     learningResourceSchema,
-    createBreadcrumbSchema([
-      { name: "Start", href: "/start" },
-      { name: "Introduction", href: "/start/introduction" },
-    ]),
   ]
   
   return (

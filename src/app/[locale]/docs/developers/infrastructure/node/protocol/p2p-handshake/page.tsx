@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ChevronLeft, Handshake, Code, Clock, Server } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/protocol/p2p-handshake")
 
 export default function P2PHandshakePage() {
   return (
@@ -30,7 +30,7 @@ export default function P2PHandshakePage() {
         <div className="flex items-start gap-3">
           <Code className="w-6 h-6 text-cyan-400 mt-1" />
           <div>
-            <h3 className="text-lg font-bold text-cyan-300 mb-2">Implementation Examples</h3>
+            <h2 className="text-lg font-bold text-cyan-300 mb-2">Implementation Examples</h2>
             <ul className="space-y-2 text-gray-300">
               <li>
                 <a href="https://github.com/Satergo/Ergonnection/blob/master/src/main/java/com/satergo/ergonnection/ErgoSocket.java" 
@@ -62,7 +62,7 @@ export default function P2PHandshakePage() {
         </p>
         
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-4">
-          <h4 className="text-lg font-bold text-cyan-300 mb-3">Example Implementation</h4>
+          <h3 className="text-lg font-bold text-cyan-300 mb-3">Example Implementation</h3>
           <p className="text-gray-300 mb-3">
             In the <a href="https://github.com/Satergo/Ergonnection/blob/master/src/main/java/com/satergo/ergonnection/records/Feature.java" 
                        className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Ergonnection library</a>, the <code className="bg-neutral-800 px-2 py-1 rounded">Feature</code> class represents individual peer features with an <code className="bg-neutral-800 px-2 py-1 rounded">id</code> and <code className="bg-neutral-800 px-2 py-1 rounded">data</code>. The features are serialized and deserialized to be included in handshake messages, ensuring that they can be transmitted and interpreted correctly during the handshake.
@@ -79,7 +79,7 @@ export default function P2PHandshakePage() {
           The table below outlines the format of a handshake message:
         </p>
         
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead className="bg-neutral-800">
               <tr>
@@ -119,7 +119,7 @@ export default function P2PHandshakePage() {
         </div>
 
         <h3 className="text-xl font-bold mb-4 text-orange-300">For Client Capabilities (Mode Feature):</h3>
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead className="bg-neutral-800">
               <tr>
@@ -177,7 +177,7 @@ export default function P2PHandshakePage() {
         </div>
 
         <h3 className="text-xl font-bold mb-4 text-orange-300">For Session Peer Feature Introduced in 3.3.7:</h3>
-        <div className="overflow-x-auto mb-6">
+        <div tabIndex={0} className="overflow-x-auto mb-6">
           <table className="min-w-full border border-neutral-700 rounded-lg overflow-hidden">
             <thead className="bg-neutral-800">
               <tr>
@@ -239,7 +239,7 @@ export default function P2PHandshakePage() {
         </p>
         
         <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6">
-          <h4 className="text-lg font-bold text-cyan-300 mb-3">Example Implementation</h4>
+          <h3 className="text-lg font-bold text-cyan-300 mb-3">Example Implementation</h3>
           <p className="text-gray-300">
             In the <a href="https://github.com/Satergo/Ergonnection/blob/master/src/main/java/com/satergo/ergonnection/ErgoSocket.java" 
                        className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">ErgoSocket class</a>, the handshake process is handled through methods like <code className="bg-neutral-800 px-2 py-1 rounded">sendHandshake()</code> and <code className="bg-neutral-800 px-2 py-1 rounded">acceptHandshake()</code>, which manage the serialization and deserialization of handshake data, including the peer's features and session information.

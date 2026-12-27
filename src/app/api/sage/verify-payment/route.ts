@@ -2,7 +2,9 @@ import { NextRequest } from "next/server"
 import { verifyBuyerQuote } from "@/lib/sage/payments/agreement"
 import { verifyAndSettle } from "@/lib/sage/payments/verify"
 import { hashQuestionForToken, signPaymentToken, TOKEN_TTL_MS } from "@/lib/sage/payments/token"
-import { checkRateLimit, clientKey } from "@/lib/sage/rate-limit"
+import { readJsonObject, RequestBodyError } from "@/lib/http/read-json"
+import { MAX_QUESTION_CHARS } from "@/lib/sage/history"
+import { checkSageRateLimit, clientKey, retryAfterSeconds } from "@/lib/rate-limit"
 import type { SageBuyerQuote, SageVerificationResult } from "@/lib/sage/payments/types"
 import { buildSageReceiptBundle, receiptAliases } from "@/lib/sage/receipts/bundle"
 import { isReceiptStorageConfigured, loadReceiptBundle, saveReceiptBundle } from "@/lib/sage/receipts/storage"
@@ -19,22 +21,23 @@ interface VerifyRequest {
 }
 
 export async function POST(req: NextRequest) {
-  const rl = checkRateLimit(clientKey(req))
+  const rl = checkSageRateLimit(clientKey(req))
   if (!rl.allowed) {
     return jsonError(429, "Rate limit hit. Try again shortly.", {
-      retryAfter: Math.ceil((rl.resetAt - Date.now()) / 1000),
+      retryAfter: retryAfterSeconds(rl),
     })
   }
 
   let body: VerifyRequest
   try {
-    body = (await req.json()) as VerifyRequest
-  } catch {
-    return jsonError(400, "Invalid JSON body.")
+    body = await readJsonObject(req)
+  } catch (error) {
+    if (error instanceof RequestBodyError) return jsonError(error.status, error.message)
+    throw error
   }
 
-  if (!body || typeof body !== "object" || !body.quote || typeof body.quote !== "object" ||
-      typeof body.question !== "string" || !body.question.trim() || body.question.length > 4000 ||
+  if (!body.quote || typeof body.quote !== "object" ||
+      typeof body.question !== "string" || !body.question.trim() || body.question.length > MAX_QUESTION_CHARS ||
       typeof body.noteBoxId !== "string" || !/^[0-9a-f]{64}$/i.test(body.noteBoxId)) {
     return jsonError(400, "A quote, question and 64-character Note box id are required.")
   }

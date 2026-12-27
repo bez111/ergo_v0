@@ -12,6 +12,24 @@ if (!fs.existsSync(ogDir)) {
   process.exit(0)
 }
 
+// Social networks do not preview AVIF, so every infographic also needs a JPEG card.
+// The card shows the whole picture: titles sit close to the edge and a crop would cut them.
+const infographicsDir = path.join(root, "public", "infographics")
+for (const file of fs.readdirSync(infographicsDir).filter((name) => name.endsWith(".avif"))) {
+  const card = path.join(ogDir, "infographics", file.replace(/\.avif$/, ".jpg"))
+  if (fs.existsSync(card)) continue
+  const source = path.join(infographicsDir, file)
+  const picture = await sharp(source).resize(1200, 630, { fit: "inside" }).png({ compressionLevel: 0 }).toBuffer()
+  await sharp(source)
+    .resize(1200, 630, { fit: "fill" })
+    .blur(40)
+    .composite([{ input: picture }])
+    .jpeg({ quality, mozjpeg: true, progressive: true })
+    .toFile(card)
+  console.log(`Created ${path.relative(root, card)}`)
+}
+if (process.argv.includes("--cards-only")) process.exit(0)
+
 let created = 0
 let recompressed = 0
 let savedBytes = 0

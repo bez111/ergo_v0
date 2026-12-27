@@ -1,10 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/babel-fees/how-to")
 
 export default function BabelFeesHowToPage() {
   return (
@@ -15,12 +15,10 @@ export default function BabelFeesHowToPage() {
       </h1>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/babel-fees" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/babel-fees" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Babel Fees</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* The Problem */}
       <div className="bg-red-400/10 border border-red-400/20 rounded-xl p-6">

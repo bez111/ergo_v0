@@ -1,13 +1,8 @@
-"use client";
-
-import React from "react";
-import {
-  FileText,
-  ExternalLink,
-  Info,
-  ChevronRight
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { FileText, ExternalLink, Info, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/paper-wallet")
 
 export default function PaperWalletPage() {
   return (

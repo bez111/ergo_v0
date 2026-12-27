@@ -1,14 +1,12 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import { maximumSupplyErg } from "@/lib/protocol-facts"
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { maximumSupplyErg } from "@/lib/protocol-facts";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
 import {
   BookOpen,
   Cpu,
   Coins,
-  Repeat,
   Code,
   FileText,
   Pickaxe,
@@ -20,19 +18,18 @@ import {
   Settings,
   HardDrive,
   Activity,
-  BarChart3,
   Users,
   ExternalLink,
-  AlertCircle,
   CheckCircle,
   ChevronRight,
   Clock,
-  Wallet,
   Network,
   Database,
   GitBranch,
-  Terminal
+  Terminal,
 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/miners")
 
 export default async function MinersResourcesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -40,7 +37,7 @@ export default async function MinersResourcesPage({ params }: { params: Promise<
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-6 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <BookOpen className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -82,7 +79,7 @@ export default async function MinersResourcesPage({ params }: { params: Promise<
               <h3 className="font-semibold text-white mb-2 flex items-center gap-2">
                 <span className="text-orange-400">1.</span> Choose Hardware
               </h3>
-              <p className="text-gray-400 text-sm">GPU with 4GB+ VRAM (NVIDIA/AMD)</p>
+              <p className="text-gray-400 text-sm">GPU with 8GB+ VRAM (NVIDIA/AMD)</p>
             </div>
             <div className="bg-neutral-900/50 rounded-lg p-4">
               <h3 className="font-semibold text-white mb-2 flex items-center gap-2">
@@ -121,7 +118,7 @@ export default async function MinersResourcesPage({ params }: { params: Promise<
               <span className="text-sm text-gray-400">Block Reward</span>
             </div>
             <p className="text-2xl font-bold text-white">3 ERG</p>
-            <p className="text-[10px] text-neutral-500 font-mono mt-1">+ tx fees + storage rent</p>
+            <p className="text-[10px] text-neutral-400 font-mono mt-1">+ tx fees + storage rent</p>
           </div>
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-4">
             <div className="flex items-center gap-2 mb-2">
@@ -332,7 +329,7 @@ export default async function MinersResourcesPage({ params }: { params: Promise<
               <ul className="space-y-2">
                 <li className="flex items-start gap-2">
                   <Cpu className="w-4 h-4 text-gray-400 mt-0.5" />
-                  <span className="text-gray-300 text-sm">GPU with 4GB+ VRAM</span>
+                  <span className="text-gray-300 text-sm">GPU with 8GB+ VRAM</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <HardDrive className="w-4 h-4 text-gray-400 mt-0.5" />
@@ -526,7 +523,7 @@ export default async function MinersResourcesPage({ params }: { params: Promise<
 
           {/* Admonition: Ergo-First-Year-Token */}
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-4 mb-8">
-            <h3 className="text-lg font-semibold text-white mb-2">Ergo-First-Year-Token</h3>
+            <h2 className="text-lg font-semibold text-white mb-2">Ergo-First-Year-Token</h2>
             <p className="text-gray-400 text-sm">
               Prior to the mainnet, '<span className="italic">Ergo-First-Year-Token</span>' (EFYT) was in circulation and swapped with the treasury on launch. For comprehensive insights into EFYT, including its tokenomics and distribution strategy, please visit
               {" "}
@@ -613,7 +610,7 @@ export default async function MinersResourcesPage({ params }: { params: Promise<
 
           {/* Warning Admonition */}
           <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 mb-8">
-            <h4 className="text-base font-semibold text-yellow-400 mb-1">EFYT vs ERG</h4>
+            <h2 className="text-base font-semibold text-yellow-400 mb-1">EFYT vs ERG</h2>
             <p className="text-gray-300 text-sm">
               EFYT, which was issued on the Waves Platform, is a separate entity from ERG, the native token of the Ergo blockchain. ERG became available after the launch of the Ergo mainnet and could only be obtained through mining. For more information on Ergo's emission see
               {" "}

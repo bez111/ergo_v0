@@ -1,21 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
-import {
-  Shield,
-  Layers,
-  ExternalLink,
-  ChevronRight,
-  Cpu,
-  Users,
-  List,
-  Puzzle,
-  Code,
-  CheckCircle,
-  Brain} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Shield, Layers, ExternalLink, ChevronRight, Cpu, Users, List, Puzzle, Code, CheckCircle, Brain } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/crux-finance")
 
 export default function CruxFinancePage() {
   return (
@@ -161,11 +150,11 @@ export default function CruxFinancePage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-cyan-400 mb-2">Portfolio Management</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">Portfolio Management</h3>
             <p className="text-gray-300 text-sm">Track balances, P&L, and historical trades. Visualize your DeFi activity and follow ecosystem trends.</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-cyan-400 mb-2">DeFi Interactions</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">DeFi Interactions</h3>
             <p className="text-gray-300 text-sm">Trade, lend, borrow, and farm directly from the Crux dashboard. All major protocols supported.</p>
           </div>
         </div>
@@ -179,17 +168,17 @@ export default function CruxFinancePage() {
         <div className="grid md:grid-cols-3 gap-4">
           <a href="https://cruxfinance.io/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-cyan-400 mb-2">Crux Finance Website</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">Crux Finance Website</h3>
             <p className="text-gray-300 text-sm">Official platform for portfolio management and DeFi tools.</p>
           </a>
           <a href="https://docs.cruxfinance.io/" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-cyan-400 mb-2">Documentation</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">Documentation</h3>
             <p className="text-gray-300 text-sm">Platform features, guides, and API reference.</p>
           </a>
           <a href="https://github.com/cruxfinance" target="_blank" rel="noopener noreferrer"
             className="bg-neutral-800/50 rounded-lg p-4 hover:bg-neutral-700/50 transition">
-            <h4 className="font-bold text-cyan-400 mb-2">Source Code</h4>
+            <h3 className="font-bold text-cyan-400 mb-2">Source Code</h3>
             <p className="text-gray-300 text-sm">Open-source codebase for Crux Finance.</p>
           </a>
         </div>

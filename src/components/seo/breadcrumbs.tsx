@@ -5,7 +5,7 @@ import { siteConfig } from '@/config/site-config'
 import { getPathname, Link, usePathname } from '@/i18n/navigation'
 import { getLocalizedPath } from '@/lib/i18n-seo'
 import { ChevronRight, Home } from 'lucide-react'
-import Script from 'next/script'
+import { JsonLd } from "@/components/seo/json-ld"
 
 // Types
 export type ProgrammaticType = 
@@ -195,10 +195,7 @@ export function Breadcrumbs({
   if (variant === 'hidden') {
     return (
       <>
-        <script 
-          type="application/ld+json" 
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} 
-        />
+        <JsonLd data={breadcrumbSchema} />
         <nav aria-label={t('aria.breadcrumb')} className="sr-only">
           <ol>
             {finalItems.map((item, index) => (
@@ -220,12 +217,7 @@ export function Breadcrumbs({
   // Visible variant
   return (
     <>
-      <Script
-        id={`breadcrumb-schema-${type || 'default'}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        strategy="afterInteractive"
-      />
+      <JsonLd data={breadcrumbSchema} />
       
       <nav 
         aria-label={t('aria.breadcrumb')}
@@ -244,7 +236,7 @@ export function Breadcrumbs({
             ) : (
               <Link 
                 href={item.href}
-                className="hover:text-orange-400 transition-colors flex items-center gap-1"
+                className="flex min-w-6 items-center justify-center gap-1 transition-colors hover:text-orange-400"
               >
                 {index === 0 && showHome ? (
                   <>
@@ -262,9 +254,3 @@ export function Breadcrumbs({
     </>
   )
 }
-
-// Legacy exports for backwards compatibility during migration
-export { Breadcrumbs as ProgrammaticBreadcrumbs }
-export { Breadcrumbs as HiddenBreadcrumbs }
-
-export default Breadcrumbs

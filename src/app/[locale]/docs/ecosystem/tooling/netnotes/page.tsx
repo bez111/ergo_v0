@@ -1,27 +1,24 @@
-"use client";
+ 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   MessageCircle,
   ExternalLink,
   GitBranch,
   Layers,
   Zap,
-  Users,
   Repeat,
   Lock,
   Database,
   Terminal,
   Code2,
   ChevronRight,
-  Star,
-  Cpu,
   List,
-  BookOpen
+  BookOpen,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/netnotes")
 
 export default function NetnotesPage() {
   return (
@@ -53,7 +50,7 @@ export default function NetnotesPage() {
             href="https://github.com/networkspore/netnotes-engine"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 bg-cyan-500 rounded-xl font-semibold text-white hover:bg-cyan-600 transition-transform hover:scale-105"
+            className="inline-flex items-center px-6 py-3 bg-cyan-500 rounded-xl font-semibold text-black hover:bg-cyan-600 transition-transform hover:scale-105"
           >
             <GitBranch className="w-5 h-5 mr-2" /> Netnotes Engine
           </a>
@@ -149,7 +146,7 @@ export default function NetnotesPage() {
       {/* Comparison Table with Celaut */}
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6 mb-8">
         <h2 className="text-2xl font-bold mb-4">Netnotes and Celaut: How Do They Compare?</h2>
-        <div className="overflow-x-auto mb-4">
+        <div tabIndex={0} className="overflow-x-auto mb-4">
           <table className="min-w-full text-sm text-left text-gray-300 border border-neutral-700 rounded-lg">
             <thead className="bg-neutral-800">
               <tr>
@@ -214,7 +211,7 @@ export default function NetnotesPage() {
           <li>This combines local asset control with access to scalable, high-performance services that would be too resource-intensive to run on a personal device.</li>
         </ul>
         <p className="text-gray-300 mb-2">
-          If you are looking for personal financial management tools, visit <Link href="/docs/ecosystem/tooling/netnotes" className="text-blue-400 hover:underline">Netnotes</Link>.
+          If you are looking for personal financial management tools, visit <a href="https://github.com/networkspore/Netnotes" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Netnotes</a>.
         </p>
         <p className="text-gray-300">
           If you want to build or use decentralized services and marketplaces for AI agents, automation, and trading strategies, Celaut provides the infrastructure to make that possible.

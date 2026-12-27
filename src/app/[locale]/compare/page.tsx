@@ -1,73 +1,43 @@
 import type { Metadata } from "next"
-import { CompareHubClient } from "./CompareHubClient"
-import {
-  createHubMetadata,
-  createBreadcrumbSchema,
-  createFAQSchema,
-  createCollectionSchema,
-} from "@/lib/seo"
+import { getMessages, getTranslations } from "next-intl/server"
+import { FaqSection } from "@/components/faq-section"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
+import { comparisons } from "@/data/comparisons"
+import { getLocalizedComparison, type ComparisonTranslations } from "@/data/comparisons-i18n"
+import { infographics } from "@/data/infographics"
+import { getLocalizedInfographic, type InfographicTranslations } from "@/data/infographics-i18n"
+import { filterInfographics } from "@/lib/infographics"
+import { createBreadcrumbSchema, createCollectionSchema, createHubMetadata } from "@/lib/seo"
+import { CompareHubClient } from "./CompareHubClient"
 
-// SEO Configuration
-const SEO = {
-  path: "/compare",
-  title: "Ergo vs Bitcoin, Ethereum, Cardano — Full Comparison | Ergo",
-  description: "Compare Ergo to Bitcoin, Ethereum, Cardano, Monero & more. Side-by-side analysis of consensus, smart contracts, privacy & tokenomics.",
-  ogImage: "/og/hubs/compare.jpg",
-  keywords: [
-    "ergo comparison", "ergo vs bitcoin", "ergo vs ethereum",
-    "blockchain comparison", "ergo vs cardano", "ergo vs monero",
-    "cryptocurrency comparison", "best blockchain 2025"
-  ],
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "compare.page.seo" })
+  return createHubMetadata("/compare", t("title"), t("description"), "/og/hubs/compare.jpg", [], locale)
 }
 
-// FAQ Content
-const FAQ_ITEMS = [
-  {
-    question: "Is Ergo better than Ethereum?",
-    answer: "Ergo and Ethereum serve different purposes. Ergo uses the eUTXO model, which gives strong MEV-resistance and predictable fees, while Ethereum has a larger ecosystem and more developers. Ergo is attractive for users who want fairer, more predictable DeFi execution with less exposure to common front-running patterns."
-  },
-  {
-    question: "How is Ergo different from Cardano?",
-    answer: "Both use eUTXO model, but Ergo is Proof-of-Work (like Bitcoin) while Cardano is Proof-of-Stake. Ergo had fair launch (no ICO, no pre-mine) vs Cardano's ICO. Ergo has Sigma Protocols for privacy, Storage Rent for sustainability, and is more focused on financial applications and cypherpunk values."
-  },
-  {
-    question: "Is Ergo better than Bitcoin?",
-    answer: "Ergo extends Bitcoin's proven PoW security with smart contracts via ErgoScript. Both have fair launch and fixed supply. Ergo adds: programmable money (smart contracts), optional privacy (Sigma Protocols), Storage Rent (sustainability), and NiPoPoWs (light clients). Bitcoin has larger network effect and liquidity."
-  },
-  {
-    question: "What makes Ergo unique compared to other blockchains?",
-    answer: "Ergo combines a PoW/eUTXO model, Sigma Protocols for optional privacy, Storage Rent for long-term sustainability, Autolykos mining, fair-launch tokenomics, and strong resistance to common account-model MEV patterns. That combination makes Ergo unusually well-suited to financial contracts, while every comparison still depends on the exact use case."
-  },
-  {
-    question: "Is Ergo more private than Monero?",
-    answer: "Ergo offers optional privacy through Sigma Protocols and ErgoMixer, while Monero has mandatory privacy. Ergo can support selective-disclosure workflows, but legal compliance depends on jurisdiction, implementation, and surrounding service providers. Monero is better for maximum anonymity; Ergo is better for programmable privacy with smart contract capabilities."
+export default async function ComparePage({ params }: Props) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "compare.page.schema" })
+  const messages = (await getMessages({ locale })) as {
+    comparisonItems: ComparisonTranslations
+    infographicItems: InfographicTranslations
   }
-]
-
-// Metadata
-export async function generateMetadata(): Promise<Metadata> {
-  return createHubMetadata(SEO.path, SEO.title, SEO.description, SEO.ogImage, SEO.keywords)
-}
-
-// Page Component
-export default function ComparePage() {
-  const schemas = [
-    createBreadcrumbSchema([
-      { name: "Compare", href: "/compare" },
-    ]),
-    createCollectionSchema({
-      name: "Ergo Blockchain Comparisons",
-      description: "Comprehensive comparisons of Ergo with other major blockchain platforms including Bitcoin, Ethereum, Cardano, Monero, and more.",
-      url: "/compare",
-    }),
-    createFAQSchema(FAQ_ITEMS),
-  ]
+  const pictures = filterInfographics(infographics, { category: "comparisons-matrices", sort: "popular" }).slice(0, 6)
 
   return (
     <>
-      {renderSchemaScripts(schemas)}
-      <CompareHubClient />
+      {renderSchemaScripts([
+        createBreadcrumbSchema([{ name: t("breadcrumbs.compare"), href: "/compare" }]),
+        createCollectionSchema({ name: t("collection.name"), description: t("collection.description"), url: "/compare" }),
+      ])}
+      <CompareHubClient
+        comparisons={comparisons.map((item) => getLocalizedComparison(item, messages.comparisonItems))}
+        infographics={pictures.map((item) => getLocalizedInfographic(item, messages.infographicItems))}
+      />
+      <FaqSection items={Object.values(t.raw("faq.items") as Record<string, { question: string; answer: string }>)} />
     </>
   )
 }

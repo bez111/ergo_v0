@@ -1,17 +1,19 @@
 import type { Metadata } from "next"
 import { getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo/share-image"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: "Risk Disclosure | Ergo Platform",
+    title: "Risk Disclosure",
     description: "Risks of using cryptocurrency, mining, DeFi, and the Ergo blockchain. Read before participating.",
     alternates: getAlternates("/legal/risk", locale),
     openGraph: {
       type: "article",
       url: getCanonicalUrl("/legal/risk", locale),
-      siteName: "Ergo Platform",
-      title: "Risk Disclosure | Ergo Platform",
+      siteName: "Ergo Blockchain",
+      title: "Risk Disclosure",
+      images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
     },
     robots: { index: true, follow: true },
   }
@@ -21,7 +23,7 @@ const LAST_UPDATED = "2026-04-25"
 
 export default function RiskPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
         <header className="mb-10">
           <p className="text-orange-400 font-mono text-xs uppercase tracking-widest mb-3">Legal</p>
@@ -123,6 +125,6 @@ export default function RiskPage() {
           </section>
         </div>
       </article>
-    </main>
+    </div>
   )
 }

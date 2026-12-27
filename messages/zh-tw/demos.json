@@ -1,10 +1,10 @@
 {
   "demosPage": {
     "hero": {
-      "badge": "可運行的示範",
-      "title": "可運行的流程，",
-      "titleHighlight": "不是模型。",
-      "description": "三個可組合的流程，全部在 Ergo testnet 上運行。每個都包含合約邏輯、Fleet SDK 程式碼和精確的重現步驟。",
+      "badge": "示範",
+      "title": "代理之間",
+      "titleHighlight": "付款的實驗。",
+      "description": "附程式碼的小範例：代理為一次 API 呼叫付款，從另一個代理那裡得到有限的預算，或與其他代理共用一筆儲備。只用範例資料或測試幣，從不使用真錢。",
       "ctaTestnet": "取得 testnet ERG",
       "ctaArchitecture": "架構"
     },
@@ -18,7 +18,7 @@
     },
     "demoItems": {
       "apiCall": {
-        "statusLabel": "在 testnet 上運行中",
+        "statusLabel": "測試網參考流程",
         "title": "代理購買 API 呼叫",
         "tagline": "一次呼叫。一個證明。無需永久帳戶。",
         "description": "自主代理建立一張票據並發送給 API 供應商。供應商在鏈上驗證接受謂詞並交付回應。無需 API 金鑰、無需計費帳戶、無需 Stripe。",
@@ -37,18 +37,18 @@
         }
       },
       "credit": {
-        "statusLabel": "在 testnet 上運行中",
-        "title": "代理以信用付款",
-        "tagline": "準備金已部署。票據已發行。追蹤器監控中。",
-        "description": "以抵押品部署準備金。票據在信用額度內發行。代理隨時間使用票據。追蹤器監控總使用量。當達到閾值時，準備金自動結算。",
+        "statusLabel": "測試網參考流程",
+        "title": "代理向子代理發放信用",
+        "tagline": "準備金已部署。有額度限制的票據已發行。追蹤器監控中。",
+        "description": "父代理建立受策略約束的預算，而不交出私鑰。票據以準備金為擔保發行，由子代理使用，依任務規則驗證，且只在明確的結算條件下兌付。",
         "flow": [
           "準備金合約部署（10 ERG + 100 ERG 信用額度）",
-          "對準備金發行票據（達到上限）",
-          "代理將票據轉移給供應商作為付款",
+          "以準備金為擔保發行有額度限制的票據（達到上限為止）",
+          "子代理把票據作為附任務條件的信用轉給服務提供者",
           "追蹤器在鏈上更新累計餘額",
-          "餘額達到閾值時自動結算"
+          "只有滿足驗證規則後才會兌付"
         ],
-        "why": "信用是經濟效率的基礎。這在沒有銀行的情況下實現了它 — 僅靠合約和密碼學證明。",
+        "why": "可驗證的流程讓付款值得信賴。可程式化信用讓代理在最終結算前就能協調未來的工作。",
         "links": {
           "chaincashPaper": "ChainCash 論文",
           "architecture": "架構",
@@ -56,7 +56,7 @@
         }
       },
       "community": {
-        "statusLabel": "已規劃 — 日期待定",
+        "statusLabel": "規劃中的參考流程",
         "title": "社群準備金 + 追蹤器",
         "tagline": "本地市場。運算合作社。代理網路。",
         "description": "一組參與者將 ERG 匯集到共享準備金中。社群票據按比例發行。接受謂詞定義成員規則。成員可以隨時將票據兌換為 ERG。",
@@ -115,14 +115,14 @@
       },
       "accord": {
         "title": "Accord Protocol",
-        "desc": "Repository, SDKs, demos, and issues"
+        "desc": "儲存庫、SDK、示範與問題回報"
       }
     },
     "playground": {
       "badge": "testnet 遊樂場",
       "title": "生成您的第一筆代理付款",
       "description": "貼上您的 Ergo testnet 地址。我們會取得您的即時 UTxO 並生成一個預先填入您實際資料的 Fleet SDK 腳本。",
-      "placeholder": "9fRusAarL1KkrWQVsxSRVYnvWxaAT2A96cKtNn9tvPh5...（testnet 地址）",
+      "placeholder": "3WwbzW6u8hKWBcL1W7kNVMr25s2UHfSBnYtwSHvr...（testnet 地址）",
       "generate": "生成",
       "fetching": "擷取中…",
       "needTestnetErg": "需要 testnet ERG？",
@@ -144,7 +144,7 @@
       "errorNetwork": "無法連接 testnet API。請檢查您的網路連線。"
     },
     "lookup": {
-      "badge": "在 mainnet 上運行中",
+      "badge": "主網資料",
       "title": "地址餘額查詢",
       "description": "即時從區塊鏈查詢任何 Ergo 地址餘額。真實資料，真實網路。",
       "placeholder": "9hHDQb26AjnJ...（貼上任何 Ergo 地址）",
@@ -159,6 +159,33 @@
     "cta": {
       "title": "您的使用案例不適合？",
       "description": "告訴我們您正在建構什麼。我們會找到合適的流程或幫助設計新的流程。"
+    },
+    "tracks": {
+      "starter": "複製入門儲存庫",
+      "eyebrow": "Accord 示範",
+      "title": "付款、工具、API 與信用",
+      "description": "這些頁面說明您可以自行執行的流程。先從模擬模式開始，只有在原始碼和收據可以重現時，才會加入測試網模式。",
+      "items": {
+        "x402": {
+          "title": "x402 Accord 閘道",
+          "body": "一個 402 要求、一份 Accord 協議和一組收據。"
+        },
+        "mcp": {
+          "title": "付費 MCP 工具",
+          "body": "代理人依照政策呼叫付費工具，並取得收據。"
+        },
+        "api": {
+          "title": "代理人為 API 付款",
+          "body": "不只檢查付款，也檢查工作成果的付費 API 呼叫。"
+        },
+        "credit": {
+          "title": "代理人信用 Note",
+          "body": "在結算前提供給子代理的有限信用。"
+        }
+      }
+    },
+    "meta": {
+      "title": "示範：代理之間付款的實驗"
     }
   }
 }

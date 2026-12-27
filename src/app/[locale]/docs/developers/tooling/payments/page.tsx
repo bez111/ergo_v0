@@ -1,8 +1,8 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/tooling/payments")
 
 interface PaymentToolItem {
   title: string;
@@ -43,9 +43,9 @@ function CardGrid({ items }: { items: PaymentToolItem[] }) {
           className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-neutral-600 hover:border-orange-400 transition-all duration-300 flex flex-col justify-between min-h-[120px] cursor-pointer group relative"
         >
           <div>
-            <h3 className="text-xl font-bold mb-2 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-2 flex items-center gap-2">
               {item.title}
-            </h3>
+            </h2>
             <div className="text-gray-300 leading-relaxed mb-2">{item.content}</div>
           </div>
           <div className="text-cyan-400 font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-3 right-3 hover:underline">

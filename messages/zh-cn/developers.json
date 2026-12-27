@@ -5,8 +5,8 @@
       "developers": "开发者"
     },
     "seo": {
-      "title": "开发自主工作清算系统：ErgoScript、收据和 eUTXO 模式｜Ergo 开发者",
-      "description": "通过 Fleet SDK、ErgoScript 谓词、可编程信用、收据包和钱包策略，在 Ergo 上构建自主工作结算系统。可在测试网上验证证明流程，主网上线须经审计。",
+      "title": "Ergo 开发者 — ErgoScript、SDKs、eUTXO 模式与 API",
+      "description": "在 Ergo 上开发的开发者中心：ErgoScript、SDKs、eUTXO 模式和实用资源。",
       "keywords": [
         "Ergo 开发者",
         "ErgoScript",
@@ -16,44 +16,34 @@
         "Ergo SDK",
         "Fleet SDK",
         "ergo-agent-pay",
-        "自主工作结算",
-        "智能体结算收据",
-        "智能体支付",
-        "面向 AI 智能体的区块链",
-        "面向自主智能体的区块链",
-        "机器间支付",
-        "自主智能体 SDK",
-        "验收谓词",
+        "代理人支付",
+        "AI 代理人区块链",
         "Babel Fees",
-        "可编程信用",
-        "机器间结算",
         "sigma-rust",
         "AppKit",
         "区块链开发",
         "Sigma 协议",
         "Ergo API",
-        "去中心化应用开发",
-        "自主工作清算",
-        "Ergo 开发资助",
-        "ErgoScript 教程"
+        "去中心化应用程序开发",
+        "Ergo 开发补助",
+        "ErgoScript 教学"
       ]
     },
     "schema": {
       "techArticle": {
-        "headline": "Ergo 开发者 — ErgoScript、SDK 与 eUTXO 模式",
-        "description": "面向开发者的 Ergo 资源中心：ErgoScript、SDK、eUTXO 模式与实用资料。",
+        "headline": "Ergo 开发者 — ErgoScript、SDKs、eUTXO 模式与 API",
+        "description": "在 Ergo 上开发的开发者中心：ErgoScript、SDKs、eUTXO 模式和实用资源。",
         "keywords": [
-          "ErgoScript",
+          "Ergo 开发者",
           "eUTXO",
           "Ergo SDK",
-          "Fleet SDK",
+          "智能合约",
           "AppKit",
           "sigma-rust",
           "AppKit",
           "sigma-rust"
         ],
-        "proficiencyLevel": "入门",
-        "technicalAudience": "开发者、工程师和技术创业者",
+        "technicalAudience": "开发者、工程师、技术创办人",
         "about": [
           {
             "name": "ErgoScript"
@@ -74,35 +64,35 @@
       },
       "itemList": {
         "name": "Ergo 核心技术",
-        "description": "面向开发者的 Ergo 技术与特性索引"
+        "description": "面向开发者的 Ergo 区块链技术与功能索引"
       },
       "howTo": {
-        "name": "如何开始在 Ergo 上开发",
-        "description": "使用 Fleet SDK 开始 Ergo 区块链开发的快速入门",
+        "name": "开始在 Ergo 上开发",
+        "description": "使用 Fleet SDK 进行 Ergo 区块链开发的快速入门指南",
         "steps": [
           {
             "name": "安装 Fleet SDK",
-            "text": "将 Fleet SDK 添加到你的 JavaScript/TypeScript 项目（npm install @fleet-sdk/core）。",
+            "text": "将 Fleet SDK 添加到您的 JavaScript/TypeScript 项目（npm install @fleet-sdk/core）。",
             "url": "https://fleet-sdk.github.io/docs/"
           },
           {
-            "name": "连接 Ergo 测试网",
-            "text": "连接到 Ergo testnet，并从 faucet 获取测试 ERG 以开始实验。",
+            "name": "连接到 Ergo 测试网",
+            "text": "连接到 Ergo 测试网并从水龙头获取测试 ERG 开始实验。",
             "url": "https://testnet.ergofaucet.org/"
           },
           {
-            "name": "构建第一笔交易",
-            "text": "使用 Fleet SDK 创建、签名并提交你的第一笔 Ergo 交易。",
+            "name": "创建您的第一笔交易",
+            "text": "使用 Fleet SDK 创建、签署并提交您的第一笔 Ergo 交易。",
             "url": "/patterns"
           },
           {
             "name": "部署智能合约",
-            "text": "编写 ErgoScript 并在测试网上部署合约，验证端到端行为。",
+            "text": "编写 ErgoScript 并将合约部署到测试网以端对端验证行为。",
             "url": "/learn/ergoscript"
           },
           {
             "name": "加入开发者社区",
-            "text": "加入 Discord 获取帮助与反馈，并与其他构建者交流。",
+            "text": "加入 Discord 获取帮助、反馈，并与其他建设者交流。",
             "url": "https://discord.gg/ergo-platform-668903786361651200"
           }
         ]
@@ -110,8 +100,8 @@
     },
     "hero": {
       "badge": "开发者中心",
-      "title": "构建不会崩溃的 DeFi",
-      "subtitle": "比特币级别的安全性融合智能合约。无重入攻击。无隐藏状态。成本可预测。内置隐私保护。",
+      "title": "在 Ergo 上开发",
+      "subtitle": "运行给 AI 智能体付款的例子，在浏览器里编写合约，并找到 Ergo 区块链的测试币、工具和文档。",
       "buttons": {
         "startLearning": "开始学习",
         "browsePatterns": "浏览模式",
@@ -119,65 +109,62 @@
       }
     },
     "whyBuild": {
-      "title": "为什么选择在",
-      "titleHighlight": "Ergo",
+      "title": "为何在",
+      "titleHighlight": "Ergo 上开发",
       "items": [
         {
-          "title": "eUTXO 模型：执行结果可预期",
-          "description": "这种结构避免了协议层重入，无须依赖隐藏的全局状态，设计上也有助于抵御 MEV 利用。执行前即可确定合约成本。"
+          "title": "eUTXO 模型：零意外",
+          "description": "在构造上没有协议层重入。设计上具备 MEV 抗性。没有隐藏的全局状态。执行前就能确切知道合约的成本。"
         },
         {
-          "title": "Sigma 协议：轻松开发隐私功能",
-          "description": "内置零知识证明，无须精通密码学就能添加隐私功能。环签名和门限证明均由协议原生支持。"
+          "title": "Sigma 协议：无需博士也能实现隐私",
+          "description": "内置零知识证明。无需密码学专业知识即可添加隐私功能。环签名、阈值证明，全部原生支持。"
         },
         {
-          "title": "工作量证明：保持网络运行",
-          "description": "经过实践检验的安全模型，避免链回滚、治理攻击和验证者串谋。"
+          "title": "工作量证明：无链停滞",
+          "description": "无回滚。无治理攻击。无验证者卡特尔。久经考验的安全性，可靠运作。"
         },
         {
-          "title": "公平启动，由社区拥有网络",
-          "description": "没有为风投机构预挖，也不征收基金会税。你可以在真正属于社区的网络上开发。"
+          "title": "公平发行：无企业废话",
+          "description": "没有给创投的预挖，也没有持续的基金会抽成。在网络真正属于社区的链上开发。"
         }
       ]
     },
     "quickStart": {
       "title": "快速开始使用",
       "titleHighlight": "Fleet SDK",
-      "subtitle": "三步从零完成你的第一笔 Ergo 交易",
+      "subtitle": "从零到您的第一笔 Ergo 交易只需 3 个步骤",
       "readFullDocs": "阅读完整 Fleet SDK 文档",
       "steps": [
         {
-          "step": 1,
           "title": "安装 Fleet SDK",
-          "description": "将 Fleet SDK 添加到 JavaScript 或 TypeScript 项目。"
+          "description": "将 Fleet SDK 添加到您的 JavaScript/TypeScript 项目"
         },
         {
-          "step": 2,
-          "title": "连接 Ergo",
-          "description": "初始化与 Ergo 网络的连接。"
+          "title": "连接到 Ergo",
+          "description": "初始化与 Ergo 网络的连接"
         },
         {
-          "step": 3,
-          "title": "构建交易",
-          "description": "创建你的第一笔 Ergo 交易。"
+          "title": "创建交易",
+          "description": "创建您的第一笔 Ergo 交易"
         }
       ]
     },
     "technologyIndex": {
       "title": "技术",
       "titleHighlight": "索引",
-      "subtitle": "Ergo 核心技术完整参考",
+      "subtitle": "Ergo 核心技术的完整参考",
       "viewAll": "查看所有技术",
       "items": [
         {
           "slug": "eutxo-model",
           "title": "eUTXO 模型",
-          "description": "可并行执行的智能合约"
+          "description": "平行智能合约"
         },
         {
           "slug": "ergoscript",
           "title": "ErgoScript",
-          "description": "安全的智能合约"
+          "description": "安全智能合约"
         },
         {
           "slug": "secure-pow",
@@ -187,7 +174,7 @@
         {
           "slug": "storage-rent",
           "title": "存储租金",
-          "description": "维持链上状态的可持续性"
+          "description": "状态可持续性"
         },
         {
           "slug": "privacy-features",
@@ -197,11 +184,11 @@
         {
           "slug": "nipopows",
           "title": "NIPoPoWs",
-          "description": "轻客户端与跨链桥"
+          "description": "轻客户端与桥接"
         },
         {
           "slug": "oracle-pools",
-          "title": "预言机池",
+          "title": "Oracle 池",
           "description": "去中心化数据馈送"
         },
         {
@@ -212,7 +199,7 @@
         {
           "slug": "babel-fees",
           "title": "Babel 手续费",
-          "description": "Pay fees through supported token-to-ERG paths"
+          "description": "以受支持的代币支付手续费"
         },
         {
           "slug": "subblocks",
@@ -222,7 +209,7 @@
         {
           "slug": "velvet-forks",
           "title": "天鹅绒分叉",
-          "description": "平滑升级"
+          "description": "无缝升级"
         },
         {
           "slug": "adaptive-emission",
@@ -232,58 +219,57 @@
       ]
     },
     "sdks": {
-      "title": "SDK 与",
+      "title": "SDKs 与",
       "titleHighlight": "库",
-      "subtitle": "选择适合你偏好语言的 SDK",
+      "subtitle": "选择适合您偏好语言的 SDK",
       "recommended": "推荐",
       "items": [
         {
           "name": "Fleet SDK",
           "language": "TypeScript / JavaScript",
-          "description": "常用于 Web 应用和 Node.js 项目的 SDK",
-          "recommended": true
+          "description": "Web 应用和 Node.js 项目最受欢迎的 SDK"
         },
         {
           "name": "AppKit",
           "language": "Java / Scala / Kotlin",
-          "description": "适用于后端服务和 Android 应用的 JVM SDK"
+          "description": "用于后端服务和 Android 应用的 JVM SDK"
         },
         {
           "name": "sigma-rust",
           "language": "Rust",
-          "description": "用 Rust 编写的高性能实现"
+          "description": "高效能 Rust 实作"
         },
         {
-          "name": "ergpy",
+          "name": "ergopy",
           "language": "Python",
-          "description": "面向 Ergo 开发的 Python 封装库"
+          "description": "用于 Ergo 开发的 Python 封装库"
         }
       ]
     },
     "learningResources": {
       "title": "学习",
       "titleHighlight": "资源",
-      "subtitle": "掌握 Ergo 开发的结构化学习路径",
-      "explore": "浏览",
+      "subtitle": "精通 Ergo 开发的结构化路径",
+      "explore": "探索",
       "items": [
         {
           "title": "ErgoScript 课程",
-          "description": "学习 ErgoScript 编程基础",
+          "description": "学习 ErgoScript 编程的基础知识",
           "tag": "从这里开始"
         },
         {
           "title": "开发模式",
-          "description": "可直接复制使用的智能合约模板",
+          "description": "可复制贴上的智能合约蓝图",
           "tag": "代码"
         },
         {
-          "title": "实战手册",
-          "description": "分步开发指南",
+          "title": "操作手册",
+          "description": "逐步开发指南",
           "tag": "指南"
         },
         {
-          "title": "术语表",
-          "description": "了解重要术语和概念",
+          "title": "词汇表",
+          "description": "关键术语和概念解释",
           "tag": "参考"
         }
       ]
@@ -293,51 +279,51 @@
       "titleHighlight": "工具",
       "explorer": {
         "title": "区块浏览器",
-        "description": "检查交易与区块"
+        "description": "检查交易和区块"
       },
       "faucet": {
         "title": "测试网水龙头",
-        "description": "获取开发用测试 ERG"
+        "description": "获取用于开发的测试 ERG"
       },
       "vscode": {
-        "title": "VSCode 扩展",
+        "title": "VSCode 扩充功能",
         "description": "ErgoScript 语法高亮"
       }
     },
     "comparison": {
-      "title": "Ergo 为何与众",
-      "titleHighlight": "不同",
+      "title": "为何 Ergo",
+      "titleHighlight": "与众不同",
       "headers": {
-        "criterion": "对比项",
+        "criterion": "标准",
         "bitcoin": "Bitcoin",
         "ethereum": "Ethereum",
         "ergo": "Ergo"
       },
-      "readMore": "深入阅读：eUTXO vs 账户模型",
+      "readMore": "阅读：eUTXO 与账户模型比较",
       "rows": [
         {
           "criterion": "基础模型",
           "bitcoin": "UTXO",
-          "ethereum": "账户模型",
+          "ethereum": "账户",
           "ergo": "eUTXO"
         },
         {
           "criterion": "智能合约安全性",
-          "bitcoin": "支持有限",
-          "ethereum": "存在重入风险",
-          "ergo": "行为可预期，更安全"
+          "bitcoin": "有限",
+          "ethereum": "重入风险",
+          "ergo": "可预测，更安全"
         },
         {
-          "criterion": "一层网络的隐私功能",
-          "bitcoin": "公开透明",
-          "ethereum": "公开透明",
-          "ergo": "可选隐私（Sigma）"
+          "criterion": "隐私功能（L1）",
+          "bitcoin": "透明",
+          "ethereum": "透明",
+          "ergo": "可选（Sigma）"
         },
         {
-          "criterion": "费用及其可预测性",
-          "bitcoin": "波动较大",
-          "ethereum": "费用较高且难以预测",
-          "ergo": "费用较低且可预测"
+          "criterion": "费用与可预测性",
+          "bitcoin": "波动",
+          "ethereum": "高，不可预测",
+          "ergo": "低，可预测"
         }
       ]
     },
@@ -345,22 +331,20 @@
       "snapshotTitle": "网络快照",
       "recorded": "数据记录日期",
       "title": "实时网络",
-      "titleHighlight": "健康状况",
-      "subtitle": "稳定的基础层 = 可靠的智能合约",
       "metrics": {
-        "hashrate": "哈希率",
-        "txDay": "交易数/天",
-        "nodes": "节点数",
+        "hashrate": "算力",
+        "txDay": "交易/天",
+        "nodes": "节点",
         "tvl": "TVL",
         "supply": "供应量",
-        "emission": "释放量"
+        "emission": "发行量"
       },
       "emissionLeft": "剩余 {amount}M"
     },
     "community": {
       "title": "加入",
       "titleHighlight": "社区",
-      "subtitle": "获取核心开发者的帮助，与其他构建者建立联系",
+      "subtitle": "从核心开发者获取帮助，与其他建设者交流",
       "discord": {
         "title": "开发者 Discord",
         "subtitle": "实时支持",
@@ -369,7 +353,7 @@
       "github": {
         "title": "GitHub",
         "subtitle": "开源",
-        "description": "探索代码库，为核心协议做出贡献。"
+        "description": "探索代码库并为核心协议做出贡献。"
       }
     },
     "faq": {
@@ -378,73 +362,62 @@
       "items": [
         {
           "question": "如何开始在 Ergo 上开发？",
-          "answer": "先学习 ErgoScript 基础，使用 Scala 或 JavaScript SDK 配置开发环境，再到 GitHub 查看合约示例。你可以加入开发者 Discord 寻求帮助，也可在 /learn 找到适合新手的学习路线。"
+          "answer": "从学习 ErgoScript 基础开始，设置 Ergo 开发环境（Scala/JavaScript SDKs），在 GitHub 上探索示例合约，并加入开发者 Discord 获取支持。/learn 部分有针对新开发者的结构化学习路径。"
         },
         {
-          "question": "可以用哪些编程语言开发 Ergo 应用？",
-          "answer": "ErgoScript 是原生智能合约语言。应用开发可选用 Scala 或 Java（AppKit SDK）、JavaScript 或 TypeScript（Fleet SDK）、Rust（sigma-rust），或 Python（ergpy）。开发 Web 应用时，多数人从 Fleet SDK 入手。"
+          "question": "我可以使用哪些编程语言进行 Ergo 开发？",
+          "answer": "ErgoScript 是原生智能合约语言。对于应用开发，可使用：Scala/Java（Appkit SDK）、JavaScript/TypeScript（Fleet SDK）、Rust（sigma-rust）或 Python（ergpy）。大多数开发者从 Fleet SDK 开始进行 Web 应用开发。"
         },
         {
-          "question": "ErgoScript 难学吗？",
-          "answer": "ErgoScript 采用函数式、声明式编程，与 Solidity 的命令式思路不同。熟悉 Scala 或函数式编程会更容易上手。eUTXO 模型需要新的思维方式，同时能从结构上避免重入等问题。"
+          "question": "ErgoScript 难以学习吗？",
+          "answer": "ErgoScript 的学习曲线与 Solidity 不同。它是函数式和宣告式的，而非命令式的。如果您了解 Scala 或函数式编程，会更容易上手。eUTXO 模型需要新的思维方式，但可以防止整类错误（无重入）。"
         },
         {
-          "question": "对开发者来说，Ergo 有什么不同？",
-          "answer": "Ergo 的 eUTXO 模型在结构上避免协议层重入，也让成本可预测。Sigma 协议提供原生隐私机制，NiPoPoW 支持轻客户端。手续费通常约为 0.01 美元，智能合约的设计也强调安全性。"
+          "question": "Ergo 对开发者有何与众不同之处？",
+          "answer": "Ergo 提供：eUTXO 模型（在构造上没有协议层重入、成本可预测）、Sigma 协议（内置隐私）、NiPoPoWs（轻客户端），以及约 $0.01 的可预测费用。智能合约在设计上更安全。"
         },
         {
           "question": "在哪里可以找到 ErgoScript 代码示例？",
-          "answer": "在 /patterns 可以找到可复制的合约模式，/playbooks 提供分步指南，docs.ergoplatform.com 是官方参考文档。生态项目的 GitHub 仓库中也有实际应用示例。"
+          "answer": "查看 /patterns 页面获取可复制贴上的合约模式，/playbooks 获取逐步指南，以及 docs.ergoplatform.com 获取官方参考文档。生态系统项目的 GitHub 仓库提供了真实的示例。"
         },
         {
-          "question": "Ergo 开发者可以申请资助吗？",
-          "answer": "可以。Ergo 基金会为开源项目、去中心化应用、开发工具和研究提供资助。可通过 GitHub 申请，也可以先到开发者社区讨论项目。"
+          "question": "Ergo 开发者有补助金吗？",
+          "answer": "有！Ergo 基金会为开源项目、dApps、工具和研究提供补助金。通过 GitHub 申请，或先加入开发者社区讨论您的项目。"
         }
       ]
     },
     "cta": {
-      "title": "准备好开始构建了吗？",
-      "subtitle": "从 ErgoScript 课程开始，探索开发模式，加入开发者 Discord。",
+      "title": "准备好开发了吗？",
+      "subtitle": "从 ErgoScript 课程开始，探索模式，并加入开发者 Discord。",
       "startCourse": "开始 ErgoScript 课程",
       "exploreEcosystem": "探索生态系统"
     },
     "emailCapture": {
-      "title": "开发者动态",
-      "description": "获取新 SDK、ErgoScript 功能及生态系统进展的最新通知。"
+      "title": "开发者更新",
+      "description": "获取有关新 SDKs、ErgoScript 功能和生态系统发展的通知。"
     },
     "agentEconomy": {
-      "badge": "智能体经济",
-      "title": "在为自主智能体开发应用？",
-      "description": "Ergo 提供了一个结算参考框架，支持可编程信用、验收条件和可验证的储备金业务流程，让智能体能够开展基本支付以外的经济活动。",
+      "title": "给 AI 智能体付款，等成果通过验收",
+      "description": "Ergo 区块链上的合约保管这笔钱，直到三位审核人中有两位认可成果。",
       "items": [
         {
-          "title": "智能体经济",
-          "description": "了解信用、Note 和可编程信任如何让 Ergo 成为自主经济智能体的基础层。",
-          "tag": "概览"
+          "title": "运作方式",
+          "description": "Ergo 区块链上的合约保管这笔钱，直到三位审核人中有两位认可智能体的成果。谁能做什么、每一步怎么走、合约不做什么。"
         },
         {
-          "title": "智能体支付",
-          "description": "通过 Fleet SDK 代码示例了解 Reserve、Note、Tracker 和 Predicate 的技术架构。",
-          "tag": "架构"
+          "title": "快速开始",
+          "description": "下载例子，不用钱包就能运行，看看合约，再用免费的测试币在 Ergo 测试网上重做一遍。"
         },
         {
-          "title": "测试网演示",
-          "description": "查看 Ergo 测试网上的参考流程：API 调用付费、信用系统和社区储备金。",
-          "tag": "测试网"
+          "title": "项目",
+          "description": "还有谁在 Ergo 上为智能体做开发"
         }
       ]
     }
   },
   "docs": {
     "title": "文档",
-    "subtitle": "技术文档与指南",
-    "description": "面向开发者和用户的综合文档。",
-    "sections": {
-      "gettingStarted": "快速入门",
-      "apiReference": "API 参考",
-      "tutorials": "教程",
-      "examples": "示例"
-    }
+    "subtitle": "技术文档与指南"
   },
   "docsMenu": {
     "introduction": {
@@ -463,252 +436,15 @@
     },
     "ecosystem": {
       "title": "生态系统",
-      "subtitle": "探索 Ergo 生态系统",
-      "description": "探索不断增长的 Ergo 生态系统",
       "infrastructure": "基础设施",
       "applications": "应用程序",
       "financial": "金融",
       "nfts": "NFTs",
-      "seo": {
-        "title": "Ergo 生态系统 — dApp、钱包、工具、DeFi",
-        "description": "探索 Ergo 生态系统：去中心化应用、钱包、隐私工具、DeFi 协议、SDK 与基础设施。",
-        "keywords": "Ergo ecosystem, DeFi, NFTs, dApps, blockchain 项目",
-        "ogTitle": "Ergo Ecosystem",
-        "ogDescription": "Ergo dApp、钱包、基础设施与工具目录。"
-      },
-      "filters": {
-        "all": "全部",
-        "defi": "DeFi",
-        "privacy": "隐私",
-        "infrastructure": "基础设施",
-        "nft": "NFTs",
-        "gaming": "游戏",
-        "wallets": "钱包",
-        "tools": "工具",
-        "dao": "DAOs",
-        "oracles": "Oracles",
-        "stable": "稳定币"
-      },
-      "search": {
-        "placeholder": "搜索项目...",
-        "resultsCount": "{count} 个项目"
-      },
-      "projects": {
-        "rosenBridge": {
-          "title": "Rosen Bridge",
-          "subtitle": "连接 Ergo 生态系统",
-          "description": "通过 Rosen Bridge 在 Ergo 与 Bitcoin、Ethereum、Cardano、BSC 等主流区块链之间无缝转移资产。我们安全的 Watcher & Guard 系统解锁跨链流动性与全新 DeFi 可能性。",
-          "stats": {
-            "crossChain": {
-              "label": "跨链支持",
-              "value": "BTC, ETH, ADA, BSC & more"
-            },
-            "secureBridge": {
-              "label": "安全桥接",
-              "value": "Watcher & Guard 模型"
-            },
-            "unlockLiquidity": {
-              "label": "解锁流动性",
-              "value": "进入新市场"
-            }
-          },
-          "cta": "访问 ROSEN BRIDGE"
-        },
-        "ergoMixer": {
-          "title": "ErgoMixer",
-          "subtitle": "非托管隐私协议",
-          "description": "使用零知识证明私密混合你的 ERG 和代币。ErgoMixer 是加密领域首个非交互式、非托管混币器。",
-          "stats": {
-            "mixedVolume": {
-              "label": "混币量",
-              "value": "10,000+ ERG"
-            },
-            "privacyScore": {
-              "label": "隐私评分",
-              "value": "99.9%"
-            },
-            "transactions": {
-              "label": "交易数",
-              "value": "5,000+"
-            }
-          },
-          "cta": "了解 ERGO 上的隐私功能"
-        },
-        "sigmaUSD": {
-          "title": "SigmaUSD",
-          "subtitle": "算法稳定币协议",
-          "description": "SigmaUSD 是构建在 Ergo 上的加密资产支持的算法稳定币协议。它提供了一种去中心化的方式来创造稳定价值，无需依赖传统银行系统或中心化储备。",
-          "stats": {
-            "stabilityScore": {
-              "label": "稳定性评分",
-              "value": "99.8%"
-            },
-            "totalSupply": {
-              "label": "总供应量",
-              "value": "$2.5M+"
-            },
-            "collateralRatio": {
-              "label": "抵押率",
-              "value": "400-800%"
-            }
-          },
-          "cta": "探索 SIGMAUSD"
-        },
-        "gaming": {
-          "title": "Ergo Gaming Ecosystem",
-          "subtitle": "区块链游戏平台",
-          "description": "通过真实资产所有权、边玩边赚机制和去中心化锦标赛体验游戏的未来。由 Ergo 高效安全的区块链基础设施提供支持。",
-          "stats": {
-            "activeGames": {
-              "label": "活跃游戏",
-              "value": "12+"
-            },
-            "players": {
-              "label": "玩家数",
-              "value": "5,000+"
-            },
-            "rewardsPaid": {
-              "label": "已发放奖励",
-              "value": "$50K+"
-            }
-          },
-          "cta": "在 ERGO 上开始游戏"
-        }
-      },
       "privacy": "隐私",
       "ai": "AI",
       "daos": "DAOs",
       "tooling": "工具链",
-      "standards": "标准",
-      "projectPage": {
-        "breadcrumbs": {
-          "ecosystem": "生态系统"
-        },
-        "buttons": {
-          "visitProject": "访问项目",
-          "github": "GitHub",
-          "twitter": "Twitter",
-          "docs": "文档",
-          "community": "社区",
-          "backToEcosystem": "返回生态系统"
-        },
-        "status": {
-          "operational": "运行中",
-          "testing": "测试中",
-          "prototype": "原型",
-          "notOperating": "未运行"
-        },
-        "sections": {
-          "keyFeatures": "核心功能",
-          "builtWith": "使用 Ergo 技术构建",
-          "relatedArticles": "相关文章",
-          "viewAll": "查看全部",
-          "faq": "常见问题",
-          "relatedProjects": "相关 {category} 项目",
-          "minRead": "{time} 分钟阅读"
-        },
-        "cta": {
-          "title": "探索更多 dApp",
-          "description": "发现完整的 Ergo 生态系统，包含 DeFi、钱包、工具等。",
-          "primaryButton": "查看所有项目",
-          "secondaryButton": "开始构建"
-        }
-      },
-      "grants": {
-        "title": "Ergo 资助计划",
-        "subtitle": "区块链项目融资支持",
-        "description": "为你的 Ergo 项目获取资金。面向开发者、研究人员和社区建设者的资助。在 Ergo 区块链上构建 DeFi、基础设施、工具和应用。",
-        "lastUpdated": "最后更新",
-        "buttons": {
-          "applyNow": "立即申请",
-          "viewProjects": "查看项目"
-        },
-        "features": {
-          "title": "我们资助什么",
-          "subtitle": "支持 Ergo 生态系统的创新与发展",
-          "funding": {
-            "title": "开发者支持",
-            "description": "为创新 dApp、工具和基础设施项目提供资金"
-          },
-          "research": {
-            "title": "研究资助",
-            "description": "支持学术研究与协议改进"
-          },
-          "community": {
-            "title": "社区项目",
-            "description": "为社区驱动的倡议和教育内容提供资助"
-          },
-          "innovation": {
-            "title": "创新资助",
-            "description": "为突破性想法和实验性项目提供专项资金"
-          }
-        },
-        "cta": {
-          "title": "准备好在 Ergo 上构建了吗？",
-          "subtitle": "开始准备你的项目提案，加入我们的社区以获取最新动态",
-          "buttons": {
-            "applyGrant": "申请资助",
-            "joinCommunity": "加入社区"
-          }
-        },
-        "seo": {
-          "title": "Ergo 资助计划 | 区块链项目融资",
-          "description": "为你的 Ergo 项目获取资金。面向开发者、研究人员和社区建设者的资助。在 Ergo 区块链上构建 DeFi、基础设施、工具和应用。",
-          "ogTitle": "Ergo 资助 — 为你的区块链创新融资",
-          "ogDescription": "申请在 Ergo 上构建的资助。支持开发者、研究人员和社区倡议。",
-          "twitterTitle": "Ergo 资助计划 | 获得资金支持",
-          "twitterDescription": "为在 Ergo 上构建的开发者提供资金。今天申请资助。"
-        },
-        "whatToExpect": "预期流程",
-        "grantsFeatures": "资助计划特色",
-        "supportingInnovation": "支持 Ergo 生态系统的创新与发展"
-      },
-      "infographicPage": {
-        "breadcrumbs": {
-          "infographics": "信息图表"
-        },
-        "meta": {
-          "minRead": "{time} 分钟阅读"
-        },
-        "image": {
-          "clickToEnlarge": "点击放大",
-          "fullSize": "完整尺寸"
-        },
-        "share": {
-          "title": "分享此信息图表",
-          "subtitle": "帮助更多人发现 Ergo",
-          "telegram": "Telegram",
-          "pinterest": "Pinterest",
-          "download": "下载",
-          "copyLink": "复制链接",
-          "copied": "已复制！"
-        },
-        "sections": {
-          "about": "关于此信息图表",
-          "systemsCompared": "系统对比",
-          "keyPoints": "关键要点",
-          "howToRead": "如何阅读此信息图表",
-          "relatedTopics": "相关主题"
-        },
-        "cta": {
-          "title": "探索更多 Ergo 信息图表",
-          "description": "发现 Ergo 的 PoW、eUTXO 智能合约、存储租金、隐私等可视化指南。",
-          "button": "浏览所有信息图表"
-        }
-      },
-      "map": {
-        "title": "Ergo 生态系统地图",
-        "subtitle": "交互式 DeFi & dApp 目录",
-        "description": "可视化探索完整的 Ergo 生态系统。DeFi 协议、NFT 平台、钱包、基础设施和开发者工具的交互地图。发现 50+ 个活跃项目。",
-        "seo": {
-          "title": "Ergo 生态系统地图 | 交互式 DeFi & dApp 目录",
-          "description": "可视化探索完整的 Ergo 生态系统。DeFi 协议、NFT 平台、钱包、基础设施和开发者工具的交互地图。发现 50+ 个活跃项目。",
-          "ogTitle": "交互式 Ergo 生态系统地图 | 50+ 项目",
-          "ogDescription": "可视化探索所有 Ergo 项目。DeFi、NFT、钱包、基础设施全览。",
-          "twitterTitle": "Ergo 生态系统地图 | 可视化项目浏览器",
-          "twitterDescription": "50+ Ergo 项目的交互式可视化。探索 DeFi、NFT、基础设施。"
-        }
-      }
+      "standards": "标准"
     },
     "developers": {
       "title": "开发者",
@@ -732,289 +468,9 @@
       "hardware": "硬件",
       "software": "软件",
       "troubleshooting": "故障排除"
-    },
-    "features": {
-      "ergoscript": {
-        "title": "ErgoScript",
-        "description": "用于可编程货币的安全声明式语言",
-        "details": {
-          "verification": {
-            "title": "形式化验证",
-            "description": "数学可证明的合约行为"
-          },
-          "privacy": {
-            "title": "内置隐私",
-            "description": "零知识证明与保密交易"
-          },
-          "safety": {
-            "title": "类型安全",
-            "description": "编译期保证，防止运行时错误"
-          }
-        }
-      },
-      "autolykos": {
-        "title": "Autolykos",
-        "description": "抗 ASIC 工作量证明算法",
-        "details": {
-          "efficiency": {
-            "title": "高能效",
-            "description": "比传统 PoW 算法更高效"
-          },
-          "solo": {
-            "title": "单独挖矿友好",
-            "description": "专为个人矿工设计，不只适合矿池"
-          },
-          "asic": {
-            "title": "抗 ASIC",
-            "description": "内存密集型算法防止 ASIC 垄断"
-          }
-        }
-      },
-      "eutxo": {
-        "title": "扩展 UTXO",
-        "description": "具备类 Bitcoin 安全性的并行智能合约",
-        "details": {
-          "parallel": {
-            "title": "并行执行",
-            "description": "多个合约同时执行，无冲突"
-          },
-          "composability": {
-            "title": "可组合性",
-            "description": "合约可像乐高积木一样组合"
-          },
-          "security": {
-            "title": "安全性",
-            "description": "消除重入攻击和全局状态问题"
-          }
-        }
-      },
-      "storageRent": {
-        "title": "存储租金",
-        "description": "可持续的区块链经济机制",
-        "details": {
-          "sustainable": {
-            "title": "可持续增长",
-            "description": "防止区块链无限膨胀"
-          },
-          "rewards": {
-            "title": "持续奖励",
-            "description": "即使释放结束后矿工仍能获得手续费"
-          },
-          "prevention": {
-            "title": "防止膨胀",
-            "description": "自动清理废弃资金"
-          }
-        }
-      },
-      "sigmaProtocols": {
-        "title": "Sigma Protocols",
-        "description": "高级密码学原语",
-        "details": {
-          "optionalPrivacy": {
-            "title": "可选隐私",
-            "description": "在透明交易和私密交易之间自由选择"
-          },
-          "advancedSecurity": {
-            "title": "高级安全",
-            "description": "零知识证明与门限签名"
-          },
-          "developerFriendly": {
-            "title": "开发者友好",
-            "description": "dApp 内置密码学工具"
-          }
-        }
-      },
-      "nipopows": {
-        "title": "NIPoPoWs",
-        "description": "工作量证明的非交互式证明",
-        "details": {
-          "instantMobileSync": {
-            "title": "即时移动端同步",
-            "description": "轻客户端秒级同步，无需数小时"
-          },
-          "trustlessBridges": {
-            "title": "无需信任的跨链桥",
-            "description": "无需可信第三方的跨链桥"
-          },
-          "cryptographicSecurity": {
-            "title": "密码学安全",
-            "description": "数学可证明的安全保障"
-          }
-        }
-      },
-      "subblocks": {
-        "title": "子块",
-        "description": "具备 L1 安全性的亚秒级确认",
-        "details": {
-          "subSecondConfirmations": {
-            "title": "亚秒级确认",
-            "description": "支付在毫秒内完成确认"
-          },
-          "layer1Security": {
-            "title": "第一层安全性",
-            "description": "与主链相同的安全级别"
-          },
-          "seamlessIntegration": {
-            "title": "无缝集成",
-            "description": "与现有 Ergo 基础设施兼容"
-          }
-        }
-      },
-      "nativeTokens": {
-        "title": "原生代币",
-        "description": "一等公民数字资产",
-        "details": {
-          "oneClickCreation": {
-            "title": "一键创建",
-            "description": "单笔交易即可发行代币"
-          },
-          "defiReady": {
-            "title": "DeFi 就绪",
-            "description": "与所有 DeFi 协议原生兼容"
-          },
-          "trueNativeAssets": {
-            "title": "真正的原生资产",
-            "description": "协议层级安全保障，而非基于合约"
-          }
-        }
-      },
-      "oraclePools": {
-        "title": "Oracle 池",
-        "description": "去中心化数据源",
-        "details": {
-          "reliablePriceFeeds": {
-            "title": "可靠的价格数据",
-            "description": "准确、防篡改的价格数据"
-          },
-          "universalCompatibility": {
-            "title": "通用兼容性",
-            "description": "适用于任何智能合约"
-          },
-          "fullyDecentralized": {
-            "title": "完全去中心化",
-            "description": "无单点故障或控制"
-          }
-        }
-      },
-      "velvetForks": {
-        "title": "Velvet Forks",
-        "description": "平滑的协议升级",
-        "details": {
-          "backwardCompatible": {
-            "title": "向后兼容",
-            "description": "现有合约继续正常运行"
-          },
-          "futureProof": {
-            "title": "面向未来",
-            "description": "支持新功能的渐进式采用"
-          },
-          "gradualAdoption": {
-            "title": "渐进式采用",
-            "description": "变更随时间激活，而非即时生效"
-          }
-        }
-      },
-      "adaptiveEmission": {
-        "title": "自适应释放",
-        "description": "灵活的货币政策",
-        "details": {
-          "parameterTuning": {
-            "title": "参数调整",
-            "description": "社区可以调整释放参数"
-          },
-          "economicFlexibility": {
-            "title": "经济灵活性",
-            "description": "响应不断变化的经济条件"
-          },
-          "communityInput": {
-            "title": "社区参与",
-            "description": "货币政策的民主治理"
-          }
-        }
-      }
-    },
-    "map": {
-      "title": "技术架构图",
-      "subtitle": "Ergo 各技术如何协同工作的交互式可视化",
-      "seo": {
-        "title": "Ergo 技术地图 | 交互式区块链架构可视化",
-        "description": "通过交互式地图探索 Ergo 的技术生态系统。了解 ErgoScript、Autolykos、eUTXO、Sigma 协议等组件如何协作构建强大的区块链平台。",
-        "keywords": "Ergo 技术地图，区块链架构，交互式可视化，ergoscript 连接，技术生态系统，区块链组件",
-        "ogTitle": "Ergo 技术地图 — 交互式架构概览",
-        "ogDescription": "在我们的综合技术地图中可视化 Ergo 先进技术的连接与交互方式。",
-        "ogAlt": "Ergo 技术架构图",
-        "twitterTitle": "探索 Ergo 技术地图",
-        "twitterDescription": "Ergo 区块链架构与组件连接的交互式可视化。"
-      },
-      "categories": {
-        "all": "所有技术",
-        "core": "核心技术",
-        "consensus": "共识机制",
-        "features": "功能特性",
-        "infrastructure": "基础设施"
-      },
-      "legend": {
-        "title": "图例",
-        "core": "核心技术",
-        "consensus": "共识机制",
-        "features": "高级功能",
-        "infrastructure": "基础设施层",
-        "directConnection": "直接集成",
-        "relation": "相关技术"
-      },
-      "details": {
-        "keyFeatures": "核心功能",
-        "connections": "关联技术",
-        "learnMore": "了解更多",
-        "close": "关闭"
-      }
     }
   },
   "docsResources": {},
-  "playground": {
-    "title": "实时演练场",
-    "interactive": "交互式",
-    "reset": "重置",
-    "component": "组件",
-    "codeEditor": "代码编辑器",
-    "livePreview": "实时预览",
-    "properties": {
-      "variant": "变体",
-      "size": "大小",
-      "disabled": "已禁用",
-      "loading": "加载中",
-      "hoverable": "可悬停",
-      "bordered": "有边框"
-    },
-    "templates": {
-      "primaryButton": "主按钮",
-      "featureCard": "功能卡片",
-      "statusBadge": "状态徽章"
-    },
-    "editCode": "编辑代码以查看实时预览",
-    "errorRendering": "渲染组件时出错",
-    "codeEmpty": "代码不能为空",
-    "enable": "启用",
-    "poweredBy": "由 Ergo UI Kit 驱动",
-    "components": {
-      "button": "按钮",
-      "card": "卡片",
-      "badge": "徽章",
-      "grid": "网格"
-    },
-    "variants": {
-      "default": "默认",
-      "outline": "描边",
-      "ghost": "幽灵",
-      "destructive": "危险"
-    },
-    "sizes": {
-      "sm": "小",
-      "default": "默认",
-      "lg": "大",
-      "icon": "图标"
-    }
-  },
   "resources": {
     "ergoscript": {
       "title": "ErgoScript 教程系列",
@@ -1034,8 +490,5 @@
       "difficulty": "高级",
       "duration": "不定"
     }
-  },
-  "sections": {
-    "learningResources": "学习资源"
   }
 }

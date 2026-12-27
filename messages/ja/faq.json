@@ -2,8 +2,6 @@
   "faq": {
     "title": "よくある質問",
     "subtitle": "Ergoブロックチェーン、技術、エコシステムに関するよくある質問への回答を見つけよう。",
-    "searchPlaceholder": "質問を検索...",
-    "noResults": "検索に一致する質問が見つかりませんでした。",
     "categories": {
       "all": "全質問",
       "basics": "基礎",
@@ -11,78 +9,6 @@
       "gettingStarted": "入門",
       "ecosystem": "エコシステム",
       "community": "コミュニティ"
-    },
-    "questions": {
-      "basics": {
-        "whatIsErgo": {
-          "q": "Ergoとは何ですか？",
-          "a": "Ergoは、分散型で検閲耐性のある安全な金融コントラクトを通じて経済的自由を優先する次世代スマートコントラクトプラットフォームです。"
-        },
-        "howDifferent": {
-          "q": "Ergoが他のブロックチェーンと異なる点は？",
-          "a": "ErgoはeUTXOモデル、ストレージレント、Sigma protocolsのような革新的なアプローチと実証済みの暗号機能を組み合わせて、セキュリティと持続可能性を強化しています。"
-        },
-        "ergToken": {
-          "q": "ERGトークンとは何ですか？",
-          "a": "ERGはErgoのネイティブ暗号通貨で、トランザクション手数料、スマートコントラクト実行、ストレージレントに使用されます。固定供給上限は9,770万トークンです。"
-        }
-      },
-      "technologyFaq": {
-        "eUTXO": {
-          "q": "eUTXOモデルとは何ですか？",
-          "a": "拡張UTXO（eUTXO）はBitcoinのUTXOセキュリティとEthereumのスマートコントラクトの表現力を組み合わせ、より予測可能で安全なdAppsを実現します。"
-        },
-        "autolykos": {
-          "q": "Autolykosコンセンサスとは何ですか？",
-          "a": "Autolykos v2はErgoのASIC耐性プルーフ・オブ・ワークアルゴリズムで、メモリハードで分散型マイニングを促進するように設計されています。"
-        },
-        "sigmaProtocols": {
-          "q": "Sigma protocolsとは何ですか？",
-          "a": "Sigma protocolsは、機密情報を明かさずにプライバシーと複雑なスマートコントラクトのための強力な暗号証明を可能にします。"
-        }
-      },
-      "gettingStarted": {
-        "getErg": {
-          "q": "ERGトークンを入手するにはどうすればいいですか？",
-          "a": "KuCoin、Gate.io、CoinExのような取引所でERGを購入するか、マイニングやエコシステムへの参加を通じて獲得できます。"
-        },
-        "wallet": {
-          "q": "どのウォレットを使えばいいですか？",
-          "a": "人気のオプションにはNautilus（ブラウザ拡張機能）、公式モバイルウォレット、最大のセキュリティのためのLedgerのようなハードウェアウォレットがあります。"
-        },
-        "startMining": {
-          "q": "ERGのマイニングを始めるにはどうすればいいですか？",
-          "a": "GPUマイナーを使ってERGをマイニングできます。プールの推奨とセットアップの手順については、マイニングガイドをご確認ください。"
-        }
-      },
-      "ecosystem": {
-        "dApps": {
-          "q": "Ergo上で利用できるdAppsは何がありますか？",
-          "a": "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Always verify each project current operational status before using real funds."
-        },
-        "defi": {
-          "q": "利用できるDeFiオプションは何がありますか？",
-          "a": "Ergoはアルゴリズムステーブルコイン（SigmaUSD）、分散型取引所、レンディングプロトコル、イールドファーミングの機会を提供します。"
-        },
-        "nfts": {
-          "q": "ErgoはNFTをサポートしていますか？",
-          "a": "はい！Ergoにはマーケットプレイス、制作ツール、ロイヤリティ強制のようなユニークな機能を持つ活気あるNFTエコシステムがあります。"
-        }
-      },
-      "community": {
-        "getHelp": {
-          "q": "どこでサポートを受けられますか？",
-          "a": "Discord、Telegramに参加するか、Ergo Forumを訪問してください。コミュニティは友好的で、常に新参者を歓迎する準備ができています。"
-        },
-        "contribute": {
-          "q": "Ergoにどのようにコントリビュートできますか？",
-          "a": "開発、ドキュメント、コミュニティサポート、コンテンツ制作、またはエコシステムグラントへの申請を通じてコントリビュートできます。"
-        },
-        "stayUpdated": {
-          "q": "Ergoのニュースはどのように把握できますか？",
-          "a": "Twitterで@ergoplatformorgをフォロー、Discord/Telegramに参加、ニュースレターを購読、または公式ブログをチェックしてください。"
-        }
-      }
     }
   },
   "faqPage": {
@@ -112,10 +38,6 @@
       "wallets": "ウォレット",
       "mining": "マイニング"
     },
-    "levels": {
-      "beginner": "初級者",
-      "technical": "技術"
-    },
     "noResults": {
       "title": "質問が見つかりません",
       "subtitle": "別の検索ワードやカテゴリを試してください"
@@ -138,30 +60,7 @@
     "cta": {
       "title": "最新情報を受け取る",
       "description": "新しいFAQ、ガイド、重要なネットワークアップデートをメールでお届けします。"
-    },
-    "seo": {
-      "title": "Ergo FAQ — 50以上のよくある質問への回答 | Ergo",
-      "description": "Ergoブロックチェーンに関する50以上の回答済み質問。ウォレット、マイニング、DeFi、プライバシー、eUTXO、ErgoScript——必要なものを数秒で見つけよう。",
-      "ogTitle": "Ergo FAQ — 50以上のよくある質問への回答",
-      "ogDescription": "Ergoブロックチェーンに関する50以上の回答済み質問。ウォレット、マイニング、DeFi、プライバシー——数秒で見つけよう。",
-      "twitterTitle": "Ergo FAQ — 50以上のよくある質問への回答",
-      "twitterDescription": "Ergoに関する50以上の質問。ウォレット、マイニング、DeFi、プライバシー——数秒で回答を見つけよう。"
-    },
-    "schema": {
-      "breadcrumbs": {
-        "faq": "FAQ"
-      }
     }
-  },
-  "learnFaq": {
-    "title": "学習FAQ",
-    "description": "Ergoの学習に関するよくある質問",
-    "subtitle": "よくある質問と詳細な回答"
-  },
-  "startFaq": {
-    "title": "入門FAQ",
-    "description": "Ergoの新参者向けの基本的な質問",
-    "subtitle": "Ergoブロックチェーンへの最初のステップ"
   },
   "faqData": {
     "beginner-what-is-ergo": {
@@ -178,7 +77,7 @@
     },
     "beginner-ergo-vs-btc-eth": {
       "question": "ErgoはBitcoinやEthereumとどう違いますか？",
-      "answer": "Bitcoin対比：Ergoは単なる通貨ではなく、高度なスマートコントラクトをサポートします。\\n Ethereum対比：Ergoはセキュリティの強化と予測可能な手数料のためにeUTXOモデルを使用し、プルーフ・オブ・ワークを維持しています。"
+      "answer": "Bitcoin対比：Ergoは単なる通貨ではなく、高度なスマートコントラクトをサポートします。\nEthereum対比：Ergoはセキュリティの強化と予測可能な手数料のためにeUTXOモデルを使用し、プルーフ・オブ・ワークを維持しています。"
     },
     "beginner-eutxo": {
       "question": "eUTXOとは何ですか？",
@@ -206,7 +105,7 @@
     },
     "beginner-dapps": {
       "question": "Ergoにはどんな種類のdAppsがありますか？",
-      "answer": "ErgoにはいくつかのdAppカテゴリがあります：SigmaUSDのようなDeFi（ステーブルコイン）、SpectrumのようなDEX（分散型取引所）、NFTマーケットプレイス、ErgoMixerのようなプライバシーツール、グラント資金付きの様々なコミュニティプロジェクトがあります。"
+      "answer": "Ergoのエコシステムには、DeFiプロジェクト(SigmaUSDと、テスト中のDuckPools)、プライバシーツール(ErgoMixer)、NFTマーケットプレイス(SkyHarbor)、クロスチェーンブリッジ(Rosen)、そして発展途上のエージェント経済スタック(Accord ProtocolとChainCash。いずれもテストネットのプロトタイプ)があります。ErgoDEXとSpectrumの経緯はErgoDocsにまとめられています。以前のドメインergodex.ioは現在Crux Financeにつながります。資金を投じる前に、必ずプロジェクトの最新の状況を確認してください。"
     },
     "beginner-ergomixer": {
       "question": "ErgoMixerとは何ですか？",
@@ -242,7 +141,7 @@
     },
     "tech-ergo-launch": {
       "question": "Ergoはいつローンチされましたか？ICOはありましたか？",
-      "answer": "Ergoは2019年7月にフェアローンチされました。ICOなし、プレマインなし、VCへの特別割り当てもありませんでした。すべてのERGはマイニングを通じて分配されました。"
+      "answer": "Ergoのメインネットは2019年7月1日に始まり、最初の構想は2016年にさかのぼります。ICOもプレマインも非公開販売もなく、ERGは主にマイニングで手に入れる「フェアローンチ」でした。Ergo Foundationは総供給量の4.43%を受け取り、これは最初の2年半にわたってエコシステム開発のために支払われました。"
     },
     "tech-consensus-mechanism": {
       "question": "Ergoはどのコンセンサスメカニズムを使用していますか？",
@@ -290,7 +189,7 @@
     },
     "tech-privacy-optional": {
       "question": "Ergoのプライバシーはオプションですか、それとも必須ですか？",
-      "answer": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。"
+      "answer": "Ergoのプライバシーは必須ではなく任意です。透明性が必要な用途(慈善団体など)もあれば、プライバシーが必要な用途もあり、柔軟に対応できます。任意であることで、多機能なスマートコントラクト、幅広い普及、規制への対応、ユーザーの自主性が可能になります。必要なときには、ErgoMixerのようなツールを選べます。"
     },
     "tech-storage-rent": {
       "question": "「ストレージレント」とは何ですか？",
@@ -306,7 +205,7 @@
     },
     "tech-tokenomics": {
       "question": "Ergoのトークノミクスはどうなっていますか？",
-      "answer": "ERGの固定供給上限は約9,770万コインです。排出は75 ERG/ブロックから始まり、時間とともに減少します。ICOやプレマインはありませんでした。Ergo Foundationは排出期間中に総供給量の4.43%を受け取ります。ストレージレントは排出終了後に持続可能な長期マイナー報酬を提供します。"
+      "answer": "ERGの固定供給上限は約9,770万コインです。排出は75 ERG/ブロックから始まり、時間とともに減少します。ICOやプレマインはありませんでした。Ergo Foundationは最初の2年半で総供給量の4.43%を受け取りました。ストレージレントは排出終了後に持続可能な長期マイナー報酬を提供します。"
     },
     "tech-sigmausd": {
       "question": "SigmaUSDとは何ですか？",
@@ -317,16 +216,16 @@
       "answer": "Oracle Poolsは分散型のオフチェーンデータ（例：資産価格）をオンチェーンにもたらすErgoのシステムです。複数のオラクル提供者がデータを集約し、スマートコントラクトに信頼できる情報を提供します。デザインはErgoのeUTXOモデルとErgoScriptを活用して分散化と耐改ざん性を確保しています。"
     },
     "tech-spectrum-dex": {
-      "question": "Spectrum DEXとは何ですか？",
-      "answer": "Spectrum (formerly ErgoDEX) is a historical decentralized exchange reference on Ergo using AMM pools. The team published a sunset notice and froze contracts in February 2024, so treat it as a design/reference example rather than an active venue for new swaps or liquidity. Ergo eUTXO still provides useful DEX design properties such as atomic settlement and reduced common MEV patterns."
+      "question": "Spectrum Financeとは何でしたか?",
+      "answer": "Spectrum Finance(旧ErgoDEX)は、ErgoとCardano上でAMMとオーダーブックを提供していたeUTXOのDEXです。ErgoDocsは残っているインフラを説明し、開発が続いている形跡はわずかだと報告しています。以前のドメインergodex.ioは現在Crux Financeにつながります。プロトコルの設計は、eUTXOにおけるAMMの仕組みを学ぶ題材として今も役立ちます。現在Ergoで稼働中のDEXを使う場合は、資金を投じる前にエコシステムの一覧で最新の稼働状況を確認してください。"
     },
     "tech-rosen-bridge": {
       "question": "Rosen Bridgeとは何ですか？",
-      "answer": "Rosen BridgeはErgoを他のブロックチェーン（Cardano、Bitcoin、Ethereum）に接続するトラストレスクロスチェーンブリッジです。セキュリティを確保するためにウォッチャーとガードによるフェデレーテッドモデルを使用します。NiPoPoWsがクロスチェーントランザクションの効率的な検証を可能にします。"
+      "answer": "Rosen Bridge は、Ergo を Cardano、Bitcoin、Ethereum などのブロックチェーンとつなぎます。ウォッチャーが送金を報告し、連合型のガードのグループがマルチシグで承認します。ガードの過半数が誠実である限り、ブリッジは安全です。"
     },
     "tech-mining-requirements": {
       "question": "Ergoをマイニングするにはどのようなハードウェアが必要ですか？",
-      "answer": "Ergoのマイニングには少なくとも4GB VRAM（6GB以上推奨）のGPUが必要です。人気の選択肢にはNVIDIA RTX 3060 Ti、RTX 3070、またはAMD RX 6600 XTがあります。AutolykosアルゴリズムはメモリハードでASIC耐性があり、一般的なGPU所有者がアクセスしやすいマイニングを維持しています。"
+      "answer": "Ergo のマイニングには、VRAM 8GB 以上の GPU が必要です（データセットがブロック高とともに大きくなるため、10GB 以上を推奨）。人気の選択肢は NVIDIA RTX 3060 Ti、RTX 3070、AMD RX 6600 XT です。Autolykos はメモリハードで ASIC 耐性があり、一般的な GPU の持ち主でもマイニングに参加できます。"
     },
     "tech-mining-pools": {
       "question": "Ergoをサポートするマイニングプールはどこですか？",

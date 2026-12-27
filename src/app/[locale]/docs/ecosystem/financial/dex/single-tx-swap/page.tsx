@@ -1,21 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Zap, 
-  Shield, 
-  Users, 
-  TrendingUp, 
-  ExternalLink,
-  ChevronRight,
-  GitBranch,
-  Globe,
-  Lock,
-  ArrowLeftRight
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Zap, Shield, ChevronRight, Globe, Lock, ArrowLeftRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/single-tx-swap")
 
 export default function SingleTxSwapPage() {
   return (

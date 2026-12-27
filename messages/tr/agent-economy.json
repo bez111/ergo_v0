@@ -1,184 +1,107 @@
 {
   "agentEconomy": {
-    "breadcrumb": "Ajan Ekonomisi",
-    "hero": {
-      "tag": "Ajan Ekonomisi",
-      "titleStart": "Otonom",
-      "titleHighlight": "ekonomik ajanlar",
-      "titleEnd": "için temel katman.",
-      "description": "Otonom ajanların ödemeden fazlasına ihtiyacı vardır. Krediye, programlanabilir kabul kurallarına ve doğrulanabilir uzlaşmaya — hepsi merkezi bir karşı taraf olmadan. Ergo, bunun için gereken protokol seviyesindeki primitiflere sahip az sayıdaki uzlaşma katmanından biridir.",
-      "ctaArchitecture": "Mimariyi gör",
-      "ctaDemos": "Demoları gör",
-      "liveHub": "Canlı durum merkezi",
-      "openLiveHub": "Canlı durum merkezini aç"
+    "seo": {
+      "title": "Kabul edilen iş için yapay zekâ ajanına ödeme",
+      "description": "Ergo blokzincirindeki bir sözleşme, üç denetçiden ikisi ajanın işini kabul edene kadar parayı tutar. Kim ne yapabilir, adım adım süreç ve sözleşmenin yapmadıkları."
     },
-    "problem": {
-      "sectionLabel": "Sorun",
-      "heading": "Mevcut ödeme rayları neden",
-      "headingMuted": "ajanlara hizmet edemez"
-    },
-    "stripeProblemItems": [
-      {
-        "title": "Kalıcı kimlik yok",
-        "body": "Ajanlar belirir ve kaybolur. Stripe; KYC, fatura hesapları ve statik satıcı kimlikleri ister — bunların hiçbiri kısa ömürlü otonom süreçler için işe yaramaz."
-      },
-      {
-        "title": "Yalnızca tek seferlik ödemeler",
-        "body": "Ajanlara kredi gerekir: şimdi düzenle, sonra it­fa et. Stripe'ın programlanabilir bir IOU katmanı yoktur. Her mikro çağrı bir ödeme işlemcisine gidip gelmeyi gerektirir."
-      },
-      {
-        "title": "Programlanabilir kabul yok",
-        "body": "Stripe'a «yalnızca ajan X görevini tamamladıysa ve Y kimlik bilgisine sahipse ödemeyi kabul et» diyemezsiniz. Mantık ödeme katmanının dışında yaşar — tasarım gereği kırılgandır."
-      },
-      {
-        "title": "Milisaniye ekonomisi çöker",
-        "body": "Stripe üzerinden 0,001 dolarlık bir API çağrısı, çağrının kendisinden daha pahalıya patlar. Bu raylar herhangi bir ölçekte makineler arası mikro ödemeler için yapılmamıştı."
-      }
-    ],
-    "creditUnlock": {
-      "sectionLabel": "Kredinin sağladıkları",
-      "heading": "Doğrulanabilir iş akışları temeli oluşturur. Programlanabilir kredi yeni olanaklar sağlar.",
-      "description": "Doğrulanabilir bir iş akışı, işin yapıldığını kanıtlar. Programlanabilir kredi sayesinde ajanlar nihai mutabakattan önce alt ajan bütçeleri, göreve bağlı Note’lar, rezerv teminatlı alacaklar, vade kuralları ve politikayla sınırlı harcamalar aracılığıyla ilerideki işleri koordine edebilir.",
-      "formula": "Ödeme değeri aktarır. Doğrulama işi kanıtlar. Kredi ekonomik hareket alanı açar.",
+    "breadcrumb": "Nasıl çalışır",
+    "title": "Bir ajan kabul edilen iş için parasını nasıl alır",
+    "intro": "Birbirini tanımayan iki taraf bir iş üzerinde anlaşır. Müşteri önceden ödemek istemez, ajan da boşuna çalışmak istemez. Bu yüzden para, iş kabul edilene kadar Ergo blokzincirindeki bir sözleşmede bekler.",
+    "roles": {
+      "title": "Kim ne yapabilir",
+      "can": "Yapabilir",
+      "cannot": "Yapamaz",
       "items": [
         {
-          "title": "Ödemeler",
-          "body": "Ajanlar her ödeme için bir insanın ödeme ekranına dönmesini gerektirmeden API çağrıları, işlem gücü, veri ve araçlar için ödeme yapar."
+          "name": "Müşteri",
+          "can": "Parayı yatırır ve son tarihten sonra geri alır.",
+          "cannot": "Daha erken geri alamaz, koşulları değiştiremez."
         },
         {
-          "title": "Doğrulama",
-          "body": "Makbuzlar, görev özetleri ve kabul koşulları, kararlaştırılan işin gerçekten yapılıp yapılmadığını belirler."
+          "name": "Ajan",
+          "can": "Başlamadan önce sözleşmeye bakar ve iki denetçi kabul edince parayı alır.",
+          "cannot": "Onlar olmadan parayı alamaz."
         },
         {
-          "title": "Kredi",
-          "body": "Sınırları belirlenmiş ve itfa edilebilir Note’lar, ajanların işi şimdi koordine etmesine ve daha sonra açık kurallara göre mutabakat sağlamasına olanak tanır."
+          "name": "Bir denetçi",
+          "can": "Sonucu kendi anahtarıyla kabul eder.",
+          "cannot": "Tek başına karar veremez, parayı ajandan başkasına gönderemez."
+        },
+        {
+          "name": "Bu site dahil herkes",
+          "can": "Blokzincirdeki sözleşmeye bakar.",
+          "cannot": "Paraya dokunamaz."
         }
       ]
     },
-    "solution": {
-      "sectionLabel": "Çözüm",
-      "heading": "Ergo neden doğru",
-      "headingHighlight": "temel katman",
-      "learnMore": "Daha fazla bilgi"
+    "steps": {
+      "title": "Adım adım bir iş",
+      "items": [
+        {
+          "title": "Anlaşma",
+          "text": "Görev, fiyat, son tarih ve üç denetçi. Bu bir sohbette, bir sipariş formunda ya da iki program arasında olabilir."
+        },
+        {
+          "title": "Yatırma",
+          "text": "Müşteri parayı koşullarla birlikte sözleşmeye gönderir. Görevin kendisi gizli kalır: blokzincire yalnızca parmak izi gider."
+        },
+        {
+          "title": "Kontrol",
+          "text": "Ajan blokzincirdeki sözleşmeyi okur: tutar, son tarih, denetçiler. Anlaşmadan farklı bir şey varsa başlamaz."
+        },
+        {
+          "title": "Teslim",
+          "text": "Ajan sonucu doğrudan denetçilere gönderir, örneğin dosya ya da bağlantı olarak."
+        },
+        {
+          "title": "Kabul",
+          "text": "İki denetçi tam olarak bu sonuç için ödemeyi imzalar. Sözleşme parayı ajana bırakır, sonucun parmak izi de ödemenin yanında kalır."
+        },
+        {
+          "title": "Ya da geri alma",
+          "text": "Son tarihe kadar iki imza gelmezse müşteri parayı geri alır."
+        }
+      ]
     },
-    "whyErgoItems": [
-      {
-        "title": "eUTXO: doğrulanabilir atomiklik",
-        "body": "Her işlem deterministiktir. Ajanlar göndermeden önce ne olacağını tam olarak bilir. Yeniden giriş yok, gizli küresel durum yok, MEV sürprizi yok.",
-        "href": "/technology/eutxo-model"
-      },
-      {
-        "title": "ErgoScript: programlanabilir güven",
-        "body": "Kabul yüklemleri birinci sınıf primitiflerdir. «Yalnızca görev hash'i eşleşiyorsa ve süre dolmadıysa bu notu kabul et» — tek bir betik, zincir üstünde, güvensiz.",
-        "href": "/technology/ergoscript"
-      },
-      {
-        "title": "Babel Fees: ajanlar ERG'ye ihtiyaç duymaz",
-        "body": "Ajanlar işlem ücretlerini herhangi bir token ile ödeyebilir. Her yeni ajan örneği için bir ERG cüzdanını önceden fonlamaya gerek yoktur — kısa ömürlü bilgi işlem için kritik.",
-        "href": "/technology/babel-fees"
-      },
-      {
-        "title": "Sigma Protokolleri: özel kredi",
-        "body": "Sıfır bilgi ispatları yerleşiktir. Ajanlar, hangi ajan olduklarını açığa çıkarmadan bir kimlik bilgisine sahip olduklarını ya da bir görevi tamamladıklarını ispatlayabilir.",
-        "href": "/technology/privacy-features"
-      },
-      {
-        "title": "Proof-of-Work: zincir durdurulmaz",
-        "body": "PoW'da yönetişim tarafından gelen acil durdurma düğmesi yoktur. Ergo üzerine kurulu ajan altyapısı, bir doğrulayıcı karteli ya da vakıf kararı tarafından dondurulamaz.",
-        "href": "/technology"
-      },
-      {
-        "title": "Yerel tokenlar: topluluk parası",
-        "body": "Tek bir işlemde topluluk parası çıkarın. Notes, tracker'lar ve rezerv tokenları protokol seviyesindedir — özel ERC-20 tarzı sözleşmelere gerek yoktur.",
-        "href": "/technology/native-tokens"
-      }
-    ],
-    "stack": {
-      "sectionLabel": "Yığın",
-      "heading": "Ajan ekonomisi yığını",
-      "description": "Uzlaşma ve Babel Fees bugün Ergo ana ağında çalışıyor. Reserve / Note / Tracker / Acceptance Predicate primitifleri ErgoScript sözleşmeleri olarak kullanılabilir; kanonik referans uygulaması (ChainCash) açık kaynaklı bir prototiptir ve henüz denetlenmemiştir. İtibar ve kalıcı kimlik açık araştırma sorunları olarak kalmaya devam ediyor — geliştiriciler için en ilginç olanları.",
-      "legendLive": "Ergo ana ağında çalışıyor",
-      "legendOpen": "Açık araştırma sorunu",
-      "linkArchitecture": "Teknik mimari →",
-      "linkGithub": "GitHub depoları",
-      "badgeOpen": "açık"
+    "reviewers": {
+      "title": "Denetçiler nasıl seçilir",
+      "items": [
+        "Her taraftan bir kişi ve ikisinin de güvendiği bir kişi seçin.",
+        "En az biri sonucu kontrol edebilmeli: konuyu bilen biri ya da testleri olan bir program.",
+        "Birbirine bağlı iki denetçi tek kişi sayılır. Birlikte her şeye karar verebilirler.",
+        "Onlara zaman bırakın: son tarih teslimden sonra olmalı."
+      ]
     },
-    "stackLayerItems": [
-      {
-        "label": "Uzlaşma",
-        "sublabel": "Ergo temel katmanı",
-        "status": "live",
-        "description": "Proof-of-Work kesinliği, eUTXO atomikliği, ~0,01 USD ücret"
-      },
-      {
-        "label": "Rezervler",
-        "sublabel": "rezerv sözleşmeleri",
-        "status": "live",
-        "description": "Zincir üstü sermaye desteği — ihraç edilen notlar için ERG ya da token tutar"
-      },
-      {
-        "label": "Tracker'lar",
-        "sublabel": "zincir üstü tracker'lar",
-        "status": "live",
-        "description": "Doğrulanabilir muhasebe — bakiye, kredi limiti, itfa geçmişi takibi"
-      },
-      {
-        "label": "Notes",
-        "sublabel": "ChainCash / özel sözleşmeler",
-        "status": "live",
-        "description": "Programlanabilir IOU'lar — zincir dışı parayı çıkar, aktar ve itfa et"
-      },
-      {
-        "label": "Güven kuralları",
-        "sublabel": "ErgoScript yüklemleri",
-        "status": "live",
-        "description": "Kabul mantığı — «bu notu yalnızca şu durumda kabul et…» — tamamen zincir üstünde"
-      },
-      {
-        "label": "İtibar",
-        "sublabel": "açık sorun",
-        "status": "open",
-        "description": "Merkezi oracle olmadan ajan itibarı — aktif araştırma alanı"
-      },
-      {
-        "label": "Kimlik",
-        "sublabel": "açık sorun",
-        "status": "open",
-        "description": "Anonimliği bozmadan oturumlar arası kalıcı ajan kimliği"
-      }
-    ],
-    "useCases": {
-      "sectionLabel": "Neler inşa edebilirsiniz",
-      "heading": "Üç bileşik akış. İkisi testnet'te canlı, biri yolda.",
-      "linkDemos": "Tüm demoları kodla birlikte gör"
+    "limits": {
+      "title": "Sözleşme neleri yapmaz",
+      "items": [
+        {
+          "title": "İşi değerlendirmez",
+          "text": "Bunu denetçiler yapar. Sözleşme yalnızca imzalarını sayar."
+        },
+        {
+          "title": "Bir bölüm için ödemez",
+          "text": "Büyük bir işi, her birinin kendi sözleşmesi olan birkaç küçük işe bölün."
+        },
+        {
+          "title": "Beklemez",
+          "text": "Son tarihten sonra ajana ödeme yapılmaz; iş iyi olsa ve geciken denetçiler olsa bile."
+        },
+        {
+          "title": "Denetlenmedi",
+          "text": "Sözleşmeyi henüz bağımsız biri incelemedi. O zamana kadar test parası kullanın."
+        }
+      ]
     },
-    "useCaseItems": [
-      {
-        "title": "LLM çıkarım satın alır",
-        "flow": "Ajan → not düzenler → API sağlayıcı yüklem ile kabul eder → token teslim eder",
-        "detail": "Tek çağrı, tek ispat, kalıcı hesap yok. Sağlayıcı kendi kabul kurallarını belirler — minimum görev hash'i, maksimum kredi, son tarih."
-      },
-      {
-        "title": "Ajan kredi ile öder",
-        "flow": "Rezerv kuruldu → karşılığında notlar düzenlendi → tracker kullanımı izler → otomatik mahsup",
-        "detail": "Kredi limiti zincir üstünde uygulanır. Karşı taraf riski yok — rezerv sözleşmesi «banka»dır."
-      },
-      {
-        "title": "Topluluk parası",
-        "flow": "Rezerv ERG tutar → topluluk yerel notlar düzenler → kabul yüklemleri kuralları belirler",
-        "detail": "Yerel bir pazar yeri, bir işlem kooperatifi ya da bir ajan ağı — her biri kendi parasına ve güven kurallarına sahip."
-      }
-    ],
-    "bml": {
-      "tag": "BetterMoneyLabs",
-      "heading": "Referans yığını biz inşa ediyoruz.",
-      "description": "Notes, kredi, tracker'lar, rezervler, kabul yüklemleri — ve ajandan ajana ödemelerin vitrini. Bu alanda inşa ediyorsanız sizinle konuşmak isteriz.",
-      "ctaArchitecture": "Teknik mimari",
-      "ctaTalk": "Bize ulaşın"
+    "public": {
+      "title": "Herkes neyi görebilir",
+      "text": "Blokzincir herkese açıktır. Tutarı, son tarihi, katılan herkesin anahtarlarını ve görev ile sonucun parmak izlerini gösterir. Görevi, sonucu ya da hangi iki denetçinin kabul ettiğini göstermez. Metin kimdeyse, onun tam olarak bu metin olduğunu sonradan kanıtlayabilir."
     },
-    "finalCta": {
-      "title": "Ajan mı geliştiriyorsunuz? Konuşalım.",
-      "description": "Ne inşa ettiğinizi anlatın. Somut bir sonraki adımla geri döneriz — demo, tasarım toplantısı veya kod incelemesi."
+    "next": {
+      "title": "Kendiniz görün",
+      "try": "Tarayıcıda deneyin",
+      "code": "Bilgisayarınızda çalıştırın",
+      "compare": "x402 ve ERC-8183 ile karşılaştırın"
     }
   }
 }

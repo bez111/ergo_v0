@@ -1,11 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
-import { 
-  Database, 
-  ChevronRight, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Database,
+  ChevronRight,
   ExternalLink,
   CheckCircle,
   FileText,
@@ -18,9 +16,11 @@ import {
   Shield,
   Link as LinkIcon,
   AlertTriangle,
-  Info
+  Info,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/application-conf/chain")
 
 export default function ChainConfigPage() {
   return (
@@ -255,11 +255,11 @@ export default function ChainConfigPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-4 mt-6">
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-green-300 mb-2">⚠️ Important Note</h4>
+              <h3 className="font-bold text-green-300 mb-2">⚠️ Important Note</h3>
               <p className="text-gray-300 text-sm">These settings should typically be left untouched unless you are planning to launch a new blockchain.</p>
             </div>
             <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-blue-300 mb-2">🔧 Development</h4>
+              <h3 className="font-bold text-blue-300 mb-2">🔧 Development</h3>
               <p className="text-gray-300 text-sm">Protocol version should be managed by client developers, not manually adjusted.</p>
             </div>
           </div>

@@ -1,9 +1,9 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Link2 } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/wallet-interaction/unified-transactions")
 
 export default function UnifiedTransactionsPage() {
   return (

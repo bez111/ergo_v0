@@ -3,15 +3,15 @@
   "topicsData": {
     "ergo-defi": {
       "title": "Ergo Üzerinde DeFi",
-      "subtitle": "MEV'siz, İzinsiz Merkezi Olmayan Finans",
-      "heroStatement": "Kullanıcılar için gerçekten çalışan DeFi, çıkarımcılar için değil.",
-      "introduction": "Ergo'nun DeFi yaklaşımı, Ethereum gibi hesap tabanlı zincirlerden temelden farklıdır. eUTXO modeli üzerine inşa edilen Ergo, geleneksel DeFi'yi rahatsız eden tüm açık kategorilerini ortadan kaldırır: ön çalışma yok, sandviç saldırısı yok, MEV çıkarımı yok. Her işlemin maliyeti, göndermeden önce bilinir. Her işlem tam olarak beklendiği gibi gerçekleşir. Bu küçük bir iyileştirme değil — MEV botlarına sahip sofistike yatırımcılar için değil, sıradan insanlar için DeFi'yi gerçekten kullanılabilir kılan yapısal bir avantajdır.",
-      "whatMakesUnique": "Ethereum DeFi, kullanıcıların MEV çıkarıcılar tarafından avlandığı bir 'karanlık ormana' dönüşürken Ergo'nun eUTXO modeli temelden daha adil bir ortam yaratır. İşlemler belirli kutulara (UTXO'lar) başvurur, bu da yeniden sıralama saldırılarını pratik olmayan kılar. Oracle Pools, tek hata noktaları olmadan merkezi olmayan fiyat beslemeleri sağlar. Ve Ergo adil lansmanla PoW olduğundan yönetişimi kontrol eden veya protokolden değer çıkaran VC karteli yoktur.",
+      "subtitle": "Güçlü MEV direncine ve açık erişime sahip merkeziyetsiz finans",
+      "heroStatement": "Değer çekenler için değil, kullanıcılar için tasarlanmış DeFi.",
+      "introduction": "Ergo'nun DeFi yaklaşımı, Ethereum gibi hesap tabanlı zincirlerden temelde farklıdır. eUTXO modeli birkaç yaygın DeFi sorununu azaltır: kutular durumu açıkça gösterir, işlemin etkisini imzalamadan önce değerlendirmek kolaylaşır ve sandviç gibi yaygın MEV kalıplarını uygulamak zorlaşır. Ücretler genellikle göndermeden önce bilinir; ancak dApp ve oracle tasarımı ile mempool davranışı yine önemlidir. Bu sihirli bir kalkan değil, daha adil DeFi için yapısal bir avantajdır.",
+      "whatMakesUnique": "Hesap tabanlı DeFi'de kullanıcılar sık sık küresel durum üzerindeki sıralama oyunlarına maruz kalır. eUTXO modeli daha kolay analiz edilebilen bir ortam yaratır: işlemler belirli kutulara (UTXO) atıfta bulunur ve bu, yaygın yeniden sıralama saldırılarının alanını daraltır. Oracle havuzları tek bir yayıncıya bağlı kalmadan merkeziyetsiz fiyat verisi sağlar. Ergo adil başlatılmış bir PoW zinciri olduğundan, temel protokolü ne bir VC payı ne de doğrulayıcı yönetimi kontrol eder.",
       "keyDifferentiators": [
-        "MEV çıkarımı yok: işlemler tasarım gereği ön çalıştırılamaz veya sandviçlenemez",
-        "Tahmin edilebilir ücretler: göndermeden önce tam olarak ne ödeyeceğinizi bilin (~0,01$)",
+        "Tasarımda MEV dikkate alınır: eUTXO yaygın front-running ve sandviç kalıplarını azaltır, ancak dApp ve mempool tasarımı yine önemlidir",
+        "Öngörülebilir ücretler: ücret imzalamadan önce görünür, basit işlemler düşük maliyetli kalır",
         "Deterministik yürütme: işlemler ya tamamen başarılı olur ya da tamamen başarısız olur",
-        "Merkezi olmayan oracle'lar: Oracle Pools güvensiz fiyat beslemeleri sağlar",
+        "Merkeziyetsiz oracle'lar: oracle havuzları tek bir veri yayıncısına bağımlılığı azaltır",
         "Adil lansman: VC tahsisi yok, içeriden avantaj yok"
       ],
       "sections": [
@@ -39,32 +39,26 @@
       "keyTerms": [
         {
           "term": "eUTXO",
-          "slug": "eutxo",
           "shortDefinition": "Bitcoin benzeri güvenliği korurken akıllı sözleşmeleri mümkün kılan Genişletilmiş UTXO modeli"
         },
         {
           "term": "MEV Direnci",
-          "slug": "mev-resistance",
           "shortDefinition": "Ön çalışma ve sandviç saldırılarına karşı yapısal koruma"
         },
         {
           "term": "Oracle Pools",
-          "slug": "oracle-pools",
           "shortDefinition": "Zincir dışı verileri akıllı sözleşmelere getirmek için merkezi olmayan sistem"
         },
         {
           "term": "SigmaUSD",
-          "slug": "sigmausd",
           "shortDefinition": "ERG rezervleri tarafından desteklenen algoritmik stablecoin"
         },
         {
           "term": "Babel Fees",
-          "slug": "babel-fees",
-          "shortDefinition": "Sadece ERG değil, herhangi bir token ile işlem ücreti ödeyin"
+          "shortDefinition": "Ücretleri ERG’ye çevrilen desteklenen token’larla ödeyin; madenciler yine ERG alır"
         },
         {
           "term": "Kutular",
-          "slug": "boxes",
           "shortDefinition": "Değeri, tokenleri ve akıllı sözleşme verilerini tutan eUTXO konteynerleri"
         }
       ]
@@ -72,8 +66,8 @@
     "ergo-privacy": {
       "title": "Ergo Üzerinde Gizlilik",
       "subtitle": "Sigma Protokolleri ile Programlanabilir Gizlilik",
-      "heroStatement": "Gizlilik saklanmak ile ilgili değildir. Bu",
-      "introduction": "Ergo, blok zinciri gizliliğine benzersiz bir yaklaşım benimser: isteğe bağlı, programlanabilir ve kanıtlanabilir. Her şeyi gizleyen her zaman açık gizlilik coinlerinin aksine Ergo'nun Sigma Protokolleri, verilerin kendisini açıklamadan veriler hakkında şeyler kanıtlamanıza olanak tanır. Doğum tarihinizi göstermeden 18 yaşından büyük olduğunuzu kanıtlayabilirsiniz. Bakiyenizi açıklamadan yeterli fonunuz olduğunu kanıtlayabilirsiniz. Kendinizi tanımlamamadan bir gruba üyeliğinizi kanıtlayabilirsiniz. Bu, gerçek dünyada işe yarayan gizliliktir — bazen ayrıntılarınızı korurken uyumu kanıtlamanız gerektiğinde.",
+      "heroStatement": "Gizlilik saklanmak değildir. Denetimi elde tutmaktır.",
+      "introduction": "Ergo'nun gizliliğe kendine özgü bir yaklaşımı var: isteğe bağlı, programlanabilir ve kanıtlanabilir. Her şeyi gizleyen zincirlerin aksine Sigma Protokolleri, verinin kendisini göstermeden veri hakkındaki bir iddiayı kanıtlamanızı sağlar: yaş aralığı, yeterli bakiye veya grup üyeliği gibi. Bu, seçici ifşayı kolaylaştırır; ancak yasal uyumluluk yargı bölgesine, uygulamaya ve hizmet sağlayıcıya bağlıdır.",
       "whatMakesUnique": "Çoğu gizlilik çözümü ikili bir seçimi zorlar: tam şeffaflık veya tam opaklık. Ergo'nun Sigma Protokolleri seçici ifşayı mümkün kılar — tam olarak ihtiyaç duyulanı açıklayın, daha fazlasını değil. Bu sadece akademik kriptografi değil; ErgoScript'e birinci sınıf bir ilkel olarak entegre edilmiştir. Her akıllı sözleşme sıfır bilgi kanıtlarını dahil edebilir. ErgoMixer etkileşimsiz, emanetsiz karıştırma sağlar. Ve gizlilik isteğe bağlı olduğundan Ergo bireyleri güçlendirirken düzenlemeye tabi kuruluşlar için erişilebilir kalmaya devam eder.",
       "keyDifferentiators": [
         "Sigma Protokolleri: her akıllı sözleşmede yerel sıfır bilgi kanıtları",
@@ -107,27 +101,22 @@
       "keyTerms": [
         {
           "term": "Sigma Protokolleri",
-          "slug": "sigma-protocols",
           "shortDefinition": "Verileri açıklamadan ifadeleri kanıtlamak için sıfır bilgi kanıt sistemleri"
         },
         {
           "term": "ErgoMixer",
-          "slug": "ergomixer",
           "shortDefinition": "Etkileşimsiz, emanetsiz token karıştırma hizmeti"
         },
         {
           "term": "Sıfır Bilgi Kanıtları",
-          "slug": "zero-knowledge-proofs",
           "shortDefinition": "Bir ifadenin doğruluğu dışında hiçbir şeyi açıklamayan kriptografik kanıtlar"
         },
         {
           "term": "Seçici İfşa",
-          "slug": "selective-disclosure",
           "shortDefinition": "Geri kalanı gizli tutarken yalnızca belirli verileri açıklamak"
         },
         {
           "term": "Halka İmzaları",
-          "slug": "ring-signatures",
           "shortDefinition": "İmzacıyı tanımlamadan grup üyeliğini kanıtlayan imzalar"
         }
       ]
@@ -137,11 +126,11 @@
       "subtitle": "Adil, Erişilebilir, ASIC'e Dirençli Proof-of-Work",
       "heroStatement": "Efendisiz madencilik. Herkes için Proof-of-Work.",
       "introduction": "Ergo'nun Autolykos algoritması, Bitcoin'in orijinal vizyonuna bir dönüşü temsil eder: tüketici donanımıyla sıradan insanlar için erişilebilir madencilik. Bitcoin'in ASIC'in hâkim olduğu madenciliğinin veya Ethereum'un PoS'a geçişinin aksine Ergo, GPU'ya uygun, bellek-yoğun Proof-of-Work'ü korur. Bu bir nostalji değil — merkeziyetsizlik için kasıtlı bir tasarım tercihidir. Herkes oyun PC'siyle madencilik yapabildiğinde hiçbir tek varlık hash gücüne hâkim olamaz. Madencilik dağıtıldığında sansür direnci gerçektir.",
-      "whatMakesUnique": "Autolykos v2, ASIC geliştirmeyi ekonomik dışı kılan önemli miktarda RAM gerektiren bellek-yoğun bir yapıdadır. Algoritma, sonradan düşünülmüş bir şey olarak değil, kriptograflar tarafından tasarlandı. Depolama kirası, emisyon sona erdikten sonra sürdürülebilir madenci geliri sağlar — Bitcoin'in uzun vadeli güvenlik bütçesi sorununu çözer. Ve Ergo'nun adil lansmanı, madencilerin VC sübvansiyonlu içeridekilerle rekabet etmediği anlamına gelir; herkes sıfırdan başladı.",
+      "whatMakesUnique": "Autolykos v2 bellek yoğundur ve çok RAM ister; bu da ASIC geliştirmeyi ekonomik olmaktan çıkarır. Algoritma sonradan eklenmedi, kriptograflar tarafından tasarlandı. Depolama kirası, uzun süredir kullanılmayan UTXO'lardan ücret toplar ve madencilere emisyon ile işlem ücretlerinin yanında protokol düzeyinde ek bir gelir sağlar. Böylece uzun vadeli güvenlik bütçesi sorusuna yanıt verir; yine de sonuç benimsenmeye, ücret piyasasına ve madenci davranışına bağlıdır. Adil başlangıç sayesinde madenciler VC destekli içeridekilerle yarışmaz: herkes sıfırdan başladı.",
       "keyDifferentiators": [
         "ASIC'e dirençli: Autolykos GPU madencilerinin erişimini sürdürür",
         "Bellek-yoğun: yalnızca ham hesaplama gücü değil, RAM gerektirir",
-        "Depolama kirası: blok ödülleri sona erdikten sonra sürdürülebilir madenci geliri",
+        "Depolama kirası: emisyon bittikten sonra madenciler için protokol düzeyinde ek gelir; uzun vadeli sonuç benimsenmeye ve ücret piyasasına bağlıdır",
         "Adil lansman: hiç kimse için ön madencilik avantajı yok",
         "Havuz madenciliği: Autolykos v2 havuz katılımını mümkün kılar"
       ],
@@ -169,23 +158,23 @@
       ],
       "keyTerms": [
         {
+          "term": "Autolykos",
+          "shortDefinition": "Ergo'nun yoğun bellek isteyen, ASIC'lere dirençli Proof-of-Work algoritması"
+        },
+        {
           "term": "Depolama Kirası",
-          "slug": "storage-rent",
           "shortDefinition": "Sürdürülebilir madenci geliri sağlayan ücret mekanizması"
         },
         {
           "term": "Proof-of-Work",
-          "slug": "proof-of-work",
           "shortDefinition": "Madencilerin ağı güvence altına almak için enerji harcadığı konsensüs mekanizması"
         },
         {
           "term": "Emisyon Takvimi",
-          "slug": "emission-schedule",
           "shortDefinition": "Madencilik yoluyla yeni ERG'nin önceden belirlenmiş salınımı"
         },
         {
           "term": "Bellek-Yoğun",
-          "slug": "memory-hard",
           "shortDefinition": "Önemli miktarda RAM gerektiren, ASIC optimizasyonuna dirençli algoritma"
         }
       ]
@@ -194,10 +183,10 @@
       "title": "Ergo Teknolojisi",
       "subtitle": "Gerçek Dünya Kullanımı için Araştırma Odaklı İnovasyon",
       "heroStatement": "Hype döngülerini değil, gerçek sorunları çözen teknoloji.",
-      "introduction": "Ergo'nun teknoloji yığını, pratik blok zinciri inovasyonuna dönüştürülmüş yıllar süren akademik araştırmayı temsil eder. Her büyük bileşen — eUTXO, ErgoScript, NiPoPoWs, Sigma Protokolleri — hakemli kriptografik araştırmadan gelir. Bu, teknoloji uğruna teknoloji değil; her inovasyon belirli sorunları çözer. eUTXO, MEV'yi ortadan kaldırır ve paralel işlemeyi mümkün kılar. NiPoPoWs, blok zinciri kanıtlarını gigabaytlardan kilobaytlara sıkıştırır. Sigma Protokolleri, sıfır bilgi kanıtlarını her akıllı sözleşmeye getirir. Sonuç, rakiplerine göre aynı anda daha güvenli, daha ölçeklenebilir ve daha gizli bir blok zinciridir.",
+      "introduction": "Ergo'nun teknolojisi, yıllar süren akademik araştırmanın pratik yeniliğe dönüşmüş hâlidir. Temel bileşenlerin tümü — eUTXO, ErgoScript, NiPoPoWs, Sigma Protokolleri — hakemli kriptografik araştırmalara dayanır. Bu, teknoloji olsun diye yapılmış teknoloji değildir; her yenilik belirli bir sorunu çözer. eUTXO yaygın MEV kalıplarını azaltır ve paralel işlemeyi mümkün kılar. NiPoPoWs, blok zinciri kanıtlarını gigabaytlardan kilobaytlara indirir. Sigma Protokolleri akıllı sözleşmelere sıfır bilgi kanıtları getirir. Sonuç; güvenlik, ölçeklenebilirlik ve isteğe bağlı gizlilik için tasarlanmış bir blok zinciridir.",
       "whatMakesUnique": "Çoğu blok zinciri Ethereum'un hesap modelini veya Bitcoin'in basit betiklerini kopyalar. Ergo farklı bir yol çizer: Bitcoin'in UTXO modelini güvenlik özelliklerini korurken zengin akıllı sözleşme yetenekleriyle genişletir. ErgoScript, Solidity gibi zorunlu değil fonksiyonel bir dildir — bu sözleşmeleri doğrulamayı kolaylaştırır ve saldırıları zorlaştırır. NiPoPoWs gerçekten güvensiz hafif istemcileri ve verimli zincirler arası köprüleri mümkün kılar. Bunlar artımlı iyileştirmeler değil; mimari avantajlardır.",
       "keyDifferentiators": [
-        "eUTXO: Bitcoin düzeyinde güvenlik garantileriyle akıllı sözleşmeler",
+        "eUTXO: Bitcoin tarzı UTXO güvenlik modeli üzerinde akıllı sözleşmeler",
         "ErgoScript: fonksiyonel, doğrulanabilir akıllı sözleşme dili",
         "NiPoPoWs: hafif istemciler için logaritmik kanıt sıkıştırma",
         "Sigma Protokolleri: yerel sıfır bilgi kanıtları",
@@ -228,32 +217,26 @@
       "keyTerms": [
         {
           "term": "eUTXO",
-          "slug": "eutxo",
           "shortDefinition": "Bitcoin güvenliğini akıllı sözleşme esnekliğiyle birleştiren Genişletilmiş UTXO modeli"
         },
         {
           "term": "ErgoScript",
-          "slug": "ergoscript",
           "shortDefinition": "Yerel Sigma Protokol desteğiyle fonksiyonel akıllı sözleşme dili"
         },
         {
           "term": "NiPoPoWs",
-          "slug": "nipopows",
           "shortDefinition": "Blok zinciri tarihini kilobaytlara sıkıştıran kanıtlar"
         },
         {
           "term": "Kutular",
-          "slug": "boxes",
           "shortDefinition": "Değeri, tokenleri ve sözleşme verilerini tutan eUTXO konteynerleri"
         },
         {
           "term": "Alt Bloklar",
-          "slug": "subblocks",
           "shortDefinition": "Daha hızlı işlem onayları için teknoloji"
         },
         {
           "term": "Kadife Çatallar",
-          "slug": "velvet-forks",
           "shortDefinition": "Hard fork olmadan yumuşak protokol yükseltmeleri"
         }
       ]
@@ -262,7 +245,7 @@
       "title": "Ergo Felsefesi",
       "subtitle": "Finansal Özgürlük için Kriptoanarşist Değerler",
       "heroStatement": "Efendisiz para. İzinsiz finans.",
-      "introduction": "Ergo yalnızca bir blok zinciri değil — kriptoparanın ne olması gerektiğine dair bir ifadedir. Çoğu 'kripto' projesinin VC destekli, ön madencili ve çıkarım için tasarlandığı bir dünyada Ergo, temel ilkelere dönüşü temsil eder. Ön madencilik yok. ICO yok. VC tahsisi yok. ERG'nin %100'ü, tıpkı Bitcoin gibi madencilikten gelir. Bu idealizm değil; gerçek merkeziyetsizliğin temelidir. İçeriden hiçbir grup tokenlerin çoğunluğunu kontrol etmediğinde yönetişim gerçekten merkezi olmayan yapıdadır. Finanse edilecek VC çıkışı olmadığında geliştirme yatırımcılara değil kullanıcılara hizmet eder.",
+      "introduction": "Ergo yalnızca bir blok zinciri değil, kripto paranın ne olması gerektiğine dair bir duruştur. Birçok projenin VC destekli olduğu, önceden kazıldığı ve içeridekilere göre tasarlandığı bir dünyada Ergo ilk ilkelere döner. Ön madencilik yok. ICO yok. VC payı yok. ERG blok blok çıkarılır: %95,57'si madencilere gider, %4,43'ü ise ilk 2,5 yılda bir hazineye ödendi. Bu, içeridekilerin elindeki büyük stoku ortadan kaldırır ve merkeziyetsizliğe daha güçlü bir başlangıç verir. Uzun vadeli yönetişim hâlâ açık katılıma bağlıdır, ancak başlangıçta içeridekilere ayrılmış bir token çoğunluğu yoktur.",
       "whatMakesUnique": "Ergo, Bitcoin'in neden yaratıldığını hatırlayan insanlar tarafından inşa edildi: herkese pahasına güçlülere hizmet eden finansal sisteme bir alternatif sunmak. Ergo Manifestosu, yalnızca sofistike yatırımcılar veya varlıklı yatırımcılar için değil, sıradan insanlar için finansal araçlar vizyonunu dile getiriyor. Gizlilik bir haktır, düzenlenerek uzaklaştırılacak bir özellik değil. Öz saklama, bir seçenek değil varsayılan durumdur. Ve teknoloji erişilebilir kalmak üzere tasarlanmıştır — ASIC'e dirençli madencilik, hafif istemciler, düşük ücretler — böylece katılım yalnızca kaynaklara sahip olanlarla sınırlı kalmaz.",
       "keyDifferentiators": [
         "Adil lansman: ön madencilik yok, ICO yok, VC tahsisi yok",
@@ -291,27 +274,22 @@
       "keyTerms": [
         {
           "term": "Adil Lansman",
-          "slug": "fair-launch",
-          "shortDefinition": "Ön madencilik yok, ICO yok, içeriden tahsisat yok — %100 madencilik"
+          "shortDefinition": "Ön madencilik yok, ICO yok, yatırımcı payı yok"
         },
         {
           "term": "Kriptoanarşizm",
-          "slug": "cypherpunk",
           "shortDefinition": "Toplumsal değişim için gizlilik ve kriptografiyi savunan hareket"
         },
         {
           "term": "Öz Saklama",
-          "slug": "self-custody",
           "shortDefinition": "Kendi anahtarlarınızı tutmak, kendi varlıklarınızı kontrol etmek"
         },
         {
           "term": "Sansüre Direnç",
-          "slug": "censorship-resistance",
           "shortDefinition": "Herhangi bir otoritenin izni olmadan işlem yapabilme yeteneği"
         },
         {
           "term": "Finansal Egemenlik",
-          "slug": "financial-sovereignty",
           "shortDefinition": "Finansal yaşamınız üzerinde tam kontrol"
         }
       ]
@@ -354,23 +332,19 @@
       "keyTerms": [
         {
           "term": "Depolama Kirası",
-          "slug": "storage-rent",
           "shortDefinition": "Sürdürülebilir madenci geliri sağlayan hareketsiz kutular üzerindeki ücret"
         },
         {
           "term": "Emisyon Takvimi",
-          "slug": "emission-schedule",
           "shortDefinition": "Madencilik yoluyla yeni ERG'nin önceden belirlenmiş salınımı"
         },
         {
           "term": "Durum Şişkinliği",
-          "slug": "state-bloat",
           "shortDefinition": "Nodeları pahalı hale getiren blok zinciri durumunun büyümesi"
         },
         {
           "term": "Uyarlamalı Emisyon",
-          "slug": "adaptive-emission",
-          "shortDefinition": "Koşullara göre blok ödüllerinin dinamik ayarlanması"
+          "shortDefinition": "Sabit arz, 2045 civarına kadar ödüller ve madencilerin oyladığı ağ parametreleri"
         }
       ]
     }
@@ -384,98 +358,22 @@
       "subtitle": "Ergo blok zinciri hakkında sık sorulan sorulara uzman yanıtlar bulun. Her yanıt, daha fazla öğrenim için derinlemesine kaynaklara bağlantı içerir.",
       "searchPlaceholder": "Soruları ara..."
     },
-    "filters": {
-      "categories": [
-        {
-          "id": "all",
-          "label": "Tüm Sorular"
-        },
-        {
-          "id": "DeFi",
-          "label": "DeFi ve Ticaret"
-        },
-        {
-          "id": "Privacy",
-          "label": "Gizlilik"
-        },
-        {
-          "id": "Mining",
-          "label": "Madencilik"
-        },
-        {
-          "id": "Technology",
-          "label": "Teknoloji"
-        },
-        {
-          "id": "Philosophy",
-          "label": "Felsefe ve Özgürlük"
-        },
-        {
-          "id": "Getting Started",
-          "label": "Başlarken"
-        }
-      ],
-      "personas": [
-        {
-          "id": "all",
-          "label": "Herkes"
-        },
-        {
-          "id": "builder",
-          "label": "İnşacılar"
-        },
-        {
-          "id": "miner",
-          "label": "Madenciler"
-        },
-        {
-          "id": "investor",
-          "label": "Yatırımcılar"
-        },
-        {
-          "id": "freedom_seeker",
-          "label": "Özgürlük Arayanlar"
-        },
-        {
-          "id": "cypherpunk",
-          "label": "Kriptoanarşistler"
-        },
-        {
-          "id": "general",
-          "label": "Genel"
-        }
-      ]
-    },
     "aria": {
-      "filtersGroup": "Soruları filtrele",
-      "categoryFilter": "Kategori filtresi",
-      "filterByCategory": "{category} kategorisine göre filtrele",
-      "mostPopularList": "En popüler sorular",
-      "filteredList": "Filtrelenmiş sorular"
+      "categoryFilter": "Kategori filtresi"
     },
     "featured": {
       "title": "En Popüler Sorular"
     },
     "results": {
-      "questionsFound": "Soru",
-      "questionsFoundPlural": "Soru",
-      "found": "Bulundu"
+      "count": "{count, plural, other {# soru bulundu}}"
     },
     "noResults": {
       "message": "Aramanızla eşleşen soru bulunamadı.",
       "clearFilters": "Filtreleri temizle"
     },
     "category": {
-      "questions": "soru",
-      "showLess": "Daha az göster",
-      "showAll": "Tümünü göster"
-    },
-    "intent": {
-      "how_to": "Nasıl Yapılır",
-      "what_is": "Açıklayıcı",
-      "compare": "Karşılaştırma",
-      "problem": "Çözüm",
-      "philosophy": "Felsefe"
+      "questions": "{count, plural, one {# soru} other {# soru}}",
+      "showLess": "Daha az göster"
     },
     "cta": {
       "title": "Sorunuzu bulamadınız mı?",
@@ -489,24 +387,11 @@
       "title": "Ergo Soru-Cevap Merkezi: Blok Zinciri Sorularınızın Yanıtları",
       "description": "Ergo blok zinciri hakkında sık sorulan sorulara yanıtlar bulun: DeFi, gizlilik, madencilik, teknoloji ve başlarken. Derinlemesine kaynaklarla uzman yanıtlar.",
       "keywords": "Ergo SSS, Ergo soruları, eUTXO açıklandı, Ergo DeFi, Ergo madenciliği, Ergo gizliliği, blok zinciri soruları"
-    },
-    "schema": {
-      "itemList": {
-        "name": "Ergo Soru-Cevap Dizini",
-        "description": "Sık sorulan Ergo blok zinciri sorularına kapsamlı yanıtlar"
-      },
-      "collection": {
-        "name": "Ergo Soru-Cevap Merkezi",
-        "description": "Ergo blok zinciri hakkında sorulara uzman yanıtlar"
-      },
-      "breadcrumbs": {
-        "questions": "Soru-Cevap Merkezi"
-      }
     }
   },
   "topicsPage": {
     "seo": {
-      "title": "Ergo Konuları — DeFi, Gizlilik, Madencilik ve Daha Fazlası | Ergo",
+      "title": "Ergo Konuları — DeFi, Gizlilik, Madencilik ve Daha Fazlası",
       "description": "Ergo'yu konuya göre keşfedin. DeFi, gizlilik, madencilik, eUTXO, akıllı sözleşmelere derinlemesine dalışlar. Derlenmiş kaynaklar, rehberler ve infografikler.",
       "keywords": "Ergo konuları, Ergo DeFi, Ergo gizliliği, Ergo madenciliği, eUTXO rehberi, blok zinciri konuları, kripto para bilgi merkezi"
     },
@@ -525,12 +410,11 @@
       "faq": {
         "items": [
           {
-            "question": "Ergo hakkında hangi konuları öğrenebilirim?",
-            "answer": "Ergo konuları şunları içerir: DeFi, Gizlilik ve Sigma Protokolleri, Madencilik ve Autolykos, Akıllı Sözleşmeler ve ErgoScript, Yönetişim ve DAO'lar ve Zincirler Arası Köprüler."
+            "question": "Ergo hakkında hangi konuları öğrenebilirim?"
           },
           {
             "question": "Ergo öğrenimine nereden başlamalıyım?",
-            "answer": "Ergo'nun temelini anlamak için eUTXO Modeli konusuyla başlayın, ardından ilgi alanlarınıza bağlı olarak DeFi veya Gizliliği keşfedin."
+            "answer": "Ergo'nun nasıl çalıştığını anlamak için teknoloji konusuyla başlayın, sonra ilginize göre DeFi veya gizliliğe geçin."
           },
           {
             "question": "Ergo, Ethereum'dan nasıl farklı?",
@@ -545,36 +429,34 @@
       "title": "Ergo'yu",
       "titleHighlight": "Konuya Göre Keşfet",
       "subtitle": "Ergo'nun her büyük parçasına derinlemesine dalışlar. Her konu merkezi rehberleri, belgeleri, infografikleri, sözlük terimlerini ve pratik kılavuzları bir araya getirir.",
-      "topicHubs": "Konu Merkezleri",
+      "topicHubs": "{count, plural, one {# konu merkezi} other {# konu merkezi}}",
       "comprehensiveCoverage": "Kapsamlı Kapsam"
     },
     "search": {
-      "placeholder": "Search topics by name, keyword, or concept...",
-      "ariaLabel": "Search topics",
-      "clearLabel": "Clear search",
-      "showing": "Showing {filtered} of {total} topics",
-      "showingFor": "Showing {filtered} of {total} topics for \"{query}\""
+      "placeholder": "Konuları ad, anahtar kelime veya kavrama göre arayın…",
+      "ariaLabel": "Konularda ara",
+      "clearLabel": "Aramayı temizle",
+      "showing": "{total} konudan {filtered} tanesi gösteriliyor",
+      "showingFor": "“{query}” için {total} konudan {filtered} tanesi gösteriliyor"
     },
     "filters": {
-      "all": "All",
+      "all": "Tümü",
       "defi": "DeFi",
-      "privacy": "Privacy",
-      "mining": "Mining",
-      "technology": "Technology",
-      "philosophy": "Philosophy",
-      "sustainability": "Sustainability"
+      "privacy": "Gizlilik",
+      "mining": "Madencilik",
+      "technology": "Teknoloji",
+      "philosophy": "Felsefe",
+      "sustainability": "Sürdürülebilirlik"
     },
     "card": {
-      "keyTerms": "anahtar terim",
-      "guidesAndDocs": "rehber ve belge",
-      "articles": "makale",
-      "infographics": "infografik",
+      "keyTerms": "{count, plural, one {# anahtar terim} other {# anahtar terim}}",
+      "guidesAndDocs": "{count, plural, one {# rehber ve belge} other {# rehber ve belge}}",
       "openHub": "Merkezi aç"
     },
     "empty": {
-      "title": "No topics found",
-      "description": "Try adjusting your search or filter criteria",
-      "clearFilters": "Clear filters"
+      "title": "Konu bulunamadı",
+      "description": "Aramayı veya filtreleri değiştirmeyi deneyin.",
+      "clearFilters": "Filtreleri temizle"
     },
     "cta": {
       "title": "Belirli bir şey mi arıyorsunuz?",
@@ -585,14 +467,9 @@
   },
   "patternsHub": {
     "hero": {
-      "title": "ErgoScript",
-      "titleHighlight": "Kalıpları",
-      "subtitle": "Ergo için savaşta test edilmiş akıllı sözleşme kalıpları. Kopyalayın, uyarlayın ve gönderin. Token mekaniklerinden DeFi ilkellerine kadar.",
-      "searchPlaceholder": "Kalıpları ara (örn. 'takas', 'çoklu imza', 'oracle')..."
+      "subtitle": "Ergo için savaşta test edilmiş akıllı sözleşme kalıpları. Kopyalayın, uyarlayın ve gönderin. Token mekaniklerinden DeFi ilkellerine kadar."
     },
     "aria": {
-      "filtersGroup": "Kalıpları filtrele",
-      "categoryFilter": "Kategori filtresi",
       "patternsList": "Geliştirici kalıpları"
     },
     "filters": {
@@ -607,30 +484,13 @@
       "ergo-native": "Ergo'ya Özgü Özellikler",
       "privacy-sigma": "Gizlilik ve Sigma Protokolleri"
     },
-    "categoryDescriptions": {
-      "token-mechanics": "Ergo üzerinde token arzını oluşturun, yönetin ve kontrol edin",
-      "time-locks-access": "Zamana dayalı kilitler ve koşullu harcama kalıpları",
-      "multisig-governance": "Çok taraflı yetkilendirme ve DAO yapıları",
-      "defi-primitives": "Merkezi olmayan finans için yapı taşları",
-      "oracle-integration": "Akıllı sözleşmeleri gerçek dünya verilerine bağlayın",
-      "ergo-native": "Ergo'ya özgü kalıplar: Babel ücretleri, depolama kirası, eUTXO durum makineleri",
-      "privacy-sigma": "İsteğe bağlı gizlilik için Sigma Protokol kalıpları"
-    },
     "difficulty": {
       "beginner": "Başlangıç",
       "intermediate": "Orta",
       "advanced": "İleri"
     },
-    "grid": {
-      "noResults": "Kalıp bulunamadı",
-      "noResultsDescription": "Filtrelerinizi veya arama terimlerinizi ayarlamayı deneyin.",
-      "viewPattern": "Kalıbı görüntüle"
-    },
     "cta": {
-      "title": "İnşa Etmeye Hazır mısınız?",
-      "description": "Kalıplarla başlayın, belgelerine dalın veya destek için geliştirici topluluğuna katılın.",
-      "developerDocs": "Geliştirici Belgeleri",
-      "buildDefiPlaybook": "DeFi İnşa Kılavuzu"
+      "developerDocs": "Geliştirici Belgeleri"
     }
   },
   "playbooksHub": {
@@ -642,9 +502,6 @@
       "browseQA": "Soru-Cevap'a Göz At"
     },
     "aria": {
-      "filterByCategoryGroup": "Kılavuzları kategoriye göre filtrele",
-      "showAllPlaybooks": "Tüm kılavuzları göster",
-      "filterByCluster": "{cluster} ile filtrele",
       "playbooksList": "Mevcut kılavuzlar"
     },
     "clusters": {
@@ -657,16 +514,12 @@
       "developer": "Geliştirici",
       "investor": "Yatırımcı"
     },
-    "featured": {
-      "title": "Öne çıkan kılavuzlar"
-    },
     "filters": {
       "all": "Tümü"
     },
     "card": {
       "steps": "adım"
     },
-    "noResults": "Bu kategoride henüz kılavuz yok.",
     "cta": {
       "title": "Aradığınızı bulamadınız mı?",
       "description": "Belgelerimizi keşfedin, topluluğa katılın veya yeni bir kılavuz önerin.",
@@ -676,86 +529,53 @@
   },
   "playbooksPage": {
     "seo": {
-      "title": "Ergo Kılavuzları — DeFi, Gizlilik ve Madencilik için Adım Adım Rehberler | Ergo",
+      "title": "Ergo Kılavuzları — DeFi, Gizlilik ve Madencilik için Adım Adım Rehberler",
       "description": "Ergo üzerinde inşa etmek için adım adım rehberler. DeFi, gizlilik, madencilik, NFT'ler — yolunuzu seçin ve göndermeye başlayın. Derlenmiş kaynaklar ve öğreticiler.",
       "keywords": "Ergo kılavuzları, Ergo rehberleri, Ergo öğreticileri, DeFi rehberi, kripto gizlilik rehberi, GPU madencilik rehberi, Ergo geliştirme, blok zinciri öğreticileri"
     },
-    "schema": {
-      "itemList": {
-        "name": "Ergo Geliştirme Kılavuzları",
-        "description": "Ergo blok zinciri üzerinde inşa etmek için adım adım rehberler. DeFi, gizlilik, madencilik, NFT'ler ve daha fazlası."
-      },
-      "collection": {
-        "name": "Ergo Kılavuzları",
-        "description": "Ergo üzerinde inşa etmek için adım adım rehberler. DeFi, gizlilik, madencilik, NFT'ler — yolunuzu seçin ve göndermeye başlayın. Derlenmiş kaynaklar ve öğreticiler."
-      },
-      "breadcrumbs": {
-        "playbooks": "Kılavuzlar"
-      }
-    },
     "hero": {
-      "title": "Ergo Playbooks",
-      "subtitle": "Curated guides for every use case. Each playbook combines infographics, articles, and actionable steps.",
-      "description": "Start from your first Ergo transaction and move step-by-step towards mining, DeFi, and building your own applications.",
-      "startButton": "Start with first transaction",
-      "browseQA": "Browse Q&A",
-      "featuredTitle": "Featured playbooks"
+      "title": "Ergo Kılavuzları",
+      "subtitle": "Her kullanım için seçilmiş rehberler. Her kılavuz infografikleri, makaleleri ve uygulanabilir adımları bir araya getirir.",
+      "description": "İlk Ergo işleminizle başlayın; madenciliğe, DeFi’ye ve kendi uygulamalarınıza adım adım ilerleyin.",
+      "startButton": "İlk işlemle başla",
+      "browseQA": "Soru-Cevap bölümüne göz at",
+      "featuredTitle": "Öne çıkan kılavuzlar"
     },
     "filters": {
-      "all": "All",
-      "ariaLabel": "Filter playbooks by category",
-      "showAll": "Show all playbooks"
+      "all": "Tümü",
+      "ariaLabel": "Kılavuzları kategoriye göre filtrele",
+      "showAll": "Tüm kılavuzları göster"
     },
     "card": {
-      "steps": "steps"
+      "steps": "{count, plural, one {# adım} other {# adım}}"
     },
     "clusters": {
       "defi": "DeFi",
-      "privacy": "Privacy",
-      "mining": "Mining",
-      "sustainability": "Sustainability",
-      "vc-alternative": "VC Alternative",
-      "global-settlement": "Global Settlement",
-      "developer": "Developer",
-      "investor": "Investor"
+      "privacy": "Gizlilik",
+      "mining": "Madencilik",
+      "sustainability": "Sürdürülebilirlik",
+      "vc-alternative": "Adil lansman",
+      "global-settlement": "Küresel mutabakat",
+      "developer": "Geliştiriciler",
+      "investor": "Yatırımcılar"
     },
     "difficulty": {
-      "beginner": "beginner",
-      "intermediate": "intermediate",
-      "advanced": "advanced"
+      "beginner": "başlangıç",
+      "intermediate": "orta",
+      "advanced": "ileri"
     },
-    "empty": "No playbooks in this category yet.",
+    "empty": "Bu kategoride henüz kılavuz yok.",
     "agentBanner": {
-      "badge": "New",
-      "title": "Building for autonomous agents?",
-      "description": "The \"Build Agent Economy Apps\" playbook covers Notes, Reserves, Acceptance Predicates, and Fleet SDK integration — from testnet to mainnet.",
-      "cta": "Start Playbook"
+      "badge": "Yeni",
+      "title": "Otonom ajanlar için mi geliştiriyorsunuz?",
+      "description": "“Ajan ekonomisi uygulamaları geliştirme” rehberi Notes, rezervler, kabul yüklemleri ve Fleet SDK entegrasyonunu kapsar: test ağındaki kanıttan denetimli sürüm planlamasına.",
+      "cta": "Kılavuzu aç"
     },
     "cta": {
-      "title": "Can't find what you're looking for?",
-      "description": "Explore our documentation, join the community, or suggest a new playbook.",
-      "browseDocs": "Browse Docs",
-      "joinCommunity": "Join Community"
-    }
-  },
-  "patternsPage": {
-    "seo": {
-      "title": "ErgoScript Kalıpları — 18 Kopyala-Yapıştır Akıllı Sözleşme | Ergo",
-      "description": "18 kullanıma hazır ErgoScript kalıbı. Zaman kilitleri, çoklu imza, AMM, oracle'lar ve daha fazlası. Kopyalayın, yapıştırın, dağıtın. Üretime hazır kod örnekleri.",
-      "keywords": "ErgoScript kalıpları, Ergo akıllı sözleşmeler, ErgoScript örnekleri, eUTXO kalıpları, Ergo geliştirici, blok zinciri kalıpları, DeFi kalıpları, kopyala yapıştır akıllı sözleşmeler"
-    },
-    "schema": {
-      "itemList": {
-        "name": "ErgoScript Akıllı Sözleşme Kalıpları",
-        "description": "Ergo blok zincirinde güvenli akıllı sözleşmeler inşa etmek için kullanıma hazır ErgoScript kalıpları koleksiyonu."
-      },
-      "collection": {
-        "name": "ErgoScript Geliştirici Kalıpları",
-        "description": "Zaman kilitleri, çoklu imza, AMM, oracle'lar ve daha fazlası için 18 kullanıma hazır ErgoScript kalıbı. Kopyalayın, yapıştırın, dağıtın."
-      },
-      "breadcrumbs": {
-        "patterns": "Geliştirici Kalıpları"
-      }
+      "title": "Aradığınızı bulamadınız mı?",
+      "description": "Belgelere göz atın, topluluğa katılın veya yeni bir kılavuz önerin.",
+      "browseDocs": "Belgelere göz at",
+      "joinCommunity": "Topluluğa katıl"
     }
   },
   "topicPage": {
@@ -763,22 +583,10 @@
       "topics": "Konular"
     },
     "schema": {
-      "breadcrumbs": {
-        "topics": "Konular"
-      },
-      "definedTermSet": {
-        "name": "{topic} Anahtar Terimleri",
-        "description": "{topic}'yi anlamak için temel terminoloji"
-      },
-      "resources": {
-        "name": "{topic} Kaynakları",
-        "description": "{topic} için kapsamlı kaynaklar"
-      },
       "resourceSections": {
         "startHere": "Buradan Başlayın",
         "buildWithIt": "Bununla İnşa Edin",
-        "philosophy": "Felsefe",
-        "visuals": "Görseller"
+        "philosophy": "Felsefe"
       }
     },
     "cta": {
@@ -787,24 +595,13 @@
       "joinCommunity": "Topluluğa Katıl",
       "exploreAllTopics": "Tüm Konuları Keşfet"
     },
-    "relatedContent": {
-      "title": "İlgili Kaynaklar",
-      "subtitle": "Bu konu kümesindeki daha fazla içeriği keşfedin"
-    },
-    "emailCapture": {
-      "title": "{topic}'de Ustalaşın",
-      "description": "Ergo teknolojisi, öğreticiler ve ekosistem güncellemeleri hakkında haftalık içgörüler alın."
-    },
     "share": "Paylaş",
     "copyLink": "Bağlantıyı kopyala",
-    "copied": "Kopyalandı!",
     "keyDifferentiators": "Temel Farklılaştırıcılar",
     "startHere": {
-      "title": "Buradan Başlayın",
       "description": "Temelleri anlamak için temel kaynaklar."
     },
     "buildWithIt": {
-      "title": "Bununla İnşa Edin",
       "description": "Geliştirici belgeleri, kalıplar ve rehberler."
     },
     "philosophy": {
@@ -813,41 +610,38 @@
     },
     "visualGuides": {
       "title": "Görsel Rehberler",
-      "description": "Paylaşmak için infografikler ve görsel açıklamalar.",
-      "viewAll": "Tüm infografikleri görüntüle"
+      "description": "Paylaşmak için infografikler ve görsel açıklamalar."
     },
     "keyTerms": "Anahtar Terimler",
-    "frequentlyAsked": "Sık Sorulan",
     "relatedTopics": "İlgili Konular",
-    "latestArticles": {
-      "title": "Son Makaleler",
-      "description": "Bu konuyla ilgili son blog yazıları.",
-      "viewAll": "Tüm makaleleri görüntüle"
+    "path": {
+      "learn": "Temelleri öğrenin",
+      "docs": "Belgeleri keşfedin",
+      "why": "Nedenini anlayın"
     },
-    "whatsNext": {
-      "title": "Sırada",
-      "titleHighlight": "Ne Var"
-    }
+    "overview": "Genel bakış",
+    "coreIdea": "Ana fikir",
+    "whyDifferent": "Ergo neden farklı",
+    "recommended": {
+      "title": "Önerilen okumalar",
+      "description": "Bu konuyu derinlemesine ele alan yazılar."
+    },
+    "keyTermsDescription": "Bu konuyu anlamanıza yardımcı olan terimler.",
+    "commonQuestions": {
+      "title": "Sık sorulan sorular",
+      "description": "Bu konu hakkında kısa yanıtlar."
+    },
+    "nextTopic": "Sonraki konu",
+    "learnMore": "Daha fazla bilgi"
   },
   "questionPage": {
-    "breadcrumbs": {
-      "questions": "Sorular"
-    },
     "share": "Paylaş",
-    "answer": "Yanıt",
-    "quickFacts": "Hızlı Gerçekler",
     "resources": "Kaynaklar",
     "relatedQuestions": "İlgili Sorular",
-    "exploreMore": "Daha Fazla Keşfet",
     "exploreTopic": "Bu Konuyu Keşfet",
-    "exploreTopicDescription": "Tüm {category} kaynaklarına derinlemesine dalın",
     "joinCommunity": "Topluluğa Katıl",
     "browseAllQuestions": "Tüm Soruları Gözat",
-    "shareTitle": "Bu soruyu paylaş",
     "copyLink": "Bağlantıyı kopyala",
-    "copied": "Kopyalandı!",
-    "readTime": "dk okuma",
-    "lastUpdated": "Son güncelleme",
     "resourceTypes": {
       "doc": "Belgeleme",
       "blog": "Blog Makalesi",
@@ -863,120 +657,19 @@
       "compare": "Karşılaştırma",
       "problem": "Çözüm",
       "philosophy": "Felsefe"
-    },
-    "whatsNext": {
-      "title": "Sırada",
-      "titleHighlight": "Ne Var"
-    },
-    "emailCapture": {
-      "title": "Daha Fazla Sorunuz mu Var?",
-      "description": "Gelen kutunuza yanıtlar, rehberler ve güncellemeler alın."
-    }
-  },
-  "patternPage": {
-    "breadcrumbs": {
-      "devPatterns": "Geliştirici Kalıpları"
-    },
-    "viewCode": "Kodu Görüntüle",
-    "problem": "Sorun",
-    "solution": "Çözüm",
-    "howItWorks": "Nasıl Çalışır",
-    "codeExamples": "Kod Örnekleri",
-    "useCases": "Kullanım Durumları",
-    "securityConsiderations": "Güvenlik Değerlendirmeleri",
-    "realWorldImplementations": "Gerçek Dünya Uygulamaları",
-    "resources": "Kaynaklar",
-    "feeConsiderations": "Ücret Değerlendirmeleri",
-    "relatedPatterns": "İlgili Kalıplar",
-    "difficulty": {
-      "beginner": "Başlangıç",
-      "intermediate": "Orta",
-      "advanced": "İleri",
-      "expert": "Uzman"
-    },
-    "languages": {
-      "ergoscript": "ErgoScript",
-      "scala": "Scala",
-      "typescript": "TypeScript",
-      "rust": "Rust"
-    },
-    "whatsNext": {
-      "title": "Sırada",
-      "titleHighlight": "Ne Var",
-      "browsePatterns": {
-        "title": "Tüm Kalıplara Göz At",
-        "subtitle": "kalıp mevcut"
-      },
-      "explorePlaybooks": {
-        "title": "Kılavuzları Keşfet",
-        "subtitle": "Adım adım rehberler"
-      },
-      "builderResources": {
-        "title": "İnşacı Kaynakları",
-        "subtitle": "Tam geliştirici araç seti"
-      }
-    },
-    "emailCapture": {
-      "title": "Ergo Geliştirmede Ustalaşın",
-      "description": "Gelen kutunuza kalıp güncellemeleri, yeni öğreticiler ve gelişmiş ErgoScript teknikleri alın."
     }
   },
   "playbookPage": {
-    "breadcrumbs": {
-      "playbooks": "Kılavuzlar"
-    },
     "allPlaybooks": "Tüm Kılavuzlar",
     "browseAllPlaybooks": "Tüm Kılavuzlara Göz At",
-    "overview": "Genel Bakış",
-    "steps": "Adımlar",
     "relatedResources": "İlgili Kaynaklar",
     "relatedPlaybooks": "İlgili Kılavuzlar",
-    "relatedInfographics": "İlgili İnfografikler",
-    "relatedArticles": "İlgili Makaleler",
-    "stepOf": "{current}. adım / {total} adım",
     "markComplete": "Tamamlandı Olarak İşaretle",
     "completed": "Tamamlandı",
-    "nextStep": "Sonraki Adım",
-    "previousStep": "Önceki Adım",
     "problem": "Sorun",
     "solution": "Çözüm",
-    "stepsTitle": "Tamamlanacak Adımlar",
     "stepByStepGuide": "Adım Adım Rehber",
-    "viewStep": "Adımı görüntüle",
-    "hideStep": "Adımı gizle",
     "resources": "Kaynaklar",
-    "keyTerms": "Anahtar Terimler",
-    "difficulty": {
-      "beginner": "Başlangıç",
-      "intermediate": "Orta",
-      "advanced": "İleri"
-    },
-    "progress": {
-      "title": "İlerlemeniz",
-      "stepsCompleted": "/",
-      "stepsWord": "adım tamamlandı",
-      "allComplete": "Tüm adımlar tamamlandı!"
-    },
-    "whatsNext": {
-      "title": "Sırada",
-      "titleHighlight": "Ne Var",
-      "morePlaybooks": {
-        "title": "Daha Fazla Kılavuz",
-        "subtitle": "Öğrenmeye devam et"
-      },
-      "devPatterns": {
-        "title": "Geliştirici Kalıpları",
-        "subtitle": "Kod örnekleri"
-      },
-      "buildOnErgo": {
-        "title": "Ergo Üzerinde İnşa Et",
-        "subtitle": "Geliştirici merkezi"
-      }
-    },
-    "emailCapture": {
-      "title": "Öğreniminizi Tamamlayın",
-      "description": "Gelen kutunuza kılavuz güncellemeleri, yeni rehberler ve adım adım öğreticiler alın."
-    },
     "finalCta": {
       "completedTitle": "Tebrikler!",
       "completedDescription": "Bu kılavuzu tamamladınız. Bir sonraki zorluğa hazır mısınız?",
@@ -986,7 +679,7 @@
   },
   "infographicItems": {
     "what-we-are-fighting-against-financial-repression-stack": {
-      "title": "Ne ile Savaşıyoruz",
+      "title": "Neye karşı mücadele ediyoruz",
       "shortDescription": "Finansal baskı yığınının katmanlı görünümü ve Ergo'nun sansüre dirençli uzlaşma, açık programlanabilirlik ve talep üzerine gizlilik ile nasıl yanıt verdiği.",
       "subtitle": "Finansal Baskı Yığını — ve Ergo'nun bunun yerine sunduğu."
     },
@@ -996,14 +689,14 @@
       "subtitle": "Efendisiz para etrafında hizalanan madencilerden, inşacılardan ve özgürlük arayanlardan oluşan üç katmanlı Ergo piramidi."
     },
     "mev-resistance-vs-dark-forest": {
-      "title": "MEV Direnci vs Karanlık Orman",
-      "shortDescription": "Küresel DeFi",
-      "subtitle": "Küresel DeFi'yi karşılaştırma"
+      "title": "\"Karanlık Orman\"a karşı MEV direnci",
+      "shortDescription": "Küresel DeFi'nin \"karanlık orman\" mempool'ları ile Ergo'nun MEV'i hesaba katan yerel eUTXO sıralaması: frontrunning, değer yakalama, kullanıcı deneyimi ve önlemler açısından karşılaştırma.",
+      "subtitle": "Küresel DeFi'nin \"karanlık orman\" MEV mempool'ları ile Ergo'nun MEV'i hesaba katan, yerel sıralamalı eUTXO tasarımının karşılaştırması."
     },
     "smart-contract-l1-tree": {
       "title": "Akıllı Sözleşme L1 Ağacı",
       "shortDescription": "Bitcoin, Ethereum, Cardano ve Ergo'nun akıllı sözleşme durum modellerinde, determinizm, denetim karmaşıklığı, ifade gücü ve gizli küresel durum riskinde nasıl farklılaştığı.",
-      "subtitle": "Bitcoin'den akıllı sözleşme L1 evrimini izlemek"
+      "subtitle": "Akıllı sözleşmeli L1'lerin gelişimi: Bitcoin'in temel UTXO betiklerinden Ethereum'un hesap modeline ve eUTXO ailesine."
     },
     "ergo-vs-privacy-coins": {
       "title": "Ergo vs Gizlilik Coinleri",
@@ -1017,12 +710,12 @@
     },
     "eutxo-vs-accounts-vs-classic-utxo": {
       "title": "eUTXO vs Hesaplar vs Klasik UTXO",
-      "shortDescription": "Klasik UTXO, küresel hesaplar ve Ergo'nun",
-      "subtitle": "Bitcoin tarzı UTXO, küresel hesaplar ve Ergo'yu karşılaştırma"
+      "shortDescription": "Klasik UTXO, küresel hesaplar ve Ergo'nun eUTXO'su paralellik, mantığın şeffaflığı, akıllı sözleşme tasarımı ve ücretlerin öngörülebilirliği açısından nasıl farklıdır?",
+      "subtitle": "Bitcoin tarzı UTXO, küresel hesaplar ve Ergo'nun eUTXO'su: paralellik, açıklık ve akıllı sözleşme tasarımı karşılaştırması."
     },
     "privacy-but-auditable-sigma-protocols-vs-mixers-and-privacy-coins": {
       "title": "Gizlilik ama Denetlenebilir",
-      "shortDescription": "Karıştırıcıların, klasik gizlilik coinlerinin ve Ergo'nun",
+      "shortDescription": "Karıştırıcılar, klasik gizlilik coinleri ve Ergo'nun Sigma Protokolleri gizlilik modu, denetlenebilirlik, kullanıcı deneyimi ve düzenleyici sinyal açısından nasıl farklıdır?",
       "subtitle": "Zincir üstü gizlilik yapmanın üç yolu — ve Ergo'nun Sigma Protokollerini neden tercih ettiği."
     },
     "where-ergo-fits-among-major-chains": {
@@ -1067,8 +760,8 @@
     },
     "ergo-vs-avalanche-funding-story-and-power-structure": {
       "title": "Ergo vs Avalanche: Finansman Hikayesi ve Güç Yapısı",
-      "shortDescription": "Ergo'nun 0$ VC, %100 madencilik dağıtımını Avalanche'ın yüz milyonlarca dolar girişim finansmanıyla karşılaştıran ve bunun konsensüs, kontrol ve teşvikleri nasıl şekillendirdiğini gösteren infografik.",
-      "subtitle": "0$ VC ve %100 madencilik vs yüz milyonlarca dolar girişim finansmanı."
+      "shortDescription": "Ergo'nun girişim sermayesi olmadan yapılan lansmanını Avalanche'ın topladığı yüz milyonlarca dolarla karşılaştıran ve bunun konsensüsü, kontrolü ve teşvikleri nasıl etkilediğini gösteren infografik.",
+      "subtitle": "VC'lerden 0 dolar, karşısında yüz milyonlarca dolarlık girişim sermayesi."
     },
     "ergo-vs-bitcoin-bitcoin-with-the-missing-pieces": {
       "title": "Ergo vs Bitcoin: Eksik Parçalara Sahip Bitcoin",
@@ -1092,27 +785,27 @@
     },
     "autolykos-mining-without-masters": {
       "title": "Autolykos: Efendisiz Madencilik",
-      "shortDescription": "Ergo'nun",
-      "subtitle": "Ergo"
+      "shortDescription": "Ergo'nun Autolykos PoW'u madenciliği sıradan GPU'lara nasıl açık tutar, havuz hâkimiyetini nasıl sınırlar ve uzun vadeli güvenliği blok ödülleri ile depolama kirasından nasıl finanse eder?",
+      "subtitle": "Ergo'nun Autolykos Proof-of-Work algoritması, madenciliği birkaç endüstriyel elde toplamak yerine açık tutmak için tasarlandı."
     },
     "who-starts-with-the-coins-vc-allocation-vs-ergo-supply": {
       "title": "Coinlerle Kim Başlar?",
-      "shortDescription": "Tipik VC zincirlerinin içeridekiler için büyük token parçaları ayırırken Ergo'nun",
-      "subtitle": "VC zinciri token tahsisini Ergo ile karşılaştırma"
+      "shortDescription": "Tipik VC zincirleri büyük token paylarını içeriden kişilere ayırırken ERG'nin zamanla PoW blok ödülleriyle kazanılması.",
+      "subtitle": "VC zincirlerinin token dağılımı ile Ergo'nun adil PoW dağıtımının karşılaştırması."
     },
     "how-is-security-maintained-pos-vs-ergo-autolykos": {
       "title": "Güvenlik Nasıl Korunur?",
-      "shortDescription": "Ağ güvenliğinin ve ödüllerin tipik Proof-of-Stake stake'i ile Ergo arasında nasıl farklılaştığı",
-      "subtitle": "PoS stake servet yoğunlaşmasını Ergo ile karşılaştırma"
+      "shortDescription": "Ağ güvenliği ve ödüller açısından tipik Proof-of-Stake staking'i ile Ergo'nun ASIC dirençli Autolykos GPU madenciliği arasındaki farklar.",
+      "subtitle": "PoS staking'indeki servet yoğunlaşması ile Ergo'nun erişilebilir GPU madenciliği modelinin karşılaştırması."
     },
     "how-it-starts-vc-chain-vs-ergo": {
       "title": "Nasıl Başlıyor: VC Zinciri vs Ergo",
-      "shortDescription": "Tipik bir VC destekli blok zinciri lansmanının Ergo ile nasıl karşılaştırıldığı",
-      "subtitle": "Gerçekten kim erken giriyor? VC zinciri hunilerini Ergo ile karşılaştırma"
+      "shortDescription": "Tipik bir VC destekli blokzincir lansmanı ile Ergo'nun araştırmadan uzun vadeli güvenliğe uzanan adil PoW yolu arasındaki karşıtlık.",
+      "subtitle": "Gerçekten kim erken girer? VC zincirlerinin hunileri ile Ergo'nun adil dağıtımının karşılaştırması."
     },
     "engineered-for-global-settlement-ergo": {
       "title": "Küresel Uzlaşma için Mühendislik",
-      "shortDescription": "Ergo'nun",
+      "shortDescription": "Yaklaşık 2 dakikalık blokları, düşük ve öngörülebilir ücretleri ve MEV'i hesaba katan eUTXO modeliyle Ergo'nun PoW L1'i küresel mutabakat için nasıl tasarlandı?",
       "subtitle": "Ergo üzerine inşa edilmiş hızlı, düşük maliyetli, MEV'e dirençli uzlaşma."
     },
     "ergo-blockchain-research-driven-cypherpunk-aligned": {
@@ -1127,16 +820,16 @@
     },
     "money-without-masters-ergo-vs-banks-and-vc-crypto": {
       "title": "Efendisiz Para",
-      "shortDescription": "Ergo'nun",
+      "shortDescription": "Ergo'nun adil başlatılan PoW'u, eUTXO'su ve cypherpunk tasarımı, bankalara ve VC/ICO kriptolarına karşı \"efendisiz para\"yı nasıl hedefliyor?",
       "subtitle": "Açık, programlanabilir, sansüre dirençli finans. Ergo üzerine inşa edildi."
     },
     "ergo-subblock-technology-boosting-throughput-with-parallelism": {
-      "title": "Ergo",
+      "title": "Ergo'nun alt blok teknolojisi: paralellikle daha yüksek işlem hacmi",
       "shortDescription": "Anahtar blokların ve alt blokların Ergo'nun güvenliği feda etmeden işlem kapasitesini ve onay hızını nasıl artırdığı.",
       "subtitle": "Anahtar blokların ve alt blokların işlem kapasitesini ve onay hızını nasıl artırdığı."
     },
     "ergo-oracle-pools-decentralized-reliable-real-world-data": {
-      "title": "Ergo",
+      "title": "Ergo'nun oracle havuzları: merkeziyetsiz ve güvenilir gerçek dünya verileri",
       "shortDescription": "Merkezi olmayan oracle havuzlarının güçlü, güvensiz beslemeler için birden fazla kaynağı zincir üstü veri kutularında nasıl topladığı.",
       "subtitle": "Güçlü, güvensiz gerçek dünya veri beslemeleri için merkezi olmayan oracle havuzları."
     },
@@ -1156,9 +849,9 @@
       "subtitle": "Depolama kirasının durumu verimli tutması ve madencileri uzun vadede ödüllendirmesi."
     },
     "ergo-eutxo-model-bitcoin-security-smart-contract-flexibility": {
-      "title": "Ergo",
-      "shortDescription": "Ergo'nun",
-      "subtitle": "Bitcoin"
+      "title": "Ergo'nun eUTXO modeli: Bitcoin güvenliği ile akıllı sözleşme esnekliği bir arada",
+      "shortDescription": "Ergo'nun genişletilmiş UTXO tasarımı, Bitcoin düzeyindeki güvenliği güçlü akıllı sözleşmelerle nasıl birleştirir?",
+      "subtitle": "Bitcoin'in güvenlik modeli, güçlü akıllı sözleşme yetenekleriyle genişletildi."
     },
     "ergoscript-cypherpunk-code-of-freedom": {
       "title": "ErgoScript: Kriptoanarşist Özgürlük Kodu",
@@ -1168,11 +861,11 @@
     "ergo-blockchain-introduction-fundamentals": {
       "title": "Ergo Blok Zinciri: Giriş ve Temeller",
       "shortDescription": "Ergo blok zincirine üst düzey giriş: PoW akıllı sözleşmeler, eUTXO, Autolykos ve Sigma Protokolleri.",
-      "subtitle": "Ergo'ya hızlı bir genel bakış"
+      "subtitle": "Ergo'nun mimarisine, yeniliklerine ve misyonuna kısa bir bakış."
     },
     "three-pillars-ergos-sustainability": {
-      "title": "Ergo'nun Üç Direği",
-      "shortDescription": "Autolykos madenciliğinin, NiPoPoWs hafif istemcilerin ve depolama kirasının Ergo'nun temel direklerini nasıl oluşturduğu",
+      "title": "Ergo'nun sürdürülebilirliğinin üç sütunu",
+      "shortDescription": "Autolykos madenciliği, NiPoPoWs hafif istemcileri ve depolama kirası, protokol düzeyinde Ergo'nun uzun vadeli sürdürülebilirliğinin sütunlarını nasıl oluşturur?",
       "subtitle": "Ergo'yu uzun vadede uygulanabilir ve erişilebilir tutan protokol düzeyinde mekanizmalar."
     },
     "who-actually-needs-ergo": {
@@ -1182,12 +875,12 @@
     },
     "vc-chain-vs-ergo-fair-launch": {
       "title": "Adil ve Güvenli: VC Zinciri vs Ergo'ya Hızlı Bakış",
-      "shortDescription": "Ergo'nun",
-      "subtitle": "Ergo'nun"
+      "shortDescription": "Ergo'nun adil PoW lansmanı ve Autolykos tasarımı tipik VC zincirlerinden nasıl ayrılır?",
+      "subtitle": "Ergo'nun adil PoW lansmanı ve Autolykos tasarımı tipik VC zincirlerinden nasıl ayrılır?"
     },
     "ergo-babel-fees-pay-with-any-token": {
-      "title": "Babel Fees: Herhangi Bir Token ile İşlem Ücreti Ödeyin",
-      "shortDescription": "Ergo'nun",
+      "title": "Babel Fees: desteklenen token’larla ücret",
+      "shortDescription": "Ergo'nun Babel Fees'i, kullanıcıların işlem masraflarını desteklenen token-ERG yollarıyla karşılamasını sağlarken madenciler zincir üstü bir piyasa üzerinden ERG almaya nasıl devam eder?",
       "subtitle": "eUTXO aracılığıyla gaz soyutlama: tuttuğunuz tokenle ücret ödeyin, protokolün talep ettiğiyle değil."
     }
   },

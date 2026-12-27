@@ -1,20 +1,12 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
-import {
-  LayoutDashboard,
-  Cpu,
-  Zap,
-  Globe,
-  UploadCloud,
-  BookOpen
-} from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/tooling/frameworks/mosaik")
 
 export default function MosaikPage() {
   return (

@@ -1,40 +1,8 @@
 {
   "learn": {
     "title": "学习",
-    "subtitle": "人人享有教育资源",
-    "description": "Ergo blockchain 的教育资源",
-    "schema": "学习 Ergo Blockchain - 教育资源",
-    "seo": {
-      "title": "学习 - Ergo Blockchain 教育 | Ergo 平台",
-      "description": "学习Ergo blockchain 技术、智能合约和开发。",
-      "keywords": "Ergo 教育、区块链学习、教程、文档",
-      "ogTitle": "学习 Ergo Blockchain",
-      "ogDescription": "学习Ergo 区块链技术的教育资源、教程和指南。",
-      "twitterTitle": "学习 Ergo Blockchain",
-      "twitterDescription": "学习Ergo blockchain的教育资源、教程和指南。"
-    },
-    "glossaryTermPage": {
-      "seo": {
-        "notFound": {
-          "title": "未找到术语",
-          "description": "请求的术语表条目不存在。"
-        },
-        "titleTemplate": "什么是{term}？ | Ergo 术语表",
-        "imageAltTemplate": "{term} — Ergo 术语表"
-      },
-      "schema": {
-        "definedTermSetName": "Ergo 区块链术语表",
-        "headlineTemplate": "什么是{term}？",
-        "proficiency": {
-          "beginner": "入门",
-          "intermediate": "中级",
-          "advanced": "高级"
-        }
-      }
-    },
-    "common": {
-      "learnMore": "了解更多"
-    },
+    "subtitle": "适合所有人的教育资源",
+    "description": "Ergo 区块链教育资源",
     "resources": {
       "tutorials": "教程",
       "videos": "视频",
@@ -42,7 +10,7 @@
       "documentation": "文档",
       "faq": {
         "title": "常见问题",
-        "description": "关于Ergo blockchain 的常见问题",
+        "description": "关于 Ergo 区块链的常见问题",
         "difficulty": "初学者",
         "duration": "15 分钟"
       },
@@ -53,423 +21,40 @@
         "duration": "60+ 分钟"
       }
     },
-    "faq": {
-      "categories": {
-        "title": "类别",
-        "general": "概况",
-        "technology": "技术",
-        "economics": "经济",
-        "ecosystem": "生态系统",
-        "wallets": "钱包",
-        "troubleshooting": "故障排除"
-      },
-      "searchPlaceholder": "搜索常见问题...",
-      "expandAll": "展开所有",
-      "collapseAll": "折叠所有"
-    },
     "research": {
-      "research_by_category": "按类别分列的研究",
-      "join_the_discussion": "加入讨论",
-      "ring_signatures_for_blockchain_privacy": "Blockchain 隐私的环签名",
-      "the_core_technical_paper_describing_ergo": "描述 Ergo 设计、原则与协议创新的核心技术论文",
-      "extended_utxo_eutxo_model": "扩展 UTXO（eUTXO）模型",
-      "by_iohk_cardano_ergo_researchers": "由 IOHK/Cardano 与 Ergo 研究人员共著——关于 eUTXO 范式的权威论文。",
-      "the_cryptographic_backbone_of_privacy": "Ergo 中隐私与环签名的密码学支柱。",
-      "autolykos_ergo_pow_algorithm": "Autolykos: Ergo PoW Algorithm",
-      "a_novel_asic_resistant_proof": "一种新颖的、抗 ASIC 的工作量证明共识机制。",
-      "research_on_cross_chain_lightweight": "关于跨链、轻量化验证协议的研究，实现无需信任的互操作性。",
-      "formal_security_protocol_analysis": "形式化安全与协议分析",
-      "ergoscript_foundations_and_security": "ErgoScript：基础与安全性",
-      "security_properties_of_eutxo_based_smart_contracts": "基于 eUTXO 的智能合约安全属性",
-      "privacy_zero_knowledge": "隐私与零知识",
-      "zero_knowledge_proofs_in_sigma_protocols": "Sigma 协议中的零知识证明",
-      "defi_economic_models": "DeFi 与经济模型",
-      "composable_defi_primitives_on_eutxo": "eUTXO 上的可组合 DeFi 原语",
-      "on_chain_lending_lets_and_oracles": "链上借贷、LETS 与 Oracles",
-      "storage_rent_blockchain_sustainability": "存储租金与区块链可持续性",
-      "ergo_storage_rent_model": "Ergo 存储租金模型",
-      "efficient_blockchain_state_management": "高效的区块链状态管理",
-      "ergoscript_documentation": "ErgoScript Documentation",
-      "sigma_rust_cryptography_library": "Sigma-Rust 密码学库",
-      "ergomixer_technical_overview": "ErgoMixer 技术概述",
-      "core_protocol_design_and_philosophy": "核心协议设计与理念",
-      "cryptography_consensus_and_architecture": "密码学、共识与架构",
-      "discuss_research_and_collaborate": "讨论研究并开展合作",
-      "academic_groundwork_and_technical_papers": "支撑 Ergo 协议、安全性与经济学的学术基础和技术论文。",
-      "curated_links_to_whitepapers_formal": "精选白皮书、形式化分析与开发者资源的链接。",
-      "have_an_idea_or_want": "有想法或想要贡献？加入社区频道讨论研究并开展合作。",
-      "blockchain_cryptography_consensus_algorithms_smart": ", ",
-      "ergo_research_papers_blockchain_academic": "Ergo Research Papers | 区块链学术出版物",
-      "ergo_research_academic_blockchain_papers": "Ergo Research | Academic Blockchain Papers",
-      "peer_reviewed_research_publications_on_ergo": "关于 Ergo 的同行评审研究出版物",
-      "ergo_research_papers_academic_publications": "Ergo Research Papers | 学术出版物",
-      "collection_of_academic_research_papers": "关于 Ergo blockchain 技术的学术研究论文汇编",
-      "collection_of_peer_reviewed_papers": "Ergo blockchain 同行评审论文汇编"
+      "research_by_category": "按分类浏览研究",
+      "academic_groundwork_and_technical_papers": "支撑 Ergo 协议、安全性和经济学的学术基础和技术论文。",
+      "curated_links_to_whitepapers_formal": "精选白皮书、形式分析和开发者资源的链接。"
     },
-    "guides": {
-      "confidential_transactions": "保密交易",
-      "practical_use_cases": "实际使用场景",
-      "confidential_defi_protocols": "保密的 DeFi 协议",
-      "sigma_protocols_are_advanced_cryptographic": "Sigma 协议是先进的密码学工具，能够提供零知识证明，使用户能够在不透露信息的情况下证明陈述。这是 Ergo 智能合约隐私的基础。",
-      "ergomixer_is_a_privacy_tool": "ErgoMixer 是一个隐私工具，用户可以混合他们的 ERG 和代币，打破发送方和接收方之间的链上关联。这增强了交易隐私和可替代性。",
-      "using_sigma_protocols_and_custom": "使用 Sigma 协议和自定义脚本，用户可以在 Ergo 上创建保密交易和保护隐私的 dApp。",
-      "ergo_s_privacy_features_empower": "Ergo 的隐私功能赋权用户在区块链上控制自己的数据和财务隐私。",
-      "consensus": {
-        "consensus_in_ergo": "Ergo 中的共识机制",
-        "what_is_autolykos": "什么是 Autolykos？",
-        "prevents_centralization_of_mining_power": "防止挖矿算力中心化",
-        "ensures_network_security_through_fair_competition": "通过公平竞争确保网络安全",
-        "energy_efficient_compared_to_traditional_pow": "与传统 PoW 相比更节能",
-        "why_pow": "为什么使用 PoW？",
-        "ergo_uses_autolykos_a_unique": "Ergo 使用 Autolykos，一种独特的抗 ASIC 工作量证明（PoW）算法。这确保了公平挖矿和去中心化，同时保持网络的安全性和能效。",
-        "autolykos_is_a_memory_hard": "Autolykos 是一种内存密集型 PoW 算法，设计用于抵抗 ASIC 并有利于 GPU 矿工。它有助于保持去中心化并防止挖矿中心化。",
-        "proof_of_work_is_a": "工作量证明是一种经过验证的共识机制，能够保护网络安全，支持无许可参与，并激励诚实行为。"
-      },
-      "oraclePool": {
-        "how_oracle_pools_work": "Oracle 池如何工作",
-        "multiple_oracles_submit_data_e": "多个 Oracle 向池提交数据（如价格数据流）。",
-        "decentralized_and_trustless_data_feeds": "去中心化且无需信任的数据源",
-        "lower_costs_for_dapps": "降低 dApp 成本",
-        "resistant_to_manipulation_and_single": "抵抗操纵和单点故障",
-        "practical_use_cases": "实际使用场景",
-        "stablecoins_e_g_sigmausd": "Stablecoins (e.g., SigmaUSD)",
-        "oracles_bring_real_world_data": "Oracle 将真实世界的数据带到区块链。Ergo 率先实现 Oracle 池，使数据源去中心化、安全且成本可负担。",
-        "oracle_pools_are_a_core": "Oracle 池是 Ergo 的核心创新，使新一代去中心化应用成为可能。"
-      },
-      "storageRent": {
-        "how_storage_rent_works": "存储租金如何工作",
-        "fees_are_collected_by_miners": "手续费由矿工收取，激励他们维护网络。",
-        "unclaimed_or_abandoned_boxes_are": "未被认领或废弃的盒子最终被回收，释放空间。",
-        "prevents_blockchain_bloat": "防止区块链膨胀",
-        "encourages_active_participation": "鼓励积极参与",
-        "ensures_long_term_sustainability": "确保长期可持续性",
-        "storage_rent_is_a_unique": "存储租金是一项独特功能，有助于 Ergo 在未来多年保持高效和可持续。"
-      },
-      "what_is_a_utxo": "什么是 UTXO？",
-      "unspent_transaction_output": "未花费的交易输出",
-      "what_is_eutxo": "什么是 eUTXO？",
-      "high": "高",
-      "the_extended_utxo_eutxo_model": "扩展 UTXO（eUTXO）模型是 Ergo 的基础。它将 Bitcoin UTXO 的简洁性和安全性与智能合约的可编程性相结合。",
-      "utxo_stands_for": "UTXO 代表",
-      "in_ergo_a_simple_payment": "在 Ergo 中，一笔简单的付款是一个由脚本锁定的盒子，只有接收方才能解锁。通过在盒子脚本中添加逻辑并存储额外数据，可以实现更复杂的合约（如多签、Oracle 或 DeFi）。",
-      "ergo_educational_guides": "Ergo 教育指南",
-      "want_to_suggest_your_own": "想要推荐您自己的指南或改进现有材料吗？",
-      "contribute_to_the_documentation": "为文档做贡献",
-      "how_ergoscript_works_the_basics": "ErgoScript 如何工作：基础知识",
-      "what_is_an_oracle_pool": "什么是 Oracle 池？",
-      "how_fees_work_in_ergo": "Ergo 中手续费如何运作",
-      "history_and_mission_of_ergo": "Ergo 的历史与使命",
-      "what_is_eutxo_and_why_does_it_matter": "什么是 eUTXO，为什么它很重要？",
-      "a_deep_dive_into_the": "深入了解 Ergo 核心的扩展 UTXO 模型。",
-      "an_explanation_of_ergoscript_syntax": "关于智能合约的 ErgoScript 语法和功能的说明。",
-      "the_role_and_structure_of": "Oracle 在 Ergo 生态系统中的作用和结构。",
-      "principles_of_fee_calculation_and": "网络手续费计算和分配原则。",
-      "ergo_vs_cardano_a_comparison": "Ergo vs Cardano：对比分析",
-      "terms_and_definitions_every_ecosystem": "每个生态系统参与者都应了解的术语和定义。",
-      "the_project": "项目",
-      "dive_into_the_fundamental_concepts": "深入了解 Ergo 区块链的基本概念、架构和技术。在这里您可以找到解释、对比、词汇表和最佳教育材料。",
-      "how_ergoscript_works": "ErgoScript 如何工作",
-      "simple_auditable_syntax": "简单、可审计的语法",
-      "native_support_for_zero_knowledge_proofs": "原生支持零知识证明",
-      "flexible_and_secure_smart_contracts": "灵活且安全的智能合约",
-      "efficient_execution_and_low_fees": "高效执行，低手续费",
-      "example_basic_ownership": "示例：基本所有权",
-      "decentralized_exchanges": "去中心化交易所",
-      "privacy_preserving_contracts": "保护隐私的合约",
-      "oracles_and_data_feeds": "Oracle 与数据源",
-      "ergoscript_is_a_powerful_yet": "ErgoScript 是 Ergo 区块链上一种强大而简洁的智能合约语言。它基于 Sigma 协议，支持高级密码学和隐私功能。",
-      "ergoscript_s_design_makes_it": "ErgoScript 的设计使得在 Ergo 上构建安全、高效且以隐私为重点的 dApp 成为可能。",
-      "how_storage_rent_works": "存储租金如何工作",
-      "fees_are_collected_by_miners": "手续费由矿工收取，激励他们维护网络。",
-      "unclaimed_or_abandoned_boxes_are": "未被认领或废弃的盒子最终被回收，释放空间。",
-      "prevents_blockchain_bloat": "防止区块链膨胀",
-      "encourages_active_participation": "鼓励积极参与",
-      "ensures_long_term_sustainability": "确保长期可持续性",
-      "storage_rent_is_a_unique": "存储租金是一项独特功能，有助于 Ergo 在未来多年保持高效和可持续。",
-      "privacy": {
-        "confidential_transactions": "保密交易",
-        "practical_use_cases": "实际使用场景",
-        "confidential_defi_protocols": "保密的 DeFi 协议",
-        "sigma_protocols_are_advanced_cryptographic": "Sigma 协议是先进的密码学工具，能够提供零知识证明，使用户能够在不透露信息的情况下证明陈述。这是 Ergo 智能合约隐私的基础。",
-        "ergomixer_is_a_privacy_tool": "ErgoMixer 是一个隐私工具，用户可以混合他们的 ERG 和代币，打破发送方和接收方之间的链上关联。这增强了交易隐私和可替代性。",
-        "using_sigma_protocols_and_custom": "使用 Sigma 协议和自定义脚本，用户可以在 Ergo 上创建保密交易和保护隐私的 dApp。",
-        "ergo_s_privacy_features_empower": "Ergo 的隐私功能赋权用户在区块链上控制自己的数据和财务隐私。"
-      },
-      "how_oracle_pools_work": "Oracle 池如何工作",
-      "multiple_oracles_submit_data_e": "多个 Oracle 向池提交数据（如价格数据流）。",
-      "decentralized_and_trustless_data_feeds": "去中心化且无需信任的数据源",
-      "lower_costs_for_dapps": "降低 dApp 成本",
-      "resistant_to_manipulation_and_single": "抵抗操纵和单点故障",
-      "stablecoins_e_g_sigmausd": "Stablecoins (e.g., SigmaUSD)",
-      "oracles_bring_real_world_data": "Oracle 将真实世界的数据带到区块链。Ergo 率先实现 Oracle 池，使数据源去中心化、安全且成本可负担。",
-      "oracle_pools_are_a_core": "Oracle 池是 Ergo 的核心创新，使新一代去中心化应用成为可能。",
-      "consensus_in_ergo": "Ergo 中的共识机制",
-      "what_is_autolykos": "什么是 Autolykos？",
-      "prevents_centralization_of_mining_power": "防止挖矿算力中心化",
-      "ensures_network_security_through_fair_competition": "通过公平竞争确保网络安全",
-      "energy_efficient_compared_to_traditional_pow": "与传统 PoW 相比更节能",
-      "why_pow": "为什么使用 PoW？",
-      "ergo_uses_autolykos_a_unique": "Ergo 使用 Autolykos，一种独特的抗 ASIC 工作量证明（PoW）算法。这确保了公平挖矿和去中心化，同时保持网络的安全性和能效。",
-      "autolykos_is_a_memory_hard": "Autolykos 是一种内存密集型 PoW 算法，设计用于抵抗 ASIC 并有利于 GPU 矿工。它有助于保持去中心化并防止挖矿中心化。",
-      "proof_of_work_is_a": "工作量证明是一种经过验证的共识机制，能够保护网络安全，支持无许可参与，并激励诚实行为。",
-      "in_depth_technical_guides_for": "Ergo 区块链深度技术指南。学习 eUTXO 模型、共识机制、隐私功能、Oracle 池和存储租金。为开发者提供专家教程。",
-      "expert_tutorials_on_eutxo_consensus": "关于 eUTXO、共识、隐私等方面的专家教程。",
-      "ergo_technical_guides_defi_mining": "Ergo 技术指南 | DeFi、挖矿与开发教程",
-      "ergo_technical_guides_expert_blockchain_tutorials": "Ergo 技术指南 | 区块链专家教程",
-      "ergo_technical_guides_learn_blockchain": "Ergo 技术指南 | 学习区块链",
-      "collection_of_technical_guides_and": "Ergo 区块链技术指南与教程汇编"
-    },
-    "learnErgoscript": {
-      "title": "学习 ErgoScript",
-      "subtitle": "掌握 Ergo 的智能合约语言",
-      "description": "学习 ErgoScript 的综合指南——Ergo 强大的智能合约编程语言。",
-      "lastUpdated": "最后更新",
-      "features": {
-        "title": "为什么要学习 ErgoScript？",
-        "subtitle": "区块链开发的强大功能",
-        "secure": {
-          "title": "设计即安全",
-          "description": "内置安全特性和形式化验证能力"
-        }
-      },
-      "buttons": {
-        "startTutorial": "开始教程",
-        "documentation": "文档"
-      },
-      "cta": {
-        "title": "准备开始编码吗？",
-        "subtitle": "今天开始您的 ErgoScript 之旅",
-        "buttons": {
-          "startLearning": "开始学习",
-          "joinCommunity": "加入社区"
-        }
-      }
-    },
-    "browseFaq": "浏览常见问题",
-    "sections": {
-      "basics": "区块链基础",
-      "ergoScript": "ErgoScript",
-      "development": "开发",
-      "research": "研究"
-    },
-    "categories": {
-      "basics": {
-        "title": "基础知识",
-        "description": "从区块链基础开始您的旅程"
-      },
-      "advanced": {
-        "title": "高级",
-        "description": "深入了解技术概念"
-      },
-      "development": {
-        "title": "开发",
-        "description": "学习如何在 Ergo 上构建"
-      },
-      "economics": {
-        "title": "经济",
-        "description": "理解 Ergo 的经济模型"
-      }
-    },
-    "paths": {
-      "beginner": {
-        "title": "入门路径",
-        "description": "区块链新手？从这里开始"
-      },
-      "developer": {
-        "title": "开发者路径",
-        "description": "学习如何在 Ergo 上构建 dApp"
-      },
-      "trader": {
-        "title": "交易路径",
-        "description": "掌握 DeFi 与交易"
-      }
-    },
-    "learn_more": "了解更多",
-    "start_your_journey_with_our": "通过我们面向初学者的入门介绍开始您的旅程。",
-    "new_to_ergo": "Ergo 新手？",
-    "get_started": "立即开始",
-    "join_the_community": "加入社区",
-    "connect_with_other_developers_and_get_help": "与其他开发者连接并获得帮助",
-    "connect_with_other_developers_and": "与其他开发者连接并从 Ergo 社区获得帮助",
-    "ergoscript": {
-      "your_path_to_ergoscript_mastery": "您通往 ErgoScript 精通的路径",
-      "ergoscript_language_fundamentals": "ErgoScript 语言基础",
-      "advanced_contract_logic_patterns": "高级合约逻辑模式",
-      "tokens_nfts_and_sigma_protocols": "代币、NFT 与 Sigma 协议",
-      "multi_stage_dapps_and_defi": "多阶段 dApp 与 DeFi",
-      "testing_and_security_best_practices": "测试与安全最佳实践",
-      "blockchain_basics_smart_contract_fundamentals": ", ",
-      "security_best_practices_advanced_cryptography": "General content",
-      "functional_paradigms_type_safety_immutable": ", ",
-      "dex_protocols_lending_platforms_algorithmic": ", ",
-      "foundations_of_ergo_and_ergoscript": "Ergo 与 ErgoScript 基础",
-      "introduction_to_ergo_the_eutxo_model_duration": "75",
-      "what_is_ergoscript_philosophy_and": "88.5",
-      "setting_up_your_ergoscript_development": "93",
-      "basic_syntax_data_types_operators_duration": "70.5",
-      "boxes_registers_context_variables_duration": "70.5",
-      "anatomy_of_an_ergo_transaction_duration": "63",
-      "creating_basic_contracts": "创建基本合约",
-      "always_true_duration": "36",
-      "time_locked_contracts_duration": "49.5",
-      "ergotree_compilation_duration": "51",
-      "fees_transaction_size_duration": "52.5",
-      "working_with_data_and_tokens": "使用数据与代币",
-      "reading_writing_registers_duration": "55.5",
-      "handling_erg_native_tokens_duration": "60",
-      "minting_burning_tokens_duration": "51",
-      "nfts_in_ergoscript_duration": "45",
-      "intermediate_contract_logic": "中级合约逻辑",
-      "multi_stage_contracts_state_transitions_duration": "79.5",
-      "using_oracles_duration": "37.5",
-      "basic_escrow_duration": "36",
-      "sigma_protocols_proofs_of_knowledge_duration": "73.5",
-      "daos_voting_duration": "37.5",
-      "advanced_ergoscript_cryptography": "高级 ErgoScript 与密码学",
-      "ring_signatures_mixing_duration": "52.5",
-      "threshold_signatures_duration": "48",
-      "designing_defi_primitives_duration": "55.5",
-      "gas_optimization_script_complexity_duration": "72",
-      "advanced_context_extensions_duration": "58.5",
-      "testing_debugging_best_practices": "测试、调试与最佳实践",
-      "unit_integration_testing_duration": "57",
-      "debugging_techniques_duration": "48",
-      "pitfalls_vulnerabilities_duration": "57",
-      "secure_development_best_practices_duration": "67.5",
-      "practical_projects_dapp_examples": "实践项目与 dApp 示例",
-      "nft_marketplace_duration": "40.5",
-      "decentralized_lottery_duration": "49.5",
-      "defi_lending_protocol_duration": "49.5",
-      "privacy_preserving_payment_channel_duration": "69",
-      "custom_oracle_implementation_duration": "60",
-      "your_first_contract_always_true": "General content",
-      "secure_by_design": "设计即安全",
-      "powerful_expressive": "强大且富有表达力",
-      "enables_complex_defi_multi_stage": "支持复杂的 DeFi、多阶段协议和独特的 dApp",
-      "only_ergoscript_unlocks_the_full": "只有 ErgoScript 才能释放 eUTXO 的全部能力：可预测的成本、本地状态、可组合性",
-      "built_in_cryptography": "内置密码学",
-      "native_support_for_sigma_protocols": "原生支持 Sigma 协议、隐私和高级访问方案",
-      "new_to_smart_contracts": "智能合约新手",
-      "step_by_step_explanations_of": "逐步讲解核心区块链和智能合约概念",
-      "experienced_blockchain_developers": "经验丰富的区块链开发者",
-      "discover_eutxo_new_safe_patterns": "探索 eUTXO、新的安全模式和高级合约设计",
-      "scala_functional_programmers": "Scala/函数式程序员",
-      "build_the_next_generation_of": "构建下一代去中心化金融应用",
-      "introduction_to_ergo_the_eutxo_model": "Ergo 与 eUTXO 模型简介",
-      "what_is_ergoscript_philosophy_and_design_goals": "什么是 ErgoScript？哲学与设计目标",
-      "setting_up_your_ergoscript_development_environment": "配置您的 ErgoScript 开发环境",
-      "basic_syntax_data_types_operators": "基本语法、数据类型、运算符",
-      "boxes_registers_context_variables": "盒子、寄存器、上下文变量",
-      "anatomy_of_an_ergo_transaction": "Ergo 交易结构解析",
-      "your_first_contract": "您的第一个合约：",
-      "time_locked_contracts": "时间锁定合约",
-      "ergotree_compilation": "ErgoTree 与编译",
-      "fees_transaction_size": "手续费与交易大小",
-      "reading_writing_registers": "读取/写入寄存器",
-      "handling_erg_native_tokens": "处理 ERG 与原生代币",
-      "minting_burning_tokens": "铸造/销毁代币",
-      "nfts_in_ergoscript": "ErgoScript 中的 NFT",
-      "token_standards_eip_004": "代币标准（EIP-004）",
-      "multi_stage_contracts_state_transitions": "多阶段合约与状态转换",
-      "sigma_protocols_proofs_of_knowledge": "Sigma 协议与知识证明",
-      "ring_signatures_mixing": "环签名与混币",
-      "designing_defi_primitives": "设计 DeFi 原语",
-      "gas_optimization_script_complexity": "Gas 优化与脚本复杂度",
-      "advanced_context_extensions": "高级上下文扩展",
-      "unit_integration_testing": "单元与集成测试",
-      "pitfalls_vulnerabilities": "陷阱与漏洞",
-      "secure_development_best_practices": "安全开发最佳实践",
-      "decentralized_lottery": "去中心化彩票",
-      "defi_lending_protocol": "DeFi 借贷协议",
-      "privacy_preserving_payment_channel": "隐私保护支付通道",
-      "custom_oracle_implementation": "自定义 Oracle 实现",
-      "your_first_contract_always_true_duration": "General content",
-      "ergoscript_tutorial_series": "ErgoScript 教程系列",
-      "master_ergoscript_your_path_to": "掌握 ErgoScript：您在 Ergo 上构建安全强大智能合约的路径",
-      "step_by_step_tutorials_covering": "分步教程，涵盖从基础到高级 DeFi 协议的所有内容，面向所有经验水平的开发者设计。",
-      "your_first_ergoscript_contract": "您的第一个 ErgoScript 合约",
-      "why_learn_ergoscript": "为什么要学习 ErgoScript？",
-      "who_is_this_tutorial_series_for": "本教程系列面向哪些人？",
-      "what_you_will_learn": "您将学到什么",
-      "tutorial_series_structure": "教程系列结构",
-      "frequently_asked_questions": "常见问题",
-      "ready_to_master_ergoscript": "准备好掌握 ErgoScript 了吗？",
-      "join_our_community_of_developers": "加入我们的开发者社区，共同在 Ergo 上构建去中心化应用的未来。通过我们的综合教程系列，开始从初学者到专家的旅程。",
-      "start_learning_now": "立即开始学习",
-      "master_ergoscript_programming_language_build": "掌握 ErgoScript 编程语言。在 Ergo 区块链上使用零知识证明、多阶段协议和高级密码学构建安全智能合约。",
-      "build_powerful_defi_applications_with": "使用 ErgoScript 的高级功能构建强大的 DeFi 应用。",
-      "smart_contracts_blockchain_programming_ergoscript": ", ",
-      "courseinstance_coursemode_online_courseworkload": "CourseInstance\",\n      courseMode: \"Online\",\n      courseWorkload:",
-      "learn_ergoscript_smart_contract_programming": "学习 ErgoScript | 智能合约编程教程",
-      "ergoscript_programming_tutorial_build_on_ergo": "ErgoScript 编程教程 | 在 Ergo 上构建",
-      "learn_ergoscript_smart_contract_development": "学习 ErgoScript | 智能合约开发",
-      "build_powerful_defi_applications_with_ergoscript": "使用 ErgoScript 构建强大的 DeFi 应用",
-      "learn_to_build_smart_contracts_with_ergoscript": "学习使用 ErgoScript 构建智能合约"
-    },
-    "learn_ergo_educational_resources": "学习 Ergo - 教育资源",
-    "learn_ergo_master_blockchain_development": "学习 Ergo - 掌握区块链开发",
-    "audience_audiencetype_developers_crypto_enthusiasts": "Audience',\n      audienceType: 'Developers, Crypto Enthusiasts, Blockchain Students",
-    "beginner_to_expert": "从入门到专家",
-    "beginner_to_expert_teaches_ergoscript": "Beginner to Expert',\n          teaches: 'ErgoScript smart contract development",
-    "comprehensive_learning_resources_for_ergo": "Ergo 区块链的全面学习资源。从入门指南到高级 ErgoScript 开发。",
-    "ergoscript_tutorials_faq_research_papers": "ErgoScript 教程、常见问题、研究论文以及面向所有级别的综合指南。",
-    "comprehensive_education_on_ergo_blockchain": "关于 Ergo 区块链技术的全面教育，从基础知识到高级开发",
-    "master_ergoscript_your_path_to": "掌握 ErgoScript：您在 Ergo 上逐步构建安全强大智能合约的路径",
-    "everything_you_need_to_know": "关于 Ergo 区块链、技术和生态系统，您需要了解的一切，汇聚一处",
-    "deep_dive_into_the_academic": "深入探索 Ergo 背后的学术研究与技术论文\\",
     "hub": {
       "badge": "Ergo 学习中心",
       "title": "掌握 Ergo 开发",
-      "subtitle": "通过实战教程和专家指导，学习 ErgoScript、eUTXO 智能合约与 Sigma 协议。",
-      "description": "从初学者钱包配置到高级隐私 dApp——带有真实项目和社区支持的结构化学习路径。",
+      "subtitle": "通过实践教程和社区支持，学习 ErgoScript、eUTXO 智能合约和 Sigma 协议。",
+      "description": "从初学者钱包设置到高级隐私 dApp——带有真实项目和社区支持的结构化路径。",
       "seo": {
         "title": "学习 Ergo 开发 — ErgoScript 教程与智能合约",
-        "description": "通过实战教程、结构化学习路径与社区指导学习 ErgoScript、eUTXO 智能合约与 Sigma 协议。",
-        "keywords": "ErgoScript 教程, Ergo 智能合约, eUTXO 编程, Sigma 协议, 区块链开发, Ergo 开发者学习, Ergo dApp",
-        "ogImageAlt": "Ergo Learn — 用 Sigma 协议构建"
-      },
-      "schema": {
-        "course": {
-          "name": "Ergo 学习中心",
-          "description": "结构化学习路径：Ergo 基础、开发工具、隐私设计与研究级经济模型。",
-          "audienceType": "开发者、创业者、研究者、隐私构建者",
-          "educationalLevel": "从入门到高级",
-          "instances": [
-            {
-              "name": "ErgoScript 构建路径",
-              "description": "ErgoScript 模式、确定性与部署的实战课程。",
-              "duration": "PT20H"
-            },
-            {
-              "name": "隐私与 Sigma 协议",
-              "description": "Σ 协议、混币与选择性披露的交互式讲解。"
-            },
-            {
-              "name": "研究与代币经济",
-              "description": "白皮书、Storage Rent 模型与 Autolykos 研究资料。"
-            }
-          ]
-        }
+        "description": "通过实践教程、结构化学习路径和社区指导掌握 ErgoScript、eUTXO 智能合约和 Sigma 协议。",
+        "keywords": "ErgoScript 教程, Ergo 智能合约, eUTXO 编程, Sigma 协议指南, 区块链开发课程, Ergo 开发者教程, Ergo dApp 开发"
       },
       "startButton": "开始",
       "quickReference": {
         "title": "快速参考",
         "items": {
           "visualGuides": {
-            "name": "可视化指南",
-            "subtitle": "一目了然地解释 Ergo 的信息图"
+            "name": "视觉指南",
+            "subtitle": "一目了然解释 Ergo 的信息图表"
           },
           "glossary": {
             "name": "词汇表",
             "subtitle": "Ergo 术语与核心概念"
           },
           "playbooks": {
-            "name": "操作手册",
-            "subtitle": "DeFi、隐私、挖矿的分步路径"
+            "name": "指导手册",
+            "subtitle": "DeFi、隐私、挖矿的逐步路径"
           },
           "devPatterns": {
             "name": "开发模式",
-            "subtitle": "智能合约模式与可复用蓝图"
+            "subtitle": "智能合约模式和可重用蓝图"
           }
         }
       },
@@ -480,90 +65,90 @@
           "core": "核心",
           "tooling": "工具",
           "mentors": "导师",
-          "deliverable": "交付成果"
+          "deliverable": "成果"
         },
         "foundations": {
           "label": "基础",
           "badge": "从这里开始",
-          "description": "了解 Ergo 的独特之处、钱包如何保持主权，以及为什么存储租金能维持链的可持续性。",
+          "description": "了解 Ergo 的不同之处、钱包如何保持主权，以及为什么存储租金让链保持可持续。",
           "bullets": [
-            "Fair-launch DNA + key principles",
-            "Wallet security + on-chain habits",
-            "eUTXO vs account mindset shift"
+            "公平启动 DNA + 关键原则",
+            "钱包安全 + 链上习惯",
+            "eUTXO vs 账户模型思维转换"
           ],
-          "cta": "入门路径",
+          "cta": "初学者路径",
           "stack": {
             "core": "钱包 · 存储租金 · eUTXO",
-            "tooling": "Nautilus · SAFEW · 区块浏览器",
+            "tooling": "Nautilus · SAFEW · 浏览器",
             "mentors": "社区频道",
-            "deliverable": "安全钱包配置"
+            "deliverable": "安全钱包设置"
           }
         },
         "developer": {
           "label": "开发者",
-          "badge": "编写代码",
-          "description": "ErgoScript 实战教程、VS Code 代码片段以及全栈参考 dApp。",
+          "badge": "代码",
+          "description": "实践 ErgoScript 教程、VS Code 代码片段和全栈参考 dApp。",
           "bullets": [
-            "Playground + AppKit workflow",
-            "Contract templates you can fork",
-            "Wallet + explorer integration"
+            "操场 + AppKit 工作流程",
+            "您可以 fork 的合约模板",
+            "钱包 + 浏览器集成"
           ],
           "cta": "打开开发指南",
           "stack": {
             "core": "eUTXO · ErgoScript · Sigma",
-            "tooling": "Playground · AppKit · 区块浏览器",
-            "mentors": "Discord 答疑时间",
-            "deliverable": "部署合规 dApp"
+            "tooling": "操场 · AppKit · 浏览器",
+            "mentors": "Discord 办公室时间",
+            "deliverable": "发布合规的 dApp"
           }
         },
         "topics": {
           "label": "主题",
           "badge": "探索",
-          "description": "精选主题组，将相关概念、文章和资源汇聚在一起。",
+          "description": "精选的主题集群，将相关概念、文章和资源组合在一起。",
           "bullets": [
-            "Privacy & Sigma Protocols",
-            "Mining & Autolykos",
-            "DeFi & Smart Contracts"
+            "隐私与 Sigma 协议",
+            "挖矿与 Autolykos",
+            "DeFi 与智能合约"
           ],
           "cta": "浏览主题",
           "stack": {
-            "core": "主题聚类 · 相关内容",
+            "core": "主题集群 · 相关内容",
             "tooling": "文章 · 词汇表 · 指南",
-            "mentors": "社区管理员",
-            "deliverable": "深入理解主题"
+            "mentors": "社区策展人",
+            "deliverable": "深度主题理解"
           }
         },
         "privacy": {
           "label": "隐私",
           "badge": "Sigma",
-          "description": "掌握 Σ 协议、混币器和选择性披露流程，实现可审计的隐私。",
+          "description": "掌握 Σ 协议、混合器和可审计隐私的选择性披露流程。",
           "bullets": [
-            "Sigma protocols explained visually",
-            "ErgoMixer + compliance toolkit",
-            "Selective disclosure playbook"
+            "视觉化解释 Sigma 协议",
+            "ErgoMixer + 合规工具包",
+            "选择性披露指导手册"
           ],
           "cta": "探索隐私技术栈",
           "stack": {
-            "core": "Σ 协议 · 零知识证明 · 混币器",
+            "core": "Σ 协议 · ZK 证明 · 混合器",
             "tooling": "ErgoMixer · 隐身池",
-            "mentors": "隐私研究者",
-            "deliverable": "选择性披露隐私 dApp"
+            "mentors": "隐私研究人员",
+            "deliverable": "选择性揭露隐私 dApp"
           }
         },
         "research": {
           "label": "研究",
           "badge": "深度探索",
-          "description": "白皮书、存储租金模型与 Autolykos 研究资料。",
+          "description": "白皮书、存储租金模型和 Autolykos 研究数据。",
           "bullets": [
-            "Tokenomics + demurrage models",
-            "Autolykos & NiPoPoWs papers",
-            "Governance proposals archive"
+            "代币经济学 + 滞期费模型",
+            "Autolykos & NiPoPoWs 论文",
+            "治理提案存档"
           ],
           "cta": "下载论文",
           "stack": {
-            "core": "经济学 · 共识 · NiPoPoWs",
+            "core": "经济学 · 共识 · NIPoPoWs",
             "tooling": "研究论文 · 模型",
-            "mentors": "核心研究者",
+            "mentors": "核心研究人员",
             "deliverable": "研究贡献"
           }
         }
@@ -572,227 +157,112 @@
         "title": "常见问题",
         "items": [
           {
-            "question": "How do I get started if I'm brand new?",
-            "answer": "Install Nautilus or SAFEW, back up your seed offline, grab a small amount of ERG, and run through the Beginner Path. It covers wallet hygiene, Storage Rent basics, and how to interact with dApps safely."
+            "question": "如果我是全新的，如何开始？",
+            "answer": "安装 Nautilus 或 SAFEW，离线备份您的助记词，获取少量 ERG，然后完成初学者路径。它涵盖了钱包安全、存储租金基础知识，以及如何安全地与 dApp 互动。"
           },
           {
-            "question": "What makes Ergo learning different from other L1s?",
-            "answer": "Ergo combines a research-first roadmap with real-world tooling. You get deterministic contracts (eUTXO), optional privacy (Σ-protocols), and sustainable economics (Storage Rent) without corporate gatekeepers."
+            "question": "Ergo 的学习与其他 L1 有何不同？",
+            "answer": "Ergo 将研究优先的路线图与现实世界的工具相结合。您可以获得确定性合约（eUTXO）、可选隐私（Σ 协议）和可持续经济（存储租金），无需企业把关人。"
           },
           {
-            "question": "Is ErgoScript hard to learn?",
-            "answer": "If you've written Solidity or Rust, ErgoScript will feel familiar. The curated builder path walks through patterns, and AppKit handles most boilerplate so you can focus on business logic."
+            "question": "ErgoScript 难学吗？",
+            "answer": "如果您写过 Solidity 或 Rust，ErgoScript 会感觉很熟悉。精选的构建路径介绍了模式，AppKit 处理了大多数样板代码，让您可以专注于业务逻辑。"
           },
           {
-            "question": "Where can I ask questions live?",
-            "answer": "Join the weekly mentor hours on Discord or pop into the #dev or #academy channels any time. Core contributors hang out there and review repos frequently."
+            "question": "我可以在哪里实时提问？",
+            "answer": "加入 Discord，到 #dev 或 #academy 频道看看。社区贡献者可以为你指引文档、示例和代码审查的途径。"
           }
         ]
       },
       "nextSteps": {
-        "badge": "后续步骤",
+        "badge": "下一步",
         "title": "继续您的旅程",
         "exploreEcosystem": {
           "title": "探索生态系统",
           "subtitle": "发现应用",
-          "description": "找到构建在 Ergo 上的 DeFi 协议、钱包、NFT 平台和其他 dApp"
+          "description": "在 Ergo 上找到 DeFi 协议、钱包、NFT 平台和其他 dApp"
         },
         "useErgo": {
           "title": "使用 Ergo",
           "subtitle": "实践指南",
-          "description": "钱包、DeFi、挖矿、跨链桥等的分步指南"
+          "description": "钱包、DeFi、挖矿、桥接等的逐步指南"
         }
       },
       "cta": {
         "title": "提升您的区块链技能",
-        "description": "获取 Ergo 开发新教程、研讨会和学习资源的通知"
-      }
-    },
-    "glossaryHub": {
-      "title": "Ergo",
-      "titleHighlight": "词汇表",
-      "termsCount": "+ 条术语",
-      "categoriesCount": "个类别",
-      "subtitle": "在一个可搜索的参考中掌握 Ergo 术语。",
-      "searchPlaceholder": "搜索术语...",
-      "allCategories": "所有类别",
-      "level": "级别：",
-      "allLevels": "所有级别",
-      "beginner": "初学者",
-      "intermediate": "中级",
-      "advanced": "高级",
-      "popular": "热门：",
-      "noResults": {
-        "title": "未找到术语",
-        "description": "尝试调整您的搜索或筛选条件"
+        "description": "获取关于 Ergo 开发的新教程、研讨会和学习资源的通知"
       },
-      "viewDetails": "查看详情",
-      "cta": {
-        "title": "开始在 Ergo 上构建",
-        "description": "准备好将您的知识付诸实践了吗？探索我们的开发者文档并开始构建。"
+      "agentBanner": {
+        "title": "准备好创建可验证的智能体收据了吗？",
+        "text": "学习 ErgoScript 验收谓词、Note、储备与收据流程：先在测试网上进行，并附可运行的演示。",
+        "cta": "收据技术栈"
       }
     },
     "glossaryPage": {
       "seo": {
-        "title": "Ergo 词汇表 — 250+ 区块链术语解释 | Ergo",
-        "description": "250+ 区块链术语简单解释。从 eUTXO 到 Sigma 协议——完整的 Ergo 与加密货币词汇表。搜索、筛选、学习。",
-        "keywords": "Ergo 词汇表, 区块链术语, eUTXO, NiPoPoWs, Sigma 协议, ErgoScript, Storage Rent, 加密术语, 区块链定义",
-        "imageAlt": "Ergo 区块链词汇表"
-      },
-      "schema": {
-        "definedTermSet": {
-          "name": "Ergo 区块链词汇表",
-          "description": "Ergo 区块链术语与核心概念的综合词汇表。"
-        },
-        "itemList": {
-          "name": "Ergo 术语",
-          "description": "Ergo 生态系统中的关键术语与概念列表。"
-        }
+        "description": "250+ 个区块链术语的简单解释。从 eUTXO 到 Sigma 协议——您完整的 Ergo 和加密货币词汇表。搜索、筛选、学习。"
       }
     },
     "researchPage": {
       "title": "研究论文",
-      "titleHighlight": "与文档",
-      "subtitle": "探索 Ergo 创新区块链技术的学术基础",
-      "seo": {
-        "title": "Ergo 研究论文 | 区块链学术出版物",
-        "description": "关于 Ergo 的学术研究论文：共识算法、密码学、智能合约与分布式系统等方向的同行评审出版物。",
-        "keywords": "区块链研究, Ergo 论文, 学术出版物, 密码学研究, 共识算法, 分布式系统, 同行评审, 科学论文",
-        "openGraph": {
-          "title": "Ergo Research | 区块链学术论文",
-          "description": "关于 Ergo 创新区块链技术的同行评审研究出版物。",
-          "imageAlt": "Ergo Research"
-        },
-        "twitter": {
-          "title": "Ergo 研究论文 | 学术出版物",
-          "description": "关于区块链共识、密码学与智能合约的科学研究。"
-        }
-      },
       "schema": {
         "breadcrumbs": {
           "research": "研究"
-        },
-        "scholarlyArticle": {
-          "name": "Ergo 研究合集",
-          "description": "Ergo 区块链技术学术研究论文合集",
-          "authorName": "Ergo Research Team",
-          "about": "Blockchain, Cryptography, Consensus Algorithms, Smart Contracts"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo 的研究涵盖哪些主题？",
-              "answer": "共识算法（Autolykos）、密码学（Sigma 协议）、智能合约（ErgoScript）、Storage Rent 经济模型以及 NiPoPoWs。"
-            },
-            {
-              "question": "Ergo 论文是否经过同行评审？",
-              "answer": "是的，核心研究论文在学术社区中发表并经过同行评审。"
-            },
-            {
-              "question": "我可以参与 Ergo 研究吗？",
-              "answer": "可以。欢迎学术合作与贡献，加入社区一起讨论研究方向。"
-            }
-          ]
         }
       },
-      "badges": {
-        "papers": "篇论文",
-        "resources": "项资源"
-      },
       "categories": {
-        "all": "全部",
         "coreProtocol": "核心协议与架构",
         "privacy": "隐私与零知识",
         "economics": "经济模型与 DeFi",
         "consensus": "共识与挖矿",
         "advanced": "高级主题与理论"
       },
-      "featuredPapers": {
-        "title": "精选论文",
-        "downloadPdf": "下载 PDF"
-      },
       "keyPapers": [
         {
-          "title": "Ergo: A Resilient Platform For Contractual Money",
-          "description": "The foundational whitepaper describing Ergo's architecture, eUTXO model, and key innovations.",
-          "category": "Core Protocol"
+          "title": "Ergo：合约货币的弹性平台",
+          "description": "描述 Ergo 架构、eUTXO 模型和关键创新的基础白皮书。"
         },
         {
-          "title": "ErgoScript Language & Sigma Protocols",
-          "description": "Technical paper on ErgoScript language design and zero-knowledge proof integration.",
-          "category": "Cryptography"
+          "title": "ErgoScript 语言与 Sigma 协议",
+          "description": "关于 ErgoScript 语言设计和零知识证明集成的技术论文。"
         },
         {
-          "title": "Multi-Stage Contracts in UTXO Model",
-          "description": "Research on implementing complex multi-stage contracts using the UTXO model.",
-          "category": "Architecture"
+          "title": "UTXO 模型中的多阶段合约",
+          "description": "关于使用 UTXO 模型实现复杂多阶段合约的研究。"
         },
         {
-          "title": "Advanced ErgoScript Tutorial",
-          "description": "Comprehensive guide to advanced ErgoScript programming patterns and best practices.",
-          "category": "Development"
+          "title": "高级 ErgoScript 教程",
+          "description": "高级 ErgoScript 编程模式和最佳实践的综合指南。"
         },
         {
-          "title": "Zerojoin: Privacy-Preserving Mixing",
-          "description": "Research on combining Zerocoin and CoinJoin for enhanced transaction privacy.",
-          "category": "Privacy"
+          "title": "Zerojoin：隐私保护混合",
+          "description": "关于结合 Zerocoin 和 CoinJoin 以增强交易隐私的研究。"
         },
         {
-          "title": "Non-Interactive Proofs of Proof-of-Work",
-          "description": "Foundational research on NIPoPoWs enabling light clients and cross-chain verification.",
-          "category": "Cryptography"
+          "title": "工作量证明的非交互式证明",
+          "description": "关于 NIPoPoWs 的基础研究，使轻客户端和跨链验证成为可能。"
         }
       ],
-      "browseByCategory": {
-        "title": "按类别浏览",
-        "viewPaper": "查看论文"
-      },
       "developerResources": {
         "title": "开发者资源",
-        "subtitle": "技术文档与实现参考",
         "items": [
           {
-            "title": "ErgoScript Documentation"
+            "title": "ErgoScript 文档"
           },
           {
-            "title": "Protocol Specifications"
+            "title": "协议规范"
           },
           {
-            "title": "Node Implementation"
+            "title": "节点实现"
           },
           {
-            "title": "Sigma-Rust Cryptography Library"
+            "title": "Sigma-Rust 密码学库"
           },
           {
-            "title": "ErgoMixer Technical Overview"
+            "title": "ErgoMixer 技术概览"
           }
         ]
       },
-      "communityResearch": {
-        "title": "社区研究",
-        "subtitle": "为 Ergo 的研究生态系统做出贡献",
-        "items": [
-          {
-            "title": "Research Bounties",
-            "description": "Earn rewards for contributing research"
-          },
-          {
-            "title": "EIP Process",
-            "description": "Participate in Ergo Improvement Proposals"
-          },
-          {
-            "title": "Academic Collaboration",
-            "description": "Partner with universities and research institutions"
-          }
-        ],
-        "joinResearch": "加入研究社区",
-        "viewEips": "查看 EIP"
-      },
-      "cta": {
-        "title": "深入探索 Ergo 研究",
-        "description": "获取区块链技术新研究论文、学术合作与突破性发现的最新动态。"
-      },
-      "curatedLinks": "精选白皮书、形式化分析与开发者资源的链接。",
       "keyDocuments": "关键文档",
       "readPaper": "阅读论文",
       "quickStart": {
@@ -802,103 +272,83 @@
         "joinCommunity": "加入社区"
       },
       "buttons": {
-        "keyDocuments": "关键文档",
         "community": "社区"
+      },
+      "next": {
+        "subtitle": "继续阅读或加入讨论",
+        "community": {
+          "title": "加入社区",
+          "subtitle": "讨论与合作",
+          "description": "与开发者、研究人员和爱好者讨论 Ergo 的研究"
+        },
+        "github": {
+          "title": "GitHub 上的代码",
+          "subtitle": "参与贡献",
+          "description": "阅读开源实现，并协助改进"
+        }
+      },
+      "email": {
+        "title": "追踪 Ergo 研究",
+        "description": "新论文与技术成果，发送到您的邮箱。"
+      },
+      "faq": {
+        "items": [
+          {
+            "question": "Ergo 的研究涵盖哪些主题？",
+            "answer": "共识算法（Autolykos）、密码学（Sigma 协议）、智能合约（ErgoScript）、存储租金的经济学，以及 NiPoPoW。"
+          },
+          {
+            "question": "Ergo 的论文经过同行评审吗？",
+            "answer": "许多核心论文经过审查，并在学术会议和研讨会上发表。其他则是预印本或工作笔记，因此请查看每篇论文的来源。"
+          },
+          {
+            "question": "我可以为 Ergo 的研究贡献吗？",
+            "answer": "可以。请在 Ergo 论坛分享您的想法，或与团队联络。"
+          }
+        ]
       }
     },
     "ergoscriptPage": {
       "title": "ErgoScript",
       "subtitle": "面向未来的智能合约语言",
-      "description": "ErgoScript 是基于 Sigma 协议和扩展 UTXO 模型的强大安全智能合约语言。创建具有内置隐私、可预测手续费和数学保证的复杂金融合约。",
-      "seo": {
-        "title": "学习 ErgoScript | 智能合约编程教程",
-        "description": "掌握 ErgoScript 编程语言。在 Ergo 上用 Sigma 协议与 eUTXO 模型构建安全的智能合约。",
-        "keywords": "ErgoScript 教程, 智能合约编程, 区块链开发, Ergo 编程, DeFi 开发, Sigma 协议, 零知识, 合约语言",
-        "openGraph": {
-          "title": "ErgoScript 编程教程 | 在 Ergo 上构建",
-          "description": "ErgoScript 智能合约开发完整指南：从基础到高级 DeFi。",
-          "imageAlt": "ErgoScript Tutorial"
-        },
-        "twitter": {
-          "title": "学习 ErgoScript | 智能合约开发",
-          "description": "使用 ErgoScript 的高级特性构建强大的 DeFi 应用。"
-        }
-      },
-      "schema": {
-        "breadcrumbs": {
-          "ergoscript": "ErgoScript"
-        },
-        "course": {
-          "name": "ErgoScript 编程课程",
-          "description": "学习如何使用 ErgoScript 构建智能合约",
-          "educationalLevel": "中级",
-          "teaches": "Smart Contracts, Blockchain Programming, ErgoScript, DeFi Development",
-          "timeRequired": "PT40H"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "什么是 ErgoScript？",
-              "answer": "ErgoScript 是基于 Sigma 协议的智能合约语言，结合 eUTXO 模型，可构建内置零知识能力的复杂金融应用。"
-            },
-            {
-              "question": "ErgoScript 难学吗？",
-              "answer": "有一定学习曲线，但安全属性非常强大。熟悉函数式编程概念的开发者通常会觉得较为直观。"
-            },
-            {
-              "question": "我能用 ErgoScript 构建什么？",
-              "answer": "DEX、借贷协议、NFT 市场、DAO、Oracle 池、隐私工具以及任何复杂的金融合约。"
-            }
-          ]
-        }
-      },
-      "heroDescription": "类型安全、原生 Sigma 协议支持，专为金融合约而生。",
+      "description": "ErgoScript 是一种强大、安全的智能合约语言，建立在 Sigma 协议和扩展 UTXO 模型之上。使用内置隐私、可预测费用和数学保证创建复杂的金融合约。",
       "buttons": {
         "startLearning": "开始学习",
         "viewOnGithub": "在 GitHub 上查看"
       },
       "quickStart": {
         "title": "快速开始",
-        "playgroundTitle": "试用演练场",
-        "playgroundDescription": "交互式 ErgoScript 环境",
+        "playgroundTitle": "尝试操场",
         "documentationTitle": "阅读教程",
-        "documentationDescription": "分步指南",
-        "examplesTitle": "查看示例",
-        "examplesDescription": "真实合约模式"
+        "examplesTitle": "查看示例"
       },
       "features": {
         "title": "为什么选择 ErgoScript？",
-        "subtitle": "专为安全智能合约而设计",
+        "subtitle": "为安全、隐私与高效开发而设计",
         "items": [
           {
-            "title": "Sigma Protocols",
-            "description": "Built-in zero-knowledge proofs for privacy and complex multi-party contracts",
-            "icon": "Shield"
+            "title": "Sigma 协议",
+            "description": "内置零知识证明，用于隐私和复杂的多方合约"
           },
           {
-            "title": "UTXO Model",
-            "description": "Extended UTXO model with data and logic attached to boxes for enhanced security",
-            "icon": "Box"
+            "title": "UTXO 模型",
+            "description": "带有附加数据和逻辑的扩展 UTXO 模型，增强安全性"
           },
           {
-            "title": "Functional Programming",
-            "description": "Immutable data structures and functional paradigms for safer smart contracts",
-            "icon": "Code"
+            "title": "函数式编程",
+            "description": "不可变数据结构和函数式范式，使智能合约更安全"
           },
           {
-            "title": "Oracle Integration",
-            "description": "Native oracle support for real-world data integration without external dependencies",
-            "icon": "Database"
+            "title": "预言机集成",
+            "description": "原生预言机支持，无需外部依赖即可集成现实世界数据"
           },
           {
-            "title": "Multi-Stage Contracts",
-            "description": "Complex contracts that evolve through multiple stages with different conditions",
-            "icon": "Layers"
+            "title": "多阶段合约",
+            "description": "在不同条件下通过多个阶段演进的复杂合约"
           },
           {
-            "title": "Predictable Fees",
-            "description": "Know exact execution costs before deployment with deterministic fee calculation",
-            "icon": "Zap"
+            "title": "可预测费用",
+            "description": "通过确定性费用计算，在部署前了解确切的执行成本"
           }
         ]
       },
@@ -908,25 +358,19 @@
           "basics": "基础",
           "advanced": "高级",
           "defi": "DeFi"
-        }
-      },
-      "learningPath": {
-        "title": "学习路径",
-        "subtitle": "从初学者到高级 ErgoScript 开发者",
-        "beginner": {
-          "badge": "初学者",
-          "title": "基础",
-          "description": "从 ErgoScript 和 UTXO 模型的基础开始"
         },
-        "intermediate": {
-          "badge": "中级",
-          "title": "模式与协议",
-          "description": "学习常用模式并构建真实应用"
+        "subtitle": "看看合约在实务中的样子",
+        "basic": {
+          "title": "简单的付款合约",
+          "text": "资金只能转给指定的收款人，而且金额不得低于下限。"
         },
-        "advanced": {
-          "badge": "高级",
-          "title": "复杂系统",
-          "description": "掌握高级技术和协议设计"
+        "multisig": {
+          "title": "带时间锁的多重签名",
+          "text": "需要三个签名中的两个，或在时间锁结束后只需一个签名。"
+        },
+        "dex": {
+          "title": "DEX 订单合约",
+          "text": "代币只能以卖方设置的价格，在单一交易中购买。"
         }
       },
       "resources": {
@@ -938,199 +382,89 @@
       "faq": {
         "title": "常见问题"
       },
-      "cta": {
-        "title": "准备好构建了吗？",
-        "description": "订阅 ErgoScript 更新、教程和开发技巧，直接发送到您的收件箱。"
-      },
       "tutorials": {
-        "title": "教程",
+        "title": "教学",
         "items": [
           {
-            "title": "Hello World Contract",
-            "description": "Your first ErgoScript contract - basic syntax and structure",
-            "difficulty": "Beginner",
-            "time": "15 min",
-            "link": "/docs/developers/ergoscript-languages/examples/simple-p2s-app"
+            "title": "Hello World 合约",
+            "description": "您的第一个 ErgoScript 合约——基本语法和结构",
+            "difficulty": "初学者",
+            "time": "15 分钟"
           },
           {
-            "title": "Token Minting",
-            "description": "Create and manage custom tokens on Ergo blockchain",
-            "difficulty": "Intermediate",
-            "time": "30 min",
-            "link": "/patterns/ergo-fungible-token-minting-eip4"
+            "title": "代币铸造",
+            "description": "在 Ergo 区块链上创建和管理自定义代币",
+            "difficulty": "中级",
+            "time": "30 分钟"
           },
           {
-            "title": "Multi-Signature Wallet",
-            "description": "Build a secure multi-sig wallet with ErgoScript",
-            "difficulty": "Advanced",
-            "time": "45 min",
-            "link": "/docs/developers/infrastructure/wallets/multisig"
+            "title": "多重签名钱包",
+            "description": "使用 ErgoScript 构建安全的多重签名钱包",
+            "difficulty": "高级",
+            "time": "45 分钟"
           },
           {
-            "title": "Oracle Data Usage",
-            "description": "Integrate external data sources into your contracts",
-            "difficulty": "Intermediate",
-            "time": "25 min",
-            "link": "/technology/oracle-pools"
+            "title": "预言机数据使用",
+            "description": "将外部数据源集成到您的合约中",
+            "difficulty": "中级",
+            "time": "25 分钟"
           }
-        ]
+        ],
+        "subtitle": "ErgoScript 逐步指南"
       },
       "faqs": [
         {
-          "question": "What makes ErgoScript different from Solidity?",
-          "answer": "ErgoScript is based on the extended UTXO model, making it more secure and predictable than account-based models. It uses functional programming principles, has built-in zero-knowledge proofs, and offers deterministic fee calculation."
+          "question": "ErgoScript 与 Solidity 有何不同？",
+          "answer": "ErgoScript 基于扩展 UTXO 模型，使其比基于账户的模型更安全、更可预测。它使用函数式编程原则，具有内置零知识证明，并提供确定性费用计算。"
         },
         {
-          "question": "Do I need to know Scala to write ErgoScript?",
-          "answer": "While ErgoScript is inspired by Scala, you don't need prior Scala knowledge. The syntax is designed to be accessible to developers familiar with any modern programming language. However, understanding functional programming concepts helps."
+          "question": "我需要了解 Scala 才能编写 ErgoScript 吗？",
+          "answer": "虽然 ErgoScript 受到 Scala 的启发，但您不需要事先了解 Scala。该语法设计为对熟悉任何现代编程语言的开发者都是可访问的。但是，了解函数式编程概念有所帮助。"
         },
         {
-          "question": "How do I test ErgoScript contracts?",
-          "answer": "You can test contracts using the Ergo Playground, local testnet, or the official Ergo testing framework. The Ergo SDK provides comprehensive testing tools for contract development and debugging."
+          "question": "如何测试 ErgoScript 合约？",
+          "answer": "您可以使用 Ergo 操场、本地测试网或官方 Ergo 测试框架来测试合约。Ergo SDK 提供全面的测试工具，用于合约开发和调试。"
         },
         {
-          "question": "What are the gas fees like for ErgoScript?",
-          "answer": "ErgoScript contracts have predictable, low fees typically under $0.01. The extended UTXO model allows for efficient execution and the ability to calculate exact costs before deployment."
+          "question": "ErgoScript 的 gas 费用是多少？",
+          "answer": "ErgoScript 合约的费用可预测且低廉，通常低于 $0.01。扩展 UTXO 模型允许高效执行，并能在部署前计算确切成本。"
         },
         {
-          "question": "Can I build DeFi protocols with ErgoScript?",
-          "answer": "Yes. ErgoScript is well-suited to DeFi because it supports deterministic, predicate-based contracts on eUTXO. Examples include SigmaUSD, historical DEX designs like ErgoDEX/Spectrum, and current or future DeFi primitives. Treat each deployed protocol separately and verify its live status before using funds."
+          "question": "我可以用 ErgoScript 构建 DeFi 协议吗？",
+          "answer": "适合。eUTXO 模型的合约是确定性的，因此可以在送出交易前检查结果。例子包括稳定币 SigmaUSD，以及早期的交易所 ErgoDEX 和 Spectrum。使用真实资金前，请先确认项目的目前状态。"
         }
       ],
-      "viewExamples": "查看示例",
-      "faqTitle": "常见问题"
+      "intro": "ErgoScript 是以 Sigma 协议和扩展 UTXO 模型为基础的智能合约语言。您可以用它撰写规则清楚、手续费可预测，并以证明保护隐私的金融合约。",
+      "next": {
+        "subtitle": "今天就开始用 ErgoScript 开发",
+        "playground": {
+          "subtitle": "边做边学",
+          "description": "在在线环境试用 ErgoScript"
+        },
+        "docs": {
+          "title": "完整文档",
+          "subtitle": "完整指南",
+          "description": "参考数据、API 与高级主题（英文）"
+        }
+      },
+      "email": {
+        "title": "更多 ErgoScript 教学",
+        "description": "新指南与开发者资源，发送到您的邮箱。"
+      }
     }
   },
   "learnErgoscript": {
     "title": "学习 ErgoScript",
     "description": "Ergo 智能合约语言综合指南",
-    "subtitle": "通过 ErgoScript 掌握区块链编程",
-    "whyLearnFeatures": {
-      "secureByDesign": {
-        "title": "设计即安全",
-        "description": "内置安全性和形式化可验证性，最大限度降低智能合约风险"
-      },
-      "powerfulExpressive": {
-        "title": "强大且富有表达力",
-        "description": "支持复杂的 DeFi、多阶段协议和独特 dApp"
-      },
-      "leverageEutxo": {
-        "title": "充分利用 eUTXO",
-        "description": "只有 ErgoScript 才能释放 eUTXO 的全部能力：可预测的成本、本地状态、可组合性"
-      },
-      "builtInCryptography": {
-        "title": "内置密码学",
-        "description": "原生支持 Sigma 协议、隐私和高级访问方案"
-      }
-    },
-    "faqs": {
-      "needPriorExperience": {
-        "question": "我需要具备区块链基础才能开始吗？",
-        "answer": "不需要！我们的教程系列从基础开始，逐步增加复杂度。我们会在学习过程中讲解区块链和智能合约概念，让完全的初学者也能轻松上手。"
-      },
-      "ergoScriptDifferentFromSolidity": {
-        "question": "ErgoScript 与 Solidity 有何不同？",
-        "answer": "ErgoScript 基于 Scala 并为 eUTXO 模型设计，提供更好的安全保证、可预测的成本，以及对 Sigma 协议等高级密码学的原生支持。它比 Solidity 更具函数式风格和数学严谨性。"
-      },
-      "developmentTools": {
-        "question": "我需要哪些开发工具？",
-        "answer": "您需要一个文本编辑器、Ergo 节点软件，以及可选的 ErgoScript 编译器。我们在模块 1.3 中提供详细的环境配置说明，帮助您搭建完整的开发环境。"
-      },
-      "completeSeriesDuration": {
-        "question": "完成整个系列需要多长时间？",
-        "answer": "完整系列约有 32 小时的内容。根据您的学习节奏和已有经验，坚持学习 4-8 周可以完成。"
-      }
-    },
-    "targetAudience": {
-      "newToSmartContracts": {
-        "title": "智能合约新手",
-        "description": "逐步讲解核心区块链和智能合约概念",
-        "examples": "区块链基础、智能合约入门、eUTXO 介绍"
-      },
-      "experiencedDevelopers": {
-        "title": "经验丰富的区块链开发者",
-        "description": "探索 eUTXO、新的安全模式和高级合约设计",
-        "examples": "eUTXO 模式、安全最佳实践、高级密码学"
-      },
-      "scalaFunctionalProgrammers": {
-        "title": "Scala/函数式程序员",
-        "description": "ErgoScript 的语法和理念会让您感到熟悉——轻松应用您已有的技能",
-        "examples": "函数式范式、类型安全、不可变数据结构"
-      },
-      "defiEnthusiasts": {
-        "title": "DeFi 爱好者",
-        "description": "构建下一代去中心化金融应用",
-        "examples": "DEX 协议、借贷平台、算法稳定币"
-      }
-    },
-    "modules": {
-      "foundations": {
-        "title": "Ergo 与 ErgoScript 基础",
-        "number": 1,
-        "totalDuration": "185 分钟",
-        "lessons": {
-          "0": {
-            "title": "Ergo 与 eUTXO 模型简介",
-            "duration": "20 分钟",
-            "level": "初学者"
-          },
-          "1": {
-            "title": "什么是 ErgoScript？哲学与设计目标",
-            "duration": "15 分钟",
-            "level": "初学者"
-          },
-          "2": {
-            "title": "配置您的 ErgoScript 开发环境",
-            "duration": "30 分钟",
-            "level": "初学者"
-          },
-          "3": {
-            "title": "基本语法、数据类型、运算符",
-            "duration": "40 分钟",
-            "level": "初学者"
-          },
-          "4": {
-            "title": "盒子、寄存器、上下文变量",
-            "duration": "45 分钟",
-            "level": "初学者"
-          }
-        }
-      }
-    }
-  },
-  "learnGuides": {
-    "title": "学习指南",
-    "description": "分步教程与教育内容",
-    "subtitle": "综合学习资源"
-  },
-  "learnGuidesConsensus": {
-    "title": "共识机制指南",
-    "description": "了解 Ergo 的共识机制与 Autolykos",
-    "subtitle": "深入了解工作量证明共识"
-  },
-  "learnGuidesOraclePool": {
-    "title": "Oracle 池指南",
-    "description": "如何在 Ergo 上使用和创建 Oracle 池",
-    "subtitle": "去中心化数据源教程"
-  },
-  "learnGuidesPrivacyFeatures": {
-    "title": "隐私功能指南",
-    "description": "在 Ergo 上使用 Sigma 协议和隐私工具",
-    "subtitle": "保护您的财务隐私"
-  },
-  "learnGuidesStorageRent": {
-    "title": "存储租金指南",
-    "description": "了解 Ergo 的存储租金机制",
-    "subtitle": "可持续的区块链存储经济学"
+    "subtitle": "通过 ErgoScript 掌握区块链编程"
   },
   "learnResearch": {
     "title": "研究论文",
-    "description": "关于 Ergo 的学术研究和白皮书",
-    "subtitle": "Ergo 技术的科学基础"
+    "description": "关于 Ergo 的学术研究和白皮书"
   },
   "glossary": {
     "seo": {
-      "title": "Ergo 词汇表 - 250+ 区块链术语解释 | Ergo",
+      "title": "Ergo 词汇表 - 250+ 区块链术语解释",
       "description": "250+ 区块链术语简单解释。从 eUTXO 到 Sigma 协议——完整的 Ergo 与加密货币词汇表。搜索、筛选、学习。",
       "keywords": "Ergo 词汇表, 区块链术语, eUTXO, NiPoPoWs, Sigma 协议, ErgoScript 教程, Storage Rent, 加密术语, 区块链定义"
     },
@@ -1175,10 +509,6 @@
   },
   "glossaryTermPage": {
     "whatIs": "什么是",
-    "share": {
-      "titleTemplate": "什么是{term}？",
-      "tweetTextTemplate": "什么是{term}？"
-    },
     "buttons": {
       "share": "分享",
       "copy": "复制链接",
@@ -1186,15 +516,14 @@
     },
     "sections": {
       "keyPoints": "关键要点",
-      "useCases": "使用场景",
-      "technicalDetails": "技术细节",
+      "useCases": "应用案例",
+      "technicalDetails": "技术详情",
       "relatedInfographics": "相关",
-      "relatedInfographicsHighlight": "信息图",
+      "relatedInfographicsHighlight": "信息图表",
       "relatedArticles": "相关",
       "relatedArticlesHighlight": "文章",
       "faq": "常见",
       "faqHighlight": "问题",
-      "questionsAbout": "关于……的问题",
       "relatedTopics": "相关",
       "relatedTopicsHighlight": "主题",
       "exploreTopic": "探索主题",
@@ -1203,7 +532,7 @@
     },
     "boxesCta": {
       "title": "准备好使用 Ergo 盒子构建了吗？",
-      "description": "应用您对盒子的了解，开始在 Ergo 上构建真实的 DeFi 应用。",
+      "description": "应用您所学到的关于盒子的知识，在 Ergo 上开始构建真正的 DeFi。",
       "documentation": "文档",
       "glossary": "词汇表"
     },

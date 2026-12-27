@@ -1,11 +1,11 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Smartphone, QrCode, Globe, Shield, Users, Zap, FileText, ExternalLink, CheckCircle, AlertTriangle } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ArrowLeft,Smartphone,Globe,Shield,Users,Zap,FileText,CheckCircle } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/resources/standards/eip20", { description: "ErgoPay connects dApps and wallets on one device or on two: the dApp prepares a reduced transaction, the wallet shows it to the user, signs and submits it." })
 
 export default function EIP20Page() {
   return (
@@ -16,17 +16,15 @@ export default function EIP20Page() {
       </h1>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/resources/standards" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/resources/standards" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Standards</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* EIP Metadata */}
       <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
             <FileText className="w-6 h-6 text-green-400" />
           </div>
           <h2 className="text-2xl font-bold text-green-400">EIP-0020: ErgoPay Protocol</h2>
@@ -48,7 +46,7 @@ export default function EIP20Page() {
       {/* Overview */}
       <div className="bg-teal-400/10 border border-teal-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-teal-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-teal-500/20 rounded-lg flex items-center justify-center">
             <Globe className="w-6 h-6 text-teal-400" />
           </div>
           <h2 className="text-2xl font-bold text-teal-400">Overview</h2>
@@ -71,7 +69,7 @@ export default function EIP20Page() {
       {/* Background and Motivation */}
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
             <Users className="w-6 h-6 text-blue-400" />
           </div>
           <h2 className="text-2xl font-bold text-blue-400">Background and Motivation</h2>
@@ -102,7 +100,7 @@ export default function EIP20Page() {
       {/* ErgoPay Interaction Protocol */}
       <div className="bg-purple-400/10 border border-purple-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
             <Zap className="w-6 h-6 text-purple-400" />
           </div>
           <h2 className="text-2xl font-bold text-purple-400">ErgoPay Interaction Protocol</h2>
@@ -113,7 +111,7 @@ export default function EIP20Page() {
         <div className="space-y-4">
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">1</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">1</div>
               <h3 className="text-lg font-semibold text-purple-300">User Input</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -123,7 +121,7 @@ export default function EIP20Page() {
           
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">2</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">2</div>
               <h3 className="text-lg font-semibold text-purple-300">Payment Screen</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -133,7 +131,7 @@ export default function EIP20Page() {
           
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">3</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">3</div>
               <h3 className="text-lg font-semibold text-purple-300">Wallet Interaction</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -143,7 +141,7 @@ export default function EIP20Page() {
           
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">4</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">4</div>
               <h3 className="text-lg font-semibold text-purple-300">Data Parsing</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -153,7 +151,7 @@ export default function EIP20Page() {
           
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">5</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">5</div>
               <h3 className="text-lg font-semibold text-purple-300">Payment Confirmation</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -163,7 +161,7 @@ export default function EIP20Page() {
           
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">6</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">6</div>
               <h3 className="text-lg font-semibold text-purple-300">User Confirmation</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -173,7 +171,7 @@ export default function EIP20Page() {
           
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">7</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">7</div>
               <h3 className="text-lg font-semibold text-purple-300">Transaction Signing</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -183,7 +181,7 @@ export default function EIP20Page() {
           
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">8</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">8</div>
               <h3 className="text-lg font-semibold text-purple-300">Transaction Submission</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -193,7 +191,7 @@ export default function EIP20Page() {
           
           <div className="bg-neutral-900/50 border border-neutral-700 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">9</div>
+              <div className="w-6 h-6 shrink-0 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">9</div>
               <h3 className="text-lg font-semibold text-purple-300">Monitoring</h3>
             </div>
             <p className="text-gray-300 text-sm">
@@ -206,13 +204,13 @@ export default function EIP20Page() {
       {/* Data Formats */}
       <div className="bg-indigo-400/10 border border-indigo-400/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-indigo-500/20 rounded-lg flex items-center justify-center">
             <FileText className="w-6 h-6 text-indigo-400" />
           </div>
           <h2 className="text-2xl font-bold text-indigo-400">Data Formats</h2>
         </div>
         <p className="text-gray-300 mb-4">
-          The data formats of this EIP are based on a new binary data structure and serialization format called ReducedTransaction, which is described in <a href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-0019</a>.
+          The data formats of this EIP are based on a new binary data structure and serialization format called ReducedTransaction, which is described in <Link href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-0019</Link>.
         </p>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -250,7 +248,7 @@ export default function EIP20Page() {
         <p className="text-gray-300 mb-4">
           The wallet application should request the URL and obtain the following data (in JSON format):
         </p>
-        <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
           <CodeBlock language="typescript">
     {`ErgoPaySigningRequest:
   - transaction: ReducedTransaction (optional*)
@@ -274,7 +272,7 @@ export default function EIP20Page() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
               <Smartphone className="w-6 h-6 text-blue-400" />
             </div>
             <h2 className="text-2xl font-bold text-blue-400">Wallet App Implementation</h2>
@@ -296,7 +294,7 @@ export default function EIP20Page() {
         
         <div className="bg-purple-400/10 border border-purple-400/20 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
               <Globe className="w-6 h-6 text-purple-400" />
             </div>
             <h2 className="text-2xl font-bold text-purple-400">dApp Implementation</h2>
@@ -321,7 +319,7 @@ export default function EIP20Page() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
               <CheckCircle className="w-6 h-6 text-green-400" />
             </div>
             <h2 className="text-2xl font-bold text-green-400">Benefits for dApps</h2>
@@ -338,7 +336,7 @@ export default function EIP20Page() {
         
         <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
               <Shield className="w-6 h-6 text-blue-400" />
             </div>
             <h2 className="text-2xl font-bold text-blue-400">Benefits for Wallets</h2>
@@ -361,9 +359,9 @@ export default function EIP20Page() {
           <div>
             <h3 className="text-lg font-semibold mb-3 text-gray-300">Related EIPs</h3>
             <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
-              <li><a href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-0019: Cold Wallet Protocol</a></li>
-              <li><a href="/docs/developers/data-model-apis/resources/standards/eip25" className="text-orange-400 hover:underline">EIP-0025: Payment Request URI</a></li>
-              <li><a href="/docs/developers/data-model-apis/resources/standards/eip17" className="text-orange-400 hover:underline">EIP-0017: Proxy Contracts</a></li>
+              <li><Link href="/docs/developers/data-model-apis/resources/standards" className="text-orange-400 hover:underline">EIP-0019: Cold Wallet Protocol</Link></li>
+              <li><Link href="/docs/developers/data-model-apis/resources/standards/eip25" className="text-orange-400 hover:underline">EIP-0025: Payment Request URI</Link></li>
+              <li><Link href="/docs/developers/data-model-apis/resources/standards/eip17" className="text-orange-400 hover:underline">EIP-0017: Proxy Contracts</Link></li>
             </ul>
           </div>
           <div>

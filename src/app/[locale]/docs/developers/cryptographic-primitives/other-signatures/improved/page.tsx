@@ -1,8 +1,11 @@
 
 /* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { ArrowLeft, Shield, Code, Zap, Users, Lock } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/other-signatures/improved")
 
 export default function ImprovedDistributedSignaturesPage() {
   return (

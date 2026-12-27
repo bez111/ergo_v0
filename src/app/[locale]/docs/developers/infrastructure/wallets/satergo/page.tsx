@@ -1,18 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
-import {
-  Monitor,
-  Info,
-  ExternalLink,
-  Users,
-  Lock,
-  Cpu,
-  ChevronRight
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Monitor, Info, ExternalLink, Users, Lock, Cpu, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/wallets/satergo")
 
 export default function SatergoPage() {
   return (

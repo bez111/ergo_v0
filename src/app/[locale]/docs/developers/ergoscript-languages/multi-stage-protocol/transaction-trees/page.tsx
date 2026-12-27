@@ -1,23 +1,14 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { ArrowLeft, Network, Copy, Check } from "lucide-react";
+import { ArrowLeft, Network } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/transaction-trees")
 
 export default function TransactionTreesPage() {
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
-
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    });
-  };
 
   return (
     <div className="space-y-8">
@@ -73,7 +64,7 @@ export default function TransactionTreesPage() {
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`if (condition) {
     out.propositionBytes == state_3_code // if true, set proposition to state_3_code
@@ -82,21 +73,11 @@ export default function TransactionTreesPage() {
 }`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`if (condition) {
+              <CopyButton text={`if (condition) {
     out.propositionBytes == state_3_code // if true, set proposition to state_3_code
 } else {
     out.propositionBytes == state_4_code // if false, set proposition to state_4_code
-}`, 'code1')}
-                className="absolute top-2 right-2 p-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['code1'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+}`} className="absolute right-2 top-2" />
             </div>
 
             <p>
@@ -104,7 +85,7 @@ export default function TransactionTreesPage() {
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`if (condition) {
     out.propositionBytes == state_2_code // if true, set proposition to state_2_code
@@ -113,21 +94,11 @@ export default function TransactionTreesPage() {
 }`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`if (condition) {
+              <CopyButton text={`if (condition) {
     out.propositionBytes == state_2_code // if true, set proposition to state_2_code
 } else {
     out.propositionBytes == SELF.propositionBytes // if false, set proposition to SELF.propositionBytes
-}`, 'code2')}
-                className="absolute top-2 right-2 p-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['code2'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+}`} className="absolute right-2 top-2" />
             </div>
 
             <p>

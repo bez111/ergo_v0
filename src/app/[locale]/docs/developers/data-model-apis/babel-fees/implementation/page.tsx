@@ -1,11 +1,11 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities, react/no-children-prop */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/babel-fees/implementation")
 
 export default function BabelFeesImplementationPage() {
   return (
@@ -16,12 +16,10 @@ export default function BabelFeesImplementationPage() {
       </h1>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/babel-fees" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/babel-fees" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Babel Fees</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* Overview */}
       <div className="bg-blue-400/10 border border-blue-400/20 rounded-xl p-6">
@@ -78,7 +76,7 @@ export default function BabelFeesImplementationPage() {
           {/* Step 3: Server Setup */}
           <div>
             <h3 className="text-xl font-semibold mb-3 text-purple-300">3. Server Setup</h3>
-            <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
               <CodeBlock language="typescript">
     {`# Update system
 sudo apt-get update
@@ -111,7 +109,7 @@ npm install @fleet-sdk/babel-fees-plugin`}
           <div>
             <h3 className="text-xl font-semibold mb-3 text-purple-300">4. Configuration Files</h3>
             <p className="text-gray-300 mb-4">Create webpack configuration (<code className="bg-neutral-700 px-1 py-0.5 rounded">webpack.config.js</code>):</p>
-            <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
               <CodeBlock language="typescript">
     {`const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
@@ -145,7 +143,7 @@ module.exports = {
   </CodeBlock>
             </div>
             <p className="text-gray-300 mt-4 mb-4">Create TypeScript configuration (<code className="bg-neutral-700 px-1 py-0.5 rounded">tsconfig.json</code>):</p>
-            <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
               <CodeBlock language="typescript">
     {`{
     "compilerOptions": {
@@ -169,7 +167,7 @@ module.exports = {
           <div>
             <h3 className="text-xl font-semibold mb-3 text-purple-300">5. Implementation Code</h3>
             <p className="text-gray-300 mb-4">Create the main implementation file (<code className="bg-neutral-700 px-1 py-0.5 rounded">src/index.ts</code>):</p>
-            <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
               <CodeBlock language="typescript"
                 children={`import { OutputBuilder, TransactionBuilder } from '@fleet-sdk/core';
 import { BabelSwapPlugin } from '@fleet-sdk/babel-fees-plugin'; 
@@ -263,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div>
             <h3 className="text-xl font-semibold mb-3 text-purple-300">6. Create HTML Interface</h3>
             <p className="text-gray-300 mb-4">Create <code className="bg-neutral-700 px-1 py-0.5 rounded">babelfees.html</code>:</p>
-            <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
               <CodeBlock language="typescript">
     {`<html lang="en">
 <head>
@@ -288,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div>
             <h3 className="text-xl font-semibold mb-3 text-purple-300">7. Build and Deploy</h3>
             <p className="text-gray-300 mb-4">Compile the TypeScript code:</p>
-            <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
               <CodeBlock language="typescript">
     {`cd /var/www/html/fleetsdk
 npx webpack`}
@@ -344,7 +342,7 @@ npx webpack`}
           <div>
             <h3 className="text-lg font-semibold mb-2 text-cyan-300">Box Discovery and Identification</h3>
             <p className="text-gray-300 mb-4">The hexadecimal representation of the Babel Fees contract is:</p>
-            <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+            <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
               <CodeBlock language="typescript">
     {`100604000e20{tokenId}0400040005000500d803d601e30004d602e4c6a70408d603e4c6a7050595e67201d804d604b2a5e4720100d605b2db63087204730000d606db6308a7d60799c1a7c17204d1968302019683050193c27204c2a7938c720501730193e4c672040408720293e4c672040505720393e4c67204060ec5a796830201929c998c7205029591b1720673028cb272067303000273047203720792720773057202`}
   </CodeBlock>
@@ -404,7 +402,7 @@ npx webpack`}
       <div className="bg-green-400/10 border border-green-400/20 rounded-xl p-6">
         <h2 className="text-2xl font-bold mb-4 text-green-400">Reference Implementations</h2>
         <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
-          <li><a href="https://github.com/capt-nemo429/nautilus-wallet/pull/82" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Nautilus Wallet implementation</a></li>
+          <li><a href="https://github.com/nautls/nautilus-wallet/pull/82" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Nautilus Wallet implementation</a></li>
           <li><a href="https://github.com/ergoplatform/ergo-appkit/pull/204" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">AppKit implementation</a></li>
           <li><a href="https://fleet-sdk.github.io/docs/plugins/babel-fees" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Fleet SDK Babel fees plugin</a></li>
         </ul>

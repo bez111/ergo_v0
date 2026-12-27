@@ -1,13 +1,5 @@
-import {defineRouting} from 'next-intl/routing';
-
-export const docsPathHeader = 'x-ergo-docs-path';
-
-// Локали инлайнятся здесь чтобы не тянуть next-intl/server в Edge middleware
-const locales = [
-  'en', 'ru', 'zh-cn', 'zh-tw',
-  'tr', 'ko-kr', 'es', 'pt-br',
-  'ja', 'de', 'fr', 'it'
-] as const;
+import { defineRouting } from 'next-intl/routing';
+import { locales } from './locales';
 
 export const routing = defineRouting({
   // A list of all locales that are supported

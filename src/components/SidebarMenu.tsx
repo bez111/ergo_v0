@@ -1,123 +1,112 @@
 "use client"
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-import { useState, useSyncExternalStore } from "react"
-import { Link, usePathname } from "@/i18n/navigation"
-import { getLocalizedMenuData, type MenuItem as MenuItemType } from "@/app/[locale]/docs/menuData"
-import { LocalSearch } from "./search/LocalSearch"
 import { useTranslations } from "next-intl"
+import { useState } from "react"
+import { ChevronDown, ChevronRight, Search } from "lucide-react"
+import type { MenuItem, MenuSection } from "@/app/[locale]/docs/menuData"
+import { Link, usePathname } from "@/i18n/navigation"
+import { openSiteSearch } from "@/lib/site-search/open"
 
-function MenuItem({ item, pathname, level = 0 }: { item: MenuItemType, pathname: string, level?: number }) {
-  const [open, setOpen] = useState(false)
-  const hasChildren = !!item.items?.length
-  const isActive = item.href && pathname === item.href;
-  const shouldForceOpen =
-    (item.href === "/docs/miners/Miner-Tooling" && pathname.startsWith(item.href + "/")) ||
-    (hasChildren && item.items?.some((child: MenuItemType) => child.href && pathname === child.href));
-  const baseClass = level === 0
-    ? `font-medium text-base text-gray-200 hover:text-orange-400${isActive ? " text-orange-400" : ""}`
-    : `font-normal text-sm text-gray-400 hover:text-orange-300${isActive ? " text-orange-300" : ""}`;
-  const handleLinkClick = (e: React.MouseEvent) => {
-    if (hasChildren) {
-      setOpen(true);
-    }
-  };
+const SECTIONS = [
+  { id: "Introduction", href: "/docs" },
+  { id: "Ecosystem", href: "/docs/ecosystem" },
+  { id: "Developers", href: "/docs/developers" },
+  { id: "Miners", href: "/docs/miners" },
+]
+
+const isInside = (path: string, href: string) => path === href || path.startsWith(`${href}/`)
+
+/** Does this branch of the menu lead to the open page? */
+function contains(item: MenuItem, path: string): boolean {
+  return Boolean(item.href && path === item.href) || Boolean(item.items?.some((child) => contains(child, path)))
+}
+
+function Entry({ item, path }: { item: MenuItem; path: string }) {
+  const active = item.href === path
+  const onPath = Boolean(item.items?.some((child) => contains(child, path)))
+  const [toggled, setToggled] = useState<boolean | null>(null)
+  const open = toggled ?? (onPath || active)
+  const tone = active ? "text-orange-300" : "text-gray-300 hover:text-orange-300"
+
   return (
-    <div className={`py-0.5 ${level > 0 ? "ml-4" : ""}`}> 
-      <div
-        className={`flex items-center justify-between select-none rounded px-2 transition-colors ${open || shouldForceOpen ? "bg-neutral-800" : ""} ${isActive ? "bg-neutral-800" : ""}`}
-      >
-        <div className="flex items-center gap-2 w-full">
-          {item.href ? (
-            <Link href={item.href} className={baseClass + " w-full block py-1 transition-colors"} onClick={handleLinkClick}>
-              {item.title}
-            </Link>
-          ) : (
-            <span className={baseClass + " w-full block py-1 transition-colors"}>{item.title}</span>
-          )}
-        </div>
-        {hasChildren && (
-          <button
-            type="button" aria-label={item.title} aria-expanded={!!(open || shouldForceOpen)}
-            className={`ml-2 transition-transform text-gray-400 ${(open || shouldForceOpen) ? "rotate-90" : ""}`}
-            onClick={e => { e.stopPropagation(); setOpen(v => !v); }}
-          >
-            {">"}
+    <li>
+      <div className={`flex items-center rounded ${active ? "bg-neutral-800" : ""}`}>
+        {item.href
+          ? <Link href={item.href} aria-current={active ? "page" : undefined} className={`block flex-1 px-2 py-1.5 text-sm transition-colors ${tone}`}>{item.title}</Link>
+          : <span className="block flex-1 px-2 py-1.5 text-sm text-gray-300">{item.title}</span>}
+        {item.items?.length ? (
+          <button type="button" aria-label={item.title} aria-expanded={open} onClick={() => setToggled(!open)} className="p-1.5 text-gray-400 hover:text-orange-300">
+            <ChevronRight className={`h-4 w-4 transition-transform ${open ? "rotate-90" : ""}`} aria-hidden="true" />
           </button>
-        )}
+        ) : null}
       </div>
-      {hasChildren && (open || shouldForceOpen) && (
-        <div className="mt-1">
-          {item.items?.map((child: MenuItemType, idx: number) => (
-            <MenuItem key={idx} item={child} level={level + 1} pathname={pathname} />
-          ))}
-        </div>
-      )}
-    </div>
+      {open && item.items?.length ? (
+        <ul className="ml-3 border-l border-neutral-800 pl-2">
+          {item.items.map((child) => <Entry key={child.href ?? child.title} item={child} path={path} />)}
+        </ul>
+      ) : null}
+    </li>
   )
 }
 
-const sectionTabs = [
-  { key: "Introduction", label: "Introduction", href: "/docs" },
-  { key: "Ecosystem", label: "Ecosystem", href: "/docs/ecosystem" },
-  { key: "Developers", label: "Developers", href: "/docs/developers" },
-  { key: "Miners", label: "Miners", href: "/docs/miners" },
-];
-
-function getSectionKeyByPath(pathname: string) {
-  if (pathname === "/docs" || pathname.startsWith("/docs/introduction")) return "Introduction";
-  if (pathname.startsWith("/docs/ecosystem")) return "Ecosystem";
-  if (pathname.startsWith("/docs/developers")) return "Developers";
-  if (pathname.startsWith("/docs/miners")) return "Miners";
-  return "Introduction";
-}
-
-// Next rewrites locale paths. Use the forwarded public path for SSR and hydration,
-// then follow client-side navigation without leaving a previous section selected.
-const subscribe = () => () => {};
-export default function SidebarMenu({ initialPath }: { initialPath: string }) {
-  const t = useTranslations()
-  const menuData = getLocalizedMenuData(t)
-  const clientPath = usePathname();
-  const pathname = useSyncExternalStore(subscribe, () => clientPath || initialPath, () => initialPath);
-  const openSection = getSectionKeyByPath(pathname);
+/** Documentation menu: a column on wide screens, a collapsible block above the text on small ones. */
+export default function SidebarMenu({ menu }: { menu: MenuSection[] }) {
+  const t = useTranslations("search")
+  const path = usePathname()
+  // Following a link closes the menu on small screens: it was opened for another page.
+  const [openedOn, setOpenedOn] = useState<string | null>(null)
+  const open = openedOn === path
+  const section = SECTIONS.slice(1).find(({ href }) => isInside(path, href)) ?? SECTIONS[0]!
 
   return (
-    <aside className="w-full max-w-xs bg-neutral-900 text-white p-0 pt-6 rounded-none border-r border-neutral-800 h-full overflow-auto">
-      {/* Search Section */}
-      <div className="px-6 pb-4">
-        <LocalSearch />
+    <aside lang="en" className="min-w-0 rounded-lg border border-neutral-800 bg-neutral-900 p-4 lg:rounded-none lg:border-0 lg:border-r lg:px-6 lg:pt-6">
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={openSiteSearch}
+          className="flex flex-1 items-center gap-2 rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-2.5 text-left text-sm text-gray-300 transition-colors hover:border-orange-400"
+        >
+          <Search className="size-4 shrink-0" aria-hidden="true" />
+          <span className="flex-1">{t("placeholder")}</span>
+          <kbd className="hidden rounded border border-neutral-600 px-1.5 py-0.5 text-xs text-gray-400 lg:inline">⌘K</kbd>
+        </button>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="docs-menu"
+          onClick={() => setOpenedOn(open ? null : path)}
+          className="flex items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-800 px-3 text-sm text-gray-200 lg:hidden"
+        >
+          Menu <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
       </div>
-      
-      {/* 4 Big Section Buttons + Accordions */}
-      <div className="flex flex-col gap-3 px-6 pt-2 pb-4 mb-4 bg-neutral-900 z-10">
-        {sectionTabs.map(tab => {
-          const section = menuData.find(s => s.id === tab.key);
-          const isOpen = openSection === tab.key;
-          return (
-            <div key={tab.key}>
-              <Link
-                href={tab.href}
-                aria-current={isOpen ? "location" : undefined}
-                className={`block w-full px-5 py-3 rounded-lg text-base font-bold uppercase tracking-wider shadow-sm transition-colors duration-150 text-left ${
-                  isOpen ? "bg-orange-400 text-black" : "bg-neutral-800 text-gray-300 hover:bg-orange-300 hover:text-black"
-                }`}
-              >
-                {section?.title || tab.label}
-              </Link>
-              {/* Подменю — без тайтла раздела */}
-              {isOpen && section && (
-                <div className="pl-2 pt-2">
-                  {section.items?.map((item: MenuItemType) => (
-                    <MenuItem key={item.title} item={item} level={1} pathname={pathname} />
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+
+      <nav id="docs-menu" aria-label="Documentation" className={`mt-4 lg:block ${open ? "" : "hidden"}`}>
+        <ul className="flex flex-col gap-3">
+          {SECTIONS.map(({ id, href }) => {
+            const current = id === section.id
+            const items = menu.find((entry) => entry.id === id)
+            return (
+              <li key={id}>
+                <Link
+                  href={href}
+                  aria-current={current ? "location" : undefined}
+                  className={`block rounded-lg px-5 py-3 font-bold uppercase tracking-wider transition-colors ${
+                    current ? "bg-orange-400 text-black" : "bg-neutral-800 text-gray-300 hover:bg-orange-300 hover:text-black"
+                  }`}
+                >
+                  {items?.title ?? id}
+                </Link>
+                {current && items && (
+                  <ul className="pt-2">
+                    {items.items.map((item) => <Entry key={item.href ?? item.title} item={item} path={path} />)}
+                  </ul>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
     </aside>
-  );
-} 
+  )
+}

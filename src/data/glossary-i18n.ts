@@ -26,11 +26,7 @@
  *    Technical fields (slug, category, difficulty, etc.) remain from the original
  */
 
-import {
-type GlossaryFAQ,
-type GlossaryTerm,
-glossaryTerms
-} from './glossary'
+import { type GlossaryFAQ, type GlossaryTerm } from './glossary'
 
 export interface GlossaryTermTranslation {
   term?: string
@@ -76,66 +72,6 @@ export function getLocalizedGlossaryTerm(
   }
 }
 
-/**
- * Get all glossary terms with localization applied
- */
-export function getLocalizedGlossaryTerms(
-  translations?: GlossaryTermsTranslations
-): GlossaryTerm[] {
-  return glossaryTerms.map(term => getLocalizedGlossaryTerm(term, translations))
-}
-
-/**
- * Get a single term by slug with localization
- */
-export function getLocalizedGlossaryTermBySlug(
-  slug: string,
-  translations?: GlossaryTermsTranslations
-): GlossaryTerm | undefined {
-  const term = glossaryTerms.find(t => t.slug === slug)
-  if (!term) return undefined
-  return getLocalizedGlossaryTerm(term, translations)
-}
-
-/**
- * Get terms by category with localization
- */
-export function getLocalizedGlossaryTermsByCategory(
-  category: GlossaryTerm['category'],
-  translations?: GlossaryTermsTranslations
-): GlossaryTerm[] {
-  return getLocalizedGlossaryTerms(translations).filter(
-    term => term.category === category
-  )
-}
-
-/**
- * Get terms by difficulty with localization
- */
-export function getLocalizedGlossaryTermsByDifficulty(
-  difficulty: GlossaryTerm['difficulty'],
-  translations?: GlossaryTermsTranslations
-): GlossaryTerm[] {
-  return getLocalizedGlossaryTerms(translations).filter(
-    term => term.difficulty === difficulty
-  )
-}
-
-/**
- * Search glossary terms with localization
- */
-export function searchLocalizedGlossaryTerms(
-  query: string,
-  translations?: GlossaryTermsTranslations
-): GlossaryTerm[] {
-  const lowerQuery = query.toLowerCase()
-  return getLocalizedGlossaryTerms(translations).filter(term => 
-    term.term.toLowerCase().includes(lowerQuery) ||
-    term.shortDefinition.toLowerCase().includes(lowerQuery) ||
-    term.keywords.some(k => k.toLowerCase().includes(lowerQuery))
-  )
-}
-
 // Re-export for convenience
-export { glossaryTerms,type GlossaryFAQ,type GlossaryTerm } from './glossary'
+export { type GlossaryFAQ, type GlossaryTerm } from './glossary'
 

@@ -1,17 +1,28 @@
 {
+  "buildHub": {
+    "title": "Sviluppa su Ergo",
+    "breadcrumb": "Sviluppo",
+    "description": "Esegui l’esempio per pagare gli agenti IA, scrivi contratti nel browser e trova monete di prova, strumenti e documentazione della blockchain Ergo.",
+    "intro": "Comincia dall’esempio per pagare gli agenti o vai direttamente agli strumenti.",
+    "quickstart": "Un incarico pagato dall’inizio alla fine sul tuo computer, con il contratto e i suoi test.",
+    "playground": "Scrivi un contratto e compilalo nel browser. Non devi installare nulla.",
+    "patterns": "Contratti brevi con spiegazioni: blocchi a tempo, portafogli condivisi, aste e altro.",
+    "tools": "Monete di prova, consultazione di indirizzi, scatole e transazioni, e un calcolatore di impronte.",
+    "docs": "Come funzionano le scatole, le transazioni e il linguaggio dei contratti."
+  },
   "buildPage": {
     "hero": {
       "tag": "Architettura Tecnica",
-      "titleStart": "Stack di Pagamento Agent: ",
-      "titleHighlight": "Architettura di Riferimento",
-      "description": "Quattro primitive on-chain. Tre flussi componibili. Tutto ciò che serve per costruire pagamenti agent-to-agent su Ergo — da una singola chiamata API a una valuta comunitaria completa.",
+      "titleStart": "Credito tra agenti: ",
+      "titleHighlight": "come potrebbe funzionare",
+      "description": "Un’idea con il codice: una riserva tiene il denaro, le note ne promettono una parte e un contratto controlla le condizioni. È un prototipo per la rete di test, non pronto per denaro vero.",
       "ctaChainCash": "Repository ChainCash",
       "ctaCodeExamples": "Esempi di codice",
-      "ctaLiveDemos": "Demo dal vivo"
+      "ctaLiveDemos": "Demo su testnet"
     },
     "breadcrumbs": {
       "agentEconomy": "Economia degli Agenti",
-      "agentPayments": "Pagamenti degli Agenti"
+      "agentPayments": "Credito tra agenti"
     },
     "primitives": {
       "sectionLabel": "Le Quattro Primitive",
@@ -35,7 +46,7 @@
           "Strumento al portatore — nessuna identità richiesta",
           "Trasferibile peer-to-peer",
           "Rimborsabile contro il contratto di Reserve",
-          "Denominazione in qualsiasi token"
+          "Denominazione in asset supportati"
         ]
       },
       "tracker": {
@@ -64,7 +75,7 @@
     "flows": {
       "sectionLabel": "Flussi di Esempio",
       "heading": "Tre flussi componibili",
-      "seeLiveDemo": "Vedi demo dal vivo",
+      "seeLiveDemo": "Guarda la demo su testnet",
       "apiCall": {
         "title": "Flusso A: L'agente acquista una chiamata API",
         "description": "Una chiamata. Una prova. Nessun account persistente.",
@@ -88,24 +99,24 @@
         ]
       },
       "credit": {
-        "title": "Flusso B: L'agente paga a credito",
-        "description": "Reserve distribuita. Note emessi. Tracker monitora.",
+        "title": "Flusso B: Un agente concede credito a un sub-agente",
+        "description": "Riserva distribuita. Notes con limite emesse. Il tracker controlla.",
         "steps": [
           {
             "label": "Distribuire la Reserve",
             "detail": "Bloccare ERG nel contratto Reserve con limite di credito"
           },
           {
-            "label": "Emettere Note",
-            "detail": "Creare Note contro Reserve fino al limite di credito"
+            "label": "Emettere Notes con limite",
+            "detail": "Creare Notes riscattabili a fronte della Reserve fino al limite di credito"
           },
           {
-            "label": "L'agente spende i Note",
-            "detail": "Note trasferiti ai fornitori, Tracker aggiornato"
+            "label": "Il sub-agente spende le Notes",
+            "detail": "Le Notes passano ai fornitori solo entro le regole stabilite"
           },
           {
-            "label": "Auto-regolamento",
-            "detail": "Al raggiungimento della soglia, Reserve regola i Note in sospeso"
+            "label": "Regolamento verificato",
+            "detail": "La Reserve regola le Notes in circolazione solo secondo regole di riscatto esplicite"
           }
         ]
       },
@@ -138,10 +149,10 @@
       "recommended": "consigliato",
       "docs": "Documentazione",
       "fleetSdk": {
-        "desc": "Costruisci transazioni nel tuo browser o Node.js. Miglior punto di partenza per i pagamenti degli agenti."
+        "desc": "Crea transazioni nel browser o in Node.js. Il miglior punto di partenza per regolare il lavoro autonomo."
       },
       "sigmaRust": {
-        "desc": "Firma e serializzazione ad alte prestazioni. Ideale per infrastruttura di agenti in produzione."
+        "desc": "Firma e serializzazione ad alte prestazioni per integrazioni avanzate. Prima di gestire fondi reali servono una custodia verificata e controlli sulle regole."
       },
       "appKit": {
         "desc": "SDK completo per servizi backend, bot e agenti lato server."
@@ -151,10 +162,10 @@
       }
     },
     "status": {
-      "sectionLabel": "Stato attuale",
+      "sectionLabel": "Stato",
       "heading": "Stato dello stack",
-      "description": "Cinque livelli sono attivi. Due sono problemi aperti. Unisciti alla conversazione su GitHub — questi sono i problemi irrisolti più interessanti nel denaro degli agenti.",
-      "legendLive": "Attivo su mainnet / testnet",
+      "description": "La mainnet di Ergo fornisce il livello base di regolamento. Accord, ChainCash/Basis e i flussi di riferimento Note/Reserve/Tracker passano prima dalla testnet, a meno che un’implementazione specifica non sia verificata da un audit e indicata esplicitamente come pronta per la produzione.",
+      "legendLive": "Strumenti di base disponibili",
       "legendSoon": "In arrivo",
       "legendOpen": "Problema di ricerca aperto",
       "live": "attivo",
@@ -164,7 +175,7 @@
       "fleetSdk": "Fleet SDK (TypeScript)",
       "appKit": "AppKit (JVM)",
       "sigmaRust": "sigma-rust",
-      "chainCash": "Server ChainCash (Note + Reserve)",
+      "chainCash": "Prototipo ChainCash (Notes e riserve)",
       "ergoNodeApi": "Ergo Node REST API",
       "starterRepo": "Repository agent-economy-starter",
       "identityLayer": "Livello di identità degli agenti"
@@ -180,53 +191,53 @@
       },
       "babelFees": {
         "title": "Babel Fees",
-        "desc": "Paga le commissioni in qualsiasi token — fondamentale per gli agenti"
+        "desc": "Commissioni in token supportati dove esiste una box Babel o un percorso di conversione: fondamentale per gli agenti"
       }
     },
     "cta": {
       "title": "Stai costruendo agenti? Parliamone.",
-      "description": "Prenota una sessione di design, ottieni una revisione del codice o unisciti alla lista dei costruttori. Risponderemo entro 24 ore."
+      "description": "Prenota una sessione di progettazione, chiedi una revisione del codice o iscriviti alla lista degli sviluppatori. Ti risponderemo con un prossimo passo concreto."
     }
   },
   "quickstartPage": {
-    "breadcrumbBuild": "Costruire",
-    "breadcrumbQuickstart": "Avvio Rapido",
-    "badge": "Meno di 10 minuti",
-    "heroTitle1": "Primo pagamento agente",
-    "heroTitle2": "su Ergo testnet.",
-    "heroDescription": "Niente teoria. Niente cerimonia di configurazione. Un pacchetto npm, 30 righe, un comando — e vedi una transazione reale sull'explorer Ergo testnet.",
-    "prerequisitesTitle": "Prerequisiti",
-    "prereq1": "Node.js 18+ installato",
-    "prereq2": "Un indirizzo testnet (creane uno in Nautilus wallet → Impostazioni → Modalità testnet)",
-    "prereq3": "testnet ERG dal faucet su testnet.ergofaucet.org",
-    "prereq4": "5 minuti di concentrazione ininterrotta",
-    "copied": "Copiato",
+    "seo": {
+      "title": "Guida rapida: un incarico pagato per un agente IA",
+      "description": "Scarica l’esempio, eseguilo senza portafoglio, guarda il contratto e ripeti l’incarico sulla rete di test di Ergo con monete di prova gratuite."
+    },
+    "breadcrumb": "Guida rapida",
+    "title": "Esegui un incarico intero sul tuo computer",
+    "intro": "Vedrai un incarico accettato e pagato, e uno che manca la scadenza. Ti serve Node.js 20 o più recente. Non ti servono né un portafoglio né monete.",
     "copy": "Copia",
-    "step1Title": "Installa Fleet SDK",
-    "step1Time": "30 secondi",
-    "step1Note": "Fleet SDK è l'SDK ufficiale TypeScript/JS per Ergo. Funziona in Node.js e nei browser.",
-    "step2Title": "Crea agent-pay.js",
-    "step2Time": "2 minuti",
-    "step2Note": "Questo script recupera i tuoi UTxO testnet, costruisce una transazione e produce l'oggetto TX non firmato.",
-    "step3Title": "Esegui lo script",
-    "step3Time": "10 secondi",
-    "step3Note": "Vedrai il JSON della transazione non firmata. Firmalo con Nautilus (browser) o una chiave lato server, poi POST a /api/v1/transactions.",
-    "step4Title": "Aggiungi un Note (pagamento agente)",
-    "step4Time": "5 minuti",
-    "step4Note": "Questo estende la TX base per creare un Note — uno strumento al portatore con un registro hash del task. Il destinatario lo rimborsa contro una Reserve.",
-    "explorerTitle": "Vedi la tua TX sull'explorer",
-    "explorerDescription": "Dopo l'invio, la tua transazione appare sull'explorer Ergo testnet. Incolla il tuo TX ID qui:",
-    "whatsNextTitle": "Prossimi passi",
-    "nextCard1Title": "Architettura Pagamenti Agenti",
-    "nextCard1Desc": "Reserve, Note, Tracker, Acceptance Predicate — il riferimento tecnico completo",
-    "nextCard2Title": "Playbook in 7 Passaggi",
-    "nextCard2Desc": "Dalla configurazione dell'ambiente al deployment su mainnet — una guida completa per costruttori",
-    "nextCard3Title": "Demo dal Vivo",
-    "nextCard3Desc": "Vedi flussi di pagamento agenti funzionanti su Ergo testnet, open source",
-    "nextCard4Title": "GitHub: Accord Protocol",
-    "nextCard4Desc": "Esempi open source: pagamento base, Note IOU, Acceptance Predicate",
-    "readMore": "Leggi di più",
-    "ctaTitle": "Pronto ad approfondire?",
-    "ctaDescription": "L'avvio rapido ti mette in moto. Il riferimento architetturale completo e il playbook in 7 passaggi ti aspettano."
+    "copied": "Copiato",
+    "run": {
+      "title": "1. Scaricalo ed eseguilo",
+      "text": "L’esempio è una piccola cartella nel codice di questo sito.",
+      "output": "Ecco che cosa vedrai:"
+    },
+    "contract": {
+      "title": "2. Guarda il contratto",
+      "text": "Queste {lines} righe decidono sul denaro. Tutto il resto della cartella costruisce soltanto transazioni e raccoglie firme.",
+      "tests": "Ogni regola ha un test. Cambia qualcosa nel contratto ed eseguili di nuovo:"
+    },
+    "testnet": {
+      "title": "3. Rifallo sulla rete di test",
+      "text": "Lo stesso incarico sulla rete di test pubblica di Ergo. L’esempio crea le proprie chiavi, ti dice dove trovare monete di prova gratuite e ti dà il link di ogni transazione. Un nuovo blocco arriva ogni pochi minuti, quindi ci vogliono circa 20 minuti, quasi tutti di attesa.",
+      "late": "E questo è un incarico che nessuno accetta:"
+    },
+    "use": {
+      "title": "4. Usalo nel tuo progetto",
+      "lock": "Il cliente deposita il denaro:",
+      "check": "L’agente controlla il contratto prima di cominciare:",
+      "accept": "Due revisori accettano il risultato. Ognuno firma sul proprio computer. Quello che si scambiano non contiene chiavi:"
+    },
+    "warning": {
+      "title": "Prima di usare denaro vero",
+      "text": "Il contratto ha dei test, ma nessuno di indipendente lo ha verificato. Fallo verificare prima di metterci denaro vero."
+    },
+    "next": {
+      "playground": "Modifica il contratto nel laboratorio",
+      "patterns": "Altri esempi di contratti",
+      "status": "Che cosa funziona oggi"
+    }
   }
 }

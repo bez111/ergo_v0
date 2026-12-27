@@ -1,49 +1,19 @@
-"use client"
+ 
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SchemaOrg } from "@/components/seo/schema-org"
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card"
+import { Tabs,TabsContent,TabsList,TabsTrigger } from "@/components/ui/tabs"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
-import { FadeIn } from "@/components/animations/fade-in"
-import { Brain, Shield, UserCheck, ExternalLink, ArrowRight, Lock, CheckCircle, Layers, Award, Fingerprint, Code, Terminal, BookOpen, ChevronDown } from "lucide-react"
+import { Shield,UserCheck,Lock,CheckCircle,Award,Fingerprint,Code,Terminal } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { useState } from "react"
-import React from "react"
 import { useTranslations } from "next-intl"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
-}
+import { FaqList } from "@/components/faq-list"
 
 export default function IdentityReputationPage() {
   const t = useTranslations("use.identity")
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
-  const [activeTab, setActiveTab] = useState("overview")
+
 
   const features = [
     {
@@ -134,46 +104,8 @@ export default function IdentityReputationPage() {
     },
   ]
 
-  const lastUpdated = "2024-01-15"
-
   return (
     <>
-      {/* SEO Schemas */}
-      <SchemaOrg
-        type="BreadcrumbList"
-        data={{
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: t("schema.breadcrumbs.useCases"),
-              item: "https://www.ergoblockchain.org/use"
-            },
-            {
-              "@type": "ListItem", 
-              position: 2,
-              name: t("schema.breadcrumbs.identityReputation"),
-              item: "https://www.ergoblockchain.org/use/identity"
-            }
-          ]
-        }}
-      />
-
-      <SchemaOrg
-        type="FAQPage"
-        data={{
-          "@type": "FAQPage",
-          mainEntity: faqs.map(faq => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer", 
-              text: faq.answer
-            }
-          }))
-        }}
-      />
       
       <BackgroundWrapper>
         <div className="container mx-auto px-4 py-16">
@@ -189,15 +121,9 @@ export default function IdentityReputationPage() {
           />
         </div>
 
-        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative z-10 motion-reduce:animate-none pb-24">
+        <div className="relative z-10 motion-reduce:animate-none pb-24">
           {/* Hero Section */}
-          <motion.section 
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="pt-28 pb-10 px-4 motion-reduce:transform-none"
-          >
+          <section data-reveal className="pt-28 pb-10 px-4 motion-reduce:transform-none">
             <div className="max-w-7xl mx-auto">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div>
@@ -209,15 +135,15 @@ export default function IdentityReputationPage() {
                       <Link href="/docs/ecosystem">{t("cta.learnMore")}</Link>
                     </Button>
                     <Button asChild variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:border-orange-400/50 px-6 py-3 rounded-xl transition-all duration-300">
-                      <Link href="/docs/developers">Developer Docs</Link>
+                      <Link href="/docs/developers">{t("cta.developerDocs")}</Link>
                     </Button>
                   </div>
                 </div>
-                <motion.div className="relative z-10" whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
+                <div className="relative z-10 transition-transform duration-200 hover:scale-[1.02]">
                   <div className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
-                    <h3 className="text-2xl font-bold mb-6 text-center text-white">
+                    <h2 className="text-2xl font-bold mb-6 text-center text-white">
                       {t("quickStart.title")}
-                    </h3>
+                    </h2>
                     <div className="grid grid-cols-1 gap-4">
                       <Link
                         href="/docs/ecosystem/Standards/Identity-Security"
@@ -228,7 +154,7 @@ export default function IdentityReputationPage() {
                             <Fingerprint className="w-6 h-6" />
                           </div>
                           <div>
-                            <h4 className="font-semibold text-white text-lg">Identity Standards</h4>
+                            <h3 className="font-semibold text-white text-lg">Identity Standards</h3>
                           </div>
                         </div>
                       </Link>
@@ -242,7 +168,7 @@ export default function IdentityReputationPage() {
                             <Shield className="w-6 h-6" />
                           </div>
                           <div>
-                            <h4 className="font-semibold text-white text-lg">Privacy Ecosystem</h4>
+                            <h3 className="font-semibold text-white text-lg">{t("quickStart.privacyEcosystem.name")}</h3>
                           </div>
                         </div>
                       </Link>
@@ -256,26 +182,19 @@ export default function IdentityReputationPage() {
                             <Terminal className="w-6 h-6" />
                           </div>
                           <div>
-                            <h4 className="font-semibold text-white text-lg">{t("quickStart.buildIdentityApps.name")}</h4>
+                            <h3 className="font-semibold text-white text-lg">{t("quickStart.buildIdentityApps.name")}</h3>
                           </div>
                         </div>
                       </Link>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Features Section */}
-          <motion.section 
-            id="features"
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 motion-reduce:transform-none"
-          >
+          <section id="features" data-reveal className="py-16 px-4 motion-reduce:transform-none">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
@@ -287,20 +206,12 @@ export default function IdentityReputationPage() {
               </div>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {features.map((feature, index) => (
-                  <motion.div
-                    key={feature.title}
-                    variants={itemVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="motion-reduce:transform-none"
-                  >
+                {features.map((feature) => (
+                  <div key={feature.title} data-reveal className="motion-reduce:transform-none">
                     <Card className="bg-black/80 border-white/10 rounded-3xl backdrop-blur-sm h-full">
                       <CardContent className="p-6">
                         <div className="flex items-center gap-4 mb-4">
-                          <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-orange-500/20 border border-orange-500/30">
+                          <div className="w-12 h-12 shrink-0 flex items-center justify-center rounded-lg bg-orange-500/20 border border-orange-500/30">
                             <feature.icon className="w-6 h-6 text-orange-400" />
                           </div>
                           <h3 className="text-xl font-semibold text-white">{feature.title}</h3>
@@ -308,20 +219,14 @@ export default function IdentityReputationPage() {
                         <p className="text-neutral-400 leading-relaxed">{feature.description}</p>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Technical Implementation */}
-          <motion.section 
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 bg-neutral-900/20 motion-reduce:transform-none"
-          >
+          <section data-reveal className="py-16 px-4 bg-neutral-900/20 motion-reduce:transform-none">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
@@ -332,8 +237,8 @@ export default function IdentityReputationPage() {
                 </p>
               </div>
 
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-3 bg-black/60 border border-white/20 rounded-2xl p-1">
+              <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="w-full bg-black/60 border border-white/20 rounded-2xl p-1">
                   <TabsTrigger value="overview" className="data-[state=active]:bg-white/10 data-[state=active]:text-orange-400 data-[state=active]:border data-[state=active]:border-orange-400/50 text-neutral-400 hover:text-white rounded-xl transition-all duration-300">
                     {t("technical.tabs.overview")}
                   </TabsTrigger>
@@ -376,7 +281,7 @@ export default function IdentityReputationPage() {
                       <CardContent>
                         <div className="grid md:grid-cols-2 gap-6">
                           <div>
-                            <h4 className="font-semibold text-orange-300 mb-3">{t("technical.reputation.earning.title")}</h4>
+                            <h3 className="font-semibold text-orange-300 mb-3">{t("technical.reputation.earning.title")}</h3>
                             <ul className="space-y-2 text-neutral-400 text-sm">
                               <li>• {t("technical.reputation.earning.points.point1")}</li>
                               <li>• {t("technical.reputation.earning.points.point2")}</li>
@@ -385,7 +290,7 @@ export default function IdentityReputationPage() {
                             </ul>
                           </div>
                           <div>
-                            <h4 className="font-semibold text-orange-300 mb-3">{t("technical.reputation.using.title")}</h4>
+                            <h3 className="font-semibold text-orange-300 mb-3">{t("technical.reputation.using.title")}</h3>
                             <ul className="space-y-2 text-neutral-400 text-sm">
                               <li>• {t("technical.reputation.using.points.point1")}</li>
                               <li>• {t("technical.reputation.using.points.point2")}</li>
@@ -403,7 +308,7 @@ export default function IdentityReputationPage() {
                       </CardHeader>
                       <CardContent>
                         <div className="bg-neutral-950/50 rounded-lg p-4">
-                          <pre className="text-sm text-orange-300 overflow-x-auto">
+                          <pre tabIndex={0} className="text-sm text-orange-300 overflow-x-auto">
                             <code>{`Methods for Sybil resistance:
 
 1. Proof of Humanity
@@ -426,7 +331,7 @@ export default function IdentityReputationPage() {
                     </CardHeader>
                     <CardContent>
                       <div className="bg-neutral-950/50 rounded-lg p-4">
-                        <pre className="text-sm text-orange-300 overflow-x-auto">
+                        <pre tabIndex={0} className="text-sm text-orange-300 overflow-x-auto">
                           <code>{`{
   // Non-transferable reputation token
   val reputationNFT = SELF.tokens(0)._1
@@ -455,17 +360,10 @@ export default function IdentityReputationPage() {
                 </TabsContent>
               </Tabs>
             </div>
-          </motion.section>
+          </section>
 
           {/* Use Cases */}
-          <motion.section 
-            id="use-cases"
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 motion-reduce:transform-none"
-          >
+          <section id="use-cases" data-reveal className="py-16 px-4 motion-reduce:transform-none">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
@@ -477,19 +375,11 @@ export default function IdentityReputationPage() {
               </div>
               
               <div className="grid md:grid-cols-3 gap-8">
-                {useCases.map((useCase, index) => (
-                  <motion.div
-                    key={useCase.name}
-                    variants={itemVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="motion-reduce:transform-none"
-                  >
+                {useCases.map((useCase) => (
+                  <div key={useCase.name} data-reveal className="motion-reduce:transform-none">
                     <Card className="bg-black/80 border-white/10 rounded-3xl backdrop-blur-sm h-full hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                       <CardHeader>
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <CardTitle className="text-white">{useCase.name}</CardTitle>
                           <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                             useCase.status === t("useCases.daoGovernance.status")
@@ -513,64 +403,32 @@ export default function IdentityReputationPage() {
                         </div>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* FAQ Section */}
-          <motion.section 
-            id="faq"
-            variants={itemVariants} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="py-16 px-4 motion-reduce:transform-none"
-          >
+          <section id="faq" data-reveal className="py-16 px-4 motion-reduce:transform-none">
             <div className="max-w-5xl mx-auto">
               <h2 className="text-4xl font-bold text-center mb-8 text-white">
                 {t("faq.title")}
               </h2>
               <div className="space-y-4">
-                {faqs.map((faq, index) => (
-                  <Card key={index} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl">
-                    <Collapsible open={openFAQ === index} onOpenChange={(open) => setOpenFAQ(open ? index : null)}>
-                      <CollapsibleTrigger asChild>
-                        <button className="w-full">
-                          <CardContent className="p-6 flex items-center justify-between hover:bg-black/70 transition-colors">
-                            <h3 className="text-lg font-semibold text-left text-white">{faq.question}</h3>
-                            <ChevronDown 
-                              aria-hidden="true" 
-                              className={`w-5 h-5 text-neutral-400 transition-transform ${
-                                openFAQ === index ? "rotate-180" : ""
-                              }`} 
-                            />
-                          </CardContent>
-                        </button>
-                      </CollapsibleTrigger>
-                      <CollapsibleContent>
-                        <CardContent className="px-6 pb-6 pt-0">
-                          <div className="text-neutral-300 leading-relaxed [&>a]:text-orange-400 [&>a]:underline [&>a]:hover:text-orange-300 [&>b]:text-white [&>br]:mb-2">
-                            {faq.answer}
-                          </div>
-                        </CardContent>
-                      </CollapsibleContent>
-                    </Collapsible>
-                  </Card>
-                ))}
+                <FaqList items={faqs} />
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* What's Next Section */}
           <section className="py-16 px-4">
             <div className="max-w-6xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-center mb-6 text-white">
-                What's <span className="text-orange-400">Next?</span>
+                {t("whatsNext.titlePrefix")} <span className="text-orange-400">{t("whatsNext.titleHighlight")}</span>
               </h2>
               <p className="text-xl text-center text-neutral-300 mb-12">
-                Start building or exploring identity solutions on Ergo today
+                {t("whatsNext.subtitle")}
               </p>
               <div className="grid md:grid-cols-2 gap-6">
                 <Link 
@@ -578,16 +436,16 @@ export default function IdentityReputationPage() {
                   className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block"
                 >
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
                       <Code className="w-6 h-6 text-orange-400" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-white">Developer Docs</h3>
-                      <p className="text-orange-400 text-sm">Start Building</p>
+                      <h3 className="text-xl font-bold text-white">{t("whatsNext.cards.developerDocs.title")}</h3>
+                      <p className="text-orange-400 text-sm">{t("whatsNext.cards.developerDocs.subtitle")}</p>
                     </div>
                   </div>
                   <p className="text-neutral-300">
-                    Access documentation and tools to build identity and reputation systems on Ergo
+                    {t("whatsNext.cards.developerDocs.description")}
                   </p>
                 </Link>
                 
@@ -596,16 +454,16 @@ export default function IdentityReputationPage() {
                   className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block"
                 >
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center">
                       <Shield className="w-6 h-6 text-orange-400" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-white">Privacy Guide</h3>
-                      <p className="text-orange-400 text-sm">Learn More</p>
+                      <h3 className="text-xl font-bold text-white">{t("whatsNext.cards.privacyGuide.title")}</h3>
+                      <p className="text-orange-400 text-sm">{t("whatsNext.cards.privacyGuide.subtitle")}</p>
                     </div>
                   </div>
                   <p className="text-neutral-300">
-                    Understand privacy-preserving identity solutions and their implementation on Ergo
+                    {t("whatsNext.cards.privacyGuide.description")}
                   </p>
                 </Link>
               </div>
@@ -614,10 +472,10 @@ export default function IdentityReputationPage() {
 
           {/* Email Capture */}
           <FinalCTASimple
-            title="Stay Updated on Digital Identity"
-            description="Get notified about self-sovereign identity solutions and privacy-preserving credentials."
+            title={t("emailCapture.title")}
+            description={t("emailCapture.description")}
           />
-        </motion.div>
+        </div>
         </div>
       </BackgroundWrapper>
     </>

@@ -1,8 +1,9 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, CircleDollarSign, Info, AlertTriangle, Database, FileText, Code, BookOpen, Zap } from 'lucide-react';
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, CircleDollarSign, Info, AlertTriangle, Database, FileText, ExternalLink, Video, Code, BookOpen, Users, Zap } from 'lucide-react';
+export const metadata = docsMetadata("/docs/developers/data-model-apis/assets/tokens")
 
 export default function TokensPage() {
   return (
@@ -10,7 +11,7 @@ export default function TokensPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-xl flex items-center justify-center">
             <CircleDollarSign className="w-8 h-8 text-blue-400" />
           </div>
           <div>
@@ -59,7 +60,7 @@ export default function TokensPage() {
           <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-6 mb-6">
             <div className="flex items-center gap-3 mb-4">
               <Info className="w-5 h-5 text-blue-400" />
-              <h3 className="text-lg font-semibold text-blue-400">What are first-class citizens?</h3>
+              <h2 className="text-lg font-semibold text-blue-400">What are first-class citizens?</h2>
             </div>
             <p className="text-gray-300">
               This means that tokens in Ergo are not just metadata attached to transactions, but they are deeply integrated into the Ergo protocol. They can be manipulated and managed with the same level of support and functionality as the native Ergo token (see <Link href="/docs/developers/data-model-apis/resources/standards" className="text-cyan-400 hover:underline">EIP-0004</Link>).
@@ -70,7 +71,7 @@ export default function TokensPage() {
           <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-6 mb-6">
             <div className="flex items-center gap-3 mb-4">
               <AlertTriangle className="w-5 h-5 text-orange-400" />
-              <h3 className="text-lg font-semibold text-orange-400">ERG Token Characteristics</h3>
+              <h2 className="text-lg font-semibold text-orange-400">ERG Token Characteristics</h2>
             </div>
             <p className="text-gray-300 mb-3">
               It is crucial to understand that ERG, the native token of Ergo, possesses two unique characteristics:
@@ -85,7 +86,7 @@ export default function TokensPage() {
           <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-6 mb-6">
             <div className="flex items-center gap-3 mb-4">
               <Code className="w-5 h-5 text-green-400" />
-              <h3 className="text-lg font-semibold text-green-400">How do I mint a token?</h3>
+              <h2 className="text-lg font-semibold text-green-400">How do I mint a token?</h2>
             </div>
             <ul className="list-disc list-inside space-y-2 text-gray-300">
               <li>Use <a href="https://ergoutils.org/#/token" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">ergoutils</a> to mint a token directly from your web browser. (<a href="https://www.youtube.com/watch?v=I3R6_PceM1k" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Video Tutorial</a>)</li>

@@ -1,5 +1,7 @@
-import { DeveloperPanelMessages } from "@/components/i18n/developer-panel-messages"
+import { DemoNotice } from "@/components/agents/demo-notice"
+import { ClientMessages } from "@/components/i18n/client-messages"
 import type { Metadata } from "next"
+import { setRequestLocale } from "next-intl/server"
 import {
   ArrowRight,
   BadgeCheck,
@@ -19,10 +21,9 @@ import {
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { SageWidgetLiveDemo } from "./SageWidgetLiveDemo"
 
-const BASE_URL = "https://www.ergoblockchain.org"
 const LATEST_RECEIPT_ID = "f8752d10a2ece92fbc88065c3b92b94da621ec65943098f43c9e084deb763d81"
 
 const reactExample = `import { SagePaymentWidget } from "@ergoblockchain/sage-widget/react"
@@ -109,45 +110,14 @@ const verdict = await fetch("/api/agent-economy/wallet-agent/policy-check", {
 const handoff = createSageErgoConnectHandoff(intent)
 console.log(handoff.widget_signs_transactions) // false`
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Sage Widget | Embed Paid Agent Payments on Ergo",
-    description:
-      "Embed Sage as a React or vanilla widget: chat, quote, manual Note verification, receipt links, full Accord receipt bundles, and source-ready wallet-policy handoffs for Ergo testnet proof flows.",
-    alternates: getAlternates("/agent-economy/sage-widget", locale),
-    openGraph: {
-      title: "Sage Widget for Ergo Agent Payments",
-      description:
-        "A source-ready embeddable Sage widget for paid agent flows: quote, Note proof, wallet-policy handoff, receipt bundle, and live testnet evidence.",
-      url: getCanonicalUrl("/agent-economy/sage-widget", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Sage widget for Ergo agent payments",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Sage Widget for Ergo Agent Payments",
-      description:
-        "React and vanilla embed surface for Sage paid testnet turns, receipt bundles, and Accord evidence.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agent-economy/sage-widget",
+    locale,
+    title: "Sage widget: a chat for your site that takes test coins",
+    description: "A chat that answers questions and takes test coins for the harder ones, as a React component or as a script for any page.",
+  })
 }
 
 const statusItems: Array<{
@@ -222,18 +192,20 @@ const releaseChecklist = [
 
 export default async function SageWidgetPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  setRequestLocale(locale)
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <DemoNotice />
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "Sage Widget", href: "/agent-economy/sage-widget" },
+                { name: "Sage", href: "/agent-economy/live" },
+                { name: "Widget", href: "/agent-economy/sage-widget" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end">
@@ -241,17 +213,14 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <TerminalSquare className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Embeddable Sage
+                    Sage widget
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Put paid Sage turns inside any Ergo app.
+                  Put Sage on your site.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  The widget is the product surface for the live proof stack:
-                  chat, quote, testnet Note verification, receipt links, and
-                  full Accord receipt bundles without turning the host app into
-                  a payment backend.
+                  A chat that answers questions and takes test coins for the harder ones. Use it as a React component or as a script on any page. Your site never touches the keys of the visitor.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
@@ -292,7 +261,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
               <div className="rounded-lg border border-white/10 bg-black/75 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Release posture
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">v0.5 source ready</div>
@@ -324,7 +293,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
 
         <section className="border-y border-white/5 bg-black/45 px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
                   Payment lifecycle
@@ -351,7 +320,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <DeveloperPanelMessages locale={locale} panel="widget"><SageWidgetLiveDemo /></DeveloperPanelMessages>
+            <ClientMessages locale={locale} pick={["developerTools.widget"]}><SageWidgetLiveDemo /></ClientMessages>
           </div>
         </section>
 
@@ -365,7 +334,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_420px]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_420px]">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
                 Release gate
@@ -420,7 +389,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl rounded-lg border border-orange-500/25 bg-orange-500/[0.045] p-6 sm:p-8">
-            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div>
                 <h2 className="text-2xl font-bold text-white">Next product move</h2>
                 <p className="mt-3 max-w-3xl leading-relaxed text-orange-50/75">
@@ -440,7 +409,7 @@ export default async function SageWidgetPage({ params }: { params: Promise<{ loc
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -471,7 +440,7 @@ function StatusCard({
           {item.tone}
         </span>
       </div>
-      <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-500">{item.label}</div>
+      <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-400">{item.label}</div>
       <div className="mt-1 text-2xl font-bold text-white">{item.value}</div>
       <p className="mt-3 text-sm leading-relaxed text-neutral-400">{item.detail}</p>
     </div>
@@ -489,10 +458,10 @@ function FlowCard({
   return (
     <div className="rounded-lg border border-white/10 bg-black/65 p-5">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
           <Icon className="h-5 w-5 text-orange-300" />
         </div>
-        <div className="font-mono text-xs text-neutral-500">0{index + 1}</div>
+        <div className="font-mono text-xs text-neutral-400">0{index + 1}</div>
       </div>
       <h3 className="mt-5 text-lg font-bold text-white">{item.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-neutral-400">{item.body}</p>
@@ -507,7 +476,7 @@ function CodePanel({ title, body }: { title: string; body: string }) {
         <Code2 className="h-4 w-4 text-orange-300" />
         <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-300">{title}</h2>
       </div>
-      <pre className="overflow-x-auto p-4 text-[12px] leading-relaxed text-neutral-300">
+      <pre tabIndex={0} className="overflow-x-auto p-4 text-[12px] leading-relaxed text-neutral-300">
         <code>{body}</code>
       </pre>
     </div>

@@ -1,32 +1,26 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import { 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
   BookOpen,
   ChevronRight,
-  ArrowLeft,
-  ExternalLink,
   Code,
   Settings,
   Zap,
   Lightbulb,
-  Database,
-  Info,
   AlertTriangle,
   CheckCircle,
-  Activity,
   Cpu,
-  Clock,
   Server,
   Download,
   Shield,
   Smartphone,
   Globe,
   FileText,
-  Link as LinkIcon
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/modes/light-spv-node/overview")
 
 export default function LightClientSpvOverviewPage() {
   return (
@@ -46,7 +40,7 @@ export default function LightClientSpvOverviewPage() {
       <div className="flex flex-wrap gap-6 mb-12">
         <Link 
           href="/docs/developers/infrastructure/node/modes/light-spv-node"
-          className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-white hover:bg-blue-600 transition-transform hover:scale-105"
+          className="inline-flex items-center px-6 py-3 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 transition-transform hover:scale-105"
         >
           <ChevronRight className="w-5 h-5 mr-2" />
           Back to Light-SPV Mode
@@ -281,22 +275,22 @@ export default function LightClientSpvOverviewPage() {
             <div className="bg-neutral-800/50 border border-neutral-600 rounded-lg p-4">
               <ul className="space-y-2 text-gray-300">
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/light-spv-node" 
+                  <Link href="/docs/developers/infrastructure/node/modes/light-spv-node" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Light-SPV Mode Overview
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/docs/developers/infrastructure/node/modes/light-spv-node/technical-details" 
+                  <Link href="/docs/developers/infrastructure/node/modes/light-spv-node/technical-details" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     Technical Details & Workflow
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/docs/introduction/nipopows" 
+                  <Link href="/docs/introduction/nipopows" 
                      className="text-blue-400 hover:text-blue-300 underline">
                     NIPoPoWs Documentation
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="https://bitcoin.org/bitcoin.pdf" 

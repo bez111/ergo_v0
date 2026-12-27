@@ -1,7 +1,8 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Users, Rocket, Target, Coins, FileText, TrendingUp, CheckCircle, Calendar, Star } from "lucide-react";
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
-import { BookOpen, Users, Rocket, Target, Coins, Brain, Layers, FileText, TrendingUp, CheckCircle, Calendar, Star, Wrench, Network, Zap, ArrowRight, Info, Shield } from "lucide-react";
+export const metadata = docsMetadata("/docs/introduction/devdao")
 
 export default function DevDAOPage() {
   return (
@@ -15,7 +16,7 @@ export default function DevDAOPage() {
           A decentralized autonomous organization focused on research, development, and maintenance of the Ergo protocol and its infrastructure. DevDAO promotes transparency, scalability, and community involvement in core development.
         </p>
         <div className="bg-gradient-to-r from-orange-400/10 to-cyan-400/10 rounded-xl p-5 mt-4">
-          <span className="text-lg text-center block text-orange-300 font-semibold">Adapted from <a href="https://www.ergoforum.org/t/ergodevs-r-d-dao-for-ergo-core/" className="underline" target="_blank">ErgoDevs - R&D DAO for Ergo core</a> on ergoforum</span>
+          <span className="text-lg text-center block text-orange-300 font-semibold">Adapted from <a href="https://www.ergoforum.org/t/ergodevs-r-d-dao-for-ergo-core/" className="underline" target="_blank" rel="noopener noreferrer">ErgoDevs - R&D DAO for Ergo core</a> on ergoforum</span>
         </div>
       </div>
 

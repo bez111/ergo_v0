@@ -11,7 +11,7 @@ interface SignerHealthPayload {
   version?: string
   network?: string
   signer_address?: string
-  address_matches_expected?: boolean | null
+  signing_available?: boolean
   status?: string
   uptime_ms?: number
 }
@@ -69,7 +69,12 @@ export async function GET() {
     const addressMatches = reachable && signerAddress && expectedAddress
       ? signerAddress === expectedAddress
       : null
-    const settlementReady = reachable && addressMatches !== false
+    const expectedNetwork = (process.env.SAGE_NETWORK ?? "testnet").toLowerCase()
+    const networkMatches = reachable && typeof body.network === "string" ? body.network === expectedNetwork : null
+    // Claim settlement only when the signer proves that it holds this wallet, on
+    // this network, and is not refusing work after repeated failures.
+    const settlementReady =
+      reachable && addressMatches === true && networkMatches === true && body.signing_available !== false
 
     return NextResponse.json(
       {
@@ -85,6 +90,8 @@ export async function GET() {
         signer_address: signerAddress,
         expected_address: expectedAddress,
         address_matches_expected: addressMatches,
+        network_matches_expected: networkMatches,
+        signing_available: reachable ? body.signing_available !== false : null,
         signer_status: body?.status ?? null,
         uptime_ms: typeof body?.uptime_ms === "number" ? body.uptime_ms : null,
         checked_ms: Date.now() - started,

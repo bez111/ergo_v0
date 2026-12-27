@@ -1,11 +1,10 @@
-"use client";
+/* eslint-disable jsx-a11y/alt-text */
 
-/* eslint-disable @typescript-eslint/no-unused-vars, jsx-a11y/alt-text */
-
-import React from "react";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Info, Gift, ExternalLink, Gamepad2, Store, ShoppingBag, Image, Globe } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/nfts")
 
 const nftSectors = [
   {
@@ -31,7 +30,7 @@ const nftSectors = [
         name: "SkyHarbor",
         description: "SkyHarbor is a trusted marketplace that specializes in set price transactions.",
         icon: <Store className="w-7 h-7 text-orange-400" />,
-        link: "https://skyharbor.app/",
+        link: "https://www.skyharbor.io",
         more: "/docs/ecosystem/nfts/skyharbor",
       },
       {
@@ -153,10 +152,10 @@ export default function NFTsPage() {
                       href={item.more}
                       className="inline-flex items-center text-cyan-400 font-semibold text-base hover:text-cyan-300 transition-colors duration-150 focus:outline-none focus:underline mb-2 md:mb-0"
                     >
-                      More
+                      More<span className="sr-only">: {item.name}</span>
                     </Link>
                   ) : (
-                    <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                    <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                       More
                     </span>
                   )}
@@ -171,7 +170,7 @@ export default function NFTsPage() {
                       Visit <ExternalLink className="w-4 h-4 ml-1" />
                     </a>
                   ) : (
-                    <span className="inline-flex items-center text-gray-500 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
+                    <span className="inline-flex items-center text-gray-400 font-semibold text-base opacity-60 pointer-events-none mb-2 md:mb-0">
                       Visit <ExternalLink className="w-4 h-4 ml-1" />
                     </span>
                   )}

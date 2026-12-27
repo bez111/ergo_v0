@@ -14,7 +14,7 @@
  *
  *   → 200 { "signedTx": <signed tx> }
  *   → 401 missing/invalid token
- *   → 403 policy violation (tx exceeds cap or pays unwhitelisted addr)
+ *   → 403 policy violation, see policy.mjs
  *   → 422 signing failed
  *
  *   GET /health
@@ -42,23 +42,27 @@ import http from "node:http"
 import crypto from "node:crypto"
 import { ErgoHDKey, Prover } from "@fleet-sdk/wallet"
 import { ErgoAddress, Network as FleetNetwork } from "@fleet-sdk/core"
+import { assertWithinPolicy, bearerMatches, PolicyViolation, scriptsFor, wholeNumber } from "./policy.mjs"
 
-const PORT = Number(process.env.PORT ?? 8911)
+const setting = (name, fallback, minimum) =>
+  fromConfig(() => wholeNumber(name, process.env[name], fallback, minimum))
+
+const PORT = Number(setting("PORT", "8911"))
 const TOKEN = process.env.SAGE_SIGNER_TOKEN ?? ""
 const SEED = process.env.SAGE_WALLET_SEED ?? ""
 const PASSPHRASE = process.env.SAGE_WALLET_PASSPHRASE ?? ""
 const NETWORK = (process.env.SAGE_NETWORK ?? "testnet").toLowerCase()
-const MAX_SINGLE_TX = BigInt(process.env.SAGE_MAX_SINGLE_TX_NANOERG ?? "10000000")
-const MAX_BODY_BYTES = Number(process.env.SAGE_SIGNER_MAX_BODY_BYTES ?? "262144")
-const MAX_REQUESTS_PER_MINUTE = Number(process.env.SAGE_SIGNER_MAX_REQUESTS_PER_MINUTE ?? "30")
-const FAILURE_TRIP_THRESHOLD = Number(process.env.SAGE_SIGNER_FAILURE_TRIP_THRESHOLD ?? "5")
-const FAILURE_COOLDOWN_MS = Number(process.env.SAGE_SIGNER_FAILURE_COOLDOWN_MS ?? "300000")
+const MAX_SINGLE_TX = setting("SAGE_MAX_SINGLE_TX_NANOERG", "10000000")
+const MAX_BODY_BYTES = Number(setting("SAGE_SIGNER_MAX_BODY_BYTES", "262144"))
+const MAX_REQUESTS_PER_MINUTE = Number(setting("SAGE_SIGNER_MAX_REQUESTS_PER_MINUTE", "30"))
+const FAILURE_TRIP_THRESHOLD = Number(setting("SAGE_SIGNER_FAILURE_TRIP_THRESHOLD", "5", 0n)) // 0 disables the breaker
+const FAILURE_COOLDOWN_MS = Number(setting("SAGE_SIGNER_FAILURE_COOLDOWN_MS", "300000"))
 const WHITELIST = (process.env.SAGE_WHITELIST_ADDRS ?? "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean)
 const BOOTED_AT = new Date()
-const SERVICE_VERSION = "0.1.0"
+const SERVICE_VERSION = "0.2.0"
 
 const counters = {
   badRequests: 0,
@@ -80,6 +84,14 @@ const opsState = {
   lastSigned: null,
 }
 
+if (NETWORK !== "testnet" && NETWORK !== "mainnet") {
+  console.error(`✗ SAGE_NETWORK must be testnet or mainnet, got ${JSON.stringify(NETWORK)}`)
+  process.exit(1)
+}
+if (NETWORK === "mainnet" && WHITELIST.length === 0) {
+  console.error("✗ Mainnet signing requires SAGE_WHITELIST_ADDRS. See Hardening in README.md")
+  process.exit(1)
+}
 if (!TOKEN || TOKEN.length < 32) {
   console.error("✗ SAGE_SIGNER_TOKEN missing or <32 chars. Generate: openssl rand -hex 32")
   process.exit(1)
@@ -91,10 +103,13 @@ if (!SEED) {
 
 // Derive the HD key once at boot — the Prover signs many txs with it.
 const KEY = await ErgoHDKey.fromMnemonic(SEED, PASSPHRASE ? { passphrase: PASSPHRASE } : undefined)
-const SIGNER_ADDRESS = ErgoAddress
-  .fromPublicKey(KEY.publicKey, NETWORK === "mainnet" ? FleetNetwork.Mainnet : FleetNetwork.Testnet)
-  .toString(NETWORK === "mainnet" ? FleetNetwork.Mainnet : FleetNetwork.Testnet)
-const SIGNER_ERGO_TREE = ErgoAddress.fromBase58(SIGNER_ADDRESS).ergoTree
+const FLEET_NETWORK = NETWORK === "mainnet" ? FleetNetwork.Mainnet : FleetNetwork.Testnet
+const SIGNER_ADDRESS = ErgoAddress.fromPublicKey(KEY.publicKey, FLEET_NETWORK).toString(FLEET_NETWORK)
+const POLICY = {
+  selfTree: ErgoAddress.fromBase58(SIGNER_ADDRESS).ergoTree,
+  maxSpend: MAX_SINGLE_TX,
+  allowedTrees: fromConfig(() => scriptsFor(WHITELIST, FLEET_NETWORK)),
+}
 const EXPECTED_ADDRESS = process.env.SAGE_EXPECTED_WALLET_ADDRESS ?? process.env.SAGE_WALLET_ADDRESS ?? ""
 
 if (EXPECTED_ADDRESS && EXPECTED_ADDRESS !== SIGNER_ADDRESS) {
@@ -116,7 +131,19 @@ console.log()
 
 const prover = new Prover()
 
-const server = http.createServer(async (req, res) => {
+const server = http.createServer((req, res) => {
+  handleRequest(req, res).catch((err) => {
+    // One request must never take the signer down with it.
+    counters.badRequests++
+    recordFailure("internal", err instanceof Error ? err.message : "request failed", {}, false)
+    if (!res.headersSent) sendJson(res, 500, { error: "request failed" })
+    else res.destroy()
+  })
+})
+server.headersTimeout = 10_000
+server.requestTimeout = 15_000
+
+async function handleRequest(req, res) {
   const path = requestPath(req)
 
   if (req.method === "GET" && path === "/health") {
@@ -190,93 +217,69 @@ const server = http.createServer(async (req, res) => {
 
   counters.signRequests++
 
-  // Read body (small — single tx, sub-100KB even with many inputs).
-  let raw = ""
-  let bodyTooLarge = false
-  req.on("data", (c) => {
-    if (bodyTooLarge) return
-    raw += c
-    if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) {
-      bodyTooLarge = true
-    }
-  })
-  req.on("end", async () => {
-    if (bodyTooLarge) {
-      counters.badRequests++
-      recordFailure("bad_request", "request body too large", { requestId, maxBodyBytes: MAX_BODY_BYTES }, false)
-      sendJson(res, 413, { error: `request body exceeds ${MAX_BODY_BYTES} bytes` })
-      return
-    }
-
-    let body
-    try {
-      body = JSON.parse(raw)
-    } catch {
-      counters.badRequests++
-      recordFailure("bad_request", "invalid JSON", { requestId }, false)
-      sendJson(res, 400, { error: "invalid JSON" })
-      return
-    }
-    const unsigned = body?.unsignedTx
-    if (!unsigned || typeof unsigned !== "object") {
-      counters.badRequests++
-      recordFailure("bad_request", "unsignedTx missing or not an object", { requestId }, false)
-      sendJson(res, 400, { error: "unsignedTx missing or not an object" })
-      return
-    }
-
-    // Policy: cap value leaving the signer wallet. Ergo transactions often
-    // include large self-change outputs; those should not trip the cap.
-    const policySpend = sumNonSelfOutputValue(unsigned)
-    if (policySpend > MAX_SINGLE_TX) {
-      counters.policyRejected++
-      recordPolicyReject("tx exceeds non-self spending cap", {
-        requestId,
-        policySpend: String(policySpend),
-        cap: String(MAX_SINGLE_TX),
-      })
-      sendJson(res, 403, { error: `tx non-self total ${policySpend} > cap ${MAX_SINGLE_TX}` })
-      return
-    }
-
-    // Policy: address whitelist.
-    if (WHITELIST.length > 0) {
-      const recipients = uniqueRecipients(unsigned)
-      const offending = recipients.filter((r) => !WHITELIST.includes(r))
-      if (offending.length > 0) {
-        counters.policyRejected++
-        recordPolicyReject("tx pays unwhitelisted addr", { requestId, offending })
-        sendJson(res, 403, { error: `unwhitelisted recipient: ${offending[0]}` })
-        return
-      }
-    }
-
-    try {
-      const signed = prover.signTransaction(unsigned, [KEY])
-      counters.signed++
-      opsState.consecutiveSignFailures = 0
-      opsState.lastSigned = {
-        ts: new Date().toISOString(),
-        txId: signed?.id ?? null,
-        spend: String(policySpend),
-      }
-      audit("SIGN", "ok", { requestId, txId: signed?.id ?? "(unknown)", policySpend: String(policySpend) })
-      res.writeHead(200, { "content-type": "application/json" })
-      res.end(stringifyWithBigInts({ signedTx: signed }))
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "sign failed"
-      counters.signFailed++
-      recordFailure("sign_failed", msg, { requestId }, true)
-      sendJson(res, 422, { error: msg })
-    }
-  })
-
-  req.on("error", (err) => {
+  let raw
+  try {
+    raw = await readBody(req, MAX_BODY_BYTES)
+  } catch (err) {
     counters.badRequests++
     recordFailure("request_error", `req error: ${err instanceof Error ? err.message : err}`, { requestId }, false)
     sendJson(res, 400, { error: "request error" })
-  })
-})
+    return
+  }
+  if (raw === null) {
+    counters.badRequests++
+    recordFailure("bad_request", "request body too large", { requestId, maxBodyBytes: MAX_BODY_BYTES }, false)
+    sendJson(res, 413, { error: `request body exceeds ${MAX_BODY_BYTES} bytes` })
+    return
+  }
+
+  let body
+  try {
+    body = JSON.parse(raw)
+  } catch {
+    counters.badRequests++
+    recordFailure("bad_request", "invalid JSON", { requestId }, false)
+    sendJson(res, 400, { error: "invalid JSON" })
+    return
+  }
+  const unsigned = body?.unsignedTx
+  if (!unsigned || typeof unsigned !== "object") {
+    counters.badRequests++
+    recordFailure("bad_request", "unsignedTx missing or not an object", { requestId }, false)
+    sendJson(res, 400, { error: "unsignedTx missing or not an object" })
+    return
+  }
+
+  let policySpend
+  try {
+    policySpend = assertWithinPolicy(unsigned, POLICY)
+  } catch (err) {
+    if (!(err instanceof PolicyViolation)) throw err
+    counters.policyRejected++
+    recordPolicyReject(err.message, { requestId, ...err.detail })
+    sendJson(res, 403, { error: err.message })
+    return
+  }
+
+  try {
+    const signed = prover.signTransaction(unsigned, [KEY])
+    counters.signed++
+    opsState.consecutiveSignFailures = 0
+    opsState.lastSigned = {
+      ts: new Date().toISOString(),
+      txId: signed?.id ?? null,
+      spend: String(policySpend),
+    }
+    audit("SIGN", "ok", { requestId, txId: signed?.id ?? "(unknown)", policySpend: String(policySpend) })
+    res.writeHead(200, { "cache-control": "no-store", "content-type": "application/json" })
+    res.end(stringifyWithBigInts({ signedTx: signed }))
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "sign failed"
+    counters.signFailed++
+    recordFailure("sign_failed", msg, { requestId }, true)
+    sendJson(res, 422, { error: msg })
+  }
+}
 
 server.listen(PORT, () => {
   console.log(`✓ ready on http://localhost:${PORT}/sign`)
@@ -291,31 +294,28 @@ server.listen(PORT, () => {
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
-function sumNonSelfOutputValue(tx) {
+function fromConfig(read) {
   try {
-    const outs = tx.outputs ?? []
-    return outs.reduce((sum, o) => {
-      if (isSelfOutput(o)) return sum
-      return sum + BigInt(o?.value ?? 0)
-    }, 0n)
-  } catch {
-    return 0n
+    return read()
+  } catch (err) {
+    console.error(`✗ ${err instanceof Error ? err.message : err}`)
+    process.exit(1)
   }
 }
 
-function isSelfOutput(output) {
-  if (output?.address === SIGNER_ADDRESS) return true
-  const tree = String(output?.ergoTree ?? output?.ergo_tree ?? "").toLowerCase()
-  return tree === SIGNER_ERGO_TREE.toLowerCase()
-}
-
-function uniqueRecipients(tx) {
-  try {
-    const outs = tx.outputs ?? []
-    return [...new Set(outs.map((o) => o?.address).filter(Boolean))]
-  } catch {
-    return []
-  }
+/** Collect the body as bytes. Resolves to null when it exceeds the limit. */
+function readBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    const chunks = []
+    let size = 0
+    req.on("data", (chunk) => {
+      size += chunk.length
+      if (size <= limit) chunks.push(chunk)
+      else chunks.length = 0
+    })
+    req.on("end", () => resolve(size > limit ? null : Buffer.concat(chunks).toString("utf8")))
+    req.on("error", reject)
+  })
 }
 
 function requestPath(req) {
@@ -327,9 +327,7 @@ function requestPath(req) {
 }
 
 function isAuthorized(req) {
-  const auth = req.headers.authorization ?? ""
-  const presented = auth.startsWith("Bearer ") ? auth.slice(7) : ""
-  return presented.length === TOKEN.length && crypto.timingSafeEqual(Buffer.from(presented), Buffer.from(TOKEN))
+  return bearerMatches(req.headers.authorization, TOKEN)
 }
 
 function healthPayload() {

@@ -1,11 +1,6 @@
 import type { Metadata } from "next"
 import BabelFeesArticleClient from "./BabelFeesClient"
-import {
-  createBlogMetadata,
-  createTechArticleSchema,
-  createBreadcrumbSchema,
-  createFAQSchema,
-} from "@/lib/seo"
+import { createBlogMetadata, createTechArticleSchema } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 // SEO Configuration
@@ -21,30 +16,6 @@ const SEO = {
     "SigmaUSD fees", "transaction fee abstraction", "multi-token fees", "Ergo DeFi"
   ],
 }
-
-// FAQ Content
-const FAQ_ITEMS = [
-  {
-    question: "What are Babel Fees on Ergo?",
-    answer: "Babel Fees allow users to cover Ergo transaction fees through supported token-to-ERG paths, not only direct ERG payments. Miners create 'Babel boxes' that swap supported user tokens for ERG fee coverage."
-  },
-  {
-    question: "How do Babel Fees work technically?",
-    answer: "Users submit transactions with tokens as fee payment. Miners run Babel boxes that atomically swap these tokens for ERG at market rates. The transaction is included, miners get ERG, and users spend their preferred token."
-  },
-  {
-    question: "Which tokens can I use to pay Babel Fees?",
-    answer: "Any token with a Babel box liquidity pool can be used. Popular options include SigmaUSD, SigRSV, and other high-liquidity Ergo tokens. Miners choose which tokens to accept based on market demand."
-  },
-  {
-    question: "Do Babel Fees cost more than regular ERG fees?",
-    answer: "There's typically a small spread to compensate miners for the swap. However, the convenience of not needing to acquire ERG often outweighs this cost, especially for new users or specific token holders."
-  },
-  {
-    question: "How do Babel Fees compare to other gas abstraction solutions?",
-    answer: "Unlike centralized relayer networks or meta-transactions, Babel Fees are fully on-chain and trustless. There's no third party — miners provide the service directly through market-priced Babel boxes."
-  }
-]
 
 // Metadata
 export function generateMetadata(): Metadata {
@@ -80,11 +51,6 @@ export default function BabelFeesPage() {
       inLanguage: "en",
       genre: "Educational",
     },
-    createBreadcrumbSchema([
-      { name: "Blog", href: "/blog" },
-      { name: "Babel Fees", href: `/blog/${SEO.slug}` },
-    ]),
-    createFAQSchema(FAQ_ITEMS),
   ]
 
   return (

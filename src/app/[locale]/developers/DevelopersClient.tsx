@@ -1,9 +1,5 @@
-"use client"
+ 
 
-/* eslint-disable react/no-unescaped-entities */
-
-import { useState } from "react"
-import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import {
@@ -12,9 +8,7 @@ import {
   Zap,
   Users,
   Bot,
-  CreditCard,
   ExternalLink,
-  ChevronDown,
   ArrowRight,
   BookOpen,
   MessageSquare,
@@ -46,11 +40,19 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 import { PersonaPathPanel } from "@/components/persona-path-panel"
-import { METRICS_VERIFIED_AT, networkMetrics, formatHashrate, formatTVL, formatSupplyShort, formatActiveNodes, formatTransactionsPerDay } from "@/lib/network-metrics"
+import {
+  METRICS_VERIFIED_AT,
+  networkMetrics,
+  formatHashrate,
+  formatTVL,
+  formatSupplyShort,
+  formatActiveNodes,
+  formatTransactionsPerDay,
+} from "@/lib/network-metrics"
+import { FaqItem } from "@/components/faq-item"
 
 // Technology Index icons (ordered to match JSON indices 0–11)
 const technologyIcons = [Layers, Code, Cpu, Database, Lock, InfinityIcon, Eye, Box, ArrowRightLeft, Rocket, Settings, CircleDollarSign]
@@ -82,8 +84,8 @@ const sdkUrls = [
 // Agent Economy links (href/icon only — text comes from t())
 const agentEconomyLinks = [
   { href: "/agent-economy", icon: Bot },
-  { href: "/build/agent-payments", icon: CreditCard },
-  { href: "/demos", icon: Activity },
+  { href: "/build/quickstart", icon: Terminal },
+  { href: "/agent-economy/projects", icon: Network },
 ]
 
 // Learning Resources (href/icon only — text comes from t())
@@ -105,7 +107,6 @@ const comparisonStatuses = [
 export function DevelopersClient() {
   const tr = useTranslations("developerTools.developers")
   const t = useTranslations("developersPage")
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null)
 
   const breadcrumbItems = [
     { name: t("breadcrumbs.home"), href: "/" },
@@ -126,12 +127,7 @@ export function DevelopersClient() {
         <Breadcrumbs items={breadcrumbItems} variant="hidden" />
 
         {/* Hero Section */}
-        <motion.section
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="pt-28 pb-16 px-4"
-        >
+        <section className="pt-28 pb-16 px-4">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -166,19 +162,15 @@ export function DevelopersClient() {
                   </Button>
                 </div>
               </div>
-              <motion.div
-                className="relative z-10 bg-black/80 border border-white/10 rounded-3xl p-6 font-mono text-sm overflow-hidden shadow-lg"
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              >
+              <div className="relative z-10 bg-black/80 border border-white/10 rounded-3xl p-6 font-mono text-sm overflow-hidden shadow-lg transition-transform duration-200 hover:scale-[1.02]">
                 <pre className="text-green-400 whitespace-pre-wrap break-all">
                   {heroCodeSnippet}
                 </pre>
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/80 to-transparent"></div>
-              </motion.div>
+              </div>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         <PersonaPathPanel
           eyebrow={tr("cypherpunkBuilderPath")}
@@ -217,12 +209,7 @@ export function DevelopersClient() {
             </h2>
             <div className="space-y-6">
               {whyBuildIcons.map((Icon, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
+                <div key={index}>
                   <Card className="bg-black/80 border border-white/10 rounded-3xl p-6 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300">
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 flex items-center justify-center rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-400 flex-shrink-0">
@@ -234,49 +221,28 @@ export function DevelopersClient() {
                       </div>
                     </div>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Agent Economy Starter Repo — featured */}
+        {/* The example for paying agents */}
         <section className="py-12 px-4">
           <div className="max-w-6xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="rounded-3xl bg-gradient-to-br from-orange-500/8 via-black/80 to-black/80 border border-orange-500/25 p-7 md:p-9"
-            >
-              <div className="grid md:grid-cols-[1fr_auto] gap-6 items-center">
+            <div data-reveal className="rounded-3xl bg-gradient-to-br from-orange-500/8 via-black/80 to-black/80 border border-orange-500/25 p-7 md:p-9">
+              <div className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center">
                 <div>
-                  <div className="flex items-center gap-2 mb-3 flex-wrap">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-orange-400 bg-orange-500/10 border border-orange-500/30 rounded-full px-2.5 py-1">
-                      {tr("agentEconomyOpenSource")}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-green-400 bg-green-500/10 border border-green-500/30 rounded-full px-2.5 py-1">
-                      {tr("v02Active")}
-                    </span>
-                  </div>
                   <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
-                    {tr("startFromWorkingCode")} <code className="font-mono text-orange-400">accord-protocol</code>
+                    {tr("startFromWorkingCode")} <code className="font-mono text-orange-400">pay-on-acceptance</code>
                   </h2>
-                  <p className="text-neutral-300 leading-relaxed mb-4 max-w-2xl">
-                    {tr("theOfficialStarterForAutonomousAgentPaymentSystems")}
+                  <p className="text-neutral-300 leading-relaxed max-w-2xl">
+                    {tr("exampleDescription")}
                   </p>
-                  <div className="flex flex-wrap gap-2 text-xs">
-                    {["LangChain", "OpenAI", "CrewAI", "AutoGen", "MCP", "Python", "Fleet SDK"].map((tag) => (
-                      <span key={tag} className="font-mono text-neutral-400 bg-white/5 border border-white/10 rounded-full px-2.5 py-1">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </div>
                 <div className="flex flex-col gap-3 md:items-end">
                   <a
-                    href="https://github.com/accord-protocol/accord-protocol"
+                    href="https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-mono font-semibold uppercase tracking-wider px-5 py-2.5 rounded-2xl border-2 border-orange-500 hover:border-orange-600 transition-all text-sm whitespace-nowrap"
@@ -285,15 +251,15 @@ export function DevelopersClient() {
                     <span>{tr("viewOnGitHub")}</span>
                   </a>
                   <Link
-                    href="/blog/ergo-agent-economy-q2-2026"
+                    href="/build/quickstart"
                     className="inline-flex items-center gap-2 bg-transparent hover:bg-orange-500/10 text-orange-400 font-mono font-semibold uppercase tracking-wider px-5 py-2.5 rounded-2xl border-2 border-orange-500/50 hover:border-orange-500 transition-all text-sm whitespace-nowrap"
                   >
-                    <span>{tr("q22026Update")}</span>
+                    <span>{tr("quickstart")}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -311,25 +277,20 @@ export function DevelopersClient() {
 
             <div className="grid md:grid-cols-3 gap-6">
               {quickStartIcons.map((Icon, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
+                <div key={index}>
                   <Card className="h-full bg-black/80 border border-white/10 rounded-3xl p-6 hover:border-orange-400/40 transition-all duration-300">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 flex items-center justify-center rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-400 font-bold">
+                      <div className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-400 font-bold">
                         {index + 1}
                       </div>
                       <h3 className="text-lg font-bold text-white">{t(`quickStart.steps.${index}.title`)}</h3>
                     </div>
                     <p className="text-neutral-400 text-sm mb-4">{t(`quickStart.steps.${index}.description`)}</p>
-                    <div className="bg-black/60 border border-white/10 rounded-xl p-4 font-mono text-xs text-orange-200 overflow-x-auto">
+                    <div tabIndex={0} className="bg-black/60 border border-white/10 rounded-xl p-4 font-mono text-xs text-orange-200 overflow-x-auto">
                       <pre className="whitespace-pre-wrap">{quickStartCodes[index]}</pre>
                     </div>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
 
@@ -363,16 +324,11 @@ export function DevelopersClient() {
               {technologySlugs.map((slug, index) => {
                 const Icon = technologyIcons[index]
                 return (
-                  <motion.div
-                    key={slug}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: index * 0.03 }}
-                  >
+                  <div key={slug}>
                     <Link href={`/technology/${slug}`}>
                       <Card className="h-full bg-black/60 border border-white/10 rounded-2xl p-4 hover:bg-black/80 hover:border-orange-400/40 transition-all duration-300 cursor-pointer group">
                         <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-400 group-hover:bg-orange-500/20 transition-colors">
+                          <div className="w-10 h-10 shrink-0 flex items-center justify-center rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-400 group-hover:bg-orange-500/20 transition-colors">
                             <Icon className="w-5 h-5" />
                           </div>
                           <div className="flex-1 min-w-0">
@@ -384,7 +340,7 @@ export function DevelopersClient() {
                         </div>
                       </Card>
                     </Link>
-                  </motion.div>
+                  </div>
                 )
               })}
             </div>
@@ -414,12 +370,7 @@ export function DevelopersClient() {
 
             <div className="grid md:grid-cols-2 gap-6">
               {sdkUrls.map((sdk, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
+                <div key={index}>
                   <Card className={`h-full bg-black/80 border rounded-3xl p-6 hover:bg-black/90 transition-all duration-300 ${sdk.recommended ? 'border-orange-400/50' : 'border-white/10 hover:border-orange-400/40'}`}>
                     <div className="flex items-start justify-between mb-4">
                       <div>
@@ -456,7 +407,7 @@ export function DevelopersClient() {
                     </div>
                     <p className="text-neutral-400">{t(`sdks.items.${index}.description`)}</p>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -476,16 +427,11 @@ export function DevelopersClient() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {learningResourceHrefs.map((resource, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
+                <div key={index}>
                   <Link href={resource.href}>
                     <Card className="h-full bg-black/80 border border-white/10 rounded-3xl p-6 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer group">
                       <div className="flex items-center justify-between mb-4">
-                        <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-orange-500/20 border border-orange-500/30 text-orange-400 group-hover:bg-orange-500/30 transition-colors">
+                        <div className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-orange-500/20 border border-orange-500/30 text-orange-400 group-hover:bg-orange-500/30 transition-colors">
                           <resource.icon className="w-6 h-6" />
                         </div>
                         <span className="text-xs px-2 py-1 rounded-full bg-white/5 text-neutral-400 border border-white/10">
@@ -501,20 +447,16 @@ export function DevelopersClient() {
                       </div>
                     </Card>
                   </Link>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Agent Economy Stack */}
+        {/* Pages about paying agents */}
         <section className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <div className="bg-gradient-to-r from-orange-500/10 to-orange-600/5 border border-orange-500/30 rounded-3xl p-8">
-              <div className="flex items-center gap-2 mb-3">
-                <Bot className="w-5 h-5 text-orange-400" />
-                <span className="text-orange-400 font-mono text-xs uppercase tracking-widest">{t("agentEconomy.badge")}</span>
-              </div>
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">{t("agentEconomy.title")}</h2>
               <p className="text-neutral-400 mb-8 max-w-2xl">
                 {t("agentEconomy.description")}
@@ -526,11 +468,8 @@ export function DevelopersClient() {
                     href={item.href}
                     className="group block bg-black/60 border border-white/10 hover:border-orange-500/40 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5"
                   >
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors">
-                        <item.icon className="w-4 h-4 text-orange-400" />
-                      </div>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-white/5 text-neutral-400 border border-white/10">{t(`agentEconomy.items.${index}.tag`)}</span>
+                    <div className="mb-3 w-9 h-9 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors">
+                      <item.icon className="w-4 h-4 text-orange-400" />
                     </div>
                     <h3 className="font-bold text-white text-sm mb-1 group-hover:text-orange-100 transition-colors">{t(`agentEconomy.items.${index}.title`)}</h3>
                     <p className="text-neutral-400 text-xs leading-relaxed">{t(`agentEconomy.items.${index}.description`)}</p>
@@ -561,7 +500,7 @@ export function DevelopersClient() {
                 className="bg-black/80 border border-white/10 rounded-3xl p-6 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
               >
                 <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <Search className="w-6 h-6 text-orange-400" />
                   </div>
                   <div>
@@ -578,7 +517,7 @@ export function DevelopersClient() {
                 className="bg-black/80 border border-white/10 rounded-3xl p-6 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
               >
                 <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <Coins className="w-6 h-6 text-orange-400" />
                   </div>
                   <div>
@@ -595,7 +534,7 @@ export function DevelopersClient() {
                 className="bg-black/80 border border-white/10 rounded-3xl p-6 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
               >
                 <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <Lightbulb className="w-6 h-6 text-orange-400" />
                   </div>
                   <div>
@@ -722,7 +661,7 @@ export function DevelopersClient() {
                 className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-14 h-14 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <MessageSquare className="w-7 h-7 text-orange-400" />
                   </div>
                   <div className="flex-1">
@@ -747,7 +686,7 @@ export function DevelopersClient() {
                 className="bg-black/80 border border-white/10 rounded-3xl p-8 hover:bg-black/90 hover:border-orange-400/40 transition-all duration-300 cursor-pointer block group"
               >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                  <div className="w-14 h-14 shrink-0 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
                     <Github className="w-7 h-7 text-orange-400" />
                   </div>
                   <div className="flex-1">
@@ -775,30 +714,7 @@ export function DevelopersClient() {
           </h2>
           <div className="space-y-4">
             {[0, 1, 2, 3, 4, 5].map((index) => (
-              <Card key={index} className="bg-black/80 border-white/10 backdrop-blur-sm rounded-3xl">
-                <Collapsible
-                  open={openFAQ === index}
-                  onOpenChange={(open) => setOpenFAQ(open ? index : null)}
-                >
-                  <CollapsibleTrigger asChild>
-                    <button className="w-full">
-                      <CardContent className="p-6 flex items-center justify-between hover:bg-black/70 transition-colors rounded-3xl">
-                        <h3 className="text-lg font-semibold text-left text-white pr-4">{t(`faq.items.${index}.question`)}</h3>
-                        <ChevronDown
-                          className={`w-5 h-5 text-neutral-400 transition-transform flex-shrink-0 ${
-                            openFAQ === index ? "rotate-180" : ""
-                          }`}
-                        />
-                      </CardContent>
-                    </button>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <CardContent className="px-6 pb-6 pt-0">
-                      <p className="text-neutral-300 leading-relaxed">{t(`faq.items.${index}.answer`)}</p>
-                    </CardContent>
-                  </CollapsibleContent>
-                </Collapsible>
-              </Card>
+              <FaqItem key={index} question={t(`faq.items.${index}.question`)}>{t(`faq.items.${index}.answer`)}</FaqItem>
             ))}
           </div>
         </section>

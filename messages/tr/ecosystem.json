@@ -4,9 +4,7 @@
     "subtitle": "Ergo ekosistemini keşfedin",
     "description": "Büyüyen Ergo ekosistemini keşfedin",
     "sections": {
-      "dapps": "Merkeziyetsiz Uygulamalar",
-      "tools": "Geliştirici Araçları",
-      "services": "Hizmetler ve Altyapı"
+      "tools": "Geliştirici Araçları"
     },
     "grants": {
       "hero": {
@@ -14,9 +12,7 @@
         "description": "Ergo'da merkeziyetsiz finans geleceğini inşa eden geliştiriciler, araştırmacılar ve yenilikçiler için finansman"
       },
       "subscribe": {
-        "placeholder": "Güncellemeler için e-posta adresinizi girin",
-        "button": "Beni Bildir",
-        "success": "Teşekkürler! Hibe programı başlatıldığında sizi bilgilendireceğiz."
+        "button": "Beni Bildir"
       },
       "features": {
         "title": "Neler Bekleyebilirsiniz",
@@ -25,23 +21,19 @@
         "items": [
           {
             "title": "Geliştirici Desteği",
-            "description": "Yenilikçi dApp'ler, araçlar ve altyapı projeleri için finansman",
-            "icon": "Zap"
+            "description": "Yenilikçi dApp'ler, araçlar ve altyapı projeleri için finansman"
           },
           {
             "title": "Araştırma Finansmanı",
-            "description": "Akademik araştırma ve protokol iyileştirmeleri için destek",
-            "icon": "Target"
+            "description": "Akademik araştırma ve protokol iyileştirmeleri için destek"
           },
           {
             "title": "Topluluk Projeleri",
-            "description": "Topluluk odaklı girişimler ve eğitim içerikleri için hibeler",
-            "icon": "Users"
+            "description": "Topluluk odaklı girişimler ve eğitim içerikleri için hibeler"
           },
           {
             "title": "İnovasyon Hibeleri",
-            "description": "Çığır açan fikirler ve deneysel projeler için özel finansman",
-            "icon": "Lightbulb"
+            "description": "Çığır açan fikirler ve deneysel projeler için özel finansman"
           }
         ]
       },
@@ -57,113 +49,37 @@
     "grantsPage": {
       "seo": {
         "title": "Ergo Hibe Programı | Blokzincir Projeleri İçin Finansman",
-        "description": "Ergo projeniz için finansman alın. Geliştiriciler, araştırmacılar ve topluluk inşacıları için hibeler. Ergo blokzincirinde araçlar, altyapı ve uygulamalar geliştirin.",
-        "keywords": "ergo hibeleri, blokzincir finansmanı, geliştirici hibeleri, kripto hibeleri, proje finansmanı, açık kaynak hibeleri",
-        "ogTitle": "Ergo Hibeleri - Blokzincir İnovasyonunuzu Finanse Edin",
-        "ogDescription": "Ergo'da geliştirmek için hibe başvurusunda bulunun. Geliştiriciler, araştırmacılar ve topluluk girişimleri için destek.",
-        "ogAlt": "Ergo Hibe Programı",
-        "twitterTitle": "Ergo Hibe Programı | Finansman Alın",
-        "twitterDescription": "Ergo'da geliştiren geliştiriciler için finansman. Hibe başvurusunda bulunun ve güncel kalın."
+        "description": "Ergo projeniz için finansman alın. Geliştiriciler, araştırmacılar ve topluluk inşacıları için hibeler. Ergo blokzincirinde araçlar, altyapı ve uygulamalar geliştirin."
       },
       "schema": {
         "financialService": {
-          "name": "Ergo Hibe Programı",
-          "description": "Ergo blokzincirinde geliştirme yapan projeler için finansman programı",
-          "audienceType": "Geliştiriciler, Araştırmacılar, Topluluk İnşacıları"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo hibelerine kimler başvurabilir?",
-              "answer": "Ergo ekosistemine fayda sağlayan projelerde çalışan geliştiriciler, araştırmacılar, topluluk inşacıları ve kuruluşlar hibe başvurusunda bulunabilir."
-            },
-            {
-              "question": "Hangi tür projeler finanse edilir?",
-              "answer": "Ergo teknolojisini ilerletecek DeFi protokolleri, geliştirici araçları, altyapı, eğitim içerikleri, topluluk girişimleri ve araştırma projeleri."
-            },
-            {
-              "question": "Ne kadar finansman mevcuttur?",
-              "answer": "Hibe miktarları proje kapsamına ve etkisine göre değişir; küçük topluluk hibelerinden temel altyapı projeleri için önemli finansmana kadar uzanır."
-            }
-          ]
+          "description": "Ergo blokzincirinde geliştirme yapan projeler için finansman programı"
         }
       }
     },
     "mapPage": {
       "seo": {
         "title": "Ergo Ekosistem Haritası | İnteraktif DeFi & dApp Dizini",
-        "description": "Ergo ekosisteminin tamamını görsel olarak keşfedin. DeFi protokollerinin, NFT platformlarının, cüzdanların, altyapının ve geliştirici araçlarının interaktif haritası.",
-        "keywords": "ergo ekosistemi, defi haritası, dapp dizini, blokzincir ekosistemi, ergo projeleri, interaktif harita, kripto ekosistemi",
-        "ogTitle": "İnteraktif Ergo Ekosistem Haritası | 50'den Fazla Proje",
-        "ogDescription": "Ergo projelerinin görsel keşfi: DeFi, NFT'ler, cüzdanlar ve altyapı.",
-        "ogAlt": "Ergo Ekosistem İnteraktif Haritası",
-        "twitterTitle": "Ergo Ekosistem Haritası | Görsel Proje Gezgini",
-        "twitterDescription": "Ergo projelerinin interaktif görselleştirmesi. DeFi, NFT'ler ve altyapıyı keşfedin."
+        "description": "Ergo ekosisteminin tamamını görsel olarak keşfedin. DeFi protokollerinin, NFT platformlarının, cüzdanların, altyapının ve geliştirici araçlarının interaktif haritası."
       },
       "schema": {
         "webApp": {
-          "name": "Ergo Ekosistem İnteraktif Haritası",
           "description": "Ergo blokzincir projeleri ve uygulamaları için görsel gezgin"
         },
         "dataset": {
-          "name": "Ergo Ekosistem Projeleri Veri Kümesi",
           "description": "Ergo blokzincirinde geliştirme yapan projelerin tam veri kümesi"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo Ekosistem Haritası nedir?",
-              "answer": "Ergo blokzincirinde oluşturulmuş aktif projeleri, protokolleri ve uygulamaları kategoriye göre düzenleyerek gösteren interaktif bir görselleştirmedir."
-            },
-            {
-              "question": "Ergo ekosisteminde kaç proje var?",
-              "answer": "Ergo ekosistemi, DeFi, NFT'ler, cüzdanlar, altyapı, geliştirici araçları ve topluluk girişimleri genelinde 50'den fazla aktif proje içermektedir."
-            },
-            {
-              "question": "Projemi haritaya nasıl ekleyebilirim?",
-              "answer": "Projenizi ekosistem başvuru formu aracılığıyla gönderin veya ekosistem haritasına dahil edilmek için Ergo Vakfı ile iletişime geçin."
-            },
-            {
-              "question": "Ekosistem haritası düzenli olarak güncelleniyor mu?",
-              "answer": "Evet. Ekosistem haritası, yeni projeleri eklemek ve aktif olmayanları kaldırmak için düzenli olarak güncellenmektedir."
-            }
-          ]
         }
       }
     },
     "ecosystemPage": {
       "schema": {
-        "breadcrumbs": {
-          "ecosystem": "Ekosistem"
-        },
         "collection": {
-          "name": "Ergo Ekosistemi",
           "description": "Ergo blokzincirinde oluşturulmuş dApp'lerin, cüzdanların ve araçların tam dizini"
-        },
-        "faq": {
-          "items": [
-            {
-              "question": "Ergo ekosistemi nedir?",
-              "answer": "Ergo ekosistemi, Ergo blokzincirinde oluşturulmuş DeFi protokollerinden, NFT pazarlarından, geliştirici araçlarından, cüzdanlardan ve topluluk projelerinden oluşmaktadır."
-            },
-            {
-              "question": "Ergo'da hangi DeFi projeleri var?",
-              "answer": "Key DeFi references include SigmaUSD, historical DEX designs such as ErgoDEX/Spectrum, lending protocols, and oracle pools. Always verify each project current operational status before using real funds."
-            },
-            {
-              "question": "Hangi cüzdanlar Ergo'yu destekliyor?",
-              "answer": "Popüler Ergo cüzdanları arasında Nautilus, Satergo, SAFEW ve Ergo Mobile Wallet bulunmaktadır."
-            },
-            {
-              "question": "Ergo'da NFT pazarları var mı?",
-              "answer": "Evet. Ergo'da düşük ücretlerle NFT basmak ve ticaretini yapmak için SkyHarbor gibi NFT pazarları bulunmaktadır."
-            }
-          ]
         }
       }
     },
     "seo": {
-      "title": "Ekosistem - Ergo Blokzincir Projeleri | Ergo Platformu",
+      "title": "Ekosistem - Ergo Blokzincir Projeleri",
       "description": "Gelişen Ergo ekosistemini keşfedin: DeFi protokolleri, NFT pazarları, araçlar ve uygulamalar.",
       "keywords": "Ergo ekosistemi, DeFi, NFT'ler, dApp'ler, blokzincir projeleri",
       "ogTitle": "Ergo Ekosistemi - Blokzincir Projeleri ve Uygulamaları",
@@ -195,15 +111,6 @@
         "description": "Sosyal platformlar ve topluluklar"
       }
     },
-    "stats": {
-      "projects": "Aktif Projeler",
-      "activeProjects": "Aktif Projeler",
-      "categories": "Kategoriler",
-      "status": "Canlı Projeler",
-      "developers": "Geliştiriciler",
-      "tvl": "Toplam Kilitli Değer",
-      "users": "Aktif Kullanıcılar"
-    },
     "filters": {
       "all": "Tümü",
       "defi": "DeFi",
@@ -221,74 +128,20 @@
       "resultsCount": "{count} proje"
     },
     "featuredProjects": {
-      "title": "Öne Çıkan Projeler",
-      "badge": "ÖNE ÇIKAN"
+      "title": "Öne Çıkan Projeler"
     },
     "featured": {
-      "title": "Öne Çıkan Projeler",
-      "viewAll": "Tüm Projeleri Görüntüle"
+      "title": "Öne Çıkan Projeler"
     },
     "cta": {
       "title": "Ergo'da Geliştirin",
-      "description": "Ekosisteme katılın ve blokzincirin geleceğini inşa edin",
-      "startBuilding": "Geliştirmeye Başla",
-      "viewGrants": "Hibeleri Görüntüle"
-    },
-    "mining": {
-      "no_pools_match_your_criteria": "Kriterlerinizle eşleşen havuz yok",
-      "new_to_mining": "Madencilikte yeni misiniz?",
-      "best_for": "En İyi Kullanım",
-      "ready_to_start_mining": "Madenciliğe Başlamaya Hazır mısınız?",
-      "pplns_minpayout": "PPLNS\",\n      minPayout:",
-      "auto_exchange_mobile_app_api_access_ssl_tls": "Otomatik döviz\", \"Mobil uygulama\", \"API erişimi\", \"SSL/TLS",
-      "auto_exchange_mobile_app": "Otomatik Döviz\", \"Mobil Uygulama",
-      "telegram_bot_email_alerts_ddos_protection": "Telegram botu\", \"E-posta uyarıları\", \"DDoS koruması",
-      "telegram_bot_email_alerts": "Telegram Botu\", \"E-posta Uyarıları\",",
-      "eu_us_asia_ru": "AB\", \"ABD\", \"Asya\", \"RU",
-      "prop_minpayout": "PROP\",\n      minPayout:",
-      "ssl_support_worker_stats_profit": "SSL desteği\", \"İşçi istatistikleri\", \"Kâr hesaplayıcı\", \"Discord botu",
-      "low_fee_discord_bot_profit_calc": "Düşük Ücret\", \"Discord Botu\", \"Kâr Hesaplayıcı",
-      "solo_mining_telegram_bot_mev_rewards_low_latency": "Solo madencilik\", \"Telegram botu\", \"MEV ödülleri\", \"Düşük gecikme",
-      "solo_mining_mev_rewards_low_fee": "Solo Madencilik\", \"MEV Ödülleri\", \"Düşük Ücret",
-      "pps_minpayout": "PPS+\",\n      minPayout:",
-      "mobile_app_multi_coin_instant": "Mobil uygulama\", \"Çoklu para birimi\", \"Anlık ödemeler\", \"Çince destek",
-      "multi_coin_instant_pay_mobile_app": "Çoklu Para Birimi\", \"Anlık Ödeme\", \"Mobil Uygulama",
-      "mining_os_instant_payouts_profit": "Mining OS\", \"Anlık ödemeler\", \"Kâr değişimi\", \"Gösterge paneli",
-      "mining_os_profit_switch_dashboard": "Mining OS\", \"Kâr Değişimi\", \"Gösterge Paneli",
-      "api_access_multi_lang_mobile_app": "API Erişimi\", \"Çok Dilli\", \"Mobil Uygulama",
-      "eu_us_asia_au": "AB\", \"ABD\", \"Asya\", \"AU",
-      "best_for_mixed_rigs_download": "Karma rig'ler için en iyi\",\n      download: \"https://github.com/NebuTech/NBMiner/releases",
-      "best_for_nvidia_cards_download": "NVIDIA kartlar için en iyi\",\n      download: \"https://github.com/trexminer/T-Rex/releases",
-      "best_for_amd_cards_download": "AMD kartlar için en iyi\",\n      download: \"https://github.com/todxx/teamredminer/releases",
-      "advanced_users_download_https_github": "İleri düzey kullanıcılar\",\n      download: \"https://github.com/Lolliedieb/lolMiner-releases/releases",
-      "mining_pools_directory": "MADENCİLİK HAVUZLARI DİZİNİ",
-      "smaller_pools_for_better_decentralization": "Daha iyi merkeziyetsizlik için küçük havuzlar",
-      "ergo_mining_software_options": "Ergo madencilik yazılımı seçenekleri",
-      "for_beginners": "Yeni Başlayanlar İçin",
-      "all_pools": "Tüm Havuzlar",
-      "fair_launch_asic_resistant_truly": "Adil başlangıç, ASIC'e dayanıklı, gerçekten merkeziyetsiz. Havuzları, yazılımları ve kaynakları bulun.",
-      "i_m_new_start_here": "Yeniyim - Buradan Başlayın",
-      "browse_pools_directory": "Havuzlar Dizinine Göz Atın",
-      "start_with_nbminer_mixed_rigs": "En kolay kurulum için NBMiner (karma rig'ler) veya T-Rex (yalnızca NVIDIA) ile başlayın.",
-      "how_to_choose_a_pool": "Havuz nasıl seçilir?",
-      "beginners_choose_pools_with_good": "Yeni başlayanlar: iyi destekli havuzları seçin. İleri düzey: ücretleri ve sunucu konumunu optimize edin.",
-      "minimum_requirements": "Minimum gereksinimler nelerdir?",
-      "depends_on_hashrate_and_electricity_cost": "Hash oranına ve elektrik maliyetine bağlıdır.",
-      "view_all_faqs": "Tüm SSS'leri Görüntüle",
-      "join_thousands_of_miners_securing": "Ergo ağını güvence altına alan binlerce madenciye katılın. Adil, merkeziyetsiz ve kârlı."
+      "description": "Ekosisteme katılın ve blokzincirin geleceğini inşa edin"
     },
     "map": {
       "title": "Ergo Ekosistem Haritası",
-      "subtitle": "İnteraktif DeFi & dApp Dizini",
       "description": "Ergo ekosisteminin tamamını görsel olarak keşfedin. DeFi protokollerinin, NFT platformlarının, cüzdanların, altyapının ve geliştirici araçlarının interaktif haritası. 50'den fazla aktif projeyi keşfedin.",
-      "lastUpdated": "Son güncelleme",
-      "buttons": {
-        "exploreProjects": "Projeleri Keşfet",
-        "visitSigmaverse": "Sigmaverse'ü Ziyaret Et"
-      },
       "features": {
         "title": "Ekosistem Özellikleri",
-        "subtitle": "Ergo'nun ekosistemini benzersiz kılan şeyleri keşfedin",
         "interactive": {
           "title": "İnteraktif Görselleştirme",
           "description": "Sezgisel görsel arayüz aracılığıyla projeleri keşfedin"
@@ -303,12 +156,7 @@
         }
       },
       "cta": {
-        "title": "Keşfetmeye Hazır mısınız?",
-        "subtitle": "Büyüyen Ergo ekosistemine dalın ve yenilikçi projeleri keşfedin",
-        "buttons": {
-          "exploreEcosystem": "Ekosistemi Keşfet",
-          "visitSigmaverse": "Sigmaverse'ü Ziyaret Et"
-        }
+        "title": "Keşfetmeye Hazır mısınız?"
       },
       "seo": {
         "title": "Ergo Ekosistem Haritası | İnteraktif DeFi & dApp Dizini",
@@ -317,36 +165,11 @@
         "ogDescription": "Tüm Ergo projelerinin görsel keşfi. DeFi, NFT'ler, cüzdanlar, altyapı haritası.",
         "twitterTitle": "Ergo Ekosistem Haritası | Görsel Proje Gezgini",
         "twitterDescription": "50'den fazla Ergo projesinin interaktif görselleştirmesi. DeFi, NFT'ler, altyapıyı keşfedin."
-      },
-      "jump_to": "Atla:",
-      "filter_by_category": "Kategoriye göre filtrele:",
-      "defi_infrastructure_oracles_privacy_nft": "DEFI\",\n  \"INFRASTRUCTURE\",\n  \"ORACLES\",\n  \"PRIVACY\",\n  \"NFT\",\n  \"WALLETS\",\n  \"DAO\",\n  \"TOOLS",
-      "suggest_a_project": "Proje Öner",
-      "no_projects_found": "Proje bulunamadı",
-      "ergo_ecosystem_interactive_map": "Ergo Ekosistem İnteraktif Haritası",
-      "datadownload_encodingformat_application_json_contenturl": "DataDownload\",\n      encodingFormat: \"application/json\",\n      contentUrl: \"https://ergoblockchain.org/api/ecosystem",
-      "ergo_ecosystem_map_interactive_defi_dapp_directory": "Ergo Ekosistem Haritası | İnteraktif DeFi & dApp Dizini",
-      "interactive_ergo_ecosystem_map_50_projects": "İnteraktif Ergo Ekosistem Haritası | 50'den Fazla Proje",
-      "ergo_ecosystem_map_visual_project_explorer": "Ergo Ekosistem Haritası | Görsel Proje Gezgini",
-      "interactive_visualization_of_50_ergo": "50'den fazla Ergo projesinin interaktif görselleştirmesi. DeFi, NFT'ler, altyapıyı keşfedin.",
-      "visual_explorer_for_ergo_blockchain": "Ergo blokzincir projeleri ve uygulamaları için görsel gezgin"
+      }
     },
     "projectPage": {
       "breadcrumbs": {
         "ecosystem": "Ekosistem"
-      },
-      "defaultFaq": {
-        "whatIs": {
-          "q": "{name} nedir?"
-        },
-        "features": {
-          "q": "{name} hangi özellikleri sunuyor?",
-          "a": "{name} şunları sunar: {features}."
-        },
-        "technologies": {
-          "q": "{name} hangi Ergo teknolojilerini kullanıyor?",
-          "a": "{name}, {technologies} kullanılarak oluşturulmuştur."
-        }
       },
       "buttons": {
         "visitProject": "Projeyi ziyaret et",
@@ -360,7 +183,8 @@
         "operational": "Çalışıyor",
         "testing": "Test Ediliyor",
         "prototype": "Prototip",
-        "notOperating": "Çalışmıyor"
+        "notOperating": "Çalışmıyor",
+        "sunset": "Kapandı"
       },
       "sections": {
         "keyFeatures": "Temel Özellikler",
@@ -368,64 +192,72 @@
         "relatedArticles": "İlgili Makaleler",
         "viewAll": "Tümünü görüntüle",
         "faq": "Sık Sorulan Sorular",
-        "relatedProjects": "İlgili {category} Projeleri",
-        "minRead": "{time} dk okuma"
+        "relatedProjects": "İlgili {category} Projeleri"
       },
       "cta": {
         "title": "Daha Fazla dApp Keşfet",
-        "description": "DeFi, cüzdanlar, araçlar ve daha fazlasıyla tam Ergo ekosistemini keşfedin.",
-        "primaryButton": "Tüm Projeleri Görüntüle",
-        "secondaryButton": "Geliştirmeye Başla"
-      }
+        "description": "DeFi, cüzdanlar, araçlar ve daha fazlasıyla tam Ergo ekosistemini keşfedin."
+      },
+      "verification": {
+        "title": "Doğrulama ve risk",
+        "verified": "Doğrulandı",
+        "source": "Kaynak",
+        "result": "Sonuç",
+        "audit": "Denetim",
+        "funds": "Fon riski",
+        "sources": {
+          "site": "Web sitesi",
+          "github": "GitHub",
+          "team": "Ekip",
+          "explorer": "Gezgin",
+          "sunset-notice": "Kapanış bildirimi",
+          "unknown": "Kontrol edilmedi"
+        },
+        "results": {
+          "ok": "Çalışıyor",
+          "redirect": "Yönlendirme var",
+          "not-checked": "Kontrol edilmedi"
+        },
+        "audits": {
+          "audited": "Denetlendi",
+          "partial-audit": "Kısmen denetlendi",
+          "not-audited": "Denetlenmedi",
+          "unknown": "Bilinmiyor"
+        },
+        "fundsYes": "Evet — yatırmadan önce doğrulayın",
+        "fundsNo": "Hayır — yalnızca bilgi"
+      },
+      "seoTitle": "{name} | Ergo blok zincirinde {category}"
     },
     "infographicPage": {
-      "breadcrumbs": {
-        "infographics": "İnfografikler"
-      },
-      "meta": {
-        "minRead": "{time} dk okuma"
-      },
-      "image": {
-        "clickToEnlarge": "Büyütmek için tıklayın",
-        "fullSize": "Tam Boyut"
-      },
       "share": {
-        "title": "Bu infografiği paylaş",
-        "subtitle": "başkalarının Ergo'yu keşfetmesine yardım et",
-        "telegram": "Telegram",
-        "pinterest": "Pinterest",
-        "download": "İndir",
-        "copyLink": "Bağlantıyı kopyala",
-        "copied": "Kopyalandı!"
-      },
-      "sections": {
-        "about": "Bu İnfografik Hakkında",
-        "systemsCompared": "Karşılaştırılan Sistemler",
-        "keyPoints": "Temel Noktalar",
-        "howToRead": "Bu İnfografik Nasıl Okunur",
-        "relatedTopics": "İlgili Konular"
+        "title": "Bu infografiği paylaş"
       },
       "cta": {
         "title": "Daha Fazla Ergo İnfografiki Keşfet",
-        "description": "Ergo'nun PoW, eUTXO akıllı sözleşmeleri, depolama kirası, gizlilik ve daha fazlası için görsel rehberler keşfedin.",
-        "button": "Tüm İnfografiklere Göz At"
+        "description": "Ergo'nun PoW, eUTXO akıllı sözleşmeleri, depolama kirası, gizlilik ve daha fazlası için görsel rehberler keşfedin."
       }
+    },
+    "faq": {
+      "items": [
+        {
+          "question": "Ergo ekosistemi nedir?",
+          "answer": "Ergo blok zinciri üzerinde kurulan her şeydir: DeFi protokolleri, NFT pazar yerleri, geliştirici araçları, cüzdanlar ve topluluk projeleri."
+        },
+        {
+          "question": "Ergo'da hangi DeFi projeleri var?",
+          "answer": "En bilinenleri SigmaUSD stablecoin'i, borç verme protokolleri ve oracle havuzlarıdır. ErgoDEX ve Spectrum, Ergo'daki borsaların geçmişine aittir. Gerçek para kullanmadan önce projenin güncel durumunu kontrol edin."
+        },
+        {
+          "question": "Hangi cüzdanlar Ergo'yu destekler?",
+          "answer": "En çok kullanılanlar Nautilus ve SAFEW (tarayıcı), Satergo (masaüstü) ve Ergo Wallet'tır (mobil)."
+        },
+        {
+          "question": "Ergo'da NFT pazar yerleri var mı?",
+          "answer": "Evet. SkyHarbor gibi pazar yerlerinde Ergo üzerinde NFT oluşturup alım satım yapabilirsiniz. Bir şey listelemeden önce pazar yerinin hâlâ çalıştığını kontrol edin."
+        }
+      ]
     }
-  },
-  "ecosystemGrants": {
-    "title": "Ekosistem Hibeleri",
-    "description": "Ergo ekosistemi geliştirmesi için finansman fırsatları",
-    "subtitle": "Topluluk desteğiyle blokzincirin geleceğini inşa edin"
-  },
-  "ecosystemMap": {
-    "title": "Ekosistem Haritası",
-    "description": "Ergo ekosisteminin interaktif görselleştirmesi",
-    "subtitle": "Projeleri, araçları ve hizmetleri keşfedin"
-  },
-  "ecosystemMining": {
-    "title": "Ekosistem Madenciliği",
-    "description": "Ergo madencileri için madencilik havuzları, araçlar ve kaynaklar",
-    "subtitle": "ERG madenciliğine başlamak için ihtiyacınız olan her şey"
   },
   "ecosystemData": {
     "spectrum-finance": {
@@ -454,7 +286,7 @@
     "sigmausd": {
       "name": "SigmaUSD",
       "description": "AgeUSD protokolünü uygulayan ilk eUTXO tabanlı stablecoin. Amerikan dolarına sabitlenmiş olup kayan rezerv oranıyla (%400-%800) ERG tarafından teminatlandırılmıştır.",
-      "longDescription": "SigmaUSD, Ergo blokzincirinde AgeUSD protokolüne öncülük eden çığır açıcı bir algoritmik stablecoin'dir. Genişletilmiş UTXO modeli üzerine inşa edilmiş ilk stablecoin olarak, merkezi rezervlere veya güvenilir üçüncü taraflara dayanmadan merkeziyetsiz finansın fiyat istikrarını nasıl sağlayabileceğini göstermektedir.\n\nProtokol, dolar sabitini benzersiz bir çift token mekanizması aracılığıyla sürdürür: SigmaUSD (stablecoin) ve SigRSV (rezerv coin). Kullanıcılar teminat olarak ERG yatırarak SigmaUSD basar; rezerv sağlayıcılar ise fiyat oynaklığını absorbe etmek için SigRSV basar. Sistem, piyasa stresi dönemlerinde bile güçlü fazla teminatlandırmayı sağlamak için %400 ile %800 arasında kayan bir rezerv oranını sürdürür.\n\nSigmaUSD'yi diğer stablecoin'lerden ayıran özellik, bireysel kullanıcılar için tasfiye riski olmaksızın tamamen merkeziyetsiz tasarımıdır. Fiyat verileri, merkezi oracle'lara bağımlılığı ortadan kaldıran Ergo'nun güvensiz Oracle Havuzları'ndan gelir. Protokolün tamamı zincir üstünde doğrulanan akıllı sözleşmelerde çalışır ve şeffaf rezerv oranları herkese görünürdür. Bu durum, SigmaUSD'yi Ergo DeFi ekosistemi için karşı taraf riski olmadan öngörülebilir değer depolama ve işlemlere olanak tanıyan ideal bir istikrarlı değer birimi haline getirir.",
+      "longDescription": "SigmaUSD, Ergo blok zincirinde AgeUSD protokolüne öncülük eden algoritmik bir stablecoin'dir. Genişletilmiş UTXO modeli üzerindeki ilk stablecoin'lerden biri olarak, merkeziyetsiz finansın merkezî rezervlere veya güvenilir üçüncü taraflara dayanmadan fiyat istikrarını nasıl hedefleyebileceğini gösterir.\n\nProtokol dolar sabitini iki token ile korur: SigmaUSD (stablecoin) ve SigRSV (rezerv coin). Kullanıcılar ERG'yi teminat yatırarak SigmaUSD basar; rezerv sağlayıcıları ise fiyat oynaklığını karşılamak için SigRSV basar. Sistem, %400 ile %800 arasında değişen bir rezerv oranı tutar ve piyasa stresinde bile sağlam bir aşırı teminat hedefler.\n\nSigmaUSD'yi diğer stablecoin'lerden ayıran, saklama gerektirmeyen ve kullanıcı bazında tasfiye içermeyen tasarımıdır. Fiyat verileri Ergo'nun oracle havuzlarından gelir; bu da merkezî oracle'lara bağımlılığı azaltır. Protokol, zincir üzerinde doğrulanabilen akıllı sözleşmelerle çalışır ve rezerv oranını herkes görebilir. Bu, SigmaUSD'yi Ergo DeFi ekosistemi için yararlı, istikrarlı bir hesap birimi yapar; yine de protokol, likidite, oracle ve piyasa riskleri hesaba katılmalıdır.",
       "features": [
         "Algoritmik Stablecoin",
         "ERG Teminatlandırmalı",
@@ -479,21 +311,21 @@
     "rosen-bridge": {
       "name": "Rosen Bridge",
       "description": "Ergo ile Cardano, Bitcoin Runes ve Dogecoin gibi diğer blokzincirler arasında zincirler arası varlık transferleri için açık kaynaklı protokol.",
-      "longDescription": "Rosen Bridge, Ergo ile Cardano, Bitcoin, Dogecoin ve Ethereum dahil birden fazla blokzincir ağı arasında güvensiz varlık transferlerini mümkün kılan merkeziyetsiz bir zincirler arası protokoldür. NiPoPoW'lar (İş Kanıtı'nın Etkileşimsiz Kanıtları) gibi son teknoloji kriptografik teknikler üzerine inşa edilen Rosen Bridge, merkezi gözetmenlere veya federe çoklu imzalara olan ihtiyacı ortadan kaldırır.\n\nKöprü, bağlı zincirler genelindeki işlemleri izleyen bağımsız Watchers ağı aracılığıyla çalışır. Bu Watchers, herhangi bir tek tarafın güvenine ihtiyaç duymadan zincirler arası transferleri doğrulamak için kriptografik kanıtlar kullanır. Protokolün güvenlik modeli, akıllı sözleşmelere yerleştirilmiş ekonomik teşvikler ve kriptografik garantiler sayesinde Watchers'ın çoğunluğu tehlikeye girse bile güçlü kalmaya devam edecek şekilde tasarlanmıştır.\n\nRosen Bridge, her iki yönde de sarılı varlıkları destekleyerek kullanıcıların Bitcoin, ADA ve diğer token'ları Ergo'nun DeFi ekosistemine getirmesine olanak tanırken ERG ve Ergo yerel token'larının diğer zincirlerde kullanılmasını da sağlar. Köprünün açık kaynaklı mimarisi, herkesin bir Watcher düğümü çalıştırabileceği, ağ güvenliğine katkıda bulunabileceği ve ücret kazanabileceği anlamına gelir. Bu merkeziyetsiz zincirler arası birlikte çalışabilirlik yaklaşımı, Rosen Bridge'i DeFi'nin çok zincirli geleceği için kritik altyapı olarak konumlandırır.",
+      "longDescription": "Rosen Bridge; Cardano, Bitcoin, Dogecoin ve Ethereum dahil diğer blok zincirleri ile Ergo arasında varlık taşıyan açık kaynaklı bir protokoldür. Mutabakatı Ergo üzerinde çalıştığından, bağlanan ağların kendi akıllı sözleşmelerine neredeyse hiç ihtiyacı olmaz.\n\nKöprüyü iki grup ayakta tutar. Gözlemciler bağlı ağları izler ve yatırılan tutarları Ergo'ya bildirir. Teminat kilitleyen herkes gözlemci olabilir; doğru bildirimler ücretlerden pay kazandırır. Muhafızlar, yeni üyeleri kendisi kabul eden federatif bir gruptur. Bildirimleri kontrol eder, ödeme üzerinde anlaşır ve birlikte imzalarlar. Hiç kimse fonları tek başına hareket ettiremez ve kötü davranan muhafız teminatını kaybeder, ancak köprü çoğunluğun dürüst olmasına dayanır.\n\nSarılı varlıklar iki yönde de çalışır: Bitcoin, ADA ve diğer token'lar Ergo'nun DeFi'sinde, ERG ve Ergo token'ları da diğer ağlarda kullanılabilir. Her köprüde olduğu gibi fonlar risk altındadır: güncel durumu ve ücretleri kontrol edin, küçük bir tutarla başlayın.",
       "features": [
         "Zincirler Arası Transferler",
         "Çoklu Blokzincir Desteği",
         "Merkeziyetsiz Watchers",
-        "Güvensiz Köprü"
+        "Muhafızlar birlikte imzalar"
       ],
       "faq": [
         {
           "question": "Rosen Bridge nedir?",
-          "answer": "Rosen Bridge, merkezi gözetmenlere dayanmadan Ergo ile Cardano, Bitcoin ve Ethereum gibi diğer blokzincirler arasında varlık aktarmak için merkeziyetsiz bir protokoldür."
+          "answer": "Rosen Bridge, Ergo ile Cardano, Bitcoin ve Ethereum gibi diğer blok zincirleri arasında varlık aktarmaya yarayan açık kaynaklı bir protokoldür. Transferleri federatif bir muhafız grubu birlikte imzalar; yani tek bir emanetçi yoktur."
         },
         {
           "question": "Rosen Bridge nasıl çalışır?",
-          "answer": "Rosen Bridge, zincirler arası işlemleri kriptografik olarak doğrulayan bir Watchers ağı kullanır. NiPoPoWs teknolojisi, tam blokzincir verisine ihtiyaç duymadan güvensiz doğrulamaya olanak tanır."
+          "answer": "Gözlemciler, bağlı ağlarda yatırılan tutarları Ergo'ya bildirir. Muhafızlar bu bildirimleri kontrol eder, ödeme üzerinde anlaşır ve çoklu imza veya eşik imzasıyla imzalar."
         },
         {
           "question": "Rosen Bridge hangi blokzincirleri destekliyor?",
@@ -504,7 +336,7 @@
     "ergomixer": {
       "name": "ErgoMixer",
       "description": "Kripto sektöründe ilk etkileşimsiz, emanetsiz mixer. Gelişmiş gizlilik için Sigma protokollerini kullanarak kullanıcıların token'ları özel olarak göndermesine olanak tanır.",
-      "longDescription": "ErgoMixer, dünyanın ilk etkileşimsiz, emanetsiz token mixer'ını tanıtan öncü bir gizlilik aracıdır. Koordineli katılım veya güvenilir operatörler gerektiren geleneksel mixer'ların aksine ErgoMixer, tamamen güvensiz işlem gizleme sağlamak için Sigma Protokollerinden yararlanır.\n\nMixer, gönderen ve alıcı adresleri arasındaki zincir üstü bağlantıyı kesen bir şekilde kullanıcı işlemlerini havuzlayarak çalışır. Kullanıcılar token'ları karıştırma sözleşmelerine yatırır ve yapılandırılabilir sayıda karıştırma turunu tamamladıktan sonra yeni adreslere çeker. Tüm süreç, Sigma Protokolleri üzerine inşa edilmiş sıfır bilgi kanıtlarıyla güvence altına alındığından ne mixer operatörleri ne de blokzincir gözlemcileri yatırımlar ile çekimler arasındaki bağlantıyı izleyebilir.\n\nErgoMixer, yalnızca ERG'yi değil Ergo blokzincirinde verilen yerel token'ları da destekleyerek tüm ekosistem için kapsamlı bir gizlilik çözümü haline gelir. Etkileşimsiz tasarım, kullanıcıların diğer katılımcılarla eş zamanlı olarak çevrimiçi olmasına gerek olmadığı anlamına gelir. Bu, önceki karıştırma uygulamalarına göre önemli bir ilerlemeyi temsil eder ve kullanıcı egemenliğine saygı gösterirken şeffaf blokzincir mimarisiyle uyumlu kalarak pratik gizlilik uygulamaları oluşturmada Ergo'nun kriptografik temellerinin gücünü gösterir.",
+      "longDescription": "ErgoMixer, ERG ve Ergo token'ları için açık kaynaklı, emanet gerektirmeyen bir karıştırıcıdır. Koordinatör gerektirmeyen ve katılımcıların aynı anda çevrimiçi olmasını istemeyen ZeroJoin protokolünü kullanır.\n\nCoin'leriniz bir karıştırma sözleşmesine girer ve diğer kullanıcıların coin'leriyle birkaç turdan geçer. Sigma protokollerine dayanan halka imzalar, turdaki hangi coin'in size ait olduğunu gizler. Son turdan sonra yeni bir adrese çekersiniz ve zincirdeki doğrudan bağ kopar. Program kendi cihazınızda çalışır, anahtarlarınız da orada kalır.\n\nKarıştırmanın sınırları vardır. Tutarlar ve token türleri görünür kalır, sonuç aynı tutarı kaç kişinin karıştırdığına bağlıdır ve hızlı çekimler ya da yeniden kullanılan adresler gibi alışkanlıklar sizi ele verebilir. Yeterli sayıda tur kullanın, adımlar arasında bekleyin ve karıştırılmış coin'leri göndermeden önce ülkenizin ve kullandığınız hizmetlerin kurallarını kontrol edin.",
       "features": [
         "Emanetsiz Karıştırma",
         "Token Gizliliği",
@@ -518,7 +350,7 @@
         },
         {
           "question": "ErgoMixer güvenli mi?",
-          "answer": "Evet, ErgoMixer emanetsizdir; yani fonlarınızı her zaman siz kontrol edersiniz. Karıştırma süreci, herhangi bir üçüncü tarafa güvenmeden matematiksel olarak gizliliği garanti eden kriptografik kanıtlar kullanır."
+          "answer": "ErgoMixer emanet almaz: coin'lerinizi yalnızca sizin anahtarlarınız harcayabilir. Kriptografi, karışımdaki hangi coin'in size ait olduğunu gizler, ancak gizlilik hiçbir zaman mutlak değildir: kaç kişinin karıştırma yaptığına ve coin'leri sonradan nasıl harcadığınıza bağlıdır. Bazı hizmetler karıştırılmış coin'leri kabul etmez."
         },
         {
           "question": "Hangi token'ları karıştırabilirim?",
@@ -555,7 +387,7 @@
     "duckpools": {
       "name": "DuckPools",
       "description": "Algoritmik borç verme havuzlarına sahip teminatlandırılmış borç verme platformu. Kullanıcılar gelir elde etmek veya ERG teminatı karşılığında varlık ödünç almak için ERG veya yerel varlıklar sağlar.",
-      "longDescription": "DuckPools, Ergo blokzincirine geleneksel borç verme mekaniklerini getiren merkeziyetsiz bir borç verme protokolüdür. Platform, kullanıcıların getiri elde etmek için ERG ve diğer yerel varlıkları algoritmik borç verme havuzlarına yatırmasına olanak tanırken borçlular fazla teminatlandırılmış pozisyonlar sağlayarak likiditeye erişebilir.\n\nProtokol, teminat oranlarının ve tasfiye eşiklerinin adil ve şeffaf kalmasını sağlamak için doğru, güven minimizeye edilmiş fiyat beslemeleri için Ergo'nun Oracle Havuzları'nı kullanır. Faiz oranları, manuel müdahale olmaksızın arz ve talebi dengeleyen havuz kullanımına göre algoritmik olarak ayarlanır. Tüm borç verme mantığı denetlenmiş ErgoScript akıllı sözleşmeleri aracılığıyla yürütülür; bu da deterministik sonuçlar sağlar ve hesap tabanlı sistemlerde yaygın olan yeniden giriş saldırılarını ortadan kaldırır.\n\nDuckPools, eUTXO modelinin gelişmiş güvenlik garantileriyle karmaşık DeFi yapı taşlarını nasıl destekleyebildiğini gösterir. Her kredi, açık duruma sahip ayrı bir UTXO olarak temsil edilir; bu da pozisyonların denetlenmesini ve doğrulanmasını kolaylaştırır. Platform birden fazla teminat türünü destekler ve ekosistem genelinde bileşik getiri stratejilerini mümkün kılmak için diğer Ergo DeFi protokolleriyle entegre olacak şekilde tasarlanmıştır.",
+      "longDescription": "DuckPools, geleneksel kredi mekanizmalarını Ergo blok zincirine getiren merkeziyetsiz bir kredi protokolüdür. Kullanıcılar getiri elde etmek için ERG ve diğer yerel varlıkları algoritmik kredi havuzlarına yatırır; borç alanlar ise borçtan daha yüksek teminat göstererek likiditeye erişir.\n\nProtokol, güven gereksinimini azaltan fiyat verilerini Ergo'nun oracle havuzlarından alır; böylece teminat oranları ve tasfiye eşikleri şeffaf kalır. Faiz oranları havuz kullanımına göre algoritmik olarak ayarlanır ve arz ile talebi elle müdahale olmadan dengeler. Kredi mantığı ErgoScript akıllı sözleşmelerinde çalışır: sonuçlar belirlenimcidir ve hesap tabanlı sistemlerde yaygın olan yeniden giriş alanı daralır.\n\nDuckPools, eUTXO modelinin açık durumlu karmaşık DeFi bileşenlerini nasıl destekleyebildiğini gösterir. Her kredi ayrı bir UTXO'dur; bu da pozisyonları incelemeyi ve doğrulamayı kolaylaştırır. Platform birden çok teminat türünü destekler ve diğer Ergo DeFi protokolleriyle birlikte çalışacak şekilde tasarlanmıştır. Yine de kredi protokolleri, paranızın risk altında olduğu DeFi yazılımlarıdır.",
       "features": [
         "Borç Verme Havuzları",
         "Teminatlandırılmış Krediler",
@@ -925,6 +757,22 @@
     "emailCapture": {
       "title": "Ekosistem Güncellemeleriyle Bağlantıda Kalın",
       "description": "Yeni dApp'ler, protokol güncellemeleri ve ekosistem gelişmeleri hakkında bildirim alın"
+    },
+    "liquidityNotice": {
+      "title": "Ergo DeFi ekosisteminde likidite henüz düşük.",
+      "text": "“Çalışıyor” ifadesi uygulamaya erişilebildiği anlamına gelir, piyasasının derin olduğu anlamına gelmez. Takas yapmadan veya likidite sağlamadan önce likiditeyi, makası ve 24 saatlik hacmi kontrol edin."
+    },
+    "lastChecked": "Durum {date} tarihinde kontrol edildi",
+    "agentBanner": {
+      "title": "Ajanlar için bir dApp mi geliştiriyorsunuz?",
+      "text": "Ergo’nun ajan ekonomisi altyapısı (Note’lar, rezervler, kabul koşulları) geliştirmeye açık. Test ağındaki örnek demolara bakın.",
+      "cta": "Test ağı demoları"
+    },
+    "check": {
+      "down": "Son kontrolde siteye ulaşılamadı",
+      "gone": "Sayfa bulunamadı (404)",
+      "script": "Yalnızca JavaScript ile açılıyor",
+      "sunset": "Kapanış duyuruldu"
     }
   },
   "mapClient": {
@@ -933,7 +781,7 @@
       "subtitle": "Ergo projelerinin, araçlarının ve ekiplerinin görsel haritası. Kümeleri keşfedin, kategoriye göre filtreleyin ve neler inşa edildiğini keşfedin.",
       "projects": "proje",
       "categories": "kategoriler",
-      "trending": "trend"
+      "trending": "öne çıkan"
     },
     "buttons": {
       "browseEcosystem": "Ekosisteme Göz At",
@@ -941,7 +789,7 @@
     },
     "controls": {
       "searchPlaceholder": "Proje ara...",
-      "trendingLabel": "Trend"
+      "trendingLabel": "Öne çıkan"
     },
     "navigation": {
       "jumpTo": "Atla:",
@@ -950,23 +798,8 @@
     },
     "map": {
       "noProjectsFound": "Proje bulunamadı",
-      "open": "Aç",
-      "close": "Kapat"
+      "open": "Aç"
     },
-    "legend": "Açıklama:",
-    "categories": {
-      "DEFI": "DEFI",
-      "INFRASTRUCTURE": "INFRASTRUCTURE",
-      "ORACLES": "ORACLES",
-      "PRIVACY": "PRIVACY",
-      "NFT": "NFT",
-      "WALLETS": "WALLETS",
-      "DAO": "DAO",
-      "TOOLS": "TOOLS"
-    },
-    "download": {
-      "png": "PNG",
-      "svg": "SVG"
-    }
+    "legend": "Açıklama:"
   }
 }

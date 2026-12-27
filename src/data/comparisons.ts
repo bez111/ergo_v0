@@ -1,5 +1,4 @@
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
+ 
 /**
  * Comparison data for "Ergo vs X" landing pages
  * Used to generate /compare/ergo-vs-[competitor] pages
@@ -7,7 +6,7 @@
  * Matrix data is sourced from blockchain-matrix.ts (single source of truth)
  */
 
-import { getComparisonMatrix, chains, type ChainId } from './blockchain-matrix';
+import { getComparisonMatrix, type ChainId } from './blockchain-matrix';
 
 export interface ComparisonRow {
   feature: string;
@@ -265,7 +264,7 @@ export const comparisons: ComparisonData[] = [
     slug: "cardano",
     name: "Cardano",
     logo: "/logos/cardano.svg",
-    color: "#2F6DFE",
+    color: "#3773FE",
     
     seoTitle: "Ergo vs Cardano: eUTXO Cousins with Different Philosophies",
     seoDescription: "Compare Ergo and Cardano: both use eUTXO, but Ergo has PoW consensus, storage rent, fair launch, and native Sigma Protocols privacy.",
@@ -288,7 +287,7 @@ export const comparisons: ComparisonData[] = [
         },
         {
           title: "Fair Launch",
-          description: "No ICO, no premine, no VC allocation - Ergo's distribution is earned through mining",
+          description: "No ICO, no premine, no investor allocation: 95.57% goes to miners, 4.43% went to a treasury",
           icon: "Scale",
         },
         {
@@ -315,7 +314,7 @@ export const comparisons: ComparisonData[] = [
       },
       {
         title: "Token Distribution",
-        content: "Cardano had an ICO and foundation allocation. Ergo had no ICO, no premine, and no VC investors. All ERG is earned through mining, similar to Bitcoin's distribution model.",
+        content: "Cardano had an ICO and foundation allocation. Ergo had no ICO, no premine, and no VC investors. ERG is issued block by block: 95.57% to miners and 4.43% to a treasury, which was paid out during the first 2.5 years.",
         ergoAdvantage: "No insider advantage. Everyone competes on equal terms from day one.",
       },
       {
@@ -468,7 +467,7 @@ export const comparisons: ComparisonData[] = [
         },
         {
           title: "Fair Launch",
-          description: "No founders reward or dev tax - all coins earned through mining",
+          description: "No ICO, no premine, no investor allocation: 95.57% goes to miners, 4.43% went to a treasury",
           icon: "Scale",
         },
         {
@@ -490,7 +489,7 @@ export const comparisons: ComparisonData[] = [
       },
       {
         title: "Tokenomics",
-        content: "Zcash had a 20% 'founders reward' going to the company and investors. Ergo had no founders reward, no dev tax - all coins are mined fairly like Bitcoin.",
+        content: "Zcash sent 20% of block rewards to founders and investors in its first four years, and later to a development fund. Ergo had no ICO and no premine. ERG is issued block by block: 95.57% to miners and 4.43% to a treasury, which was paid out during the first 2.5 years.",
         ergoAdvantage: "Aligned incentives with no insider advantages.",
       },
     ],
@@ -568,7 +567,7 @@ export const comparisons: ComparisonData[] = [
       },
       {
         title: "Token Distribution",
-        content: "Solana had significant VC funding and insider allocation. Nearly 50% of tokens went to insiders before public availability. Ergo had no ICO, no premine, no VC - all tokens are mined.",
+        content: "Solana had significant VC funding and insider allocation. Nearly 50% of tokens went to insiders before public availability. Ergo had no ICO, no premine, no VC. ERG is issued block by block: 95.57% to miners and 4.43% to a treasury, which was paid out during the first 2.5 years.",
         ergoAdvantage: "No insider advantage. Fair competition from day one.",
       },
       {
@@ -602,7 +601,7 @@ export const comparisons: ComparisonData[] = [
     slug: "cbdc",
     name: "CBDCs",
     logo: "/logos/cbdc.svg",
-    color: "#DC2626",
+    color: "#E04040",
     
     seoTitle: "Ergo vs CBDCs: Decentralized Money vs Central Bank Digital Currencies",
     seoDescription: "Compare Ergo blockchain with Central Bank Digital Currencies: privacy, censorship resistance, programmable money, and financial freedom.",
@@ -708,7 +707,7 @@ export const comparisons: ComparisonData[] = [
       points: [
         {
           title: "Fair Distribution",
-          description: "All ERG is mined - no insider allocation, no ICO, no premine",
+          description: "No ICO, no premine, no investor allocation: 95.57% goes to miners, 4.43% went to a treasury",
           icon: "Scale",
         },
         {
@@ -735,7 +734,7 @@ export const comparisons: ComparisonData[] = [
     sections: [
       {
         title: "Token Distribution",
-        content: "Typical VC chains allocate 40-60% of tokens to insiders: founders, team, advisors, and VCs. These tokens unlock over time, creating constant sell pressure. Ergo has zero insider allocation - all ERG is mined through PoW.",
+        content: "Typical VC chains allocate 40-60% of tokens to insiders: founders, team, advisors, and VCs. These tokens unlock over time, creating constant sell pressure. Ergo has no investor allocation. ERG is issued block by block: 95.57% to miners and 4.43% to a treasury, which was paid out during the first 2.5 years.",
         ergoAdvantage: "No token unlocks, no insider dumps. Supply is predictable and fair.",
       },
       {
@@ -759,7 +758,7 @@ export const comparisons: ComparisonData[] = [
       },
       {
         question: "How is Ergo funded without VCs?",
-        answer: "Ergo has a treasury funded by a portion of block rewards (similar to Zcash's approach but without founders reward). This provides sustainable development funding without insider control.",
+        answer: "The Ergo Foundation received 4.43% of the total supply, released by a contract during the first 2.5 years. Those payments have ended, and no investor holds a reserved share.",
       },
       {
         question: "Why does fair launch matter?",
@@ -827,7 +826,7 @@ export const comparisons: ComparisonData[] = [
       { feature: "Long-term Security", ergo: "Storage rent + fees", competitor: "Fees only", ergoAdvantage: true, notes: "Storage rent ensures miner income" },
       { feature: "Light Clients", ergo: "NiPoPoWs (trustless)", competitor: "SPV (trust-based)", ergoAdvantage: true, notes: "NiPoPoWs are cryptographically secure" },
       { feature: "Fair Launch", ergo: "Yes (no premine)", competitor: "Yes (no premine)", notes: "Both have fair launches" },
-      { feature: "DeFi Ecosystem", ergo: "Active (Spectrum, SigmaUSD)", competitor: "None", ergoAdvantage: true, notes: "Ergo has working DeFi" },
+      { feature: "DeFi Ecosystem", ergo: "Active (SigmaUSD, oracle pools)", competitor: "None", ergoAdvantage: true, notes: "Ergo has working DeFi" },
     ],
     
     sections: [
@@ -884,7 +883,7 @@ export const comparisons: ComparisonData[] = [
     slug: "ravencoin",
     name: "Ravencoin",
     logo: "/logos/ravencoin.svg",
-    color: "#384182",
+    color: "#787EAA",
     
     seoTitle: "Ergo vs Ravencoin: Smart Contracts, Privacy & Token Features Compared",
     seoDescription: "Ergo vs Ravencoin comparison: eUTXO smart contracts vs asset-focused scripting, privacy features, DeFi capabilities, and sustainability.",
@@ -990,7 +989,7 @@ export const comparisons: ComparisonData[] = [
     slug: "litecoin",
     name: "Litecoin",
     logo: "/logos/litecoin.svg",
-    color: "#345D9D",
+    color: "#5D7DB1",
     
     seoTitle: "Ergo vs Litecoin: Smart Contracts, Privacy & Features Compared",
     seoDescription: "Ergo vs Litecoin comparison: eUTXO smart contracts vs simple payments, Sigma Protocols vs MWEB privacy, and DeFi capabilities.",
@@ -1112,11 +1111,11 @@ export const comparisons: ComparisonData[] = [
     
     summary: {
       headline: "Grassroots PoW vs VC-Backed PoS",
-      subheadline: "Avalanche raised $290M+ from VCs with insider allocations. Ergo had zero pre-mine, zero VC money - just fair mining from block 1.",
+      subheadline: "Avalanche raised $290M+ from VCs with insider allocations. Ergo had no pre-mine and no VC money: anyone could mine from block 1.",
       points: [
         {
           title: "Token Distribution",
-          description: "Ergo: 100% mined, no pre-mine. Avalanche: 50% to insiders/team/foundation",
+          description: "Ergo: 95.57% to miners, 4.43% treasury. Avalanche: about 50% to team, foundation and investors",
           icon: "PieChart",
         },
         {
@@ -1139,7 +1138,7 @@ export const comparisons: ComparisonData[] = [
     
     matrixRows: [
       { feature: "Consensus", ergo: "Autolykos PoW", competitor: "Avalanche PoS", ergoAdvantage: true, notes: "PoW is more censorship-resistant" },
-      { feature: "Token Distribution", ergo: "100% mined", competitor: "~50% insider allocation", ergoAdvantage: true, notes: "Fair launch vs ICO" },
+      { feature: "Token Distribution", ergo: "95.57% to miners, 4.43% treasury", competitor: "~50% insider allocation", ergoAdvantage: true, notes: "Fair launch vs ICO" },
       { feature: "VC Funding", ergo: "None", competitor: "$290M+ raised", ergoAdvantage: true, notes: "No VC influence on Ergo" },
       { feature: "Validator Requirements", ergo: "GPU (any)", competitor: "2000 AVAX (~$50K)", ergoAdvantage: true, notes: "Lower barrier to participate" },
       { feature: "Smart Contracts", ergo: "ErgoScript (eUTXO)", competitor: "Solidity (EVM)", notes: "Different paradigms" },
@@ -1153,7 +1152,7 @@ export const comparisons: ComparisonData[] = [
     sections: [
       {
         title: "Token Distribution & Fairness",
-        content: "Avalanche conducted multiple funding rounds, raising over $290M from VCs including Andreessen Horowitz, Polychain, and Three Arrows Capital. Approximately 50% of tokens went to team, foundation, and investors. Ergo had zero pre-mine, zero ICO - every ERG was mined through PoW, ensuring no insider advantage.",
+        content: "Avalanche conducted multiple funding rounds, raising over $290M from VCs including Andreessen Horowitz, Polychain, and Three Arrows Capital. Approximately 50% of tokens went to team, foundation, and investors. Ergo had no ICO and no premine. ERG is issued block by block: 95.57% to miners and 4.43% to a treasury, which was paid out during the first 2.5 years.",
         ergoAdvantage: "True fair launch with no insider allocation or VC influence.",
       },
       {
@@ -1204,7 +1203,7 @@ export const comparisons: ComparisonData[] = [
     slug: "algorand",
     name: "Algorand",
     logo: "/logos/algorand.svg",
-    color: "#000000",
+    color: "#D4D4D4",
     
     seoTitle: "Ergo vs Algorand: Decentralized PoW vs Corporate PoS Compared",
     seoDescription: "Ergo vs Algorand comparison: grassroots PoW vs MIT-backed PoS, fair launch vs foundation control, and true decentralization vs corporate blockchain.",
@@ -1228,7 +1227,7 @@ export const comparisons: ComparisonData[] = [
         },
         {
           title: "Token Distribution",
-          description: "Ergo: 100% mined. Algorand: foundation controls billions of ALGO",
+          description: "Ergo: 95.57% to miners, 4.43% treasury. Algorand: foundation controls billions of ALGO",
           icon: "PieChart",
         },
         {
@@ -1246,7 +1245,7 @@ export const comparisons: ComparisonData[] = [
     
     matrixRows: [
       { feature: "Consensus", ergo: "Autolykos PoW", competitor: "Pure PoS", ergoAdvantage: true, notes: "PoW is more censorship-resistant" },
-      { feature: "Token Distribution", ergo: "100% mined", competitor: "Foundation-controlled", ergoAdvantage: true, notes: "Fair launch vs controlled release" },
+      { feature: "Token Distribution", ergo: "95.57% to miners, 4.43% treasury", competitor: "Foundation-controlled", ergoAdvantage: true, notes: "Fair launch vs controlled release" },
       { feature: "Governance", ergo: "Community", competitor: "Foundation-led", ergoAdvantage: true, notes: "No central authority on Ergo" },
       { feature: "Relay Nodes", ergo: "Not required", competitor: "Foundation-run", ergoAdvantage: true, notes: "Ergo is fully permissionless" },
       { feature: "Smart Contracts", ergo: "ErgoScript (eUTXO)", competitor: "TEAL/PyTeal", notes: "Different paradigms" },
@@ -1265,7 +1264,7 @@ export const comparisons: ComparisonData[] = [
       },
       {
         title: "Token Distribution",
-        content: "Algorand's tokenomics include foundation reserves, ecosystem funds, and controlled release schedules - all managed by a central entity. Ergo's entire supply was distributed through mining, with no pre-mine, no foundation allocation, and no controlled release.",
+        content: "Algorand's tokenomics include foundation reserves, ecosystem funds, and controlled release schedules - all managed by a central entity. Ergo's supply enters circulation through mining, with no pre-mine and no allocation to investors; the 4.43% treasury was funded from block rewards.",
         ergoAdvantage: "Fair distribution with no central entity controlling supply.",
       },
       {
@@ -1312,13 +1311,4 @@ export const comparisons: ComparisonData[] = [
 // Helper functions
 export function getComparisonBySlug(slug: string): ComparisonData | undefined {
   return comparisons.find((c) => c.slug === slug);
-}
-
-export function getAllComparisonSlugs(): string[] {
-  return comparisons.map((c) => c.slug);
-}
-
-export function getRelatedInfographicTags(slug: string): string[] {
-  const comparison = getComparisonBySlug(slug);
-  return comparison?.relatedTags || [];
 }

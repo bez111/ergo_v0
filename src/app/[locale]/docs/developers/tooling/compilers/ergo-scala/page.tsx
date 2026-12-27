@@ -1,48 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React, { useState } from "react";
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-3 right-3 p-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors duration-200"
-      title="Copy to clipboard"
-    >
-      {copied ? (
-        <Check className="w-4 h-4 text-green-400" />
-      ) : (
-        <Copy className="w-4 h-4 text-gray-300" />
-      )}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "text" }: { children: string; language?: string }) => (
-  <div className="relative bg-gray-900 border border-gray-700 rounded-lg overflow-hidden mb-6">
-    <CopyButton text={children} />
-    <pre className="p-4 overflow-x-auto">
-      <code className={`language-${language} text-sm`}>
-        {children}
-      </code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/tooling/compilers/ergo-scala")
 
 export default function ErgoScalaPage() {
   return (
@@ -74,7 +36,7 @@ export default function ErgoScalaPage() {
 
         <h2 className="text-2xl font-bold text-cyan-400 mb-4">Usage</h2>
 
-        <CodeBlock language="scala">
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">
 {`libraryDependencies += "org.ergoplatform" %% "ergo-scala-compiler" % "0.0.0-32-aaadbee1-SNAPSHOT",`}
         </CodeBlock>
 
@@ -100,7 +62,7 @@ export default function ErgoScalaPage() {
           Ergo contract code can be compiled with <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400">ErgoScalaCompiler.contract</code> call:
         </div>
 
-        <CodeBlock language="scala">
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">
 {`import org.ergoplatform.compiler.ErgoScalaCompiler
 
 // Define a function that takes token id, amount, and buyer's public key as input parameters and returns an ErgoContract.
@@ -138,7 +100,7 @@ def buyerContract(
           </a>. Verified contract code can be compiled by providing the method call where contract code resides.
         </div>
 
-        <CodeBlock language="scala">
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">
 {`/**
  * This function creates a new instance of the buyer contract, compiled with the provided parameters.
  * @param tokenId - the id of the token to be exchanged
@@ -163,7 +125,7 @@ def buyerContractInstance(tokenId: Coll[Byte], tokenAmount: Long, pkA: SigmaProp
           where <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400">buyer</code> method holds verified smart contract:
         </div>
 
-        <CodeBlock language="scala">
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">
 {`/**
   * Function that returns a SigmaProp indicating whether a buyer can spend the funds locked in a box.
   * A buyer can spend the funds if either the buyerPk is provided, or if the OUTPUTS have a valid tokenData

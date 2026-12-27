@@ -1,4 +1,6 @@
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+
+export const metadata = docsMetadata("/docs/ecosystem/Standards/Identity-Security")
 
 export default function IdentitySecurityPage() {
   return (

@@ -1,130 +1,25 @@
 {
   "community": {
     "hero": {
-      "title": "COMMUNAUTÉ ERGO",
-      "description": "Rejoignez des développeurs, chercheurs et passionnés qui construisent l'avenir de la finance décentralisée. Votre voix compte dans l'évolution d'Ergo."
+      "title": "COMMUNAUTÉ ERGO"
     },
     "platforms": {
       "title": "CENTRES DE COMMUNICATION",
-      "labels": {
-        "members": "Membres",
-        "activity": "Activité"
-      },
       "discord": {
         "name": "Discord",
-        "description": "Discussions en temps réel, sessions AMA, support technique",
-        "members": "15K+",
-        "activity": "24/7",
-        "buttonText": "Rejoindre Discord",
-        "features": {
-          "liveChat": "Chat en direct",
-          "voiceChannels": "Canaux vocaux",
-          "developerSupport": "Support développeurs",
-          "communityEvents": "Événements communautaires"
-        }
+        "buttonText": "Rejoindre Discord"
       },
       "telegram": {
-        "name": "Telegram",
-        "description": "Mises à jour rapides, annonces, communauté mondiale",
-        "members": "12K+",
-        "activity": "Actif",
-        "buttonText": "Rejoindre Telegram",
-        "features": {
-          "instantUpdates": "Mises à jour instantanées",
-          "mobileFirst": "Mobile d'abord",
-          "globalReach": "Portée mondiale",
-          "newsAlerts": "Actualités & Alertes"
-        }
+        "name": "Telegram"
       },
       "reddit": {
-        "name": "Reddit",
-        "description": "Discussions approfondies, mèmes, contenu communautaire",
-        "members": "8K+",
-        "activity": "Quotidien",
-        "buttonText": "Visiter r/ergonauts",
-        "features": {
-          "longFormPosts": "Articles longs",
-          "communityVoting": "Vote communautaire",
-          "memesContent": "Mèmes & Contenu",
-          "discussions": "Discussions"
-        }
+        "name": "Reddit"
       },
       "forum": {
-        "name": "ErgoForum",
-        "description": "Discussions techniques, EIPs, gouvernance",
-        "members": "3K+",
-        "activity": "Hebdomadaire",
-        "buttonText": "Visiter le forum",
-        "features": {
-          "technicalDeepDives": "Analyses techniques approfondies",
-          "governance": "Gouvernance",
-          "eipDiscussions": "Discussions EIP",
-          "research": "Recherche"
-        }
-      }
-    },
-    "contributions": {
-      "title": "MATRICE DE CONTRIBUTION",
-      "description": "Chaque contribution renforce l'écosystème Ergo. Trouvez votre voie pour avoir un impact.",
-      "types": {
-        "development": {
-          "title": "Développement",
-          "description": "Créez des dApps, des outils et de l'infrastructure",
-          "tasks": {
-            "smartContracts": "Contrats intelligents",
-            "frontendApps": "Applications frontend",
-            "toolsLibraries": "Outils & Bibliothèques"
-          }
-        },
-        "content": {
-          "title": "Création de contenu",
-          "description": "Articles, vidéos, tutoriels, documentation",
-          "tasks": {
-            "technicalWriting": "Rédaction technique",
-            "videoContent": "Contenu vidéo",
-            "tutorials": "Tutoriels"
-          }
-        },
-        "support": {
-          "title": "Support communautaire",
-          "description": "Aidez les nouveaux arrivants et répondez aux questions",
-          "tasks": {
-            "userSupport": "Support utilisateur",
-            "onboarding": "Intégration",
-            "mentoring": "Mentorat"
-          }
-        },
-        "governance": {
-          "title": "Gouvernance",
-          "description": "Participez aux décisions du protocole",
-          "tasks": {
-            "eipReviews": "Révisions EIP",
-            "voting": "Vote",
-            "proposals": "Propositions"
-          }
-        },
-        "infrastructure": {
-          "title": "Infrastructure",
-          "description": "Gérez des nœuds, le minage, le support réseau",
-          "tasks": {
-            "nodeOperation": "Exploitation de nœuds",
-            "mining": "Minage",
-            "networkSecurity": "Sécurité réseau"
-          }
-        },
-        "research": {
-          "title": "Recherche",
-          "description": "Recherche protocolaire et améliorations",
-          "tasks": {
-            "academicResearch": "Recherche académique",
-            "protocolAnalysis": "Analyse du protocole",
-            "innovation": "Innovation"
-          }
-        }
+        "name": "ErgoForum"
       }
     },
     "guidelines": {
-      "title": "PROTOCOLE COMMUNAUTAIRE",
       "encouraged": {
         "title": "Comportements encouragés",
         "items": {
@@ -145,12 +40,6 @@
           "violatingRules": "Violation des règles spécifiques aux plateformes"
         }
       }
-    },
-    "cta": {
-      "title": "PRÊT À VOUS CONNECTER ?",
-      "description": "Rejoignez des milliers de développeurs, chercheurs et passionnés qui construisent l'avenir de la DeFi",
-      "joinDiscord": "Rejoindre Discord",
-      "exploreMore": "Explorer davantage"
     }
   },
   "communityClient": {
@@ -160,7 +49,6 @@
       "subtitle": "Rejoignez des développeurs, chercheurs et passionnés qui construisent l'avenir de la finance décentralisée. Votre voix compte dans l'évolution d'Ergo."
     },
     "platforms": {
-      "sectionTitle": "CENTRES DE COMMUNICATION",
       "followers": "Abonnés",
       "updates": "Mises à jour"
     },
@@ -184,36 +72,7 @@
       "clickForGuide": "Cliquer pour le guide détaillé"
     },
     "guidelines": {
-      "sectionTitle": "PROTOCOLE COMMUNAUTAIRE",
-      "positive": {
-        "title": "Comportements encouragés",
-        "items": [
-          "Discussions respectueuses et constructives",
-          "Aider les nouveaux arrivants et partager les connaissances",
-          "Contribuer aux projets et à la documentation",
-          "Fournir des retours constructifs",
-          "Respecter les règles de la communauté"
-        ]
-      },
-      "negative": {
-        "title": "Comportements déconseillés",
-        "items": [
-          "Spam, flooding ou contenu hors-sujet",
-          "Diffuser de fausses informations ou du FUD",
-          "Attaques personnelles ou harcèlement",
-          "Autopromotion excessive",
-          "Violation des règles spécifiques aux plateformes"
-        ]
-      }
-    },
-    "cta": {
-      "title": "Restez",
-      "titleHighlight": "Connecté",
-      "subtitle": "Recevez les dernières mises à jour, annonces et points forts de la communauté dans votre boîte mail",
-      "emailPlaceholder": "Entrez votre adresse e-mail",
-      "subscribe": "S'abonner",
-      "thankYou": "Merci pour votre inscription !",
-      "confirmationMessage": "Vous recevrez des mises à jour sur la communauté Ergo."
+      "sectionTitle": "PROTOCOLE COMMUNAUTAIRE"
     }
   }
 }

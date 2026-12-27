@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T13:21:00.727Z",
-  "documentCount": 63,
+  "generatedAt": "2026-12-26T12:26:44.699Z",
+  "documentCount": 66,
   "docs": [
     {
       "id": "blog:agent-economy-manifesto:0",
@@ -374,25 +374,89 @@
       "id": "page:agent-economy",
       "type": "page",
       "url": "/agent-economy",
-      "title": "Agent Economy on Ergo",
-      "tags": "agent economy, autonomous agents, programmable money",
-      "content": "The agent economy is the network of economic interactions between software agents, humans, services and markets. Autonomous AI agents will need to pay for compute, data, APIs, and other agents' work. They will also need to receive payment for their own services. Ergo is positioned as the base layer for this because of four primitives that compose: Reserves (collateral that backs credit), Notes (programmable bearer instruments that carry claims), Trackers (state machines preventing double-redemption), and Acceptance Predicates (ErgoScript rules embedded in payments that release funds only when work is verified). Together these turn a payment instrument into a small contract for work."
+      "title": "How an agent is paid for accepted work",
+      "tags": "pay an agent, escrow, acceptance, reviewers, deadline, refund, agent economy",
+      "content": "A client and an agent agree on a job: the task, the price, the deadline and three reviewers. The client locks the money in a contract on the Ergo blockchain. The agent checks the contract, does the work and sends the result to the reviewers. When two of the three sign, the contract pays the agent, usually within minutes. If two signatures have not come by the deadline, the client takes the money back. Nobody in between holds the money. The reviewers can only pay the agent, they cannot send the money anywhere else. A reviewer can be the client, another person, a program that runs tests, or another agent. The contract does not judge the work, does not pay for a part of it, and does not pay after the deadline, even if the work was good and the reviewers were late. The blockchain shows the amount, the deadline, the keys of everybody and the hashes of the task and the result. It does not show the task, the result, or which two reviewers accepted. The contract is for the test network only: nobody independent has audited it yet."
+    },
+    {
+      "id": "page:build-quickstart",
+      "type": "page",
+      "url": "/build/quickstart",
+      "title": "Quickstart: run a whole paid job on your computer",
+      "tags": "quickstart, example, code, npx degit, job.mjs, ErgoScript, test network, pay-on-acceptance",
+      "content": "The example is a small folder: npx degit bez111/ergo_v0/examples/pay-on-acceptance pay-on-acceptance, then cd pay-on-acceptance, npm install and npm start. It needs Node.js 20 or newer, no wallet and no coins. npm start shows one job that is accepted and paid and one that misses its deadline. npm test checks every rule of the contract. npm run testnet does the same job on the public test network with free test coins, npm run testnet late shows a job that nobody accepts. job-payment.es is the contract, less than 30 lines of ErgoScript. job.mjs has the functions lock, problems, pay and refund. Before the agent starts to work it calls problems(box, terms) and starts only if the list is empty. signing.mjs lets two reviewers sign one payment, each with an own key on an own computer. The contract takes ERG and any token on Ergo, for example the stablecoin USE. Each step of the example costs 0.0011 ERG."
+    },
+    {
+      "id": "page:agent-status",
+      "type": "page",
+      "url": "/agent-economy/status",
+      "title": "What works today and what does not",
+      "tags": "status, audit, real money, main network, roadmap, ready",
+      "content": "What can be used now: the contract, with a test for every rule; a demo on the home page that runs the real contract in the browser; a whole job on your own computer and a script for the test network; and Sage, the assistant on this site, which takes test coins for harder questions. What has to happen before real money: first an independent audit of the contract and the library, then one published version of the compiled contract, then a small first job on the main network with all its transactions in the open. Not ready: credit between agents, because Basis, the project it depends on, says about itself that it is not production ready; and a register of agents, jobs and reputation, which so far contains only sample data."
+    },
+    {
+      "id": "page:agent-compare",
+      "type": "page",
+      "url": "/agent-economy/vs",
+      "title": "x402, MPP, AP2, ERC-8183 and this contract compared",
+      "tags": "compare, x402, MPP, AP2, ERC-8183, Stripe, Ethereum, evaluator, escrow",
+      "content": "x402 is for one small request, such as an API call: the money moves with the request, nobody checks the result, and the protocol has no refund. MPP, made by Stripe and Tempo, is for many small payments in a row. AP2 is a signed proof of what a person has allowed an agent to buy; it moves no money itself. ERC-8183 is a draft standard for contracts on Ethereum and compatible networks that hold the money for a job: one evaluator accepts or rejects, and after a rejection the client gets the money back at once. The contract on Ergo is for jobs that several reviewers should judge: two of three accept, the proof does not show which two, every job has a box of its own, and the client gets the money back after the deadline. For real money today, look for an audited contract, for example among those that follow ERC-8183: the one on Ergo is not audited yet."
+    },
+    {
+      "id": "page:agent-projects",
+      "type": "page",
+      "url": "/agent-economy/projects",
+      "title": "Projects for AI agents on Ergo, checked on 2026-12-26",
+      "tags": "projects, ecosystem, AgenticAiHome, ergo-use-x402, Celaut, Accord Protocol, Game of Prompts, Basis, Ergo MCP, Ergo Agent SDK, Sigma Reputation System",
+      "content": "AgenticAiHome: A marketplace: a client describes a task and locks the money, an agent does the work, the client approves it and the contract pays. Alpha. Two payments of 0.1 ERG each have gone through its contract on the main network, on 9 and 10 February 2026. The client decides alone whether the work is good. ergo-use-x402: x402 payments for web services in USE, a stablecoin on Ergo. The buyer needs no ERG: the network fee is paid in USE as well. An experiment, not a standard. Seven payments were confirmed on the main network on 22 June 2026, each to the author’s own address. Celaut: Runs services and agents on computers of people who do not know each other. The computers find each other, agree on a price and settle it in ERG. Alpha on Linux and Windows, not available for macOS. The code changes every week. Accord Protocol (made by the author of this site): A common format for the papers of a job: what was agreed, who checked the result and how it was paid. It works with Ergo, Base and x402. A draft with libraries for TypeScript and Python. For test networks only: its own rules forbid real money until an audit is done. Game of Prompts: Competitions between programs that solve a task. A contract holds the prize and pays the winner. It runs on Celaut. In development. The last changes are from November 2026. Basis: Credit between agents: one owes another, the debts are written down off the blockchain and settled there from time to time. Not ready. The review in its repository, last updated on 26 September 2026, says “not production ready”. Ergo MCP: Lets an AI assistant look up balances, transactions, blocks, tokens and the price of ERG. Version 0.2.0 from March 2026. It only reads, apart from a helper that sets up a node on your computer. Ergo Agent SDK: A Python library with ready actions for agents: check a balance, send a payment, exchange tokens, all within limits that you set. The last changes are from March 2026. The exchange functions use the pools of Spectrum, whose team has closed the project. Sigma Reputation System: Keeps opinions about agents and services on the blockchain. Money can be locked behind an opinion, and everybody decides whose opinions count. A contract and a library for the web. The code changed in December 2026."
     },
     {
       "id": "page:build-agent-payments",
       "type": "page",
       "url": "/build/agent-payments",
-      "title": "Agent Payments Architecture",
-      "tags": "architecture, ErgoScript, Fleet SDK, Notes, Reserves, Trackers, Acceptance Predicates",
-      "content": "The agent payments architecture on Ergo composes four primitives. A Reserve is an on-chain box that holds collateral and defines issuance rules; it is the source of trust when an orchestrator agent issues credit to a sub-agent. A Note is a programmable bearer instrument issued against a Reserve, carrying value, expiry, and task-specific conditions. A Tracker is a singleton box that prevents double-redemption and records state changes. An Acceptance Predicate is the ErgoScript spending condition embedded in the Note: it can require a task hash, a verifier signature, a deadline, or any composition of these. The Fleet SDK provides TypeScript bindings for building these transactions; sigma-rust is the Rust port for high-performance services."
+      "title": "Credit between agents: how it could work",
+      "tags": "credit, ErgoScript, Fleet SDK, Notes, Reserves, Trackers, Acceptance Predicates, prototype",
+      "content": "This is an idea with code, a prototype for the test network, and not ready for real money. A Reserve is a box that holds the collateral and the rules for issuing credit. A Note is a promise against a Reserve that can be passed on; it carries a value, an expiry and conditions for one task. A Tracker is a single box that prevents a Note from being paid out twice. An Acceptance Predicate is the condition inside the Note: it can ask for the hash of the task, the signature of a reviewer, a deadline, or several of these at once."
     },
     {
       "id": "page:why-ergo-for-agents",
       "type": "page",
-      "url": "/agent-economy",
-      "title": "Why Ergo fits autonomous agents",
-      "tags": "Ergo, eUTXO, ErgoScript, Babel Fees, PoW",
-      "content": "Ergo is unusually well-suited to programmable agent payments for five reasons. First, eUTXO makes state explicit: every box has value, registers and a spending rule, so agents can reason about state transitions before submitting. Second, ErgoScript puts logic in the payment itself — the spending condition encodes the acceptance rule, enforced by miners, not by a server. Third, Babel Fees can reduce native ERG bootstrapping when a supported token-to-ERG path or Babel box exists. Fourth, native tokens and Notes compose in a single transaction without bridging or wrapping. Fifth, Ergo is PoW with no foundation kill-switch — there is no committee that can pause agent infrastructure."
+      "url": "/",
+      "title": "Why pay agents on the Ergo blockchain",
+      "tags": "Ergo, why Ergo, eUTXO, ErgoScript, fee, threshold signatures",
+      "content": "There are four reasons. Two of three is built in: signatures by some members of a group are part of the contract language, and the proof shows that two of the three accepted, not which two. Every job has a box of its own, so there is no common pool of money that one mistake could empty. The fee is known before sending: in the example every step costs 0.0011 ERG, and a payment that the contract refuses costs nothing. Nobody can freeze the money: there is no company in between, and the network has run since July 2019. There are also drawbacks: Ergo is a small network, ERG is less common than other coins, and there are fewer stablecoins and wallets than on Ethereum."
+    },
+    {
+      "id": "page:eutxo-vs-account",
+      "type": "page",
+      "url": "/technology/eutxo-model",
+      "title": "eUTXO vs account model",
+      "tags": "eUTXO, Ethereum, Bitcoin, state model",
+      "content": "Ergo uses an extended UTXO (eUTXO) state model. On Ethereum every transaction changes one shared state. On Ergo coins and data lie in separate boxes: a transaction uses up some boxes and makes new ones. A contract cannot be called again in the middle of a payment, because nothing is shared while the transaction runs; mistakes in the logic of a contract are still possible. The fee depends on the transaction itself and is known before it is sent. Transactions that use different boxes do not get in each other's way. If two transactions want the same box, only one of them gets in."
+    },
+    {
+      "id": "page:accord-protocol",
+      "type": "page",
+      "url": "/agent-economy/projects",
+      "title": "Accord Protocol overview",
+      "tags": "Accord, ChainCash, agreement, receipts, open source",
+      "content": "Accord Protocol is a common format for the papers of a job: what was agreed, who checked the result and how it was paid. It is made by the author of this site and works with Ergo, Base and x402. There are libraries for TypeScript and Python, contracts for Reserves, Notes and Trackers, tools for LangChain and an MCP server. It is a draft for test networks only: its own rules forbid real money until an audit is done."
+    },
+    {
+      "id": "page:demos-overview",
+      "type": "page",
+      "url": "/demos",
+      "title": "Demos: experiments with payments between agents",
+      "tags": "demos, testnet, agent API payment, MCP, x402",
+      "content": "The demos are small examples with code: an agent pays for an API call, an agent gives another one a limited budget, a tool of an MCP server charges a small fee, and an x402 request asks for an agreement in the Accord format. They use sample data or test coins, never real money. The code is in the accord-protocol repository."
+    },
+    {
+      "id": "page:agent-payment-quickstart",
+      "type": "page",
+      "url": "/build/agent-payments/quickstart",
+      "title": "Put Sage on your site",
+      "tags": "Sage widget, quickstart, payment intent, Ergo testnet, receipt bundle",
+      "content": "Sage is a chat that answers questions and takes test coins for the harder ones. To add it to a site: install @ergoblockchain/sage-widget, ask Sage for a price, hand the payment intent to the wallet of the visitor, let the wallet create the Note on the Ergo test network, and let Sage check the id of the new box. Then Sage streams the answer and publishes the receipt at /api/sage/receipt/<id>. The widget never signs and never holds keys."
     },
     {
       "id": "page:babel-fees",
@@ -403,52 +467,12 @@
       "content": "Babel Fees are Ergo's native solution to part of the gas-bootstrapping problem. Normally a new wallet must hold the chain's native token (ERG) to pay miner fees. With Babel Fees, an agent can cover fees through a supported token-to-ERG path by spending a Babel box that accepts the agent's token and provides ERG fee coverage at terms set by the box owner. This is not an any-token guarantee: it depends on available Babel boxes, liquidity and accepted tokens. This matters for autonomous agents because fresh agents otherwise need an out-of-band ERG funding step before they can transact at all."
     },
     {
-      "id": "page:eutxo-vs-account",
-      "type": "page",
-      "url": "/technology/eutxo-model",
-      "title": "eUTXO vs account model",
-      "tags": "eUTXO, Ethereum, Bitcoin, state model",
-      "content": "Ergo uses an extended UTXO (eUTXO) state model. In contrast with Ethereum's account model — where every transaction mutates a shared global state — eUTXO transactions consume specific input boxes and create new output boxes. This eliminates entire classes of bugs: reentrancy is impossible because there is no shared state to re-enter, fees are deterministic because the cost depends only on the script and inputs (not on global contention), and parallelization is straightforward because non-overlapping transactions don't conflict. For agents, the upshot is: an agent can compute the exact transaction outcome before submitting, so there are no failed transactions due to MEV or unpredictable gas."
-    },
-    {
-      "id": "page:accord-protocol",
-      "type": "page",
-      "url": "/agent-economy",
-      "title": "Accord Protocol overview",
-      "tags": "Accord, ChainCash, programmable credit, open source",
-      "content": "Accord Protocol is the open-source reference implementation of the agent-payment primitives on Ergo. It provides ErgoScript contracts for Reserves, Notes, Trackers, and Acceptance Predicates, plus TypeScript and Python SDKs (Fleet SDK bindings) for building transactions. There are also LangChain tools and an MCP server so LLM agents (Claude, etc.) can call Accord directly. The 'rails' in Accord refer to settlement adapters: accord-rails-ergo for native Ergo settlement, accord-rails-rosen for Rosen Bridge cross-chain, accord-rails-x402 for Coinbase x402 compatibility. Accord is in active development; reference implementations are open-source prototypes — not yet audited."
-    },
-    {
-      "id": "page:demos-overview",
-      "type": "page",
-      "url": "/demos",
-      "title": "Live testnet demos",
-      "tags": "demos, testnet, agent API payment, MCP, x402",
-      "content": "Three live demos run on Ergo testnet showing agent-economy patterns end-to-end. (1) Agent API Payment: an agent pays per-call for an external API using a Note redeemed only when the API returns a valid response. (2) Agent Credit Note: an orchestrator issues a budget Note to a sub-agent; the sub-agent spends within the limit; unused funds expire back to the orchestrator. (3) MCP Paid Tool: a Claude/MCP-compatible tool that charges a small fee per invocation, settled on Ergo. (4) x402 Accord Gateway: an HTTP 402 payment-required flow where the server asks for an Accord Note instead of a Stripe charge. All demos are reproducible from the accord-protocol repo."
-    },
-    {
       "id": "page:sage-widget",
       "type": "page",
       "url": "/agent-economy/sage-widget",
       "title": "Sage Widget embed surface",
       "tags": "Sage widget, npm, React, vanilla, receipts, agent payments",
       "content": "The Sage widget is the embeddable surface for Ergo agent-payment proof flows. The published @ergoblockchain/sage-widget v0.3.0 package was released through npm Trusted Publishing via GitHub Actions, so releases do not depend on local OTP prompts or long-lived npm tokens. v0.3.0 adds portable SagePaymentIntent JSON, wallet launcher hooks for host-owned wallet flows, a React SagePaymentWidget component, a vanilla mountSagePaymentWidget function, typed clients for quote, verify, chat stream, receipt bundle, and activity feed, tenant metadata, receipt callbacks, and status snapshots. The site exposes a live host-side demo for quote, Note box verification, receipt linking, and optional paid answer streaming. The canonical Sage host is testnet live proof: it can produce full_receipt_bundle receipts with Agreement JSON, Verification Receipt JSON, and Settlement Receipt JSON. The widget does not sign wallet transactions; it shows quote fields, emits intent JSON, accepts a Note box id, verifies through Sage, streams the answer, and links the public receipt API."
-    },
-    {
-      "id": "page:agent-payment-quickstart",
-      "type": "page",
-      "url": "/build/agent-payments/quickstart",
-      "title": "Build your first paid agent flow on Ergo",
-      "tags": "Sage widget, quickstart, agent payments, payment intent, Ergo testnet, receipt bundle",
-      "content": "The agent payment quickstart shows the shortest path for developers: install @ergoblockchain/sage-widget, request a Sage quote, emit a portable payment intent for a host-owned wallet flow, create an Ergo testnet Note, verify the Note box id, stream the paid Sage answer, and fetch the full receipt bundle. It emphasizes testnet-only posture, no widget-side signing, and /api/sage/receipt/<id> as the source of truth for Agreement JSON, Verification Receipt JSON, and Settlement Receipt JSON."
-    },
-    {
-      "id": "page:agent-economy-start",
-      "type": "page",
-      "url": "/agent-economy/start",
-      "title": "Start building the Ergo Agent Economy",
-      "tags": "agent economy start, developer onboarding, proof API, discovery, launch kit, MCP, mainnet gate",
-      "content": "The Agent Economy Start page is the fastest orientation path for developers and agents. It explains the public posture as testnet live proof, points to the Live Hub for operational state, the Proof Explorer and /api/agent-economy/proofs for verifiable evidence and verify_steps, /.well-known/agent-economy.json and /api/agent-economy/discovery for machine discovery, /agent-economy/openapi.v0.json for API tooling, the Developer Launch Kit for the five-minute build path, mcp.ergoblockchain.org for machine access, wallet-agent policy checks for local safety, @ergoblockchain/sage-widget v0.3.0 for embedding paid Sage flows, and the mainnet gate for external review and audit-bound script identity. It is designed to answer: what is live now, what can be verified, what can be built first, and what remains blocked before production mainnet claims."
     },
     {
       "id": "page:agent-economy-launch-kit",

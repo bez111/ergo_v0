@@ -1,18 +1,33 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, @next/next/no-html-link-for-pages */
-
-import React from "react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { ArrowLeft, Shield, Database, Link as LinkIcon, GitBranch, FileText, Code, Lock, CheckCircle, Info, ListChecks, Settings, Cpu, Zap, Eye, Smartphone, ArrowRight } from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { UrlTabs } from "@/components/ui/url-tabs";
+import {
+  ArrowLeft,
+  Database,
+  GitBranch,
+  FileText,
+  Code,
+  CheckCircle,
+  Info,
+  ListChecks,
+  Settings,
+  Cpu,
+  Zap,
+  Eye,
+  Smartphone,
+} from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/merkle-tree")
 
 export default function MerkleTreePage() {
   return (
-    <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+    <UrlTabs defaultValue="overview" className="w-full">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Info className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -44,10 +59,10 @@ export default function MerkleTreePage() {
                 Overview
               </h2>
               <p className="text-gray-300 mb-6">
-                <strong>Merkle Trees</strong> are a fundamental <a href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">data structure</a> in the Ergo blockchain, ensuring the integrity and authenticity of data. They play a crucial role in various blockchain operations, from verifying <a href="/docs/developers/data-model-apis/composing" className="text-blue-400 hover:text-blue-300 underline">transactions</a> within <a href="/docs/developers/data-model-apis/block-header" className="text-blue-400 hover:text-blue-300 underline">blocks</a> to securing additional metadata in the <a href="/docs/developers/data-model-apis/extension-section" className="text-blue-400 hover:text-blue-300 underline">Extension Block</a>. While similar to the Merkle Tree implementation in Bitcoin—where trees are constructed for block transactions and transaction witnesses (introduced with <a href="https://en.bitcoin.it/wiki/Segregated_Witness" className="text-blue-400 hover:text-blue-300 underline">SegWit</a>)—Ergo extends this concept by combining transactions and their corresponding <a href="/docs/developers/ergoscript-languages/wallet-interaction/signing" className="text-blue-400 hover:text-blue-300 underline">spending proofs</a> into a single Merkle Tree.
+                <strong>Merkle Trees</strong> are a fundamental <Link href="/docs/developers/cryptographic-primitives" className="text-blue-400 hover:text-blue-300 underline">data structure</Link> in the Ergo blockchain, ensuring the integrity and authenticity of data. They play a crucial role in various blockchain operations, from verifying <Link href="/docs/developers/data-model-apis/composing" className="text-blue-400 hover:text-blue-300 underline">transactions</Link> within <Link href="/docs/developers/data-model-apis/block-header" className="text-blue-400 hover:text-blue-300 underline">blocks</Link> to securing additional metadata in the <Link href="/docs/developers/data-model-apis/extension-section" className="text-blue-400 hover:text-blue-300 underline">Extension Block</Link>. While similar to the Merkle Tree implementation in Bitcoin—where trees are constructed for block transactions and transaction witnesses (introduced with <a href="https://en.bitcoin.it/wiki/Segregated_Witness" className="text-blue-400 hover:text-blue-300 underline">SegWit</a>)—Ergo extends this concept by combining transactions and their corresponding <Link href="/docs/developers/ergoscript-languages/wallet-interaction/signing" className="text-blue-400 hover:text-blue-300 underline">spending proofs</Link> into a single Merkle Tree.
               </p>
               <p className="text-gray-300 mb-6">
-                The Merkle Tree format in Ergo follows a specific structure and encoding scheme that is essential for developers working with Merkle proofs and validating data inclusion. For detailed information on the Merkle Tree format, leaf nodes, internal nodes, and the process of validating Merkle proofs, refer to the <a href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Format</a> and <a href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Validation</a> sections.
+                The Merkle Tree format in Ergo follows a specific structure and encoding scheme that is essential for developers working with Merkle proofs and validating data inclusion. For detailed information on the Merkle Tree format, leaf nodes, internal nodes, and the process of validating Merkle proofs, refer to the <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Format</Link> and <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Validation</Link> sections.
               </p>
             </section>
 
@@ -88,7 +103,7 @@ export default function MerkleTreePage() {
                 <li className="flex items-start gap-2">
                   <span className="text-green-400 mt-1">•</span>
                   <div>
-                    <strong>Pregenesis State</strong>: Ergo's deterministic pregenesis state, configured at the blockchain's inception, facilitates seamless restoration and verification of state transitions by comparing them with the hashes stored in the <a href="/docs/developers/data-model-apis/block-header" className="text-blue-400 hover:text-blue-300 underline">block header</a>.
+                    <strong>Pregenesis State</strong>: Ergo's deterministic pregenesis state, configured at the blockchain's inception, facilitates seamless restoration and verification of state transitions by comparing them with the hashes stored in the <Link href="/docs/developers/data-model-apis/block-header" className="text-blue-400 hover:text-blue-300 underline">block header</Link>.
                   </div>
                 </li>
               </ul>
@@ -104,7 +119,7 @@ export default function MerkleTreePage() {
                 <div className="bg-neutral-900/50 rounded-lg p-4">
                   <h3 className="text-xl font-bold mb-3 text-green-400">Transaction Merkle Tree</h3>
                   <p className="text-gray-300 mb-4">
-                    The <a href="/docs/developers/cryptographic-primitives/merkle-tree" className="text-blue-400 hover:text-blue-300 underline">Transaction Merkle Tree</a> is a core component of Ergo, combining all transactions and their corresponding spending proofs into a single Merkle Tree. This structure provides a cryptographic guarantee that the transaction data has not been tampered with, playing a critical role in the <a href="/docs/introduction/autolykos" className="text-blue-400 hover:text-blue-300 underline">Proof-of-Work (PoW)</a> mechanism. The Merkle Root, derived from this tree, is included in the <a href="/docs/developers/data-model-apis/block-header" className="text-blue-400 hover:text-blue-300 underline">block header</a>, ensuring that any change to a transaction within the block results in a different Merkle Root.
+                    The <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Transaction Merkle Tree</Link> is a core component of Ergo, combining all transactions and their corresponding spending proofs into a single Merkle Tree. This structure provides a cryptographic guarantee that the transaction data has not been tampered with, playing a critical role in the <Link href="/docs/introduction/autolykos" className="text-blue-400 hover:text-blue-300 underline">Proof-of-Work (PoW)</Link> mechanism. The Merkle Root, derived from this tree, is included in the <Link href="/docs/developers/data-model-apis/block-header" className="text-blue-400 hover:text-blue-300 underline">block header</Link>, ensuring that any change to a transaction within the block results in a different Merkle Root.
                   </p>
                   <div className="bg-neutral-800/50 rounded p-3">
                     <p className="text-sm text-gray-400 mb-1">Code Reference:</p>
@@ -117,7 +132,7 @@ export default function MerkleTreePage() {
                 <div className="bg-neutral-900/50 rounded-lg p-4">
                   <h3 className="text-xl font-bold mb-3 text-green-400">Extension Block Merkle Tree</h3>
                   <p className="text-gray-300 mb-4">
-                    The <a href="/docs/developers/cryptographic-primitives/merkle-tree/extension-block" className="text-blue-400 hover:text-blue-300 underline">Extension Block Merkle Tree</a> secures key-value data like <a href="/docs/developers/infrastructure/node/protocol" className="text-blue-400 hover:text-blue-300 underline">miner votes</a> and <a href="/docs/developers/infrastructure/node/protocol" className="text-blue-400 hover:text-blue-300 underline">protocol parameters</a>. It organizes this data into a binary Merkle Tree, with leaf nodes containing key-value pair hashes and non-leaf nodes containing child node hashes. The root hash is included in the block header, cryptographically committing to the <a href="/docs/developers/data-model-apis/extension-section" className="text-blue-400 hover:text-blue-300 underline">Extension Block</a> data. Merkle proofs allow efficient verification of specific key-value pairs without downloading the entire block. This tree ensures data integrity and enables secure storage of auxiliary blockchain information.
+                    The <Link href="/docs/developers/cryptographic-primitives/merkle-tree/extension-block" className="text-blue-400 hover:text-blue-300 underline">Extension Block Merkle Tree</Link> secures key-value data like <Link href="/docs/developers/infrastructure/node/protocol" className="text-blue-400 hover:text-blue-300 underline">miner votes</Link> and <Link href="/docs/developers/infrastructure/node/protocol" className="text-blue-400 hover:text-blue-300 underline">protocol parameters</Link>. It organizes this data into a binary Merkle Tree, with leaf nodes containing key-value pair hashes and non-leaf nodes containing child node hashes. The root hash is included in the block header, cryptographically committing to the <Link href="/docs/developers/data-model-apis/extension-section" className="text-blue-400 hover:text-blue-300 underline">Extension Block</Link> data. Merkle proofs allow efficient verification of specific key-value pairs without downloading the entire block. This tree ensures data integrity and enables secure storage of auxiliary blockchain information.
                   </p>
                   <div className="bg-neutral-800/50 rounded p-3">
                     <p className="text-sm text-gray-400 mb-1">Code Reference:</p>
@@ -130,14 +145,14 @@ export default function MerkleTreePage() {
                 <div className="bg-neutral-900/50 rounded-lg p-4">
                   <h3 className="text-xl font-bold mb-3 text-green-400">Merkle Batch Proofs</h3>
                   <p className="text-gray-300 mb-4">
-                    <a href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs" className="text-blue-400 hover:text-blue-300 underline">Merkle Batch Proofs</a> are an advanced application that allows for efficient verification of multiple data elements within a Merkle Tree, reducing computational overhead. These proofs build on the foundational Merkle Trees used in transactions and the Extension Block.
+                    <Link href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs" className="text-blue-400 hover:text-blue-300 underline">Merkle Batch Proofs</Link> are an advanced application that allows for efficient verification of multiple data elements within a Merkle Tree, reducing computational overhead. These proofs build on the foundational Merkle Trees used in transactions and the Extension Block.
                   </p>
                 </div>
 
                 <div className="bg-neutral-900/50 rounded-lg p-4">
                   <h3 className="text-xl font-bold mb-3 text-green-400">State Proofs</h3>
                   <p className="text-gray-300 mb-4">
-                    Merkle Trees are also used to create compact proofs of state transitions (related to <a href="/docs/developers/data-model-apis/block-adproofs" className="text-blue-400 hover:text-blue-300 underline">AD Proofs</a>). These proofs allow for efficient verification of the blockchain state without requiring a <a href="/docs/developers/infrastructure/node" className="text-blue-400 hover:text-blue-300 underline">full node</a>, which is crucial for <a href="/docs/introduction/light-clients" className="text-blue-400 hover:text-blue-300 underline">lightweight clients</a> to securely participate in the network. An example of how a lite client can check a Merkle-tree-based membership proof is detailed in the <a href="/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs" className="text-blue-400 hover:text-blue-300 underline">Lite Client Checking Merkle Proof</a> documentation.
+                    Merkle Trees are also used to create compact proofs of state transitions (related to <Link href="/docs/developers/data-model-apis/block-adproofs" className="text-blue-400 hover:text-blue-300 underline">AD Proofs</Link>). These proofs allow for efficient verification of the blockchain state without requiring a <Link href="/docs/developers/infrastructure/node" className="text-blue-400 hover:text-blue-300 underline">full node</Link>, which is crucial for <Link href="/docs/introduction/light-clients" className="text-blue-400 hover:text-blue-300 underline">lightweight clients</Link> to securely participate in the network. An example of how a lite client can check a Merkle-tree-based membership proof is detailed in the <Link href="/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs" className="text-blue-400 hover:text-blue-300 underline">Lite Client Checking Merkle Proof</Link> documentation.
                   </p>
                 </div>
               </div>
@@ -255,7 +270,7 @@ export default function MerkleTreePage() {
           <section className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700">
             <h3 className="text-xl font-bold mb-4 text-green-400">Validation</h3>
             <p className="text-gray-300 mb-4">
-              For details on the validation process for Merkle proofs, including examples and step-by-step instructions, please refer to the <a href="/docs/developers/cryptographic-primitives/merkle-tree#validation" className="text-orange-400 hover:text-orange-300 underline">Merkle Validation</a> tab.
+              For details on the validation process for Merkle proofs, including examples and step-by-step instructions, please refer to the <Link href="/docs/developers/cryptographic-primitives/merkle-tree?tab=validation" className="text-orange-400 hover:text-orange-300 underline">Merkle Validation</Link> tab.
             </p>
           </section>
         </div>
@@ -479,7 +494,7 @@ assert(merkleProof.valid(Digest32 @@ txsRoot))`}
             <Link href="/docs/developers/cryptographic-primitives/merkle-tree/extension-block" className="block group">
               <div className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700 hover:border-purple-500/50 transition-colors cursor-pointer relative">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-purple-500/20 rounded-lg flex items-center justify-center">
                     <Database className="w-6 h-6 text-purple-400" />
                   </div>
                   <h3 className="text-xl font-bold text-white">Extension Block Merkle</h3>
@@ -508,7 +523,7 @@ assert(merkleProof.valid(Digest32 @@ txsRoot))`}
             <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="block group">
               <div className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700 hover:border-green-500/50 transition-colors cursor-pointer relative">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-green-500/20 rounded-lg flex items-center justify-center">
                     <GitBranch className="w-6 h-6 text-green-400" />
                   </div>
                   <h3 className="text-xl font-bold text-white">Merkle Tree</h3>
@@ -537,7 +552,7 @@ assert(merkleProof.valid(Digest32 @@ txsRoot))`}
             <Link href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs" className="block group">
               <div className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700 hover:border-blue-500/50 transition-colors cursor-pointer relative">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-blue-500/20 rounded-lg flex items-center justify-center">
                     <ListChecks className="w-6 h-6 text-blue-400" />
                   </div>
                   <h3 className="text-xl font-bold text-white">Merkle Batch Proofs</h3>
@@ -566,7 +581,7 @@ assert(merkleProof.valid(Digest32 @@ txsRoot))`}
             <Link href="/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs" className="block group">
               <div className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700 hover:border-orange-500/50 transition-colors cursor-pointer relative">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-orange-500/20 rounded-lg flex items-center justify-center">
                     <Eye className="w-6 h-6 text-orange-400" />
                   </div>
                   <h3 className="text-xl font-bold text-white">Lightweight Client Proofs</h3>
@@ -607,16 +622,16 @@ assert(merkleProof.valid(Digest32 @@ txsRoot))`}
               <div className="bg-neutral-900/50 rounded-lg p-4">
                 <h4 className="text-lg font-bold mb-3 text-cyan-400">Related Documentation</h4>
                 <ul className="text-gray-300 space-y-2">
-                  <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Format</a></li>
-                  <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Validation</a></li>
-                  <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs" className="text-blue-400 hover:text-blue-300 underline">Merkle Batch Proofs</a></li>
-                  <li>• <a href="/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs" className="text-blue-400 hover:text-blue-300 underline">Lite Client Checking Merkle Proof</a></li>
+                  <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Format</Link></li>
+                  <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree/core" className="text-blue-400 hover:text-blue-300 underline">Merkle Tree Validation</Link></li>
+                  <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree/batch-proofs" className="text-blue-400 hover:text-blue-300 underline">Merkle Batch Proofs</Link></li>
+                  <li>• <Link href="/docs/developers/cryptographic-primitives/merkle-tree/lightweight-proofs" className="text-blue-400 hover:text-blue-300 underline">Lite Client Checking Merkle Proof</Link></li>
                 </ul>
               </div>
             </div>
           </section>
         </div>
       </TabsContent>
-    </Tabs>
+    </UrlTabs>
   );
 } 

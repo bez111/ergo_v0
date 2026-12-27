@@ -1,23 +1,20 @@
 "use client"
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
 
 import { useState } from "react"
-import { motion } from "framer-motion"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Copy, Check, Code, Shield, Eye } from "lucide-react"
+import { Copy,Check,Code } from "lucide-react"
 
 interface CodeExampleProps {
   title: string
   description: string
   code: string
-  language?: string
   category: string
 }
 
-function CodeExample({ title, description, code, language = "scala", category }: CodeExampleProps) {
+function CodeExample({ title, description, code, category }: CodeExampleProps) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
@@ -46,6 +43,7 @@ function CodeExample({ title, description, code, language = "scala", category }:
               variant="ghost"
               size="sm"
               onClick={handleCopy}
+              aria-label={copied ? "Copied" : "Copy code"}
               className="h-8 w-8 p-0 hover:bg-orange-500/10"
             >
               {copied ? (
@@ -58,7 +56,7 @@ function CodeExample({ title, description, code, language = "scala", category }:
         </div>
       </CardHeader>
       <CardContent className="pt-0">
-        <div className="bg-neutral-900 border border-neutral-700 rounded-xl p-4 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-xl p-4 overflow-x-auto">
           <pre className="text-sm text-gray-300 font-mono whitespace-pre-wrap">
             <code>{code}</code>
           </pre>
@@ -119,15 +117,10 @@ export function ErgoScriptExamples() {
         </p>
       </div>
       
-      {examples.map((example, index) => (
-        <motion.div
-          key={example.title}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: index * 0.2 }}
-        >
+      {examples.map((example) => (
+        <div key={example.title}>
           <CodeExample {...example} />
-        </motion.div>
+        </div>
       ))}
       
     </div>

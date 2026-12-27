@@ -1,8 +1,10 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import Link from 'next/link';
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Box } from 'lucide-react';
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/modeling")
 
 export default function ModelingPage() {
   return (
@@ -10,7 +12,7 @@ export default function ModelingPage() {
       {/* HERO Section */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-blue-500/20 rounded-xl flex items-center justify-center">
             <Box className="w-8 h-8 text-blue-400" />
           </div>
           <div>
@@ -44,7 +46,7 @@ export default function ModelingPage() {
           </p>
           
           <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-6 mb-6">
-            <h3 className="text-lg font-semibold text-yellow-400 mb-3">A Cup:</h3>
+            <h2 className="text-lg font-semibold text-yellow-400 mb-3">A Cup:</h2>
             <ul className="list-disc list-inside space-y-2 text-gray-300 ml-4">
               <li>Holds liquid primarily</li>
               <li>Can contain a certain quantity of liquid</li>
@@ -56,7 +58,7 @@ export default function ModelingPage() {
           </p>
           
           <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-6 mb-6">
-            <h3 className="text-lg font-semibold text-yellow-400 mb-3">A Cup Box:</h3>
+            <h2 className="text-lg font-semibold text-yellow-400 mb-3">A Cup Box:</h2>
             <ul className="list-disc list-inside space-y-2 text-gray-300 ml-4">
               <li>Stores only Ergs or a specific token</li>
               <li>Has a storage limit enforced by a guard script</li>

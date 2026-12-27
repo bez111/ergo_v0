@@ -1,37 +1,34 @@
 "use client";
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
 
-import { useState, useMemo } from "react";
+import { useState,useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { motion } from "framer-motion";
 import {
-  Search,
-  Code,
-  Coins,
-  Clock,
-  Users,
-  Database,
-  ArrowRight,
-  Terminal,
-  BookOpen,
-  Zap,
-  Lock,
-  Sparkles,
-  Shield,
-  Bot
+Search,
+Code,
+Coins,
+Clock,
+Users,
+Database,
+ArrowRight,
+Terminal,
+BookOpen,
+Zap,
+Lock,
+Sparkles,
+Shield,
+Bot,
 } from "lucide-react";
-import { DevPattern, PatternCategory, PatternDifficulty, PatternMaturity, maturityLabels } from "@/data/dev-patterns";
+import { DevPattern,PatternCategory,PatternDifficulty,PatternMaturity,maturityLabels } from "@/data/dev-patterns";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card,CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 interface CategoryInfo {
   id: PatternCategory;
   label: string;
-  description: string;
   count: number;
 }
 
@@ -66,6 +63,7 @@ const maturityColors: Record<PatternMaturity, string> = {
 
 export function PatternsHubClient({ patterns, categories }: Props) {
   const t = useTranslations('patternsPage');
+  const tPatternsHub = useTranslations("patternsHub")
 
   const difficultyLabels: Record<PatternDifficulty, string> = {
     beginner: t('difficulty.beginner'),
@@ -75,7 +73,6 @@ export function PatternsHubClient({ patterns, categories }: Props) {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<PatternCategory | "all">("all");
-  const [selectedDifficulty, setSelectedDifficulty] = useState<PatternDifficulty | "all">("all");
 
   const filteredPatterns = useMemo(() => {
     return patterns.filter(pattern => {
@@ -85,11 +82,10 @@ export function PatternsHubClient({ patterns, categories }: Props) {
         pattern.keywords.some(k => k.toLowerCase().includes(searchQuery.toLowerCase()));
       
       const matchesCategory = selectedCategory === "all" || pattern.category === selectedCategory;
-      const matchesDifficulty = selectedDifficulty === "all" || pattern.difficulty === selectedDifficulty;
       
-      return matchesSearch && matchesCategory && matchesDifficulty;
+      return matchesSearch && matchesCategory;
     });
-  }, [patterns, searchQuery, selectedCategory, selectedDifficulty]);
+  }, [patterns, searchQuery, selectedCategory]);
 
   return (
     <BackgroundWrapper>
@@ -97,12 +93,7 @@ export function PatternsHubClient({ patterns, categories }: Props) {
         <div className="container mx-auto px-4 py-16 relative z-10">
           
           {/* Hero Section */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="pt-24 pb-12 text-center"
-          >
+          <section className="pt-24 pb-12 text-center">
             <div className="max-w-4xl mx-auto">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                 {t('hero.titlePart1')} <span className="text-orange-400">{t('hero.titlePart2')}</span>
@@ -126,15 +117,10 @@ export function PatternsHubClient({ patterns, categories }: Props) {
                 />
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Filters - min 44px touch targets on mobile */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="pb-8"
-          >
+          <section className="pb-8">
             <div className="max-w-6xl mx-auto">
               <div className="flex flex-wrap justify-center gap-4" role="group" aria-label={t('filters.ariaLabel')}>
                 {/* Category Filter */}
@@ -143,7 +129,7 @@ export function PatternsHubClient({ patterns, categories }: Props) {
                     variant={selectedCategory === "all" ? "default" : "outline"}
                     onClick={() => setSelectedCategory("all")}
                     className={`min-h-[44px] px-4 py-2 text-sm ${selectedCategory === "all"
-                      ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-500"
+                      ? "bg-orange-500 hover:bg-orange-600 text-black border-orange-500"
                       : "border-white/20 text-neutral-300 hover:text-white hover:border-orange-500/50 active:bg-orange-500/20"
                     }`}
                     role="radio"
@@ -159,7 +145,7 @@ export function PatternsHubClient({ patterns, categories }: Props) {
                         variant={selectedCategory === cat.id ? "default" : "outline"}
                         onClick={() => setSelectedCategory(cat.id)}
                         className={`min-h-[44px] px-4 py-2 text-sm ${selectedCategory === cat.id 
-                          ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-500" 
+                          ? "bg-orange-500 hover:bg-orange-600 text-black border-orange-500" 
                           : "border-white/20 text-neutral-300 hover:text-white hover:border-orange-500/50 active:bg-orange-500/20"
                         }`}
                         role="radio"
@@ -175,34 +161,23 @@ export function PatternsHubClient({ patterns, categories }: Props) {
 
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Patterns Grid */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="pb-16"
-          >
+          <section className="pb-16">
             <div className="max-w-7xl mx-auto">
               {filteredPatterns.length === 0 ? (
                 <div className="text-center py-16">
                   <Code className="w-16 h-16 text-neutral-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-white mb-2">{t('empty.heading')}</h3>
+                  <h2 className="text-xl font-semibold text-white mb-2">{t('empty.heading')}</h2>
                   <p className="text-neutral-400">{t('empty.body')}</p>
                 </div>
               ) : (
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label="Developer patterns" aria-live="polite">
-                  {filteredPatterns.map((pattern, index) => {
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label={tPatternsHub("aria.patternsList")} aria-live="polite">
+                  {filteredPatterns.map((pattern) => {
                     const CategoryIcon = categoryIcons[pattern.category];
                     return (
-                      <motion.div
-                        key={pattern.slug}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.05 }}
-                        role="listitem"
-                      >
+                      <div key={pattern.slug} role="listitem">
                         <Link href={`/patterns/${pattern.slug}`}>
                           <Card className="bg-black border border-white/10 rounded-2xl hover:border-orange-400/40 transition-all duration-300 h-full group cursor-pointer hover:shadow-lg hover:-translate-y-1">
                             <CardContent className="p-6">
@@ -222,9 +197,9 @@ export function PatternsHubClient({ patterns, categories }: Props) {
                               </div>
 
                               {/* Title */}
-                              <h3 className="text-lg font-semibold text-white group-hover:text-orange-400 transition-colors mb-2">
+                              <h2 className="text-lg font-semibold text-white group-hover:text-orange-400 transition-colors mb-2">
                                 {pattern.title}
-                              </h3>
+                              </h2>
 
                               {/* Description */}
                               <p className="text-sm text-neutral-400 mb-4 line-clamp-2">
@@ -244,21 +219,16 @@ export function PatternsHubClient({ patterns, categories }: Props) {
                             </CardContent>
                           </Card>
                         </Link>
-                      </motion.div>
+                      </div>
                     );
                   })}
                 </div>
               )}
             </div>
-          </motion.section>
+          </section>
 
           {/* CTA Section */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="pb-16"
-          >
+          <section className="pb-16">
             <div className="max-w-4xl mx-auto">
               <div className="bg-black border border-white/10 rounded-3xl p-8 md:p-12 text-center">
                 <div className="w-16 h-16 rounded-2xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center mx-auto mb-6">
@@ -306,7 +276,7 @@ export function PatternsHubClient({ patterns, categories }: Props) {
                 </div>
               </div>
             </div>
-          </motion.section>
+          </section>
 
         </div>
       </div>

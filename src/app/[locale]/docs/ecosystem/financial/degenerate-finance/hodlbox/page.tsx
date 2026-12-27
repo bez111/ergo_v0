@@ -1,40 +1,27 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ExternalLink,
-  Info,
   Zap,
   CheckCircle,
   TrendingUp,
   Shield,
-  Users,
-  Gavel,
   AlertTriangle,
   Target,
-  Layers,
-  Calculator,
-  ArrowUpDown,
   ChevronRight,
   Brain,
   GitBranch,
-  Globe,
-  Banknote,
-  Cpu,
-  Settings,
   Gift,
-  FileText,
   Code,
-  Play,
   BookOpen,
-  Coins,
   Lock,
   Award,
-  Clock
+  Clock,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/degenerate-finance/hodlbox")
 
 export default function HodlBoxPage() {
   return (
@@ -230,11 +217,11 @@ export default function HodlBoxPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Traditional Holding</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Traditional Holding</h3>
             <p className="text-gray-300 text-sm">Users hold ERG without structured incentives, prone to emotional selling</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">HodlBox Approach</h4>
+            <h3 className="font-bold text-orange-400 mb-2">HodlBox Approach</h3>
             <p className="text-gray-300 text-sm">Structured locking with clear rewards and exit conditions</p>
           </div>
         </div>
@@ -253,11 +240,11 @@ export default function HodlBoxPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Purchasing Chests</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Purchasing Chests</h3>
             <p className="text-gray-300 text-sm">Select amount and lock period, receive NFT immediately</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Monitoring Locks</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Monitoring Locks</h3>
             <p className="text-gray-300 text-sm">Track remaining time and price conditions for unlocking</p>
           </div>
         </div>
@@ -368,18 +355,6 @@ export default function HodlBoxPage() {
               <li className="flex items-center gap-2">
                 <ExternalLink className="w-4 h-4 text-orange-400" />
                 <a href="https://hodlbox.io/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">HodlBox.io</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/hodlbox" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Discord Community</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/hodlbox" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">GitHub Repository</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/hodlbox" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Documentation</a>
               </li>
             </ul>
           </div>

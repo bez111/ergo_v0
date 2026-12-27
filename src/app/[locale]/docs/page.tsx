@@ -1,9 +1,9 @@
 import { Metadata } from 'next'
 import DocsClient from './DocsClient'
-import Script from 'next/script'
 import { generateDocsSchema } from './docs-schema'
 import { getTranslations } from 'next-intl/server'
 import { getCanonicalUrl } from '@/lib/seo'
+import { JsonLd } from "@/components/seo/json-ld"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations({ locale: 'en', namespace: 'docs' })
@@ -53,12 +53,7 @@ export default function DocsPage() {
   return (
     <>
       {schemas.map((schema, index) => (
-        <Script
-          key={index}
-          id={`docs-schema-${index}`}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <JsonLd key={index} data={schema} />
       ))}
       <DocsClient />
     </>

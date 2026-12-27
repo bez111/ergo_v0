@@ -2,12 +2,13 @@ import { expect, test } from "@playwright/test"
 
 test.use({ javaScriptEnabled: false })
 
-test("jobs, grants and agent services remain discoverable from search", async ({ page }) => {
+test("the pages about paying agents and grants are found by the words people use", async ({ page }) => {
   for (const [prefix, query, path] of [
     ["", "Grants", "/ecosystem/grants"],
-    ["", "Jobs", "/jobs"],
-    ["/ru", "Принять задание", "/jobs/accept"],
-    ["/ru", "Опубликовать сервис", "/agents/publish"],
+    ["", "escrow for agents", "/agent-economy"],
+    ["", "x402", "/agent-economy/vs"],
+    ["/ru", "платить агенту", "/agent-economy"],
+    ["/ru", "быстрый старт", "/build/quickstart"],
   ]) {
     await page.goto(`${prefix}/search?q=${encodeURIComponent(query)}`)
     const results = page.locator("main section").filter({ has: page.getByRole("searchbox") })

@@ -1,25 +1,25 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { 
-  Vote, 
-  GitBranch, 
-  Shield, 
-  Users, 
-  Settings, 
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Vote,
+  GitBranch,
+  Shield,
+  Users,
+  Settings,
   Zap,
-  CheckCircle, 
+  CheckCircle,
   ArrowRight,
-  ExternalLink,
   ChevronRight,
   Lock,
   Clock,
   Layers,
   BarChart3,
   Target,
-  Coins
+  Coins,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/miners/governance")
 
 export default function GovernancePage() {
   return (
@@ -66,7 +66,7 @@ export default function GovernancePage() {
           Ergo implements a robust governance framework designed to prevent disruptive hard forks while enabling continuous network evolution. By pushing complexity to the application layer and prioritizing soft-fork compatibility, Ergo maintains stability while fostering innovation.
         </p>
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-semibold text-purple-400 mb-2">Core Principles:</h4>
+          <h3 className="font-semibold text-purple-400 mb-2">Core Principles:</h3>
           <ul className="space-y-1 text-gray-300 text-sm">
             <li>• <strong>Stability First:</strong> Minimize disruptive changes to maintain network integrity</li>
             <li>• <strong>Miner-Driven:</strong> Empower miners as key stakeholders in network decisions</li>
@@ -148,9 +148,9 @@ export default function GovernancePage() {
         
         <div className="grid md:grid-cols-3 gap-4 mb-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-semibold text-yellow-400 mb-2 flex items-center gap-2">
+            <h3 className="font-semibold text-yellow-400 mb-2 flex items-center gap-2">
               <Coins className="w-4 h-4" /> Economic Parameters
-            </h4>
+            </h3>
             <ul className="space-y-1 text-gray-300 text-sm">
               <li>• Storage rent rates</li>
               <li>• Transaction fees</li>
@@ -158,9 +158,9 @@ export default function GovernancePage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-semibold text-blue-400 mb-2 flex items-center gap-2">
+            <h3 className="font-semibold text-blue-400 mb-2 flex items-center gap-2">
               <Layers className="w-4 h-4" /> Technical Parameters
-            </h4>
+            </h3>
             <ul className="space-y-1 text-gray-300 text-sm">
               <li>• Block size limits</li>
               <li>• Difficulty adjustments</li>
@@ -168,9 +168,9 @@ export default function GovernancePage() {
             </ul>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-semibold text-green-400 mb-2 flex items-center gap-2">
+            <h3 className="font-semibold text-green-400 mb-2 flex items-center gap-2">
               <Lock className="w-4 h-4" /> Protected Elements
-            </h4>
+            </h3>
             <ul className="space-y-1 text-gray-300 text-sm">
               <li>• Maximum supply (fixed)</li>
               <li>• Core consensus rules</li>
@@ -180,7 +180,7 @@ export default function GovernancePage() {
         </div>
 
         <div className="bg-neutral-800/50 rounded-lg p-4">
-          <h4 className="font-semibold text-yellow-400 mb-2">Voting Requirements</h4>
+          <h3 className="font-semibold text-yellow-400 mb-2">Voting Requirements</h3>
           <div className="grid md:grid-cols-2 gap-4">
             <div>
               <p className="text-gray-300 text-sm mb-2">
@@ -214,36 +214,36 @@ export default function GovernancePage() {
         <div className="space-y-4">
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
+              <div className="w-8 h-8 shrink-0 bg-cyan-500 text-black rounded-full flex items-center justify-center font-bold text-sm">1</div>
               <div>
-                <h4 className="font-semibold text-cyan-400 mb-1">Proposal Submission</h4>
+                <h3 className="font-semibold text-cyan-400 mb-1">Proposal Submission</h3>
                 <p className="text-gray-300 text-sm">Community or development team submits detailed proposals with technical specifications and impact analysis</p>
               </div>
             </div>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
+              <div className="w-8 h-8 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
               <div>
-                <h4 className="font-semibold text-blue-400 mb-1">Community Discussion</h4>
+                <h3 className="font-semibold text-blue-400 mb-1">Community Discussion</h3>
                 <p className="text-gray-300 text-sm">Extended discussion period for feedback, technical review, and consensus building within the community</p>
               </div>
             </div>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
+              <div className="w-8 h-8 shrink-0 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
               <div>
-                <h4 className="font-semibold text-purple-400 mb-1">Miner Voting</h4>
+                <h3 className="font-semibold text-purple-400 mb-1">Miner Voting</h3>
                 <p className="text-gray-300 text-sm">On-chain voting by miners with specific consensus thresholds and evaluation periods</p>
               </div>
             </div>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-sm">4</div>
+              <div className="w-8 h-8 shrink-0 bg-green-500 text-black rounded-full flex items-center justify-center font-bold text-sm">4</div>
               <div>
-                <h4 className="font-semibold text-green-400 mb-1">Implementation</h4>
+                <h3 className="font-semibold text-green-400 mb-1">Implementation</h3>
                 <p className="text-gray-300 text-sm">Gradual rollout with monitoring and potential rollback mechanisms for network safety</p>
               </div>
             </div>
@@ -351,7 +351,7 @@ export default function GovernancePage() {
       {/* Call to Action */}
       <div className="bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/20 rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 shrink-0 bg-purple-500 rounded-full flex items-center justify-center">
             <Zap className="w-6 h-6 text-white" />
           </div>
           <h3 className="text-xl font-bold text-white">Participate in Governance</h3>

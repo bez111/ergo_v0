@@ -1,11 +1,24 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, react-hooks/set-state-in-effect */
-
-import React, { useState, useEffect } from "react";
-import { Shield, Smartphone, Monitor, Globe, Lock, BookOpen, ExternalLink, CheckCircle, Info, AlertTriangle, ArrowDown, ArrowUp, Users, Star, Key, FileText } from "lucide-react";
+import { Disclosure } from "@/components/ui/disclosure";
+import {
+Smartphone,
+Monitor,
+Globe,
+Lock,
+BookOpen,
+ExternalLink,
+Info,
+AlertTriangle,
+Star,
+Key,
+FileText,
+} from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+
+export const metadata = docsMetadata("/docs/introduction/wallets")
 
 const wallets = [
   {
@@ -19,7 +32,7 @@ const wallets = [
     description: "A user-friendly, feature-rich mobile wallet. Supports ERG, tokens, NFTs, creating offline (\"cold\") wallets, and ErgoPay QR code scanning. A community favorite.",
     bestFor: "Everyday mobile use, managing diverse assets, easy payments.",
     icon: <Smartphone className="w-6 h-6 text-orange-400" />,
-    link: "https://ergoplatform.org/en/wallets/"
+    link: "https://ergoplatform.org/en/get-erg/#Wallets"
   },
   {
     name: "Nautilus",
@@ -49,16 +62,16 @@ const wallets = [
   },
   {
     name: "SAFEW Wallet",
-    type: "Web",
-    platforms: "Web",
+    type: "Browser Extension",
+    platforms: "Browser Extension",
     ease: "Medium-Low",
     dapps: "Yes (Directly)",
     cold: "No",
     feature: "Advanced features, Mixer access",
-    description: "A web-based wallet (accessed via a website, requires careful URL verification). Offers advanced features like ErgoMixer integration (for enhanced privacy) and developer tools.",
+    description: "A browser extension wallet. Offers advanced features like ErgoMixer integration (for enhanced privacy) and developer tools.",
     bestFor: "Experienced users needing specific features like mixing or advanced transaction control.",
     icon: <Globe className="w-6 h-6 text-blue-400" />,
-    link: "https://safewallet.org/"
+    link: "https://github.com/ThierryM1212/SAFEW"
   },
   {
     name: "Minotaur Wallet",
@@ -71,7 +84,7 @@ const wallets = [
     description: "Offers advanced features like multi-signature capabilities (requiring multiple approvals for transactions).",
     bestFor: "Users needing shared fund control or enhanced security via multi-sig. May be more complex for beginners.",
     icon: <Smartphone className="w-6 h-6 text-purple-400" />,
-    link: "https://minotaurwallet.com/"
+    link: "https://github.com/minotaur-ergo/minotaur-wallet"
   },
   {
     name: "Paper Wallet",
@@ -84,7 +97,7 @@ const wallets = [
     description: "A method to generate wallet keys offline and print them on paper (or save securely offline). Provides maximum security from online threats.",
     bestFor: "Long-term 'cold storage' of significant amounts, gifting ERG. Less convenient for frequent use.",
     icon: <Lock className="w-6 h-6 text-neutral-400" />,
-    link: "https://ergoplatform.org/en/wallets/"
+    link: "https://ergoplatform.org/en/get-erg/#Wallets"
   },
   {
     name: "Node Wallet (Core)",
@@ -97,27 +110,18 @@ const wallets = [
     description: "The basic wallet functionality built into the core Ergo reference node software. Accessed via command line or API.",
     bestFor: "Developers or advanced users comfortable with command-line interfaces who are already running a core node. Satergo offers a graphical alternative for node users.",
     icon: <Key className="w-6 h-6 text-yellow-400" />,
-    link: "https://ergoplatform.org/en/wallets/"
+    link: "https://ergoplatform.org/en/get-erg/#Wallets"
   },
 ];
 
 export default function WalletsPage() {
-  const [showAdvanced, setShowAdvanced] = useState(false);
   const walletTypes = [
+    { key: "all", label: "All", icon: <Star className="w-4 h-4" /> },
     { key: "Mobile", label: "Mobile", icon: <Smartphone className="w-4 h-4" /> },
     { key: "Desktop", label: "Desktop", icon: <Monitor className="w-4 h-4" /> },
     { key: "Browser Extension", label: "Browser Ext.", icon: <Globe className="w-4 h-4" /> },
-    { key: "Web", label: "Web", icon: <Globe className="w-4 h-4" /> },
     { key: "Offline Generation", label: "Paper", icon: <Lock className="w-4 h-4" /> },
-    { key: "all", label: "All", icon: <Star className="w-4 h-4" /> },
   ];
-  const [tab, setTab] = useState("Desktop");
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const isMobile = /Mobi|Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
-      setTab(isMobile ? "Mobile" : "Desktop");
-    }
-  }, []);
   return (
     <div className="px-4 space-y-12">
       {/* Hero Section */}
@@ -173,8 +177,8 @@ export default function WalletsPage() {
       {/* Wallet Tabs by Type */}
       <div>
         <h2 className="text-2xl font-bold mb-6 flex items-center gap-2"><Star className="w-6 h-6 text-orange-400" /> Recommended Wallets by Type</h2>
-        <Tabs value={tab} onValueChange={setTab} className="w-full">
-          <TabsList className="grid grid-cols-6 w-full mb-6 bg-neutral-900/50 border border-neutral-700/50">
+        <Tabs defaultValue="all" className="w-full">
+          <TabsList className="w-full mb-6 bg-neutral-900/50 border border-neutral-700/50">
             {walletTypes.map((t) => (
               <TabsTrigger key={t.key} value={t.key} className="flex items-center gap-2 justify-center">
                 {t.icon} {t.label}
@@ -208,7 +212,7 @@ export default function WalletsPage() {
       {/* Quick Comparison Table */}
       <div>
         <h2 className="text-2xl font-bold mb-4 flex items-center gap-2"><BookOpen className="w-6 h-6 text-cyan-400" /> Quick Comparison Table</h2>
-        <div className="overflow-x-auto rounded-xl border border-neutral-800">
+        <div tabIndex={0} className="overflow-x-auto rounded-xl border border-neutral-800">
           <table className="min-w-full text-sm text-gray-300">
             <thead>
               <tr className="bg-neutral-900/70">
@@ -237,11 +241,8 @@ export default function WalletsPage() {
       </div>
       {/* Advanced Feature Comparison */}
       <div>
-        <button onClick={() => setShowAdvanced((v) => !v)} className="flex items-center gap-2 text-orange-300 font-semibold mt-4 mb-2 hover:underline">
-          {showAdvanced ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />} Advanced Feature Comparison (Expand)
-        </button>
-        {showAdvanced && (
-          <div className="overflow-x-auto rounded-xl border border-neutral-800 mt-2">
+        <Disclosure title={<h2 className="text-lg font-semibold text-orange-300">Advanced Feature Comparison</h2>}>
+          <div tabIndex={0} className="overflow-x-auto rounded-xl border border-neutral-800 mt-2">
             <table className="min-w-full text-xs text-gray-300">
               <thead>
                 <tr className="bg-neutral-900/70">
@@ -257,47 +258,47 @@ export default function WalletsPage() {
               </thead>
               <tbody>
                 {[
-                  ["TX history", "✅", "✅", "✅", "✅", "✅", "✅", "❌"],
-                  ["Configure node", "✅", "✅", "✅", "❌", "✅", "✅", "❌"],
-                  ["Configure explorer", "✅", "✅", "✅", "❌", "✅", "✅", "❌"],
-                  ["View-only wallet", "❌", "✅", "✅", "✅", "✅", "✅", "❌"],
-                  ["ErgoPay (EIP-0020)", "✅", "❌", "✅", "✅", "✅", "✅", "❌"],
-                  ["Input address selection", "✅", "❌", "✅", "✅", "TBC", "✅", "❌"],
-                  ["Address management", "✅", "❌", "✅", "✅", "❌", "✅", "❌"],
-                  ["Chained TXs", "❌", "✅", "✅", "❌", "✅", "✅", "❌"],
-                  ["Many price currencies", "✅", "✅", "✅", "❌", "❌", "❌", "❌"],
-                  ["NFT viewing", "❌", "✅", "✅", "❌", "TBC", "❌", "❌"],
-                  ["Token prices", "❌", "✅", "✅", "❌", "✅", "❌", "❌"],
-                  ["Babel fees", "❌", "✅", "✅", "❌", "TBC", "✅", "❌"],
-                  ["Independent software", "✅", "❌", "✅", "✅", "❌", "✅", "✅"],
-                  ["Website dApps", "❌", "✅", "❌", "❌", "✅", "❌", "❌"],
-                  ["Ledger", "❌", "✅", "❌", "❌", "✅", "❌", "❌"],
-                  ["Many price sources", "✅", "❌", "❌", "❌", "❌", "❌", "❌"],
-                  ["Mixer integration", "❌", "❌", "❌", "❌", "✅", "❌", "❌"],
-                  ["TX history export", "❌", "❌", "❌", "❌", "✅", "❌", "❌"],
-                  ["Multi-sig", "❌", "❌", "❌", "✅", "❌", "✅", "❌"],
-                  ["Mnemonic password", "✅", "❌", "❌", "✅", "❌", "✅", "❌"],
-                  ["Full node", "✅", "❌", "❌", "❌", "❌", "✅", "❌"],
-                  ["Add address at index", "✅", "❌", "❌", "❌", "❌", "✅", "❌"],
-                  ["Anti address reuse", "❌", "✅", "❌", "❌", "TBC", "❌", "❌"],
-                  ["Sending to stealth addresses", "✅", "TBC", "TBC", "TBC", "TBC", "✅", "❌"],
+                  ["TX history", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "No"],
+                  ["Configure node", "Yes", "Yes", "Yes", "No", "Yes", "Yes", "No"],
+                  ["Configure explorer", "Yes", "Yes", "Yes", "No", "Yes", "Yes", "No"],
+                  ["View-only wallet", "No", "Yes", "Yes", "Yes", "Yes", "Yes", "No"],
+                  ["ErgoPay (EIP-0020)", "Yes", "No", "Yes", "Yes", "Yes", "Yes", "No"],
+                  ["Input address selection", "Yes", "No", "Yes", "Yes", "To be confirmed", "Yes", "No"],
+                  ["Address management", "Yes", "No", "Yes", "Yes", "No", "Yes", "No"],
+                  ["Chained TXs", "No", "Yes", "Yes", "No", "Yes", "Yes", "No"],
+                  ["Many price currencies", "Yes", "Yes", "Yes", "No", "No", "No", "No"],
+                  ["NFT viewing", "No", "Yes", "Yes", "No", "To be confirmed", "No", "No"],
+                  ["Token prices", "No", "Yes", "Yes", "No", "Yes", "No", "No"],
+                  ["Babel fees", "No", "Yes", "Yes", "No", "To be confirmed", "Yes", "No"],
+                  ["Independent software", "Yes", "No", "Yes", "Yes", "No", "Yes", "Yes"],
+                  ["Website dApps", "No", "Yes", "No", "No", "Yes", "No", "No"],
+                  ["Ledger", "No", "Yes", "No", "No", "Yes", "No", "No"],
+                  ["Many price sources", "Yes", "No", "No", "No", "No", "No", "No"],
+                  ["Mixer integration", "No", "No", "No", "No", "Yes", "No", "No"],
+                  ["TX history export", "No", "No", "No", "No", "Yes", "No", "No"],
+                  ["Multi-sig", "No", "No", "No", "Yes", "No", "Yes", "No"],
+                  ["Mnemonic password", "Yes", "No", "No", "Yes", "No", "Yes", "No"],
+                  ["Full node", "Yes", "No", "No", "No", "No", "Yes", "No"],
+                  ["Add address at index", "Yes", "No", "No", "No", "No", "Yes", "No"],
+                  ["Anti address reuse", "No", "Yes", "No", "No", "To be confirmed", "No", "No"],
+                  ["Sending to stealth addresses", "Yes", "To be confirmed", "To be confirmed", "To be confirmed", "To be confirmed", "Yes", "No"],
                 ].map((row, i) => (
                   <tr key={i} className="border-b border-neutral-800 last:border-b-0">
                     {row.map((cell, j) => (
-                      <td key={j} className="px-3 py-2 text-center">{cell}</td>
+                      <td key={j} className={`px-3 py-2 text-center ${cell === "Yes" ? "text-green-400" : cell === "No" ? "text-neutral-400" : ""}`}>{cell}</td>
                     ))}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        )}
+        </Disclosure>
       </div>
       {/* Yoroi Recovery */}
       <div className="bg-gradient-to-r from-orange-400/10 to-cyan-400/10 border border-orange-400/20 rounded-xl p-5 flex items-center gap-4">
         <AlertTriangle className="w-7 h-7 text-orange-400" />
         <div>
-          <span className="font-semibold text-orange-300">Funds stuck in Yoroi?</span> Yoroi wallet no longer supports Ergo. If you have funds in an old Yoroi Ergo wallet and know the password, you might be able to use this <a href="https://github.com/satsen/yoroi-ergo-wallet-recover" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">community recovery tool</a> to send funds to a new Ergo wallet. Alternatively, check the <a href="https://ergoplatform.org/en/blog/access-issues-guide/" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">access issues guide</a> for other troubleshooting tips.
+          <span className="font-semibold text-orange-300">Funds stuck in Yoroi?</span> Yoroi wallet no longer supports Ergo. If you have funds in an old Yoroi Ergo wallet and know the password, you might be able to use this <a href="https://github.com/satsen/yoroi-ergo-wallet-recover" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">community recovery tool</a> to send funds to a new Ergo wallet. Alternatively, check the <a href="https://docs.ergoplatform.com/tutorials/access-issues/" className="text-orange-300 underline hover:text-orange-200" target="_blank" rel="noopener noreferrer">access issues guide</a> for other troubleshooting tips.
         </div>
       </div>
       {/* Canonical wallet registry pointer — keep this docs page short and

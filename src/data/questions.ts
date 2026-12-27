@@ -253,9 +253,9 @@ export const questions: QuestionEntry[] = [
     persona: "cypherpunk",
     stage: "awareness",
     category: "Philosophy",
-    shortAnswer: "Ergo had no pre-mine, no ICO, no VC allocation. 100% of ERG enters circulation through mining. That removes a major insider-allocation overhang and makes governance less dependent on early investor exits. Long-term decentralization still depends on active miners, users, builders, and community participation.",
+    shortAnswer: "Ergo had no pre-mine, no ICO, no VC allocation. 95.57% of ERG goes to miners, and 4.43% went to a treasury over the first 2.5 years. That removes a major insider-allocation overhang and makes governance less dependent on early investor exits. Long-term decentralization still depends on active miners, users, builders, and community participation.",
     keyPoints: [
-      "No pre-mine: zero coins existed before mining started",
+      "No pre-mine: nobody could spend a coin before mining started",
       "No ICO/IEO: no token sale to insiders or VCs",
       "No VC allocation: no investors with governance power",
       "Genuine decentralization: network owned by participants",
@@ -272,7 +272,7 @@ export const questions: QuestionEntry[] = [
     jsonLdType: "FAQPage",
     priority: 1,
     seoTitle: "Why Ergo's Fair Launch Matters: No Pre-mine, No VC",
-    seoDescription: "Ergo's fair launch: no pre-mine, no ICO, no VC allocation. 100% mined. Why this creates genuine decentralization and aligned incentives.",
+    seoDescription: "Ergo's fair launch: no pre-mine, no ICO, no VC allocation, and a 4.43% treasury. Why this creates genuine decentralization and aligned incentives.",
     publishDate: "2025-01-01",
     updatedDate: "2025-11-26"
   },
@@ -285,9 +285,9 @@ export const questions: QuestionEntry[] = [
     persona: "miner",
     stage: "build",
     category: "Mining",
-    shortAnswer: "Ergo uses Autolykos v2, a memory-hard, ASIC-resistant PoW algorithm. You can mine with consumer GPUs (4GB+ VRAM). Steps: get a wallet, choose mining software (lolMiner, T-Rex, Nanominer), join a pool (Herominers, 2Miners, Nanopool), configure your miner with pool address and wallet. Solo mining is possible but pools provide steadier income.",
+    shortAnswer: "Ergo uses Autolykos v2, a memory-hard, ASIC-resistant PoW algorithm. You can mine with consumer GPUs (8GB+ VRAM). Steps: get a wallet, choose mining software (lolMiner, T-Rex, Nanominer), join a pool (Herominers, 2Miners, Nanopool), configure your miner with pool address and wallet. Solo mining is possible but pools provide steadier income.",
     keyPoints: [
-      "GPU mining: works with 4GB+ VRAM cards (AMD/NVIDIA)",
+      "GPU mining: works with 8GB+ VRAM cards (AMD/NVIDIA)",
       "ASIC-resistant by design: Autolykos v2 reduces specialized-hardware advantages",
       "Pool mining recommended: steadier rewards for most miners",
       "Software: lolMiner, T-Rex, Nanominer, SRBMiner",
@@ -304,7 +304,7 @@ export const questions: QuestionEntry[] = [
     jsonLdType: "HowTo",
     priority: 1,
     seoTitle: "How to Mine Ergo: Complete GPU Mining Guide",
-    seoDescription: "Start mining Ergo with your GPU. Autolykos v2 setup guide: wallet, software, pools, configuration. ASIC-resistant, 4GB+ VRAM.",
+    seoDescription: "Start mining Ergo with your GPU. Autolykos v2 setup guide: wallet, software, pools, configuration. ASIC-resistant, 8GB+ VRAM.",
     publishDate: "2025-01-01",
     updatedDate: "2025-11-26"
   },
@@ -315,7 +315,7 @@ export const questions: QuestionEntry[] = [
     persona: "miner",
     stage: "awareness",
     category: "Mining",
-    shortAnswer: "Autolykos is Ergo's memory-hard Proof-of-Work algorithm designed for GPU mining. It requires significant RAM (currently ~2.5GB), making ASIC development uneconomical. Autolykos v2 (current version) allows pool mining while maintaining ASIC resistance. The algorithm promotes decentralization by keeping mining accessible to consumer hardware.",
+    shortAnswer: "Autolykos is Ergo's memory-hard Proof-of-Work algorithm designed for GPU mining. It requires significant RAM (currently ~7.5GB), making ASIC development uneconomical. Autolykos v2 (current version) allows pool mining while maintaining ASIC resistance. The algorithm promotes decentralization by keeping mining accessible to consumer hardware.",
     keyPoints: [
       "Memory-hard: requires RAM, not just raw compute power",
       "ASIC-resistant: consumer GPUs remain competitive",
@@ -593,12 +593,12 @@ export const questions: QuestionEntry[] = [
     persona: "general",
     stage: "awareness",
     category: "DeFi",
-    shortAnswer: "Rosen Bridge is Ergo's cross-chain bridge protocol for trustless asset transfers between blockchains. It connects Ergo with Cardano, Bitcoin (Runes), and Dogecoin. Unlike centralized bridges, Rosen uses a decentralized watcher network and multi-sig security. Bring assets to Ergo's DeFi ecosystem or move ERG to other chains.",
+    shortAnswer: "Rosen Bridge is an open-source protocol that moves assets between Ergo and other blockchains such as Cardano, Bitcoin (Runes), and Dogecoin. Watchers report transfers, and a federated group of guards checks and signs them together. No single party can move the funds, but the bridge relies on the majority of its guards being honest. Use it to bring assets to Ergo's DeFi ecosystem or to take ERG to other chains.",
     keyPoints: [
       "Cross-chain: Ergo <-> Cardano, Bitcoin, Dogecoin",
-      "Decentralized: watcher network, not centralized custodian",
-      "Multi-sig security: distributed key management",
-      "Trustless: verify on both chains",
+      "Watchers: anyone can report transfers after locking collateral",
+      "Guards: a federated group signs each transfer together",
+      "Risk: the bridge is safe while the majority of guards is honest",
       "Growing: more chains being added"
     ],
     bestResources: [
@@ -612,7 +612,7 @@ export const questions: QuestionEntry[] = [
     jsonLdType: "TechArticle",
     priority: 2,
     seoTitle: "What is Rosen Bridge? Cross-Chain on Ergo",
-    seoDescription: "Rosen Bridge: trustless cross-chain transfers between Ergo, Cardano, Bitcoin, Dogecoin. Decentralized watcher network.",
+    seoDescription: "How Rosen Bridge moves assets between Ergo, Cardano, Bitcoin and Dogecoin, what watchers and guards do, and which risks remain.",
     publishDate: "2025-01-01",
     updatedDate: "2025-11-26"
   },
@@ -902,11 +902,11 @@ export const questions: QuestionEntry[] = [
     persona: "miner",
     stage: "decision",
     category: "Mining",
-    shortAnswer: "For Ergo mining, GPUs with high memory bandwidth perform best. Popular choices include NVIDIA RTX 3060 Ti, 3070, 3080, and AMD RX 6800 XT. Minimum 4GB VRAM required. The best GPU depends on your budget, electricity cost, and availability. Efficiency (hashrate per watt) matters more than raw hashrate.",
+    shortAnswer: "For Ergo mining, GPUs with high memory bandwidth perform best. Popular choices include NVIDIA RTX 3060 Ti, 3070, 3080, and AMD RX 6800 XT. Minimum 8GB VRAM required. The best GPU depends on your budget, electricity cost, and availability. Efficiency (hashrate per watt) matters more than raw hashrate.",
     keyPoints: [
       "NVIDIA: RTX 3060 Ti, 3070, 3080 popular",
       "AMD: RX 6800 XT, 6700 XT good options",
-      "Minimum 4GB VRAM required",
+      "Minimum 8GB VRAM required",
       "Focus on efficiency (MH/s per watt)",
       "Consider used market for value",
       "Both brands work well with Autolykos"
@@ -1420,24 +1420,8 @@ export function getAllQuestionSlugs(): string[] {
   return questions.map(q => q.slug);
 }
 
-export function getQuestionsByCategory(category: string): QuestionEntry[] {
-  return questions.filter(q => q.category === category);
-}
-
-export function getQuestionsByPersona(persona: QuestionPersona): QuestionEntry[] {
-  return questions.filter(q => q.persona === persona);
-}
-
-export function getQuestionsByIntent(intent: QuestionIntent): QuestionEntry[] {
-  return questions.filter(q => q.intent === intent);
-}
-
 export function getRelatedQuestions(slugs: string[]): QuestionEntry[] {
   return questions.filter(q => slugs.includes(q.slug));
-}
-
-export function getQuestionsByPriority(priority: 1 | 2 | 3): QuestionEntry[] {
-  return questions.filter(q => q.priority === priority);
 }
 
 // Categories for filtering

@@ -1,11 +1,11 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ChevronLeft, ExternalLink, AlertTriangle, Info, CheckCircle } from "lucide-react";
-import { CodeBlock } from "@/components/ui";
+import { ChevronLeft, AlertTriangle, Info, CheckCircle } from "lucide-react";
+import { CodeBlock } from "@/components/ui/code-block"
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/setup/android/proot-rocksdb")
 
 const bash1 = `pkg update && pkg upgrade -y`;
 const bash2 = `pkg install proot-distro -y`;

@@ -1,7 +1,8 @@
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { ExternalLink } from 'lucide-react';
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { Zap, Layers, Smartphone, Link2, ExternalLink } from 'lucide-react';
+export const metadata = docsMetadata("/docs/introduction/light-clients")
 
 export default function LightClientsPage() {
   return (

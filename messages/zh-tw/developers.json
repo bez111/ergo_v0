@@ -5,8 +5,8 @@
       "developers": "開發者"
     },
     "seo": {
-      "title": "開發自主工作清算系統：ErgoScript、收據與 eUTXO 模式｜Ergo 開發者",
-      "description": "運用 Fleet SDK、ErgoScript 述詞、可程式化信用、收據套件和錢包政策，在 Ergo 上打造自主工作結算系統。可以在測試網上驗證證明流程，主網上線須經稽核。",
+      "title": "Ergo 開發者 — ErgoScript、SDKs、eUTXO 模式與 API",
+      "description": "在 Ergo 上開發的開發者中心：ErgoScript、SDKs、eUTXO 模式和實用資源。",
       "keywords": [
         "Ergo 開發者",
         "ErgoScript",
@@ -16,24 +16,15 @@
         "Ergo SDK",
         "Fleet SDK",
         "ergo-agent-pay",
-        "自主工作結算",
-        "代理人結算收據",
         "代理人支付",
         "AI 代理人區塊鏈",
-        "自主代理人區塊鏈",
-        "機器間支付",
-        "自主代理人 SDK",
-        "驗收述詞",
         "Babel Fees",
-        "可程式化信用",
-        "機器間結算",
         "sigma-rust",
         "AppKit",
         "區塊鏈開發",
         "Sigma 協議",
         "Ergo API",
         "去中心化應用程式開發",
-        "自主工作清算",
         "Ergo 開發補助",
         "ErgoScript 教學"
       ]
@@ -52,7 +43,6 @@
           "AppKit",
           "sigma-rust"
         ],
-        "proficiencyLevel": "初學者",
         "technicalAudience": "開發者、工程師、技術創辦人",
         "about": [
           {
@@ -110,8 +100,8 @@
     },
     "hero": {
       "badge": "開發者中心",
-      "title": "開發不會崩潰的 DeFi",
-      "subtitle": "Bitcoin 級別的安全性與智能合約結合。無重入攻擊。無隱藏狀態。可預測的費用。內建隱私。",
+      "title": "在 Ergo 上開發",
+      "subtitle": "執行付款給 AI 代理的範例，在瀏覽器裡撰寫合約，並找到 Ergo 區塊鏈的測試幣、工具和文件。",
       "buttons": {
         "startLearning": "開始學習",
         "browsePatterns": "瀏覽模式",
@@ -124,7 +114,7 @@
       "items": [
         {
           "title": "eUTXO 模型：零意外",
-          "description": "無重入攻擊。無 MEV 剝削。無隱藏全域狀態。在執行前精確了解您的合約費用。"
+          "description": "在構造上沒有協議層重入。設計上具備 MEV 抗性。沒有隱藏的全域狀態。執行前就能確切知道合約的成本。"
         },
         {
           "title": "Sigma 協議：無需博士也能實現隱私",
@@ -136,7 +126,7 @@
         },
         {
           "title": "公平發行：無企業廢話",
-          "description": "零創投預挖。零基金會稅。在社群真正擁有網路的鏈上開發。"
+          "description": "沒有給創投的預挖，也沒有持續的基金會抽成。在網路真正屬於社群的鏈上開發。"
         }
       ]
     },
@@ -147,17 +137,14 @@
       "readFullDocs": "閱讀完整 Fleet SDK 文件",
       "steps": [
         {
-          "step": 1,
           "title": "安裝 Fleet SDK",
           "description": "將 Fleet SDK 添加到您的 JavaScript/TypeScript 專案"
         },
         {
-          "step": 2,
           "title": "連接到 Ergo",
           "description": "初始化與 Ergo 網路的連接"
         },
         {
-          "step": 3,
           "title": "建立交易",
           "description": "建立您的第一筆 Ergo 交易"
         }
@@ -212,7 +199,7 @@
         {
           "slug": "babel-fees",
           "title": "Babel 手續費",
-          "description": "使用任何代幣支付費用"
+          "description": "以受支援的代幣支付手續費"
         },
         {
           "slug": "subblocks",
@@ -240,8 +227,7 @@
         {
           "name": "Fleet SDK",
           "language": "TypeScript / JavaScript",
-          "description": "Web 應用和 Node.js 專案最受歡迎的 SDK",
-          "recommended": true
+          "description": "Web 應用和 Node.js 專案最受歡迎的 SDK"
         },
         {
           "name": "AppKit",
@@ -345,8 +331,6 @@
       "snapshotTitle": "網路快照",
       "recorded": "資料記錄日期",
       "title": "即時網路",
-      "titleHighlight": "健康狀況",
-      "subtitle": "穩定的基礎層 = 可靠的智能合約",
       "metrics": {
         "hashrate": "算力",
         "txDay": "交易/天",
@@ -390,7 +374,7 @@
         },
         {
           "question": "Ergo 對開發者有何與眾不同之處？",
-          "answer": "Ergo 提供：eUTXO 模型（無重入攻擊，費用可預測）、Sigma 協議（內建隱私原語）、NiPoPoWs（輕客戶端）和可預測的約 $0.01 費用。智能合約在設計上更加安全。"
+          "answer": "Ergo 提供：eUTXO 模型（在構造上沒有協議層重入、成本可預測）、Sigma 協議（內建隱私）、NiPoPoWs（輕客戶端），以及約 $0.01 的可預測費用。智能合約在設計上更安全。"
         },
         {
           "question": "在哪裡可以找到 ErgoScript 程式碼示例？",
@@ -413,38 +397,27 @@
       "description": "獲取有關新 SDKs、ErgoScript 功能和生態系統發展的通知。"
     },
     "agentEconomy": {
-      "badge": "代理人經濟",
-      "title": "正在為自主代理人開發應用程式嗎？",
-      "description": "Ergo 提供結算參考架構，支援可程式化信用、驗收條件與可驗證的準備金運作流程，讓代理人能從事基本支付以外的經濟活動。",
+      "title": "付款給 AI 代理，等成果通過驗收",
+      "description": "Ergo 區塊鏈上的合約保管這筆錢，直到三位審核人中有兩位認可成果。",
       "items": [
         {
-          "title": "代理人經濟",
-          "description": "瞭解信用、Note 與可程式化信任如何讓 Ergo 成為自主經濟代理人的基礎層。",
-          "tag": "概覽"
+          "title": "運作方式",
+          "description": "Ergo 區塊鏈上的合約保管這筆錢，直到三位審核人中有兩位認可代理的成果。誰能做什麼、每一步怎麼走、合約不做什麼。"
         },
         {
-          "title": "代理人支付",
-          "description": "搭配 Fleet SDK 程式碼範例，瞭解 Reserve、Note、Tracker 和 Predicate 的技術架構。",
-          "tag": "架構"
+          "title": "快速開始",
+          "description": "下載範例，不用錢包就能執行，看看合約，再用免費的測試幣在 Ergo 測試網路上重做一遍。"
         },
         {
-          "title": "測試網示範",
-          "description": "查看 Ergo 測試網上的參考流程：API 呼叫付費、信用系統與社群準備金。",
-          "tag": "測試網"
+          "title": "專案",
+          "description": "還有誰在 Ergo 上為代理開發"
         }
       ]
     }
   },
   "docs": {
     "title": "文件",
-    "subtitle": "技術文件和指南",
-    "description": "面向開發者和用戶的全面文件。",
-    "sections": {
-      "gettingStarted": "入門指南",
-      "apiReference": "API 參考",
-      "tutorials": "教程",
-      "examples": "示例"
-    }
+    "subtitle": "技術文件和指南"
   },
   "docsMenu": {
     "introduction": {
@@ -463,252 +436,15 @@
     },
     "ecosystem": {
       "title": "生態系統",
-      "subtitle": "探索 Ergo 生態系統",
-      "description": "探索不斷成長的 Ergo 生態系統",
       "infrastructure": "基礎設施",
       "applications": "應用程式",
       "financial": "金融",
       "nfts": "NFTs",
-      "seo": {
-        "title": "Ergo 生態系統 — dApps、錢包、工具、DeFi",
-        "description": "探索 Ergo 生態系統：去中心化應用、錢包、隱私工具、DeFi 協議、SDKs 和基礎設施。",
-        "keywords": "Ergo 生態系統, DeFi, NFTs, dApps, 區塊鏈專案",
-        "ogTitle": "Ergo 生態系統",
-        "ogDescription": "Ergo dApps、錢包、基礎設施和工具目錄。"
-      },
-      "filters": {
-        "all": "全部",
-        "defi": "DeFi",
-        "privacy": "隱私",
-        "infrastructure": "基礎設施",
-        "nft": "NFTs",
-        "gaming": "遊戲",
-        "wallets": "錢包",
-        "tools": "工具",
-        "dao": "DAOs",
-        "oracles": "預言機",
-        "stable": "穩定幣"
-      },
-      "search": {
-        "placeholder": "搜尋專案...",
-        "resultsCount": "{count} 個專案"
-      },
-      "projects": {
-        "rosenBridge": {
-          "title": "Rosen Bridge",
-          "subtitle": "連接 Ergo 的生態系統",
-          "description": "使用 Rosen Bridge 在 Ergo 和其他領先區塊鏈（如 Bitcoin、Ethereum、Cardano 和 BSC）之間無縫轉移資產。我們安全的守望者和守衛系統解鎖跨鏈流動性和新的 DeFi 可能性。",
-          "stats": {
-            "crossChain": {
-              "label": "跨鏈",
-              "value": "BTC、ETH、ADA、BSC 等"
-            },
-            "secureBridge": {
-              "label": "安全橋接",
-              "value": "守望者和守衛模型"
-            },
-            "unlockLiquidity": {
-              "label": "解鎖流動性",
-              "value": "進入新市場"
-            }
-          },
-          "cta": "訪問 ROSEN BRIDGE"
-        },
-        "ergoMixer": {
-          "title": "ErgoMixer",
-          "subtitle": "非托管隱私協議",
-          "description": "使用零知識證明私密混合您的 ERG 和代幣。ErgoMixer 是加密貨幣領域第一個非互動式、非托管的混幣器。",
-          "stats": {
-            "mixedVolume": {
-              "label": "混合量",
-              "value": "10,000+ ERG"
-            },
-            "privacyScore": {
-              "label": "隱私評分",
-              "value": "99.9%"
-            },
-            "transactions": {
-              "label": "交易數",
-              "value": "5,000+"
-            }
-          },
-          "cta": "了解 ERGO 上的隱私"
-        },
-        "sigmaUSD": {
-          "title": "SigmaUSD",
-          "subtitle": "算法穩定幣協議",
-          "description": "SigmaUSD 是建立在 Ergo 上的加密貨幣抵押算法穩定幣協議。它提供了一種去中心化的方式來創造穩定價值，而無需依賴傳統銀行系統或中心化儲備。",
-          "stats": {
-            "stabilityScore": {
-              "label": "穩定性評分",
-              "value": "99.8%"
-            },
-            "totalSupply": {
-              "label": "總供應量",
-              "value": "$2.5M+"
-            },
-            "collateralRatio": {
-              "label": "抵押率",
-              "value": "400-800%"
-            }
-          },
-          "cta": "探索 SIGMAUSD"
-        },
-        "gaming": {
-          "title": "Ergo 遊戲生態系統",
-          "subtitle": "區塊鏈遊戲平台",
-          "description": "體驗具有真實資產所有權、邊玩邊賺機制和去中心化錦標賽的遊戲未來。由 Ergo 高效安全的區塊鏈基礎設施提供支援。",
-          "stats": {
-            "activeGames": {
-              "label": "活躍遊戲",
-              "value": "12+"
-            },
-            "players": {
-              "label": "玩家",
-              "value": "5,000+"
-            },
-            "rewardsPaid": {
-              "label": "已支付獎勵",
-              "value": "$50K+"
-            }
-          },
-          "cta": "在 ERGO 上開始遊戲"
-        }
-      },
       "privacy": "隱私",
       "ai": "AI",
       "daos": "DAOs",
       "tooling": "工具",
-      "standards": "標準",
-      "projectPage": {
-        "breadcrumbs": {
-          "ecosystem": "生態系統"
-        },
-        "buttons": {
-          "visitProject": "訪問專案",
-          "github": "GitHub",
-          "twitter": "Twitter",
-          "docs": "文件",
-          "community": "社群",
-          "backToEcosystem": "返回生態系統"
-        },
-        "status": {
-          "operational": "運行中",
-          "testing": "測試中",
-          "prototype": "原型",
-          "notOperating": "未運行"
-        },
-        "sections": {
-          "keyFeatures": "主要功能",
-          "builtWith": "使用 Ergo 技術構建",
-          "relatedArticles": "相關文章",
-          "viewAll": "查看全部",
-          "faq": "常見問題",
-          "relatedProjects": "相關 {category} 專案",
-          "minRead": "{time} 分鐘閱讀"
-        },
-        "cta": {
-          "title": "探索更多 dApps",
-          "description": "探索完整的 Ergo 生態系統，包括 DeFi、錢包、工具等。",
-          "primaryButton": "查看所有專案",
-          "secondaryButton": "開始開發"
-        }
-      },
-      "grants": {
-        "title": "Ergo 補助金計畫",
-        "subtitle": "區塊鏈專案資金支援",
-        "description": "獲取您的 Ergo 專案資金。面向開發者、研究人員和社群建設者的補助金。在 Ergo 區塊鏈上開發 DeFi、基礎設施、工具和應用程式。",
-        "lastUpdated": "最後更新",
-        "buttons": {
-          "applyNow": "立即申請",
-          "viewProjects": "查看專案"
-        },
-        "features": {
-          "title": "我們資助的內容",
-          "subtitle": "支援 Ergo 生態系統中的創新和開發",
-          "funding": {
-            "title": "開發者支援",
-            "description": "為創新 dApps、工具和基礎設施專案提供資金"
-          },
-          "research": {
-            "title": "研究資金",
-            "description": "支援學術研究和協議改進"
-          },
-          "community": {
-            "title": "社群專案",
-            "description": "為社群主導的倡議和教育內容提供補助金"
-          },
-          "innovation": {
-            "title": "創新補助金",
-            "description": "為突破性想法和實驗性專案提供特別資金"
-          }
-        },
-        "cta": {
-          "title": "準備好在 Ergo 上開發了嗎？",
-          "subtitle": "開始準備您的專案提案，並加入我們的社群以保持最新資訊",
-          "buttons": {
-            "applyGrant": "申請補助金",
-            "joinCommunity": "加入社群"
-          }
-        },
-        "seo": {
-          "title": "Ergo 補助金計畫 | 區塊鏈專案資金支援",
-          "description": "獲取您的 Ergo 專案資金。面向開發者、研究人員和社群建設者的補助金。在 Ergo 區塊鏈上開發 DeFi、基礎設施、工具和應用程式。",
-          "ogTitle": "Ergo 補助金 - 資助您的區塊鏈創新",
-          "ogDescription": "申請補助金在 Ergo 上開發。支援開發者、研究人員和社群倡議。",
-          "twitterTitle": "Ergo 補助金計畫 | 獲得資助",
-          "twitterDescription": "為在 Ergo 上開發的開發者提供資金。立即申請補助金。"
-        },
-        "whatToExpect": "預期內容",
-        "grantsFeatures": "補助金計畫特色",
-        "supportingInnovation": "支援 Ergo 生態系統中的創新和開發"
-      },
-      "infographicPage": {
-        "breadcrumbs": {
-          "infographics": "資訊圖表"
-        },
-        "meta": {
-          "minRead": "{time} 分鐘閱讀"
-        },
-        "image": {
-          "clickToEnlarge": "點擊放大",
-          "fullSize": "全尺寸"
-        },
-        "share": {
-          "title": "分享此資訊圖表",
-          "subtitle": "幫助他人探索 Ergo",
-          "telegram": "Telegram",
-          "pinterest": "Pinterest",
-          "download": "下載",
-          "copyLink": "複製連結",
-          "copied": "已複製！"
-        },
-        "sections": {
-          "about": "關於此資訊圖表",
-          "systemsCompared": "比較的系統",
-          "keyPoints": "要點",
-          "howToRead": "如何閱讀此資訊圖表",
-          "relatedTopics": "相關主題"
-        },
-        "cta": {
-          "title": "探索更多 Ergo 資訊圖表",
-          "description": "探索 Ergo 的 PoW、eUTXO 智能合約、儲存租金、隱私等視覺指南。",
-          "button": "瀏覽所有資訊圖表"
-        }
-      },
-      "map": {
-        "title": "Ergo 生態系統地圖",
-        "subtitle": "互動式 DeFi 與 dApp 目錄",
-        "description": "以視覺化方式探索完整的 Ergo 生態系統。DeFi 協議、NFT 平台、錢包、基礎設施和開發者工具的互動地圖。探索 50 個以上活躍專案。",
-        "seo": {
-          "title": "Ergo 生態系統地圖 | 互動式 DeFi 與 dApp 目錄",
-          "description": "以視覺化方式探索完整的 Ergo 生態系統。DeFi 協議、NFT 平台、錢包、基礎設施和開發者工具的互動地圖。探索 50 個以上活躍專案。",
-          "ogTitle": "互動式 Ergo 生態系統地圖 | 50+ 專案",
-          "ogDescription": "所有 Ergo 專案的視覺化探索。DeFi、NFTs、錢包、基礎設施的地圖。",
-          "twitterTitle": "Ergo 生態系統地圖 | 視覺化專案探索器",
-          "twitterDescription": "50 個以上 Ergo 專案的互動式視覺化。探索 DeFi、NFTs、基礎設施。"
-        }
-      }
+      "standards": "標準"
     },
     "developers": {
       "title": "開發者",
@@ -732,289 +468,9 @@
       "hardware": "硬體",
       "software": "軟體",
       "troubleshooting": "故障排除"
-    },
-    "features": {
-      "ergoscript": {
-        "title": "ErgoScript",
-        "description": "安全的、宣告式的可程式化貨幣語言",
-        "details": {
-          "verification": {
-            "title": "形式驗證",
-            "description": "數學上可證明的合約行為"
-          },
-          "privacy": {
-            "title": "內建隱私",
-            "description": "零知識證明和機密交易"
-          },
-          "safety": {
-            "title": "類型安全",
-            "description": "編譯時保證防止運行時錯誤"
-          }
-        }
-      },
-      "autolykos": {
-        "title": "Autolykos",
-        "description": "抗 ASIC 的工作量證明算法",
-        "details": {
-          "efficiency": {
-            "title": "節能高效",
-            "description": "比傳統 PoW 算法更高效"
-          },
-          "solo": {
-            "title": "個人挖礦友好",
-            "description": "專為個人礦工設計，而非僅限礦池"
-          },
-          "asic": {
-            "title": "抗 ASIC",
-            "description": "記憶體密集算法防止 ASIC 主導"
-          }
-        }
-      },
-      "eutxo": {
-        "title": "擴展 UTXO",
-        "description": "具有 Bitcoin 級別安全性的平行智能合約",
-        "details": {
-          "parallel": {
-            "title": "平行執行",
-            "description": "多個合約同時執行而不衝突"
-          },
-          "composability": {
-            "title": "可組合性",
-            "description": "合約可以像樂高積木一樣組合"
-          },
-          "security": {
-            "title": "安全性",
-            "description": "消除重入攻擊和全域狀態問題"
-          }
-        }
-      },
-      "storageRent": {
-        "title": "儲存租金",
-        "description": "可持續的區塊鏈經濟學",
-        "details": {
-          "sustainable": {
-            "title": "可持續增長",
-            "description": "防止區塊鏈無限增長"
-          },
-          "rewards": {
-            "title": "永久獎勵",
-            "description": "礦工在發行結束後仍能賺取費用"
-          },
-          "prevention": {
-            "title": "防止膨脹",
-            "description": "自動清理廢棄資金"
-          }
-        }
-      },
-      "sigmaProtocols": {
-        "title": "Sigma 協議",
-        "description": "高級密碼學原語",
-        "details": {
-          "optionalPrivacy": {
-            "title": "可選隱私",
-            "description": "在透明和私密交易之間選擇"
-          },
-          "advancedSecurity": {
-            "title": "高級安全性",
-            "description": "零知識證明和閾值簽名"
-          },
-          "developerFriendly": {
-            "title": "開發者友好",
-            "description": "為 dApps 內建的密碼學工具"
-          }
-        }
-      },
-      "nipopows": {
-        "title": "NIPoPoWs",
-        "description": "工作量證明的非互動式證明",
-        "details": {
-          "instantMobileSync": {
-            "title": "即時行動同步",
-            "description": "輕客戶端在幾秒內同步，而非幾小時"
-          },
-          "trustlessBridges": {
-            "title": "無信任橋接",
-            "description": "無需信任第三方的跨鏈橋"
-          },
-          "cryptographicSecurity": {
-            "title": "密碼學安全性",
-            "description": "數學上經過證明的安全保證"
-          }
-        }
-      },
-      "subblocks": {
-        "title": "子區塊",
-        "description": "具有 L1 安全性的亞秒確認",
-        "details": {
-          "subSecondConfirmations": {
-            "title": "亞秒確認",
-            "description": "支付在毫秒內確認"
-          },
-          "layer1Security": {
-            "title": "第一層安全性",
-            "description": "與主區塊鏈相同的安全性"
-          },
-          "seamlessIntegration": {
-            "title": "無縫整合",
-            "description": "與現有 Ergo 基礎設施相容"
-          }
-        }
-      },
-      "nativeTokens": {
-        "title": "原生代幣",
-        "description": "第一類數位資產",
-        "details": {
-          "oneClickCreation": {
-            "title": "一鍵創建",
-            "description": "在單筆交易中發行代幣"
-          },
-          "defiReady": {
-            "title": "DeFi 就緒",
-            "description": "與所有 DeFi 協議的原生相容性"
-          },
-          "trueNativeAssets": {
-            "title": "真正的原生資產",
-            "description": "協議層安全性，而非基於合約"
-          }
-        }
-      },
-      "oraclePools": {
-        "title": "Oracle 池",
-        "description": "去中心化資料饋送",
-        "details": {
-          "reliablePriceFeeds": {
-            "title": "可靠的價格饋送",
-            "description": "準確、防篡改的價格資料"
-          },
-          "universalCompatibility": {
-            "title": "通用相容性",
-            "description": "與任何智能合約相容"
-          },
-          "fullyDecentralized": {
-            "title": "完全去中心化",
-            "description": "無單點故障或控制"
-          }
-        }
-      },
-      "velvetForks": {
-        "title": "天鵝絨分叉",
-        "description": "平滑的協議升級",
-        "details": {
-          "backwardCompatible": {
-            "title": "向後相容",
-            "description": "現有合約繼續運作"
-          },
-          "futureProof": {
-            "title": "面向未來",
-            "description": "實現新功能的漸進採用"
-          },
-          "gradualAdoption": {
-            "title": "漸進採用",
-            "description": "變更隨時間生效，而非即刻"
-          }
-        }
-      },
-      "adaptiveEmission": {
-        "title": "自適應發行",
-        "description": "靈活的貨幣政策",
-        "details": {
-          "parameterTuning": {
-            "title": "參數調整",
-            "description": "社群可以調整發行參數"
-          },
-          "economicFlexibility": {
-            "title": "經濟靈活性",
-            "description": "響應不斷變化的經濟條件"
-          },
-          "communityInput": {
-            "title": "社群意見",
-            "description": "貨幣政策的民主治理"
-          }
-        }
-      }
-    },
-    "map": {
-      "title": "技術架構地圖",
-      "subtitle": "Ergo 技術如何協同工作的互動式視覺化",
-      "seo": {
-        "title": "Ergo 技術地圖 | 互動式區塊鏈架構視覺化",
-        "description": "通過互動地圖探索 Ergo 的技術生態系統。了解 ErgoScript、Autolykos、eUTXO、Sigma 協議和其他組件如何連接，形成強大的區塊鏈平台。",
-        "keywords": "ergo 技術地圖, 區塊鏈架構, 互動式視覺化, ergoscript 連接, 技術生態系統, 區塊鏈組件",
-        "ogTitle": "Ergo 技術地圖 - 互動式架構概覽",
-        "ogDescription": "在我們的綜合技術地圖中視覺化 Ergo 先進技術的連接和互動。",
-        "ogAlt": "Ergo 技術架構地圖",
-        "twitterTitle": "探索 Ergo 的技術地圖",
-        "twitterDescription": "Ergo 區塊鏈架構和組件連接的互動式視覺化。"
-      },
-      "categories": {
-        "all": "所有技術",
-        "core": "核心技術",
-        "consensus": "共識",
-        "features": "功能",
-        "infrastructure": "基礎設施"
-      },
-      "legend": {
-        "title": "圖例",
-        "core": "核心技術",
-        "consensus": "共識機制",
-        "features": "高級功能",
-        "infrastructure": "基礎設施層",
-        "directConnection": "直接整合",
-        "relation": "相關技術"
-      },
-      "details": {
-        "keyFeatures": "主要功能",
-        "connections": "已連接的技術",
-        "learnMore": "了解更多",
-        "close": "關閉"
-      }
     }
   },
   "docsResources": {},
-  "playground": {
-    "title": "即時遊樂場",
-    "interactive": "互動式",
-    "reset": "重置",
-    "component": "組件",
-    "codeEditor": "程式碼編輯器",
-    "livePreview": "即時預覽",
-    "properties": {
-      "variant": "變體",
-      "size": "尺寸",
-      "disabled": "已停用",
-      "loading": "載入中",
-      "hoverable": "可懸停",
-      "bordered": "有邊框"
-    },
-    "templates": {
-      "primaryButton": "主要按鈕",
-      "featureCard": "功能卡片",
-      "statusBadge": "狀態徽章"
-    },
-    "editCode": "編輯程式碼以查看即時預覽",
-    "errorRendering": "渲染組件時出錯",
-    "codeEmpty": "程式碼不能為空",
-    "enable": "啟用",
-    "poweredBy": "由 Ergo UI Kit 提供支援",
-    "components": {
-      "button": "按鈕",
-      "card": "卡片",
-      "badge": "徽章",
-      "grid": "網格"
-    },
-    "variants": {
-      "default": "預設",
-      "outline": "輪廓",
-      "ghost": "幽靈",
-      "destructive": "破壞性"
-    },
-    "sizes": {
-      "sm": "小",
-      "default": "預設",
-      "lg": "大",
-      "icon": "圖標"
-    }
-  },
   "resources": {
     "ergoscript": {
       "title": "ErgoScript 教程系列",
@@ -1034,8 +490,5 @@
       "difficulty": "進階",
       "duration": "不等"
     }
-  },
-  "sections": {
-    "learningResources": "學習資源"
   }
 }

@@ -1,28 +1,23 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars, react-hooks/set-state-in-effect */
-
-import React, { useEffect, useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { 
-  Settings, 
-  Database, 
-  Link as LinkIcon, 
-  Wallet, 
-  Vote, 
-  ChevronRight, 
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { UrlTabs } from "@/components/ui/url-tabs";
+import {
+  Settings,
+  Database,
+  Link as LinkIcon,
+  Wallet,
+  Vote,
+  ChevronRight,
   ExternalLink,
   CheckCircle,
   Code,
-  BookOpen,
   GitBranch,
   Info,
   Cpu,
   Shield,
-  Zap,
   Globe,
-  Lock,
   FileText,
   AlertCircle,
   AlertTriangle,
@@ -31,27 +26,17 @@ import {
   Server,
   Gauge,
   Maximize,
-  Activity
+  Activity,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { 
-  Accordion, AccordionItem, AccordionTrigger, AccordionContent 
-} from "@/components/ui/accordion";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
-function ApplicationConfContent() {
-  const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState(searchParams?.get("tab") || "overview");
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/application-conf");
 
-  useEffect(() => {
-    const tab = searchParams?.get("tab");
-    if (tab) {
-      setActiveTab(tab);
-    }
-  }, [searchParams]);
-
+export default function ApplicationConfPage() {
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-      <TabsList className="grid w-full grid-cols-7 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+    <UrlTabs defaultValue="overview" className="w-full">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Info className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -105,7 +90,7 @@ function ApplicationConfContent() {
 
         <Accordion type="single" collapsible className="w-full space-y-4">
           <AccordionItem value="introduction" className="bg-neutral-900/50 border border-neutral-700 rounded-xl overflow-hidden">
-            <AccordionTrigger className="px-6 py-4 hover:no-underline">
+            <AccordionTrigger headingLevel={2} className="px-6 py-4 hover:no-underline">
               <div className="flex items-center gap-2">
                 <FileText className="w-6 h-6 text-orange-400" />
                 <span className="text-xl font-bold">Configuration Files Overview</span>
@@ -127,7 +112,7 @@ function ApplicationConfContent() {
           </AccordionItem>
 
           <AccordionItem value="main-files" className="bg-neutral-900/50 border border-neutral-700 rounded-xl overflow-hidden">
-            <AccordionTrigger className="px-6 py-4 hover:no-underline">
+            <AccordionTrigger headingLevel={2} className="px-6 py-4 hover:no-underline">
               <div className="flex items-center gap-2">
                 <Settings className="w-6 h-6 text-blue-400" />
                 <span className="text-xl font-bold">Main Configuration Files</span>
@@ -214,7 +199,7 @@ function ApplicationConfContent() {
           </AccordionItem>
 
           <AccordionItem value="ergo-sections" className="bg-neutral-900/50 border border-neutral-700 rounded-xl overflow-hidden">
-            <AccordionTrigger className="px-6 py-4 hover:no-underline">
+            <AccordionTrigger headingLevel={2} className="px-6 py-4 hover:no-underline">
               <div className="flex items-center gap-2">
                 <GitBranch className="w-6 h-6 text-cyan-400" />
                 <span className="text-xl font-bold">Ergo Configuration Sections</span>
@@ -238,7 +223,7 @@ function ApplicationConfContent() {
           </AccordionItem>
 
           <AccordionItem value="network-settings" className="bg-neutral-900/50 border border-neutral-700 rounded-xl overflow-hidden">
-            <AccordionTrigger className="px-6 py-4 hover:no-underline">
+            <AccordionTrigger headingLevel={2} className="px-6 py-4 hover:no-underline">
               <div className="flex items-center gap-2">
                 <Globe className="w-6 h-6 text-cyan-400" />
                 <span className="text-xl font-bold">Network Settings</span>
@@ -256,7 +241,7 @@ function ApplicationConfContent() {
 
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h4 className="font-bold text-orange-400 mb-2">declaredAddress</h4>
+                    <h3 className="font-bold text-orange-400 mb-2">declaredAddress</h3>
                     <p className="text-gray-300 text-sm mb-3">
                       Using the <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">declaredAddress</code> parameter, you can establish the external IP address and port number that your node advertises to peers. This is necessary for operating behind NAT, common in cloud hosting scenarios where the machine doesn't directly interface with the external IP address.
                     </p>
@@ -265,7 +250,7 @@ function ApplicationConfContent() {
                     </p>
                   </div>
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h4 className="font-bold text-orange-400 mb-2">bindAddress</h4>
+                    <h3 className="font-bold text-orange-400 mb-2">bindAddress</h3>
                     <p className="text-gray-300 text-sm mb-3">
                       You can use the <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">bindAddress</code> parameter to set the IP address of the local network interface where the Ergo Node will listen for incoming P2P connections.
                     </p>
@@ -276,7 +261,7 @@ function ApplicationConfContent() {
                 </div>
 
                 <div className="bg-neutral-800/50 rounded-lg p-4 mb-6">
-                  <h4 className="font-bold text-orange-400 mb-3">About Internet Address Settings</h4>
+                  <h3 className="font-bold text-orange-400 mb-3">About Internet Address Settings</h3>
                   <p className="text-gray-300 text-sm mb-4">
                     Internet Address settings follow the <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">"&lt;ip-address&gt;:&lt;port&gt;"</code> format. Note that the <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">:&lt;port&gt;</code> component is crucial.
                   </p>
@@ -285,18 +270,18 @@ function ApplicationConfContent() {
                   </p>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <h5 className="font-semibold text-orange-400 mb-2">nodeName</h5>
+                      <h4 className="font-semibold text-orange-400 mb-2">nodeName</h4>
                       <p className="text-gray-300 text-sm">Assign a visible name to your node for other participants in the P2P network. This name is transmitted during the initial handshake.</p>
                     </div>
                     <div>
-                      <h5 className="font-semibold text-orange-400 mb-2">knownPeers</h5>
+                      <h4 className="font-semibold text-orange-400 mb-2">knownPeers</h4>
                       <p className="text-gray-300 text-sm">Stores a list of bootstrap node addresses that your node will attempt to connect to upon initialization.</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="bg-neutral-800/50 rounded-lg p-4 mb-6">
-                  <h4 className="font-bold text-orange-400 mb-3">About Time Settings</h4>
+                  <h3 className="font-bold text-orange-400 mb-3">About Time Settings</h3>
                   <p className="text-gray-300 text-sm mb-4">
                     All time span parameters are specified in milliseconds by default. However, you can use duration units for convenience. Supported units include:
                   </p>
@@ -326,21 +311,21 @@ function ApplicationConfContent() {
 
                 <div className="grid md:grid-cols-3 gap-4">
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h5 className="font-semibold text-orange-400 mb-2">maxConnections</h5>
+                    <h4 className="font-semibold text-orange-400 mb-2">maxConnections</h4>
                     <p className="text-gray-300 text-sm">Define the maximum number of concurrent P2P connections the node can handle.</p>
                   </div>
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h5 className="font-semibold text-orange-400 mb-2">connectionTimeout</h5>
+                    <h4 className="font-semibold text-orange-400 mb-2">connectionTimeout</h4>
                     <p className="text-gray-300 text-sm">Adjust the network communication timeout for P2P connections.</p>
                   </div>
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h5 className="font-semibold text-orange-400 mb-2">handshakeTimeout</h5>
+                    <h4 className="font-semibold text-orange-400 mb-2">handshakeTimeout</h4>
                     <p className="text-gray-300 text-sm">Set the maximum time to wait for a response during the P2P handshake process.</p>
                   </div>
                 </div>
 
                 <div className="mt-6 bg-neutral-800/50 rounded-lg p-4">
-                  <h4 className="font-bold text-orange-400 mb-3">UPnP Settings</h4>
+                  <h3 className="font-bold text-orange-400 mb-3">UPnP Settings</h3>
                   <p className="text-gray-300 text-sm">
                     You can configure UPnP (Universal Plug and Play) settings using parameters starting with <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">upnp</code>. These settings are typically useful only if you're running your Ergo node on a home network where the node can automatically request your router to establish port forwarding. By default, UPnP is disabled. Use the <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">upnpEnabled</code> parameter to enable it.
                   </p>
@@ -350,7 +335,7 @@ function ApplicationConfContent() {
           </AccordionItem>
 
           <AccordionItem value="wallet-settings" className="bg-neutral-900/50 border border-neutral-700 rounded-xl overflow-hidden">
-            <AccordionTrigger className="px-6 py-4 hover:no-underline">
+            <AccordionTrigger headingLevel={2} className="px-6 py-4 hover:no-underline">
               <div className="flex items-center gap-2">
                 <Wallet className="w-6 h-6 text-purple-400" />
                 <span className="text-xl font-bold">Wallet Settings</span>
@@ -368,13 +353,13 @@ function ApplicationConfContent() {
 
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h4 className="font-bold text-orange-400 mb-2">dlogSecretsNumber</h4>
+                    <h3 className="font-bold text-orange-400 mb-2">dlogSecretsNumber</h3>
                     <p className="text-gray-300 text-sm">
                       Specify the number of Schnorr secret keys (private keys corresponding to <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">ProveDlog</code> public keys) to generate or manage within the wallet.
                     </p>
                   </div>
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h4 className="font-bold text-orange-400 mb-2">scanningInterval</h4>
+                    <h3 className="font-bold text-orange-400 mb-2">scanningInterval</h3>
                     <p className="text-gray-300 text-sm">
                       Set the rescanning interval for uncertain boxes (boxes whose spending status might be temporarily unknown during chain reorganizations).
                     </p>
@@ -382,7 +367,7 @@ function ApplicationConfContent() {
                 </div>
 
                 <div className="bg-neutral-800/50 rounded-lg p-4 mb-6">
-                  <h4 className="font-bold text-orange-400 mb-3">seed Parameter</h4>
+                  <h3 className="font-bold text-orange-400 mb-3">seed Parameter</h3>
                   <p className="text-gray-300 text-sm mb-4">
                     You can use the <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">seed</code> parameter (a Base64 encoded string) to restore an existing wallet on a new node. If you don't have an existing wallet seed, comment out this parameter. When the node starts for the first time, it will generate a new wallet with a random seed, which will be displayed in the application log.
                   </p>
@@ -405,7 +390,7 @@ function ApplicationConfContent() {
           </AccordionItem>
 
           <AccordionItem value="blockchain-settings" className="bg-neutral-900/50 border border-neutral-700 rounded-xl overflow-hidden">
-            <AccordionTrigger className="px-6 py-4 hover:no-underline">
+            <AccordionTrigger headingLevel={2} className="px-6 py-4 hover:no-underline">
               <div className="flex items-center gap-2">
                 <LinkIcon className="w-6 h-6 text-green-400" />
                 <span className="text-xl font-bold">Blockchain Settings</span>
@@ -423,21 +408,21 @@ function ApplicationConfContent() {
 
                 <div className="grid md:grid-cols-3 gap-4 mb-6">
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h4 className="font-bold text-orange-400 mb-2">blockInterval</h4>
+                    <h3 className="font-bold text-orange-400 mb-2">blockInterval</h3>
                     <p className="text-gray-300 text-sm">Set the target time interval between blocks (in seconds).</p>
                   </div>
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h4 className="font-bold text-orange-400 mb-2">epochLength</h4>
+                    <h3 className="font-bold text-orange-400 mb-2">epochLength</h3>
                     <p className="text-gray-300 text-sm">Define the length of an epoch (in blocks) used for difficulty recalculation and storage rent adjustments.</p>
                   </div>
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h4 className="font-bold text-orange-400 mb-2">useLastEpochs</h4>
+                    <h3 className="font-bold text-orange-400 mb-2">useLastEpochs</h3>
                     <p className="text-gray-300 text-sm">Specify the number of most recent epochs used for difficulty recalculation.</p>
                   </div>
                 </div>
 
                 <div className="bg-neutral-800/50 rounded-lg p-4">
-                  <h4 className="font-bold text-orange-400 mb-2">powScheme</h4>
+                  <h3 className="font-bold text-orange-400 mb-2">powScheme</h3>
                   <p className="text-gray-300 text-sm">
                     You can modify the Proof-of-Work algorithm or related parameters using the <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">powScheme</code> section.
                   </p>
@@ -447,7 +432,7 @@ function ApplicationConfContent() {
           </AccordionItem>
 
           <AccordionItem value="node-settings" className="bg-neutral-900/50 border border-neutral-700 rounded-xl overflow-hidden">
-            <AccordionTrigger className="px-6 py-4 hover:no-underline">
+            <AccordionTrigger headingLevel={2} className="px-6 py-4 hover:no-underline">
               <div className="flex items-center gap-2">
                 <Server className="w-6 h-6 text-blue-400" />
                 <span className="text-xl font-bold">Node Settings</span>
@@ -465,7 +450,7 @@ function ApplicationConfContent() {
 
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div className="bg-neutral-800/50 rounded-lg p-4">
-                    <h4 className="font-bold text-orange-400 mb-2">mining</h4>
+                    <h3 className="font-bold text-orange-400 mb-2">mining</h3>
                     <p className="text-gray-300 text-sm mb-3">
                       Use the <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">mining</code> parameter (previously <code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">enable</code>) to enable or disable block generation (mining) on the node.
                     </p>
@@ -495,9 +480,9 @@ function ApplicationConfContent() {
             href="/docs/developers/infrastructure/node/configuration/application-conf/node"
             className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-orange-400/40 hover:bg-neutral-800/50 transition-all duration-300 group"
           >
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Settings className="w-5 h-5 text-orange-400" /> Node
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4 text-sm">
               Core node configuration including state type, mining settings, transaction verification, and memory pool management.
             </p>
@@ -512,9 +497,9 @@ function ApplicationConfContent() {
             href="/docs/developers/infrastructure/node/configuration/application-conf/cache"
             className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-blue-400/40 hover:bg-neutral-800/50 transition-all duration-300 group"
           >
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Database className="w-5 h-5 text-blue-400" /> Cache
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4 text-sm">
               Cache configuration for optimizing node performance and memory usage with extra indexing and state snapshots.
             </p>
@@ -529,9 +514,9 @@ function ApplicationConfContent() {
             href="/docs/developers/infrastructure/node/configuration/application-conf/chain"
             className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-green-400/40 hover:bg-neutral-800/50 transition-all duration-300 group"
           >
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <LinkIcon className="w-5 h-5 text-green-400" /> Chain
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4 text-sm">
               Blockchain parameters and chain synchronization settings including block intervals and difficulty recalculation.
             </p>
@@ -546,9 +531,9 @@ function ApplicationConfContent() {
             href="/docs/developers/infrastructure/node/configuration/application-conf/wallet"
             className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-purple-400/40 hover:bg-neutral-800/50 transition-all duration-300 group"
           >
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Wallet className="w-5 h-5 text-purple-400" /> Wallet
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4 text-sm">
               Built-in wallet configuration and security settings for key management and transaction scanning.
             </p>
@@ -563,9 +548,9 @@ function ApplicationConfContent() {
             href="/docs/developers/infrastructure/node/configuration/application-conf/voting"
             className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-cyan-400/40 hover:bg-neutral-800/50 transition-all duration-300 group"
           >
-            <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+            <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
               <Vote className="w-5 h-5 text-cyan-400" /> Voting
-            </h3>
+            </h2>
             <p className="text-gray-300 mb-4 text-sm">
               Voting configuration and governance settings for node participation in network decisions.
             </p>
@@ -800,7 +785,7 @@ function ApplicationConfContent() {
               <h2 className="text-2xl font-semibold text-cyan-400">Full Code Snippet</h2>
             </div>
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-cyan-400">
 {`akka {
   http {
@@ -982,7 +967,7 @@ function ApplicationConfContent() {
             </p>
 
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-purple-400">
 {`executionContext {
     type = Dispatcher
@@ -1008,7 +993,7 @@ function ApplicationConfContent() {
             </div>
 
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-green-400">
 {`dataDir = ${"user.home"}"/scorex"
 logDir = ${"scorex.dataDir"}"/log"`}
@@ -1028,7 +1013,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
 
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-orange-400">
 {`restApi {
     bindAddress = "0.0.0.0:9052"
@@ -1053,7 +1038,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
 
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-cyan-400">
 {`network {
     nodeName = "ergo-node"
@@ -1089,7 +1074,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
 
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-emerald-400">
 {`ntp {
     server = "pool.ntp.org"
@@ -1157,7 +1142,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
             
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-blue-400">
 {`type = Dispatcher`}
                 </code>
@@ -1176,7 +1161,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
             
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-green-400">
 {`executor = "thread-pool-executor"`}
                 </code>
@@ -1217,7 +1202,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
             
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-orange-400">
 {`throughput = 1`}
                 </code>
@@ -1236,7 +1221,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
             
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-cyan-400">
 {`critical-dispatcher {
   type = Dispatcher
@@ -1332,7 +1317,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
             
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-green-400">
 {`type = Dispatcher`}
                 </code>
@@ -1351,7 +1336,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
             
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-purple-400">
 {`executor = "fork-join-executor"`}
                 </code>
@@ -1416,7 +1401,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
             
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-cyan-400">
 {`throughput = 4`}
                 </code>
@@ -1435,7 +1420,7 @@ logDir = ${"scorex.dataDir"}"/log"`}
             </div>
             
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <pre className="text-sm text-gray-300 overflow-x-auto">
+              <pre tabIndex={0} className="text-sm text-gray-300 overflow-x-auto">
                 <code className="text-emerald-400">
 {`api-dispatcher {
   type = Dispatcher
@@ -1500,14 +1485,6 @@ logDir = ${"scorex.dataDir"}"/log"`}
           </div>
         </div>
       </TabsContent>
-    </Tabs>
+    </UrlTabs>
   );
 }
-
-export default function ApplicationConfPage() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <ApplicationConfContent />
-    </Suspense>
-  );
-} 

@@ -1,15 +1,8 @@
 import { getTranslations } from "next-intl/server"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo/metadata"
+import { getCanonicalUrl } from "@/lib/seo/metadata"
 import type { Metadata } from 'next'
 import { DevelopersClient } from './DevelopersClient'
-import {
-  createHubMetadata,
-  createBreadcrumbSchema,
-  createFAQSchema,
-  createTechArticleSchema,
-  createItemListSchema,
-  createHowToSchema,
-} from "@/lib/seo"
+import { createHubMetadata, createFAQSchema, createTechArticleSchema, createItemListSchema, createHowToSchema } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 
 const PATH = "/developers"
@@ -18,10 +11,10 @@ const IMAGE = "/og/hubs/developers.jpg"
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: "developersPage.seo" })
-  const metadata = createHubMetadata(PATH, t("title"), t("description"), IMAGE, t.raw("keywords"))
-  const alternates = getAlternates(PATH, locale)
-  return { ...metadata, title: { absolute: t("title") }, alternates,
-    openGraph: { ...metadata.openGraph, url: alternates.canonical, locale: getOgLocale(locale) } }
+  return {
+    ...createHubMetadata(PATH, t("title"), t("description"), IMAGE, t.raw("keywords"), locale),
+    title: { absolute: t("title") },
+  }
 }
 
 export default async function DevelopersPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -32,10 +25,6 @@ export default async function DevelopersPage({ params }: { params: Promise<{ loc
   const technologies = t.raw("technologyIndex.items") as Array<{ slug: string; title: string; description: string }>
   const steps = t.raw("schema.howTo.steps") as Array<{ name: string; text: string; url: string }>
   const schemas = [
-    createBreadcrumbSchema([
-      { name: t("breadcrumbs.home"), href: locale === "en" ? "/" : `/${locale}` },
-      { name: t("breadcrumbs.developers"), href: localUrl(PATH) },
-    ], false),
     createTechArticleSchema(new URL(localUrl(PATH)).pathname, {
       inLanguage,
       headline: t("schema.techArticle.headline"),

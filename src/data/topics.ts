@@ -12,7 +12,8 @@ export interface TopicResource {
 
 export interface TopicTerm {
   term: string;
-  slug: string;
+  /** Glossary entry; left out when the glossary has none. */
+  slug?: string;
   shortDefinition: string;
 }
 
@@ -75,7 +76,7 @@ export const topics: TopicHub[] = [
     slug: "ergo-defi",
     title: "DeFi on Ergo",
     subtitle: "Decentralized Finance With Strong MEV-Resistance and Open Access",
-    seoTitle: "Ergo DeFi — MEV-Resistant DEX & Stablecoins | Ergo",
+    seoTitle: "Ergo DeFi — MEV-Resistant DEX & Stablecoins",
     seoDescription: "Explore Ergo's eUTXO DeFi: DEX patterns, stablecoins, oracles and lending with strong MEV-resistance, predictable fees, and open access.",
     keywords: ["Ergo DeFi", "eUTXO DeFi", "MEV resistant DEX", "SigmaUSD", "Spectrum Finance", "Oracle Pools", "decentralized finance"],
     
@@ -156,7 +157,7 @@ export const topics: TopicHub[] = [
     slug: "ergo-privacy",
     title: "Privacy on Ergo",
     subtitle: "Programmable Privacy with Sigma Protocols",
-    seoTitle: "Ergo Privacy — Sigma Protocols & ErgoMixer | Ergo",
+    seoTitle: "Ergo Privacy — Sigma Protocols & ErgoMixer",
     seoDescription: "Optional privacy with Sigma Protocols. ErgoMixer for non-custodial mixing, zero-knowledge proofs, selective disclosure. Private but auditable.",
     keywords: ["Ergo privacy", "Sigma Protocols", "zero-knowledge proofs", "ErgoMixer", "private blockchain", "selective disclosure", "ring signatures"],
     
@@ -210,8 +211,8 @@ export const topics: TopicHub[] = [
       { term: "Sigma Protocols", slug: "sigma-protocols", shortDefinition: "Zero-knowledge proof systems for proving statements without revealing data" },
       { term: "ErgoMixer", slug: "ergomixer", shortDefinition: "Non-interactive, non-custodial token mixing service" },
       { term: "Zero-Knowledge Proofs", slug: "zero-knowledge-proofs", shortDefinition: "Cryptographic proofs that reveal nothing except the truth of a statement" },
-      { term: "Selective Disclosure", slug: "selective-disclosure", shortDefinition: "Revealing only specific data while keeping the rest private" },
-      { term: "Ring Signatures", slug: "ring-signatures", shortDefinition: "Signatures that prove group membership without identifying the signer" }
+      { term: "Selective Disclosure", shortDefinition: "Revealing only specific data while keeping the rest private" },
+      { term: "Ring Signatures", shortDefinition: "Signatures that prove group membership without identifying the signer" }
     ],
     
     relatedQuestions: [
@@ -233,7 +234,7 @@ export const topics: TopicHub[] = [
     slug: "ergo-mining",
     title: "Mining Ergo",
     subtitle: "Fair, Accessible, ASIC-Resistant Proof-of-Work",
-    seoTitle: "Ergo Mining — Autolykos GPU Mining Guide | Ergo",
+    seoTitle: "Ergo Mining — Autolykos GPU Mining Guide",
     seoDescription: "GPU mining with Autolykos. ASIC-resistant, fair rewards, storage rent income. Pool selection, profitability calculator, setup guides.",
     keywords: ["Ergo mining", "Autolykos", "GPU mining", "ASIC resistant", "proof of work", "mining pools", "ERG mining"],
     
@@ -288,7 +289,7 @@ export const topics: TopicHub[] = [
       { term: "Storage Rent", slug: "storage-rent", shortDefinition: "Fee mechanism providing sustainable miner revenue" },
       { term: "Proof-of-Work", slug: "proof-of-work", shortDefinition: "Consensus mechanism where miners expend energy to secure the network" },
       { term: "Emission Schedule", slug: "emission-schedule", shortDefinition: "The predetermined release of new ERG through mining" },
-      { term: "Memory-Hard", slug: "memory-hard", shortDefinition: "Algorithm requiring significant RAM, resisting ASIC optimization" }
+      { term: "Memory-Hard", slug: "memory-hard-mining", shortDefinition: "Algorithm requiring significant RAM, resistant to ASIC optimization" }
     ],
     
     relatedQuestions: [
@@ -309,7 +310,7 @@ export const topics: TopicHub[] = [
     slug: "ergo-technology",
     title: "Ergo Technology",
     subtitle: "Research-Driven Innovation for Real-World Use",
-    seoTitle: "Ergo Technology — eUTXO, ErgoScript & NiPoPoWs | Ergo",
+    seoTitle: "Ergo Technology — eUTXO, ErgoScript & NiPoPoWs",
     seoDescription: "Ergo's tech stack explained. eUTXO model, ErgoScript smart contracts, NiPoPoWs light clients, Sigma Protocols. Research-driven innovation.",
     keywords: ["Ergo technology", "eUTXO", "ErgoScript", "NiPoPoWs", "Sigma Protocols", "blockchain innovation", "smart contracts"],
     
@@ -389,13 +390,13 @@ export const topics: TopicHub[] = [
     slug: "ergo-philosophy",
     title: "Ergo Philosophy",
     subtitle: "Cypherpunk Values for Financial Freedom",
-    seoTitle: "Ergo Philosophy — Fair Launch & Cypherpunk Values | Ergo",
+    seoTitle: "Ergo Philosophy — Fair Launch & Cypherpunk Values",
     seoDescription: "Money without masters. Fair launch, no pre-mine, no VC control. Cypherpunk values, financial sovereignty, open-source community.",
     keywords: ["Ergo philosophy", "cypherpunk", "fair launch", "financial freedom", "decentralization", "money without masters"],
     
     heroStatement: "Money without masters. Finance without permission.",
     
-    introduction: "Ergo isn't just a blockchain - it's a statement about what cryptocurrency should be. In a world where many projects are VC-backed, pre-mined, and designed around insider allocation, Ergo represents a return to first principles. No pre-mine. No ICO. No VC allocation. 100% of ERG comes from mining, just like Bitcoin. This removes a major insider overhang and gives decentralization a stronger starting point. Long-term governance still depends on open participation, but there is no launch-era token majority reserved for insiders.",
+    introduction: "Ergo isn't just a blockchain - it's a statement about what cryptocurrency should be. In a world where many projects are VC-backed, pre-mined, and designed around insider allocation, Ergo represents a return to first principles. No pre-mine. No ICO. No VC allocation. ERG is issued block by block: 95.57% to miners and 4.43% to a treasury, which was paid out during the first 2.5 years. This removes a major insider overhang and gives decentralization a stronger starting point. Long-term governance still depends on open participation, but there is no launch-era token majority reserved for insiders.",
     
     whatMakesUnique: "Ergo was built by people who remember why Bitcoin was created: to provide an alternative to a financial system that serves the powerful at the expense of everyone else. The Ergo Manifesto articulates a vision of financial tools for ordinary people, not just sophisticated traders or wealthy investors. Privacy is a right, not a feature to be regulated away. Self-custody is the default, not an option. And the technology is designed to remain accessible - ASIC-resistant mining, light clients, low fees - so that participation isn't limited to those with resources.",
     
@@ -441,11 +442,11 @@ export const topics: TopicHub[] = [
     relatedTags: ["philosophy", "cypherpunk", "fair launch", "freedom", "decentralization", "manifesto", "sovereignty"],
     
     keyTerms: [
-      { term: "Fair Launch", slug: "fair-launch", shortDefinition: "No pre-mine, no ICO, no insider allocation - 100% mined" },
+      { term: "Fair Launch", slug: "fair-launch", shortDefinition: "No pre-mine, no ICO, no investor allocation" },
       { term: "Cypherpunk", slug: "cypherpunk", shortDefinition: "Movement advocating privacy and cryptography for social change" },
-      { term: "Self-Custody", slug: "self-custody", shortDefinition: "Holding your own keys, controlling your own assets" },
+      { term: "Self-Custody", shortDefinition: "Holding your own keys, controlling your own assets" },
       { term: "Censorship Resistance", slug: "censorship-resistance", shortDefinition: "Ability to transact without permission from any authority" },
-      { term: "Financial Sovereignty", slug: "financial-sovereignty", shortDefinition: "Complete control over your financial life" }
+      { term: "Financial Sovereignty", shortDefinition: "Complete control over your financial life" }
     ],
     
     relatedQuestions: [
@@ -467,7 +468,7 @@ export const topics: TopicHub[] = [
     slug: "ergo-sustainability",
     title: "Ergo Sustainability",
     subtitle: "Built to Last: Long-Term Economics and Security",
-    seoTitle: "Ergo Sustainability — Storage Rent & Long-Term Security | Ergo",
+    seoTitle: "Ergo Sustainability — Storage Rent & Long-Term Security",
     seoDescription: "How Ergo stays sustainable forever. Storage rent for miner revenue, capped emission, state management. Economic security beyond block rewards.",
     keywords: ["Ergo sustainability", "storage rent", "emission schedule", "blockchain sustainability", "miner revenue", "state bloat"],
     
@@ -501,7 +502,7 @@ export const topics: TopicHub[] = [
     buildWithIt: [
       { type: "glossary", title: "Storage Rent", url: "/learn/glossary/storage-rent", description: "Technical definition", badge: "Concept", priority: 1 },
       { type: "glossary", title: "Emission Schedule", url: "/learn/glossary/emission-schedule", description: "ERG supply schedule", badge: "Economics", priority: 1 },
-      { type: "technology", title: "Adaptive Emission", url: "/technology/adaptive-emission", description: "Dynamic emission adjustments", badge: "Technical", priority: 2 }
+      { type: "technology", title: "Adaptive Emission", url: "/technology/adaptive-emission", description: "How ERG is issued and what miners vote on", badge: "Technical", priority: 2 }
     ],
     
     philosophy: [
@@ -518,8 +519,8 @@ export const topics: TopicHub[] = [
     keyTerms: [
       { term: "Storage Rent", slug: "storage-rent", shortDefinition: "Fee on dormant boxes providing sustainable miner revenue" },
       { term: "Emission Schedule", slug: "emission-schedule", shortDefinition: "Predetermined release of new ERG through mining" },
-      { term: "State Bloat", slug: "state-bloat", shortDefinition: "Growth of blockchain state making nodes expensive" },
-      { term: "Adaptive Emission", slug: "adaptive-emission", shortDefinition: "Dynamic adjustment of block rewards based on conditions" }
+      { term: "State Bloat", slug: "state-bloat-management", shortDefinition: "Growth of blockchain state making nodes expensive" },
+      { term: "Adaptive Emission", shortDefinition: "A fixed supply, rewards spread until about 2045, and network parameters set by miner votes" }
     ],
     
     relatedQuestions: [
@@ -628,12 +629,3 @@ export function getAllTopicSlugs(): string[] {
 export function getRelatedTopics(slugs: string[]): TopicHub[] {
   return topics.filter(t => slugs.includes(t.slug));
 }
-
-// Topic metadata for navigation
-export const topicCategories = topics.map(t => ({
-  slug: t.slug,
-  title: t.title,
-  subtitle: t.subtitle,
-  icon: t.icon,
-  color: t.color
-}));

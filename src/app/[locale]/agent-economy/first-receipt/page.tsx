@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
 import type { ReactNode } from "react"
 import {
   ArrowRight,
@@ -14,54 +16,20 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { agentEconomyFirstReceiptFlow } from "@/lib/agent-economy/first-receipt-flow"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 const PATH = "/agent-economy/first-receipt"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Build First Agent Receipt | Ergo",
-    description:
-      "One golden path for developers and agents: inspect the May 21 archived Sage payment, run wallet policy, read OpenAPI/MCP, and verify the closed mainnet gate.",
-    alternates: getAlternates(PATH, locale),
-    openGraph: {
-      title: "Build First Agent Receipt on Ergo",
-      description:
-        "A concrete testnet proof path from live status to Agreement JSON, Verification Receipt JSON, Settlement Receipt JSON, policy check, and mainnet gate.",
-      url: getCanonicalUrl(PATH, locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo first agent receipt flow",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Build First Agent Receipt on Ergo",
-      description:
-        "One receipt, one policy check, one mainnet gate: the fastest developer path through Ergo's agent proof surface.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
-    },
-    other: {
-      "ai-content-type": "first-receipt-flow",
-      "ai-topic": "Ergo first receipt flow, archived receipt, wallet policy check, OpenAPI, MCP, mainnet gate",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agent-economy/first-receipt",
+    locale,
+    title: "A Sage payment from start to finish",
+    description: "One payment on the test network, step by step: the price, the payment, the check and the receipt that anybody can look at.",
+  })
 }
 
 const jsonLd = {
@@ -103,26 +71,25 @@ const jsonLd = {
   ],
 }
 
-export default function FirstReceiptPage() {
+export default async function FirstReceiptPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   const flow = agentEconomyFirstReceiptFlow
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+      <DemoNotice />
+      <div className="min-h-screen text-white">
+        <JsonLd data={jsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agent Economy", href: "/agent-economy" },
-                { name: "First Receipt", href: PATH },
+                { name: "Sage", href: "/agent-economy/live" },
+                { name: "First receipt", href: PATH },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -130,14 +97,14 @@ export default function FirstReceiptPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-black/70 px-3 py-1.5">
                   <ReceiptText className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Golden path
+                    Sage
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Inspect a settled testnet receipt.
+                  One payment, from the price to the receipt.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  Start with the May 21 testnet payment. Follow its Note and settlement transaction, inspect the three artifact hashes, then check wallet policy and the mainnet gate.
+                  This payment was made on the test network on 21 May 2026. Follow both transactions, look at the receipt and compare its hashes.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <FlowLink
@@ -167,7 +134,7 @@ export default function FirstReceiptPage() {
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Expected outcome
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -192,7 +159,7 @@ export default function FirstReceiptPage() {
 
         <section className="border-y border-white/5 bg-black/55 px-4 py-10 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <div className="grid gap-4 lg:grid-cols-[0.75fr_1.25fr] lg:items-stretch">
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-stretch">
               <div className="rounded-lg border border-orange-500/25 bg-orange-500/[0.06] p-5">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-orange-300">
                   <TerminalSquare className="h-4 w-4" />
@@ -203,7 +170,7 @@ export default function FirstReceiptPage() {
                   route, not just a marketing page.
                 </p>
               </div>
-              <pre className="min-w-0 overflow-x-auto rounded-lg border border-white/10 bg-black/85 p-5 text-xs leading-relaxed text-orange-100">
+              <pre tabIndex={0} className="min-w-0 overflow-x-auto rounded-lg border border-white/10 bg-black/85 p-5 text-xs leading-relaxed text-orange-100">
                 {flow.one_command_probe.command}
               </pre>
             </div>
@@ -232,7 +199,7 @@ export default function FirstReceiptPage() {
                   </div>
                   <div className="space-y-4 p-5">
                     <MiniPanel label="Endpoint" value={step.endpoint} mono />
-                    <pre className="max-w-full overflow-x-auto rounded-md border border-white/10 bg-white/[0.035] p-4 text-xs leading-relaxed text-orange-100">
+                    <pre tabIndex={0} className="max-w-full overflow-x-auto rounded-md border border-white/10 bg-white/[0.035] p-4 text-xs leading-relaxed text-orange-100">
                       {step.command}
                     </pre>
                     <MiniPanel label="Expect" value={step.expect} />
@@ -244,7 +211,7 @@ export default function FirstReceiptPage() {
         </section>
 
         <section className="border-y border-white/5 bg-black/55 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             <div>
               <SectionHeader
                 eyebrow="Receipt object"
@@ -271,7 +238,7 @@ export default function FirstReceiptPage() {
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1fr]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <SectionHeader
                 eyebrow="Policy"
@@ -279,7 +246,7 @@ export default function FirstReceiptPage() {
                 body="The safe example is allowed. Change the amount, recipient, reserve, network, expiry, task hash, or receipt expectation and it fails closed."
               />
               <div className="mt-8 rounded-lg border border-white/10 bg-black/80 p-5">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                   Example verdict
                 </div>
                 <div className="mt-2 text-2xl font-bold text-white">
@@ -344,7 +311,7 @@ export default function FirstReceiptPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -370,7 +337,7 @@ function SectionHeader({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 break-words font-mono text-sm text-orange-100">{value}</div>
     </div>
   )
@@ -387,7 +354,7 @@ function MiniPanel({
 }) {
   return (
     <div className="min-w-0 rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className={`mt-2 break-all text-sm leading-relaxed text-neutral-300 ${mono ? "font-mono" : ""}`}>
         {value}
       </div>

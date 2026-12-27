@@ -13,12 +13,6 @@ export interface FAQItem {
   level: FAQLevel;
 }
 
-// Categories for filtering
-export const faqCategories = {
-  beginner: ['Basics', 'Technology', 'Getting Started', 'Ecosystem', 'Community'],
-  technical: ['general', 'technology', 'economics', 'ecosystem', 'wallets', 'mining']
-};
-
 // Beginner FAQ (from /start/faq)
 const beginnerFAQ: FAQItem[] = [
   // Basics
@@ -171,7 +165,7 @@ const technicalFAQ: FAQItem[] = [
   {
     id: "tech-ergo-launch",
     question: "When was Ergo launched? Was there an ICO?",
-    answer: 'Ergo\'s mainnet launched on July 1st, 2019, with initial concepts starting in 2016. Significantly, Ergo had NO ICO, pre-mine, or private sales - it was a "fair launch" where ERG tokens were primarily obtainable through mining. The Ergo Foundation was allocated 4.43% of the total monetary base, distributed over the emission period for ecosystem development.',
+    answer: 'Ergo\'s mainnet launched on July 1st, 2019, with initial concepts starting in 2016. Significantly, Ergo had NO ICO, pre-mine, or private sales - it was a "fair launch" where ERG tokens were primarily obtainable through mining. The Ergo Foundation was allocated 4.43% of the total supply, released over the first 2.5 years for ecosystem development.',
     category: "general",
     level: "technical"
   },
@@ -187,7 +181,7 @@ const technicalFAQ: FAQItem[] = [
   {
     id: "tech-autolykos-algorithm",
     question: "What is Autolykos and how is it different?",
-    answer: "Autolykos is Ergo's bespoke PoW algorithm. Version 1 was \"pool-resistant\" with non-outsourceable puzzles. Version 2 (current) allows mining pools but maintains ASIC resistance and GPU-friendliness. It's memory-hard (initially ~2GB, growing over time), energy-efficient compared to SHA-256, and based on the k-sum problem. It requires GPUs with at least 4GB VRAM.",
+    answer: "Autolykos is Ergo's bespoke PoW algorithm. Version 1 was \"pool-resistant\" with non-outsourceable puzzles. Version 2 (current) allows mining pools but maintains ASIC resistance and GPU-friendliness. It's memory-hard (initially ~2GB, growing over time), energy-efficient compared to SHA-256, and based on the k-sum problem. It requires GPUs with at least 8GB VRAM.",
     category: "technology",
     level: "technical"
   },
@@ -287,7 +281,7 @@ const technicalFAQ: FAQItem[] = [
   {
     id: "tech-tokenomics",
     question: "What is Ergo's tokenomics?",
-    answer: "ERG has a fixed supply cap of ~97.7 million coins. Emission started at 75 ERG/block, decreasing over time. No ICO or pre-mine occurred. The Ergo Foundation receives 4.43% of total supply over the emission period. Storage rent provides sustainable long-term miner rewards after emission ends.",
+    answer: "ERG has a fixed supply cap of ~97.7 million coins. Emission started at 75 ERG/block, decreasing over time. No ICO or pre-mine occurred. The Ergo Foundation received 4.43% of the total supply over the first 2.5 years. Storage rent provides sustainable long-term miner rewards after emission ends.",
     category: "economics",
     level: "technical"
   },
@@ -317,7 +311,7 @@ const technicalFAQ: FAQItem[] = [
   {
     id: "tech-rosen-bridge",
     question: "What is Rosen Bridge?",
-    answer: "Rosen Bridge is a trustless cross-chain bridge connecting Ergo to other blockchains (Cardano, Bitcoin, Ethereum). It uses a federated model with watchers and guards to ensure security. NIPoPoWs enable efficient verification of cross-chain transactions.",
+    answer: "Rosen Bridge connects Ergo with other blockchains such as Cardano, Bitcoin and Ethereum. Watchers report transfers, and a federated group of guards confirms them with multisignatures. The bridge is safe while the majority of its guards is honest.",
     category: "ecosystem",
     level: "technical"
   },
@@ -326,7 +320,7 @@ const technicalFAQ: FAQItem[] = [
   {
     id: "tech-mining-requirements",
     question: "What hardware do I need to mine Ergo?",
-    answer: "Ergo mining requires a GPU with at least 4GB VRAM (6GB+ recommended). Popular choices include NVIDIA RTX 3060 Ti, RTX 3070, or AMD RX 6600 XT. The Autolykos algorithm is memory-hard and ASIC-resistant, keeping mining accessible to regular GPU owners.",
+    answer: "Ergo mining requires a GPU with at least 8GB VRAM (10GB+ recommended, because the dataset grows with block height). Popular choices include NVIDIA RTX 3060 Ti, RTX 3070, or AMD RX 6600 XT. The Autolykos algorithm is memory-hard and ASIC-resistant, keeping mining accessible to regular GPU owners.",
     category: "mining",
     level: "technical"
   },
@@ -341,24 +335,3 @@ const technicalFAQ: FAQItem[] = [
 
 // Combined FAQ data
 export const faqData: FAQItem[] = [...beginnerFAQ, ...technicalFAQ];
-
-// Helper functions
-export function getFAQByLevel(level: FAQLevel): FAQItem[] {
-  return faqData.filter(item => item.level === level);
-}
-
-export function getFAQByCategory(category: string): FAQItem[] {
-  return faqData.filter(item => item.category.toLowerCase() === category.toLowerCase());
-}
-
-export function searchFAQ(query: string): FAQItem[] {
-  const q = query.toLowerCase();
-  return faqData.filter(item => 
-    item.question.toLowerCase().includes(q) || 
-    item.answer.toLowerCase().includes(q)
-  );
-}
-
-export const beginnerCategories = ['Basics', 'Technology', 'Getting Started', 'Ecosystem', 'Community'];
-export const technicalCategories = ['general', 'technology', 'economics', 'ecosystem', 'wallets', 'mining'];
-

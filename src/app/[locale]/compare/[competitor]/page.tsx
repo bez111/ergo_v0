@@ -2,10 +2,14 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getMessages } from 'next-intl/server'
 import { siteConfig } from "@/config/site-config"
-import { comparisons, getComparisonBySlug } from "@/data/comparisons"
+import { comparisons, getComparisonBySlug, type ComparisonData } from "@/data/comparisons"
+import { infographics } from "@/data/infographics"
 import { getLocalizedComparison, type ComparisonTranslations } from "@/data/comparisons-i18n"
+import { createTermLinker } from "@/components/glossary/link-terms"
+import { relatedInfographics, relatedPosts } from "@/lib/related-content"
 import { ComparePageClient } from "./ComparePageClient"
-import { createBreadcrumbSchema, createFAQSchema, createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { shareImage } from "@/lib/seo/share-image"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { selectPrebuildParams } from "@/lib/build-surface"
 
@@ -18,6 +22,14 @@ export async function generateStaticParams() {
   return selectPrebuildParams("compare", comparisons, (comparison) => ({
     competitor: `ergo-vs-${comparison.slug}`,
   }))
+}
+
+/** The infographic about this pair, or a generated card with the title. */
+function comparisonImage({ slug, name, seoDescription }: Pick<ComparisonData, "slug" | "name" | "seoDescription">): string {
+  const infographic = infographics.find((item) => item.slug.startsWith(`ergo-vs-${slug}-`))
+  return infographic
+    ? shareImage(infographic.fullImageUrl)
+    : `/api/og?${new URLSearchParams({ title: `Ergo vs ${name}`, description: seoDescription, category: "Comparison" })}`
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -40,7 +52,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     }
   }
 
-  const origin = siteConfig.siteUrl
+  const image = comparisonImage(comparison)
   const path = `/compare/ergo-vs-${comparison.slug}`
   const url = getCanonicalUrl(path, params.locale)
 
@@ -52,17 +64,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       url,
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       title: comparison.seoTitle,
       description: comparison.seoDescription,
-      images: [{ url: comparison.ogImage || `${origin}/api/og?title=${encodeURIComponent(`Ergo vs ${comparison.name}`)}&description=${encodeURIComponent(comparison.seoDescription.slice(0, 120))}&category=Comparison`, width: 1200, height: 630, alt: `Ergo vs ${comparison.name} Comparison` }],
+      images: [{ url: image, alt: `Ergo vs ${comparison.name} Comparison` }],
       locale: getOgLocale(params.locale),
     },
     twitter: {
       card: "summary_large_image",
       title: comparison.seoTitle,
       description: comparison.seoDescription,
-      images: [comparison.ogImage || `${origin}/api/og?title=${encodeURIComponent(`Ergo vs ${comparison.name}`)}&description=${encodeURIComponent(comparison.seoDescription.slice(0, 120))}&category=Comparison`],
+      images: [image],
       site: siteConfig.twitterHandle,
       creator: siteConfig.twitterHandle,
     },
@@ -92,32 +104,36 @@ export default async function CompareDetailPage(props: Props) {
 
   const url = `/compare/ergo-vs-${comparison.slug}`
 
-  // FAQ items from comparison data
-  const faqItems = comparison.faq.map(item => ({
-    question: item.question,
-    answer: item.answer
-  }))
-
   const schemas = [
     createTechArticleSchema(url, {
       headline: comparison.seoTitle,
       description: comparison.seoDescription,
-      image: comparison.ogImage || `/api/og?title=${encodeURIComponent(`Ergo vs ${comparison.name}`)}&category=Comparison`,
+      image: comparisonImage(comparison),
       datePublished: comparison.publishDate,
       dateModified: comparison.updatedDate || comparison.publishDate,
       keywords: comparison.keywords,
     }),
-    createBreadcrumbSchema([
-      { name: "Compare", href: "/compare" },
-      { name: `Ergo vs ${comparison.name}`, href: url },
-    ]),
-    createFAQSchema(faqItems),
   ]
+
+  const { sections, ...summary } = comparison
+  const linkTerms = createTermLinker()
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <ComparePageClient comparison={comparison} />
+      <ComparePageClient
+        comparison={summary}
+        sections={sections.map((section) => ({
+          title: section.title,
+          content: linkTerms(section.content),
+          ergoAdvantage: linkTerms(section.ergoAdvantage),
+        }))}
+        infographics={await relatedInfographics(comparison.relatedTags, 4, params.locale)}
+        posts={relatedPosts(comparison.relatedTags, 4)}
+        otherComparisons={comparisons
+          .filter((item) => item.slug !== comparison.slug)
+          .map(({ slug, name, color }) => ({ slug, name, color }))}
+      />
     </>
   )
 }

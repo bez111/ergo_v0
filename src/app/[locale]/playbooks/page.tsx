@@ -1,11 +1,11 @@
 import { Metadata } from "next"
-import { playbooks, playbookClusters } from "@/data/playbooks"
+import { playbooks,playbookClusters } from "@/data/playbooks"
 import { PlaybooksHubClient } from "./PlaybooksHubClient"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createCollectionSchema, getAlternates, getCanonicalUrl } from "@/lib/seo"
+import { createBreadcrumbSchema,createCollectionSchema,getAlternates,getCanonicalUrl } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
-import { getScopedMessages, getTranslations } from "@/lib/messages"
-import type { Locale } from "@/i18n/request"
+import { getTranslations } from "next-intl/server"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -16,8 +16,7 @@ const url = `${origin}/playbooks`
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const messages = await getScopedMessages(locale as Locale, ['content-hubs'])
-  const t = getTranslations(messages, 'playbooksPage.seo')
+  const t = await getTranslations({ locale, namespace: 'playbooksPage.seo' })
 
   const title = t('title')
   const description = t('description')
@@ -46,8 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PlaybooksPage({ params }: Props) {
   const { locale } = await params
-  const messages = await getScopedMessages(locale as Locale, ['content-hubs'])
-  const t = getTranslations(messages, 'playbooksPage.seo')
+  const t = await getTranslations({ locale, namespace: 'playbooksPage.seo' })
   
   // ItemList schema for playbooks (complex, kept structured)
   const itemListSchema = {
@@ -66,7 +64,7 @@ export default async function PlaybooksPage({ params }: Props) {
         name: playbook.title,
         description: playbook.heroDescription,
         url: `${origin}/playbooks/${playbook.slug}`,
-        provider: { "@type": "Organization", name: "Ergo Platform", url: origin },
+        provider: { "@type": "Organization", name: "Ergo Blockchain", url: origin },
         educationalLevel: playbook.difficulty === "beginner" ? "Beginner" : 
                           playbook.difficulty === "intermediate" ? "Intermediate" : "Advanced",
         timeRequired: playbook.timeToComplete,
@@ -87,7 +85,9 @@ export default async function PlaybooksPage({ params }: Props) {
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <PlaybooksHubClient playbooks={playbooks} clusters={playbookClusters} />
+      <ClientMessages locale={locale} pick={["playbooksPage", "playbooksHub.aria"]}>
+        <PlaybooksHubClient playbooks={playbooks} clusters={playbookClusters} />
+      </ClientMessages>
     </>
   )
 }

@@ -13,12 +13,16 @@ export interface SageMessage {
   receiptId?: string
   /** Settlement tx id, if redemption actually settled. */
   settlementTxId?: string
+  /** The answer did not finish. It is shown once, never sent back to the model. */
+  failed?: boolean
 }
 
 /** Set when /api/sage/chat returns 402 — widget should open the
  *  payment modal and re-call send() with paymentToken once paid. */
 export interface PaymentRequired {
   question: string
+  /** What the chat endpoint saw. The quote endpoint needs it to reach the same decision. */
+  history: { role: SageMessage["role"]; content: string }[]
   reason?: string
   rationale?: string
 }
@@ -34,6 +38,17 @@ interface ChatState {
   paymentRequired: PaymentRequired | null
   /** Tier of the most recent (or in-flight) assistant turn. */
   currentTier: ChatTier | null
+  /** The turn that failed, with its payment token, so that a retry does not cost a second payment. */
+  retry: { question: string; opts: SendOpts } | null
+}
+
+const INITIAL: ChatState = {
+  messages: [],
+  isStreaming: false,
+  error: null,
+  paymentRequired: null,
+  currentTier: null,
+  retry: null,
 }
 
 const STORAGE_KEY = "sage:chat-history-v1"
@@ -51,10 +66,22 @@ function loadHistory(): SageMessage[] {
         (m): m is SageMessage =>
           m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string",
       )
+      // Earlier versions stored the error as the answer text.
+      .map((m) => (m.role === "assistant" && m.content.startsWith("_Sage stumbled") ? { ...m, failed: true } : m))
       .slice(-MAX_PERSISTED)
   } catch {
     return []
   }
+}
+
+function isAnswered(m: SageMessage) {
+  return m.role === "user" || (!m.failed && m.content !== "")
+}
+
+/** Drop a trailing answer that is empty or failed. The question before it stays. */
+function withoutUnfinishedAnswer(messages: SageMessage[]): SageMessage[] {
+  const last = messages[messages.length - 1]
+  return last && !isAnswered(last) ? messages.slice(0, -1) : messages
 }
 
 function persistHistory(messages: SageMessage[]) {
@@ -103,13 +130,7 @@ export interface SendOpts {
 }
 
 export function useSageChat() {
-  const [state, setState] = useState<ChatState>({
-    messages: [],
-    isStreaming: false,
-    error: null,
-    paymentRequired: null,
-    currentTier: null,
-  })
+  const [state, setState] = useState<ChatState>(INITIAL)
   const abortRef = useRef<AbortController | null>(null)
   const hydrated = useRef(false)
   // Stable read of messages for the next send() — avoids stale closures
@@ -145,44 +166,23 @@ export function useSageChat() {
       role: "assistant",
       content: "",
       timestamp: Date.now(),
+      receiptId: opts.receiptId,
+      settlementTxId: opts.settlementTxId,
     }
 
     // Build the snapshot for the API. On resume, the user turn already
-    // exists; otherwise append it. Strip empty/error placeholders.
+    // exists; otherwise append it. Skip answers that never finished.
     const baseForApi = isResume ? messagesRef.current : [...messagesRef.current, userMessage]
-    const apiMessages = baseForApi
-      .filter(
-        (m) =>
-          !(m.role === "assistant" && (m.content === "" || m.content.startsWith("_Sage stumbled"))),
-      )
-      .map((m) => ({ role: m.role, content: m.content }))
+    const apiMessages = baseForApi.filter(isAnswered).map((m) => ({ role: m.role, content: m.content }))
 
-    const placeholderWithReceipt: SageMessage = {
-      ...placeholder,
-      ...(opts.receiptId ? { receiptId: opts.receiptId } : {}),
-      ...(opts.settlementTxId ? { settlementTxId: opts.settlementTxId } : {}),
-    }
-
-    setState((s) => {
-      const baseMessages = isResume
-        ? s.messages.filter(
-            (m, i) =>
-              !(
-                i === s.messages.length - 1 &&
-                m.role === "assistant" &&
-                (m.content === "" || m.content.startsWith("_Sage stumbled"))
-              ),
-          )
-        : [...s.messages, userMessage]
-      return {
-        ...s,
-        messages: [...baseMessages, placeholderWithReceipt],
-        isStreaming: true,
-        error: null,
-        paymentRequired: null,
-        currentTier: null,
-      }
-    })
+    setState((s) => ({
+      ...INITIAL,
+      messages: [
+        ...(isResume ? withoutUnfinishedAnswer(s.messages) : [...s.messages, userMessage]),
+        placeholder,
+      ],
+      isStreaming: true,
+    }))
 
     abortRef.current?.abort()
     const ctrl = new AbortController()
@@ -206,13 +206,11 @@ export function useSageChat() {
         const parsed = safeJson<{ reason?: string; rationale?: string }>(text)
         setState((s) => ({
           ...s,
-          messages: s.messages.filter(
-            (m, i) =>
-              !(i === s.messages.length - 1 && m.role === "assistant" && m.content === ""),
-          ),
+          messages: withoutUnfinishedAnswer(s.messages),
           isStreaming: false,
           paymentRequired: {
             question: trimmed,
+            history: apiMessages,
             reason: parsed?.reason,
             rationale: parsed?.rationale,
           },
@@ -233,6 +231,7 @@ export function useSageChat() {
       let buffer = ""
       let assistantText = ""
       let tier: ChatTier = "free"
+      let finished = false
 
       while (true) {
         const { done, value } = await reader.read()
@@ -264,24 +263,29 @@ export function useSageChat() {
           } else if (evt.event === "error") {
             const msg = (evt.data as { message?: string })?.message ?? "stream error"
             throw new Error(msg)
+          } else if (evt.event === "done") {
+            finished = true
           }
-          // "done" event — loop ends naturally
         }
       }
+      if (!finished) throw new Error("The answer was cut off. Please try again.")
     } catch (err) {
-      if ((err as { name?: string })?.name === "AbortError") {
-        setState((s) => ({ ...s, isStreaming: false }))
+      // A newer request, or a reset, already owns the state.
+      if (abortRef.current !== ctrl) return
+      if (ctrl.signal.aborted) {
+        setState((s) => ({ ...s, messages: withoutUnfinishedAnswer(s.messages), isStreaming: false }))
         return
       }
       const message = err instanceof Error ? err.message : "Sage failed to respond."
-      setState((s) => {
-        const next = [...s.messages]
-        const last = next[next.length - 1]
-        if (last && last.role === "assistant" && last.content === "") {
-          next[next.length - 1] = { ...last, content: `_Sage stumbled: ${message}_` }
-        }
-        return { ...s, messages: next, isStreaming: false, error: message }
-      })
+      setState((s) => ({
+        ...s,
+        messages: s.messages.map((m, i) =>
+          i === s.messages.length - 1 && m.role === "assistant" ? { ...m, failed: true } : m,
+        ),
+        isStreaming: false,
+        error: message,
+        retry: { question: trimmed, opts: { ...opts, resume: true } },
+      }))
       return
     }
 
@@ -292,17 +296,16 @@ export function useSageChat() {
 
   const reset = useCallback(() => {
     abortRef.current?.abort()
-    setState({
-      messages: [],
-      isStreaming: false,
-      error: null,
-      paymentRequired: null,
-      currentTier: null,
-    })
+    abortRef.current = null
+    setState(INITIAL)
     if (typeof window !== "undefined") {
       try { window.localStorage.removeItem(STORAGE_KEY) } catch { /* noop */ }
     }
   }, [])
+
+  const retry = useCallback(() => {
+    if (state.retry) void send(state.retry.question, state.retry.opts)
+  }, [send, state.retry])
 
   const clearPaymentRequired = useCallback(() => {
     setState((s) => ({ ...s, paymentRequired: null }))
@@ -314,6 +317,7 @@ export function useSageChat() {
     error: state.error,
     paymentRequired: state.paymentRequired,
     currentTier: state.currentTier,
+    retry: state.retry ? retry : null,
     send,
     cancel,
     reset,

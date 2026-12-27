@@ -1,11 +1,11 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
-import { ArrowLeft, Shield, Eye, Lock, Users, Zap, BookOpen } from "lucide-react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { ArrowLeft,Shield,Eye,Lock,Users,Zap,BookOpen } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { BlockMath, InlineMath } from "react-katex";
+import { InlineMath } from "@/components/math";
 import "katex/dist/katex.min.css";
-import { CodeBlock } from "@/components/ui";
+
+export const metadata = docsMetadata("/docs/developers/cryptographic-primitives/zerojoin")
 
 export default function ZeroJoinPage() {
   return (
@@ -32,7 +32,7 @@ export default function ZeroJoinPage() {
           </Link>
           
           <a
-            href="https://storage.googleapis.com/ergo-cms-media/docs/CBT_2020_ZeroJoin_Combining_Zerocoin_and_CoinJoin_v3.pdf"
+            href="https://ergoplatform.org/docs/CBT_2020_ZeroJoin_Combining_Zerocoin_and_CoinJoin_v3.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-5 py-2 bg-orange-500 rounded-xl font-semibold text-black hover:bg-orange-600 transition-transform hover:scale-105"

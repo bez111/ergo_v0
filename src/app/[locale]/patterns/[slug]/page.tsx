@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { PatternPageClient } from "./PatternPageClient"
-import { devPatterns, getPatternBySlug, categoryLabels, type DevPattern } from "@/data/dev-patterns"
+import { devPatterns, getPatternBySlug, type DevPattern } from "@/data/dev-patterns"
 import { getLocalizedPatterns, type PatternsTranslations } from "@/data/patterns-i18n"
 import { siteConfig } from "@/config/site-config"
-import { createBreadcrumbSchema, createTechArticleSchema } from "@/lib/seo"
+import { createTechArticleSchema } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
-import { getScopedMessages } from "@/lib/messages"
-import type { Locale } from "@/i18n/request"
+import { getMessages, getTranslations } from "next-intl/server"
 import { selectPrebuildParams } from "@/lib/build-surface"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let pattern: DevPattern | undefined
   if (locale !== 'en') {
     try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs', 'patterns']) as { patternsData?: PatternsTranslations }
+      const messages = await getMessages({ locale }) as { patternsData?: PatternsTranslations }
       pattern = getLocalizedPatternBySlug(slug, messages?.patternsData)
     } catch {
       pattern = getPatternBySlug(slug)
@@ -72,7 +72,7 @@ export default async function PatternPage({ params }: Props) {
   let translations: PatternsTranslations | undefined
   if (locale !== 'en') {
     try {
-      const messages = await getScopedMessages(locale as Locale, ['content-hubs', 'patterns']) as { patternsData?: PatternsTranslations }
+      const messages = await getMessages({ locale }) as { patternsData?: PatternsTranslations }
       translations = messages?.patternsData
       pattern = getLocalizedPatternBySlug(slug, translations)
     } catch {
@@ -90,7 +90,7 @@ export default async function PatternPage({ params }: Props) {
     .map(s => translations ? getLocalizedPatternBySlug(s, translations) : getPatternBySlug(s))
     .filter(Boolean)
 
-  const categoryLabel = categoryLabels[pattern.category]
+  const categoryLabel = (await getTranslations({ locale, namespace: "patternsHub.categoryLabels" }))(pattern.category)
 
   // Map pattern difficulty to schema proficiency level
   const difficultyMap: Record<string, "Beginner" | "Intermediate" | "Advanced"> = {
@@ -108,20 +108,18 @@ export default async function PatternPage({ params }: Props) {
       keywords: pattern.keywords,
       proficiencyLevel: difficultyMap[pattern.difficulty],
     }),
-    createBreadcrumbSchema([
-      { name: "Patterns", href: "/patterns" },
-      { name: pattern.title, href: `/patterns/${slug}` },
-    ]),
   ]
 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <PatternPageClient 
-        pattern={pattern} 
-        relatedPatterns={relatedPatterns as DevPattern[]}
-        categoryLabel={categoryLabel}
-      />
+      <ClientMessages locale={locale} pick={["patternPage"]}>
+        <PatternPageClient 
+          pattern={pattern} 
+          relatedPatterns={relatedPatterns as DevPattern[]}
+          categoryLabel={categoryLabel}
+        />
+      </ClientMessages>
     </>
   )
 }

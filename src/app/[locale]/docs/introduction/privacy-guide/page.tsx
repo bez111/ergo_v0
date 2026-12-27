@@ -1,9 +1,9 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Shield, EyeOff, Lock, Users, CheckCircle, Globe, Key, Network, FileText } from "lucide-react";
 
-import React from "react";
-import { Shield, EyeOff, Lock, Users, AlertTriangle, CheckCircle, Globe, Key, Network, ArrowRight, FileText } from "lucide-react";
+export const metadata = docsMetadata("/docs/introduction/privacy-guide")
 
 export default function PrivacyGuidePage() {
   return (
@@ -73,7 +73,7 @@ export default function PrivacyGuidePage() {
           <Lock className="w-5 h-5 text-cyan-400" /> Enhancing Privacy and Anonymity
         </h2>
         <p className="text-gray-300 mb-4">
-          For protection, there are private chains and CoinJoin (coin mixer) apps that make wallets untraceable. However, all on-chain activity must eventually be integrated into the real world. If you can prove your funds are clean, you should be able to use privacy tools. Not your keys, not your coins — this applies to custodial exchange wallets as well.
+          For protection, there are private chains and CoinJoin (coin mixer) apps that make wallets much harder to trace. However, all on-chain activity must eventually be integrated into the real world. If you can prove your funds are clean, you should be able to use privacy tools. Not your keys, not your coins — this applies to custodial exchange wallets as well.
         </p>
         <p className="text-gray-300 mb-4">
           Decentralized finance protocols are entering a golden era, enabling non-custodial wallets, efficient decentralized exchanges, and privacy tools like zero-knowledge mixers. Ergo Blockchain provides a non-custodial coinjoin service, the ErgoMixer, and supports Layer 2 privacy solutions.
@@ -85,10 +85,10 @@ export default function PrivacyGuidePage() {
         <h2 className="text-xl font-bold mb-3 flex items-center gap-2">
           <FileText className="w-5 h-5 text-orange-400" /> The Ergonaut's Guide to Privacy
         </h2>
-        <p className="text-gray-800 dark:text-gray-200 mb-4">
+        <p className="text-gray-200 mb-4">
           As the world of Web3 and DeFi grows, privacy and security are more important than ever. Privacy is a fundamental right, ensuring control over personal information and safety from threats. Security is the means to protect this privacy. Together, they are critical for individual sovereignty and freedom in decentralized finance.
         </p>
-        <p className="text-gray-800 dark:text-gray-200 mb-4">
+        <p className="text-gray-200 mb-4">
           This guide covers essential topics: secure passwords, 2FA, VPNs, malware protection, private communications, Tor, privacy on the blockchain, cold wallets, mixers, and more. All information is public and for educational purposes only.
         </p>
       </div>
@@ -128,7 +128,7 @@ export default function PrivacyGuidePage() {
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <h3 className="font-semibold text-green-600 mb-2">To-Do List</h3>
-            <ul className="list-disc pl-6 text-gray-800 dark:text-gray-200 space-y-1">
+            <ul className="list-disc pl-6 text-gray-200 space-y-1">
               <li>Use a strong password</li>
               <li>Use 2FA</li>
               <li>Update your machine</li>
@@ -144,7 +144,7 @@ export default function PrivacyGuidePage() {
           </div>
           <div>
             <h3 className="font-semibold text-green-600 mb-2">Not-To-Do List</h3>
-            <ul className="list-disc pl-6 text-gray-800 dark:text-gray-200 space-y-1">
+            <ul className="list-disc pl-6 text-gray-200 space-y-1">
               <li>Reuse passwords across sites</li>
               <li>Send information between private & public accounts</li>
               <li>Send funds between private & public wallets</li>

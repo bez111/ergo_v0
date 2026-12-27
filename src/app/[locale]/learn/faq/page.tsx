@@ -1,9 +1,7 @@
-import { redirect } from "next/navigation"
+import { permanentRedirect } from "next/navigation"
 
-/**
- * Redirect /learn/faq to /faq?level=technical
- * The unified FAQ page now handles both beginner and technical questions
- */
-export default function LearnFAQRedirect() {
-  redirect("/faq?level=technical")
+/** The site has one FAQ. This address keeps old links working and opens the technical questions. */
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  permanentRedirect(`${locale === "en" ? "" : `/${locale}`}/faq?level=technical`)
 }

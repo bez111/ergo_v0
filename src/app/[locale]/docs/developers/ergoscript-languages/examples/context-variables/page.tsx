@@ -1,42 +1,9 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check, Settings } from "lucide-react";
+import { ArrowLeft,Settings } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = React.useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-2 right-2 p-2 rounded bg-neutral-800 hover:bg-neutral-700 transition-colors"
-      title="Copy code"
-    >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-gray-400" />}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "scala" }: { children: string; language?: string }) => (
-  <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 mb-6 relative">
-    <CopyButton text={children} />
-    <pre className="text-sm text-gray-300 overflow-x-auto">
-      <code>{children}</code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/examples/context-variables")
 
 export default function ContextVariablesPage() {
   return (
@@ -61,7 +28,7 @@ export default function ContextVariablesPage() {
           Context-dependent predicates add an extra layer of flexibility to ErgoScript contracts. Consider the following script that can be spent by anyone, but only if the current block height is less than 4,000,000:
         </div>
 
-        <CodeBlock>{`HEIGHT < 4000000`}</CodeBlock>
+        <CodeBlock className="mb-6 border border-neutral-700" language="scala">{`HEIGHT < 4000000`}</CodeBlock>
 
         <div className="text-gray-300 mb-6 max-w-3xl">
           This script maps to the{' '}

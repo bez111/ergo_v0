@@ -1,4 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { DemoNotice } from "@/components/agents/demo-notice"
+import { siteConfig } from "@/config/site-config"
 import type { Metadata } from "next"
 import {
   ArrowRight,
@@ -64,9 +66,9 @@ const intent = createSagePaymentIntent({
   tenant: { id: "my-agent-app", label: "My Agent App" },
 })
 
-// Run your local wallet policy before signing.
-// v0.5 source includes helpers to create the policy-check request.
-const noteBoxId = await createNoteWithYourWallet(intent)
+// This step is yours: check your own limits, let the wallet create and sign
+// the transaction from the intent, and send it. The answer is the id of the new box.
+const noteBoxId = prompt("Pay " + intent.amountErg + " test ERG, then paste the id of the new box")
 
 const verified = await verifySagePayment({
   quote: quote.quote,
@@ -121,14 +123,14 @@ export async function generateMetadata({
   const tr = await getTranslations({ locale, namespace: "developerTools.paymentQuickstart" })
 
   return {
-    title: tr("buildYourFirstVerifiableAgentReceiptPaidAgent"),
+    title: tr("metaTitle"),
     description:
-      tr("aDeveloperQuickstartForEmbeddingSageAutonomousWork"),
+      tr("intro"),
     alternates: getAlternates("/build/agent-payments/quickstart", locale),
     openGraph: {
-      title: tr("buildYourFirstVerifiableAgentReceiptOnErgo"),
+      title: tr("metaTitle"),
       description:
-        tr("installTheSageWidgetEmitAPaymentIntent"),
+        tr("intro"),
       url: getCanonicalUrl("/build/agent-payments/quickstart", locale),
       siteName: "Ergo Blockchain",
       images: [
@@ -136,7 +138,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/og/agent-economy.jpg`,
           width: 1200,
           height: 630,
-          alt: tr("ergoVerifiableAgentReceiptQuickstart"),
+          alt: tr("metaTitle"),
         },
       ],
       type: "website",
@@ -144,12 +146,12 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: tr("buildYourFirstPaidAgentFlowOnErgo"),
+      title: tr("metaTitle"),
       description:
-        tr("aPracticalQuickstartForSageQuotePaymentIntent"),
+        tr("intro"),
       images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
   }
 }
@@ -187,7 +189,8 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <DemoNotice />
+      <div className="min-h-screen text-white">
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 lg:px-8">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
@@ -197,7 +200,7 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
                 { name: tr("agentPayments"), href: "/build/agent-payments" },
                 { name: tr("quickstart"), href: "/build/agent-payments/quickstart" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end">
@@ -209,10 +212,10 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  {tr("buildYourFirstPaidAgentFlowOnErgoCaption")}
+                  {tr("title")}
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  {tr("thisIsTheShortestHonestPathFromA")}
+                  {tr("intro")}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
@@ -272,7 +275,7 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
         </section>
 
         <section className="border-y border-white/5 bg-black/45 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.75fr_1.25fr]">
+          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
                 {tr("copyPastePath")}
@@ -300,20 +303,20 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
         </section>
 
         <section className="border-y border-white/5 bg-neutral-950/55 px-4 py-14 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_420px]">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_420px]">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
                 {tr("operatingRules")}
               </p>
               <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-                {tr("keepTheProofSurfaceBoringWhereItMatters")}
+                {tr("rulesTitle")}
               </h2>
               <div className="mt-7 grid gap-3">
                 {rules.map((rule, index) => (
                   <div key={rule} className="flex gap-3 rounded-lg border border-white/10 bg-black/55 p-4">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-300" />
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                         {tr("rule")} {index + 1}
                       </div>
                       <p className="mt-1 text-sm leading-relaxed text-neutral-200">{tr.raw(`rules.item${index + 1}`)}</p>
@@ -342,7 +345,7 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
 
         <section className="px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl rounded-lg border border-white/10 bg-black/65 p-6 sm:p-8">
-            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div>
                 <h2 className="text-2xl font-bold text-white">{tr("nextAfterTheQuickstart")}</h2>
                 <p className="mt-3 max-w-3xl leading-relaxed text-neutral-400">
@@ -359,7 +362,7 @@ export default async function AgentPaymentQuickstartPage({ params }: { params: P
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -375,10 +378,10 @@ function StepCard({
   return (
     <div className="rounded-lg border border-white/10 bg-black/70 p-5">
       <div className="flex items-start justify-between gap-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/25 bg-orange-500/10">
           <Icon className="h-5 w-5 text-orange-300" />
         </div>
-        <div className="font-mono text-xs text-neutral-500">0{index + 1}</div>
+        <div className="font-mono text-xs text-neutral-400">0{index + 1}</div>
       </div>
       <h2 className="mt-5 text-lg font-bold text-white">{step.title}</h2>
       <p className="mt-3 text-sm leading-relaxed text-neutral-400">{step.body}</p>
@@ -393,7 +396,7 @@ function CodePanel({ title, body }: { title: string; body: string }) {
         <Code2 className="h-4 w-4 text-orange-300" />
         <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-300">{title}</h2>
       </div>
-      <pre className="overflow-x-auto p-4 text-[12px] leading-relaxed text-neutral-300">
+      <pre tabIndex={0} className="overflow-x-auto p-4 text-[12px] leading-relaxed text-neutral-300">
         <code>{body}</code>
       </pre>
     </div>

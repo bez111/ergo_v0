@@ -17,6 +17,7 @@
  */
 
 import type { Metadata } from "next"
+import { Notice, NoticeLink } from "@/components/agents/demo-notice"
 import { Link } from "@/i18n/navigation"
 import {
   ArrowUpRight,
@@ -29,6 +30,7 @@ import {
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { siteConfig } from "@/config/site-config"
+import { JsonLd } from "@/components/seo/json-ld"
 
 export const dynamic = "force-static"
 
@@ -72,9 +74,9 @@ const HEADLINE_NUMBERS = [
     sub: "Open protocol + 4 reference rail adapters",
   },
   {
-    label: "Production agents",
+    label: "Agents that took test coins",
     value: "1",
-    sub: "Sage on ergoblockchain.org, settled testnet redemption",
+    sub: "Sage on ergoblockchain.org, on the test network",
   },
   {
     label: "Block time",
@@ -86,8 +88,8 @@ const HEADLINE_NUMBERS = [
 const TIMELINE = [
   {
     when: "Q3 2025",
-    title: "Sub-block PoW lands",
-    body: "Velvet-fork-based sub-block consensus reaches mainnet, cutting effective tx confirmation latency without breaking the security model.",
+    title: "Sub-blocks in testing",
+    body: "Work on faster confirmations with sub-blocks goes on in development networks. They are not on the main network.",
   },
   {
     when: "Q4 2025",
@@ -187,10 +189,10 @@ export default function StateOfErgoPage() {
     headline: `State of Ergo ${PERIOD.split("-")[1]}`,
     datePublished: PUBLISHED_AT,
     dateModified: PUBLISHED_AT,
-    author: { "@type": "Organization", name: "Ergo Platform", url: siteConfig.siteUrl },
+    author: { "@type": "Organization", name: "Ergo Blockchain", url: siteConfig.siteUrl },
     publisher: {
       "@type": "Organization",
-      name: "Ergo Platform",
+      name: "Ergo Blockchain",
       url: siteConfig.siteUrl,
       logo: { "@type": "ImageObject", url: `${siteConfig.siteUrl}/logo.png` },
     },
@@ -204,11 +206,10 @@ export default function StateOfErgoPage() {
 
   return (
     <BackgroundWrapper>
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-      />
+      <JsonLd data={ld} />
+      <Notice>
+        This report is from May 2026. For what works today, see <NoticeLink href="/agent-economy/status">Status</NoticeLink>.
+      </Notice>
       <article className="min-h-screen text-gray-200 px-4 py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "State of Ergo 2026", href: "/state-of-ergo-2026" }]} />
@@ -228,8 +229,8 @@ export default function StateOfErgoPage() {
               complete mental model — a reference for analysts, press, builders,
               and the next AI that asks &quot;what blockchain works for autonomous agents&quot;.
             </p>
-            <div className="text-xs text-gray-500 font-mono mt-6">
-              Published {PUBLISHED_AT} · Updated when material changes ship
+            <div className="text-xs text-gray-400 font-mono mt-6">
+              Published {PUBLISHED_AT} · Corrected on 2026-12-26: sub-blocks are not on the main network
             </div>
           </header>
 
@@ -352,7 +353,7 @@ export default function StateOfErgoPage() {
               </p>
               <div className="flex flex-wrap gap-2 mt-5">
                 <Link
-                  href="/agent-economy#sage-activity"
+                  href="/agent-economy/live"
                   className="text-xs font-mono uppercase tracking-widest text-black bg-orange-500 hover:bg-orange-400 px-3 py-1.5 rounded-md transition-colors inline-flex items-center gap-1"
                 >
                   Live activity feed
@@ -412,22 +413,22 @@ export default function StateOfErgoPage() {
           <Section title="Cite this report">
             <div className="rounded-xl border border-white/8 bg-black/40 p-5 font-mono text-xs text-gray-300 space-y-2">
               <div>
-                <span className="text-gray-500">URL:</span>{" "}
+                <span className="text-gray-400">URL:</span>{" "}
                 <span className="text-orange-300">
                   https://www.ergoblockchain.org/state-of-ergo-2026
                 </span>
               </div>
               <div>
-                <span className="text-gray-500">Published:</span> {PUBLISHED_AT}
+                <span className="text-gray-400">Published:</span> {PUBLISHED_AT}
               </div>
               <div>
-                <span className="text-gray-500">License:</span> CC BY 4.0 — quote
+                <span className="text-gray-400">License:</span> CC BY 4.0 — quote
                 with attribution to ergoblockchain.org/state-of-ergo-2026
               </div>
             </div>
           </Section>
 
-          <footer className="text-xs text-gray-500 font-mono mt-16 pt-8 border-t border-white/5 space-y-2">
+          <footer className="text-xs text-gray-400 font-mono mt-16 pt-8 border-t border-white/5 space-y-2">
             <p>
               Want the press kit, talking points, or downloadable assets?{" "}
               <Link href="/press" className="text-orange-400 hover:text-orange-300">

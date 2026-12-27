@@ -1,9 +1,8 @@
-"use client";
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ChevronLeft, Info } from "lucide-react";
+import { ChevronLeft,Info } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/testnet")
 
 const cards = [
   {
@@ -59,7 +58,7 @@ export default function TestnetPage() {
         </Link>
       </div>
       <div className="grid md:grid-cols-2 gap-6">
-        {cards.map((card, i) => (
+        {cards.map((card) => (
           <a
             key={card.title}
             href={card.url}

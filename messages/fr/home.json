@@ -1,717 +1,246 @@
 {
-  "hero": {
-    "network": {
-      "live": "En direct",
-      "height": "Hauteur de bloc",
-      "txIndex": "Dernier index de transaction",
-      "hash": "Taux de hachage",
-      "supply": "En circulation",
-      "max": "sur {supply} au maximum",
-      "age": "Âge du réseau",
-      "days": "{days} jours",
-      "since": "depuis le lancement"
-    },
-    "portal": {
-      "headline": "Là où le travail autonome est rémunéré, vérifié et réglé.",
-      "intro": "Ergo est une blockchain à preuve de travail. Choisissez un portefeuille, développez avec ErgoScript ou vérifiez un reçu de paiement sur le réseau de test.",
-      "start": "Premiers pas",
-      "develop": "Guides de développement",
-      "receipt": "Vérifier un reçu de test",
-      "status": "Preuve en direct",
-      "full": "Archive des reçus",
-      "settled": "Réglé",
-      "audit": "En attente d’audit",
-      "summary": "État des preuves"
-    },
-    "gates": {
-      "label": "Contrôles réussis",
-      "unavailable": "État indisponible"
-    },
-    "title": "Ergo",
-    "subtitle": "La blockchain programmable et résistante à la censure conçue pour les agents autonomes et le commerce machine-à-machine.",
-    "description": "La couche de règlement neutre et mondiale pour la monnaie programmable.",
-    "message1": "Peer-to-Peer Agent Economy",
-    "message2": "Là où les agents échangent librement",
-    "message3": "Agent-Native Settlement Layer",
-    "message4": "Infrastructure pour agents autonomes",
-    "exploreErgo": "Explorer Ergo",
-    "chooseYourPath": "Choisissez votre voie",
-    "startHere": "Commencer ici",
-    "aria": {
-      "keyFeatures": "Fonctionnalités clés de la blockchain Ergo"
-    },
-    "features": {
-      "securePow": "PoW sécurisé",
-      "smartContracts": "Contrats intelligents",
-      "privacy": "Confidentialité",
-      "eutxoModel": "Modèle eUTXO"
-    }
-  },
-  "buildForScale": {
-    "titlePrefix": "Conçu pour un",
-    "titleHighlight": "règlement mondial",
-    "titleSuffix": "résistant à la censure",
-    "subtitle": "Principes de monnaie saine, accès ouvert à la monnaie.",
-    "bullets": {
-      "0": "eUTXO = flux parallèles sans conflit",
-      "1": "Frais prévisibles & conditions de dépense claires",
-      "2": "Conception résistante au MEV (ordonnancement local)"
-    },
-    "resultLabel": "Le résultat :",
-    "resultText": "Une infrastructure financière qui fonctionne vraiment.",
-    "stats": {
-      "blockTime": {
-        "value": "~2 min",
-        "label": "Temps de bloc",
-        "hint": "Finalité rapide et prévisible"
-      },
-      "mev": {
-        "value": "Résistant au MEV",
-        "label": "DeFi permissionless avec une posture MEV-aware",
-        "hint": "Ordonnancement local, pas d'enchères de priorité globales"
-      },
-      "fee": {
-        "value": "≈ 0,01 $",
-        "label": "Frais typiques",
-        "hint": "Des centimes, pas des dollars"
-      },
-      "ergoscript": {
-        "value": "ErgoScript",
-        "label": "Contrats intelligents",
-        "hint": "Logique courte et auditable"
-      }
-    }
-  },
-  "madeForMassAdoption": {
-    "titlePrefix": "Choisissez votre",
-    "titleMiddle": "voie. Construisez votre",
-    "titleSuffix": "avenir",
-    "subtitle": "Trouvez votre rôle dans l'économie décentralisée",
-    "startHereCta": "Commencer ici",
-    "paths": {
-      "freedomSeekers": {
-        "title": "Défenseurs de la liberté",
-        "description": "Contrôlez votre argent. Transactions privées quand nécessaire. Pas de banques, pas de permissions, juste la liberté.",
-        "cta": "Commencer"
-      },
-      "cypherpunks": {
-        "title": "Cypherpunks",
-        "description": "Créez des contrats intelligents inarrêtables avec ErgoScript. Développez des dApps préservant la confidentialité qui fonctionnent vraiment.",
-        "cta": "Commencer à construire"
-      },
-      "miners": {
-        "title": "Mineurs",
-        "description": "Minage adapté aux GPU qui reste décentralisé. Sécurisez le réseau, gagnez des récompenses, résistez aux ASIC.",
-        "cta": "Commencer à miner"
-      },
-      "agentBuilders": {
-        "title": "Agent Builders",
-        "description": "Créez des agents autonomes qui paient, échangent et règlent on-chain. Pas de KYC, pas de bootstrapping de gas, coûts déterministes.",
-        "cta": "Explorer le stack"
-      },
-      "community": {
-        "title": "Communauté",
-        "description": "Pas de VCs, pas de pré-minage, pas de contrôle corporatif. Construit par la communauté, pour la communauté depuis 2019.",
-        "cta": "Nous rejoindre"
-      }
-    }
-  },
-  "poweredByErgoHome": {
-    "titlePrefix": "Propulsé par des",
-    "titleHighlight1": "constructeurs",
-    "titleMiddle": "Conçu pour la",
-    "titleHighlight2": "liberté & confidentialité",
-    "subtitle": "Open-source, décentralisé, sans permission",
-    "visitProject": "Visiter le projet",
-    "viewAllCta": "Explorer tous les projets"
-  },
-  "joinCommunityHome": {
-    "titlePrefix": "Là où les",
-    "titleHighlight": "développeurs & agents",
-    "titleSuffix": "convergent",
-    "subtitle": "Développeurs, chercheurs en IA et agents autonomes construisant ensemble l'économie décentralisée.",
-    "cta": "Rejoindre la communauté",
-    "channels": {
-      "discord": {
-        "desc": "Rejoignez notre communauté",
-        "members": "Actif quotidiennement"
-      },
-      "github": {
-        "desc": "Contribuez au code",
-        "members": "Open source"
-      },
-      "telegram": {
-        "desc": "Discutez avec la communauté",
-        "members": "Portée mondiale"
-      },
-      "twitter": {
-        "desc": "Suivez les dernières mises à jour",
-        "members": "Mises à jour quotidiennes"
-      }
-    }
-  },
   "faqSimpleHome": {
-    "titleHighlight": "Questions",
-    "titleSuffix": "fréquentes",
-    "subtitle": "Tout ce que vous devez savoir pour commencer",
-    "learnMore": "En savoir plus",
-    "items": {
-      "0": {
-        "q": "Qu'est-ce qu'Ergo en une phrase ?",
-        "a": "Ergo est une blockchain PoW open-source et sécurisée pour une monnaie programmable et résistante à la censure, utilisant le modèle eUTXO."
-      },
-      "1": {
-        "q": "Comment démarrer (portefeuille + première transaction) ?",
-        "a": "Installez un portefeuille compatible, sauvegardez votre phrase mnémonique hors ligne, obtenez des ERG (DEX/échange/faucet), puis envoyez votre première transaction test."
-      },
-      "2": {
-        "q": "Combien coûtent les frais réseau et qui les reçoit ?",
-        "a": "Les frais typiques sont ≈ 0,01 $ et vont aux mineurs pour le traitement des blocs ; le montant exact est affiché avant confirmation. Les frais varient selon la charge du réseau."
-      },
-      "3": {
-        "q": "Pourquoi Ergo est-il idéal pour les agents IA et les paiements machine-à-machine ?",
-        "a": "Le modèle eUTXO d'Ergo fournit des coûts déterministes afin que les agents connaissent les frais exacts à l'avance. Babel Fees permet aux agents de payer avec n'importe quel token sans précharger d'ERG. ErgoScript intègre les conditions d'acceptation directement dans les paiements — le paiement EST le contrat. Pas de KYC, pas de bootstrapping de gas, pas d'identité persistante requise."
-      },
-      "4": {
-        "q": "Comment Ergo est-il sécurisé ?",
-        "a": "Ergo est sécurisé par l'algorithme Proof-of-Work Autolykos, du code ouvert et des audits communautaires. Les utilisateurs doivent garder leurs phrases mnémoniques hors ligne, vérifier les téléchargements/URLs et préférer les portefeuilles matériels."
-      },
-      "5": {
-        "q": "Quels risques dois-je connaître avant d'utiliser Ergo ?",
-        "a": "La auto-garde implique des transactions irréversibles ; les marchés sont volatils ; les dApps tiers comportent des risques liés aux contrats intelligents et opérationnels ; méfiez-vous du phishing."
-      }
-    }
-  },
-  "valueProposition": {
-    "title": "Pourquoi les agents choisissent",
-    "titleHighlight": "Ergo ?",
-    "subtitle": "La seule blockchain avec les quatre primitives de paiement pour agents au niveau du protocole. Pas de contournements. Pas de hacks en couche applicative.",
+    "title": "Questions",
     "items": [
       {
-        "icon": "Zap",
-        "title": "Déterministe par conception",
-        "description": "Le modèle eUTXO signifie que les agents connaissent le coût exact avant soumission. Pas d'échec d'estimation de gas, pas de MEV, pas de reentrancy. La transaction s'exécute exactement telle que construite — ou pas du tout.",
-        "benefit": "Les agents ne surpaient jamais et n'échouent jamais de manière inattendue",
-        "stat": "Zéro transaction échouée par le gas"
+        "q": "Qui sont les vérificateurs ?",
+        "a": "Toute personne ou tout programme en qui vous et l’agent avez confiance : vous-même, un expert, un programme qui lance des tests, un autre agent. Vous vous mettez d’accord avant de déposer l’argent. Ensuite, personne ne peut les remplacer."
       },
       {
-        "icon": "Shield",
-        "title": "Le paiement EST le contrat",
-        "description": "ErgoScript intègre les conditions d'acceptation directement dans les paiements. Pas de service d'entiercement, pas d'oracle, pas de serveur de confiance. Le paiement lui-même encode ce qui doit être vrai pour le rachat.",
-        "benefit": "Vérification de tâches trustless on-chain",
-        "stat": "Prédicats d'acceptation intégrés"
+        "q": "Et si les vérificateurs ne répondent pas ?",
+        "a": "Après l’échéance, vous reprenez l’argent. L’agent n’est alors pas payé : il a donc intérêt à regarder qui sont les vérificateurs avant de commencer."
       },
       {
-        "icon": "Coins",
-        "title": "Zéro Gas Bootstrapping",
-        "description": "Babel Fees permet aux agents de payer les frais de transaction dans n'importe quel token — pas seulement en ERG. Lancez un nouvel agent, donnez-lui une Note, il transige immédiatement. Aucun portefeuille pré-financé requis.",
-        "benefit": "Les agents éphémères fonctionnent immédiatement",
-        "stat": "Payez les frais dans n'importe quel token"
+        "q": "Puis-je payer en dollars ?",
+        "a": "Le contrat accepte l’ERG et tout jeton de la blockchain Ergo, y compris des monnaies stables comme USE. Il n’accepte ni les cartes ni les virements."
       },
       {
-        "icon": "Eye",
-        "title": "Pas de Kill Switch",
-        "description": "Consensus Proof-of-Work sans multisig de fondation, sans cartel de validateurs, sans pause d'urgence. Aucun comité ne peut geler les fonds des agents ou arrêter le réseau. Inarrêtable par conception.",
-        "benefit": "Les agents opèrent sans permission",
-        "stat": "Aucun kill switch de gouvernance"
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "Ce que dit la communauté",
-    "subtitle": "Écoutez les développeurs, mineurs et utilisateurs qui construisent sur Ergo",
-    "items": [
-      {
-        "quote": "Ergo représente l'avenir de la finance décentralisée - combinant la sécurité de Bitcoin avec la programmabilité d'Ethereum, plus des innovations uniques comme le Storage Rent et la confidentialité intégrée.",
-        "author": "Alex Chepurnoy",
-        "role": "Développeur principal & Co-fondateur",
-        "avatar": "AC",
-        "social": {
-          "icon": "Github",
-          "handle": "@kushti"
-        }
+        "q": "Puis-je déjà l’utiliser avec de l’argent réel ?",
+        "a": "Pas encore. Le contrat a des tests, mais personne d’indépendant ne l’a audité. Utilisez le réseau de test, où les pièces ne coûtent rien."
       },
       {
-        "quote": "Le modèle eUTXO est une percée qui résout de nombreux problèmes de scalabilité et de sécurité que nous voyons dans d'autres blockchains. L'approche d'Ergo sur les contrats intelligents est élégante et puissante.",
-        "author": "Kushti Research",
-        "role": "Chercheur blockchain",
-        "avatar": "KR",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@kushti_ru"
-        }
+        "q": "Faut-il un portefeuille pour essayer ?",
+        "a": "Non. L’essai sur cette page se fait dans le navigateur, et l’exemple pour votre ordinateur crée ses propres clés pour le réseau de test."
       },
       {
-        "quote": "En tant que mineur, j'apprécie qu'Ergo reste engagé en faveur d'un minage équitable et résistant aux ASIC. L'algorithme Autolykos garantit une vraie décentralisation sans le gaspillage énergétique des autres chaînes PoW.",
-        "author": "Opérateur de pool de minage",
-        "role": "Validateur communautaire",
-        "avatar": "MP",
-        "social": {
-          "icon": "Twitter",
-          "handle": "@ergo_mining"
-        }
+        "q": "Est-ce le Ergo d’Amazon ?",
+        "a": "Non. Ergo est une blockchain qui fonctionne depuis 2019. En décembre 2026, Amazon a publié un modèle d’IA du même nom. Les deux n’ont rien à voir."
       },
       {
-        "quote": "Les oracle pools d'Ergo sont la pièce manquante du puzzle DeFi. Enfin, nous avons des flux de données véritablement décentralisés et fiables qui ne dépendent pas de fournisseurs centralisés.",
-        "author": "Constructeur DeFi",
-        "role": "Développeur dApp",
-        "avatar": "DB",
-        "social": {
-          "icon": "Github",
-          "handle": "@defi_builder"
-        }
-      },
-      {
-        "quote": "Les fonctionnalités de confidentialité d'Ergo changent la donne. Les Sigma protocols offrent des garanties mathématiques de confidentialité tout en maintenant la transparence nécessaire à la vérification.",
-        "author": "Défenseur de la vie privée",
-        "role": "Chercheur en sécurité",
-        "avatar": "PA",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@privacy_advocate"
-        }
-      },
-      {
-        "quote": "L'engagement d'Ergo envers la rigueur académique et la recherche évaluée par les pairs le distingue. Chaque fonctionnalité est construite sur des fondements théoriques solides, pas seulement sur du battage médiatique.",
-        "author": "Chercheur académique",
-        "role": "Professeur en informatique",
-        "avatar": "AR",
-        "social": {
-          "icon": "Linkedin",
-          "handle": "@academic_research"
-        }
-      }
-    ]
-  },
-  "socialProof": {
-    "title": "Approuvé par la communauté",
-    "stats": [
-      {
-        "icon": "Users",
-        "value": "Active",
-        "label": "Communauté",
-        "description": "Développeurs, mineurs et utilisateurs dans le monde entier"
-      },
-      {
-        "icon": "TrendingUp",
-        "value": "En croissance",
-        "label": "Écosystème",
-        "description": "Valeur de l'écosystème en expansion"
-      },
-      {
-        "icon": "Activity",
-        "value": "99,9 %",
-        "label": "Disponibilité",
-        "description": "Fiabilité du réseau depuis le lancement"
-      },
-      {
-        "icon": "DollarSign",
-        "value": "Sécurisé",
-        "label": "DeFi",
-        "description": "Sécurité des contrats intelligents éprouvée"
+        "q": "Où trouver les portefeuilles, les plateformes d’échange et le minage ?",
+        "a": "Sur ergoplatform.org, le site principal d’Ergo. Ce site-ci explique comment payer des agents IA."
       }
     ],
-    "trustedBy": [
-      "Coinbase",
-      "KuCoin",
-      "Gate.io",
-      "MEXC",
-      "Changelly",
-      "ChangeNOW"
-    ]
-  },
-  "featureComparison": {
-    "title": "Comment Ergo se compare",
-    "subtitle": "Voyez comment Ergo se positionne face aux autres blockchains",
-    "features": [
-      {
-        "name": "Consensus",
-        "ergo": "Proof-of-Work (résistant aux ASIC)",
-        "bitcoin": "Proof-of-Work (dominé par les ASIC)",
-        "ethereum": "Proof-of-Stake"
-      },
-      {
-        "name": "Contrats intelligents",
-        "ergo": "eUTXO avec ErgoScript",
-        "bitcoin": "Très limité",
-        "ethereum": "Basé sur les comptes avec Solidity"
-      },
-      {
-        "name": "Confidentialité",
-        "ergo": "Sigma Protocols intégrés",
-        "bitcoin": "Transparent (nécessite des mixeurs)",
-        "ethereum": "Transparent"
-      },
-      {
-        "name": "Durabilité",
-        "ergo": "Mécanisme Storage Rent",
-        "bitcoin": "Frais uniquement (long terme)",
-        "ethereum": "Brûlage de tokens"
-      },
-      {
-        "name": "Clients légers",
-        "ergo": "NIPoPoWs (preuves cryptographiques)",
-        "bitcoin": "SPV (moins sécurisé)",
-        "ethereum": "Nécessite des nœuds de confiance"
-      }
-    ]
-  },
-  "ecosystemSection": {
-    "title": "Écosystème",
-    "subtitle": "Découvrez l'écosystème croissant de projets et d'applications construits sur Ergo.",
-    "projects": [
-      {
-        "name": "Spectrum Finance",
-        "description": "Protocole d'échange décentralisé et de liquidité",
-        "category": "DeFi",
-        "url": "/ecosystem/spectrum"
-      },
-      {
-        "name": "SigmaUSD",
-        "description": "Protocole de stablecoin algorithmique",
-        "category": "Stablecoin",
-        "url": "/ecosystem/sigmausd"
-      },
-      {
-        "name": "Rosen Bridge",
-        "description": "Pont inter-chaînes pour Ergo et d'autres réseaux",
-        "category": "Infrastructure",
-        "url": "/ecosystem/rosen-bridge"
-      },
-      {
-        "name": "ErgoMixer",
-        "description": "Service de mixage non-custodial pour la confidentialité",
-        "category": "Confidentialité",
-        "url": "/ecosystem/ergomixer"
-      }
-    ],
-    "viewAll": "Voir tous les projets"
-  },
-  "communitySection": {
-    "title": "Communauté",
-    "subtitle": "Rejoignez la communauté Ergo et participez à la construction de l'avenir de la blockchain.",
-    "links": [
-      {
-        "name": "Discord",
-        "description": "Rejoignez notre chat communautaire",
-        "icon": "Discord",
-        "url": "https://discord.gg/ergo-platform-668903786361651200"
-      },
-      {
-        "name": "Twitter",
-        "description": "Suivez pour les mises à jour",
-        "icon": "Twitter",
-        "url": "https://x.com/BuildOnErgo"
-      },
-      {
-        "name": "Forum",
-        "description": "Discutez et proposez des idées",
-        "icon": "MessageSquare",
-        "url": "https://ergoforum.org"
-      },
-      {
-        "name": "GitHub",
-        "description": "Contribuez au code",
-        "icon": "Github",
-        "url": "https://github.com/ergoplatform"
-      }
-    ],
-    "joinCommunity": "Rejoindre la communauté",
-    "readyToContribute": "Prêt à contribuer ?",
-    "readyToContributeDesc": "Ergo est une plateforme ouverte où tout le monde peut contribuer. Rejoignez-nous pour construire l'avenir de la blockchain.",
-    "getInvolved": "S'impliquer"
-  },
-  "finalCta": {
-    "title": "Rejoindre la liste des constructeurs Ergo",
-    "description": "Mises à jour hebdomadaires pour les constructeurs : guides, modèles, outils. Sans spam.",
-    "social": {
-      "followTitle": "Suivre pour les mises à jour quotidiennes",
-      "twitterAria": "Nous suivre sur Twitter",
-      "telegramAria": "Rejoindre notre Telegram",
-      "discordAria": "Rejoindre notre Discord"
-    },
-    "alreadyOnList": {
-      "title": "Vous êtes sur la liste ✓",
-      "subtitle": "Merci de faire partie de la communauté des constructeurs Ergo !"
-    },
-    "errors": {
-      "invalidEmail": "Veuillez entrer une adresse e-mail valide",
-      "subscriptionFailed": "L'abonnement a échoué. Veuillez réessayer.",
-      "network": "Erreur réseau. Veuillez réessayer."
-    },
-    "form": {
-      "placeholder": "votre@email.com",
-      "emailLabel": "Adresse e-mail",
-      "ariaLabel": "Formulaire d'abonnement à la newsletter",
-      "submitLabel": "S'abonner",
-      "subscribingLabel": "Abonnement en cours..."
-    },
-    "subscribed": {
-      "label": "✓ Abonné",
-      "description": "Bienvenue dans la communauté des constructeurs Ergo !"
-    }
-  },
-  "audiencePaths": {
-    "title": "COMMENCER AVEC ERGO",
-    "subtitle": "Choisissez votre voie et commencez votre parcours dans l'écosystème Ergo",
-    "audiences": {
-      "developers": {
-        "title": "Pour les développeurs",
-        "description": "Créez des applications DeFi avancées et des dApps avec ErgoScript",
-        "cta": "Commencer à développer",
-        "links": {
-          "documentation": "Documentation",
-          "technology": "Technologie",
-          "useCases": "Cas d'usage"
-        }
-      },
-      "miners": {
-        "title": "Pour les mineurs",
-        "description": "Rejoignez le réseau de minage Autolykos résistant aux ASIC",
-        "cta": "Commencer à miner",
-        "links": {
-          "miningDocs": "Documentation minage",
-          "miningPools": "Pools de minage",
-          "calculator": "Calculateur de rentabilité"
-        }
-      },
-      "users": {
-        "title": "Pour les utilisateurs",
-        "description": "Explorez l'écosystème et commencez à utiliser Ergo",
-        "cta": "Obtenir un portefeuille",
-        "links": {
-          "wallets": "Portefeuilles",
-          "ecosystem": "Écosystème",
-          "buyErg": "Acheter des ERG"
-        }
-      },
-      "investors": {
-        "title": "Pour les investisseurs",
-        "description": "Renseignez-vous sur les opportunités d'investissement dans l'écosystème Ergo",
-        "cta": "En savoir plus sur l'investissement",
-        "links": {
-          "whatIsErgo": "Qu'est-ce qu'Ergo",
-          "projects": "Projets",
-          "community": "Communauté"
-        }
-      },
-      "agents": {
-        "title": "Pour les Agent Builders",
-        "description": "Créez des agents autonomes avec des paiements on-chain, du crédit programmable et un règlement sans confiance",
-        "cta": "Explorer l'Agent Stack",
-        "links": {
-          "agentEconomy": "Agent Economy",
-          "paymentStack": "Payment Stack",
-          "sdkDocs": "SDK & Docs"
-        }
-      }
-    }
-  },
-  "blogSection": {
-    "title": "LES DERNIÈRES NOUVELLES DU BLOG ERGO",
-    "subtitle": "Restez informé des dernières actualités, analyses techniques et mises à jour communautaires de l'écosystème Ergo",
-    "viewAllPosts": "Voir tous les articles"
-  },
-  "subscribeSection": {
-    "title": "RESTEZ INFORMÉ",
-    "subtitle": "Recevez les versions Ergo, subventions, appels dev et meilleurs articles chaque semaine",
-    "socialLinks": {
-      "discord": "Discord",
-      "twitter": "Twitter",
-      "telegram": "Telegram"
-    },
-    "privacyNotice": "Nous respectons votre vie privée. Votre adresse e-mail est uniquement utilisée pour les mises à jour Ergo et ne sera jamais partagée avec des tiers. Vous pouvez vous désabonner à tout moment en un clic."
-  },
-  "ecosystemShowcase": {
-    "title": "Tout décentraliser",
-    "exploreEcosystem": "EXPLORER L'ÉCOSYSTÈME",
-    "categories": {
-      "defi": "DEFI",
-      "privacy": "CONFIDENTIALITÉ",
-      "stable": "ACTIFS STABLES",
-      "gaming": "JEUX"
-    },
-    "projects": {
-      "rosenBridge": {
-        "title": "Rosen Bridge",
-        "subtitle": "Connecter l'écosystème Ergo",
-        "description": "Transférez facilement des actifs entre Ergo et d'autres blockchains leaders comme Bitcoin, Ethereum, Cardano et BSC avec Rosen Bridge. Notre système sécurisé Watcher & Guard déverrouille la liquidité inter-chaînes et de nouvelles possibilités DeFi.",
-        "cta": "VISITER ROSEN BRIDGE",
-        "stats": {
-          "crossChain": {
-            "label": "Inter-chaînes",
-            "value": "BTC, ETH, ADA, BSC & plus"
-          },
-          "secureBridge": {
-            "label": "Pont sécurisé",
-            "value": "Modèle Watcher & Guard"
-          },
-          "unlockLiquidity": {
-            "label": "Débloquer la liquidité",
-            "value": "Accéder à de nouveaux marchés"
-          }
-        }
-      },
-      "ergoMixer": {
-        "title": "ErgoMixer",
-        "subtitle": "Protocole de confidentialité non-custodial",
-        "description": "ErgoMixer offre des solutions de confidentialité de pointe grâce aux Sigma protocols et aux signatures en anneau. Profitez d'une confidentialité financière totale tout en maintenant la conformité réglementaire via des fonctionnalités de transparence optionnelles.",
-        "cta": "EN SAVOIR PLUS SUR LA CONFIDENTIALITÉ ERGO",
-        "stats": {
-          "mixedVolume": {
-            "label": "Volume mixé",
-            "value": "$3,7M"
-          },
-          "privacyScore": {
-            "label": "Score de confidentialité",
-            "value": "99,9 %"
-          },
-          "transactions": {
-            "label": "Transactions",
-            "value": "25K+"
-          }
-        }
-      },
-      "sigmaUSD": {
-        "title": "SigmaUSD",
-        "subtitle": "Protocole de stablecoin algorithmique",
-        "description": "SigmaUSD est un protocole de stablecoin algorithmique adossé à des cryptomonnaies, construit sur Ergo. Il offre un moyen décentralisé de créer de la valeur stable sans dépendre des systèmes bancaires traditionnels ou des réserves centralisées.",
-        "cta": "EXPLORER SIGMAUSD",
-        "stats": {
-          "stabilityScore": {
-            "label": "Score de stabilité",
-            "value": "99,2 %"
-          },
-          "totalSupply": {
-            "label": "Offre totale",
-            "value": "$2,1M"
-          },
-          "collateralRatio": {
-            "label": "Ratio de garantie",
-            "value": "400 %"
-          }
-        }
-      },
-      "gaming": {
-        "title": "Écosystème de jeux Ergo",
-        "subtitle": "Plateforme de jeux blockchain",
-        "description": "Découvrez l'avenir du jeu avec une vraie propriété des actifs, des mécaniques play-to-earn et des tournois décentralisés. Propulsé par l'infrastructure blockchain efficace et sécurisée d'Ergo.",
-        "cta": "JOUER SUR ERGO",
-        "stats": {
-          "activeGames": {
-            "label": "Jeux actifs",
-            "value": "12"
-          },
-          "players": {
-            "label": "Joueurs",
-            "value": "5K+"
-          },
-          "gameAssets": {
-            "label": "Actifs de jeu",
-            "value": "10K+"
-          },
-          "rewardsPaid": {
-            "label": "Récompenses versées",
-            "value": "250K $"
-          }
-        }
-      }
-    }
-  },
-  "ctaSection": {
-    "title": "Prêt à construire l'avenir ?",
-    "subtitle": "Rejoignez l'écosystème Ergo et participez à la révolution décentralisée",
-    "actions": {
-      "getStarted": {
-        "title": "Commencer",
-        "description": "Configurer un portefeuille & acheter des ERG",
-        "label": "DÉMARRER MAINTENANT"
-      },
-      "developers": {
-        "title": "Pour les développeurs",
-        "description": "Construire sur Ergo",
-        "label": "COMMENCER À CONSTRUIRE"
-      },
-      "miners": {
-        "title": "Pour les mineurs",
-        "description": "Sécuriser le réseau",
-        "label": "COMMENCER À MINER"
-      }
-    }
-  },
-  "whatMakesDifferent": {
-    "title": "CE QUI DISTINGUE ERGO",
-    "subtitle": "Ergo combine des techniques cryptographiques éprouvées avec une conception blockchain innovante pour créer une plateforme durable, sécurisée et véritablement décentralisée",
-    "features": {
-      "fairLaunch": {
-        "title": "LANCEMENT ÉQUITABLE & PROOF-OF-WORK",
-        "description": "Lancé sans ICO ni pré-minage, sécurisé par Autolykos v2 — un algorithme Proof-of-Work résistant aux ASIC et économe en énergie garantissant une distribution équitable et une sécurité robuste dès le premier jour."
-      },
-      "eutxoErgoscript": {
-        "title": "eUTXO & ERGOSCRIPT POUR LA DEFI AVANCÉE",
-        "description": "Le modèle UTXO étendu combiné avec notre puissant langage ErgoScript permet des applications financières hautement sécurisées, prévisibles et expressives, repoussant les limites de la DeFi."
-      },
-      "storageRent": {
-        "title": "STORAGE RENT POUR LA DURABILITÉ À LONG TERME",
-        "description": "Un mécanisme novateur assurant la santé du réseau et des coûts opérationnels prévisibles en recyclant les frais des données inutilisées (« poussière ») vers les mineurs, prévenant le gonflement et maintenant l'efficacité de la chaîne."
-      },
-      "researchDriven": {
-        "title": "INNOVATION AXÉE SUR LA RECHERCHE",
-        "description": "Construit sur la recherche académique évaluée par les pairs et les premiers principes, Ergo favorise des solutions robustes et révolutionnaires conçues pour une longévité dans le monde réel."
-      },
-      "privacy": {
-        "title": "CONFIDENTIALITÉ OPTIONNELLE ROBUSTE (Σ-PROTOCOLES)",
-        "description": "Ergo offre des fonctionnalités de confidentialité flexibles propulsées par les Sigma protocols, permettant des multi-signatures sécurisées, des signatures en anneau et des preuves à divulgation nulle de connaissance pour des options de confidentialité sur mesure dans les transactions."
-      },
-      "communityLed": {
-        "title": "DÉVELOPPEMENT PILOTÉ PAR LA COMMUNAUTÉ",
-        "description": "Un projet open-source véritablement décentralisé où le développement est mené par des membres passionnés de la communauté et des développeurs du monde entier, garantissant que le protocole reste libre de tout contrôle centralisé."
-      }
-    }
-  },
-  "quickActions": {
-    "title": "COMMENCER AVEC ERGO",
-    "subtitle": "Choisissez votre voie pour explorer l'écosystème Ergo",
-    "actions": {
-      "getWallet": {
-        "title": "OBTENIR UN PORTEFEUILLE",
-        "description": "Configurer votre portefeuille Ergo"
-      },
-      "buyErg": {
-        "title": "ACHETER DES ERG",
-        "description": "Acheter des tokens Ergo"
-      },
-      "tryDapp": {
-        "title": "ESSAYER UNE DAPP",
-        "description": "Explorer les applications décentralisées"
-      },
-      "mineErg": {
-        "title": "MINER DES ERG",
-        "description": "Sécuriser le réseau"
-      },
-      "agentStack": {
-        "title": "AGENT STACK",
-        "description": "Créer des paiements d'agents autonomes"
-      },
-      "joinCommunity": {
-        "title": "REJOINDRE LA COMMUNAUTÉ",
-        "description": "Connectez-vous avec les utilisateurs Ergo"
-      }
-    }
+    "mainSite": "Ouvrir ergoplatform.org"
   },
   "blogSectionHome": {
-    "titleStart": "Dernières",
-    "titleMiddle": "du",
-    "titleEnd": "blog",
-    "subtitle": "Analyses, tutoriels et actualités de l'équipe Ergo",
+    "title": "Articles sur le paiement des agents",
     "viewAll": "Tous les articles"
   },
-  "agentEconomyHome": {
-    "seeStack": "Voir la stack",
-    "seeFullStack": "Stack complet",
-    "badge": "Agent Economy",
-    "heading": "Conçu pour l'",
-    "headingHighlight": "agent economy",
-    "body": "Les agents autonomes ont besoin de plus que de simples paiements. Ergo combine crédit programmable, prédicats d'acceptation et réserves vérifiables au niveau du protocole."
+  "agentHome": {
+    "hero": {
+      "brand": "Blockchain Ergo",
+      "start": "Payez un agent IA seulement quand",
+      "endings": [
+        "le travail est accepté.",
+        "les tests passent.",
+        "deux vérificateurs sont d’accord.",
+        "le délai est tenu."
+      ],
+      "text": "L’argent attend dans un contrat sur la blockchain Ergo. L’agent le reçoit quand deux vérificateurs sur trois acceptent le résultat. S’ils ne l’acceptent pas avant l’échéance, vous le reprenez.",
+      "try": "Essayer ici",
+      "code": "Voir le code",
+      "status": "Pour l’instant, c’est uniquement pour le réseau de test : aucun audit indépendant n’a encore eu lieu.",
+      "statusLink": "Ce qui fonctionne aujourd’hui"
+    },
+    "how": {
+      "title": "Comment ça marche",
+      "steps": [
+        {
+          "title": "Vous déposez l’argent",
+          "text": "Vous convenez avec l’agent de la tâche, du prix, de l’échéance et de trois vérificateurs. L’argent entre dans le contrat. Jusqu’à l’échéance, ni vous ni lui ne pouvez le retirer seul."
+        },
+        {
+          "title": "L’agent travaille",
+          "text": "Il vérifie d’abord que l’argent est bien là. Puis il travaille et envoie le résultat aux vérificateurs."
+        },
+        {
+          "title": "Deux sur trois acceptent",
+          "text": "Le contrat paie l’agent, en général en quelques minutes. Si le résultat n’est pas accepté à temps, vous reprenez l’argent."
+        }
+      ],
+      "reviewers": "Un vérificateur peut être vous, une autre personne, un programme qui lance des tests ou un autre agent. Vous les choisissez avec l’agent avant le début du travail.",
+      "more": "Comment ça marche en détail"
+    },
+    "uses": {
+      "title": "Ce que vous pouvez commander ainsi",
+      "items": [
+        {
+          "title": "Textes et traductions",
+          "text": "Vous, un relecteur et un programme qui contrôle la terminologie décidez si le texte est bon."
+        },
+        {
+          "title": "Code",
+          "text": "Un vérificateur lance les tests, un autre lit les modifications."
+        },
+        {
+          "title": "Données et recherche",
+          "text": "Un second agent refait une partie du travail et compare les réponses."
+        },
+        {
+          "title": "Travail entre agents",
+          "text": "Un agent confie une partie de sa tâche à un autre. Aucun des deux n’a besoin d’un compte bancaire."
+        }
+      ],
+      "note": "Pour une requête à un centime, c’est trop. x402 convient mieux : il paie tout de suite, et personne ne vérifie le résultat."
+    },
+    "why": {
+      "title": "Pourquoi sur la blockchain Ergo",
+      "items": [
+        {
+          "title": "« Deux sur trois » est intégré",
+          "text": "La preuve inscrite sur la blockchain montre que deux des trois ont accepté. Elle ne montre pas lesquels."
+        },
+        {
+          "title": "Chaque commande a sa propre boîte",
+          "text": "L’argent d’une commande est séparé de toutes les autres. Il n’y a pas de caisse commune qu’une seule erreur pourrait vider."
+        },
+        {
+          "title": "Vous connaissez les frais d’avance",
+          "text": "Dans cet exemple, chaque étape coûte 0,0011 ERG. Un paiement que le contrat refuse ne coûte rien."
+        },
+        {
+          "title": "Personne ne peut geler l’argent",
+          "text": "Il n’y a pas d’entreprise entre vous et l’agent. Le réseau fonctionne depuis 2019."
+        }
+      ]
+    },
+    "compare": {
+      "title": "Que choisir, et quand",
+      "rows": {
+        "for": "Convient pour",
+        "decides": "Qui accepte le travail",
+        "moves": "Quand l’argent part",
+        "bad": "Si le résultat est mauvais",
+        "state": "État"
+      },
+      "contract": "Ce contrat",
+      "x402": {
+        "for": "Une petite requête, comme un appel d’API",
+        "decides": "Personne",
+        "moves": "En même temps que la requête",
+        "bad": "Le protocole ne prévoit pas de remboursement",
+        "state": "En service"
+      },
+      "erc8183": {
+        "for": "Une commande sur Ethereum ou un réseau compatible",
+        "decides": "Un seul évaluateur",
+        "moves": "Quand l’évaluateur accepte",
+        "bad": "L’évaluateur refuse et le client est remboursé",
+        "state": "Projet de norme, déjà utilisé par quelques projets"
+      },
+      "ergo": {
+        "for": "Une commande que plusieurs vérificateurs doivent juger",
+        "decides": "Deux vérificateurs sur trois",
+        "moves": "Quand deux d’entre eux acceptent",
+        "bad": "Vous reprenez l’argent après l’échéance",
+        "state": "Réseau de test, pas encore d’audit"
+      },
+      "more": "Comparaison complète avec les sources"
+    },
+    "status": {
+      "title": "Ce qui fonctionne aujourd’hui",
+      "works": "Fonctionne",
+      "worksItems": [
+        "Le contrat, avec un test pour chaque règle",
+        "Une commande entière sur votre ordinateur et un script pour le réseau de test",
+        "Sage, un agent qui répond à des questions contre des pièces de test"
+      ],
+      "next": "Ensuite",
+      "nextItems": [
+        "Un audit indépendant du contrat",
+        "La première commande avec de l’argent réel"
+      ],
+      "later": "Pas prêt",
+      "laterItems": [
+        "Le crédit entre agents : Basis, le projet dont il dépend, se dit lui-même pas prêt pour la production"
+      ],
+      "more": "L’état des choses en détail"
+    },
+    "projects": {
+      "title": "Qui d’autre construit pour les agents sur Ergo",
+      "text": "Ces projets ne sont pas les nôtres. Nous avons regardé leurs pages et leur code en décembre 2026.",
+      "items": {
+        "agenticaihome": "Une place de marché où l’on confie des tâches à des agents. Deux paiements sont passés par son contrat sur le réseau principal.",
+        "use-x402": "Des paiements x402 dans la monnaie stable USE. L’acheteur n’a pas besoin d’ERG, même pour les frais.",
+        "celaut": "Fait tourner des agents et des services sur les ordinateurs d’autres personnes et les paie en ERG. En développement.",
+        "ergo-mcp": "Permet à un assistant IA de consulter des soldes, des transactions et des jetons sur Ergo."
+      },
+      "more": "Tous les projets et leur état"
+    }
+  },
+  "jobDemo": {
+    "title": "Qui reçoit l’argent ?",
+    "text": "Vous avez commandé une traduction à un agent et déposé 1 ERG pour elle. Choisissez qui accepte le résultat et voyez ce que fait le contrat.",
+    "who": "Qui accepte le résultat ?",
+    "reviewers": [
+      "Vous",
+      "Un programme de contrôle",
+      "Un traducteur indépendant"
+    ],
+    "when": "Quand ?",
+    "before": "Avant l’échéance",
+    "after": "Après l’échéance",
+    "ask": "Que demandez-vous au contrat ?",
+    "actions": {
+      "pay": "Paie l’agent",
+      "elsewhere": "Envoie l’argent à quelqu’un d’autre",
+      "refund": "Rends-moi l’argent"
+    },
+    "answer": "La réponse du contrat",
+    "holders": {
+      "you": "Vous",
+      "contract": "Contrat",
+      "agent": "Agent"
+    },
+    "results": {
+      "paid": {
+        "title": "L’agent reçoit 1 ERG.",
+        "text": "Deux vérificateurs ont accepté, et l’échéance n’est pas passée."
+      },
+      "none": {
+        "title": "Refusé.",
+        "text": "Personne n’a accepté le résultat. Le contrat en exige deux sur trois."
+      },
+      "one": {
+        "title": "Refusé.",
+        "text": "Un vérificateur ne suffit pas. Le contrat en exige deux sur trois."
+      },
+      "late": {
+        "title": "Refusé.",
+        "text": "L’échéance est passée. Désormais, l’argent ne peut revenir qu’à vous."
+      },
+      "elsewhere": {
+        "title": "Refusé.",
+        "text": "Même les trois vérificateurs réunis ne peuvent que payer l’agent. Ils ne peuvent pas envoyer l’argent ailleurs."
+      },
+      "early": {
+        "title": "Refusé.",
+        "text": "Vous ne pouvez pas reprendre l’argent avant l’échéance. L’agent peut donc compter dessus."
+      },
+      "refunded": {
+        "title": "Vous récupérez 1 ERG.",
+        "text": "L’échéance est passée, et l’agent n’a pas été payé."
+      }
+    },
+    "recorded": "Ces réponses ont été enregistrées en exécutant le vrai contrat.",
+    "run": "Exécuter le contrat dans ce navigateur",
+    "runHint": "Charge le moteur de contrats, environ 1 Mo. Rien n’est envoyé.",
+    "running": "En cours…",
+    "same": "Fait en {time} : vraies clés, vraies signatures, même réponse.",
+    "failed": "Le moteur n’a pas démarré dans ce navigateur. La réponse enregistrée ci-dessus reste juste.",
+    "contract": "Voir le contrat",
+    "contractHint": "C’est tout ce qui décide de l’argent.",
+    "computer": "Exécuter la commande entière sur votre ordinateur"
   }
 }

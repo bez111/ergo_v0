@@ -1,8 +1,5 @@
-"use client"
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @next/next/no-html-link-for-pages */
-
-import { motion } from "framer-motion"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
@@ -12,19 +9,7 @@ import { ShareCTA } from "@/components/blog/share-cta"
 import { ShareInline } from "@/components/blog/share-inline"
 import { ExpandableInfographic } from "@/components/blog/expandable-infographic"
 import { StickyTOC } from "@/components/blog/sticky-toc"
-import { 
-  Shield,
-  Users,
-  Heart,
-  Globe,
-  Lock,
-  Coins,
-  Target,
-  User,
-  Building,
-  Zap,
-  Code
-} from "lucide-react"
+import { Shield, Users, Heart, Globe, Lock, Coins, Target, User, Building, Zap, Code } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 
 export function ErgoManifestoClient() {
@@ -96,12 +81,7 @@ export function ErgoManifestoClient() {
             className="mb-8"
           />
           {/* Hero Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-12"
-          >
+          <div className="mb-12">
             <div className="mb-6">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white leading-tight">
                 The Ergo Manifesto
@@ -123,15 +103,10 @@ export function ErgoManifestoClient() {
               url="https://www.ergoblockchain.org/blog/ergo-manifesto" 
               utm="?utm_source=share_hero"
             />
-          </motion.div>
+          </div>
 
           {/* Core Mission */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <div className="bg-black border border-white/10 rounded-3xl p-6 sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 flex items-center gap-3">
                 <Heart className="w-7 h-7 text-orange-400" />
@@ -161,29 +136,18 @@ export function ErgoManifestoClient() {
                 </p>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Ergo Manifesto Infographic */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <ExpandableInfographic
               src="/og/infographics/ergo-manifesto.avif"
               alt="The Ergo Manifesto: Building Ergonomic Money for Regular People"
             />
-          </motion.section>
+          </section>
 
           {/* Bitcoin Origins */}
-          <motion.section
-            id="vision"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-16"
-          >
+          <section id="vision" className="mb-16">
             <div className="bg-black border border-white/10 rounded-3xl p-6 sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 flex items-center gap-3">
                 <Globe className="w-7 h-7 text-orange-400" />
@@ -213,16 +177,10 @@ export function ErgoManifestoClient() {
                 </p>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Current Market Problems */}
-          <motion.section
-            id="market"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mb-16"
-          >
+          <section id="market" className="mb-16">
             <div className="bg-black border border-white/10 rounded-3xl p-6 sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 flex items-center gap-3">
                 <Building className="w-7 h-7 text-orange-400" />
@@ -245,16 +203,10 @@ export function ErgoManifestoClient() {
                 </p>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Weaponization of Money */}
-          <motion.section
-            id="weaponization"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mb-16"
-          >
+          <section id="weaponization" className="mb-16">
             <div className="bg-black border border-white/10 rounded-3xl p-6 sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 flex items-center gap-3">
                 <Shield className="w-7 h-7 text-orange-400" />
@@ -270,34 +222,22 @@ export function ErgoManifestoClient() {
                 
                 <div className="grid gap-4">
                   {threats.map((threat, index) => (
-                    <motion.div
-                      key={threat.title}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
-                      className="bg-black border border-red-500/30 rounded-2xl p-4"
-                    >
+                    <div key={threat.title} className="bg-black border border-red-500/30 rounded-2xl p-4">
                       <h4 className="text-red-400 font-semibold mb-2">
                         {index + 1}. {threat.title}
                       </h4>
                       <p className="text-red-100 text-sm">
                         {threat.description}
                       </p>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Privacy Section */}
-          <motion.section
-            id="privacy"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mb-16"
-          >
+          <section id="privacy" className="mb-16">
             <div className="bg-black border border-white/10 rounded-3xl p-6 sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 flex items-center gap-3">
                 <Lock className="w-7 h-7 text-orange-400" />
@@ -328,15 +268,10 @@ export function ErgoManifestoClient() {
                 </p>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Ergonomic Money */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <div className="bg-black border border-white/10 rounded-3xl p-6 sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 flex items-center gap-3">
                 <Zap className="w-7 h-7 text-orange-400" />
@@ -359,16 +294,10 @@ export function ErgoManifestoClient() {
                 </p>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Ergo Basic Principles */}
-          <motion.section
-            id="principles"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="mb-16"
-          >
+          <section id="principles" className="mb-16">
             <div className="mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
                 Ergo Basic Principles
@@ -379,18 +308,13 @@ export function ErgoManifestoClient() {
             </div>
 
             <div className="grid gap-6">
-              {principles.map((principle, index) => (
-                <motion.div
-                  key={principle.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                >
+              {principles.map((principle) => (
+                <div key={principle.title}>
                   <Card className="bg-black border border-white/10 rounded-3xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300">
                     <CardContent className="p-6 sm:p-8">
                       <div className="flex items-start gap-4">
                         <div className="flex-shrink-0">
-                          <div className="w-12 h-12 rounded-full bg-black border border-orange-500/30 flex items-center justify-center">
+                          <div className="w-12 h-12 shrink-0 rounded-full bg-black border border-orange-500/30 flex items-center justify-center">
                             <principle.icon className="w-6 h-6 text-orange-400" />
                           </div>
                         </div>
@@ -405,18 +329,13 @@ export function ErgoManifestoClient() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* About Kushti */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="mb-16"
-          >
+          <section className="mb-16">
             <div className="bg-black border border-white/10 rounded-3xl p-6 sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 flex items-center gap-3">
                 <User className="w-7 h-7 text-orange-400" />
@@ -430,7 +349,7 @@ export function ErgoManifestoClient() {
                 
                 <div className="grid sm:grid-cols-2 gap-4 my-6">
                   <div className="bg-black border border-orange-500/30 rounded-xl p-4">
-                    <h4 className="text-orange-400 font-semibold mb-2">Experience</h4>
+                    <h3 className="text-orange-400 font-semibold mb-2">Experience</h3>
                     <ul className="text-sm space-y-1">
                       <li>• Core developer for NXT</li>
                       <li>• Started smartcontract.com (now Chainlink) in 2014</li>
@@ -440,18 +359,18 @@ export function ErgoManifestoClient() {
                   </div>
                   
                   <div className="bg-black border border-blue-500/30 rounded-xl p-4">
-                    <h4 className="text-blue-400 font-semibold mb-2">Token Economics</h4>
+                    <h3 className="text-blue-400 font-semibold mb-2">Token Economics</h3>
                     <ul className="text-sm space-y-1">
                       <li>• Fair launch - no ICO</li>
                       <li>• No pre-mined coins</li>
-                      <li>• Foundation treasury: 4.37%</li>
+                      <li>• Foundation treasury: 4.43%, paid out over 2.5 years</li>
                       <li>• Immutable economics</li>
                     </ul>
                   </div>
                 </div>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* 1. Share this post */}
           <div id="action" />
@@ -463,15 +382,10 @@ export function ErgoManifestoClient() {
           />
 
           {/* 2. Continue Learning */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.4 }}
-            className="mb-16"
-          >
+          <div className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">Continue Learning</h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <a href="/blog/ergo-in-5-minutes" className="group">
+              <Link href="/blog/ergo-in-5-minutes" className="group">
                 <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300 h-full">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
@@ -488,9 +402,9 @@ export function ErgoManifestoClient() {
                     </div>
                   </CardContent>
                 </Card>
-              </a>
+              </Link>
 
-              <a href="/blog/eutxo-vs-accounts" className="group">
+              <Link href="/blog/eutxo-vs-accounts" className="group">
                 <Card className="bg-black border border-white/10 rounded-2xl hover:bg-neutral-900 hover:border-orange-400/40 transition-all duration-300 h-full">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
@@ -507,9 +421,9 @@ export function ErgoManifestoClient() {
                     </div>
                   </CardContent>
                 </Card>
-              </a>
+              </Link>
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

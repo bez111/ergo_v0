@@ -1,8 +1,8 @@
 
 /* eslint-disable react/no-unescaped-entities */
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Card, CardContent } from "@/components/ui/card"
-import { Search, Home, ArrowLeft, ExternalLink } from "lucide-react"
+import { ArrowLeft, ArrowRight, Home, Search } from "lucide-react"
 import { CyberButton } from "@/components/animations/cyber-button"
 
 export default function NotFound() {
@@ -44,13 +44,13 @@ export default function NotFound() {
             <CardContent className="p-8">
               <div className="flex items-center gap-4 mb-6">
                 <Search className="w-6 h-6 text-orange-400" />
-                <h3 className="text-xl font-semibold text-white">Search Ergo Platform</h3>
+                <h3 className="text-xl font-semibold text-white">Search this site</h3>
               </div>
               <form action="/search" role="search" className="flex flex-wrap gap-4 max-w-md mx-auto">
                 <input
                   type="search"
                   name="q"
-                  aria-label="Search Ergo Platform"
+                  aria-label="Search this site"
                   required
                   placeholder="Search for topics, guides, or features..."
                   className="min-w-0 flex-1 px-4 py-3 bg-black/50 border border-neutral-700 rounded-lg text-white placeholder-neutral-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
@@ -82,7 +82,7 @@ export default function NotFound() {
                     >
                       <Link href={page.href} className="inline-flex items-center gap-2">
                         Visit Page
-                        <ExternalLink className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     </CyberButton>
                   </CardContent>

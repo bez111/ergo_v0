@@ -4,14 +4,14 @@
     "ergo-defi": {
       "title": "ErgoのDeFi",
       "subtitle": "MEV-aware、permissionlessな分散型金融",
-      "heroStatement": "利用者のために機能するDeFi。搾取者のためではなく。",
-      "introduction": "ErgoのeUTXOモデルは、アカウントベースのチェーンで一般的なフロントランニングやサンドイッチ型パターンを減らし、実行をより予測しやすくします。ただし、アプリケーション設計、mempoolポリシー、オフチェーンの注文フローは引き続き重要です。",
-      "whatMakesUnique": "EthereumのDeFiがMEV抽出者によってユーザーが狩られる「ダークフォレスト」と化している一方、ErgoのeUTXOモデルは根本的に公平な環境を作り出しています。トランザクションは特定のボックス（UTXO）を参照するため、並べ替え攻撃が非現実的になります。Oracle Poolsは単一障害点なしに分散型の価格フィードを提供します。そして、Ergoはフェアローンチを伴うPoWであるため、ガバナンスを支配したりプロトコルから価値を抽出したりするVCカルテルは存在しません。",
+      "heroStatement": "搾取する側ではなく、利用者のための DeFi。",
+      "introduction": "DeFiに対するErgoのアプローチは、Ethereumのようなアカウント型チェーンとは根本的に異なります。eUTXOモデルに基づくErgoは、DeFiによくある問題を減らします。ボックスによって状態が明示され、署名前に取引の結果を把握しやすく、サンドイッチ攻撃のような一般的なMEVも実行しにくくなります。手数料は通常、送信前に予測できますが、dAppやオラクルの設計、メモリプールの挙動は依然として重要です。魔法の盾ではなく、より公平なDeFiを築くための構造的な利点です。",
+      "whatMakesUnique": "アカウント型の DeFi では、利用者がグローバルステートの順序をめぐる駆け引きにさらされがちです。Ergo の eUTXO モデルはより分析しやすい環境をつくります。取引は特定のボックス（UTXO）を参照するため、よくある並べ替え攻撃の余地が小さくなります。オラクルプールは単一の提供者に頼らず分散型の価格データを提供します。さらに Ergo は公平に開始された PoW チェーンなので、VC の割り当てやバリデーターのガバナンスが基盤プロトコルを支配することもありません。",
       "keyDifferentiators": [
         "ErgoのeUTXOモデルは、アカウントベースのチェーンで一般的なフロントランニングやサンドイッチ型パターンを減らし、実行をより予測しやすくします。ただし、アプリケーション設計、mempoolポリシー、オフチェーンの注文フローは引き続き重要です。",
-        "予測可能な手数料：送信前に支払う金額を正確に把握できる（〜$0.01）",
+        "予測しやすい手数料：署名前に手数料がわかり、単純な取引は低コストのままです",
         "決定論的実行：トランザクションは完全に成功するか完全に失敗するかのどちらか",
-        "分散型オラクル：Oracle Poolsがトラストレスな価格フィードを提供",
+        "分散型オラクル：オラクルプールが単一のデータ提供者への依存を減らします",
         "フェアローンチ：VCへの割り当てなし、インサイダー優遇なし"
       ],
       "sections": [
@@ -39,32 +39,26 @@
       "keyTerms": [
         {
           "term": "eUTXO",
-          "slug": "eutxo",
           "shortDefinition": "Bitcoinレベルのセキュリティを維持しながらスマートコントラクトを実現する拡張UTXOモデル"
         },
         {
           "term": "MEV耐性",
-          "slug": "mev-resistance",
           "shortDefinition": "フロントランニングおよびサンドイッチ攻撃に対する構造的な保護"
         },
         {
           "term": "Oracle Pools",
-          "slug": "oracle-pools",
           "shortDefinition": "オフチェーンデータをスマートコントラクトに持ち込む分散型システム"
         },
         {
           "term": "SigmaUSD",
-          "slug": "sigmausd",
           "shortDefinition": "ERGリザーブで担保されたアルゴリズム型ステーブルコイン"
         },
         {
           "term": "Babel Fees",
-          "slug": "babel-fees",
-          "shortDefinition": "ERGだけでなく、任意のトークンでトランザクション手数料を支払う"
+          "shortDefinition": "ERGに交換される対応トークンで手数料を支払えます。マイナーは引き続きERGを受け取ります"
         },
         {
           "term": "ボックス",
-          "slug": "boxes",
           "shortDefinition": "価値、トークン、スマートコントラクトデータを保持するeUTXOコンテナ"
         }
       ]
@@ -72,9 +66,9 @@
     "ergo-privacy": {
       "title": "Ergoのプライバシー",
       "subtitle": "Sigma Protocolsによるプログラマブルプライバシー",
-      "heroStatement": "プライバシーとは隠すことではない。それは",
-      "introduction": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。",
-      "whatMakesUnique": "Ergoのプライバシーはオプションであり、選択的開示のワークフローを支援できます。実際の法的適合性は、管轄、実装、プロトコル周辺のサービス提供者に依存します。",
+      "heroStatement": "プライバシーとは隠すことではありません。自分で管理することです。",
+      "introduction": "Ergoは、任意で、プログラム可能で、証明可能という独自の形でブロックチェーンのプライバシーを実現します。常に非公開のチェーンと違い、ErgoのSigmaプロトコルでは、データそのものを明かさずにデータに関する事実を証明できます。年齢の範囲、残高の条件、グループへの所属を、開示を最小限に抑えて証明できます。選択的開示に役立ちますが、実際の法令順守は、法域、実装、サービス提供者によって異なります。",
+      "whatMakesUnique": "多くのプライバシー技術は、完全な公開か完全な秘匿かの二者択一を迫ります。ErgoのSigmaプロトコルは選択的開示を可能にし、必要なことだけを明かせます。これは学術的な暗号技術にとどまらず、ErgoScriptに標準の機能として組み込まれています。あらゆるスマートコントラクトでゼロ知識証明を利用でき、ErgoMixerは非対話型かつ非カストディ型のミキシングを提供します。プライバシーが任意であるため、個人の自由を高めながら、規制下の組織も利用できます。",
       "keyDifferentiators": [
         "Sigma Protocols：すべてのスマートコントラクトにネイティブのゼロ知識証明",
         "選択的開示：基礎データを明かさずにステートメントを証明",
@@ -107,27 +101,22 @@
       "keyTerms": [
         {
           "term": "Sigma Protocols",
-          "slug": "sigma-protocols",
           "shortDefinition": "データを明かさずにステートメントを証明するゼロ知識証明システム"
         },
         {
           "term": "ErgoMixer",
-          "slug": "ergomixer",
           "shortDefinition": "非インタラクティブで非カストディアルなトークンミキシングサービス"
         },
         {
           "term": "ゼロ知識証明",
-          "slug": "zero-knowledge-proofs",
           "shortDefinition": "ステートメントの真実性以外は何も明かさない暗号論的証明"
         },
         {
           "term": "選択的開示",
-          "slug": "selective-disclosure",
           "shortDefinition": "残りを非公開にしながら特定のデータのみを公開する"
         },
         {
           "term": "リング署名",
-          "slug": "ring-signatures",
           "shortDefinition": "署名者を特定せずにグループメンバーシップを証明する署名"
         }
       ]
@@ -137,11 +126,11 @@
       "subtitle": "公平で、アクセスしやすく、ASIC耐性のあるプルーフ・オブ・ワーク",
       "heroStatement": "支配者なきマイニング。すべての人のためのProof-of-Work。",
       "introduction": "ErgoのAutolykosアルゴリズムは、Bitcoinの原点の理念への回帰を表しています。一般の人々がコンシューマーハードウェアでアクセスできるマイニングです。BitcoinのASIC支配型マイニングやEthereumのPoSへの移行とは異なり、ErgoはGPUフレンドリーでメモリハードなProof-of-Workを維持しています。これはノスタルジーではありません。分散化のための意図的な設計上の選択です。誰もがゲーミングPCでマイニングできれば、単一の事業体がハッシュレートを独占することはできません。マイニングが分散していれば、検閲耐性は本物です。",
-      "whatMakesUnique": "Autolykos v2はメモリハードであり、ASICの開発を非経済的にする大量のRAMを必要とします。このアルゴリズムは後付けではなく、暗号学者によって設計されました。ストレージレントは発行終了後も持続可能なマイナー収入を提供します。これはBitcoinの長期的なセキュリティ予算問題を解決します。そして、Ergoのフェアローンチにより、マイナーはVCに補助されたインサイダーと競合することなく、全員がゼロからスタートしました。",
+      "whatMakesUnique": "Autolykos v2 はメモリハードで多くの RAM を必要とするため、ASIC の開発は採算が合いにくくなります。このアルゴリズムは後付けではなく、暗号学者が設計したものです。ストレージレントは長期間使われていない UTXO から手数料を回収し、発行報酬と取引手数料に加えて、プロトコルレベルの収入源をマイナーに提供します。長期的なセキュリティ予算の課題に応える仕組みですが、結果は普及、手数料市場、マイナーの行動に左右されます。また公平に開始されたため、マイナーが VC の支援を受けた内部者と競うこともありません。全員がゼロから始めました。",
       "keyDifferentiators": [
         "ASIC耐性：AutolykosはGPUマイナーがアクセスできるマイニングを維持",
         "メモリハード：純粋な演算能力だけでなくRAMを必要とする",
-        "ストレージレント：ブロック報酬終了後も持続可能なマイナー収入",
+        "ストレージレント：発行終了後もマイナーに入るプロトコルレベルの追加収入。長期的な結果は普及と手数料市場に左右されます",
         "フェアローンチ：誰にも有利なプレマインなし",
         "プールマイニング：Autolykos v2はプール参加を可能にする"
       ],
@@ -169,23 +158,23 @@
       ],
       "keyTerms": [
         {
+          "term": "Autolykos",
+          "shortDefinition": "大量のメモリを必要とし、ASIC に強い Ergo の Proof-of-Work アルゴリズム"
+        },
+        {
           "term": "ストレージレント",
-          "slug": "storage-rent",
           "shortDefinition": "持続可能なマイナー収入を提供する手数料メカニズム"
         },
         {
           "term": "Proof-of-Work",
-          "slug": "proof-of-work",
           "shortDefinition": "マイナーがネットワークを保護するためにエネルギーを消費するコンセンサスメカニズム"
         },
         {
           "term": "発行スケジュール",
-          "slug": "emission-schedule",
           "shortDefinition": "マイニングを通じた新規ERGの事前に決められたリリース"
         },
         {
           "term": "メモリハード",
-          "slug": "memory-hard",
           "shortDefinition": "大量のRAMを必要とし、ASICの最適化に抵抗するアルゴリズム"
         }
       ]
@@ -194,10 +183,10 @@
       "title": "Ergoのテクノロジー",
       "subtitle": "現実世界のユースケースのための研究駆動型イノベーション",
       "heroStatement": "誇大広告ではなく、実際の問題を解決する技術。",
-      "introduction": "Ergoの技術スタックは、実用的なブロックチェーンイノベーションに翻訳された長年の学術研究を表しています。主要なコンポーネントの一つ一つ—eUTXO、ErgoScript、NiPoPoWs、Sigma Protocols—は、査読済みの暗号学的研究から生まれています。これは技術のための技術ではありません。それぞれのイノベーションが具体的な問題を解決しています。eUTXOはMEVを排除し、並列処理を可能にします。NiPoPoWsはブロックチェーンの証明をギガバイトからキロバイトに圧縮します。Sigma Protocolsはすべてのスマートコントラクトにゼロ知識証明をもたらします。その結果、競合他社よりも同時により安全で、よりスケーラブルで、よりプライベートなブロックチェーンが実現します。",
+      "introduction": "Ergo の技術は、長年の学術研究を実用的なブロックチェーンの革新に変えたものです。eUTXO、ErgoScript、NiPoPoWs、シグマプロトコルといった主要な要素は、いずれも査読を経た暗号研究に基づいています。技術のための技術ではなく、それぞれが具体的な問題を解決します。eUTXO はよくある MEV のパターンを減らし、並列処理を可能にします。NiPoPoWs はブロックチェーンの証明をギガバイトからキロバイトに圧縮します。シグマプロトコルはゼロ知識証明をスマートコントラクトにもたらします。その結果が、安全性、拡張性、任意のプライバシーを重視して設計されたブロックチェーンです。",
       "whatMakesUnique": "ほとんどのブロックチェーンはEthereumのアカウントモデルまたはBitcoinのシンプルなスクリプトをコピーしています。Ergoは異なる道を歩みます。BitcoinのUTXOモデルを拡張し、そのセキュリティ特性を維持しながら豊富なスマートコントラクト機能を持たせます。ErgoScriptはSolidityのような命令型ではなく、関数型言語です。これにより、コントラクトの検証が容易になり、悪用が困難になります。NiPoPoWsは真にトラストレスなライトクライアントと効率的なクロスチェーンブリッジを実現します。これらは段階的な改善ではありません。アーキテクチャ上の優位性です。",
       "keyDifferentiators": [
-        "eUTXO：Bitcoinレベルのセキュリティ保証を持つスマートコントラクト",
+        "eUTXO：Bitcoin 型の UTXO セキュリティモデルに基づくスマートコントラクト",
         "ErgoScript：関数型で検証可能なスマートコントラクト言語",
         "NiPoPoWs：ライトクライアント向けの対数的証明圧縮",
         "Sigma Protocols：ネイティブのゼロ知識証明",
@@ -228,32 +217,26 @@
       "keyTerms": [
         {
           "term": "eUTXO",
-          "slug": "eutxo",
           "shortDefinition": "Bitcoinのセキュリティとスマートコントラクトの柔軟性を組み合わせた拡張UTXOモデル"
         },
         {
           "term": "ErgoScript",
-          "slug": "ergoscript",
           "shortDefinition": "ネイティブのSigma Protocolsサポートを持つ関数型スマートコントラクト言語"
         },
         {
           "term": "NiPoPoWs",
-          "slug": "nipopows",
           "shortDefinition": "ブロックチェーン履歴をキロバイトに圧縮する証明"
         },
         {
           "term": "ボックス",
-          "slug": "boxes",
           "shortDefinition": "価値、トークン、コントラクトデータを保持するeUTXOコンテナ"
         },
         {
           "term": "サブブロック",
-          "slug": "subblocks",
           "shortDefinition": "トランザクション確認を高速化する技術"
         },
         {
           "term": "ベルベットフォーク",
-          "slug": "velvet-forks",
           "shortDefinition": "ハードフォークなしのソフトプロトコルアップグレード"
         }
       ]
@@ -262,7 +245,7 @@
       "title": "Ergoの哲学",
       "subtitle": "金融的自由のためのサイファーパンク的価値観",
       "heroStatement": "支配者なきお金。許可なき金融。",
-      "introduction": "Ergoは単なるブロックチェーンではありません。暗号通貨があるべき姿についての声明です。ほとんどの「クリプト」プロジェクトがVCに支援され、プレマインされ、抽出のために設計されている世界で、Ergoは第一原理への回帰を表しています。プレマインなし。ICOなし。VC割り当てなし。ERGの100%はBitcoinと同様にマイニングから生まれます。これは理想主義ではありません。真の分散化の基盤です。インサイダーグループがトークンの過半数を支配していない場合、ガバナンスは実際に分散しています。VCエグジットに資金を提供する必要がない場合、開発は投資家ではなくユーザーのためのものになります。",
+      "introduction": "Ergo は単なるブロックチェーンではなく、暗号通貨のあるべき姿を示すものです。VC の出資やプレマイン、内部者への割り当てを前提に設計されたプロジェクトが多いなか、Ergo は原点に立ち返ります。プレマインなし。ICO なし。VC への割り当てなし。ERGはブロックごとに発行されます。95.57%はマイナーに渡り、4.43%は最初の2年半でトレジャリーに支払われました。内部者が大量に保有する余地がなく、分散化はより確かな出発点から始まります。長期的なガバナンスは今後も開かれた参加にかかっていますが、開始時に内部者へ過半数のトークンが割り当てられることはありませんでした。",
       "whatMakesUnique": "Ergoは、プレマインなし、ICOなし、VC割当なしで開始されたフェアローンチのPoWネットワークです。自己管理、検閲耐性、プライバシー、長期的な持続可能性を重視し、金融ツールを一部の大口参加者だけでなく一般の利用者にも開くことを目指します。",
       "keyDifferentiators": [
         "フェアローンチ：プレマインなし、ICOなし、VC割り当てなし",
@@ -291,27 +274,22 @@
       "keyTerms": [
         {
           "term": "フェアローンチ",
-          "slug": "fair-launch",
-          "shortDefinition": "プレマインなし、ICOなし、インサイダー割り当てなし—100%マイニング"
+          "shortDefinition": "プレマインなし、ICOなし、投資家への割り当てなし"
         },
         {
           "term": "サイファーパンク",
-          "slug": "cypherpunk",
           "shortDefinition": "社会変革のためのプライバシーと暗号学を提唱する運動"
         },
         {
           "term": "自己管理",
-          "slug": "self-custody",
           "shortDefinition": "自分の鍵を保持し、自分の資産をコントロールする"
         },
         {
           "term": "検閲耐性",
-          "slug": "censorship-resistance",
           "shortDefinition": "いかなる当局の許可なしにも取引できる能力"
         },
         {
           "term": "金融的主権",
-          "slug": "financial-sovereignty",
           "shortDefinition": "自分の金融生活に対する完全なコントロール"
         }
       ]
@@ -354,23 +332,19 @@
       "keyTerms": [
         {
           "term": "ストレージレント",
-          "slug": "storage-rent",
           "shortDefinition": "持続可能なマイナー収入を提供する休眠ボックスへの手数料"
         },
         {
           "term": "発行スケジュール",
-          "slug": "emission-schedule",
           "shortDefinition": "マイニングを通じた新規ERGの事前に決められたリリース"
         },
         {
           "term": "状態の肥大化",
-          "slug": "state-bloat",
           "shortDefinition": "ノードを高価にするブロックチェーン状態の増大"
         },
         {
           "term": "適応型発行",
-          "slug": "adaptive-emission",
-          "shortDefinition": "条件に基づくブロック報酬の動的調整"
+          "shortDefinition": "固定された供給量、2045 年ごろまで続く報酬、マイナーの投票で決まるネットワークのパラメータ"
         }
       ]
     }
@@ -384,98 +358,22 @@
       "subtitle": "Ergoブロックチェーンに関する一般的な質問への専門的な回答を見つけましょう。各回答はさらに詳しく学ぶためのリソースにリンクしています。",
       "searchPlaceholder": "質問を検索..."
     },
-    "filters": {
-      "categories": [
-        {
-          "id": "all",
-          "label": "すべての質問"
-        },
-        {
-          "id": "DeFi",
-          "label": "DeFiとトレーディング"
-        },
-        {
-          "id": "Privacy",
-          "label": "プライバシー"
-        },
-        {
-          "id": "Mining",
-          "label": "マイニング"
-        },
-        {
-          "id": "Technology",
-          "label": "テクノロジー"
-        },
-        {
-          "id": "Philosophy",
-          "label": "哲学と自由"
-        },
-        {
-          "id": "Getting Started",
-          "label": "はじめに"
-        }
-      ],
-      "personas": [
-        {
-          "id": "all",
-          "label": "すべての人"
-        },
-        {
-          "id": "builder",
-          "label": "ビルダー"
-        },
-        {
-          "id": "miner",
-          "label": "マイナー"
-        },
-        {
-          "id": "investor",
-          "label": "投資家"
-        },
-        {
-          "id": "freedom_seeker",
-          "label": "自由を求める人"
-        },
-        {
-          "id": "cypherpunk",
-          "label": "サイファーパンク"
-        },
-        {
-          "id": "general",
-          "label": "一般"
-        }
-      ]
-    },
     "aria": {
-      "filtersGroup": "質問をフィルタリング",
-      "categoryFilter": "カテゴリーフィルター",
-      "filterByCategory": "{category}でフィルタリング",
-      "mostPopularList": "最も人気のある質問",
-      "filteredList": "フィルタリングされた質問"
+      "categoryFilter": "カテゴリーフィルター"
     },
     "featured": {
       "title": "最も人気のある質問"
     },
     "results": {
-      "questionsFound": "質問",
-      "questionsFoundPlural": "件の質問",
-      "found": "見つかりました"
+      "count": "{count, plural, other {#件の質問が見つかりました}}"
     },
     "noResults": {
       "message": "検索に一致する質問がありません。",
       "clearFilters": "フィルターをクリア"
     },
     "category": {
-      "questions": "件の質問",
-      "showLess": "少なく表示",
-      "showAll": "すべて表示"
-    },
-    "intent": {
-      "how_to": "使い方",
-      "what_is": "解説",
-      "compare": "比較",
-      "problem": "解決策",
-      "philosophy": "哲学"
+      "questions": "{count, plural, other {# 件の質問}}",
+      "showLess": "少なく表示"
     },
     "cta": {
       "title": "質問が見つかりませんか？",
@@ -489,24 +387,11 @@
       "title": "Ergo Q&Aハブ：ブロックチェーンに関する質問への回答",
       "description": "Ergoブロックチェーンに関する一般的な質問への回答を見つけましょう：DeFi、プライバシー、マイニング、テクノロジー、はじめに。専門的な回答と詳細なリソース。",
       "keywords": "Ergo FAQ、Ergoに関する質問、eUTXO解説、Ergo DeFi、Ergoマイニング、Ergoプライバシー、ブロックチェーンに関する質問"
-    },
-    "schema": {
-      "itemList": {
-        "name": "Ergo Q&Aディレクトリ",
-        "description": "Ergoブロックチェーンに関する一般的な質問への包括的な回答"
-      },
-      "collection": {
-        "name": "Ergo Q&Aハブ",
-        "description": "Ergoブロックチェーンに関する質問への専門的な回答"
-      },
-      "breadcrumbs": {
-        "questions": "Q&Aハブ"
-      }
     }
   },
   "topicsPage": {
     "seo": {
-      "title": "Ergoトピック — DeFi、プライバシー、マイニングなど | Ergo",
+      "title": "Ergoトピック — DeFi、プライバシー、マイニングなど",
       "description": "トピック別にErgoを探索しましょう。DeFi、プライバシー、マイニング、eUTXO、スマートコントラクトの詳細解説。厳選されたリソース、ガイド、インフォグラフィック。",
       "keywords": "Ergoトピック、Ergo DeFi、Ergoプライバシー、Ergoマイニング、eUTXOガイド、ブロックチェーントピック、暗号通貨知識ハブ"
     },
@@ -525,12 +410,11 @@
       "faq": {
         "items": [
           {
-            "question": "Ergoについてどのようなトピックを学べますか？",
-            "answer": "Ergoのトピックには、DeFi、プライバシーとSigma Protocols、マイニングとAutolykos、スマートコントラクトとErgoScript、ガバナンスとDAO、クロスチェーンブリッジが含まれます。"
+            "question": "Ergoについてどのようなトピックを学べますか？"
           },
           {
             "question": "Ergoを学ぶにはどこから始めればよいですか？",
-            "answer": "Ergoの基盤を理解するためにeUTXOモデルのトピックから始め、次に興味に応じてDeFiまたはプライバシーを探索してください。"
+            "answer": "まずテクノロジーのトピックでErgoの仕組みを理解し、その後は関心に応じてDeFiやプライバシーに進んでください。"
           },
           {
             "question": "ErgoはEthereumとどう違いますか？",
@@ -545,36 +429,34 @@
       "title": "Ergoを探索しましょう",
       "titleHighlight": "トピック別に",
       "subtitle": "Ergoのすべての主要部分を詳しく解説します。各トピックハブはガイド、ドキュメント、インフォグラフィック、用語集、実践的なプレイブックをまとめています。",
-      "topicHubs": "トピックハブ",
+      "topicHubs": "{count, plural, other {トピックハブ # 件}}",
       "comprehensiveCoverage": "包括的なカバレッジ"
     },
     "search": {
-      "placeholder": "Search topics by name, keyword, or concept...",
-      "ariaLabel": "Search topics",
-      "clearLabel": "Clear search",
-      "showing": "Showing {filtered} of {total} topics",
-      "showingFor": "Showing {filtered} of {total} topics for \"{query}\""
+      "placeholder": "名前、キーワード、概念でトピックを検索…",
+      "ariaLabel": "トピックを検索",
+      "clearLabel": "検索をクリア",
+      "showing": "{total} 件中 {filtered} 件のトピックを表示",
+      "showingFor": "「{query}」に一致するトピック：{total} 件中 {filtered} 件"
     },
     "filters": {
-      "all": "All",
+      "all": "すべて",
       "defi": "DeFi",
-      "privacy": "Privacy",
-      "mining": "Mining",
-      "technology": "Technology",
-      "philosophy": "Philosophy",
-      "sustainability": "Sustainability"
+      "privacy": "プライバシー",
+      "mining": "マイニング",
+      "technology": "技術",
+      "philosophy": "思想",
+      "sustainability": "持続可能性"
     },
     "card": {
-      "keyTerms": "主要用語",
-      "guidesAndDocs": "ガイドとドキュメント",
-      "articles": "記事",
-      "infographics": "インフォグラフィック",
+      "keyTerms": "{count, plural, other {主要用語 # 件}}",
+      "guidesAndDocs": "{count, plural, other {ガイドとドキュメント # 件}}",
       "openHub": "ハブを開く"
     },
     "empty": {
-      "title": "No topics found",
-      "description": "Try adjusting your search or filter criteria",
-      "clearFilters": "Clear filters"
+      "title": "トピックが見つかりません",
+      "description": "検索語やフィルターを変えてみてください。",
+      "clearFilters": "フィルターをクリア"
     },
     "cta": {
       "title": "特定のものをお探しですか？",
@@ -585,14 +467,9 @@
   },
   "patternsHub": {
     "hero": {
-      "title": "ErgoScript",
-      "titleHighlight": "パターン",
-      "subtitle": "Ergo向けの実証済みスマートコントラクトパターン。コピー、適応、出荷。トークンメカニクスからDeFiプリミティブまで。",
-      "searchPlaceholder": "パターンを検索（例：'swap'、'multisig'、'oracle'）..."
+      "subtitle": "Ergo向けの実証済みスマートコントラクトパターン。コピー、適応、出荷。トークンメカニクスからDeFiプリミティブまで。"
     },
     "aria": {
-      "filtersGroup": "パターンをフィルタリング",
-      "categoryFilter": "カテゴリーフィルター",
       "patternsList": "開発者向けパターン"
     },
     "filters": {
@@ -607,30 +484,13 @@
       "ergo-native": "Ergoネイティブ機能",
       "privacy-sigma": "プライバシーとSigma Protocols"
     },
-    "categoryDescriptions": {
-      "token-mechanics": "Ergoでのトークン供給の作成、管理、制御",
-      "time-locks-access": "時間ベースのロックと条件付き支出パターン",
-      "multisig-governance": "マルチパーティ認証とDAO構造",
-      "defi-primitives": "分散型金融の構成要素",
-      "oracle-integration": "スマートコントラクトを現実世界のデータに接続",
-      "ergo-native": "Ergoに固有のパターン：Babel fees、ストレージレント、eUTXOステートマシン",
-      "privacy-sigma": "オプションのプライバシーのためのSigma Protocolパターン"
-    },
     "difficulty": {
       "beginner": "初級",
       "intermediate": "中級",
       "advanced": "上級"
     },
-    "grid": {
-      "noResults": "パターンが見つかりません",
-      "noResultsDescription": "フィルターまたは検索語句を調整してみてください。",
-      "viewPattern": "パターンを見る"
-    },
     "cta": {
-      "title": "構築を始める準備はできましたか？",
-      "description": "パターンから始め、ドキュメントを深く読み込むか、サポートのために開発者コミュニティに参加してください。",
-      "developerDocs": "開発者ドキュメント",
-      "buildDefiPlaybook": "DeFi構築プレイブック"
+      "developerDocs": "開発者ドキュメント"
     }
   },
   "playbooksHub": {
@@ -642,9 +502,6 @@
       "browseQA": "Q&Aを参照"
     },
     "aria": {
-      "filterByCategoryGroup": "カテゴリー別にプレイブックをフィルタリング",
-      "showAllPlaybooks": "すべてのプレイブックを表示",
-      "filterByCluster": "{cluster}でフィルタリング",
       "playbooksList": "利用可能なプレイブック"
     },
     "clusters": {
@@ -657,16 +514,12 @@
       "developer": "開発者",
       "investor": "投資家"
     },
-    "featured": {
-      "title": "注目のプレイブック"
-    },
     "filters": {
       "all": "すべて"
     },
     "card": {
       "steps": "ステップ"
     },
-    "noResults": "このカテゴリーにはまだプレイブックがありません。",
     "cta": {
       "title": "お探しのものが見つかりませんか？",
       "description": "ドキュメントを探索するか、コミュニティに参加するか、新しいプレイブックを提案してください。",
@@ -676,86 +529,53 @@
   },
   "playbooksPage": {
     "seo": {
-      "title": "Ergoプレイブック — DeFi、プライバシー、マイニングのステップバイステップガイド | Ergo",
+      "title": "Ergoプレイブック — DeFi、プライバシー、マイニングのステップバイステップガイド",
       "description": "Ergoでの構築のためのステップバイステップガイド。DeFi、プライバシー、マイニング、NFT — あなたのパスを選んで出荷を始めましょう。厳選リソースとチュートリアル。",
       "keywords": "Ergoプレイブック、Ergoガイド、Ergoチュートリアル、DeFiガイド、クリプトプライバシーガイド、GPUマイニングガイド、Ergo開発、ブロックチェーンチュートリアル"
     },
-    "schema": {
-      "itemList": {
-        "name": "Ergo開発プレイブック",
-        "description": "Ergoブロックチェーンでの構築のためのステップバイステップガイド。DeFi、プライバシー、マイニング、NFTなど。"
-      },
-      "collection": {
-        "name": "Ergoプレイブック",
-        "description": "Ergoでの構築のためのステップバイステップガイド。DeFi、プライバシー、マイニング、NFT — あなたのパスを選んで出荷を始めましょう。厳選リソースとチュートリアル。"
-      },
-      "breadcrumbs": {
-        "playbooks": "プレイブック"
-      }
-    },
     "hero": {
-      "title": "Ergo Playbooks",
-      "subtitle": "Curated guides for every use case. Each playbook combines infographics, articles, and actionable steps.",
-      "description": "Start from your first Ergo transaction and move step-by-step towards mining, DeFi, and building your own applications.",
-      "startButton": "Start with first transaction",
-      "browseQA": "Browse Q&A",
-      "featuredTitle": "Featured playbooks"
+      "title": "Ergo プレイブック",
+      "subtitle": "目的別に選んだガイドです。各プレイブックには、インフォグラフィック、記事、具体的な手順がまとまっています。",
+      "description": "最初の Ergo トランザクションから始めて、マイニング、DeFi、自分のアプリ開発へと一歩ずつ進めます。",
+      "startButton": "最初のトランザクションから始める",
+      "browseQA": "Q&Aを見る",
+      "featuredTitle": "おすすめのプレイブック"
     },
     "filters": {
-      "all": "All",
-      "ariaLabel": "Filter playbooks by category",
-      "showAll": "Show all playbooks"
+      "all": "すべて",
+      "ariaLabel": "カテゴリーでプレイブックを絞り込む",
+      "showAll": "すべてのプレイブックを表示"
     },
     "card": {
-      "steps": "steps"
+      "steps": "{count, plural, other {# ステップ}}"
     },
     "clusters": {
       "defi": "DeFi",
-      "privacy": "Privacy",
-      "mining": "Mining",
-      "sustainability": "Sustainability",
-      "vc-alternative": "VC Alternative",
-      "global-settlement": "Global Settlement",
-      "developer": "Developer",
-      "investor": "Investor"
+      "privacy": "プライバシー",
+      "mining": "マイニング",
+      "sustainability": "持続可能性",
+      "vc-alternative": "フェアローンチ",
+      "global-settlement": "グローバル決済",
+      "developer": "開発者",
+      "investor": "投資家"
     },
     "difficulty": {
-      "beginner": "beginner",
-      "intermediate": "intermediate",
-      "advanced": "advanced"
+      "beginner": "初級",
+      "intermediate": "中級",
+      "advanced": "上級"
     },
-    "empty": "No playbooks in this category yet.",
+    "empty": "このカテゴリーのプレイブックはまだありません。",
     "agentBanner": {
-      "badge": "New",
-      "title": "Building for autonomous agents?",
-      "description": "The \"Build Agent Economy Apps\" playbook covers Notes, Reserves, Acceptance Predicates, and Fleet SDK integration — from testnet to mainnet.",
-      "cta": "Start Playbook"
+      "badge": "新着",
+      "title": "自律エージェント向けに開発していますか？",
+      "description": "プレイブック「エージェント経済アプリを作る」では、Notes、リザーブ、受け入れ述語、Fleet SDK の統合を、テストネットでの検証から監査を前提としたリリース計画まで扱います。",
+      "cta": "プレイブックを開く"
     },
     "cta": {
-      "title": "Can't find what you're looking for?",
-      "description": "Explore our documentation, join the community, or suggest a new playbook.",
-      "browseDocs": "Browse Docs",
-      "joinCommunity": "Join Community"
-    }
-  },
-  "patternsPage": {
-    "seo": {
-      "title": "ErgoScriptパターン — 18のコピペスマートコントラクト | Ergo",
-      "description": "18の即使用可能なErgoScriptパターン。タイムロック、マルチシグ、AMM、オラクルなど。コピー、ペースト、デプロイ。本番対応のコード例。",
-      "keywords": "ErgoScriptパターン、Ergoスマートコントラクト、ErgoScript例、eUTXOパターン、Ergo開発者、ブロックチェーンパターン、DeFiパターン、コピペスマートコントラクト"
-    },
-    "schema": {
-      "itemList": {
-        "name": "ErgoScriptスマートコントラクトパターン",
-        "description": "Ergoブロックチェーンで安全なスマートコントラクトを構築するための即使用可能なErgoScriptパターンのコレクション。"
-      },
-      "collection": {
-        "name": "ErgoScript開発者パターン",
-        "description": "タイムロック、マルチシグ、AMM、オラクルなどのための18の即使用可能なErgoScriptパターン。コピー、ペースト、デプロイ。"
-      },
-      "breadcrumbs": {
-        "patterns": "開発パターン"
-      }
+      "title": "お探しのものが見つかりませんか？",
+      "description": "ドキュメントを読む、コミュニティに参加する、新しいプレイブックを提案する、といった方法があります。",
+      "browseDocs": "ドキュメントを見る",
+      "joinCommunity": "コミュニティに参加"
     }
   },
   "topicPage": {
@@ -763,22 +583,10 @@
       "topics": "トピック"
     },
     "schema": {
-      "breadcrumbs": {
-        "topics": "トピック"
-      },
-      "definedTermSet": {
-        "name": "{topic}の主要用語",
-        "description": "{topic}を理解するための必須用語"
-      },
-      "resources": {
-        "name": "{topic}リソース",
-        "description": "{topic}の包括的なリソース"
-      },
       "resourceSections": {
         "startHere": "ここから始める",
         "buildWithIt": "これで構築する",
-        "philosophy": "哲学",
-        "visuals": "ビジュアル"
+        "philosophy": "哲学"
       }
     },
     "cta": {
@@ -787,24 +595,13 @@
       "joinCommunity": "コミュニティに参加",
       "exploreAllTopics": "すべてのトピックを探索"
     },
-    "relatedContent": {
-      "title": "関連リソース",
-      "subtitle": "このトピッククラスターのコンテンツをさらに探索"
-    },
-    "emailCapture": {
-      "title": "{topic}をマスターする",
-      "description": "Ergoテクノロジー、チュートリアル、エコシステムのアップデートに関する週次インサイトを受け取りましょう。"
-    },
     "share": "共有",
     "copyLink": "リンクをコピー",
-    "copied": "コピーしました！",
     "keyDifferentiators": "主な差別化要因",
     "startHere": {
-      "title": "ここから始める",
       "description": "基本を理解するための必須リソース。"
     },
     "buildWithIt": {
-      "title": "これで構築する",
       "description": "開発者向けドキュメント、パターン、ガイド。"
     },
     "philosophy": {
@@ -813,41 +610,38 @@
     },
     "visualGuides": {
       "title": "ビジュアルガイド",
-      "description": "共有するためのインフォグラフィックとビジュアル解説。",
-      "viewAll": "すべてのインフォグラフィックを見る"
+      "description": "共有するためのインフォグラフィックとビジュアル解説。"
     },
     "keyTerms": "主要用語",
-    "frequentlyAsked": "よくある質問",
     "relatedTopics": "関連トピック",
-    "latestArticles": {
-      "title": "最新記事",
-      "description": "このトピックに関連する最近のブログ投稿。",
-      "viewAll": "すべての記事を見る"
+    "path": {
+      "learn": "基本を学ぶ",
+      "docs": "ドキュメントを見る",
+      "why": "理由を理解する"
     },
-    "whatsNext": {
-      "title": "次は",
-      "titleHighlight": "何？"
-    }
+    "overview": "概要",
+    "coreIdea": "中心となる考え",
+    "whyDifferent": "Ergo が違う理由",
+    "recommended": {
+      "title": "おすすめの記事",
+      "description": "このトピックを深く掘り下げる記事です。"
+    },
+    "keyTermsDescription": "このトピックの理解に役立つ用語です。",
+    "commonQuestions": {
+      "title": "よくある質問",
+      "description": "このトピックに関する短い回答です。"
+    },
+    "nextTopic": "次のトピック",
+    "learnMore": "詳しく見る"
   },
   "questionPage": {
-    "breadcrumbs": {
-      "questions": "質問"
-    },
     "share": "共有",
-    "answer": "回答",
-    "quickFacts": "クイックファクト",
     "resources": "リソース",
     "relatedQuestions": "関連質問",
-    "exploreMore": "もっと探索",
     "exploreTopic": "このトピックを探索",
-    "exploreTopicDescription": "{category}リソースを詳しく探索",
     "joinCommunity": "コミュニティに参加",
     "browseAllQuestions": "すべての質問を参照",
-    "shareTitle": "この質問を共有",
     "copyLink": "リンクをコピー",
-    "copied": "コピーしました！",
-    "readTime": "分で読める",
-    "lastUpdated": "最終更新",
     "resourceTypes": {
       "doc": "ドキュメント",
       "blog": "ブログ記事",
@@ -863,120 +657,19 @@
       "compare": "比較",
       "problem": "解決策",
       "philosophy": "哲学"
-    },
-    "whatsNext": {
-      "title": "次は",
-      "titleHighlight": "何？"
-    },
-    "emailCapture": {
-      "title": "もっと質問がありますか？",
-      "description": "回答、ガイド、アップデートをメールで受け取りましょう。"
-    }
-  },
-  "patternPage": {
-    "breadcrumbs": {
-      "devPatterns": "開発パターン"
-    },
-    "viewCode": "コードを見る",
-    "problem": "問題",
-    "solution": "解決策",
-    "howItWorks": "仕組み",
-    "codeExamples": "コード例",
-    "useCases": "ユースケース",
-    "securityConsiderations": "セキュリティの考慮事項",
-    "realWorldImplementations": "実世界での実装",
-    "resources": "リソース",
-    "feeConsiderations": "手数料の考慮事項",
-    "relatedPatterns": "関連パターン",
-    "difficulty": {
-      "beginner": "初級",
-      "intermediate": "中級",
-      "advanced": "上級",
-      "expert": "エキスパート"
-    },
-    "languages": {
-      "ergoscript": "ErgoScript",
-      "scala": "Scala",
-      "typescript": "TypeScript",
-      "rust": "Rust"
-    },
-    "whatsNext": {
-      "title": "次は",
-      "titleHighlight": "何？",
-      "browsePatterns": {
-        "title": "すべてのパターンを参照",
-        "subtitle": "件のパターンが利用可能"
-      },
-      "explorePlaybooks": {
-        "title": "プレイブックを探索",
-        "subtitle": "ステップバイステップガイド"
-      },
-      "builderResources": {
-        "title": "ビルダーリソース",
-        "subtitle": "完全な開発ツールキット"
-      }
-    },
-    "emailCapture": {
-      "title": "Ergo開発をマスターする",
-      "description": "パターンのアップデート、新しいチュートリアル、高度なErgoScriptテクニックをメールで受け取りましょう。"
     }
   },
   "playbookPage": {
-    "breadcrumbs": {
-      "playbooks": "プレイブック"
-    },
     "allPlaybooks": "すべてのプレイブック",
     "browseAllPlaybooks": "すべてのプレイブックを参照",
-    "overview": "概要",
-    "steps": "ステップ",
     "relatedResources": "関連リソース",
     "relatedPlaybooks": "関連プレイブック",
-    "relatedInfographics": "関連インフォグラフィック",
-    "relatedArticles": "関連記事",
-    "stepOf": "ステップ {current}/{total}",
     "markComplete": "完了としてマーク",
     "completed": "完了",
-    "nextStep": "次のステップ",
-    "previousStep": "前のステップ",
     "problem": "問題",
     "solution": "解決策",
-    "stepsTitle": "完了すべきステップ",
     "stepByStepGuide": "ステップバイステップガイド",
-    "viewStep": "ステップを見る",
-    "hideStep": "ステップを隠す",
     "resources": "リソース",
-    "keyTerms": "主要用語",
-    "difficulty": {
-      "beginner": "初級",
-      "intermediate": "中級",
-      "advanced": "上級"
-    },
-    "progress": {
-      "title": "あなたの進捗",
-      "stepsCompleted": "/",
-      "stepsWord": "ステップ完了",
-      "allComplete": "すべてのステップが完了しました！"
-    },
-    "whatsNext": {
-      "title": "次は",
-      "titleHighlight": "何？",
-      "morePlaybooks": {
-        "title": "さらなるプレイブック",
-        "subtitle": "学習を続ける"
-      },
-      "devPatterns": {
-        "title": "開発パターン",
-        "subtitle": "コード例"
-      },
-      "buildOnErgo": {
-        "title": "Ergoで構築する",
-        "subtitle": "開発者ハブ"
-      }
-    },
-    "emailCapture": {
-      "title": "学習を完成させる",
-      "description": "プレイブックのアップデート、新しいガイド、ステップバイステップチュートリアルをメールで受け取りましょう。"
-    },
     "finalCta": {
       "completedTitle": "おめでとうございます！",
       "completedDescription": "このプレイブックを完了しました。次の課題に挑戦する準備はできましたか？",
@@ -986,7 +679,7 @@
   },
   "infographicItems": {
     "what-we-are-fighting-against-financial-repression-stack": {
-      "title": "私たちが戦っているもの",
+      "title": "私たちが立ち向かうもの",
       "shortDescription": "金融抑圧スタックの層状ビューと、Ergoが検閲耐性のある決済、オープンなプログラマビリティ、オンデマンドのプライバシーでどう答えるか。",
       "subtitle": "金融抑圧スタック — そしてErgoが代わりに提供するもの。"
     },
@@ -996,14 +689,14 @@
       "subtitle": "支配者なきお金を中心に整列したマイナー、ビルダー、自由を求める人々の3層Ergoピラミッド。"
     },
     "mev-resistance-vs-dark-forest": {
-      "title": "MEV耐性対 ",
-      "shortDescription": "グローバルDeFi ",
-      "subtitle": "グローバルDeFiの対比 "
+      "title": "MEV耐性と「ダークフォレスト」",
+      "shortDescription": "世界のDeFiの「ダークフォレスト」型メモリプールと、MEVを考慮したErgoのeUTXOローカル順序付けを、フロントランニング、価値の獲得、UX、対策の面で比較します。",
+      "subtitle": "世界のDeFiの「ダークフォレスト」型MEVメモリプールと、MEVを考慮したErgoのeUTXOローカル順序付けの対比。"
     },
     "smart-contract-l1-tree": {
       "title": "スマートコントラクトL1ツリー",
       "shortDescription": "Bitcoin、Ethereum、Cardano、Ergoがスマートコントラクトの状態モデル、決定論、監査の複雑さ、表現力、隠れたグローバル状態リスクでどう異なるか。",
-      "subtitle": "BitcoinからのスマートコントラクトL1の進化をたどる"
+      "subtitle": "Bitcoinの基本的なUTXOスクリプトからEthereumのアカウントモデル、eUTXOファミリーまで、スマートコントラクトL1の進化をたどります。"
     },
     "ergo-vs-privacy-coins": {
       "title": "Ergo対プライバシーコイン",
@@ -1017,12 +710,12 @@
     },
     "eutxo-vs-accounts-vs-classic-utxo": {
       "title": "eUTXO対アカウント対クラシックUTXO",
-      "shortDescription": "クラシックUTXO、グローバルアカウント、ErgoのeUTXOがどう異なるか",
-      "subtitle": "Bitcoin式UTXO、グローバルアカウント、ErgoのeUTXOを比較"
+      "shortDescription": "従来のUTXO、グローバルアカウント、ErgoのeUTXOは、並列性、ロジックの透明性、スマートコントラクトの設計、手数料の予測可能性でどう違うのか。",
+      "subtitle": "Bitcoin型のUTXO、グローバルアカウント、ErgoのeUTXOを、並列性、明快さ、スマートコントラクトの設計で比較。"
     },
     "privacy-but-auditable-sigma-protocols-vs-mixers-and-privacy-coins": {
       "title": "プライバシー、しかし監査可能",
-      "shortDescription": "ミキサー、クラシックプライバシーコイン、Ergoがどう異なるか",
+      "shortDescription": "ミキサー、従来のプライバシーコイン、ErgoのSigmaプロトコルは、プライバシーの方式、監査可能性、UX、規制上のシグナルでどう違うのか。",
       "subtitle": "オンチェーンプライバシーの3つの方法 — そしてErgoがSigma Protocolsを選ぶ理由。"
     },
     "where-ergo-fits-among-major-chains": {
@@ -1067,8 +760,8 @@
     },
     "ergo-vs-avalanche-funding-story-and-power-structure": {
       "title": "Ergo対Avalanche：資金調達の話と権力構造",
-      "shortDescription": "Ergoの$0 VC、100%マイニング配布とAvalancheの数億ドルのベンチャー資金を比較し、それがコンセンサス、コントロール、インセンティブをどう形成するかを示すインフォグラフィック。",
-      "subtitle": "$0 VCと100%マイニング対数億ドルのベンチャー資金。"
+      "shortDescription": "ベンチャー資金なしで始まったErgoと、数億ドルを調達したAvalancheを比較し、それがコンセンサス、支配、インセンティブにどう影響するかを示すインフォグラフィック。",
+      "subtitle": "VCからの資金0ドルと、数億ドルのベンチャー資金。"
     },
     "ergo-vs-bitcoin-bitcoin-with-the-missing-pieces": {
       "title": "Ergo対Bitcoin：欠けているピースを持つBitcoin",
@@ -1092,27 +785,27 @@
     },
     "autolykos-mining-without-masters": {
       "title": "Autolykos：支配者なきマイニング",
-      "shortDescription": "Ergoが ",
-      "subtitle": "Ergo"
+      "shortDescription": "ErgoのPoW「Autolykos」が、マイニングを一般的なGPUに開放し、プールの支配を抑え、ブロック報酬とストレージレントで長期的な安全性を賄う仕組み。",
+      "subtitle": "ErgoのProof-of-Work「Autolykos」は、マイニングを少数の産業的事業者に集中させず、開かれた状態に保つよう設計されています。"
     },
     "who-starts-with-the-coins-vc-allocation-vs-ergo-supply": {
       "title": "誰がコインを持ってスタートするのか？",
-      "shortDescription": "典型的なVCチェーンがインサイダーに大きなトークンの塊を予約する一方、Ergoが ",
-      "subtitle": "VCチェーンのトークン割り当てとErgoを比較"
+      "shortDescription": "典型的なVCチェーンが大量のトークンを内部関係者に確保する一方、ERGはPoWのブロック報酬を通じて時間をかけて獲得されます。",
+      "subtitle": "VCチェーンのトークン割り当てと、Ergoの公平なPoW分配の比較。"
     },
     "how-is-security-maintained-pos-vs-ergo-autolykos": {
       "title": "セキュリティはどのように維持されているのか？",
-      "shortDescription": "典型的なProof-of-StakeのステーキングとErgoのAutolykosにおいてネットワークセキュリティと報酬がどう異なるか",
-      "subtitle": "PoSステーキングの富の集中とErgoを比較"
+      "shortDescription": "典型的なProof-of-Stakeのステーキングと、ASIC耐性のあるAutolykosによるErgoのGPUマイニングでは、安全性と報酬がどう違うのか。",
+      "subtitle": "PoSステーキングにおける富の集中と、参加しやすいErgoのGPUマイニングの比較。"
     },
     "how-it-starts-vc-chain-vs-ergo": {
       "title": "どのように始まるのか：VCチェーン対Ergo",
-      "shortDescription": "典型的なVC支援のブロックチェーンローンチとErgoがどう対比するか",
-      "subtitle": "実際に早期に参入するのは誰か？VCチェーンのファンネルとErgoを比較"
+      "shortDescription": "典型的なVC出資のブロックチェーンの立ち上げと、研究から長期的な安全性へと進むErgoの公平なPoWの道のりの対比。",
+      "subtitle": "本当に早く参加できるのは誰か。VCチェーンの仕組みとErgoの公平な分配を比較。"
     },
     "engineered-for-global-settlement-ergo": {
       "title": "グローバル決済のためのエンジニアリング",
-      "shortDescription": "Ergoが ",
+      "shortDescription": "約2分のブロック、低く予測可能な手数料、MEVを考慮したeUTXOモデルを備えたErgoのPoW L1が、グローバルな決済のためにどう設計されているか。",
       "subtitle": "Ergoで構築された高速、低コスト、MEV耐性のある決済。"
     },
     "ergo-blockchain-research-driven-cypherpunk-aligned": {
@@ -1127,16 +820,16 @@
     },
     "money-without-masters-ergo-vs-banks-and-vc-crypto": {
       "title": "支配者なきお金",
-      "shortDescription": "Ergoが ",
+      "shortDescription": "公平に始まったPoW、eUTXO、サイファーパンクの設計によって、Ergoが銀行やVC/ICO系の暗号資産に対して「支配者のいないお金」をどう目指しているか。",
       "subtitle": "Ergoで構築されたオープンで、プログラマブルで、検閲耐性のある金融。"
     },
     "ergo-subblock-technology-boosting-throughput-with-parallelism": {
-      "title": "Ergo",
+      "title": "Ergoのサブブロック技術:並列処理でスループットを向上",
       "shortDescription": "キーブロックとサブブロックによってErgoがセキュリティを犠牲にせずにトランザクション容量と確認速度を向上させる方法。",
       "subtitle": "キーブロックとサブブロックがトランザクション容量と確認速度を向上させる方法。"
     },
     "ergo-oracle-pools-decentralized-reliable-real-world-data": {
-      "title": "Ergo",
+      "title": "Ergoのオラクルプール:分散型で信頼できる現実世界のデータ",
       "shortDescription": "分散型オラクルプールが複数のソースをオンチェーンデータボックスに集約して堅牢でトラストレスなフィードを実現する方法。",
       "subtitle": "堅牢でトラストレスな現実世界データフィードのための分散型オラクルプール。"
     },
@@ -1156,9 +849,9 @@
       "subtitle": "ストレージレントが状態をスリムに保ち、マイナーに長期的に報酬を与える方法。"
     },
     "ergo-eutxo-model-bitcoin-security-smart-contract-flexibility": {
-      "title": "Ergo",
-      "shortDescription": "Ergoが ",
-      "subtitle": "Bitcoin"
+      "title": "ErgoのeUTXOモデル:Bitcoinの安全性とスマートコントラクトの柔軟性の融合",
+      "shortDescription": "Ergoの拡張UTXO設計が、Bitcoin並みの安全性と強力なスマートコントラクトをどう両立させるか。",
+      "subtitle": "強力なスマートコントラクト機能で拡張されたBitcoinのセキュリティモデル。"
     },
     "ergoscript-cypherpunk-code-of-freedom": {
       "title": "ErgoScript：自由のサイファーパンクコード",
@@ -1168,11 +861,11 @@
     "ergo-blockchain-introduction-fundamentals": {
       "title": "Ergoブロックチェーン：イントロダクションと基礎",
       "shortDescription": "Ergoブロックチェーンの高レベルイントロダクション：PoWスマートコントラクト、eUTXO、Autolykos、Sigma Protocols。",
-      "subtitle": "Ergoのクイック概要"
+      "subtitle": "Ergoのアーキテクチャ、革新、ミッションの概要。"
     },
     "three-pillars-ergos-sustainability": {
-      "title": "Ergoの三本柱",
-      "shortDescription": "Autolykosマイニング、NiPoPoWsライトクライアント、ストレージレントがErgoを形成する方法",
+      "title": "Ergoの持続可能性を支える3つの柱",
+      "shortDescription": "Autolykosマイニング、NiPoPoWsによる軽量クライアント、ストレージレントが、Ergoの長期的な持続可能性を支えるプロトコルレベルの柱となる仕組み。",
       "subtitle": "Ergoを長期にわたって実行可能でアクセスしやすく保つプロトコルレベルのメカニズム。"
     },
     "who-actually-needs-ergo": {
@@ -1182,12 +875,12 @@
     },
     "vc-chain-vs-ergo-fair-launch": {
       "title": "公平で安全：VCチェーン対Ergoの概要",
-      "shortDescription": "Ergoが ",
-      "subtitle": "Ergoが "
+      "shortDescription": "Ergoの公平なPoWローンチとAutolykosの設計は、典型的なVCチェーンとどう違うのか。",
+      "subtitle": "Ergoの公平なPoWローンチとAutolykosの設計は、典型的なVCチェーンとどう違うのか。"
     },
     "ergo-babel-fees-pay-with-any-token": {
-      "title": "Babel Fees：任意のトークンでトランザクション手数料を支払う",
-      "shortDescription": "Ergoが ",
+      "title": "Babel Fees：対応トークンでの手数料",
+      "shortDescription": "ErgoのBabel Feesにより、ユーザーは対応するトークンからERGへの経路で取引コストを賄い、マイナーはオンチェーン市場を通じて引き続きERGを受け取る仕組み。",
       "subtitle": "eUTXOによるガス抽象化：プロトコルが要求するトークンではなく、保有しているトークンで手数料を支払う。"
     }
   },

@@ -1,12 +1,12 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Code } from "lucide-react";
 import 'katex/dist/katex.min.css';
-import { InlineMath, BlockMath } from 'react-katex';
+import { InlineMath, BlockMath } from "@/components/math";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/as-a-language")
 
 export default function AsALanguagePage() {
   return (
@@ -70,7 +70,7 @@ export default function AsALanguagePage() {
 
         {/* Table 1: Abstract syntax */}
         <section className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700">
-          <h3 className="text-xl font-bold mb-4">Table 1: Abstract syntax of ErgoTree language</h3>
+          <h2 className="text-xl font-bold mb-4">Table 1: Abstract syntax of ErgoTree language</h2>
           
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -258,7 +258,7 @@ export default function AsALanguagePage() {
         <section className="bg-neutral-800/50 rounded-xl p-6 border border-neutral-700">
           <h2 className="text-2xl font-bold mb-6">Figure 2: Lowering to Core-λ</h2>
           
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-neutral-600">

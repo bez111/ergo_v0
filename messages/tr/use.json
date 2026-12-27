@@ -2,355 +2,48 @@
   "use": {
     "defi": {
       "seo": {
-        "title": "Ergo'da DeFi — Yakında",
-        "description": "Ergo'da merkeziyetsiz finans fırsatlarını keşfedin. Gelişmiş DeFi protokolleri, getiri stratejileri ve finansal ilkeler — yakında başlıyor.",
-        "keywords": "Ergo DeFi, merkeziyetsiz finans, getiri çiftçiliği, likidite havuzları, akıllı sözleşmeler, blockchain finans",
-        "ogTitle": "Ergo'da DeFi — Yakında",
-        "ogDescription": "Ergo'da gelişmiş DeFi protokolleri ve finansal ilkeler — yakında başlıyor.",
-        "ogAlt": "Ergo DeFi — Yakında",
-        "twitterTitle": "Ergo'da DeFi — Yakında",
-        "twitterDescription": "Ergo'da gelişmiş DeFi protokolleri ve finansal ilkeler — yakında başlıyor."
-      }
+        "title": "Ergo'da DeFi: Projeler ve Durumları",
+        "description": "Ergo'da stabil coinler, borç verme, token takası ve kitlesel fonlama: hangi projeler çalışıyor, hangileri test ediliyor, hangileri kapandı."
+      },
+      "title": "Ergo'da DeFi",
+      "intro": "Ergo akıllı sözleşmeleri üzerinde çalışan stabil coinler, borç verme, token takası ve kitlesel fonlama. Her proje güncel durumuyla listelenir.",
+      "risk": "Akıllı sözleşmelerde hata olabilir ve bu projeler için doğrulanmış bağımsız bir denetim yoktur. Önce durumu kontrol edin ve küçük bir tutarla başlayın.",
+      "working": "Şu anda çalışıyor",
+      "testing": "Test aşamasında veya prototip",
+      "closed": "Kapandı",
+      "checked": "Durum {date} tarihinde kontrol edildi",
+      "all": "Tüm projeler",
+      "wallet": "Cüzdan seçin"
     },
     "guides": {
-      "title": "Ergo Rehberleri",
-      "subtitle": "Cüzdan kurulumundan gelişmiş akıllı sözleşme geliştirmeye kadar kapsamlı rehberlerle Ergo ekosisteminde ustalaşın.",
       "seo": {
-        "title": "Ergo Kullanıcı Rehberleri | Cüzdanlar, DeFi, Madencilik ve Ticaret Eğitimleri",
-        "description": "Ergo kullanıcı rehberlerinin eksiksiz koleksiyonu. Cüzdanların nasıl kullanılacağını, DEX'lerde nasıl işlem yapılacağını, ERG'nin nasıl madencilik yapılacağını, token nasıl stake edileceğini ve ekosistemde nasıl gezineceğinizi öğrenin. Her seviye için adım adım eğitimler.",
-        "keywords": "ergo rehberleri, ergo eğitimleri, ergo nasıl kullanılır, ergo cüzdan rehberi, defi eğitimi, madencilik rehberi, ticaret rehberi, blockchain eğitimleri",
-        "ogTitle": "Ergo Kullanıcı Rehberleri - Eksiksiz Eğitim Koleksiyonu",
-        "ogDescription": "Kapsamlı rehberlerimizle Ergo'da ustalaşın. Cüzdanlar, DeFi, madencilik ve daha fazlası.",
-        "twitterTitle": "Ergo Rehberleri | Ergo Ekosistemini Kullanmayı Öğrenin",
-        "twitterDescription": "Ergo'da cüzdanlar, DeFi, madencilik ve ticaret için adım adım eğitimler."
+        "description": "Ergo kullanıcı rehberlerinin eksiksiz koleksiyonu. Cüzdanların nasıl kullanılacağını, DEX'lerde nasıl işlem yapılacağını, ERG'nin nasıl madencilik yapılacağını, token nasıl stake edileceğini ve ekosistemde nasıl gezineceğinizi öğrenin. Her seviye için adım adım eğitimler."
       },
       "filters": {
-        "allGuides": "Tüm Rehberler",
-        "categoryGuides": "{category} Rehberleri",
         "noGuides": {
-          "title": "Rehber bulunamadı",
-          "description": "Arama veya filtre kriterlerinizi ayarlamayı deneyin",
-          "clearFilters": "Filtreleri Temizle"
+          "description": "Arama veya filtre kriterlerinizi ayarlamayı deneyin"
         }
       },
       "schema": {
         "collection": {
-          "name": "Ergo Kullanıcı Rehberleri Koleksiyonu",
           "description": "Ergo blockchain kullanımı için kapsamlı eğitim koleksiyonu",
           "guides": {
             "wallet": {
-              "name": "Cüzdan Kurulum Rehberi",
               "description": "Ergo cüzdanlarının nasıl kurulacağı ve kullanılacağı"
             },
             "defi": {
-              "name": "DeFi Ticaret Rehberi",
               "description": "Ergo DEX'lerinde nasıl işlem yapılır"
             },
             "mining": {
-              "name": "Madencilik Kurulum Rehberi",
               "description": "ERG madenciliğine nasıl başlanır"
             },
             "nft": {
-              "name": "NFT Rehberi",
               "description": "Ergo'da NFT'ler nasıl alınır ve satılır"
             }
           }
         },
-        "faq": {
-          "available": {
-            "question": "Ergo için hangi rehberler mevcuttur?",
-            "answer": "Cüzdan kurulumu, DeFi ticareti, madencilik, NFT pazaryerleri, yönetişim katılımı ve geliştirici araçları için kapsamlı rehberler sunuyoruz."
-          },
-          "beginners": {
-            "question": "Rehberler yeni başlayanlar için uygun mu?",
-            "answer": "Evet, rehberlerimiz net adım adım talimatlar, ekran görüntüleri ve uygulanabilir durumlarda video eğitimleriyle her seviyeye hitap etmektedir."
-          },
-          "updates": {
-            "question": "Rehberler ne sıklıkla güncelleniyor?",
-            "answer": "Rehberler, Ergo ekosistemindeki en son özellikler, protokoller ve en iyi uygulamaları yansıtmak için düzenli olarak güncellenmektedir."
-          },
-          "help": {
-            "question": "Takıldığımda nereden yardım alabilirim?",
-            "answer": "Gerçek zamanlı destek için Discord veya Telegram topluluklarımıza katılın ya da her rehberdeki SSS bölümünü inceleyin."
-          }
-        },
         "learningResource": {
-          "name": "Ergo Kullanıcı Rehberi Kütüphanesi",
-          "description": "Ergo blockchain uygulamalarını kullanmak için eğitim kaynakları",
-          "level": "Başlangıçtan İleri Düzeye",
-          "teaches": "Kripto Para Cüzdanları, DeFi Ticareti, Blockchain Madenciliği, NFT Ticareti, Akıllı Sözleşme Etkileşimi"
-        }
-      }
-    },
-    "babelFees": {
-      "title": "Babel Ücretleri",
-      "subtitle": "İşlem ücretlerini yalnızca ERG ile değil, herhangi bir tokenla ödeyin. Ergo kullanıcıları için devrim niteliğinde esneklik.",
-      "description": "Babel Ücretleri (EIP-0019), yerel tokenlar kullanılarak kesintisiz ücret ödemelerini mümkün kılarak ekosistem genelinde kullanıcı deneyimini ve token faydasını artırır.",
-      "seo": {
-        "title": "Ergo'da Babel Ücretleri | İşlem Ücretlerini Herhangi Bir Tokenla Ödeyin",
-        "description": "Ergo'daki Babel Ücretleri hakkında bilgi edinin - işlem ücretlerini herhangi bir tokenla ödeyin. Bu yenilikçi özelliğin kullanıcı deneyimini ve token faydasını nasıl artırdığını anlayın.",
-        "keywords": "babel ücretleri, ergo işlem ücretleri, tokenlarla ücret ödeme, defi ücretleri, blockchain ücretleri, ergo babel, token ücretleri, gas ücreti alternatifi",
-        "ogTitle": "Ergo'da Babel Ücretleri",
-        "ogDescription": "Ergo'da işlem ücretlerini herhangi bir tokenla ödeyin. Gelişmiş kullanıcı deneyimi ve token faydası.",
-        "twitterTitle": "Ergo'da Babel Ücretleri",
-        "twitterDescription": "Ergo'da işlem ücretlerini herhangi bir tokenla ödeyin"
-      },
-      "buttons": {
-        "howItWorks": "Nasıl Çalışır",
-        "eip0019": "EIP-0019"
-      },
-      "feeOptions": {
-        "title": "Ücret Ödeme Seçenekleri",
-        "options": {
-          "erg": {
-            "name": "ERG (Yerel)",
-            "description": "Geleneksel blockchain ücretleri"
-          },
-          "anyToken": {
-            "name": "Herhangi Bir Token",
-            "description": "Proje tokenleriyle ödeme yapın"
-          },
-          "autoExchange": {
-            "name": "Otomatik Dönüşüm",
-            "description": "Sorunsuz token-ERG dönüşümü"
-          }
-        }
-      },
-      "whyFees": {
-        "title": "Ergo'da İşlem Ücretleri Neden Gereklidir?",
-        "description": "Çoğu blockchain gibi, Ergo'daki işlem ücretleri de kritik bir rol oynar. Şunlar için gereklidirler:",
-        "reasons": {
-          "miners": {
-            "title": "Madencileri Ödüllendirme",
-            "description": "Madenciler işlemleri işlemek ve ağı güvence altına almak için hesaplama kaynakları harcar. Ücretler, onların tazminatının bir parçasıdır."
-          },
-          "spam": {
-            "title": "Spam'ı Önleme",
-            "description": "Ücretler, işe yaramaz işlemlerin toplu gönderimini ekonomik açıdan sürdürülemez kılarak ağı tıkanmadan korur."
-          },
-          "network": {
-            "title": "Ağ İşleyişi",
-            "description": "Sağlıklı ve işlevsel bir altyapının korunmasına katkıda bulunurlar."
-          }
-        },
-        "standardPayment": {
-          "title": "ERG ile Standart Ödeme",
-          "description": "Genellikle Ergo ağındaki işlem ücretleri, platformun yerel parası olan ERG ile ödenir. Ücret miktarı işlemin bayt cinsinden 'boyutuna' ve mevcut ağ yoğunluğuna bağlıdır; ancak genel olarak Ergo ücretleri, eUTXO modeli sayesinde öngörülebilir olmayı hedefler."
-        }
-      },
-      "introduction": {
-        "title": "Babel Ücretleri (EIP-0019) Tanıtımı: Esnek Ücret Ödemeleri",
-        "whatAre": {
-          "title": "Babel Ücretleri nedir?",
-          "description": "Babel Ücretleri, kullanıcıların ERG yerine Ergo blockchain üzerinde çıkarılmış yerel tokenlar kullanarak işlem ücretlerini ödemesine olanak tanıyan Ergo'daki yenilikçi bir mekanizmadır. Posta ücreti ödemek için yalnızca nakit (ERG) değil, aynı zamanda değerli koleksiyon pulları (tokenlarınız) kullanabildiğinizi hayal edin."
-        },
-        "whyCreated": {
-          "title": "Babel Ücretleri neden oluşturuldu? (Çözülen Sorun)",
-          "reasons": {
-            "ux": {
-              "title": "İyileştirilmiş Kullanıcı Deneyimi (UX)",
-              "description": "Belirli tokenlar tutan kullanıcılar (örn. belirli bir dApp'in tokenleri), ücret ödemek için her zaman yeterli ERG'ye sahip olmayabilir. Bu durum sürtünme ve engeller yaratır."
-            },
-            "utility": {
-              "title": "Artan Token Faydası",
-              "description": "Babel Ücretleri, yerel Ergo tokenlarının faydasını önemli ölçüde artırır; çünkü bu tokenlar temel bir ağ işlemi olan ücret ödemesi için kullanılabilir."
-            },
-            "accessibility": {
-              "title": "dApp Erişilebilirliği",
-              "description": "Kendi yerel tokenlarını yoğun biçimde kullanan merkeziyetsiz uygulamalarla etkileşimi basitleştirir."
-            }
-          }
-        }
-      },
-      "howItWorks": {
-        "title": "Babel Ücretleri Nasıl Çalışır (Basitleştirilmiş Açıklama)",
-        "description": "Babel Ücretleri mekanizması oldukça zarif bir yapıya sahiptir ve ücretlerin nihayetinde nasıl alındığı konusunda temel protokolde değişiklik gerektirmez (ağ hâlâ ücretleri ERG olarak alır).",
-        "processFlow": {
-          "title": "Babel Ücreti İşlem Akışı",
-          "steps": {
-            "userOffer": "Kullanıcı token teklif eder",
-            "intermediaryDetects": "Aracı tespit eder",
-            "ergFeePaid": "ERG ücreti ödenir"
-          }
-        },
-        "details": {
-          "userOffer": {
-            "title": "Kullanıcının Teklifi",
-            "description": "Ücretini tokenlarla ödemek isteyen bir kullanıcı, işleminde genellikle 'Babel ücret kutusu' olarak adlandırılan özel bir 'çıktı' oluşturur. Bu kutuda, bir başkasının ERG ücretini karşılaması karşılığında belirli miktarda token teklif eder."
-          },
-          "intermediaries": {
-            "title": "Aracıların Rolü (Madenciler, Botlar, Hizmetler)",
-            "steps": {
-              "detecting": {
-                "title": "1. Teklifi Tespit Etme",
-                "description": "Madenciler veya özel botlar/hizmetler (aracılar), bu 'Babel ücret kutularını' bulmak için ağı tarar."
-              },
-              "executing": {
-                "title": "2. Dönüşümü Gerçekleştirme",
-                "description": "Token teklifi kârlıysa (yani teklif edilen tokenların piyasa değeri, ERG ücret tutarına artı aracı için küçük bir kâra eşit veya daha fazlaysa), aracı bu teklifi 'karşılar'."
-              },
-              "paying": {
-                "title": "3. ERG Ücretini Ödeme",
-                "description": "Aracı, 'Babel ücret kutusundan' teklif edilen tokenları alır ve işlemi bir bloğa dahil eden madencilere gerekli işlem ücretini ERG olarak öder."
-              }
-            }
-          },
-          "market": {
-            "title": "Piyasa Mekanizması",
-            "description": "Belirli bir token için Babel Ücretlerinin etkinliği, söz konusu token için bir 'piyasanın' varlığına bağlıdır; yani bu tokenleri belirli bir kur üzerinden ERG karşılığında kabul etmeye istekli aracılar bulunmalıdır. Bir token ne kadar popülerse, ücret ödemesi için kabul edilme olasılığı da o kadar yüksektir."
-          }
-        }
-      },
-      "benefits": {
-        "title": "Babel Ücretlerinin Faydaları",
-        "categories": {
-          "users": {
-            "title": "Kullanıcılar İçin",
-            "benefits": {
-              "convenience": {
-                "title": "Kolaylık",
-                "description": "Sahip olduğunuz tokenlarla ücret ödeme imkânı; önce ERG'ye dönüştürmeniz gerekmez."
-              },
-              "friction": {
-                "title": "Azaltılmış Sürtünme",
-                "description": "Kendi tokenları etrafında şekillenmiş dApp'lerin kullanımını basitleştirir."
-              }
-            }
-          },
-          "developers": {
-            "title": "Token Çıkaranlar / dApp Geliştiricileri İçin",
-            "benefits": {
-              "utility": {
-                "title": "Artan Token Faydası",
-                "description": "Tokenlarını daha çok talep görür ve ekosisteme entegre hâle getirir."
-              },
-              "ux": {
-                "title": "İyileştirilmiş Kullanıcı Deneyimi",
-                "description": "Uygulama kullanıcıları için daha iyi bir deneyim."
-              }
-            }
-          },
-          "ecosystem": {
-            "title": "Ergo Ekosistemi İçin",
-            "benefits": {
-              "userFriendly": "Daha kullanıcı dostu ve çok yönlü bir platform.",
-              "tokenEconomy": "Aktif bir token ekonomisinin teşvik edilmesi."
-            }
-          }
-        }
-      },
-      "practicalConsiderations": {
-        "title": "Kullanıcılar İçin Pratik Değerlendirmeler",
-        "considerations": {
-          "walletSupport": {
-            "title": "Cüzdan Desteği",
-            "description": "Hangi Ergo cüzdanlarının (örn. Nautilus Wallet veya diğerleri) ve dApp'lerin Babel Ücretleri kullanarak işlem oluşturmayı desteklediğini öğrenin. Bu özellik tüm cüzdanlarda mevcut olmayabilir."
-          },
-          "tokenAcceptance": {
-            "title": "Token Kabulü",
-            "description": "Tüm tokenlar otomatik olarak kabul edilmeyebilir. Bu durum, aracıların bunları ERG karşılığında değiştirmeye istekli olmasına bağlıdır."
-          },
-          "exchangeRates": {
-            "title": "Döviz Kurları",
-            "description": "Tokenlarınızın ERG ücretlerini karşılamak amacıyla kabul edileceği 'fiyat' veya döviz kuru, piyasa koşulları ve aracı teklifleri tarafından belirlenecektir."
-          },
-          "howToUse": {
-            "title": "Nasıl Kullanılır",
-            "description": "Uyumlu bir cüzdan veya dApp'te işlem oluştururken, ücreti ödemek için bir token seçme seçeneği görebilirsiniz. Arayüz genellikle mevcut piyasa kurlarına göre gereken token miktarını gösterecektir."
-          }
-        }
-      },
-      "currentStatus": {
-        "title": "Babel Ücretlerinin Mevcut Durumu ve Gelecekteki Gelişimi",
-        "alert": {
-          "title": "Önemli",
-          "description": "Bu bölüm, Babel Ücretlerinin mevcut uygulama durumunu yansıtmaktadır. Benimseme ve kullanılabilirlik, cüzdan desteğine ve aracı katılımına bağlı olarak değişebilir."
-        },
-        "questions": {
-          "adoption": "Babel Ücretleri şu anda madenciler/aracılar tarafından ne kadar yaygın biçimde benimsenmektedir?",
-          "markets": "Babel Ücretleri için kullanılacak pek çok token için aktif ve likit 'piyasalar' mevcut mu?",
-          "development": "Babel Ücretleri mekanizmasını iyileştirmek veya genişletmek için süregelen çalışmalar var mı?"
-        },
-        "checkUpdates": "EIP-0019 Üzerindeki En Son Güncellemeleri İnceleyin"
-      },
-      "comparison": {
-        "title": "Karşılaştırma: ERG Ücretleri ile Babel Ücretleri",
-        "ergFees": {
-          "title": "ERG Ücretleri",
-          "features": {
-            "accepted": "Ücret ödemesi için her zaman kabul edilir",
-            "reliable": "Birincil ve en güvenilir yöntem",
-            "stable": "Öngörülebilir ve kararlı",
-            "supported": "Tüm cüzdan ve dApp'ler tarafından desteklenir"
-          }
-        },
-        "babelFees": {
-          "title": "Babel Ücretleri",
-          "features": {
-            "flexibility": "Esneklik ve kolaylık sunar",
-            "availability": "Kullanılabilirlik token piyasa talebine bağlıdır",
-            "intermediary": "Aracı katılımı gerektirir",
-            "rates": "Değişken döviz kurları olabilir"
-          }
-        }
-      },
-      "conclusion": {
-        "title": "Sonuç",
-        "description": "Babel Ücretleri, Ergo'nun esnekliğini ve kullanıcı odaklı yaklaşımını gösteren önemli bir yeniliktir. Daha kullanışlı ve çok boyutlu bir ekosistemin oluşturulmasına katkıda bulunurlar.",
-        "note": "Bu özelliğin desteğini öğrenmek için cüzdanlarınızdan ve favori dApp'lerinizden gelen güncellemeleri takip edin!"
-      },
-      "cta": {
-        "title": "Babel Ücretlerini Kullanmaya Hazır mısınız?",
-        "subtitle": "İşlem ücretlerini herhangi bir tokenla ödemenin esnekliğini deneyimleyin",
-        "buttons": {
-          "exploreWallets": "Desteklenen Cüzdanları Keşfet",
-          "learnMore": "EIP-0019 Hakkında Daha Fazla Bilgi"
-        }
-      },
-      "schema": {
-        "techArticle": {
-          "headline": "Babel Ücretleri: İşlem Ücretlerini Herhangi Bir Tokenla Ödeyin",
-          "description": "Esnek işlem ücreti ödemeleri için Ergo'nun Babel Ücretleri sistemine teknik rehber",
-          "about": {
-            "name": "Blockchain İşlem Ücretleri",
-            "description": "Blockchain'de alternatif ücret ödeme yöntemleri"
-          }
-        },
-        "faq": {
-          "whatAre": {
-            "question": "Babel Ücretleri nedir?",
-            "answer": "Babel Ücretleri, kullanıcıların Ergo'da ERG yerine herhangi bir tokenla işlem ücreti ödemesine olanak tanır; ücretler için ERG tutma zorunluluğunu ortadan kaldırarak DeFi'yi daha erişilebilir kılar."
-          },
-          "howWork": {
-            "question": "Babel Ücretleri nasıl çalışır?",
-            "answer": "Hizmet sağlayıcılar ücret ödemesi olarak tokenleri kabul eder, ardından arka planda madencilere ERG ödemesini gerçekleştirir; bu sayede kullanıcılar için kesintisiz bir deneyim oluşturur."
-          },
-          "whichTokens": {
-            "question": "Babel Ücretleri için hangi tokenlar kullanılabilir?",
-            "answer": "Ergo üzerindeki herhangi bir token, bir hizmet sağlayıcı destekliyorsa Babel Ücretleri için potansiyel olarak kullanılabilir. Popüler seçenekler arasında SigUSD, SigRSV ve başlıca Ergo tokenları yer alır."
-          },
-          "expensive": {
-            "question": "Babel Ücretleri normal ücretlerden daha pahalı mı?",
-            "answer": "Babel Ücretleri, hizmet sağlayıcıları telafi etmek için küçük bir ek ücret içerebilir; ancak sağladığı kolaylık genellikle bu minimal ek maliyetin önüne geçer."
-          }
-        },
-        "howTo": {
-          "name": "Ergo'da Babel Ücretleri Nasıl Kullanılır",
-          "description": "İşlem ücretlerini tokenlarla ödemeye yönelik adım adım rehber",
-          "steps": {
-            "chooseDapp": {
-              "name": "Desteklenen bir dApp seçin",
-              "text": "Babel Ücretlerini destekleyen bir dApp veya cüzdan seçin"
-            },
-            "selectToken": {
-              "name": "Ücret tokenini seçin",
-              "text": "Ücret ödemek için kullanmak istediğiniz tokeni seçin"
-            },
-            "executeTransaction": {
-              "name": "İşlemi gerçekleştirin",
-              "text": "Otomatik ücret dönüşümüyle işleminizi tamamlayın"
-            }
-          }
+          "description": "Ergo blockchain uygulamalarını kullanmak için eğitim kaynakları"
         }
       }
     },
@@ -365,12 +58,7 @@
     },
     "buttons": {
       "exploreEcosystem": "Ekosistemi Keşfet",
-      "startBuilding": "İnşa Etmeye Başla",
-      "exploreUseCase": "Kullanım Alanını Keşfet",
-      "comingSoon": "Yakında"
-    },
-    "aria": {
-      "learnMoreAbout": "{title} hakkında daha fazla bilgi edinin"
+      "startBuilding": "İnşa Etmeye Başla"
     },
     "learnTechnology": {
       "title": "Teknolojiyi Öğren",
@@ -411,22 +99,6 @@
     "allUseCases": "Tüm Kullanım Alanları",
     "faq": {
       "title": "Sıkça Sorulan Sorular",
-      "whatCanDo": {
-        "question": "ERG ile ne yapabilirim?",
-        "answer": "ERG; DeFi uygulamaları, NFT pazaryerleri, gizlilik odaklı işlemler, oracle havuzlarında stake ve işlem ücretlerinin ödenmesi için kullanılabilir. Ergo ekosistemi geniş bir kullanım alanı yelpazesi sunmaktadır."
-      },
-      "defiProtocols": {
-        "question": "Ergo'da hangi DeFi protokolleri mevcuttur?",
-        "answer": "Ergo; merkeziyetsiz borsalar (DEX'ler), borç verme platformları, SigmaUSD gibi stabilcoin protokolleri ve daha fazlasını barındırmaktadır. Ekosistem sürekli büyümektedir."
-      },
-      "createNfts": {
-        "question": "Ergo'da NFT oluşturabilir ve işlem yapabilir miyim?",
-        "answer": "Evet! Ergo'nun protokol düzeyinde yerel NFT desteği bulunmaktadır. SkyHarbor gibi platformlarda düşük işlem ücretleriyle NFT basabilir, alabilir, satabilir ve takas edebilirsiniz."
-      },
-      "privacyWork": {
-        "question": "Ergo'da gizlilik nasıl çalışır?",
-        "answer": "Ergo, halka imzaları ve sıfır bilgi ispatları dahil gelişmiş gizlilik özellikleri için Sigma Protokollerini kullanır. ErgoMixer, ERG ve tokenların etkileşimsiz, emanetsiz karıştırılmasına olanak tanır."
-      },
       "items": [
         {
           "id": "defi-on-ergo",
@@ -446,7 +118,7 @@
         {
           "id": "privacy-features",
           "question": "Ergo'nun gizlilik özellikleri yasal olarak kullanılabilir mi?",
-          "answer": "Ergo, Sigma protokolleri aracılığıyla isteğe bağlı gizlilik özellikleri sunar. Kullanıcılar yerel mevzuatlarını kontrol etmelidir. Gizlilik, iş gizliliği, kişisel finansal mahremiyet ve veri koruma yasalarına uyum gibi meşru kullanımlar için protokol düzeyinde uygulanmaktadır."
+          "answer": "Ergo'da gizlilik isteğe bağlıdır ve seçici ifşayı destekler. Yasal uyumluluk; yargı bölgesine, uygulamaya ve hizmet sağlayıcıya bağlıdır."
         },
         {
           "id": "mining-profitable",
@@ -462,17 +134,15 @@
     },
     "getErg": {
       "title": "ERG Edinin",
-      "subtitle": "Ergo ekosisteminin yerel para birimi olan ERG'yi edinme rehberiniz. Size en uygun yöntemi seçin.",
       "description": "Fiat ile satın alın, CEX'te takas edin veya DEX'te swap yapın — size uygun yolu seçin.",
       "seo": {
         "title": "ERG Nasıl Edinilir | Borsalarda ve DEX'lerde Ergo Satın Alın",
-        "description": "ERG token satın almak için eksiksiz rehber. 20'den fazla borsayı karşılaştırın, en iyi fiyatları bulun ve Ergo ticaretine başlayın. Adım adım talimatlarla CEX ve DEX seçenekleri dahil.",
+        "description": "ERG satın alma rehberi: borsaları karşılaştırın, merkezi ve merkeziyetsiz seçenekleri görün ve adım adım talimatları izleyin.",
         "keywords": "erg satın al, ergo edin, erg borsaları, ergo nereden satın alınır, erg ticareti, ergo kripto para, erg token, ergo coin satın al",
         "ogTitle": "ERG Satın Al - Eksiksiz Borsa Rehberi",
         "ogDescription": "ERG satın almak için en iyi borsaları bulun. Fiyatları ve ücretleri karşılaştırın, Ergo'ya başlayın.",
-        "ogAlt": "ERG Satın Alma Rehberi",
         "twitterTitle": "ERG Nereden Satın Alınır | Borsa Rehberi",
-        "twitterDescription": "ERG satın almak için 20'den fazla borsayı karşılaştırın. En iyi fiyatları bulun ve ticarete başlayın."
+        "twitterDescription": "ERG listeleyen borsaları karşılaştırın ve ticarete başlayın."
       },
       "hero": {
         "title": "ERG",
@@ -500,20 +170,13 @@
         "description": "Tercihlerinize ve konumunuza göre ERG edinmenin en uygun yolunu seçin"
       },
       "tabs": {
-        "buyWithFiat": "Fiat ile Satın Al",
         "cex": "Merkezi Borsalar",
         "dex": "Merkeziyetsiz Borsalar"
       },
       "buttons": {
         "buy": "Satın Al",
         "trade": "Takas Et",
-        "swap": "Swap Yap",
-        "buyWithFiat": "Fiat ile Satın Al",
-        "viewExchanges": "Borsaları Görüntüle"
-      },
-      "badges": {
-        "soon": "yakında",
-        "bounty": "ödül"
+        "swap": "Swap Yap"
       },
       "whatsNext": {
         "title": "Sırada Ne Var?",
@@ -533,30 +196,18 @@
         "title": "Piyasa Güncellemeleri ve Analizi",
         "description": "En son ERG piyasa analizini, fiyat uyarılarını ve yatırım içgörülerini gelen kutunuza alın"
       },
-      "waysToGetErg": {
-        "title": "ERG Edinme Yolları",
-        "fiatOnRamp": "Fiat Girişi",
-        "cex": "Merkezi Borsalar (CEX)",
-        "dex": "Merkeziyetsiz Borsalar (DEX)"
-      },
       "onRamp": {
-        "title": "Fiat ile Satın Al (Giriş)",
-        "subtitle": "ERG edinmenin en kolay yolu, bir giriş hizmeti aracılığıyla doğrudan fiat para birimi kullanarak satın almaktır.",
         "services": {
           "banxa": {
             "name": "Banxa",
-            "description": "ERG'yi doğrudan kredi kartınız veya banka havalesiyle satın alın. Başlamak için kolay bir yol."
+            "description": "ERG'yi kartla, banka havalesiyle veya başka bir ödeme yöntemiyle alın"
           },
           "onramper": {
-            "name": "Onramper",
             "description": "Toplayıcı: 20'den fazla sağlayıcı ve 130'dan fazla ödeme yöntemiyle fiat kullanarak ERG satın alın. Hızlı, global ve kolay."
-          },
-          "visitButton": "{name} Sitesini Ziyaret Et"
+          }
         }
       },
       "cex": {
-        "title": "Merkezi Borsada Satın Al (CEX)",
-        "subtitle": "Köklü kripto para borsalarında ERG için takas yapın. Bu genellikle bir hesap oluşturma ve kimliğinizi doğrulamayı (KYC) gerektirir.",
         "exchanges": {
           "gateio": {
             "name": "Gate.io",
@@ -571,19 +222,15 @@
             "description": "ERG/USDT dahil çok çeşitli varlıklarıyla bilinen borsa."
           },
           "htx": {
-            "name": "HTX (Huobi)",
             "description": "ERG/USDT işlem çifti mevcut global CEX."
           },
           "coinex": {
-            "name": "Coinex",
             "description": "KYC gerektirmeden ERG/USDT destekleyen borsa."
           }
         },
-        "tradeButton": "Takas Et"
+        "pair": "ERG/USDT çifti bulunan merkezi borsa"
       },
       "dex": {
-        "title": "Merkeziyetsiz Borsada Swap Yap (DEX)",
-        "subtitle": "Merkeziyetsiz borsalarda varlıklarla swap yapmak için diğer blockchain'lerde wrapped ERG (rsERG) kullanın. Bu, uyumlu bir cüzdan gerektiren daha gelişmiş bir yöntemdir.",
         "exchanges": {
           "aster": {
             "name": "Aster",
@@ -591,70 +238,64 @@
           },
           "hyperliquid": {
             "name": "Hyperliquid",
-            "description": "Derin likiditeye sahip merkeziyetsiz türev borsasında ERG perpetuals ticareti yapın."
+            "description": "ERG'nin Hyperliquid spot piyasasına eklenmesi için ödül var"
           },
           "pancakeswap": {
             "name": "PancakeSwap",
-            "description": "Binance Smart Chain'de rsERG (wrapped ERG) için swap yapın."
+            "description": "BNB Smart Chain üzerinde borsa, sarılı ERG (rsERG) için"
           },
           "uniswap": {
             "name": "Uniswap",
-            "description": "Ethereum ağında rsERG için takas yapın."
+            "description": "Ethereum üzerinde borsa, sarılı ERG (rsERG) için"
           },
           "splash": {
             "name": "Splash",
-            "description": "Wrapped Ergo varlıklarını destekleyen Cardano ağındaki bir DEX."
+            "description": "Cardano üzerinde borsa, sarılı ERG (rsERG) için"
           }
         },
-        "goToSwap": "Swap'a git"
+        "badges": {
+          "soon": "yakında",
+          "bounty": "ödül"
+        }
       },
       "security": {
-        "title": "Her Zaman Güvende Olun",
-        "description": "Bir borsada ERG edindikten sonra, özel anahtarları kontrol ettiğiniz kişisel bir cüzdana çekmeniz çok önemlidir. Kripto mantrını unutmayın: 'Anahtarlar sizin değilse, kripto da sizin değil.'",
-        "findWallet": "Güvenli bir cüzdan buradan bulun"
+        "description": "Bir borsada ERG edindikten sonra, özel anahtarları kontrol ettiğiniz kişisel bir cüzdana çekmeniz çok önemlidir. Kripto mantrını unutmayın: 'Anahtarlar sizin değilse, kripto da sizin değil.'"
       },
       "schema": {
         "exchangeList": {
-          "name": "ERG Borsa Dizini",
           "description": "ERG token satın alabileceğiniz borsaların tam listesi",
           "items": [
             {
-              "name": "KuCoin",
-              "url": "https://www.kucoin.com",
               "description": "Yüksek ERG likiditesiyle büyük borsa"
             },
             {
-              "name": "Gate.io",
-              "url": "https://www.gate.io",
               "description": "ERG'yi destekleyen popüler borsa"
             },
             {
               "name": "CoinEx",
-              "url": "https://www.coinex.com",
               "description": "ERG işlem çiftlerine sahip borsa"
             }
           ]
         },
         "faq": {
           "whereToBuy": {
-            "question": "ERG nereden satın alabilirim?",
-            "answer": "ERG is available on major exchanges like KuCoin, Gate.io, CoinEx, and Huobi, plus verified non-custodial routes where active liquidity exists. Spectrum Finance is historical/frozen since February 2024, so verify any live venue before trading. Choose based on your region and preferred payment method."
+            "question": "ERG'yi nereden alabilirim?",
+            "answer": "ERG; KuCoin, Gate.io ve CoinEx gibi merkezi borsalarda ve merkeziyetsiz borsalarda işlem görür. Bölgenize ve ödeme yönteminize göre seçin, çiftin hâlâ listelendiğini kontrol edin."
           },
           "bestExchange": {
-            "question": "ERG satın almak için en iyi borsa hangisidir?",
-            "answer": "KuCoin genellikle ERG ticareti için en yüksek likidite ve hacme sahiptir; ancak en iyi borsa konumunuza, doğrulama gereksinimlerinize ve tercih ettiğiniz işlem çiftlerine göre değişir."
+            "question": "ERG almak için en iyi borsa hangisi?",
+            "answer": "Herkes için en iyisi diye bir borsa yok. ERG çiftinin işlem hacmini, ücretleri ve kimlik doğrulamayı karşılaştırın, borsanın ülkenizde hizmet verdiğinden emin olun."
           },
           "buyWithFiat": {
-            "question": "ERG'yi fiat para birimiyle satın alabilir miyim?",
-            "answer": "Evet, KuCoin gibi bazı borsalar kredi kartı veya banka havalesiyle doğrudan ERG satın almanıza olanak tanır. Alternatif olarak önce USDT/BTC satın alıp ERG ile takas edebilirsiniz."
+            "question": "ERG'yi normal parayla alabilir miyim?",
+            "answer": "Evet. Bazı hizmetler ERG'yi kart ödemesi veya banka havalesi karşılığında satar. Önce USDT ya da BTC alıp ERG'ye de çevirebilirsiniz."
           },
           "storage": {
             "question": "Satın aldıktan sonra ERG'yi nasıl saklarım?",
-            "answer": "ERG'yi Nautilus (tarayıcı), Satergo (masaüstü) veya SAFEW (mobil) gibi resmi cüzdanlarda saklayın. Büyük miktarları uzun süre borsalarda bırakmayın."
+            "answer": "Yalnızca sizin kontrol ettiğiniz bir cüzdana çekin: tarayıcıda Nautilus, bilgisayarda Satergo veya telefonda Ergo Wallet. Büyük tutarları borsada uzun süre bırakmayın."
           }
         },
         "howTo": {
-          "name": "ERG Token Nasıl Satın Alınır",
           "description": "Ergo kripto parası satın alma adım adım rehberi",
           "steps": {
             "chooseExchange": {
@@ -803,7 +444,6 @@
           "name": "SigmaUSD",
           "description": "AgeUSD protokolünü kullanan Ergo üzerindeki ilk algoritmik stabilcoin",
           "status": "Canlı",
-          "tvl": "$2,5M+",
           "features": {
             "feature1": "ERG destekli",
             "feature2": "Çift token modeli",
@@ -814,7 +454,6 @@
           "name": "Gluon Gold",
           "description": "Ergo'nun oracle havuzlarından yararlanan altın destekli stabilcoin",
           "status": "Geliştirme Aşamasında",
-          "tvl": "TBD",
           "features": {
             "feature1": "Altına sabitlenmiş",
             "feature2": "Oracle destekli",
@@ -925,7 +564,7 @@
     "privacy": {
       "title": "Gizlilik ve Mahremiyet",
       "subtitle": "Giderek artan gözetim altında finansal gizlilik",
-      "description": "Tam gizlilik için emanetsiz karıştırıcılar, gizli adresler ve sıfır bilgi kanıtları.",
+      "description": "Emanet gerektirmeyen karıştırma, gizli adresler ve sıfır bilgi kanıtları: istediğinizde kullandığınız gizlilik araçları.",
       "lastUpdated": "Son güncelleme:",
       "meta": {
         "slug": "privacy",
@@ -934,7 +573,7 @@
       },
       "seo": {
         "title": "Ergo'da Gizlilik ve Mahremiyet | Finansal Gizlilik Çözümleri",
-        "description": "Ergo'da gizliliği koruyan uygulamalar geliştirin. Tam finansal gizlilik için emanetsiz karıştırıcılar, gizli adresler, sıfır bilgi kanıtları ve halka imzaları.",
+        "description": "Ergo'da gizlilik araçları: emanet gerektirmeyen karıştırma, gizli adresler, sıfır bilgi kanıtları ve halka imzalar. Neyi gizlerler, ne herkese açık kalır.",
         "keywords": "gizlilik, mahremiyet, ErgoMixer, gizli adresler, sıfır bilgi kanıtları, halka imzaları, finansal gizlilik, anonim işlemler",
         "ogTitle": "Ergo'da Gizlilik ve Mahremiyet",
         "ogDescription": "Giderek artan gözetim altında finansal gizlilik. Emanetsiz karıştırıcılar ve sıfır bilgi kanıtları.",
@@ -980,9 +619,9 @@
           "title": "Halka İmzaları",
           "description": "Hangi üye olduğunu ifşa etmeden bir grubun üyesi olarak işlemleri imzalayın"
         },
-        "confidentialAssets": {
-          "title": "Gizli Varlıklar",
-          "description": "Doğrulanabilirliği korurken varlık türlerini ve miktarlarını gizleyin"
+        "staysPublic": {
+          "title": "Herkese açık kalanlar",
+          "description": "Tutarlar ve token türleri zincirde görünür. Karıştırma, değerleri değil adresler arasındaki bağı gizler."
         },
         "privacyPools": {
           "title": "Gizlilik Havuzları",
@@ -1004,8 +643,8 @@
             "point1": "Sıfır bilgi kanıtları için Sigma protokolleri",
             "point2": "İmzalayan belirsizliği için halka imzaları",
             "point3": "Alıcı gizliliği için gizli adresler",
-            "point4": "İşlem karıştırma için CoinJoin++",
-            "point5": "Miktar gizliliği için gizli varlıklar"
+            "point4": "Coin karıştırmak için ZeroJoin",
+            "point5": "Hâlâ herkese açık: tutarlar ve token türleri"
           }
         },
         "ergomixer": {
@@ -1045,7 +684,7 @@
           "description": "Gelişmiş gizlilik için emanetsiz, etkileşimsiz karıştırıcı",
           "status": "Canlı",
           "features": {
-            "feature1": "CoinJoin++",
+            "feature1": "ZeroJoin protokolü",
             "feature2": "Güvenilir kurulum yok",
             "feature3": "Tor desteği"
           }
@@ -1060,25 +699,14 @@
             "feature3": "SPV uyumlu"
           }
         },
-        "sigmaUsdPrivacy": {
-          "name": "SigmaUSD Gizliliği",
-          "description": "Stablecoin işlemleri için gizlilik özellikleri",
-          "status": "Geliştirmede",
-          "features": {
-            "feature1": "Özel basım",
-            "feature2": "Korumalı transferler",
-            "feature3": "Gizli bakiyeler"
-          }
-        },
-        "learnMore": "Daha Fazla Bilgi",
-        "comingSoon": "Yakında"
+        "learnMore": "Daha Fazla Bilgi"
       },
       "faq": {
         "title": "Sıkça Sorulan Sorular",
         "subtitle": "Ergo'da gizlilik hakkında yaygın sorular",
         "howErgoMixerWorks": {
           "question": "ErgoMixer gizliliği nasıl sağlar?",
-          "answer": "ErgoMixer, kullanıcıların merkezi bir tarafa güvenmeden coinlerini başkalarıyla karıştırmasına olanak tanıyan bir CoinJoin++ protokolü kullanır. Güvenliği korurken gizliliği sağlayan karmaşık harcama koşulları oluşturmak için Ergo'nun Sigma protokollerinden yararlanır."
+          "answer": "ErgoMixer, ZeroJoin protokolünü kullanır. Coin'leriniz, merkezi bir taraf olmadan ve herkesin aynı anda çevrimiçi olması gerekmeden, diğer kullanıcıların coin'leriyle birkaç turdan geçer. Böylece eski ve yeni adresleriniz arasındaki bağ kopar. Tutarlar ve token türleri herkese açık kalır; sonuç, kaç kişinin karıştırma yaptığına ve coin'leri sonradan nasıl harcadığınıza bağlıdır."
         },
         "whatAreSigmaProtocols": {
           "question": "Sigma protokolleri nedir?",
@@ -1090,7 +718,7 @@
         },
         "isPrivacyOptional": {
           "question": "Ergo gizliliği isteğe bağlı mı yoksa zorunlu mu?",
-          "answer": "Ergo, isteğe bağlı gizlilik özellikleri sunar. Kullanıcılar, ihtiyaçlarına göre ErgoMixer veya gizli adresler gibi gizlilik araçlarını ne zaman kullanacaklarını seçebilir; gerektiğinde yasal uyumluluğu sağlarken esnekliği koruyabilirler."
+          "answer": "Ergo'da gizlilik isteğe bağlıdır ve seçici ifşayı destekler. Yasal uyumluluk; yargı bölgesine, uygulamaya ve hizmet sağlayıcıya bağlıdır."
         },
         "whatMakesErgoDifferent": {
           "question": "Ergo'nun gizliliği diğer zincirlerden ne farkı vardır?",
@@ -1359,7 +987,7 @@
     },
     "bridges": {
       "title": "Zincirler Arası Köprüler",
-      "subtitle": "Blockchain'ler arasında güvenli, güvensiz değer transferi",
+      "subtitle": "Varlıkları Ergo ile diğer blok zincirleri arasında taşıyın",
       "description": "Çok imzalı güvenlik ile merkezi emanet olmaksızın merkezi olmayan köprüler.",
       "lastUpdated": "Son güncelleme:",
       "meta": {
@@ -1369,10 +997,10 @@
       },
       "seo": {
         "title": "Ergo'da Zincirler Arası Köprüler | Birlikte Çalışabilirlik Çözümleri",
-        "description": "Ergo'da zincirler arası köprüler oluşturun ve kullanın. Güvenli blockchain birlikte çalışabilirliği için güvensiz transferler, çok imzalı güvenlik ve merkezi olmayan doğrulayıcılar.",
+        "description": "Ergo'da zincirler arası köprüler: Rosen Bridge varlıkları ağlar arasında nasıl taşır, transferleri kim onaylar ve hangi riskler akılda tutulmalı.",
         "keywords": "zincirler arası köprüler, Rosen Bridge, blockchain birlikte çalışabilirliği, sarılı varlıklar, atomik takaslar, çok zincirli, güvensiz transferler",
         "ogTitle": "Ergo'da Zincirler Arası Köprüler",
-        "ogDescription": "Rosen Bridge ile blockchain'ler arasında güvenli, güvensiz değer transferi.",
+        "ogDescription": "Rosen Bridge ile varlıkları Ergo ve diğer blok zincirleri arasında taşıyın.",
         "twitterTitle": "Ergo'da Zincirler Arası Köprüler",
         "twitterDescription": "Ergo'yu çok zincirli ekosisteme bağlayın"
       },
@@ -1400,8 +1028,8 @@
         "title": "Köprü Özellikleri",
         "subtitle": "Ergo'yu çok zincirli ekosisteme bağlayın",
         "trustlessTransfers": {
-          "title": "Güvensiz Transferler",
-          "description": "Merkezi saklaycılara güvenmeden zincirler arasında varlık taşıyın"
+          "title": "Tek bir emanetçi yok",
+          "description": "Bağımsız gözlemciler transferleri bildirir, bir muhafız grubu da bunları birlikte imzalar"
         },
         "multiSignatureSecurity": {
           "title": "Çok İmzalı Güvenlik",
@@ -1485,25 +1113,6 @@
             "chain3": "Ethereum"
           }
         },
-        "spectrumBridge": {
-          "name": "Spectrum Bridge",
-          "description": "DeFi uygulamaları için zincirler arası likidite köprüsü",
-          "status": "Geliştirmede",
-          "chains": {
-            "chain1": "Cardano",
-            "chain2": "BSC"
-          }
-        },
-        "graviton": {
-          "name": "Graviton",
-          "description": "Oracle doğrulamalı çok zincirli köprü protokolü",
-          "status": "Planlanmış",
-          "chains": {
-            "chain1": "Ethereum",
-            "chain2": "Polygon",
-            "chain3": "Avalanche"
-          }
-        },
         "visitBridge": "Köprüyü Ziyaret Et",
         "comingSoon": "Yakında"
       },
@@ -1516,11 +1125,11 @@
         },
         "whatIsRosenBridge": {
           "question": "Rosen Bridge nedir?",
-          "answer": "Rosen Bridge, Ergo'nun öncü merkezi olmayan köprü çözümüdür. Merkezi hata noktaları olmaksızın Ergo ile diğer blockchain'ler arasında güvensiz varlık transferlerini kolaylaştırmak için izleyiciler ve koruyuculardan oluşan bir ağ kullanır."
+          "answer": "Rosen Bridge, Ergo ile diğer blok zincirleri arasındaki ana köprüdür. Bağımsız gözlemciler transferleri bildirir; federatif bir muhafız grubu da bunları kontrol edip birlikte imzalar. Hiç kimse fonları tek başına hareket ettiremez, ancak köprü muhafızların çoğunluğunun dürüst olmasına dayanır."
         },
         "areBridgedAssetsSecure": {
           "question": "Köprülenen varlıklar güvende mi?",
-          "answer": "Evet, köprülenen varlıklar çok imzalı sözleşmeler ve merkezi olmayan doğrulayıcı ağları aracılığıyla güvence altına alınır. Orijinal varlıklar güvenli sözleşmelerde kilitlenir ve sarılı sürümler 1:1 desteği korur."
+          "answer": "Hiçbir köprü risksiz değildir. Asıl varlıklar çoklu imzayla kilitlenir ve her sarılı token bire bir karşılıklıdır. Bu, muhafızların çoğunluğu dürüst olduğu ve yazılımda ciddi hata bulunmadığı sürece geçerlidir. Bu yüzden yalnızca riske atabileceğiniz kadarını taşıyın ve küçük bir tutarla başlayın."
         },
         "whichChainsConnect": {
           "question": "Ergo hangi zincirlere bağlanabilir?",
@@ -1547,7 +1156,7 @@
           "useRosenBridge": {
             "title": "Rosen Bridge Kullan",
             "subtitle": "Köprülemeye Başlayın",
-            "description": "En güvenli ve merkezi olmayan köprü protokolünü kullanarak Ergo ile diğer blockchain'ler arasında varlık köprüleyin"
+            "description": "Rosen Bridge ile varlıkları Ergo ve diğer blok zincirleri arasında taşıyın"
           },
           "developerDocs": {
             "title": "Geliştirici Belgeleri",
@@ -1700,28 +1309,7 @@
             "feature3": "Token dağıtımı"
           }
         },
-        "ergoPadDao": {
-          "name": "ErgoPad DAO",
-          "description": "Topluluk tarafından yönetilen fırlatma platformu ve kuluçka merkezi",
-          "status": "Canlı",
-          "features": {
-            "feature1": "Staking yönetimi",
-            "feature2": "Gelir paylaşımı",
-            "feature3": "Proje finansmanı"
-          }
-        },
-        "sigmaDao": {
-          "name": "SigmaDAO",
-          "description": "Protokol yönetimi için deneysel DAO",
-          "status": "Geliştirmede",
-          "features": {
-            "feature1": "Kuadratik oylama",
-            "feature2": "Delegasyon",
-            "feature3": "Zaman kilitli öneriler"
-          }
-        },
-        "visitDao": "DAO'yu Ziyaret Et",
-        "comingSoon": "Yakında"
+        "visitDao": "DAO'yu Ziyaret Et"
       },
       "faq": {
         "title": "Sıkça Sorulan Sorular",
@@ -2129,18 +1717,7 @@
             "feature3": "Veri doğrulama"
           }
         },
-        "defiNetwork": {
-          "name": "DeFi Oracle Ağı",
-          "description": "DeFi protokolleri için özelleştirilmiş oracle'lar",
-          "status": "Geliştiriliyor",
-          "features": {
-            "feature1": "Çok varlıklı akışlar",
-            "feature2": "TWAP oracle'ları",
-            "feature3": "Volatilite verileri"
-          }
-        },
-        "viewOracle": "Oracle'ı Görüntüle",
-        "comingSoon": "Yakında"
+        "viewOracle": "Oracle'ı Görüntüle"
       },
       "faq": {
         "title": "Sıkça Sorulan Sorular",
@@ -2163,7 +1740,7 @@
         },
         "howReliablePriceFeeds": {
           "question": "Oracle fiyat akışları ne kadar güvenilirdir?",
-          "answer": "Ergo'nun oracle havuzları güvenilirliği sağlamak için birden fazla bağımsız veri kaynağı ve konsensüs mekanizması kullanır. Geçmiş veriler, her epoch güncellenmiş doğru fiyat akışlarıyla %99,9+ çalışma süresi göstermektedir."
+          "answer": "Ergo'nun oracle havuzları birkaç bağımsız veri kaynağı ve bir konsensüs adımı kullanır. Güvenilirlik kaç operatörün etkin olduğuna bağlıdır; bu yüzden bir havuza güvenmeden önce en son ne zaman güncellendiğini kontrol edin."
         }
       },
       "cta": {
@@ -2317,37 +1894,7 @@
       },
       "projects": {
         "title": "Oyun Projeleri",
-        "subtitle": "Ergo üzerine kurulan oyunlar",
-        "blitzTcg": {
-          "name": "Blitz TCG",
-          "description": "Zincir üstü kart sahipliğiyle ticaret kartı oyunu",
-          "status": "Geliştiriliyor",
-          "features": {
-            "feature1": "Koleksiyon kartları",
-            "feature2": "Turnuva oyunu",
-            "feature3": "Kart ticareti"
-          }
-        },
-        "ergoRacer": {
-          "name": "ErgoRacer",
-          "description": "NFT araçları ve pistiyle yarış oyunu",
-          "status": "Konsept",
-          "features": {
-            "feature1": "Özel araçlar",
-            "feature2": "Pist sahipliği",
-            "feature3": "Yarış ligleri"
-          }
-        },
-        "cyberPunks": {
-          "name": "CyberPunks",
-          "description": "Cyberpunk temalı koleksiyon oyunu",
-          "status": "Canlı",
-          "features": {
-            "feature1": "Benzersiz avatarlar",
-            "feature2": "Nadirlik sistemi",
-            "feature3": "Topluluk etkinlikleri"
-          }
-        }
+        "subtitle": "Ergo üzerine kurulan oyunlar"
       },
       "faq": {
         "title": "Sıkça Sorulan Sorular",
@@ -2408,166 +1955,6 @@
         }
       }
     },
-    "mining": {
-      "title": "ERG Madenciliği",
-      "subtitle": "Havuzlar, donanım ve optimizasyon hakkında kapsamlı rehberimizle Ergo madenciliğine başlayın",
-      "poolsTitle": "Madencilik Havuzları",
-      "hardwareTitle": "Donanım Gereksinimleri",
-      "softwareTitle": "Madencilik Yazılımı",
-      "optimizationTitle": "Optimizasyon İpuçları",
-      "ctaTitle": "Madenciliğe Başlamaya Hazır mısınız?",
-      "active": "Aktif",
-      "inactive": "Aktif Değil",
-      "recommended": "Önerilen",
-      "alternative": "Alternatif",
-      "poolUrl": "Havuz URL'si",
-      "poolFee": "Havuz Ücreti",
-      "minPayout": "Min. Ödeme",
-      "performance": "Performans",
-      "difficulty": "Zorluk",
-      "download": "İndir",
-      "ctaButtons": {
-        "readGuide": "Tam Madencilik Rehberini Oku",
-        "viewCode": "Madencilik Yazılımını Görüntüle"
-      },
-      "pools": {
-        "0": {
-          "name": "HeroMiners",
-          "url": "https://ergo.herominers.com",
-          "fee": "%1",
-          "minPayout": "1 ERG",
-          "features": {
-            "0": "Global sunucular",
-            "1": "Gerçek zamanlı istatistikler",
-            "2": "Mobil uygulama"
-          }
-        },
-        "1": {
-          "name": "2Miners",
-          "url": "https://2miners.com/erg-mining-pool",
-          "fee": "%1",
-          "minPayout": "0,1 ERG",
-          "features": {
-            "0": "Düşük gecikme",
-            "1": "Ayrıntılı istatistikler",
-            "2": "Otomatik ödemeler"
-          }
-        },
-        "2": {
-          "name": "WoolyPooly",
-          "url": "https://woolypooly.com/en/coin/erg",
-          "fee": "%0,9",
-          "minPayout": "1 ERG",
-          "features": {
-            "0": "Düşük ücretler",
-            "1": "Yüksek çalışma süresi",
-            "2": "Çoklu bölgeler"
-          }
-        },
-        "3": {
-          "name": "Flypool",
-          "url": "https://erg.flypool.org",
-          "fee": "%1",
-          "minPayout": "0,1 ERG",
-          "features": {
-            "0": "Profesyonel hizmet",
-            "1": "Gelişmiş izleme",
-            "2": "7/24 destek"
-          }
-        }
-      },
-      "hardware": {
-        "gpu": {
-          "category": "GPU Madenciliği",
-          "requirements": {
-            "0": "Minimum 4 GB VRAM",
-            "1": "AMD RX 6000+ veya NVIDIA RTX 30+",
-            "2": "Kararlı güç kaynağı",
-            "3": "İyi soğutma sistemi"
-          },
-          "performance": "Yüksek",
-          "difficulty": "Orta"
-        },
-        "cpu": {
-          "category": "CPU Madenciliği",
-          "requirements": {
-            "0": "Modern çok çekirdekli işlemci",
-            "1": "Yeterli RAM (8GB+)",
-            "2": "Kararlı sistem"
-          },
-          "performance": "Düşük",
-          "difficulty": "Kolay"
-        },
-        "memory": {
-          "category": "Bellek Gereksinimleri",
-          "requirements": {
-            "0": "16GB RAM önerilir",
-            "1": "Hızlı SSD depolama",
-            "2": "Güvenilir internet bağlantısı"
-          },
-          "performance": "Kritik",
-          "difficulty": "Kolay"
-        }
-      },
-      "software": {
-        "0": {
-          "name": "T-Rex Miner",
-          "type": "NVIDIA GPU",
-          "features": {
-            "0": "Yüksek performans",
-            "1": "Kolay yapılandırma",
-            "2": "Düzenli güncellemeler"
-          },
-          "link": "https://github.com/trexminer/T-Rex"
-        },
-        "1": {
-          "name": "TeamRedMiner",
-          "type": "AMD GPU",
-          "features": {
-            "0": "AMD için optimize edilmiş",
-            "1": "Kararlı madencilik",
-            "2": "İyi destek"
-          },
-          "link": "https://github.com/todxx/teamredminer"
-        },
-        "2": {
-          "name": "NBMiner",
-          "type": "Evrensel",
-          "features": {
-            "0": "Çapraz platform",
-            "1": "Kullanıcı dostu",
-            "2": "İyi belgeleme"
-          },
-          "link": "https://github.com/NebuTech/NBMiner"
-        }
-      },
-      "optimization": {
-        "0": {
-          "category": "Güç Verimliliği",
-          "tips": {
-            "0": "GPU'larınızı undervolt yapın",
-            "1": "Güç limitlerini optimize edin",
-            "2": "Sıcaklıkları izleyin"
-          }
-        },
-        "1": {
-          "category": "Performans Ayarı",
-          "tips": {
-            "0": "Bellek saatlerini ayarlayın",
-            "1": "Çekirdek saatlerini ince ayarlayın",
-            "2": "Madencilik profilleri kullanın"
-          }
-        },
-        "2": {
-          "category": "Sistem Optimizasyonu",
-          "tips": {
-            "0": "Özel madencilik işletim sistemi kullanın",
-            "1": "Gereksiz servisleri devre dışı bırakın",
-            "2": "Düzenli bakım yapın"
-          }
-        }
-      }
-    },
     "whyErgo": "DeFi ve madencilik için neden Ergo?",
     "seeComparison": "Nasıl karşılaştırıldığını görün",
     "hoverTexts": {
@@ -2581,430 +1968,10 @@
       "gaming": "Oynamaya Başla",
       "default": "Daha Fazla Bilgi"
     },
-    "defiConstruction": {
-      "title": "Ergo'da DeFi",
-      "subtitle": "Merkeziyetsiz finansın geleceği Ergo üzerinde inşa ediliyor. Gelişmiş protokoller, yenilikçi ilkeler ve sürdürülebilir getiriler.",
-      "badge": "Yakında - Yeni nesil DeFi'yi ilk deneyimleyenlerden olun",
-      "countdown": {
-        "days": "Gün",
-        "hours": "Saat",
-        "minutes": "Dakika",
-        "seconds": "Saniye",
-        "launching": "Tahmini Lansman"
-      },
-      "features": [
-        {
-          "title": "Gelişmiş AMM",
-          "description": "Yoğunlaştırılmış likiditeye sahip yeni nesil otomatik piyasa yapıcılar"
-        },
-        {
-          "title": "Getiri Çiftçiliği",
-          "description": "Yenilikçi tokenomics ile sürdürülebilir getiri fırsatları"
-        },
-        {
-          "title": "Güvenli Protokoller",
-          "description": "Resmi doğrulama ile sınanmış akıllı sözleşmeler"
-        },
-        {
-          "title": "Şimşek Hızında",
-          "description": "Minimum ücretlerle saniyenin altında işlemler"
-        }
-      ],
-      "whatsComing": {
-        "title": "Neler Geliyor",
-        "subtitle": "Merkeziyetsiz finansın yeni nesli için tasarlanmış devrimsel DeFi protokolleri",
-        "items": [
-          "Kapsamlı protokol karşılaştırma paneli",
-          "Gerçek zamanlı TVL ve işlem hacmi takibi",
-          "Zincirler arası DeFi fırsatları",
-          "Risk değerlendirme araçları",
-          "Portföy yönetimi özellikleri"
-        ]
-      },
-      "communityCta": {
-        "title": "Ergo Topluluğuna Katılın",
-        "description": "Finansın geleceğini inşa eden geliştiriciler, yatırımcılar ve DeFi meraklılarıyla bağlantı kurun."
-      },
-      "cta": {
-        "title": "Lansman Olduğunda Haberdar Olun",
-        "description": "Yeni DeFi merkezini ilk keşfedenlerden olun. Güncellemeler için kayıt olun."
-      }
-    }
-  },
-  "usePages": {
-    "common": {
-      "whatsNext": "Sırada",
-      "whatsNextHighlight": "Ne Var?",
-      "documentation": "Belgeler",
-      "developerDocs": "Geliştirici Belgeleri",
-      "startBuilding": "Geliştirmeye Başla",
-      "learnMore": "Daha Fazla Öğren"
-    }
-  },
-  "useBabelFees": {
-    "title": "Babel Ücretleri",
-    "description": "Ergo'da işlem ücretlerini herhangi bir tokenla ödeyin",
-    "subtitle": "Esnek ücret ödeme sistemi"
-  },
-  "useBridges": {
-    "title": "Zincirler Arası Köprüler",
-    "description": "Ergo'yu diğer blockchain ağlarıyla bağlayın",
-    "subtitle": "Güvensiz birlikte çalışabilirlik çözümleri"
-  },
-  "useDaos": {
-    "title": "DAO'lar ve Yönetişim",
-    "description": "Ergo'da merkeziyetsiz otonom organizasyonlar",
-    "subtitle": "Topluluk odaklı karar alma"
-  },
-  "useGaming": {
-    "title": "Oyun ve Metaverse",
-    "description": "Blockchain oyunculuğu ve sanal dünya uygulamaları",
-    "subtitle": "Oyna-kazan ve NFT oyunculuğu"
-  },
-  "useGetErg": {
-    "title": "ERG Edinin",
-    "description": "Çeşitli yöntemlerle ERG token edinme rehberi",
-    "subtitle": "Borsalar, madencilik ve kazanma fırsatları"
-  },
-  "useGuides": {
-    "title": "Kullanım Senaryosu Rehberleri",
-    "description": "Ergo uygulamalarını kullanmak için pratik öğreticiler",
-    "subtitle": "Adım adım uygulama rehberleri"
-  },
-  "useIdentity": {
-    "title": "Dijital Kimlik",
-    "description": "Ergo'da öz-egemenlik kimlik çözümleri",
-    "subtitle": "Gizliliği koruyan kimlik yönetimi"
-  },
-  "useMining": {
-    "title": "Madencilik",
-    "description": "Autolykos iş ispatı algoritmasıyla ERG madenciliği",
-    "subtitle": "Solo ve havuz madenciliği rehberleri"
-  },
-  "useNfts": {
-    "title": "NFT'ler ve Dijital Varlıklar",
-    "description": "Ergo'da NFT oluşturun, takas edin ve yönetin",
-    "subtitle": "Zengin metadata ve akıllı sözleşme yetenekleri"
-  },
-  "useOracles": {
-    "title": "Oracle Havuzları",
-    "description": "Akıllı sözleşmeler için merkeziyetsiz veri akışları",
-    "subtitle": "Güvenilir zincir dışı veri entegrasyonu"
-  },
-  "usePrivacy": {
-    "title": "Gizlilik Uygulamaları",
-    "description": "Finansal gizlilik araçları ve karıştırma hizmetleri",
-    "subtitle": "Gizli işlemler ve varlık koruması"
-  },
-  "useStablecoins": {
-    "title": "Stablecoin'ler",
-    "description": "Ergo üzerine kurulu algoritmik stablecoin'ler",
-    "subtitle": "Merkeziyetsiz sabit değer depolama"
-  },
-  "useCasesData": {
-    "tagLabels": {
-      "stablecoin": "Stablecoin",
-      "algorithmic": "Algoritmik",
-      "collateral": "Teminat",
-      "mixer": "Mikser",
-      "stealth": "Gizli",
-      "zeroKnowledge": "Sıfır Bilgi",
-      "bridge": "Köprü",
-      "interoperability": "Birlikte Çalışabilirlik",
-      "multichain": "Çok Zincirli",
-      "dao": "DAO",
-      "governance": "Yönetişim",
-      "community": "Topluluk",
-      "nft": "NFT",
-      "royalties": "Telif Hakları",
-      "dynamic": "Dinamik",
-      "oracles": "Oracle'lar",
-      "dataFeeds": "Veri akışları",
-      "prediction": "Tahmin",
-      "identity": "Kimlik",
-      "reputation": "İtibar",
-      "did": "DID",
-      "gaming": "Oyun",
-      "metaverse": "Metaverse"
-    },
-    "stablecoins": {
-      "title": "Algoritmik Stablecoin'ler",
-      "subtitle": "Merkezi kontrol olmadan sabit değer depolama",
-      "description": "Yenilikçi AgeUSD protokolüyle fazla teminatlı stablecoin'ler."
-    },
-    "privacy": {
-      "title": "Gizlilik ve Gizlilik",
-      "subtitle": "Giderek artan gözetim dünyasında finansal gizlilik",
-      "description": "Tam gizlilik için gözetim altında olmayan mixer'lar, stealth adresler, sıfır bilgi kanıtları."
-    },
-    "bridges": {
-      "title": "Zincirler Arası Köprüler",
-      "subtitle": "Blockchain'ler arası güvenli, güvensiz değer transferi",
-      "description": "Merkezi saklama olmadan çoklu imza güvenliğiyle merkeziyetsiz köprüler."
-    },
-    "daos": {
-      "title": "DAO'lar ve Alternatif Ekonomiler",
-      "subtitle": "Topluluk yönetişimi ve alternatif ekonomik sistemler",
-      "description": "Birleştirilebilir DAO altyapısı: hazine, oylama, kâr paylaşımı."
-    },
-    "nfts": {
-      "title": "NFT'ler ve Dijital Varlıklar",
-      "subtitle": "Gerçek dijital sahiplik, dinamik özellikler",
-      "description": "Zincir üstü metadata, protokol telif hakları, programlanabilir NFT'ler."
-    },
-    "oracles": {
-      "title": "Oracle'lar ve Veri Akışları",
-      "subtitle": "Gerçek dünya verilerini zincire taşımak",
-      "description": "Merkeziyetsiz oracle havuzları DeFi ve tahmin piyasaları için harici veri sağlar."
-    },
-    "identity": {
-      "title": "Kimlik ve İtibar",
-      "subtitle": "Öz-egemenlik kimliği ve Web3 itibarı",
-      "description": "Merkeziyetsiz tanımlayıcılar (DID), Sybil direnci, itibar sistemleri."
-    },
-    "gaming": {
-      "title": "Oyun ve Metaverse",
-      "subtitle": "Yeni nesil oyun varlıkları ve dijital dünyalar",
-      "description": "Programlanabilir oyun tokenları, NFT destekli ekonomiler, metaverse altyapısı."
-    },
-    "faq": {
-      "defi-on-ergo": {
-        "question": "Ergo'daki DeFi'yi farklı kılan nedir?",
-        "answer": "Ergo'nun eUTXO modeli, DeFi için üstün güvenlik ve birleştirilebilirlik sağlar. Akıllı sözleşmeler daha öngörülebilir, maliyetler deterministik ve paralel işlem işleme daha iyi ölçeklenebilirlik sağlar. Ayrıca isteğe bağlı gizlilik özellikleri finansal verilerinizi korur."
-      },
-      "start-using-ergo": {
-        "question": "Ergo uygulamalarını kullanmaya nasıl başlarım?",
-        "answer": "1. Nautilus veya SAFEW gibi bir Ergo cüzdanı edinin\n2. Borsalardan ERG token satın alın\n3. Ekosistemimizdeki dApp'leri keşfedin\n4. Yardım için Discord veya Telegram'daki topluluğa katılın"
-      },
-      "ergo-vs-ethereum": {
-        "question": "Ergo, dApp'ler için Ethereum ile nasıl karşılaştırılır?",
-        "answer": "Ergo, eUTXO modelini kullanır (Ethereum'un hesap modelinin aksine); bu daha iyi güvenlik, paralel işleme ve öngörülebilir maliyetler sunar. ErgoScript, resmi doğrulama yetenekleriyle tasarım gereği daha güvenlidir. Yerel tokenlar akıllı sözleşme gerektirmediğinden daha ucuz ve güvenlidir."
-      },
-      "privacy-features": {
-        "question": "Ergo'nun gizlilik özelliklerini kullanmak yasal mı?",
-        "answer": "Ergo, Sigma protokolleri aracılığıyla isteğe bağlı gizlilik özellikleri sunar. Kullanıcılar yerel mevzuatlarını kontrol etmelidir. Gizlilik, iş gizliliği, kişisel finansal mahremiyet ve veri koruma yasalarına uyum gibi meşru kullanımlar için protokol düzeyinde uygulanmaktadır."
-      },
-      "mining-profitable": {
-        "question": "ERG madenciliği hâlâ kârlı mı?",
-        "answer": "Madencilik kârlılığı elektrik maliyetlerinize, donanım verimliliğinize ve ERG fiyatına bağlıdır. Ergo'nun ASIC'e dirençli Autolykos algoritması madenciliği GPU'lar için erişilebilir tutar. Mevcut ağ zorluğuna göre potansiyel getirinizi tahmin etmek için madencilik hesaplayıcıları kullanın."
-      },
-      "developer-resources": {
-        "question": "Geliştiriciler için hangi kaynaklar mevcut?",
-        "answer": "Ergo kapsamlı geliştirici kaynakları sunar:\n• ErgoScript belgeleri ve öğreticiler\n• Birden fazla dil için SDK'lar (Scala, JS, Python)\n• dApp geliştirme için AppKit\n• Aktif geliştirici topluluğu ve destek\n• Ekosistem projeleri için hibe programı"
-      }
-    }
-  },
-  "getErg": {
-    "title": "ERG Edin - Ergo Kripto Parası Satın Alın",
-    "description": "Borsalarda, DEX'lerde ve P2P platformlarında ERG token nereden satın alınır",
-    "seo": {
-      "title": "ERG Edin - Ergo Kripto Parası Nasıl Satın Alınır | Borsa Rehberi",
-      "description": "ERG token nereden ve nasıl satın alınacağına dair eksiksiz rehber. Ergo kripto parası satın almak için en iyi borsaları, DEX'leri ve platformları bulun.",
-      "keywords": "ERG satın al, Ergo borsaları, ERG token edin, ERG ticareti, kripto para borsası, DEX Ergo"
-    },
-    "hero": {
-      "title": "ERG Edin",
-      "subtitle": "Ergo Ekosistemine Açılan Kapınız",
-      "description": "ERG token nereden satın alınacağını, takas edileceğini ve saklanacağını keşfedin",
-      "cta": {
-        "exploreExchanges": "Borsaları Keşfet",
-        "viewGuide": "Rehberi Görüntüle"
-      }
-    },
-    "exchanges": {
-      "title": "Borsalar",
-      "centralized": "Merkezi Borsalar",
-      "decentralized": "Merkeziyetsiz Borsalar",
-      "p2p": "P2P Platformları"
-    },
-    "heroDescription": "ERG token edinmek için merkezi borsalar, merkeziyetsiz platformlar veya eşler arası ticaret arasından seçin",
-    "subDescription": "Güvenilir borsalar ve platformlar aracılığıyla ERG token edinerek Ergo yolculuğunuza başlayın",
-    "sections": {
-      "exchanges": {
-        "title": "Merkezi Borsalar",
-        "description": "Yüksek likiditeyle köklü kripto para borsalarında ERG takas edin",
-        "viewAll": "Tüm Borsaları Görüntüle",
-        "goToExchange": "Borsaya Git"
-      },
-      "dex": {
-        "title": "Merkeziyetsiz Borsalar",
-        "description": "KYC olmadan doğrudan cüzdanınızdan takas yapın",
-        "viewAll": "Tüm DEX'leri Görüntüle",
-        "goToSwap": "Swap'a Git",
-        "features": {
-          "noKYC": "KYC Gerekmez",
-          "selfCustody": "Öz Saklama",
-          "privateTrading": "Gizli Ticaret",
-          "directSwap": "Doğrudan Swap"
-        }
-      },
-      "p2p": {
-        "title": "P2P Platformları",
-        "description": "Doğrudan diğer kullanıcılarla takas edin",
-        "viewAll": "Tüm P2P'leri Görüntüle",
-        "goToPlatform": "Platforma Git",
-        "explorePlatform": "Platformu Keşfet",
-        "features": {
-          "directTrade": "Doğrudan Ticaret",
-          "multiplePayments": "Çoklu Ödeme Yöntemleri",
-          "escrowProtection": "Emanet Koruması",
-          "localCurrency": "Yerel Para Birimi Desteği"
-        }
-      },
-      "security": {
-        "title": "Önce Güvenlik",
-        "description": "Satın aldıktan sonra ERG'nizi her zaman güvenli bir cüzdanda saklayın",
-        "findWallet": "Bir Cüzdan Bul"
-      },
-      "centralized": {
-        "title": "Merkezi Borsalar",
-        "description": "Fiat girişleri ve yüksek likiditeye sahip geleneksel borsalar",
-        "viewExchange": "Borsayı Görüntüle",
-        "features": {
-          "fiatSupport": "Fiat Desteği",
-          "highLiquidity": "Yüksek Likidite",
-          "userFriendly": "Kullanıcı Dostu",
-          "mobileApp": "Mobil Uygulama"
-        }
-      }
-    },
-    "services": {
-      "cex": {
-        "kucoin": {
-          "name": "KuCoin",
-          "description": "ERG/USDT ve ERG/BTC çiftleriyle global borsa"
-        },
-        "gateio": {
-          "name": "Gate.io",
-          "description": "ERG ticaretini destekleyen büyük borsa"
-        },
-        "coinex": {
-          "name": "CoinEx",
-          "description": "ERG çiftleriyle kullanıcı dostu borsa"
-        },
-        "huobi": {
-          "name": "Huobi",
-          "description": "Derin ERG likiditesiyle köklü borsa"
-        },
-        "mexc": {
-          "name": "MEXC",
-          "description": "ERG perpetuals ile hızla büyüyen borsa"
-        },
-        "bitmart": {
-          "name": "BitMart",
-          "description": "ERG ticaretiyle popüler borsa"
-        },
-        "tradeogre": {
-          "name": "TradeOgre",
-          "description": "ERG/BTC ticareti için basit borsa"
-        },
-        "probit": {
-          "name": "ProBit",
-          "description": "ERG desteğiyle Koreli borsa"
-        }
-      },
-      "dex": {
-        "spectrum": {
-          "name": "Spectrum Finance",
-          "description": "Derin likiditeye sahip yerel Ergo DEX"
-        },
-        "uniswap": {
-          "name": "Uniswap",
-          "description": "Ethereum'da wrapped ERG takas edin"
-        },
-        "splash": {
-          "name": "SplashPool",
-          "description": "ERG'yi destekleyen zincirler arası DEX"
-        }
-      },
-      "p2p": {
-        "localcryptos": {
-          "name": "LocalCryptos",
-          "description": "Emanet hizmetli P2P platformu"
-        },
-        "bisq": {
-          "name": "Bisq",
-          "description": "Merkeziyetsiz P2P ticaret ağı"
-        }
-      }
-    },
-    "features": {
-      "liquidity": {
-        "title": "Yüksek Likidite",
-        "description": "Derin emir defterlerine ve rekabetçi fiyatlara erişin"
-      },
-      "security": {
-        "title": "Güvenli Ticaret",
-        "description": "Kanıtlanmış güvenliğe sahip saygın platformlarda takas yapın"
-      },
-      "variety": {
-        "title": "Çoklu Seçenekler",
-        "description": "İhtiyaçlarınıza göre CEX, DEX veya P2P arasından seçin"
-      },
-      "global": {
-        "title": "Global Erişim",
-        "description": "Çeşitli fiat ağ geçitleriyle dünya genelinde kullanılabilir"
-      }
-    },
-    "steps": {
-      "title": "ERG Nasıl Satın Alınır",
-      "step1": {
-        "title": "Platform Seçin",
-        "description": "İhtiyaçlarınıza göre borsa seçin"
-      },
-      "step2": {
-        "title": "Hesap Oluşturun",
-        "description": "Kaydolun ve gerekiyorsa doğrulayın"
-      },
-      "step3": {
-        "title": "Para Yatırın",
-        "description": "Hesabınıza fiat veya kripto ekleyin"
-      },
-      "step4": {
-        "title": "ERG Satın Alın",
-        "description": "Emir verin ve satın almayı tamamlayın"
-      },
-      "step5": {
-        "title": "Çekin",
-        "description": "ERG'yi cüzdanınıza aktarın"
-      }
-    },
-    "faq": {
-      "title": "Sıkça Sorulan Sorular",
-      "whereToBy": {
-        "question": "ERG nereden satın alabilirim?",
-        "answer": "You can buy ERG on centralized exchanges like KuCoin and Gate.io, verified non-custodial routes where active liquidity exists, or P2P platforms."
-      },
-      "minAmount": {
-        "question": "Minimum satın alma miktarı nedir?",
-        "answer": "Minimum miktarlar platforma göre değişir. Çoğu borsa 10-20 dolar değerinde ERG'den başlayan alımlar yapmanıza olanak tanır."
-      },
-      "fees": {
-        "question": "Tipik ücretler nelerdir?",
-        "answer": "Borsa ücretleri işlem başına %0,1 ile %0,5 arasında değişir."
-      },
-      "storage": {
-        "question": "ERG'yi güvenli bir şekilde nasıl saklarım?",
-        "answer": "Maksimum güvenlik için Ergo Wallet, Nautilus veya donanım cüzdanları gibi resmi Ergo cüzdanlarını kullanın."
-      },
-      "whereStore": {
-        "question": "ERG'mi nerede saklamalıyım?",
-        "answer": "Güvenli saklama için Nautilus, SAFEW veya Ergo Mobile gibi resmi Ergo cüzdanlarını kullanın."
-      },
-      "minPurchase": {
-        "question": "Minimum ERG satın alma miktarı nedir?",
-        "answer": "Minimum borsa bazında değişir, genellikle 1-10 ERG."
-      },
-      "time": {
-        "question": "Ne kadar sürer?",
-        "answer": "CEX alımları anlıktır, DEX swap'ları 2-5 dakika sürer."
-      }
-    },
-    "cta": {
-      "title": "Başlamaya Hazır mısınız?",
-      "description": "ERG edinmek için tercih ettiğiniz yöntemi seçin ve Ergo ekosistemine katılın",
-      "exploreExchanges": "Borsaları Keşfet",
-      "learnMore": "Ergo Hakkında Daha Fazla Öğren"
+    "agentBanner": {
+      "title": "Yeni kullanım: otonom ajan ödemeleri",
+      "text": "Ajanlara ödeme yapan ajanlar, programlanabilir kredi, topluluk rezervleri: Ergo bunların hepsini protokolde birleştirir.",
+      "cta": "Altyapıyı keşfet"
     }
   }
 }

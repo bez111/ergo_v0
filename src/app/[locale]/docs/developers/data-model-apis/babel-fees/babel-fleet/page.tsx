@@ -1,11 +1,11 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/babel-fees/babel-fleet")
 
 export default function BabelFleetPage() {
   return (
@@ -16,12 +16,10 @@ export default function BabelFleetPage() {
       </h1>
 
       {/* Back Button */}
-      <Link href="/docs/developers/data-model-apis/babel-fees" className="inline-block">
-        <button className="px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 flex items-center gap-2 group-hover:scale-105">
+      <Link href="/docs/developers/data-model-apis/babel-fees" className="not-prose px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-xl hover:bg-orange-500/20 transition-all duration-200 inline-flex items-center gap-2 group-hover:scale-105 no-underline">
           <ArrowLeft className="w-5 h-5 text-orange-400" />
           <span className="text-orange-400 font-semibold">Back to Babel Fees</span>
-        </button>
-      </Link>
+        </Link>
 
       {/* Introduction */}
       <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-6">
@@ -88,13 +86,13 @@ export default function BabelFleetPage() {
         <p className="text-gray-300 mb-4">
           To install the plugin, use the following commands in your project:
         </p>
-        <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
           <CodeBlock language="typescript">
     {`npm install @fleet-sdk/babel-fees-plugin`}
   </CodeBlock>
         </div>
         <p className="text-gray-300 mt-4 mb-2">The core Fleet SDK is also required:</p>
-        <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
           <CodeBlock language="typescript">
     {`npm install @fleet-sdk/core`}
   </CodeBlock>
@@ -110,7 +108,7 @@ export default function BabelFleetPage() {
         <p className="text-gray-300 mb-4">
           This example demonstrates how to pay for transaction fees using tokens with BabelSwapPlugin.
         </p>
-        <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
           <CodeBlock language="typescript">
     {`import { TransactionBuilder } from '@fleet-sdk/core';
 import { BabelSwapPlugin } from '@fleet-sdk/babel-fees-plugin';
@@ -171,7 +169,7 @@ console.log(tx);`}
                   </ul>
                 </li>
                 <li><strong>Usage:</strong>
-                  <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 mt-2 overflow-x-auto">
+                  <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 mt-2 overflow-x-auto">
                     <CodeBlock language="typescript">
     {`BabelSwapPlugin(babelBox, {
   tokenId: "03faf2cb329f2e90d6d23b58d91bbb6c046aa143261cc21f52fbe2824bfcbf04",
@@ -192,7 +190,7 @@ console.log(tx);`}
                   <code className="bg-orange-600/20 px-2 py-1 rounded">getTokenPrice(babelBox: Box&lt;Amount&gt;): bigint</code>
                 </h4>
                 <p className="text-gray-300 mb-2"><strong>Description:</strong> Calculates and returns the price of a single token unit in nanoERG based on a specific Babel Box.</p>
-                <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
+                <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
                   <CodeBlock language="typescript">
                     {`const price = getTokenPrice(babelBox);
 console.log(\`Price per token: \${price}\`);`}
@@ -205,7 +203,7 @@ console.log(\`Price per token: \${price}\`);`}
                   <code className="bg-orange-600/20 px-2 py-1 rounded">buildBabelContract(tokenId: string): string</code>
                 </h4>
                 <p className="text-gray-300 mb-2"><strong>Description:</strong> Generates the ErgoTree (contract script) for a Babel Box using a specified token ID.</p>
-                <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
+                <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
                   <CodeBlock language="typescript">
     {`const contract = buildBabelContract(tokenId);`}
   </CodeBlock>
@@ -217,7 +215,7 @@ console.log(\`Price per token: \${price}\`);`}
                   <code className="bg-orange-600/20 px-2 py-1 rounded">isValidBabelBox(box: Box&lt;Amount&gt;): boolean</code>
                 </h4>
                 <p className="text-gray-300 mb-2"><strong>Description:</strong> Determines if a given box is a valid Babel Box.</p>
-                <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
+                <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
                   <CodeBlock language="typescript">
     {`const isValid = isValidBabelBox(myBox);
 if (isValid) {
@@ -232,7 +230,7 @@ if (isValid) {
                   <code className="bg-orange-600/20 px-2 py-1 rounded">extractTokenIdFromBabelContract(ergoTree: string): string</code>
                 </h4>
                 <p className="text-gray-300 mb-2"><strong>Description:</strong> Extracts the token ID from a Babel Fee contract script (ErgoTree).</p>
-                <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
+                <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
                   <CodeBlock language="typescript">
     {`const tokenId = extractTokenIdFromBabelContract(ergoTree);`}
   </CodeBlock>
@@ -244,7 +242,7 @@ if (isValid) {
                   <code className="bg-orange-600/20 px-2 py-1 rounded">isBabelContractForTokenId(ergoTree: string, tokenId: string): boolean</code>
                 </h4>
                 <p className="text-gray-300 mb-2"><strong>Description:</strong> Validates if an ErgoTree matches the Babel Fee contract for a specific token ID.</p>
-                <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
+                <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-3 overflow-x-auto">
                   <CodeBlock language="typescript">
     {`const isForToken = isBabelContractForTokenId(ergoTree, tokenId);`}
   </CodeBlock>
@@ -262,7 +260,7 @@ if (isValid) {
           A Babel Box is a container that holds a specified token and associated ERG. This combination allows the plugin to determine the conversion rate between tokens and ERG. The plugin references the Babel Box when it performs token-to-ERG conversions.
         </p>
         <p className="text-gray-300 mb-4">The hexadecimal representation of the Babel Fees contract:</p>
-        <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
           <CodeBlock language="typescript">
     {`100604000e20{tokenId}0400040005000500d803d601e30004d602e4c6a70408d603e4c6a7050595e67201d804d604b2a5e4720100d605b2db63087204730000d606db6308a7d60799c1a7c17204d1968302019683050193c27204c2a7938c720501730193e4c672040408720293e4c672040505720393e4c67204060ec5a796830201929c998c7205029591b1720673028cb272067303000273047203720792720773057202`}
   </CodeBlock>
@@ -274,7 +272,7 @@ if (isValid) {
           <code className="bg-neutral-700 px-2 py-1 rounded">https://api.ergoplatform.com/api/v1/boxes/unspent/byErgoTree/&#123;ErgoTree&#125;</code>
         </p>
         <p className="text-gray-300 mb-4"><strong>Example of Fetching a Babel Box:</strong></p>
-        <div className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
+        <div tabIndex={0} className="bg-neutral-900 border border-neutral-600 rounded-lg p-4 overflow-x-auto">
           <CodeBlock language="typescript">
             {`const fetchBabelBox = async (ergoTree: string) => {
   try {
@@ -336,7 +334,7 @@ if (isValid) {
         <h2 className="text-2xl font-bold mb-4 text-green-400">Reference Implementations</h2>
         <ul className="list-disc list-inside ml-4 space-y-2 text-gray-300">
           <li><a href="http://147.182.244.219/ergobabelfees.html" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Implementing Ergo Babel Fees with Fleet-SDK - May 17, 2024</a></li>
-          <li><a href="https://github.com/capt-nemo429/nautilus-wallet/pull/82" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Nautilus Wallet implementation</a></li>
+          <li><a href="https://github.com/nautls/nautilus-wallet/pull/82" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Nautilus Wallet implementation</a></li>
           <li><a href="https://github.com/ergoplatform/ergo-appkit/pull/204" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">AppKit implementation</a></li>
           <li><a href="https://fleet-sdk.github.io/docs/plugins/babel-fees" className="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Fleet SDK Babel fees plugin</a></li>
         </ul>

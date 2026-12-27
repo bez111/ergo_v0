@@ -34,12 +34,26 @@ export function getOgLocale(locale: string): string {
 }
 
 // These tools publish complete translations across the supported locales.
-export const translatedDeveloperRoutes: ReadonlySet<string> = new Set([
+const translatedDeveloperRoutes: ReadonlySet<string> = new Set([
   "/developers", "/build", "/build/playground", "/build/services", "/build/quickstart",
   "/build/ergo-connect", "/build/agent-payments", "/build/agent-payments/quickstart",
   "/build/agent-payments/policy-playground", "/build/agent-payments/wallet-agent-runner",
   "/agents/registry", "/agent-economy/proofs",
 ])
+
+// Everything a visitor reads on these pages exists in every language.
+const translatedPages: ReadonlySet<string> = new Set([
+  ...translatedDeveloperRoutes,
+  "/", "/agent-economy", "/compare", "/demos", "/ecosystem", "/faq", "/hodlers", "/infographics", "/learn", "/learn/ergoscript", "/miners",
+  "/start", "/start/community", "/start/comparison", "/start/introduction", "/technology", "/topics", "/use", "/wallet",
+])
+const partlyTranslated: ReadonlySet<string> = new Set(["/ecosystem/grants", "/topics/agent-economy"])
+
+/** The language versions of these pages are canonical, so the sitemaps list each of them. */
+export function isTranslated(path: string): boolean {
+  if (partlyTranslated.has(path)) return false
+  return translatedPages.has(path) || /^\/(?:compare|ecosystem|technology|topics|use)\/[\w-]+$/.test(path)
+}
 
 function isEnglishOnly(path: string): boolean {
   if (translatedDeveloperRoutes.has(path)) return false
@@ -75,7 +89,7 @@ export function getAlternates(path: string, locale: string, translated: readonly
  * Creates standardized Next.js Metadata object
  * Use this in all page.tsx files for consistent SEO
  */
-export function createMetadata(config: PageSEOConfig): Metadata {
+function createMetadata(config: PageSEOConfig): Metadata {
   const {
     title,
     description,
@@ -87,22 +101,22 @@ export function createMetadata(config: PageSEOConfig): Metadata {
     type = "website",
     publishedTime,
     modifiedTime,
-    authors = ["Ergo Platform"],
+    authors = ["Ergo Blockchain"],
     section,
   } = config
 
   const url = `${BASE_URL}${path}`
   const imageUrl = ogImage 
     ? (ogImage.startsWith("http") ? ogImage : `${BASE_URL}${ogImage.startsWith("/") ? "" : "/"}${ogImage}`)
-    : `${BASE_URL}/og/homepage.jpg`
+    : `${BASE_URL}/og/general.jpg`
 
   const metadata: Metadata = {
     title,
     description,
     keywords: keywords.length > 0 ? keywords : undefined,
     authors: authors.map(name => ({ name })),
-    creator: "Ergo Platform",
-    publisher: "Ergo Platform",
+    creator: "Ergo Blockchain",
+    publisher: "Ergo Blockchain",
     
     alternates: {
       canonical: url,
@@ -112,7 +126,7 @@ export function createMetadata(config: PageSEOConfig): Metadata {
       title,
       description,
       url,
-      siteName: "Ergo Platform",
+      siteName: "Ergo Blockchain",
       locale,
       type: type as "website" | "article",
       images: [{
@@ -134,8 +148,8 @@ export function createMetadata(config: PageSEOConfig): Metadata {
       title,
       description,
       images: [imageUrl],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
+      creator: siteConfig.twitterHandle,
+      site: siteConfig.twitterHandle,
     },
     
     robots: noIndex 
@@ -155,44 +169,15 @@ export function createMetadata(config: PageSEOConfig): Metadata {
   return metadata
 }
 
-/**
- * Creates metadata for technology pages
- */
-export function createTechnologyMetadata(
-  slug: string,
-  title: string,
-  description: string,
-  ogImage?: string,
-  keywords: string[] = []
-): Metadata {
-  return createMetadata({
-    title: `${title} | Ergo`,
-    description,
-    path: `/technology/${slug}`,
-    ogImage: ogImage || `/og/technology.jpg`,
-    keywords: ["Ergo", "blockchain", ...keywords],
-    type: "article",
-  })
-}
-
-/**
- * Creates metadata for use case pages
- */
-export function createUseCaseMetadata(
-  slug: string,
-  title: string,
-  description: string,
-  ogImage?: string,
-  keywords: string[] = []
-): Metadata {
-  return createMetadata({
-    title: `${title} | Ergo`,
-    description,
-    path: `/use/${slug}`,
-    ogImage: ogImage || `/og-${slug}.png`,
-    keywords: ["Ergo", "use case", ...keywords],
-    type: "website",
-  })
+/** The beginning of a text as a page description: whole sentences if they fit, otherwise whole words. */
+export function describe(text: string, limit = 160): string {
+  const flat = text.replace(/\s+/g, " ").trim()
+  if (flat.length <= limit) return flat
+  const start = flat.slice(0, limit)
+  const sentence = Math.max(...[". ", "! ", "? "].map((end) => start.lastIndexOf(end)), ...["。", "！", "？"].map((end) => start.lastIndexOf(end)))
+  if (sentence >= limit / 2) return start.slice(0, sentence + 1)
+  const word = start.slice(0, limit - 1).lastIndexOf(" ")
+  return `${start.slice(0, word >= limit / 2 ? word : limit - 1)}…`
 }
 
 /**
@@ -219,16 +204,19 @@ export function createBlogMetadata(
 }
 
 /**
- * Creates metadata for hub/collection pages
+ * Creates metadata for hub/collection pages.
+ * Pass the locale only when the page text is translated: the page then gets its own
+ * canonical address and language versions. Without it the English page is canonical.
  */
 export function createHubMetadata(
   path: string,
   title: string,
   description: string,
   ogImage?: string,
-  keywords: string[] = []
+  keywords: string[] = [],
+  locale?: string
 ): Metadata {
-  return createMetadata({
+  const metadata = createMetadata({
     title,
     description,
     path,
@@ -236,6 +224,12 @@ export function createHubMetadata(
     keywords,
     type: "website",
   })
-}
+  if (!locale) return metadata
 
-export default createMetadata
+  const alternates = getAlternates(path, locale)
+  return {
+    ...metadata,
+    alternates,
+    openGraph: { ...metadata.openGraph, url: alternates.canonical, locale: getOgLocale(locale) },
+  }
+}

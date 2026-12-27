@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { devServicesSnapshot } from "@/lib/agent-economy/static-proof-snapshots"
 import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { DevServicesClient } from "./DevServicesClient"
+import { ClientMessages } from "@/components/i18n/client-messages"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
@@ -46,6 +47,11 @@ export async function generateMetadata({
   }
 }
 
-export default function DevServicesPage() {
-  return <DevServicesClient initialIndex={devServicesSnapshot} />
+export default async function DevServicesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  return (
+    <ClientMessages locale={locale} pick={["developerTools.services"]}>
+      <DevServicesClient initialIndex={devServicesSnapshot} />
+    </ClientMessages>
+  )
 }

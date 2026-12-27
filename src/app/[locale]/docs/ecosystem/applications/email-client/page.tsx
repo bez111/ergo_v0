@@ -1,8 +1,9 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
-import { Globe, Mail, Zap, Info, BookOpen, ExternalLink, Shield, ArrowRight, ChevronRight } from "lucide-react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Mail, Zap, Info, BookOpen, Shield, ArrowRight, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/applications/email-client")
 
 export default function EmailClientPage() {
   return (
@@ -23,7 +24,7 @@ export default function EmailClientPage() {
             <ChevronRight className="w-5 h-5 mr-2" /> Back to Applications
           </Link>
           <a
-            href="https://ergoplatform.org/en/blog/2022-03-01-email-client/"
+            href="https://www.ergoforum.org/t/e-mail-client-for-limited-or-blocked-internet/134"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-neutral-800 rounded-xl font-semibold text-white hover:bg-neutral-700"
@@ -111,7 +112,7 @@ export default function EmailClientPage() {
             <a href="https://nipopows.com/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">NIPoPoWs: Non-Interactive Proofs of Proof-of-Work</a>
           </li>
           <li>
-            <a href="https://ergoplatform.org/en/blog/2022-03-01-email-client/" target="_blank" rel="noopener noreferrer" className="text-pink-400 hover:underline">(E)mail Client for Limited or Blocked Internet</a>
+            <a href="https://www.ergoforum.org/t/e-mail-client-for-limited-or-blocked-internet/134" target="_blank" rel="noopener noreferrer" className="text-pink-400 hover:underline">(E)mail Client for Limited or Blocked Internet</a>
           </li>
         </ul>
       </div>

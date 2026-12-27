@@ -18,22 +18,22 @@ import type {
   MiningShare,
 } from "./types"
 
-export const ERGO_EXPLORER_API = "https://api.ergoplatform.com/api/v1"
-export const ERGO_EXPLORER_V0_API = "https://api.ergoplatform.com/api/v0"
-export const DEFILLAMA_STABLECOINS_API = "https://stablecoins.llama.fi/stablecoins?includePrices=true"
-export const DEFILLAMA_SIGMAUSD_API = "https://api.llama.fi/protocol/sigmausd"
+const ERGO_EXPLORER_API = "https://api.ergoplatform.com/api/v1"
+const ERGO_EXPLORER_V0_API = "https://api.ergoplatform.com/api/v0"
+const DEFILLAMA_STABLECOINS_API = "https://stablecoins.llama.fi/stablecoins?includePrices=true"
+const DEFILLAMA_SIGMAUSD_API = "https://api.llama.fi/protocol/sigmausd"
 export const ERGO_WATCH_REVALIDATE_SECONDS = 300
-export const ERGO_WATCH_SAMPLE_BLOCKS = 100
+const ERGO_WATCH_SAMPLE_BLOCKS = 100
 export const ERGO_WATCH_FETCH_TIMEOUT_MS = 10_000
-export const SIGMAUSD_BANK_ADDRESS =
+const SIGMAUSD_BANK_ADDRESS =
   "MUbV38YgqHy7XbsoXWF5z7EZm524Ybdwe5p9WDrbhruZRtehkRPT92imXer2eTkjwPDfboa1pR3zb3deVKVq3H7Xt98qcTqLuSBSbHb7izzo5jphEpcnqyKJ2xhmpNPVvmtbdJNdvdopPrHHDBbAGGeW7XYTQwEeoRfosXzcDtiGgw97b2aqjTsNFmZk7khBEQywjYfmoDc9nUCJMZ3vbSspnYo3LarLe55mh2Np8MNJqUN9APA6XkhZCrTTDRZb1B4krgFY1sVMswg2ceqguZRvC9pqt3tUUxmSnB24N6dowfVJKhLXwHPbrkHViBv1AKAJTmEaQW2DN1fRmD9ypXxZk8GXmYtxTtrj3BiunQ4qzUCu1eGzxSREjpkFSi2ATLSSDqUwxtRz639sHM6Lav4axoJNPCHbY8pvuBKUxgnGRex8LEGM8DeEJwaJCaoy8dBw9Lz49nq5mSsXLeoC4xpTUmp47Bh7GAZtwkaNreCu74m9rcZ8Di4w1cmdsiK1NWuDh9pJ2Bv7u3EfcurHFVqCkT3P86JUbKnXeNxCypfrWsFuYNKYqmjsix82g9vWcGMmAcu5nagxD4iET86iE2tMMfZZ5vqZNvntQswJyQqv2Wc6MTh4jQx1q2qJZCQe4QdEK63meTGbZNNKMctHQbp3gRkZYNrBtxQyVtNLR8xEY8zGp85GeQKbb37vqLXxRpGiigAdMe3XZA4hhYPmAAU5hpSMYaRAjtvvMT3bNiHRACGrfjvSsEG9G2zY5in2YWz5X9zXQLGTYRsQ4uNFkYoQRCBdjNxGv6R58Xq74zCgt19TxYZ87gPWxkXpWwTaHogG1eps8WXt8QzwJ9rVx6Vu9a5GjtcGsQxHovWmYixgBU8X9fPNJ9UQhYyAWbjtRSuVBtDAmoV1gCBEPwnYVP5GCGhCocbwoYhZkZjFZy6ws4uxVLid3FxuvhWvQrVEDYp7WRvGXbNdCbcSXnbeTrPMey1WPaXX"
-export const SIGMAUSD_BANK_BOX_API = `${ERGO_EXPLORER_API}/boxes/unspent/byAddress/${SIGMAUSD_BANK_ADDRESS}?limit=10`
-export const SIGUSD_TOKEN_ID = "03faf2cb329f2e90d6d23b58d91bbb6c046aa143261cc21f52fbe2824bfcbf04"
-export const SIGRSV_TOKEN_ID = "003bd19d0187117f130b62e1bcab0939929ff5c7709f843c5c4dd158949285d0"
-export const ERG_USD_ORACLE_NFT_ID = "011d3364de07e5a26f0c4eef0852cddb387039a921b7154ef3cab22c6eda887f"
-export const ERG_USD_ORACLE_BOX_API = `${ERGO_EXPLORER_API}/boxes/unspent/byTokenId/${ERG_USD_ORACLE_NFT_ID}?limit=5`
-export const ERGO_ASSETS_API = `${ERGO_EXPLORER_API}/assets?limit=8`
-export const ERGO_MEMPOOL_UNCONFIRMED_API = `${ERGO_EXPLORER_V0_API}/transactions/unconfirmed?limit=5`
+const SIGMAUSD_BANK_BOX_API = `${ERGO_EXPLORER_API}/boxes/unspent/byAddress/${SIGMAUSD_BANK_ADDRESS}?limit=10`
+const SIGUSD_TOKEN_ID = "03faf2cb329f2e90d6d23b58d91bbb6c046aa143261cc21f52fbe2824bfcbf04"
+const SIGRSV_TOKEN_ID = "003bd19d0187117f130b62e1bcab0939929ff5c7709f843c5c4dd158949285d0"
+const ERG_USD_ORACLE_NFT_ID = "011d3364de07e5a26f0c4eef0852cddb387039a921b7154ef3cab22c6eda887f"
+const ERG_USD_ORACLE_BOX_API = `${ERGO_EXPLORER_API}/boxes/unspent/byTokenId/${ERG_USD_ORACLE_NFT_ID}?limit=5`
+const ERGO_ASSETS_API = `${ERGO_EXPLORER_API}/assets?limit=8`
+const ERGO_MEMPOOL_UNCONFIRMED_API = `${ERGO_EXPLORER_V0_API}/transactions/unconfirmed?limit=5`
 
 const BLOCKS_PER_EPOCH = 1024
 const TARGET_BLOCK_INTERVAL_SECONDS = 120

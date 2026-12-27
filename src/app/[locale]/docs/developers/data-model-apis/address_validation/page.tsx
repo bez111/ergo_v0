@@ -1,11 +1,11 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities, react/no-children-prop */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { CodeBlock } from "@/components/ui";
+import { CodeBlock } from "@/components/ui/code-block"
 import { Eye } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/data-model-apis/address_validation")
 
 export default function AddressValidationPage() {
   return (

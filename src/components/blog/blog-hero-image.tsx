@@ -31,7 +31,7 @@ export function BlogHeroImage({ src, alt, caption, priority = true }: BlogHeroIm
         />
       </div>
       {caption && (
-        <figcaption className="mt-3 text-xs sm:text-sm text-center text-neutral-500 italic px-4">
+        <figcaption className="mt-3 text-xs sm:text-sm text-center text-neutral-400 italic px-4">
           {caption}
         </figcaption>
       )}

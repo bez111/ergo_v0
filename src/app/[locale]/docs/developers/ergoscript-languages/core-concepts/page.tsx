@@ -1,9 +1,9 @@
-"use client";
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from "react";
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/core-concepts")
 
 export default function CoreConceptsPage() {
   return (
@@ -54,11 +54,11 @@ export default function CoreConceptsPage() {
           <div className="text-cyan-400 font-semibold mb-2">Two-Step Spending Process:</div>
           <div className="space-y-3">
             <div>
-              <h4 className="font-semibold text-gray-200 mb-1">1. Reduction:</h4>
+              <h3 className="font-semibold text-gray-200 mb-1">1. Reduction:</h3>
               <p className="text-gray-300 text-sm">The prover uses the ErgoTree interpreter, which deterministically reduces the ErgoTree proposition to a compound <i>cryptographic statement</i> (aka sigma proposition, Σ-protocol) by evaluating ErgoTree over the known shared context (state of the blockchain system and a spending transaction). This step produces a value of the <a href="https://github.com/ScorexFoundation/sigmastate-interpreter/blob/develop/interpreter/shared/src/main/scala/sigmastate/Values.scala" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">SigmaBoolean</a> type.</p>
             </div>
             <div>
-              <h4 className="font-semibold text-gray-200 mb-1">2. Signing:</h4>
+              <h3 className="font-semibold text-gray-200 mb-1">2. Signing:</h3>
               <p className="text-gray-300 text-sm">The prover turns the obtained (and possibly complex) Σ-proposition into a signature with the help of a <a href="https://en.wikipedia.org/wiki/Fiat-Shamir_heuristic" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Fiat-Shamir transformation</a>. This step produces a <i>proof</i> that the party knows the secrets, such that the knowledge can be verified before the spending transaction is added to the blockchain.</p>
             </div>
           </div>
@@ -80,17 +80,17 @@ export default function CoreConceptsPage() {
 
         <div className="space-y-4">
           <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4">
-            <h4 className="font-semibold text-cyan-400 mb-2">1. Reduction</h4>
+            <h3 className="font-semibold text-cyan-400 mb-2">1. Reduction</h3>
             <p className="text-gray-300 text-sm">Same as the prover, the verifier uses the ErgoTree interpreter and deterministically produces a value of the <Link href="/docs/developers/ergoscript-languages/sigmaboolean" className="text-cyan-400 hover:underline">SigmaBoolean</Link> type. However, this step must finish the evaluation for any possible inputs within a concrete fixed time limit (aka maximum cost), which the interpreter checks.</p>
           </div>
 
           <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4">
-            <h4 className="font-semibold text-cyan-400 mb-2">2. Cost Estimation</h4>
+            <h3 className="font-semibold text-cyan-400 mb-2">2. Cost Estimation</h3>
             <p className="text-gray-300 text-sm">The verifier estimates the complexity of the cryptographic Sigma proposition (based on the size and the concrete nodes of the SigmaBoolean tree). The spending fails if the estimated cost exceeds the maximum limit.</p>
           </div>
 
           <div className="bg-neutral-900 border border-neutral-700 rounded-lg p-4">
-            <h4 className="font-semibold text-cyan-400 mb-2">3. Signature Verification</h4>
+            <h3 className="font-semibold text-cyan-400 mb-2">3. Signature Verification</h3>
             <p className="text-gray-300 text-sm">The signature checker takes:</p>
             <ol className="list-decimal pl-6 text-gray-300 text-sm mt-2 space-y-1">
               <li>The <i>proof</i></li>

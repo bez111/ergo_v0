@@ -1,24 +1,14 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Cpu, Copy, Check } from "lucide-react";
-import { InlineMath } from "react-katex";
+import { ArrowLeft, Cpu } from "lucide-react";
 import "katex/dist/katex.min.css";
 
-export default function FSMPage() {
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/examples/fsm")
 
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    });
-  };
+export default function FSMPage() {
 
   return (
     <div className="space-y-8">
@@ -91,7 +81,7 @@ export default function FSMPage() {
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`// --- Script for a box in the 'Locked' state (State 0) ---
 {
@@ -147,8 +137,7 @@ export default function FSMPage() {
 }`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`// --- Script for a box in the 'Locked' state (State 0) ---
+              <CopyButton text={`// --- Script for a box in the 'Locked' state (State 0) ---
 {
   // Constants defined: requiredPayment (Long), vendorPk (SigmaProp)
   // R4[Int] stores the state identifier (0 for Locked)
@@ -199,16 +188,7 @@ export default function FSMPage() {
   ) && vendorPk // Requires vendor signature to dispense
 
   sigmaProp(currentState == 1) && dispenseCondition
-}`, 'fsmScript')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['fsmScript'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+}`} className="absolute right-2 top-2" />
             </div>
             
             <p className="text-sm text-gray-400 italic">

@@ -2,8 +2,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { getTranslations } from "next-intl/server"
 import { getPathname } from "@/i18n/navigation"
-import { buildDocsSearchIndex, searchWithTypos } from "@/lib/docs-search-index"
+import { getAllBlogPostsWithUploaded } from "@/app/[locale]/blog/_lib/uploaded-posts"
 import { getCanonicalUrl } from "@/lib/seo/metadata"
+import { buildSiteSearchIndex } from "@/lib/site-search"
+import { searchSite } from "@/lib/site-search/match"
 
 type SearchParams = Promise<{ q?: string | string[] }>
 type LocaleParams = Promise<{ locale: string }>
@@ -24,8 +26,10 @@ export default async function SearchPage({ params, searchParams }: {
 }) {
   const [{ locale }, { q }] = await Promise.all([params, searchParams])
   const t = await getTranslations({ locale })
-  const query = (Array.isArray(q) ? q[0] : q)?.trim() || ""
-  const matches = query ? searchWithTypos(query, buildDocsSearchIndex(t, locale)) : []
+  const query = (Array.isArray(q) ? q[0] : q)?.trim().slice(0, 200) || ""
+  const matches = query
+    ? searchSite(query, buildSiteSearchIndex(t, locale, await getAllBlogPostsWithUploaded())).slice(0, 100)
+    : []
 
   return (
     <section className="mx-auto w-full max-w-3xl px-5 pb-24 pt-28 text-white sm:px-8">
@@ -45,6 +49,7 @@ export default async function SearchPage({ params, searchParams }: {
             <li key={item.href + item.title}>
               <Link href={getPathname({ locale, href: item.href })} className="block py-4 text-lg font-medium text-white hover:text-orange-300 focus-visible:outline-orange-400">
                 {item.title}
+                {item.excerpt && <span className="mt-1 line-clamp-2 text-sm font-normal text-neutral-300">{item.excerpt}</span>}
                 <span className="mt-1 block break-words text-sm font-normal text-neutral-400">{item.section}</span>
               </Link>
             </li>

@@ -1,6 +1,6 @@
-import { timingSafeEqual } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { siteConfig } from '@/config/site-config'
+import { secretsMatch } from '@/lib/security/secrets'
 
 // IndexNow protocol — instant URL submission to Bing, Yandex, Seznam, Naver, Yep.
 // Spec: https://www.indexnow.org/
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  if (expectedSecret && !constantTimeEquals(body.secret ?? '', expectedSecret)) {
+  if (expectedSecret && !secretsMatch(body.secret, expectedSecret)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 
@@ -68,6 +68,7 @@ export async function POST(req: NextRequest) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(10_000),
       }).then((r) => ({ endpoint, status: r.status }))
     )
   )
@@ -89,7 +90,9 @@ async function readLimitedJson(req: NextRequest): Promise<SubmitBody> {
   if (text.length > MAX_BODY_BYTES) {
     throw new Error('request body too large')
   }
-  return JSON.parse(text) as SubmitBody
+  const body: unknown = JSON.parse(text)
+  if (!body || typeof body !== 'object') throw new SyntaxError('expected a JSON object')
+  return body as SubmitBody
 }
 
 function isAllowedSiteUrl(value: string): boolean {
@@ -99,12 +102,6 @@ function isAllowedSiteUrl(value: string): boolean {
   } catch {
     return false
   }
-}
-
-function constantTimeEquals(actual: string, expected: string): boolean {
-  const actualBuffer = Buffer.from(actual)
-  const expectedBuffer = Buffer.from(expected)
-  return actualBuffer.length === expectedBuffer.length && timingSafeEqual(actualBuffer, expectedBuffer)
 }
 
 export async function GET() {

@@ -1,26 +1,10 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { 
-  Users, 
-  Info, 
-  Star, 
-  FileText, 
-  ExternalLink, 
-  CheckCircle, 
-  Paintbrush, 
-  Tag, 
-  Layers, 
-  Coins,
-  ChevronRight,
-  GitBranch,
-  Globe,
-  Shield,
-  Zap
-} from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { FileText, ExternalLink, Tag, Layers, Coins, ChevronRight, GitBranch } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/dex/trade-house")
 
 export default function TradeHousePage() {
   return (
@@ -138,23 +122,8 @@ export default function TradeHousePage() {
               <h4 className="font-semibold text-cyan-400 mb-2">Resources</h4>
               <ul className="list-disc pl-6 text-gray-300 text-base mb-4">
                 <li>
-                  <a href="/docs/ecosystem/financial/dex/trade-house" className="text-cyan-300 hover:underline inline-flex items-center align-baseline gap-1" target="_blank" rel="noopener noreferrer">
+                  <a href="https://github.com/ergo-auction-house" className="text-cyan-300 hover:underline inline-flex items-center align-baseline gap-1" target="_blank" rel="noopener noreferrer">
                     Source code <ExternalLink className="w-4 h-4 mb-0.5" />
-                  </a>
-                </li>
-                <li>
-                  <a href="/docs/ecosystem/financial/dex/trade-house" className="text-cyan-300 hover:underline inline-flex items-center align-baseline gap-1" target="_blank" rel="noopener noreferrer">
-                    v2 contracts <ExternalLink className="w-4 h-4 mb-0.5" />
-                  </a>
-                </li>
-                <li>
-                  <a href="/docs/ecosystem/financial/dex/trade-house" className="text-cyan-300 hover:underline inline-flex items-center align-baseline gap-1" target="_blank" rel="noopener noreferrer">
-                    Research & Development: Auction House V2 <ExternalLink className="w-4 h-4 mb-0.5" />
-                  </a>
-                </li>
-                <li>
-                  <a href="/docs/ecosystem/financial/dex/trade-house" className="text-cyan-300 hover:underline inline-flex items-center align-baseline gap-1" target="_blank" rel="noopener noreferrer">
-                    Artist Guidelines <ExternalLink className="w-4 h-4 mb-0.5" />
                   </a>
                 </li>
               </ul>

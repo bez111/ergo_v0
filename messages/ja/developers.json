@@ -5,8 +5,8 @@
       "developers": "開発者"
     },
     "seo": {
-      "title": "自律型作業の清算を実装する：ErgoScript、受領証、eUTXO パターン｜Ergo 開発者向け",
-      "description": "Fleet SDK、ErgoScript の述語、プログラム可能な信用、受領証バンドル、ウォレットポリシーを使って自律型作業の決済を構築します。テストネットの証拠を検証でき、メインネットへの移行には監査が必要です。",
+      "title": "Ergo開発者 — ErgoScript、SDK、eUTXOパターン＆API",
+      "description": "Ergoで開発するための開発者ハブ：ErgoScript、SDK、eUTXOパターン、実用的なリソース。",
       "keywords": [
         "Ergo 開発者",
         "ErgoScript",
@@ -16,24 +16,15 @@
         "Ergo SDK",
         "Fleet SDK",
         "ergo-agent-pay",
-        "自律型作業の決済",
-        "エージェントの決済受領証",
         "エージェントの支払い",
         "AI エージェント向けブロックチェーン",
-        "自律型エージェント向けブロックチェーン",
-        "マシン間決済",
-        "自律型エージェント SDK",
-        "受け入れ述語",
         "Babel Fees",
-        "プログラム可能な信用",
-        "マシン間の清算",
         "sigma-rust",
         "AppKit",
         "ブロックチェーン開発",
         "シグマプロトコル",
         "Ergo API",
         "dApp 開発",
-        "自律型作業の清算",
         "Ergo の助成金",
         "ErgoScript チュートリアル"
       ]
@@ -52,7 +43,6 @@
           "AppKit",
           "sigma-rust"
         ],
-        "proficiencyLevel": "初心者",
         "technicalAudience": "開発者、エンジニア、技術系創業者",
         "about": [
           {
@@ -110,8 +100,8 @@
     },
     "hero": {
       "badge": "開発者ハブ",
-      "title": "壊れないDeFiを開発しよう",
-      "subtitle": "Bitcoinレベルのセキュリティとスマートコントラクトの融合。再入攻撃なし。隠れた状態なし。予測可能なコスト。組み込みプライバシー。",
+      "title": "Ergoで開発する",
+      "subtitle": "AIエージェントへの支払いの例を動かし、ブラウザーでコントラクトを書けます。Ergoブロックチェーンのテスト用コイン、ツール、ドキュメントもここから。",
       "buttons": {
         "startLearning": "学習を始める",
         "browsePatterns": "パターンを探す",
@@ -124,7 +114,7 @@
       "items": [
         {
           "title": "eUTXOモデル：予想外ゼロ",
-          "description": "再入攻撃なし。MEV搾取なし。隠れたグローバル状態なし。実行前にコントラクトのコストを正確に把握できます。"
+          "description": "構造上、プロトコルレベルのリエントランシーが起きません。設計段階から MEV に強く、隠れたグローバルステートもありません。コントラクトのコストは実行前に正確にわかります。"
         },
         {
           "title": "Sigmaプロトコル：博士号不要のプライバシー",
@@ -136,7 +126,7 @@
         },
         {
           "title": "フェアローンチ：企業的なしがらみなし",
-          "description": "VCへのプレマインゼロ。財団税ゼロ。コミュニティが本当にネットワークを所有するチェーンで開発しましょう。"
+          "description": "VC向けのプレマインも、財団への継続的な徴収もありません。ネットワークが本当にコミュニティのものであるチェーンで開発できます。"
         }
       ]
     },
@@ -147,17 +137,14 @@
       "readFullDocs": "Fleet SDK完全ドキュメントを読む",
       "steps": [
         {
-          "step": 1,
           "title": "Fleet SDKをインストール",
           "description": "JavaScriptまたはTypeScriptプロジェクトにFleet SDKを追加"
         },
         {
-          "step": 2,
           "title": "Ergoに接続",
           "description": "Ergoネットワークへの接続を初期化"
         },
         {
-          "step": 3,
           "title": "トランザクションを作成",
           "description": "最初のErgoトランザクションを作成"
         }
@@ -212,7 +199,7 @@
         {
           "slug": "babel-fees",
           "title": "バベルフィー",
-          "description": "任意のトークンで手数料を支払う"
+          "description": "対応トークンでの手数料"
         },
         {
           "slug": "subblocks",
@@ -240,8 +227,7 @@
         {
           "name": "Fleet SDK",
           "language": "TypeScript / JavaScript",
-          "description": "WebアプリとNode.jsプロジェクトで最も人気のSDK",
-          "recommended": true
+          "description": "WebアプリとNode.jsプロジェクトで最も人気のSDK"
         },
         {
           "name": "AppKit",
@@ -345,8 +331,6 @@
       "snapshotTitle": "ネットワークの記録",
       "recorded": "記録日",
       "title": "ライブネットワーク",
-      "titleHighlight": "状態",
-      "subtitle": "安定したベースレイヤー＝信頼性の高いスマートコントラクト",
       "metrics": {
         "hashrate": "ハッシュレート",
         "txDay": "TX/日",
@@ -390,7 +374,7 @@
         },
         {
           "question": "開発者にとってErgoが違う点は何ですか？",
-          "answer": "Ergoが提供するもの：eUTXOモデル（再入攻撃なし、予測可能なコスト）、Sigmaプロトコル（組み込みプライバシープリミティブ）、NiPoPoW（ライトクライアント）、そして約$0.01の予測可能な手数料。スマートコントラクトは設計上より安全です。"
+          "answer": "Ergo が提供するもの：eUTXO モデル（構造上リエントランシーが起きず、コストが予測可能）、シグマプロトコル（組み込みのプライバシー）、NiPoPoWs（軽量クライアント）、約 $0.01 の予測しやすい手数料。スマートコントラクトは設計上より安全です。"
         },
         {
           "question": "ErgoScriptのコード例はどこで見つけられますか？",
@@ -413,38 +397,27 @@
       "description": "新しいSDK、ErgoScriptの機能、エコシステムの動向についての通知を受け取りましょう。"
     },
     "agentEconomy": {
-      "badge": "エージェント経済",
-      "title": "自律型エージェント向けに開発していますか？",
-      "description": "Ergo は、プログラム可能な信用、受け入れ条件、準備金を使った検証可能な取引のための決済基盤を提供します。これにより、エージェントは単純な支払いを超えた取引を行えます。",
+      "title": "AIエージェントへの支払いは、成果が承認されてから",
+      "description": "Ergoブロックチェーン上のコントラクトが、審査員3人のうち2人が成果を認めるまでお金を預かります。",
       "items": [
         {
-          "title": "エージェント経済",
-          "description": "信用、Note、プログラム可能な信頼によって Ergo が自律型経済エージェントの基盤になる仕組み。",
-          "tag": "概要"
+          "title": "仕組み",
+          "description": "Ergoブロックチェーン上のコントラクトが、審査員3人のうち2人がエージェントの成果を認めるまでお金を預かります。誰に何ができるか、手順、コントラクトがしないことを説明します。"
         },
         {
-          "title": "エージェントの支払い",
-          "description": "Reserve、Note、Tracker、Predicate の構成を Fleet SDK のコード例とともに解説します。",
-          "tag": "アーキテクチャ"
+          "title": "クイックスタート",
+          "description": "例をダウンロードしてウォレットなしで動かし、コントラクトを見て、無料のテスト用コインでErgoのテストネットワーク上でも試します。"
         },
         {
-          "title": "テストネットのデモ",
-          "description": "Ergo テストネット上で API 呼び出しへの支払い、信用システム、コミュニティ準備金の実例を確認できます。",
-          "tag": "テストネット"
+          "title": "プロジェクト",
+          "description": "Ergoでエージェント向けに開発している人たち"
         }
       ]
     }
   },
   "docs": {
     "title": "ドキュメント",
-    "subtitle": "技術ドキュメントとガイド",
-    "description": "開発者とユーザー向けの包括的なドキュメント。",
-    "sections": {
-      "gettingStarted": "はじめに",
-      "apiReference": "APIリファレンス",
-      "tutorials": "チュートリアル",
-      "examples": "サンプル"
-    }
+    "subtitle": "技術ドキュメントとガイド"
   },
   "docsMenu": {
     "introduction": {
@@ -463,252 +436,15 @@
     },
     "ecosystem": {
       "title": "エコシステム",
-      "subtitle": "Ergoエコシステムを発見する",
-      "description": "成長するErgoエコシステムを探索する",
       "infrastructure": "インフラ",
       "applications": "アプリケーション",
       "financial": "金融",
       "nfts": "NFT",
-      "seo": {
-        "title": "Ergoエコシステム — dApp、ウォレット、ツール、DeFi",
-        "description": "Ergoエコシステムを探索：分散型アプリ、ウォレット、プライバシーツール、DeFiプロトコル、SDKとインフラ。",
-        "keywords": "Ergoエコシステム、DeFi、NFT、dApp、ブロックチェーンプロジェクト",
-        "ogTitle": "Ergoエコシステム",
-        "ogDescription": "ErgoのdApp、ウォレット、インフラ、ツールのディレクトリ。"
-      },
-      "filters": {
-        "all": "すべて",
-        "defi": "DeFi",
-        "privacy": "プライバシー",
-        "infrastructure": "インフラ",
-        "nft": "NFT",
-        "gaming": "ゲーム",
-        "wallets": "ウォレット",
-        "tools": "ツール",
-        "dao": "DAO",
-        "oracles": "オラクル",
-        "stable": "ステーブル"
-      },
-      "search": {
-        "placeholder": "プロジェクトを検索...",
-        "resultsCount": "{count}件のプロジェクト"
-      },
-      "projects": {
-        "rosenBridge": {
-          "title": "Rosen Bridge",
-          "subtitle": "Ergoエコシステムをつなぐ",
-          "description": "Rosen Bridgeを使ってErgoとBitcoin、Ethereum、Cardano、BSCなどの主要ブロックチェーン間でシームレスに資産を転送。安全なウォッチャー＆ガードシステムがクロスチェーン流動性と新しいDeFiの可能性を解放します。",
-          "stats": {
-            "crossChain": {
-              "label": "クロスチェーン",
-              "value": "BTC、ETH、ADA、BSCなど"
-            },
-            "secureBridge": {
-              "label": "セキュアブリッジ",
-              "value": "ウォッチャー＆ガードモデル"
-            },
-            "unlockLiquidity": {
-              "label": "流動性の解放",
-              "value": "新市場へのアクセス"
-            }
-          },
-          "cta": "ROSEN BRIDGEを訪問"
-        },
-        "ergoMixer": {
-          "title": "ErgoMixer",
-          "subtitle": "ノンカストディアルプライバシープロトコル",
-          "description": "ゼロ知識証明を使ってERGとトークンをプライベートにミックス。ErgoMixerはクリプト空間初の非インタラクティブなノンカストディアルミキサーです。",
-          "stats": {
-            "mixedVolume": {
-              "label": "ミックス量",
-              "value": "10,000+ ERG"
-            },
-            "privacyScore": {
-              "label": "プライバシースコア",
-              "value": "99.9%"
-            },
-            "transactions": {
-              "label": "トランザクション数",
-              "value": "5,000+"
-            }
-          },
-          "cta": "ERGO上のプライバシーについて学ぶ"
-        },
-        "sigmaUSD": {
-          "title": "SigmaUSD",
-          "subtitle": "アルゴリズム型ステーブルコインプロトコル",
-          "description": "SigmaUSDはErgo上に構築された暗号資産担保型のアルゴリズム型ステーブルコインプロトコルです。従来の銀行システムや中央集権的な準備金に頼ることなく、安定した価値を分散型で生み出す手段を提供します。",
-          "stats": {
-            "stabilityScore": {
-              "label": "安定性スコア",
-              "value": "99.8%"
-            },
-            "totalSupply": {
-              "label": "総供給量",
-              "value": "$2.5M+"
-            },
-            "collateralRatio": {
-              "label": "担保率",
-              "value": "400-800%"
-            }
-          },
-          "cta": "SigmaUSDを探索する"
-        },
-        "gaming": {
-          "title": "Ergoゲームエコシステム",
-          "subtitle": "ブロックチェーンゲームプラットフォーム",
-          "description": "真の資産所有権、プレイトゥアーンの仕組み、分散型トーナメントでゲームの未来を体験しよう。Ergoの効率的で安全なブロックチェーンインフラが支えます。",
-          "stats": {
-            "activeGames": {
-              "label": "アクティブゲーム数",
-              "value": "12+"
-            },
-            "players": {
-              "label": "プレイヤー数",
-              "value": "5,000+"
-            },
-            "rewardsPaid": {
-              "label": "支払われた報酬",
-              "value": "$50K+"
-            }
-          },
-          "cta": "ERGOでゲームを始める"
-        }
-      },
       "privacy": "プライバシー",
       "ai": "AI",
       "daos": "DAO",
       "tooling": "ツール",
-      "standards": "標準",
-      "projectPage": {
-        "breadcrumbs": {
-          "ecosystem": "エコシステム"
-        },
-        "buttons": {
-          "visitProject": "プロジェクトを訪問",
-          "github": "GitHub",
-          "twitter": "Twitter",
-          "docs": "ドキュメント",
-          "community": "コミュニティ",
-          "backToEcosystem": "エコシステムに戻る"
-        },
-        "status": {
-          "operational": "稼働中",
-          "testing": "テスト中",
-          "prototype": "プロトタイプ",
-          "notOperating": "非稼働"
-        },
-        "sections": {
-          "keyFeatures": "主要機能",
-          "builtWith": "Ergo技術で構築",
-          "relatedArticles": "関連記事",
-          "viewAll": "すべて見る",
-          "faq": "よくある質問",
-          "relatedProjects": "関連する{category}プロジェクト",
-          "minRead": "{time}分で読める"
-        },
-        "cta": {
-          "title": "さらにdAppを探索",
-          "description": "DeFi、ウォレット、ツールなどErgoエコシステム全体を発見しましょう。",
-          "primaryButton": "すべてのプロジェクトを見る",
-          "secondaryButton": "開発を始める"
-        }
-      },
-      "grants": {
-        "title": "Ergoグラントプログラム",
-        "subtitle": "ブロックチェーンプロジェクトへの資金提供",
-        "description": "Ergoプロジェクトへの資金調達を受けましょう。開発者、研究者、コミュニティ構築者向けのグラント。Ergoブロックチェーン上でDeFi、インフラ、ツール、アプリケーションを開発しましょう。",
-        "lastUpdated": "最終更新",
-        "buttons": {
-          "applyNow": "今すぐ申請",
-          "viewProjects": "プロジェクトを見る"
-        },
-        "features": {
-          "title": "資金提供内容",
-          "subtitle": "Ergoエコシステムにおける革新と開発を支援",
-          "funding": {
-            "title": "開発者サポート",
-            "description": "革新的なdApp、ツール、インフラプロジェクトへの資金提供"
-          },
-          "research": {
-            "title": "研究資金",
-            "description": "学術研究とプロトコル改善のサポート"
-          },
-          "community": {
-            "title": "コミュニティプロジェクト",
-            "description": "コミュニティ主導の取り組みと教育コンテンツへのグラント"
-          },
-          "innovation": {
-            "title": "イノベーショングラント",
-            "description": "画期的なアイデアと実験的プロジェクトへの特別資金"
-          }
-        },
-        "cta": {
-          "title": "Ergoで開発する準備はできていますか？",
-          "subtitle": "プロジェクト提案の準備を始め、最新情報を得るためにコミュニティに参加しましょう",
-          "buttons": {
-            "applyGrant": "グラントに申請",
-            "joinCommunity": "コミュニティに参加"
-          }
-        },
-        "seo": {
-          "title": "Ergoグラントプログラム | ブロックチェーンプロジェクトへの資金提供",
-          "description": "Ergoプロジェクトへの資金調達を受けましょう。開発者、研究者、コミュニティ構築者向けのグラント。Ergoブロックチェーン上でDeFi、インフラ、ツール、アプリケーションを開発しましょう。",
-          "ogTitle": "Ergoグラント - ブロックチェーンイノベーションに資金を",
-          "ogDescription": "Ergoで開発するためのグラントに申請。開発者、研究者、コミュニティの取り組みへの支援。",
-          "twitterTitle": "Ergoグラントプログラム | 資金を得よう",
-          "twitterDescription": "Ergoで開発する開発者への資金提供。今日グラントに申請しましょう。"
-        },
-        "whatToExpect": "期待できること",
-        "grantsFeatures": "グラントプログラムの特徴",
-        "supportingInnovation": "Ergoエコシステムにおける革新と開発を支援"
-      },
-      "infographicPage": {
-        "breadcrumbs": {
-          "infographics": "インフォグラフィック"
-        },
-        "meta": {
-          "minRead": "{time}分で読める"
-        },
-        "image": {
-          "clickToEnlarge": "クリックして拡大",
-          "fullSize": "フルサイズ"
-        },
-        "share": {
-          "title": "このインフォグラフィックをシェア",
-          "subtitle": "他の人がErgoを発見する手助けをしましょう",
-          "telegram": "Telegram",
-          "pinterest": "Pinterest",
-          "download": "ダウンロード",
-          "copyLink": "リンクをコピー",
-          "copied": "コピーしました！"
-        },
-        "sections": {
-          "about": "このインフォグラフィックについて",
-          "systemsCompared": "比較されたシステム",
-          "keyPoints": "重要なポイント",
-          "howToRead": "このインフォグラフィックの読み方",
-          "relatedTopics": "関連トピック"
-        },
-        "cta": {
-          "title": "さらにErgoインフォグラフィックを探索",
-          "description": "ErgoのPoW、eUTXOスマートコントラクト、ストレージレント、プライバシーなどのビジュアルガイドを発見しましょう。",
-          "button": "すべてのインフォグラフィックを見る"
-        }
-      },
-      "map": {
-        "title": "Ergoエコシステムマップ",
-        "subtitle": "インタラクティブDeFi＆dAppディレクトリ",
-        "description": "Ergoエコシステム全体をビジュアルで探索。DeFiプロトコル、NFTプラットフォーム、ウォレット、インフラ、開発者ツールのインタラクティブマップ。50以上のアクティブなプロジェクトを発見しましょう。",
-        "seo": {
-          "title": "Ergoエコシステムマップ | インタラクティブDeFi＆dAppディレクトリ",
-          "description": "Ergoエコシステム全体をビジュアルで探索。DeFiプロトコル、NFTプラットフォーム、ウォレット、インフラ、開発者ツールのインタラクティブマップ。50以上のアクティブなプロジェクトを発見しましょう。",
-          "ogTitle": "インタラクティブErgoエコシステムマップ | 50以上のプロジェクト",
-          "ogDescription": "すべてのErgoプロジェクトのビジュアル探索。DeFi、NFT、ウォレット、インフラをマッピング。",
-          "twitterTitle": "Ergoエコシステムマップ | ビジュアルプロジェクトエクスプローラー",
-          "twitterDescription": "50以上のErgoプロジェクトのインタラクティブビジュアライゼーション。DeFi、NFT、インフラを探索。"
-        }
-      }
+      "standards": "標準"
     },
     "developers": {
       "title": "開発者",
@@ -732,289 +468,9 @@
       "hardware": "ハードウェア",
       "software": "ソフトウェア",
       "troubleshooting": "トラブルシューティング"
-    },
-    "features": {
-      "ergoscript": {
-        "title": "ErgoScript",
-        "description": "プログラマブルマネーのための安全な宣言型言語",
-        "details": {
-          "verification": {
-            "title": "形式検証",
-            "description": "数学的に証明可能なコントラクト動作"
-          },
-          "privacy": {
-            "title": "組み込みプライバシー",
-            "description": "ゼロ知識証明と機密トランザクション"
-          },
-          "safety": {
-            "title": "型安全性",
-            "description": "コンパイル時の保証でランタイムエラーを防止"
-          }
-        }
-      },
-      "autolykos": {
-        "title": "Autolykos",
-        "description": "ASIC耐性プルーフ・オブ・ワークアルゴリズム",
-        "details": {
-          "efficiency": {
-            "title": "エネルギー効率",
-            "description": "従来のPoWアルゴリズムより効率的"
-          },
-          "solo": {
-            "title": "ソロマイニング対応",
-            "description": "プールだけでなく個人のマイナーにも対応した設計"
-          },
-          "asic": {
-            "title": "ASIC耐性",
-            "description": "メモリハードアルゴリズムがASICの支配を防ぐ"
-          }
-        }
-      },
-      "eutxo": {
-        "title": "拡張UTXO",
-        "description": "Bitcoinライクなセキュリティを持つ並列スマートコントラクト",
-        "details": {
-          "parallel": {
-            "title": "並列実行",
-            "description": "複数のコントラクトが競合なく同時に実行"
-          },
-          "composability": {
-            "title": "コンポーザビリティ",
-            "description": "コントラクトをレゴブロックのように組み合わせ可能"
-          },
-          "security": {
-            "title": "セキュリティ",
-            "description": "再入攻撃とグローバル状態の問題を排除"
-          }
-        }
-      },
-      "storageRent": {
-        "title": "ストレージレント",
-        "description": "持続可能なブロックチェーン経済",
-        "details": {
-          "sustainable": {
-            "title": "持続可能な成長",
-            "description": "ブロックチェーンの無制限な成長を防止"
-          },
-          "rewards": {
-            "title": "永続的な報酬",
-            "description": "エミッション終了後もマイナーが手数料を獲得"
-          },
-          "prevention": {
-            "title": "肥大化防止",
-            "description": "放棄された資金の自動クリーンアップ"
-          }
-        }
-      },
-      "sigmaProtocols": {
-        "title": "Sigmaプロトコル",
-        "description": "高度な暗号プリミティブ",
-        "details": {
-          "optionalPrivacy": {
-            "title": "オプションのプライバシー",
-            "description": "透明なトランザクションとプライベートなトランザクションを選択"
-          },
-          "advancedSecurity": {
-            "title": "高度なセキュリティ",
-            "description": "ゼロ知識証明と閾値署名"
-          },
-          "developerFriendly": {
-            "title": "開発者フレンドリー",
-            "description": "dApp向けの組み込み暗号ツール"
-          }
-        }
-      },
-      "nipopows": {
-        "title": "NIPoPoWs",
-        "description": "プルーフ・オブ・ワークの非インタラクティブ証明",
-        "details": {
-          "instantMobileSync": {
-            "title": "即時モバイル同期",
-            "description": "ライトクライアントが数時間ではなく数秒で同期"
-          },
-          "trustlessBridges": {
-            "title": "トラストレスブリッジ",
-            "description": "信頼できる第三者なしのクロスチェーンブリッジ"
-          },
-          "cryptographicSecurity": {
-            "title": "暗号セキュリティ",
-            "description": "数学的に証明されたセキュリティ保証"
-          }
-        }
-      },
-      "subblocks": {
-        "title": "サブブロック",
-        "description": "L1セキュリティによるサブ秒確認",
-        "details": {
-          "subSecondConfirmations": {
-            "title": "サブ秒確認",
-            "description": "支払いがミリ秒で確認"
-          },
-          "layer1Security": {
-            "title": "レイヤー1セキュリティ",
-            "description": "メインブロックチェーンと同じセキュリティ"
-          },
-          "seamlessIntegration": {
-            "title": "シームレスな統合",
-            "description": "既存のErgoインフラと連携"
-          }
-        }
-      },
-      "nativeTokens": {
-        "title": "ネイティブトークン",
-        "description": "ファーストクラスのデジタル資産",
-        "details": {
-          "oneClickCreation": {
-            "title": "ワンクリック作成",
-            "description": "1つのトランザクションでトークンを発行"
-          },
-          "defiReady": {
-            "title": "DeFi対応",
-            "description": "すべてのDeFiプロトコルとネイティブ互換"
-          },
-          "trueNativeAssets": {
-            "title": "真のネイティブ資産",
-            "description": "コントラクトベースではなくプロトコルレベルのセキュリティ"
-          }
-        }
-      },
-      "oraclePools": {
-        "title": "オラクルプール",
-        "description": "分散型データフィード",
-        "details": {
-          "reliablePriceFeeds": {
-            "title": "信頼性の高い価格フィード",
-            "description": "正確で改ざん防止された価格データ"
-          },
-          "universalCompatibility": {
-            "title": "ユニバーサル互換性",
-            "description": "あらゆるスマートコントラクトで動作"
-          },
-          "fullyDecentralized": {
-            "title": "完全分散化",
-            "description": "単一障害点や制御点なし"
-          }
-        }
-      },
-      "velvetForks": {
-        "title": "ベルベットフォーク",
-        "description": "スムーズなプロトコルアップグレード",
-        "details": {
-          "backwardCompatible": {
-            "title": "後方互換性",
-            "description": "既存のコントラクトが引き続き機能"
-          },
-          "futureProof": {
-            "title": "将来性",
-            "description": "新機能の段階的な採用を可能にする"
-          },
-          "gradualAdoption": {
-            "title": "段階的採用",
-            "description": "変更は即座にではなく時間をかけて有効化"
-          }
-        }
-      },
-      "adaptiveEmission": {
-        "title": "アダプティブエミッション",
-        "description": "柔軟な金融政策",
-        "details": {
-          "parameterTuning": {
-            "title": "パラメータ調整",
-            "description": "コミュニティがエミッションパラメータを調整可能"
-          },
-          "economicFlexibility": {
-            "title": "経済的柔軟性",
-            "description": "変化する経済状況に対応"
-          },
-          "communityInput": {
-            "title": "コミュニティ参加",
-            "description": "金融政策の民主的なガバナンス"
-          }
-        }
-      }
-    },
-    "map": {
-      "title": "テクノロジーアーキテクチャマップ",
-      "subtitle": "Ergoのテクノロジーがどのように連携するかのインタラクティブビジュアライゼーション",
-      "seo": {
-        "title": "Ergoテクノロジーマップ | インタラクティブブロックチェーンアーキテクチャビジュアライゼーション",
-        "description": "インタラクティブマップを通じてErgoのテクノロジーエコシステムを探索。ErgoScript、Autolykos、eUTXO、Sigmaプロトコルなどのコンポーネントがどのように接続して強力なブロックチェーンプラットフォームを作るかを見てみましょう。",
-        "keywords": "Ergoテクノロジーマップ、ブロックチェーンアーキテクチャ、インタラクティブビジュアライゼーション、ErgoScript接続、テクノロジーエコシステム、ブロックチェーンコンポーネント",
-        "ogTitle": "Ergoテクノロジーマップ - インタラクティブアーキテクチャ概要",
-        "ogDescription": "包括的なテクノロジーマップでErgoの高度な技術がどのように接続・相互作用するかを視覚化。",
-        "ogAlt": "Ergoテクノロジーアーキテクチャマップ",
-        "twitterTitle": "ErgoのテクノロジーマップをExplore",
-        "twitterDescription": "Ergoのブロックチェーンアーキテクチャとコンポーネント接続のインタラクティブビジュアライゼーション。"
-      },
-      "categories": {
-        "all": "すべての技術",
-        "core": "コア技術",
-        "consensus": "コンセンサス",
-        "features": "機能",
-        "infrastructure": "インフラ"
-      },
-      "legend": {
-        "title": "凡例",
-        "core": "コア技術",
-        "consensus": "コンセンサスメカニズム",
-        "features": "高度な機能",
-        "infrastructure": "インフラレイヤー",
-        "directConnection": "直接統合",
-        "relation": "関連技術"
-      },
-      "details": {
-        "keyFeatures": "主要機能",
-        "connections": "接続された技術",
-        "learnMore": "詳しく見る",
-        "close": "閉じる"
-      }
     }
   },
   "docsResources": {},
-  "playground": {
-    "title": "ライブプレイグラウンド",
-    "interactive": "インタラクティブ",
-    "reset": "リセット",
-    "component": "コンポーネント",
-    "codeEditor": "コードエディタ",
-    "livePreview": "ライブプレビュー",
-    "properties": {
-      "variant": "バリアント",
-      "size": "サイズ",
-      "disabled": "無効",
-      "loading": "ローディング",
-      "hoverable": "ホバー可能",
-      "bordered": "ボーダーあり"
-    },
-    "templates": {
-      "primaryButton": "プライマリボタン",
-      "featureCard": "フィーチャーカード",
-      "statusBadge": "ステータスバッジ"
-    },
-    "editCode": "コードを編集してライブプレビューを確認",
-    "errorRendering": "コンポーネントのレンダリングエラー",
-    "codeEmpty": "コードを入力してください",
-    "enable": "有効化",
-    "poweredBy": "Ergo UI Kitが提供",
-    "components": {
-      "button": "ボタン",
-      "card": "カード",
-      "badge": "バッジ",
-      "grid": "グリッド"
-    },
-    "variants": {
-      "default": "デフォルト",
-      "outline": "アウトライン",
-      "ghost": "ゴースト",
-      "destructive": "デストラクティブ"
-    },
-    "sizes": {
-      "sm": "小",
-      "default": "デフォルト",
-      "lg": "大",
-      "icon": "アイコン"
-    }
-  },
   "resources": {
     "ergoscript": {
       "title": "ErgoScriptチュートリアルシリーズ",
@@ -1034,8 +490,5 @@
       "difficulty": "上級",
       "duration": "様々"
     }
-  },
-  "sections": {
-    "learningResources": "学習リソース"
   }
 }

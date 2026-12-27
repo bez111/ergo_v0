@@ -1,11 +1,33 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React, { useState } from "react";
-import { Flag, TrendingUp, Layers, Users, BookOpen, Link2, ExternalLink, ListChecks, Calendar, Star, Wrench, Shield, Coins, Swords, Network, Book, Zap, Trophy, MessageSquare, Target, BarChart3, Cpu, GitBranch, Lock, ArrowRight, CheckCircle, Database, AlertTriangle, HardDrive, RefreshCw, Lightbulb } from "lucide-react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Flag,
+  TrendingUp,
+  Layers,
+  Users,
+  Star,
+  Shield,
+  Coins,
+  Network,
+  Zap,
+  Trophy,
+  MessageSquare,
+  BarChart3,
+  Cpu,
+  GitBranch,
+  Lock,
+  ArrowRight,
+  CheckCircle,
+  Database,
+  HardDrive,
+  RefreshCw,
+  Lightbulb,
+} from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+export const metadata = docsMetadata("/docs/introduction/roadmap")
 
 // Main tabs for the roadmap page
 const MAIN_TABS = [
@@ -19,7 +41,7 @@ const MAIN_TABS = [
 export default function RoadmapPage() {
   return (
     <Tabs defaultValue="roadmap" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         {MAIN_TABS.map(({ key, label, icon: Icon }) => (
           <TabsTrigger key={key} value={key} className="flex items-center gap-2 justify-center">
             <Icon className="w-4 h-4" /> {label}
@@ -194,21 +216,21 @@ export default function RoadmapPage() {
               Ergo's innovative approach to scalability sets it apart from other blockchain technologies. Unlike Ethereum's Account model, Ergo's eUTXO employs a unique strategy: transactions are created off-chain, and validation checks are conducted on-chain.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-              <Link href="/docs/introduction/roadmap" className="bg-gray-800 rounded-lg p-4 hover:bg-gray-700 transition-colors">
+              <div className="bg-gray-800 rounded-lg p-4">
                 <Network className="w-8 h-8 text-blue-400 mb-2" />
                 <h4 className="font-bold text-white">Layer 0</h4>
                 <p className="text-gray-400 text-sm">Network/P2P Layer</p>
-              </Link>
-              <Link href="/docs/introduction/roadmap" className="bg-gray-800 rounded-lg p-4 hover:bg-gray-700 transition-colors">
+              </div>
+              <div className="bg-gray-800 rounded-lg p-4">
                 <Layers className="w-8 h-8 text-green-400 mb-2" />
                 <h4 className="font-bold text-white">Layer 1</h4>
                 <p className="text-gray-400 text-sm">Core Blockchain Layer</p>
-              </Link>
-              <Link href="/docs/introduction/roadmap" className="bg-gray-800 rounded-lg p-4 hover:bg-gray-700 transition-colors">
+              </div>
+              <div className="bg-gray-800 rounded-lg p-4">
                 <Zap className="w-8 h-8 text-purple-400 mb-2" />
                 <h4 className="font-bold text-white">Layer 2</h4>
                 <p className="text-gray-400 text-sm">Off-chain Layer</p>
-              </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -401,7 +423,7 @@ export default function RoadmapPage() {
             <p className="text-gray-400 max-w-3xl mx-auto">
               Every new addition to the DeFi ecosystem contributes to the expansion of trustless collateral, the decentralized monetary base, and the supply of derivative assets.
             </p>
-            <p className="text-sm text-gray-500 max-w-2xl mx-auto mt-4">
+            <p className="text-sm text-gray-400 max-w-2xl mx-auto mt-4">
               Live status, audit posture and last-verified date for each project live in the canonical{" "}
               <Link href="/ecosystem" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
                 ecosystem registry
@@ -416,7 +438,7 @@ export default function RoadmapPage() {
               {/* Decentralized Exchanges */}
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-brand-primary-500/30 transition-all duration-300 group cursor-pointer">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
                     <ArrowRight className="w-5 h-5 text-brand-primary-400 group-hover:scale-110 transition-transform duration-200" />
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-brand-primary-400 transition-colors duration-200">
@@ -450,7 +472,7 @@ export default function RoadmapPage() {
               {/* Stablecoins */}
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-brand-primary-500/30 transition-all duration-300 group cursor-pointer">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
                     <Shield className="w-5 h-5 text-brand-primary-400 group-hover:scale-110 transition-transform duration-200" />
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-brand-primary-400 transition-colors duration-200">
@@ -480,7 +502,7 @@ export default function RoadmapPage() {
               {/* Lending and Borrowing */}
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-brand-primary-500/30 transition-all duration-300 group cursor-pointer">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
                     <TrendingUp className="w-5 h-5 text-brand-primary-400 group-hover:scale-110 transition-transform duration-200" />
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-brand-primary-400 transition-colors duration-200">
@@ -510,7 +532,7 @@ export default function RoadmapPage() {
               {/* Gaming and Metaverse */}
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-brand-primary-500/30 transition-all duration-300 group cursor-pointer">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
                     <Trophy className="w-5 h-5 text-brand-primary-400 group-hover:scale-110 transition-transform duration-200" />
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-brand-primary-400 transition-colors duration-200">
@@ -536,7 +558,7 @@ export default function RoadmapPage() {
               {/* Derivatives */}
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-brand-primary-500/30 transition-all duration-300 group cursor-pointer">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
                     <BarChart3 className="w-5 h-5 text-brand-primary-400 group-hover:scale-110 transition-transform duration-200" />
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-brand-primary-400 transition-colors duration-200">
@@ -566,7 +588,7 @@ export default function RoadmapPage() {
               {/* Interoperability */}
               <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 hover:border-brand-primary-500/30 transition-all duration-300 group cursor-pointer">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 bg-brand-primary-500/20 border border-brand-primary-500/30 rounded-xl flex items-center justify-center">
                     <Network className="w-5 h-5 text-brand-primary-400 group-hover:scale-110 transition-transform duration-200" />
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-brand-primary-400 transition-colors duration-200">

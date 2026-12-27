@@ -2,355 +2,48 @@
   "use": {
     "defi": {
       "seo": {
-        "title": "Ergo 上的 DeFi — 即將推出",
-        "description": "探索 Ergo 上的去中心化金融機會。先進的 DeFi 協議、收益策略和金融基礎設施 — 即將推出。",
-        "keywords": "Ergo DeFi, 去中心化金融, 流動性挖礦, 流動性池, 智能合約, 區塊鏈金融",
-        "ogTitle": "Ergo 上的 DeFi — 即將推出",
-        "ogDescription": "Ergo 上的先進 DeFi 協議和金融基礎設施 — 即將推出。",
-        "ogAlt": "Ergo DeFi — 即將推出",
-        "twitterTitle": "Ergo 上的 DeFi — 即將推出",
-        "twitterDescription": "Ergo 上的先進 DeFi 協議和金融基礎設施 — 即將推出。"
-      }
+        "title": "Ergo 上的 DeFi：專案及其狀態",
+        "description": "Ergo 上的穩定幣、借貸、代幣交易和群眾募資：哪些專案正在運作，哪些在測試，哪些已經關閉。"
+      },
+      "title": "Ergo 上的 DeFi",
+      "intro": "在 Ergo 智能合約上運作的穩定幣、借貸、代幣交易和群眾募資專案。每個專案都標明目前狀態。",
+      "risk": "智能合約可能含有錯誤，而且這些專案的獨立審計尚未獲得確認。請先查看狀態，並從小額開始。",
+      "working": "運作中",
+      "testing": "測試中或原型",
+      "closed": "已關閉",
+      "checked": "狀態查核日期：{date}",
+      "all": "所有專案",
+      "wallet": "選擇錢包"
     },
     "guides": {
-      "title": "Ergo 指南",
-      "subtitle": "透過全面的指南掌握 Ergo 生態系統，從錢包設定到進階智能合約開發。",
       "seo": {
-        "title": "Ergo 使用者指南｜錢包、DeFi、挖礦與交易教學",
-        "description": "完整的 Ergo 使用者指南合集。學習如何使用錢包、在 DEX 上交易、挖掘 ERG、質押代幣並探索生態系統。適合所有程度的逐步教學。",
-        "keywords": "ergo 指南, ergo 教學, 如何使用 ergo, ergo 錢包指南, defi 教學, 挖礦指南, 交易指南, 區塊鏈教學",
-        "ogTitle": "Ergo 使用者指南 - 完整教學合集",
-        "ogDescription": "透過我們的全面指南掌握 Ergo。錢包、DeFi、挖礦等。",
-        "twitterTitle": "Ergo 指南｜學習使用 Ergo 生態系統",
-        "twitterDescription": "Ergo 錢包、DeFi、挖礦與交易的逐步教學。"
+        "description": "完整的 Ergo 使用者指南合集。學習如何使用錢包、在 DEX 上交易、挖掘 ERG、質押代幣並探索生態系統。適合所有程度的逐步教學。"
       },
       "filters": {
-        "allGuides": "所有指南",
-        "categoryGuides": "{category} 指南",
         "noGuides": {
-          "title": "未找到指南",
-          "description": "請嘗試調整搜尋或篩選條件",
-          "clearFilters": "清除篩選"
+          "description": "請嘗試調整搜尋或篩選條件"
         }
       },
       "schema": {
         "collection": {
-          "name": "Ergo 使用者指南合集",
           "description": "使用 Ergo 區塊鏈的完整教學合集",
           "guides": {
             "wallet": {
-              "name": "錢包設定指南",
               "description": "如何設定和使用 Ergo 錢包"
             },
             "defi": {
-              "name": "DeFi 交易指南",
               "description": "如何在 Ergo DEX 上交易"
             },
             "mining": {
-              "name": "挖礦設定指南",
               "description": "如何開始挖掘 ERG"
             },
             "nft": {
-              "name": "NFT 指南",
               "description": "如何在 Ergo 上買賣 NFT"
             }
           }
         },
-        "faq": {
-          "available": {
-            "question": "Ergo 有哪些可用的指南？",
-            "answer": "我們提供錢包設定、DeFi 交易、挖礦、NFT 市場、治理參與及開發者工具的全面指南。"
-          },
-          "beginners": {
-            "question": "這些指南適合初學者嗎？",
-            "answer": "是的，我們的指南適合各個程度，提供清晰的逐步說明、截圖以及適用的影片教學。"
-          },
-          "updates": {
-            "question": "指南多久更新一次？",
-            "answer": "指南會定期更新，以反映 Ergo 生態系統中的最新功能、協議和最佳實踐。"
-          },
-          "help": {
-            "question": "如果遇到困難，我可以在哪裡獲得幫助？",
-            "answer": "加入我們的 Discord 或 Telegram 社群獲得即時支援，或查看每個指南中的常見問題部分。"
-          }
-        },
         "learningResource": {
-          "name": "Ergo 使用者指南庫",
-          "description": "使用 Ergo 區塊鏈應用程式的教育資源",
-          "level": "初學者到進階",
-          "teaches": "加密貨幣錢包、DeFi 交易、區塊鏈挖礦、NFT 交易、智能合約互動"
-        }
-      }
-    },
-    "babelFees": {
-      "title": "Babel 費用",
-      "subtitle": "使用任何代幣支付交易費用，而非僅限 ERG。為 Ergo 用戶帶來革命性的靈活性。",
-      "description": "Babel 費用（EIP-0019）使用原生代幣實現無縫費用支付，提升整個生態系統的用戶體驗和代幣實用性。",
-      "seo": {
-        "title": "Ergo 上的 Babel 費用｜使用任何代幣支付交易費用",
-        "description": "了解 Ergo 上的 Babel 費用 - 使用任何代幣支付交易費用。了解這一創新功能如何提升用戶體驗和代幣實用性。",
-        "keywords": "babel 費用, ergo 交易費用, 用代幣支付費用, defi 費用, 區塊鏈費用, ergo babel, 代幣費用, gas 費用替代方案",
-        "ogTitle": "Ergo 上的 Babel 費用",
-        "ogDescription": "在 Ergo 上使用任何代幣支付交易費用。提升用戶體驗和代幣實用性。",
-        "twitterTitle": "Ergo 上的 Babel 費用",
-        "twitterDescription": "在 Ergo 上使用任何代幣支付交易費用"
-      },
-      "buttons": {
-        "howItWorks": "運作方式",
-        "eip0019": "EIP-0019"
-      },
-      "feeOptions": {
-        "title": "費用支付選項",
-        "options": {
-          "erg": {
-            "name": "ERG（原生）",
-            "description": "傳統區塊鏈費用"
-          },
-          "anyToken": {
-            "name": "任何代幣",
-            "description": "使用項目代幣支付"
-          },
-          "autoExchange": {
-            "name": "自動兌換",
-            "description": "無縫代幣轉 ERG 轉換"
-          }
-        }
-      },
-      "whyFees": {
-        "title": "為什麼 Ergo 上的交易費用是必要的？",
-        "description": "與大多數區塊鏈一樣，Ergo 上的交易費用發揮著關鍵作用。它們的用途包括：",
-        "reasons": {
-          "miners": {
-            "title": "獎勵礦工",
-            "description": "礦工花費計算資源處理交易並保障網路安全。費用是他們報酬的一部分。"
-          },
-          "spam": {
-            "title": "防止垃圾交易",
-            "description": "費用使大量發送無用交易在經濟上不可行，保護網路免受擁塞。"
-          },
-          "network": {
-            "title": "網路運營",
-            "description": "它們有助於維護健康和功能性的基礎設施。"
-          }
-        },
-        "standardPayment": {
-          "title": "ERG 標準支付",
-          "description": "通常，Ergo 網路上的交易費用以平台原生幣 ERG 支付。費用金額取決於交易的位元組「大小」和目前網路擁塞情況，但一般而言，由於 eUTXO 模型，Ergo 費用旨在保持可預測性。"
-        }
-      },
-      "introduction": {
-        "title": "介紹 Babel 費用（EIP-0019）：靈活的費用支付",
-        "whatAre": {
-          "title": "什麼是 Babel 費用？",
-          "description": "Babel 費用是 Ergo 上的一種創新機制，允許用戶使用在 Ergo 區塊鏈上發行的原生代幣而非 ERG 來支付交易費用。想像一下，支付郵資不僅可以用現金（ERG），還可以用有價值的收藏品郵票（您的代幣）。"
-        },
-        "whyCreated": {
-          "title": "為什麼創建 Babel 費用？（解決的問題）",
-          "reasons": {
-            "ux": {
-              "title": "改善用戶體驗（UX）",
-              "description": "持有特定代幣（例如特定 dApp 的代幣）的用戶可能不總是有足夠的 ERG 隨時支付費用。這造成了摩擦和障礙。"
-            },
-            "utility": {
-              "title": "提升代幣實用性",
-              "description": "Babel 費用顯著提升了 Ergo 原生代幣的實用性，因為它們可用於基本網路操作——支付費用。"
-            },
-            "accessibility": {
-              "title": "dApp 可及性",
-              "description": "簡化與大量使用自身原生代幣的去中心化應用程式的互動。"
-            }
-          }
-        }
-      },
-      "howItWorks": {
-        "title": "Babel 費用的運作方式（簡化說明）",
-        "description": "Babel 費用機制相當優雅，不需要對費用最終如何收取的核心協議進行更改（網路仍以 ERG 收取費用）。",
-        "processFlow": {
-          "title": "Babel 費用流程",
-          "steps": {
-            "userOffer": "用戶提供代幣",
-            "intermediaryDetects": "中間商檢測",
-            "ergFeePaid": "ERG 費用已支付"
-          }
-        },
-        "details": {
-          "userOffer": {
-            "title": "用戶的提案",
-            "description": "希望用代幣支付費用的用戶在其交易中創建一個特殊的「輸出」，通常稱為「Babel 費用盒」。在這個盒子中，他們提供一定數量的代幣，換取其他人支付其 ERG 費用。"
-          },
-          "intermediaries": {
-            "title": "中間商的角色（礦工、機器人、服務）",
-            "steps": {
-              "detecting": {
-                "title": "1. 檢測提案",
-                "description": "礦工或專業機器人/服務（中間商）掃描網路以尋找這些「Babel 費用盒」。"
-              },
-              "executing": {
-                "title": "2. 執行兌換",
-                "description": "如果代幣提案有利可圖（即提供代幣的市場價值大於或等於 ERG 費用金額加上中間商的小額利潤），中間商便「履行」此提案。"
-              },
-              "paying": {
-                "title": "3. 支付 ERG 費用",
-                "description": "中間商從「Babel 費用盒」中取出提供的代幣，並向將交易包含在區塊中的礦工支付所需的 ERG 交易費用。"
-              }
-            }
-          },
-          "market": {
-            "title": "市場機制",
-            "description": "特定代幣的 Babel 費用有效性取決於是否存在其「市場」——即必須有中間商願意以特定匯率接受這些代幣換取 ERG。代幣越受歡迎，被接受用於費用支付的可能性越高。"
-          }
-        }
-      },
-      "benefits": {
-        "title": "Babel 費用的優勢",
-        "categories": {
-          "users": {
-            "title": "對用戶而言",
-            "benefits": {
-              "convenience": {
-                "title": "便利性",
-                "description": "能夠用您已擁有的代幣支付費用，無需先將其兌換為 ERG。"
-              },
-              "friction": {
-                "title": "減少摩擦",
-                "description": "簡化以自身代幣為核心的 dApp 的使用。"
-              }
-            }
-          },
-          "developers": {
-            "title": "對代幣發行者／dApp 開發者而言",
-            "benefits": {
-              "utility": {
-                "title": "提升代幣實用性",
-                "description": "使其代幣在生態系統中更受需求並更加整合。"
-              },
-              "ux": {
-                "title": "改善用戶體驗",
-                "description": "為其應用程式用戶提供更好的體驗。"
-              }
-            }
-          },
-          "ecosystem": {
-            "title": "對 Ergo 生態系統而言",
-            "benefits": {
-              "userFriendly": "更加用戶友好且多元化的平台。",
-              "tokenEconomy": "促進活躍代幣經濟的發展。"
-            }
-          }
-        }
-      },
-      "practicalConsiderations": {
-        "title": "用戶的實際考量",
-        "considerations": {
-          "walletSupport": {
-            "title": "錢包支援",
-            "description": "了解哪些 Ergo 錢包（例如 Nautilus 錢包或其他錢包）和 dApp 支援使用 Babel 費用創建交易。此功能可能並非所有錢包都提供。"
-          },
-          "tokenAcceptance": {
-            "title": "代幣接受度",
-            "description": "並非所有代幣都會被自動接受。這取決於中間商是否願意將其兌換為 ERG。"
-          },
-          "exchangeRates": {
-            "title": "匯率",
-            "description": "您的代幣被接受以支付 ERG 費用的「價格」或匯率將由市場條件和中間商提案決定。"
-          },
-          "howToUse": {
-            "title": "如何使用",
-            "description": "在相容錢包或 dApp 中構建交易時，您可能會看到選擇代幣支付費用的選項。介面通常會根據目前市場匯率顯示所需的代幣數量。"
-          }
-        }
-      },
-      "currentStatus": {
-        "title": "Babel 費用的目前狀態與未來發展",
-        "alert": {
-          "title": "重要說明",
-          "description": "本節反映了 Babel 費用的目前實施狀態。採用率和可用性可能因錢包支援和中間商參與情況而異。"
-        },
-        "questions": {
-          "adoption": "礦工/中間商目前對 Babel 費用的採用程度如何？",
-          "markets": "是否有活躍且流動的「市場」供許多代幣用於 Babel 費用？",
-          "development": "是否有進行中的工作以改善或擴展 Babel 費用機制？"
-        },
-        "checkUpdates": "查看 EIP-0019 的最新更新"
-      },
-      "comparison": {
-        "title": "比較：ERG 費用與 Babel 費用",
-        "ergFees": {
-          "title": "ERG 費用",
-          "features": {
-            "accepted": "始終被接受用於費用支付",
-            "reliable": "主要且最可靠的方式",
-            "stable": "可預測且穩定",
-            "supported": "所有錢包和 dApp 均支援"
-          }
-        },
-        "babelFees": {
-          "title": "Babel 費用",
-          "features": {
-            "flexibility": "提供靈活性和便利性",
-            "availability": "可用性取決於代幣市場需求",
-            "intermediary": "需要中間商參與",
-            "rates": "可能有可變匯率"
-          }
-        }
-      },
-      "conclusion": {
-        "title": "結論",
-        "description": "Babel 費用是展示 Ergo 靈活性和以用戶為中心方法的重要創新。它們有助於創建更便利、更多元化的生態系統。",
-        "note": "密切關注您的錢包和喜愛 dApp 的更新，了解其對此功能的支援！"
-      },
-      "cta": {
-        "title": "準備好使用 Babel 費用了嗎？",
-        "subtitle": "體驗使用任何代幣支付交易費用的靈活性",
-        "buttons": {
-          "exploreWallets": "探索支援的錢包",
-          "learnMore": "進一步了解 EIP-0019"
-        }
-      },
-      "schema": {
-        "techArticle": {
-          "headline": "Babel 費用：使用任何代幣支付交易費用",
-          "description": "Ergo Babel 費用系統靈活交易費用支付的技術指南",
-          "about": {
-            "name": "區塊鏈交易費用",
-            "description": "區塊鏈中的替代費用支付方式"
-          }
-        },
-        "faq": {
-          "whatAre": {
-            "question": "什麼是 Babel 費用？",
-            "answer": "Babel 費用允許用戶使用任何代幣而非 ERG 在 Ergo 上支付交易費用，消除了持有 ERG 支付費用的需求，使 DeFi 更易於訪問。"
-          },
-          "howWork": {
-            "question": "Babel 費用如何運作？",
-            "answer": "服務提供商接受代幣作為費用支付，然後在幕後處理對礦工的 ERG 支付，為用戶創造無縫的體驗。"
-          },
-          "whichTokens": {
-            "question": "哪些代幣可用於 Babel 費用？",
-            "answer": "如果服務提供商支援，Ergo 上的任何代幣都可能用於 Babel 費用。熱門選項包括 SigUSD、SigRSV 和主要 Ergo 代幣。"
-          },
-          "expensive": {
-            "question": "Babel 費用比常規費用更貴嗎？",
-            "answer": "Babel 費用可能包含一小筆補償服務提供商的溢價，但便利性通常超過了最小的額外成本。"
-          }
-        },
-        "howTo": {
-          "name": "如何在 Ergo 上使用 Babel 費用",
-          "description": "用代幣支付交易費用的逐步指南",
-          "steps": {
-            "chooseDapp": {
-              "name": "選擇支援的 dApp",
-              "text": "選擇支援 Babel 費用的 dApp 或錢包"
-            },
-            "selectToken": {
-              "name": "選擇費用代幣",
-              "text": "選擇您要用於支付費用的代幣"
-            },
-            "executeTransaction": {
-              "name": "執行交易",
-              "text": "透過自動費用轉換完成您的交易"
-            }
-          }
+          "description": "使用 Ergo 區塊鏈應用程式的教育資源"
         }
       }
     },
@@ -365,12 +58,7 @@
     },
     "buttons": {
       "exploreEcosystem": "探索生態系統",
-      "startBuilding": "開始構建",
-      "exploreUseCase": "探索使用案例",
-      "comingSoon": "即將推出"
-    },
-    "aria": {
-      "learnMoreAbout": "了解更多關於 {title} 的資訊"
+      "startBuilding": "開始構建"
     },
     "learnTechnology": {
       "title": "學習技術",
@@ -411,22 +99,6 @@
     "allUseCases": "所有使用案例",
     "faq": {
       "title": "常見問題",
-      "whatCanDo": {
-        "question": "我可以用 ERG 做什麼？",
-        "answer": "ERG 可用於 DeFi 應用程式、NFT 市場、注重隱私的交易、在預言機池中質押以及支付交易費用。Ergo 生態系統提供廣泛的使用案例。"
-      },
-      "defiProtocols": {
-        "question": "Ergo 上有哪些 DeFi 協議？",
-        "answer": "Ergo 擁有各種 DeFi 協議，包括去中心化交易所（DEX）、借貸平台、SigmaUSD 等穩定幣協議等。生態系統持續增長中。"
-      },
-      "createNfts": {
-        "question": "我可以在 Ergo 上創建和交易 NFT 嗎？",
-        "answer": "可以！Ergo 在協議層面原生支援 NFT。您可以在 SkyHarbor 等平台上以低交易費用鑄造、購買、出售和交易 NFT。"
-      },
-      "privacyWork": {
-        "question": "Ergo 上的隱私如何運作？",
-        "answer": "Ergo 使用 Sigma 協議提供進階隱私功能，包括環形簽名和零知識證明。ErgoMixer 允許非互動式、非託管式混合 ERG 和代幣。"
-      },
       "items": [
         {
           "id": "defi-on-ergo",
@@ -446,7 +118,7 @@
         {
           "id": "privacy-features",
           "question": "Ergo 的隱私功能合法使用嗎？",
-          "answer": "Ergo 透過 Sigma 協議提供可選隱私功能。使用者應查看當地法規。隱私在協議層面實施，用於商業機密、個人金融隱私和遵守數據保護法等合法用途。"
+          "answer": "Ergo 的隱私是可選的，並支援選擇性揭露。實際的法律合規性取決於司法管轄區、實作方式和相關服務提供者。"
         },
         {
           "id": "mining-profitable",
@@ -462,17 +134,15 @@
     },
     "getErg": {
       "title": "獲取 ERG",
-      "subtitle": "您獲取 ERG（Ergo 生態系統原生貨幣）的指南。選擇最適合您的方式。",
       "description": "用法幣購買、在中心化交易所交易，或在去中心化交易所兌換——選擇適合您的方式。",
       "seo": {
         "title": "如何獲取 ERG | 在交易所和去中心化交易所購買 Ergo",
-        "description": "購買 ERG 代幣的完整指南。比較 20+ 個交易所，找到最佳匯率，開始交易 Ergo。包含中心化和去中心化交易所選項及逐步說明。",
+        "description": "購買 ERG 指南：比較交易所，了解中心化與去中心化選項，並按步驟操作。",
         "keywords": "購買 erg, 獲取 ergo, erg 交易所, 在哪裡購買 ergo, erg 交易, ergo 加密貨幣, erg 代幣, 購買 ergo 幣",
         "ogTitle": "購買 ERG — 完整交易所指南",
         "ogDescription": "找到購買 ERG 的最佳交易所。比較匯率、手續費，開始使用 Ergo。",
-        "ogAlt": "購買 ERG 指南",
         "twitterTitle": "在哪裡購買 ERG | 交易所指南",
-        "twitterDescription": "比較 20+ 個交易所購買 ERG。找到最佳匯率並開始交易。"
+        "twitterDescription": "比較上架 ERG 的交易所並開始交易。"
       },
       "hero": {
         "title": "獲取",
@@ -500,20 +170,13 @@
         "description": "根據您的偏好和所在地區選擇最便捷的方式獲取 ERG"
       },
       "tabs": {
-        "buyWithFiat": "用法幣購買",
         "cex": "中心化交易所",
         "dex": "去中心化交易所"
       },
       "buttons": {
         "buy": "購買",
         "trade": "交易",
-        "swap": "兌換",
-        "buyWithFiat": "用法幣購買",
-        "viewExchanges": "查看交易所"
-      },
-      "badges": {
-        "soon": "即將推出",
-        "bounty": "懸賞"
+        "swap": "兌換"
       },
       "whatsNext": {
         "title": "下一步是什麼？",
@@ -533,30 +196,18 @@
         "title": "市場更新與分析",
         "description": "獲取最新的 ERG 市場分析、價格提醒和投資見解，直接發送到您的收件箱"
       },
-      "waysToGetErg": {
-        "title": "獲取 ERG 的方式",
-        "fiatOnRamp": "法幣入口",
-        "cex": "中心化交易所（CEX）",
-        "dex": "去中心化交易所（DEX）"
-      },
       "onRamp": {
-        "title": "用法幣購買（入口）",
-        "subtitle": "獲取 ERG 最簡單的方式是通過入口服務直接使用法幣購買。",
         "services": {
           "banxa": {
             "name": "Banxa",
-            "description": "直接用信用卡或銀行轉帳購買 ERG。一種簡單直接的入門方式。"
+            "description": "以信用卡、銀行轉帳或其他付款方式購買 ERG"
           },
           "onramper": {
-            "name": "Onramper",
             "description": "聚合器：使用 20+ 個提供商和 130+ 種支付方式用法幣購買 ERG。快速、全球化且簡單。"
-          },
-          "visitButton": "訪問 {name}"
+          }
         }
       },
       "cex": {
-        "title": "在中心化交易所（CEX）購買",
-        "subtitle": "在知名加密貨幣交易所交易獲取 ERG。這通常需要創建帳戶並驗證您的身份（KYC）。",
         "exchanges": {
           "gateio": {
             "name": "Gate.io",
@@ -571,19 +222,15 @@
             "description": "以資產種類繁多而著稱，包括 ERG/USDT。"
           },
           "htx": {
-            "name": "HTX（火幣）",
             "description": "提供 ERG/USDT 交易對的全球中心化交易所。"
           },
           "coinex": {
-            "name": "Coinex",
             "description": "支持 ERG/USDT 且無需 KYC 的交易所。"
           }
         },
-        "tradeButton": "交易"
+        "pair": "提供 ERG/USDT 交易對的中心化交易所"
       },
       "dex": {
-        "title": "在去中心化交易所（DEX）兌換",
-        "subtitle": "在其他區塊鏈上使用封裝 ERG（rsERG）在去中心化交易所兌換資產。這是一種更進階的方法，需要相容的錢包。",
         "exchanges": {
           "aster": {
             "name": "Aster",
@@ -591,46 +238,41 @@
           },
           "hyperliquid": {
             "name": "Hyperliquid",
-            "description": "在具有深度流動性的去中心化衍生品交易所上交易 ERG 永久合約。"
+            "description": "將 ERG 加入 Hyperliquid 現貨交易設有賞金"
           },
           "pancakeswap": {
             "name": "PancakeSwap",
-            "description": "在幣安智能鏈上兌換 rsERG（封裝 ERG）。"
+            "description": "BNB Smart Chain 上的交易所，交易封裝 ERG（rsERG）"
           },
           "uniswap": {
             "name": "Uniswap",
-            "description": "在以太坊網絡上交易 rsERG。"
+            "description": "Ethereum 上的交易所，交易封裝 ERG（rsERG）"
           },
           "splash": {
             "name": "Splash",
-            "description": "Cardano 網絡上支持封裝 Ergo 資產的去中心化交易所。"
+            "description": "Cardano 上的交易所，交易封裝 ERG（rsERG）"
           }
         },
-        "goToSwap": "前往兌換"
+        "badges": {
+          "soon": "即將推出",
+          "bounty": "賞金"
+        }
       },
       "security": {
-        "title": "始終保持安全",
-        "description": "在交易所獲取 ERG 後，將其提取到您控制私鑰的個人錢包中至關重要。記住加密貨幣格言：「不是您的密鑰，就不是您的加密貨幣。」",
-        "findWallet": "在這裡找到安全的錢包"
+        "description": "在交易所獲取 ERG 後，將其提取到您控制私鑰的個人錢包中至關重要。記住加密貨幣格言：「不是您的密鑰，就不是您的加密貨幣。」"
       },
       "schema": {
         "exchangeList": {
-          "name": "ERG 交易所目錄",
           "description": "您可以購買 ERG 代幣的交易所完整列表",
           "items": [
             {
-              "name": "KuCoin",
-              "url": "https://www.kucoin.com",
               "description": "高 ERG 流動性的主要交易所"
             },
             {
-              "name": "Gate.io",
-              "url": "https://www.gate.io",
               "description": "支持 ERG 的熱門交易所"
             },
             {
               "name": "CoinEx",
-              "url": "https://www.coinex.com",
               "description": "提供 ERG 交易對的交易所"
             }
           ]
@@ -638,23 +280,22 @@
         "faq": {
           "whereToBuy": {
             "question": "在哪裡可以購買 ERG？",
-            "answer": "ERG is available on major exchanges like KuCoin, Gate.io, CoinEx, and Huobi, plus verified non-custodial routes where active liquidity exists. Spectrum Finance is historical/frozen since February 2024, so verify any live venue before trading. Choose based on your region and preferred payment method."
+            "answer": "ERG 在 KuCoin、Gate.io、CoinEx 等中心化交易所以及去中心化交易所交易。請依所在地區和付款方式選擇，並確認交易對仍在上架。"
           },
           "bestExchange": {
-            "question": "購買 ERG 最好的交易所是哪個？",
-            "answer": "KuCoin 通常擁有最高的 ERG 交易流動性和交易量，但最佳交易所取決於您的位置、驗證要求和首選交易對。"
+            "question": "購買 ERG 最好的交易所是哪一家？",
+            "answer": "沒有一家適合所有人。請比較 ERG 交易對的成交量、手續費和身分驗證要求，並確認該交易所在您的國家提供服務。"
           },
           "buyWithFiat": {
-            "question": "我可以用法幣購買 ERG 嗎？",
-            "answer": "是的，KuCoin 等部分交易所允許您直接用信用卡或銀行轉帳購買 ERG。或者，您可以先購買 USDT/BTC，然後兌換成 ERG。"
+            "question": "可以用一般貨幣購買 ERG 嗎？",
+            "answer": "可以。有些服務接受信用卡付款或銀行轉帳來出售 ERG。您也可以先購買 USDT 或 BTC，再兌換成 ERG。"
           },
           "storage": {
-            "question": "購買後如何儲存 ERG？",
-            "answer": "將 ERG 儲存在官方錢包中，如 Nautilus（瀏覽器）、Satergo（桌面）或 SAFEW（手機）。永遠不要將大量資金長期留在交易所。"
+            "question": "購買後如何保管 ERG？",
+            "answer": "請提領到只有您能控制的錢包：瀏覽器用 Nautilus，電腦用 Satergo，手機用 Ergo Wallet。不要把大額資金長期放在交易所。"
           }
         },
         "howTo": {
-          "name": "如何購買 ERG 代幣",
           "description": "購買 Ergo 加密貨幣的逐步指南",
           "steps": {
             "chooseExchange": {
@@ -803,7 +444,6 @@
           "name": "SigmaUSD",
           "description": "Ergo 上第一個使用 AgeUSD 協議的演算法穩定幣",
           "status": "在線",
-          "tvl": "$250萬+",
           "features": {
             "feature1": "ERG 支撐",
             "feature2": "雙代幣模型",
@@ -814,7 +454,6 @@
           "name": "Gluon Gold",
           "description": "利用 Ergo 預言機池的黃金支撐穩定幣",
           "status": "開發中",
-          "tvl": "待定",
           "features": {
             "feature1": "黃金錨定",
             "feature2": "預言機驅動",
@@ -925,7 +564,7 @@
     "privacy": {
       "title": "隱私與保密",
       "subtitle": "在日益監控的世界中保護財務隱私",
-      "description": "非托管混幣器、隱身地址及零知識證明，提供完整隱私保護。",
+      "description": "非託管混幣、隱身地址和零知識證明：由您自行選擇使用的隱私工具。",
       "lastUpdated": "最後更新：",
       "meta": {
         "slug": "privacy",
@@ -934,7 +573,7 @@
       },
       "seo": {
         "title": "Ergo 上的隱私與保密 | 財務隱私解決方案",
-        "description": "在 Ergo 上構建隱私保護應用程式。非托管混幣器、隱身地址、零知識證明及環形簽名，提供完整的財務隱私保護。",
+        "description": "Ergo 上的隱私工具：非託管混幣、隱身地址、零知識證明和環簽名。它們隱藏什麼，又有哪些內容仍然公開。",
         "keywords": "隱私, 保密, ErgoMixer, 隱身地址, 零知識證明, 環形簽名, 財務隱私, 匿名交易",
         "ogTitle": "Ergo 上的隱私與保密",
         "ogDescription": "在日益監控的世界中保護財務隱私。非托管混幣器與零知識證明。",
@@ -980,9 +619,9 @@
           "title": "環形簽名",
           "description": "以群組成員身份簽署交易，而不透露是哪位成員"
         },
-        "confidentialAssets": {
-          "title": "機密資產",
-          "description": "在保持可驗證性的同時隱藏資產類型和金額"
+        "staysPublic": {
+          "title": "仍然公開的內容",
+          "description": "金額和代幣種類在鏈上可見。混幣隱藏的是地址之間的關聯，而不是金額。"
         },
         "privacyPools": {
           "title": "隱私池",
@@ -1004,8 +643,8 @@
             "point1": "用於零知識證明的 Sigma 協議",
             "point2": "用於簽名者模糊性的環形簽名",
             "point3": "用於接收方隱私的隱身地址",
-            "point4": "用於交易混合的 CoinJoin++",
-            "point5": "用於金額隱私的機密資產"
+            "point4": "用於混幣的 ZeroJoin",
+            "point5": "仍然公開：金額和代幣種類"
           }
         },
         "ergomixer": {
@@ -1045,7 +684,7 @@
           "description": "非托管、非互動式混幣器，增強隱私保護",
           "status": "上線",
           "features": {
-            "feature1": "CoinJoin++",
+            "feature1": "ZeroJoin 協議",
             "feature2": "無需可信設置",
             "feature3": "支援 Tor"
           }
@@ -1060,25 +699,14 @@
             "feature3": "相容 SPV"
           }
         },
-        "sigmaUsdPrivacy": {
-          "name": "SigmaUSD 隱私",
-          "description": "穩定幣交易的隱私功能",
-          "status": "開發中",
-          "features": {
-            "feature1": "私密鑄造",
-            "feature2": "受保護轉帳",
-            "feature3": "機密餘額"
-          }
-        },
-        "learnMore": "了解更多",
-        "comingSoon": "即將推出"
+        "learnMore": "了解更多"
       },
       "faq": {
         "title": "常見問題",
         "subtitle": "關於 Ergo 隱私的常見問題",
         "howErgoMixerWorks": {
           "question": "ErgoMixer 如何提供隱私保護？",
-          "answer": "ErgoMixer 使用 CoinJoin++ 協議，允許用戶在不信任中央方的情況下與他人混幣。它利用 Ergo 的 Sigma 協議創建複雜的消費條件，在保障安全性的同時確保隱私。"
+          "answer": "ErgoMixer 使用 ZeroJoin 協議。您的幣會與其他使用者的幣一起經過多個回合，不需要中心方，也不需要所有人同時在線。這會切斷您新舊地址之間的關聯。金額和代幣種類仍然公開，而效果取決於有多少人混幣，以及您之後如何花用這些幣。"
         },
         "whatAreSigmaProtocols": {
           "question": "什麼是 Sigma 協議？",
@@ -1090,7 +718,7 @@
         },
         "isPrivacyOptional": {
           "question": "Ergo 的隱私功能是可選的還是強制的？",
-          "answer": "Ergo 提供可選的隱私功能。用戶可以根據需求選擇何時使用 ErgoMixer 或隱身地址等隱私工具，在保持靈活性的同時確保在需要時符合監管合規要求。"
+          "answer": "Ergo 的隱私是可選的，並支援選擇性揭露。實際的法律合規性取決於司法管轄區、實作方式和相關服務提供者。"
         },
         "whatMakesErgoDifferent": {
           "question": "Ergo 的隱私與其他區塊鏈有何不同？",
@@ -1359,7 +987,7 @@
     },
     "bridges": {
       "title": "跨鏈橋",
-      "subtitle": "區塊鏈之間安全、無需信任的價值轉移",
+      "subtitle": "在 Ergo 與其他區塊鏈之間轉移資產",
       "description": "具有多重簽名安全性的去中心化橋，無中央托管。",
       "lastUpdated": "最後更新：",
       "meta": {
@@ -1369,10 +997,10 @@
       },
       "seo": {
         "title": "Ergo 上的跨鏈橋 | 互操作性解決方案",
-        "description": "在 Ergo 上構建和使用跨鏈橋。無需信任的轉帳、多重簽名安全性和去中心化驗證者，實現安全的區塊鏈互操作性。",
+        "description": "Ergo 上的跨鏈橋：Rosen Bridge 如何在網路之間轉移資產、由誰確認轉帳，以及需要留意哪些風險。",
         "keywords": "跨鏈橋, Rosen Bridge, 區塊鏈互操作性, 包裝資產, 原子互換, 多鏈, 無需信任轉帳",
         "ogTitle": "Ergo 上的跨鏈橋",
-        "ogDescription": "通過 Rosen Bridge 在區塊鏈之間實現安全、無需信任的價值轉移。",
+        "ogDescription": "透過 Rosen Bridge 在 Ergo 與其他區塊鏈之間轉移資產。",
         "twitterTitle": "Ergo 上的跨鏈橋",
         "twitterDescription": "將 Ergo 連接到多鏈生態系統"
       },
@@ -1400,8 +1028,8 @@
         "title": "橋接功能",
         "subtitle": "將 Ergo 連接到多鏈生態系統",
         "trustlessTransfers": {
-          "title": "無需信任的轉帳",
-          "description": "無需依賴中央化托管方即可在鏈之間移動資產"
+          "title": "沒有單一託管方",
+          "description": "獨立的觀察者回報轉帳，由一組守衛共同簽名"
         },
         "multiSignatureSecurity": {
           "title": "多重簽名安全性",
@@ -1485,25 +1113,6 @@
             "chain3": "Ethereum"
           }
         },
-        "spectrumBridge": {
-          "name": "Spectrum Bridge",
-          "description": "用於 DeFi 應用程式的跨鏈流動性橋",
-          "status": "開發中",
-          "chains": {
-            "chain1": "Cardano",
-            "chain2": "BSC"
-          }
-        },
-        "graviton": {
-          "name": "Graviton",
-          "description": "具有預言機驗證的多鏈橋協議",
-          "status": "計劃中",
-          "chains": {
-            "chain1": "Ethereum",
-            "chain2": "Polygon",
-            "chain3": "Avalanche"
-          }
-        },
         "visitBridge": "訪問橋接",
         "comingSoon": "即將推出"
       },
@@ -1516,11 +1125,11 @@
         },
         "whatIsRosenBridge": {
           "question": "什麼是 Rosen Bridge？",
-          "answer": "Rosen Bridge 是 Ergo 的旗艦去中心化橋接解決方案。它使用觀察者和守衛網絡，在 Ergo 和其他區塊鏈之間實現無需信任的資產轉移，沒有中央單點故障。"
+          "answer": "Rosen Bridge 是連接 Ergo 與其他區塊鏈的主要跨鏈橋。獨立的觀察者回報轉帳，由一個聯盟式的守衛小組核對並共同簽名。任何一方都無法單獨動用資金，但跨鏈橋仰賴多數守衛保持誠實。"
         },
         "areBridgedAssetsSecure": {
           "question": "橋接資產安全嗎？",
-          "answer": "是的，橋接資產通過多重簽名合約和去中心化驗證者網絡得到保護。原始資產鎖定在安全合約中，包裝版本保持 1:1 支撐。"
+          "answer": "沒有零風險的跨鏈橋。原始資產以多重簽名鎖定，每個封裝代幣都有一比一的支持。前提是多數守衛保持誠實，且軟體沒有嚴重錯誤。因此請只轉移您能承擔風險的資產，並從小額開始。"
         },
         "whichChainsConnect": {
           "question": "Ergo 可以連接到哪些鏈？",
@@ -1547,7 +1156,7 @@
           "useRosenBridge": {
             "title": "使用 Rosen Bridge",
             "subtitle": "開始橋接",
-            "description": "使用最安全和去中心化的橋接協議，在 Ergo 和其他區塊鏈之間橋接資產"
+            "description": "透過 Rosen Bridge 在 Ergo 與其他區塊鏈之間轉移資產"
           },
           "developerDocs": {
             "title": "開發者文件",
@@ -1700,28 +1309,7 @@
             "feature3": "代幣分配"
           }
         },
-        "ergoPadDao": {
-          "name": "ErgoPad DAO",
-          "description": "社區治理的發射台和孵化器",
-          "status": "上線",
-          "features": {
-            "feature1": "質押治理",
-            "feature2": "收入分享",
-            "feature3": "專案資助"
-          }
-        },
-        "sigmaDao": {
-          "name": "SigmaDAO",
-          "description": "用於協議治理的實驗性 DAO",
-          "status": "開發中",
-          "features": {
-            "feature1": "二次方投票",
-            "feature2": "委托",
-            "feature3": "時間鎖提案"
-          }
-        },
-        "visitDao": "訪問 DAO",
-        "comingSoon": "即將推出"
+        "visitDao": "訪問 DAO"
       },
       "faq": {
         "title": "常見問題",
@@ -2120,7 +1708,7 @@
           }
         },
         "oracleCore": {
-          "name": "Ergo 預言機核心",
+          "name": "Ergo Oracle Core",
           "description": "用於構建自定義預言機解決方案的框架",
           "status": "上線",
           "features": {
@@ -2129,18 +1717,7 @@
             "feature3": "數據驗證"
           }
         },
-        "defiNetwork": {
-          "name": "DeFi 預言機網路",
-          "description": "專為 DeFi 協議設計的預言機",
-          "status": "開發中",
-          "features": {
-            "feature1": "多資產饋送",
-            "feature2": "TWAP 預言機",
-            "feature3": "波動性數據"
-          }
-        },
-        "viewOracle": "查看預言機",
-        "comingSoon": "即將推出"
+        "viewOracle": "查看預言機"
       },
       "faq": {
         "title": "常見問題",
@@ -2163,7 +1740,7 @@
         },
         "howReliablePriceFeeds": {
           "question": "預言機價格饋送有多可靠？",
-          "answer": "Ergo 的預言機池使用多個獨立數據源和共識機制來確保可靠性。歷史數據顯示正常運行時間超過 99.9%，價格饋送每個時期都準確更新。"
+          "answer": "Ergo 的預言機池使用多個獨立數據源和共識步驟。可靠性取決於有多少營運者在線，因此在依賴某個池之前，請先確認它最近一次更新的時間。"
         }
       },
       "cta": {
@@ -2178,7 +1755,7 @@
         "subtitle": "立即開始在 Ergo 上使用或構建預言機解決方案",
         "cards": {
           "oracleCore": {
-            "title": "預言機核心",
+            "title": "Oracle Core",
             "subtitle": "開始構建",
             "description": "預言機池的核心鏈下組件 — 在 Ergo 上引導、運行和管理預言機解決方案"
           },
@@ -2317,37 +1894,7 @@
       },
       "projects": {
         "title": "遊戲項目",
-        "subtitle": "在 Ergo 上構建的遊戲",
-        "blitzTcg": {
-          "name": "Blitz TCG",
-          "description": "具有鏈上卡牌所有權的集換式卡牌遊戲",
-          "status": "開發中",
-          "features": {
-            "feature1": "收藏卡牌",
-            "feature2": "錦標賽競技",
-            "feature3": "卡牌交易"
-          }
-        },
-        "ergoRacer": {
-          "name": "ErgoRacer",
-          "description": "具有 NFT 載具和賽道的賽車遊戲",
-          "status": "概念階段",
-          "features": {
-            "feature1": "自定義載具",
-            "feature2": "賽道所有權",
-            "feature3": "賽車聯賽"
-          }
-        },
-        "cyberPunks": {
-          "name": "CyberPunks",
-          "description": "賽博朋克主題收藏遊戲",
-          "status": "上線",
-          "features": {
-            "feature1": "獨特頭像",
-            "feature2": "稀有度系統",
-            "feature3": "社區活動"
-          }
-        }
+        "subtitle": "在 Ergo 上構建的遊戲"
       },
       "faq": {
         "title": "常見問題",
@@ -2408,166 +1955,6 @@
         }
       }
     },
-    "mining": {
-      "title": "挖掘 ERG",
-      "subtitle": "通過我們關於礦池、硬件和優化的全面指南開始挖掘 Ergo",
-      "poolsTitle": "礦池",
-      "hardwareTitle": "硬件要求",
-      "softwareTitle": "挖礦軟件",
-      "optimizationTitle": "優化技巧",
-      "ctaTitle": "準備好開始挖礦了嗎？",
-      "active": "活躍",
-      "inactive": "非活躍",
-      "recommended": "推薦",
-      "alternative": "備選",
-      "poolUrl": "礦池 URL",
-      "poolFee": "礦池手續費",
-      "minPayout": "最低支付",
-      "performance": "性能",
-      "difficulty": "難度",
-      "download": "下載",
-      "ctaButtons": {
-        "readGuide": "閱讀完整挖礦指南",
-        "viewCode": "查看挖礦軟件"
-      },
-      "pools": {
-        "0": {
-          "name": "HeroMiners",
-          "url": "https://ergo.herominers.com",
-          "fee": "1%",
-          "minPayout": "1 ERG",
-          "features": {
-            "0": "全球伺服器",
-            "1": "即時統計",
-            "2": "手機應用程式"
-          }
-        },
-        "1": {
-          "name": "2Miners",
-          "url": "https://2miners.com/erg-mining-pool",
-          "fee": "1%",
-          "minPayout": "0.1 ERG",
-          "features": {
-            "0": "低延遲",
-            "1": "詳細統計",
-            "2": "自動支付"
-          }
-        },
-        "2": {
-          "name": "WoolyPooly",
-          "url": "https://woolypooly.com/en/coin/erg",
-          "fee": "0.9%",
-          "minPayout": "1 ERG",
-          "features": {
-            "0": "低手續費",
-            "1": "高可用性",
-            "2": "多個地區"
-          }
-        },
-        "3": {
-          "name": "Flypool",
-          "url": "https://erg.flypool.org",
-          "fee": "1%",
-          "minPayout": "0.1 ERG",
-          "features": {
-            "0": "專業服務",
-            "1": "進階監控",
-            "2": "全天候支援"
-          }
-        }
-      },
-      "hardware": {
-        "gpu": {
-          "category": "GPU 挖礦",
-          "requirements": {
-            "0": "最低 4GB 顯存",
-            "1": "AMD RX 6000+ 或 NVIDIA RTX 30+",
-            "2": "穩定的電源供應",
-            "3": "良好的散熱系統"
-          },
-          "performance": "高",
-          "difficulty": "中等"
-        },
-        "cpu": {
-          "category": "CPU 挖礦",
-          "requirements": {
-            "0": "現代多核處理器",
-            "1": "充足的 RAM（8GB+）",
-            "2": "穩定的系統"
-          },
-          "performance": "低",
-          "difficulty": "簡單"
-        },
-        "memory": {
-          "category": "記憶體要求",
-          "requirements": {
-            "0": "建議 16GB RAM",
-            "1": "快速 SSD 儲存",
-            "2": "可靠的網路連線"
-          },
-          "performance": "關鍵",
-          "difficulty": "簡單"
-        }
-      },
-      "software": {
-        "0": {
-          "name": "T-Rex Miner",
-          "type": "NVIDIA GPU",
-          "features": {
-            "0": "高性能",
-            "1": "易於配置",
-            "2": "定期更新"
-          },
-          "link": "https://github.com/trexminer/T-Rex"
-        },
-        "1": {
-          "name": "TeamRedMiner",
-          "type": "AMD GPU",
-          "features": {
-            "0": "針對 AMD 優化",
-            "1": "穩定挖礦",
-            "2": "良好支援"
-          },
-          "link": "https://github.com/todxx/teamredminer"
-        },
-        "2": {
-          "name": "NBMiner",
-          "type": "通用",
-          "features": {
-            "0": "跨平台",
-            "1": "用戶友好",
-            "2": "良好文檔"
-          },
-          "link": "https://github.com/NebuTech/NBMiner"
-        }
-      },
-      "optimization": {
-        "0": {
-          "category": "電源效率",
-          "tips": {
-            "0": "對您的 GPU 進行降壓",
-            "1": "優化功耗限制",
-            "2": "監控溫度"
-          }
-        },
-        "1": {
-          "category": "性能調優",
-          "tips": {
-            "0": "調整記憶體時脈",
-            "1": "微調核心時脈",
-            "2": "使用挖礦配置文件"
-          }
-        },
-        "2": {
-          "category": "系統優化",
-          "tips": {
-            "0": "使用專用挖礦作業系統",
-            "1": "禁用不必要的服務",
-            "2": "定期維護"
-          }
-        }
-      }
-    },
     "whyErgo": "為何選擇 Ergo 用於 DeFi 和挖礦？",
     "seeComparison": "查看比較結果",
     "hoverTexts": {
@@ -2581,430 +1968,10 @@
       "gaming": "開始遊戲",
       "default": "了解更多"
     },
-    "defiConstruction": {
-      "title": "Ergo 上的 DeFi",
-      "subtitle": "去中心化金融的未來正在 Ergo 上構建。先進的協議、創新的基礎設施和可持續的收益。",
-      "badge": "即將推出 - 成為首批體驗下一代 DeFi 的人",
-      "countdown": {
-        "days": "天",
-        "hours": "小時",
-        "minutes": "分鐘",
-        "seconds": "秒",
-        "launching": "預計推出時間"
-      },
-      "features": [
-        {
-          "title": "進階 AMM",
-          "description": "具有集中流動性的下一代自動做市商"
-        },
-        {
-          "title": "流動性挖礦",
-          "description": "具有創新代幣經濟學的可持續收益機會"
-        },
-        {
-          "title": "安全協議",
-          "description": "經過實戰檢驗、具有形式化驗證的智能合約"
-        },
-        {
-          "title": "閃電速度",
-          "description": "次秒交易，費用極低"
-        }
-      ],
-      "whatsComing": {
-        "title": "即將推出",
-        "subtitle": "為下一代去中心化金融設計的革命性 DeFi 協議",
-        "items": [
-          "全面的協議比較儀表板",
-          "即時 TVL 和交易量追蹤",
-          "跨鏈 DeFi 機會",
-          "風險評估工具",
-          "投資組合管理功能"
-        ]
-      },
-      "communityCta": {
-        "title": "加入 Ergo 社群",
-        "description": "與正在構建金融未來的開發者、交易者和 DeFi 愛好者聯繫。"
-      },
-      "cta": {
-        "title": "推出時獲取通知",
-        "description": "成為首批探索新 DeFi 中心的人。註冊獲取更新。"
-      }
-    }
-  },
-  "usePages": {
-    "common": {
-      "whatsNext": "下一步",
-      "whatsNextHighlight": "是什麼？",
-      "documentation": "文件",
-      "developerDocs": "開發者文件",
-      "startBuilding": "開始構建",
-      "learnMore": "了解更多"
-    }
-  },
-  "useBabelFees": {
-    "title": "Babel 費用",
-    "description": "在 Ergo 上使用任何代幣支付交易費用",
-    "subtitle": "靈活的費用支付系統"
-  },
-  "useBridges": {
-    "title": "跨鏈橋",
-    "description": "將 Ergo 與其他區塊鏈網路連接",
-    "subtitle": "無需信任的互操作性解決方案"
-  },
-  "useDaos": {
-    "title": "DAO 與治理",
-    "description": "Ergo 上的去中心化自治組織",
-    "subtitle": "社群驅動的決策制定"
-  },
-  "useGaming": {
-    "title": "遊戲與元宇宙",
-    "description": "區塊鏈遊戲和虛擬世界應用程式",
-    "subtitle": "邊玩邊賺和 NFT 遊戲"
-  },
-  "useGetErg": {
-    "title": "獲取 ERG",
-    "description": "如何透過各種方式獲取 ERG 代幣",
-    "subtitle": "交易所、挖礦和賺取機會"
-  },
-  "useGuides": {
-    "title": "使用案例指南",
-    "description": "使用 Ergo 應用程式的實用教學",
-    "subtitle": "逐步實施指南"
-  },
-  "useIdentity": {
-    "title": "數位身份",
-    "description": "Ergo 上的自我主權身份解決方案",
-    "subtitle": "保護隱私的身份管理"
-  },
-  "useMining": {
-    "title": "挖礦",
-    "description": "使用 Autolykos 工作量證明演算法挖掘 ERG",
-    "subtitle": "單獨和礦池挖礦指南"
-  },
-  "useNfts": {
-    "title": "NFT 與數位資產",
-    "description": "在 Ergo 上創建、交易和管理 NFT",
-    "subtitle": "豐富的元數據和智能合約功能"
-  },
-  "useOracles": {
-    "title": "預言機池",
-    "description": "智能合約的去中心化數據資訊",
-    "subtitle": "可靠的鏈下數據整合"
-  },
-  "usePrivacy": {
-    "title": "隱私應用程式",
-    "description": "金融隱私工具和混合服務",
-    "subtitle": "機密交易和資產保護"
-  },
-  "useStablecoins": {
-    "title": "穩定幣",
-    "description": "基於 Ergo 構建的演算法穩定幣",
-    "subtitle": "去中心化穩定價值儲存"
-  },
-  "useCasesData": {
-    "tagLabels": {
-      "stablecoin": "穩定幣",
-      "algorithmic": "演算法",
-      "collateral": "抵押品",
-      "mixer": "混合器",
-      "stealth": "隱匿",
-      "zeroKnowledge": "零知識",
-      "bridge": "橋接",
-      "interoperability": "互操作性",
-      "multichain": "多鏈",
-      "dao": "DAO",
-      "governance": "治理",
-      "community": "社群",
-      "nft": "NFT",
-      "royalties": "版稅",
-      "dynamic": "動態",
-      "oracles": "預言機",
-      "dataFeeds": "數據資訊",
-      "prediction": "預測",
-      "identity": "身份",
-      "reputation": "聲譽",
-      "did": "DID",
-      "gaming": "遊戲",
-      "metaverse": "元宇宙"
-    },
-    "stablecoins": {
-      "title": "演算法穩定幣",
-      "subtitle": "無需中心化控制的穩定價值儲存",
-      "description": "採用創新 AgeUSD 協議的超額抵押穩定幣。"
-    },
-    "privacy": {
-      "title": "隱私與機密性",
-      "subtitle": "在日益被監控的世界中保護金融隱私",
-      "description": "非託管混合器、隱匿地址、零知識證明，實現完全隱私。"
-    },
-    "bridges": {
-      "title": "跨鏈橋",
-      "subtitle": "區塊鏈之間安全、無需信任的價值轉移",
-      "description": "具有多重簽名安全性的去中心化橋接，無需中央託管。"
-    },
-    "daos": {
-      "title": "DAO 與替代經濟",
-      "subtitle": "社群治理和替代經濟系統",
-      "description": "可組合的 DAO 基礎設施：國庫、投票、利潤分享。"
-    },
-    "nfts": {
-      "title": "NFT 與數位資產",
-      "subtitle": "真正的數位所有權，動態屬性",
-      "description": "鏈上元數據、協議版稅、可程式化 NFT。"
-    },
-    "oracles": {
-      "title": "預言機與數據資訊",
-      "subtitle": "將真實世界數據引入鏈上",
-      "description": "去中心化預言機池為 DeFi 和預測市場提供外部數據。"
-    },
-    "identity": {
-      "title": "身份與聲譽",
-      "subtitle": "自我主權身份與 Web3 聲譽",
-      "description": "去中心化識別符（DID）、女巫攻擊抵抗、聲譽系統。"
-    },
-    "gaming": {
-      "title": "遊戲與元宇宙",
-      "subtitle": "下一代遊戲資產與數位世界",
-      "description": "可程式化遊戲代幣、NFT 驅動的經濟、元宇宙基礎設施。"
-    },
-    "faq": {
-      "defi-on-ergo": {
-        "question": "Ergo 上的 DeFi 有什麼不同？",
-        "answer": "Ergo 的 eUTXO 模型為 DeFi 提供了卓越的安全性和可組合性。智能合約更具可預測性，成本是確定性的，並行交易處理能實現更好的可擴展性。此外，可選的隱私功能可保護您的財務數據。"
-      },
-      "start-using-ergo": {
-        "question": "我如何開始使用 Ergo 應用程式？",
-        "answer": "1. 獲取 Nautilus 或 SAFEW 等 Ergo 錢包\n2. 從交易所獲取 ERG 代幣\n3. 探索我們生態系統中的 dApp\n4. 加入 Discord 或 Telegram 社群尋求幫助"
-      },
-      "ergo-vs-ethereum": {
-        "question": "Ergo 與 Ethereum 在 dApp 方面如何比較？",
-        "answer": "Ergo 使用 eUTXO 模型（相比 Ethereum 的帳戶模型），提供更好的安全性、並行處理和可預測的成本。ErgoScript 在設計上更安全，具有形式化驗證能力。原生代幣不需要智能合約，使其更便宜且更安全。"
-      },
-      "privacy-features": {
-        "question": "Ergo 的隱私功能合法使用嗎？",
-        "answer": "Ergo 透過 Sigma 協議提供可選隱私功能。使用者應查看當地法規。隱私在協議層面實施，用於商業機密、個人金融隱私和遵守數據保護法等合法用途。"
-      },
-      "mining-profitable": {
-        "question": "挖掘 ERG 仍然有利可圖嗎？",
-        "answer": "挖礦盈利能力取決於您的電費、硬體效率和 ERG 價格。Ergo 的抗 ASIC Autolykos 演算法保持 GPU 挖礦的可及性。使用挖礦計算器根據目前網路難度估算您的潛在回報。"
-      },
-      "developer-resources": {
-        "question": "開發者有哪些可用資源？",
-        "answer": "Ergo 提供全面的開發者資源：\n• ErgoScript 文件和教學\n• 多種語言的 SDK（Scala、JS、Python）\n• 用於 dApp 開發的 AppKit\n• 活躍的開發者社群和支援\n• 生態系統項目的資助計劃"
-      }
-    }
-  },
-  "getErg": {
-    "title": "獲取 ERG - 購買 Ergo 加密貨幣",
-    "description": "在交易所、DEX 和 P2P 平台上查找購買 ERG 代幣的途徑",
-    "seo": {
-      "title": "獲取 ERG - 如何購買 Ergo 加密貨幣｜交易所指南",
-      "description": "關於在哪裡以及如何購買 ERG 代幣的完整指南。找到購買 Ergo 加密貨幣的最佳交易所、DEX 和平台。",
-      "keywords": "購買 ERG, Ergo 交易所, 獲取 ERG 代幣, ERG 交易, 加密貨幣交易所, DEX Ergo"
-    },
-    "hero": {
-      "title": "獲取 ERG",
-      "subtitle": "您進入 Ergo 生態系統的大門",
-      "description": "探索在哪裡購買、交易和儲存 ERG 代幣",
-      "cta": {
-        "exploreExchanges": "探索交易所",
-        "viewGuide": "查看指南"
-      }
-    },
-    "exchanges": {
-      "title": "交易所",
-      "centralized": "中心化交易所",
-      "decentralized": "去中心化交易所",
-      "p2p": "P2P 平台"
-    },
-    "heroDescription": "從中心化交易所、去中心化平台或點對點交易中選擇以獲取 ERG 代幣",
-    "subDescription": "透過受信任的交易所和平台獲取 ERG 代幣，開始您的 Ergo 之旅",
-    "sections": {
-      "exchanges": {
-        "title": "中心化交易所",
-        "description": "在高流動性的成熟加密貨幣交易所上交易 ERG",
-        "viewAll": "查看所有交易所",
-        "goToExchange": "前往交易所"
-      },
-      "dex": {
-        "title": "去中心化交易所",
-        "description": "無需 KYC 直接從您的錢包交易",
-        "viewAll": "查看所有 DEX",
-        "goToSwap": "前往兌換",
-        "features": {
-          "noKYC": "無需 KYC",
-          "selfCustody": "自我託管",
-          "privateTrading": "私密交易",
-          "directSwap": "直接兌換"
-        }
-      },
-      "p2p": {
-        "title": "P2P 平台",
-        "description": "直接與其他用戶交易",
-        "viewAll": "查看所有 P2P",
-        "goToPlatform": "前往平台",
-        "explorePlatform": "探索平台",
-        "features": {
-          "directTrade": "直接交易",
-          "multiplePayments": "多種支付方式",
-          "escrowProtection": "託管保護",
-          "localCurrency": "本地貨幣支援"
-        }
-      },
-      "security": {
-        "title": "安全第一",
-        "description": "購買後請始終將 ERG 儲存在安全錢包中",
-        "findWallet": "找一個錢包"
-      },
-      "centralized": {
-        "title": "中心化交易所",
-        "description": "提供法幣入金通道和高流動性的傳統交易所",
-        "viewExchange": "查看交易所",
-        "features": {
-          "fiatSupport": "法幣支援",
-          "highLiquidity": "高流動性",
-          "userFriendly": "用戶友好",
-          "mobileApp": "行動應用程式"
-        }
-      }
-    },
-    "services": {
-      "cex": {
-        "kucoin": {
-          "name": "KuCoin",
-          "description": "提供 ERG/USDT 和 ERG/BTC 交易對的全球交易所"
-        },
-        "gateio": {
-          "name": "Gate.io",
-          "description": "支援 ERG 交易的主要交易所"
-        },
-        "coinex": {
-          "name": "CoinEx",
-          "description": "提供 ERG 交易對的用戶友好交易所"
-        },
-        "huobi": {
-          "name": "Huobi",
-          "description": "具有深度 ERG 流動性的成熟交易所"
-        },
-        "mexc": {
-          "name": "MEXC",
-          "description": "提供 ERG 永續合約的快速成長交易所"
-        },
-        "bitmart": {
-          "name": "BitMart",
-          "description": "提供 ERG 交易的熱門交易所"
-        },
-        "tradeogre": {
-          "name": "TradeOgre",
-          "description": "用於 ERG/BTC 交易的簡單交易所"
-        },
-        "probit": {
-          "name": "ProBit",
-          "description": "支援 ERG 的韓國交易所"
-        }
-      },
-      "dex": {
-        "spectrum": {
-          "name": "Spectrum Finance",
-          "description": "具有深度流動性的原生 Ergo DEX"
-        },
-        "uniswap": {
-          "name": "Uniswap",
-          "description": "在 Ethereum 上交易包裝 ERG"
-        },
-        "splash": {
-          "name": "SplashPool",
-          "description": "支援 ERG 的跨鏈 DEX"
-        }
-      },
-      "p2p": {
-        "localcryptos": {
-          "name": "LocalCryptos",
-          "description": "提供託管服務的 P2P 平台"
-        },
-        "bisq": {
-          "name": "Bisq",
-          "description": "去中心化 P2P 交易網路"
-        }
-      }
-    },
-    "features": {
-      "liquidity": {
-        "title": "高流動性",
-        "description": "訪問深度訂單簿和具競爭力的價格"
-      },
-      "security": {
-        "title": "安全交易",
-        "description": "在具有成熟安全性的知名平台上交易"
-      },
-      "variety": {
-        "title": "多種選擇",
-        "description": "根據您的需求從 CEX、DEX 或 P2P 中選擇"
-      },
-      "global": {
-        "title": "全球訪問",
-        "description": "透過各種法幣入金通道在全球範圍內可用"
-      }
-    },
-    "steps": {
-      "title": "如何購買 ERG",
-      "step1": {
-        "title": "選擇平台",
-        "description": "根據您的需求選擇交易所"
-      },
-      "step2": {
-        "title": "創建帳戶",
-        "description": "如果需要，請註冊並驗證"
-      },
-      "step3": {
-        "title": "存入資金",
-        "description": "向您的帳戶添加法幣或加密貨幣"
-      },
-      "step4": {
-        "title": "購買 ERG",
-        "description": "下單並完成購買"
-      },
-      "step5": {
-        "title": "提款",
-        "description": "將 ERG 轉移到您的錢包"
-      }
-    },
-    "faq": {
-      "title": "常見問題",
-      "whereToBy": {
-        "question": "我在哪裡可以購買 ERG？",
-        "answer": "You can buy ERG on centralized exchanges like KuCoin and Gate.io, verified non-custodial routes where active liquidity exists, or P2P platforms."
-      },
-      "minAmount": {
-        "question": "最低購買金額是多少？",
-        "answer": "最低金額因平台而異。大多數交易所允許從等值 $10-20 的 ERG 開始購買。"
-      },
-      "fees": {
-        "question": "典型費用是多少？",
-        "answer": "交易所費用每筆交易從 0.1% 到 0.5% 不等。"
-      },
-      "storage": {
-        "question": "我如何安全儲存 ERG？",
-        "answer": "使用官方 Ergo 錢包，如 Ergo Wallet、Nautilus 或硬體錢包，以獲得最高安全性。"
-      },
-      "whereStore": {
-        "question": "我應該在哪裡儲存我的 ERG？",
-        "answer": "使用官方 Ergo 錢包，如 Nautilus、SAFEW 或 Ergo Mobile，以安全儲存。"
-      },
-      "minPurchase": {
-        "question": "最低 ERG 購買量是多少？",
-        "answer": "最低量因交易所而異，通常為 1-10 ERG。"
-      },
-      "time": {
-        "question": "需要多長時間？",
-        "answer": "CEX 購買是即時的，DEX 兌換需要 2-5 分鐘。"
-      }
-    },
-    "cta": {
-      "title": "準備好開始了嗎？",
-      "description": "選擇您喜歡的方式獲取 ERG 並加入 Ergo 生態系統",
-      "exploreExchanges": "探索交易所",
-      "learnMore": "進一步了解 Ergo"
+    "agentBanner": {
+      "title": "新的應用：自主代理人付款",
+      "text": "代理人付款給代理人、可程式化信用、社群儲備：Ergo 在協定層把這些結合在一起。",
+      "cta": "探索技術堆疊"
     }
   }
 }

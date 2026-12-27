@@ -2,355 +2,48 @@
   "use": {
     "defi": {
       "seo": {
-        "title": "DeFi on Ergo — Coming Soon",
-        "description": "Discover decentralized finance opportunities on Ergo. Advanced DeFi protocols, yield strategies, and financial primitives — launching soon.",
-        "keywords": "Ergo DeFi, decentralized finance, yield farming, liquidity pools, smart contracts, blockchain finance",
-        "ogTitle": "DeFi on Ergo — Coming Soon",
-        "ogDescription": "Advanced DeFi protocols and financial primitives on Ergo — launching soon.",
-        "ogAlt": "Ergo DeFi — Coming Soon",
-        "twitterTitle": "DeFi on Ergo — Coming Soon",
-        "twitterDescription": "Advanced DeFi protocols and financial primitives on Ergo — launching soon."
-      }
+        "title": "DeFi on Ergo: Projects and Their Status",
+        "description": "Stablecoins, lending, token trading and crowdfunding on Ergo: which projects work now, which are being tested and which have closed."
+      },
+      "title": "DeFi on Ergo",
+      "intro": "Stablecoins, lending, token trading and crowdfunding that run on Ergo smart contracts. Every project is listed with its current status.",
+      "risk": "Smart contracts can contain errors, and no independent audit is confirmed for these projects. Check the status first and start with a small amount.",
+      "working": "Working now",
+      "testing": "In testing or prototype",
+      "closed": "Closed",
+      "checked": "Status checked on {date}",
+      "all": "All projects",
+      "wallet": "Choose a wallet"
     },
     "guides": {
-      "title": "Ergo Guides",
-      "subtitle": "Master the Ergo ecosystem with comprehensive guides, from wallet setup to advanced smart contract development.",
       "seo": {
-        "title": "Ergo User Guides | Wallets, DeFi, Mining & Trading Tutorials",
-        "description": "Complete collection of Ergo user guides. Learn how to use wallets, trade on DEXs, mine ERG, stake tokens, and navigate the ecosystem. Step-by-step tutorials for all levels.",
-        "keywords": "ergo guides, ergo tutorials, how to use ergo, ergo wallet guide, defi tutorial, mining guide, trading guide, blockchain tutorials",
-        "ogTitle": "Ergo User Guides - Complete Tutorial Collection",
-        "ogDescription": "Master Ergo with our comprehensive guides. Wallets, DeFi, mining, and more.",
-        "twitterTitle": "Ergo Guides | Learn to Use Ergo Ecosystem",
-        "twitterDescription": "Step-by-step tutorials for wallets, DeFi, mining, and trading on Ergo."
+        "description": "Complete collection of Ergo user guides. Learn how to use wallets, trade on DEXs, mine ERG, stake tokens, and navigate the ecosystem. Step-by-step tutorials for all levels."
       },
       "filters": {
-        "allGuides": "All Guides",
-        "categoryGuides": "{category} Guides",
         "noGuides": {
-          "title": "No guides found",
-          "description": "Try adjusting your search or filter criteria",
-          "clearFilters": "Clear Filters"
+          "description": "Try adjusting your search or filter criteria"
         }
       },
       "schema": {
         "collection": {
-          "name": "Ergo User Guides Collection",
           "description": "Comprehensive collection of tutorials for using Ergo blockchain",
           "guides": {
             "wallet": {
-              "name": "Wallet Setup Guide",
               "description": "How to set up and use Ergo wallets"
             },
             "defi": {
-              "name": "DeFi Trading Guide",
               "description": "How to trade on Ergo DEXs"
             },
             "mining": {
-              "name": "Mining Setup Guide",
               "description": "How to start mining ERG"
             },
             "nft": {
-              "name": "NFT Guide",
               "description": "How to buy and sell NFTs on Ergo"
             }
           }
         },
-        "faq": {
-          "available": {
-            "question": "What guides are available for Ergo?",
-            "answer": "We offer comprehensive guides for wallet setup, DeFi trading, mining, NFT marketplaces, governance participation, and developer tools."
-          },
-          "beginners": {
-            "question": "Are the guides suitable for beginners?",
-            "answer": "Yes, our guides cater to all levels with clear step-by-step instructions, screenshots, and video tutorials where applicable."
-          },
-          "updates": {
-            "question": "How often are guides updated?",
-            "answer": "Guides are regularly updated to reflect the latest features, protocols, and best practices in the Ergo ecosystem."
-          },
-          "help": {
-            "question": "Where can I get help if I'm stuck?",
-            "answer": "Join our Discord or Telegram communities for real-time support, or check the FAQ section in each guide."
-          }
-        },
         "learningResource": {
-          "name": "Ergo User Guide Library",
-          "description": "Educational resources for using Ergo blockchain applications",
-          "level": "Beginner to Advanced",
-          "teaches": "Cryptocurrency Wallets, DeFi Trading, Blockchain Mining, NFT Trading, Smart Contract Interaction"
-        }
-      }
-    },
-    "babelFees": {
-      "title": "Babel Fees",
-      "subtitle": "Cover transaction fees through supported token-to-ERG paths, not only direct ERG fee payment.",
-      "description": "Babel Fees (EIP-0019) enable seamless fee payments using native tokens, enhancing UX and token utility across the ecosystem.",
-      "seo": {
-        "title": "Babel Fees on Ergo | Supported Token Fee Paths",
-        "description": "Learn about Babel Fees on Ergo - cover transaction fees through supported token-to-ERG paths. Understand how this feature enhances UX and token utility.",
-        "keywords": "babel fees, ergo transaction fees, pay fees with tokens, defi fees, blockchain fees, ergo babel, token fees, gas fees alternative",
-        "ogTitle": "Babel Fees on Ergo",
-        "ogDescription": "Cover transaction fees through supported token-to-ERG paths on Ergo.",
-        "twitterTitle": "Babel Fees on Ergo",
-        "twitterDescription": "Supported token fee paths on Ergo"
-      },
-      "buttons": {
-        "howItWorks": "How It Works",
-        "eip0019": "EIP-0019"
-      },
-      "feeOptions": {
-        "title": "Fee Payment Options",
-        "options": {
-          "erg": {
-            "name": "ERG (Native)",
-            "description": "Traditional blockchain fees"
-          },
-          "anyToken": {
-            "name": "Supported Token Path",
-            "description": "Pay with project tokens"
-          },
-          "autoExchange": {
-            "name": "Automatic Exchange",
-            "description": "Seamless token-to-ERG conversion"
-          }
-        }
-      },
-      "whyFees": {
-        "title": "Why Are Transaction Fees Necessary on Ergo?",
-        "description": "Like most blockchains, transaction fees on Ergo play a crucial role. They are needed for:",
-        "reasons": {
-          "miners": {
-            "title": "Rewarding Miners",
-            "description": "Miners expend computational resources to process transactions and secure the network. Fees are part of their compensation."
-          },
-          "spam": {
-            "title": "Preventing Spam",
-            "description": "Fees make sending mass volumes of useless transactions economically unviable, protecting the network from congestion."
-          },
-          "network": {
-            "title": "Network Operation",
-            "description": "They contribute to maintaining a healthy and functional infrastructure."
-          }
-        },
-        "standardPayment": {
-          "title": "Standard Payment in ERG",
-          "description": "Typically, transaction fees on the Ergo network are paid in the platform's native coin – ERG. The fee amount depends on the transaction's \"size\" in bytes and current network congestion, but generally, Ergo fees aim to be predictable thanks to the eUTXO model."
-        }
-      },
-      "introduction": {
-        "title": "Introducing Babel Fees (EIP-0019): Flexible Fee Payments",
-        "whatAre": {
-          "title": "What are Babel Fees?",
-          "description": "Babel Fees are an innovative mechanism on Ergo that allows users to pay transaction fees using native tokens issued on the Ergo blockchain instead of ERG. Imagine being able to pay for postage not just with cash (ERG), but also with valuable collectible stamps (your tokens)."
-        },
-        "whyCreated": {
-          "title": "Why were Babel Fees created? (The Problem Solved)",
-          "reasons": {
-            "ux": {
-              "title": "Improved User Experience (UX)",
-              "description": "Users holding specific tokens (e.g., tokens of a particular dApp) might not always have enough ERG readily available to pay fees. This creates friction and barriers."
-            },
-            "utility": {
-              "title": "Increased Token Utility",
-              "description": "Babel Fees significantly enhance the utility of native Ergo tokens, as they can be used for a fundamental network operation – paying fees."
-            },
-            "accessibility": {
-              "title": "dApp Accessibility",
-              "description": "Simplifies interaction with decentralized applications that heavily utilize their own native tokens."
-            }
-          }
-        }
-      },
-      "howItWorks": {
-        "title": "How Babel Fees Work (Simplified Explanation)",
-        "description": "The Babel Fees mechanism is quite elegant and doesn't require changes to the core protocol regarding how fees are ultimately received (the network still receives fees in ERG).",
-        "processFlow": {
-          "title": "Babel Fee Process Flow",
-          "steps": {
-            "userOffer": "User offers tokens",
-            "intermediaryDetects": "Intermediary detects",
-            "ergFeePaid": "ERG fee paid"
-          }
-        },
-        "details": {
-          "userOffer": {
-            "title": "User's Offer",
-            "description": "A user wishing to pay a fee with tokens creates a special \"output\" in their transaction, often referred to as a \"Babel fee box.\" In this box, they offer a certain amount of their tokens in exchange for someone else covering their ERG fee."
-          },
-          "intermediaries": {
-            "title": "Role of Intermediaries (Miners, Bots, Services)",
-            "steps": {
-              "detecting": {
-                "title": "1. Detecting the Offer",
-                "description": "Miners or specialized bots/services (intermediaries) scan the network for these \"Babel fee boxes.\""
-              },
-              "executing": {
-                "title": "2. Executing the Exchange",
-                "description": "If the token offer is profitable (i.e., the market value of the offered tokens is greater than or equal to the ERG fee amount plus a small profit for the intermediary), the intermediary \"fulfills\" this offer."
-              },
-              "paying": {
-                "title": "3. Paying the ERG Fee",
-                "description": "The intermediary takes the offered tokens from the \"Babel fee box\" and pays the required transaction fee in ERG to the miners who include the transaction in a block."
-              }
-            }
-          },
-          "market": {
-            "title": "Market Mechanism",
-            "description": "The effectiveness of Babel Fees for a specific token depends on a \"market\" existing for it – meaning there must be intermediaries willing to accept these tokens in exchange for ERG at a certain rate. The more popular a token, the higher the likelihood it will be accepted for fee payment."
-          }
-        }
-      },
-      "benefits": {
-        "title": "Benefits of Babel Fees",
-        "categories": {
-          "users": {
-            "title": "For Users",
-            "benefits": {
-              "convenience": {
-                "title": "Convenience",
-                "description": "Ability to pay fees with tokens you already own, without needing to first exchange them for ERG."
-              },
-              "friction": {
-                "title": "Reduced Friction",
-                "description": "Simplifies the use of dApps that are centered around their own tokens."
-              }
-            }
-          },
-          "developers": {
-            "title": "For Token Issuers / dApp Developers",
-            "benefits": {
-              "utility": {
-                "title": "Increased Token Utility",
-                "description": "Makes their tokens more in-demand and integrated into the ecosystem."
-              },
-              "ux": {
-                "title": "Improved UX",
-                "description": "Better experience for their application users."
-              }
-            }
-          },
-          "ecosystem": {
-            "title": "For the Ergo Ecosystem",
-            "benefits": {
-              "userFriendly": "A more user-friendly and versatile platform.",
-              "tokenEconomy": "Stimulation of an active token economy."
-            }
-          }
-        }
-      },
-      "practicalConsiderations": {
-        "title": "Practical Considerations for Users",
-        "considerations": {
-          "walletSupport": {
-            "title": "Wallet Support",
-            "description": "Find out which Ergo wallets (e.g., Nautilus Wallet or others) and dApps support the creation of transactions using Babel Fees. This feature may not be available in all wallets."
-          },
-          "tokenAcceptance": {
-            "title": "Token Acceptance",
-            "description": "Not all tokens may be automatically accepted. This depends on intermediaries being willing to exchange them for ERG."
-          },
-          "exchangeRates": {
-            "title": "Exchange Rates",
-            "description": "The \"price\" or exchange rate at which your tokens are accepted to cover ERG fees will be determined by market conditions and intermediary offers."
-          },
-          "howToUse": {
-            "title": "How to Use",
-            "description": "When constructing a transaction in a compatible wallet or dApp, you might see an option to select a token to pay the fee. The interface will typically show the required amount of tokens based on current market rates."
-          }
-        }
-      },
-      "currentStatus": {
-        "title": "Current Status & Future Development of Babel Fees",
-        "alert": {
-          "title": "Important",
-          "description": "This section reflects the current implementation status of Babel Fees. The adoption and availability may vary depending on wallet support and intermediary participation."
-        },
-        "questions": {
-          "adoption": "How widely are Babel Fees currently adopted by miners/intermediaries?",
-          "markets": "Are there active and liquid \"markets\" for many tokens to be used for Babel Fees?",
-          "development": "Is there ongoing work to improve or expand the Babel Fees mechanism?"
-        },
-        "checkUpdates": "Check Latest Updates on EIP-0019"
-      },
-      "comparison": {
-        "title": "Comparison: ERG Fees vs. Babel Fees",
-        "ergFees": {
-          "title": "ERG Fees",
-          "features": {
-            "accepted": "Always accepted for fee payment",
-            "reliable": "Primary and most reliable method",
-            "stable": "Predictable and stable",
-            "supported": "Supported by all wallets and dApps"
-          }
-        },
-        "babelFees": {
-          "title": "Babel Fees",
-          "features": {
-            "flexibility": "Offer flexibility and convenience",
-            "availability": "Availability depends on token market demand",
-            "intermediary": "Requires intermediary participation",
-            "rates": "May have variable exchange rates"
-          }
-        }
-      },
-      "conclusion": {
-        "title": "Conclusion",
-        "description": "Babel Fees are a significant innovation demonstrating Ergo's flexibility and user-centric approach. They contribute to creating a more convenient and multifaceted ecosystem.",
-        "note": "Keep an eye on updates from your wallets and favorite dApps to learn about their support for this feature!"
-      },
-      "cta": {
-        "title": "Ready to Use Babel Fees?",
-        "subtitle": "Experience the flexibility of supported token-to-ERG fee paths",
-        "buttons": {
-          "exploreWallets": "Explore Supported Wallets",
-          "learnMore": "Learn More About EIP-0019"
-        }
-      },
-      "schema": {
-        "techArticle": {
-          "headline": "Babel Fees: Supported Token Fee Paths",
-          "description": "Technical guide to Ergo's Babel Fees system for flexible transaction fee payments",
-          "about": {
-            "name": "Blockchain Transaction Fees",
-            "description": "Alternative fee payment methods in blockchain"
-          }
-        },
-        "faq": {
-          "whatAre": {
-            "question": "What are Babel Fees?",
-            "answer": "Babel Fees allow users to cover transaction fees on Ergo through supported token-to-ERG paths, reducing the need to hold ERG for every fee payment."
-          },
-          "howWork": {
-            "question": "How do Babel Fees work?",
-            "answer": "Service providers accept tokens as payment for fees, then handle the ERG payment to miners behind the scenes, creating a seamless experience for users."
-          },
-          "whichTokens": {
-            "question": "Which tokens can be used for Babel Fees?",
-            "answer": "Any token on Ergo can potentially be used for Babel Fees if a service provider supports it. Popular options include SigUSD, SigRSV, and major Ergo tokens."
-          },
-          "expensive": {
-            "question": "Are Babel Fees more expensive than regular fees?",
-            "answer": "Babel Fees may include a small premium to compensate service providers, but the convenience often outweighs the minimal additional cost."
-          }
-        },
-        "howTo": {
-          "name": "How to Use Babel Fees on Ergo",
-          "description": "Step-by-step guide to paying transaction fees with tokens",
-          "steps": {
-            "chooseDapp": {
-              "name": "Choose a supported dApp",
-              "text": "Select a dApp or wallet that supports Babel Fees"
-            },
-            "selectToken": {
-              "name": "Select fee token",
-              "text": "Choose which token you want to use for paying fees"
-            },
-            "executeTransaction": {
-              "name": "Execute transaction",
-              "text": "Complete your transaction with automatic fee conversion"
-            }
-          }
+          "description": "Educational resources for using Ergo blockchain applications"
         }
       }
     },
@@ -365,12 +58,7 @@
     },
     "buttons": {
       "exploreEcosystem": "Explore Ecosystem",
-      "startBuilding": "Start Building",
-      "exploreUseCase": "Explore Use Case",
-      "comingSoon": "Coming Soon"
-    },
-    "aria": {
-      "learnMoreAbout": "Learn more about {title}"
+      "startBuilding": "Start Building"
     },
     "learnTechnology": {
       "title": "Learn the Technology",
@@ -411,22 +99,6 @@
     "allUseCases": "All Use Cases",
     "faq": {
       "title": "Frequently Asked Questions",
-      "whatCanDo": {
-        "question": "What can I do with ERG?",
-        "answer": "ERG can be used for DeFi applications, NFT marketplaces, privacy-focused transactions, staking in oracle pools, and paying transaction fees. The Ergo ecosystem offers a wide range of use cases."
-      },
-      "defiProtocols": {
-        "question": "What DeFi protocols are available on Ergo?",
-        "answer": "Ergo hosts various DeFi protocols including decentralized exchanges (DEXs), lending platforms, stablecoin protocols like SigmaUSD, and more. The ecosystem is continuously growing."
-      },
-      "createNfts": {
-        "question": "Can I create and trade NFTs on Ergo?",
-        "answer": "Yes! Ergo has native NFT support at the protocol level. You can mint, buy, sell, and trade NFTs on platforms like SkyHarbor with low transaction fees."
-      },
-      "privacyWork": {
-        "question": "How does privacy work on Ergo?",
-        "answer": "Ergo uses Sigma Protocols for advanced privacy features, including ring signatures and zero-knowledge proofs. ErgoMixer allows non-interactive, non-custodial mixing of ERG and tokens."
-      },
       "items": [
         {
           "id": "defi-on-ergo",
@@ -462,23 +134,21 @@
     },
     "getErg": {
       "title": "Acquire ERG",
-      "subtitle": "Your guide to obtaining ERG, the native currency of the Ergo ecosystem. Choose the method that best suits you.",
       "description": "Buy with fiat, trade on CEX, or swap on DEX — pick the way that's right for you.",
       "seo": {
         "title": "How to Get ERG | Buy Ergo on Exchanges & DEXs",
-        "description": "Complete guide to buying ERG tokens. Compare 20+ exchanges, find the best rates, and start trading Ergo. Includes CEX and DEX options with step-by-step instructions.",
+        "description": "Guide to buying ERG: compare exchanges, see centralized and decentralized options, and follow step-by-step instructions.",
         "keywords": "buy erg, get ergo, erg exchanges, where to buy ergo, erg trading, ergo cryptocurrency, erg token, buy ergo coin",
         "ogTitle": "Buy ERG - Complete Exchange Guide",
         "ogDescription": "Find the best exchanges to buy ERG. Compare rates, fees, and get started with Ergo.",
-        "ogAlt": "Buy ERG Guide",
         "twitterTitle": "Where to Buy ERG | Exchange Guide",
-        "twitterDescription": "Compare 20+ exchanges to buy ERG. Find the best rates and start trading."
+        "twitterDescription": "Compare the exchanges that list ERG and start trading."
       },
       "hero": {
         "title": "Get",
         "titleHighlight": "ERG",
         "subtitle": "Buy ERG through multiple secure channels",
-        "description": "From fiat on-ramps to decentralized exchanges - choose the method that works best for you. All options provide direct access to ERG tokens for your wallet."
+        "description": "From fiat on-ramps to decentralized exchanges, choose the method that works best for you. All options provide direct access to ERG tokens for your wallet."
       },
       "quickStart": {
         "title": "Quick Start",
@@ -500,20 +170,13 @@
         "description": "Select the most convenient way to get ERG based on your preferences and location"
       },
       "tabs": {
-        "buyWithFiat": "Buy with Fiat",
         "cex": "Centralized Exchanges",
         "dex": "Decentralized Exchanges"
       },
       "buttons": {
         "buy": "Buy",
         "trade": "Trade",
-        "swap": "Swap",
-        "buyWithFiat": "Buy with Fiat",
-        "viewExchanges": "View Exchanges"
-      },
-      "badges": {
-        "soon": "soon",
-        "bounty": "bounty"
+        "swap": "Swap"
       },
       "whatsNext": {
         "title": "What's Next?",
@@ -521,7 +184,7 @@
         "useCases": {
           "title": "Explore Use Cases",
           "subtitle": "Discover Applications",
-          "description": "Discover all the ways you can use ERG - from DeFi to privacy features"
+          "description": "Discover all the ways you can use ERG, from DeFi to privacy features"
         },
         "dapps": {
           "title": "Try dApps",
@@ -533,30 +196,18 @@
         "title": "Market Updates & Analysis",
         "description": "Get the latest ERG market analysis, price alerts, and investment insights delivered to your inbox"
       },
-      "waysToGetErg": {
-        "title": "Ways to Get ERG",
-        "fiatOnRamp": "Fiat On-Ramp",
-        "cex": "Centralized Exchanges (CEX)",
-        "dex": "Decentralized Exchanges (DEX)"
-      },
       "onRamp": {
-        "title": "Buy with Fiat (On-Ramp)",
-        "subtitle": "The easiest way to get ERG is to buy it directly using fiat currency through an on-ramp service.",
         "services": {
           "banxa": {
             "name": "Banxa",
-            "description": "Buy ERG directly with your credit card or bank transfer. A straightforward way to get started."
+            "description": "Buy ERG with a card, a bank transfer or another payment method"
           },
           "onramper": {
-            "name": "Onramper",
             "description": "Aggregator: buy ERG with fiat using 20+ providers and 130+ payment methods. Fast, global, and easy."
-          },
-          "visitButton": "Visit {name}"
+          }
         }
       },
       "cex": {
-        "title": "Buy on a Centralized Exchange (CEX)",
-        "subtitle": "Trade for ERG on established cryptocurrency exchanges. This usually requires creating an account and verifying your identity (KYC).",
         "exchanges": {
           "gateio": {
             "name": "Gate.io",
@@ -571,19 +222,15 @@
             "description": "Known for a wide variety of assets, including ERG/USDT."
           },
           "htx": {
-            "name": "HTX (Huobi)",
             "description": "Global CEX with ERG/USDT trading pair available."
           },
           "coinex": {
-            "name": "Coinex",
             "description": "Exchange supporting ERG/USDT with no KYC required."
           }
         },
-        "tradeButton": "Trade"
+        "pair": "Centralized exchange with the ERG/USDT pair"
       },
       "dex": {
-        "title": "Swap on a Decentralized Exchange (DEX)",
-        "subtitle": "Use wrapped ERG (rsERG) on other blockchains to swap for assets on decentralized exchanges. This is a more advanced method that requires a compatible wallet.",
         "exchanges": {
           "aster": {
             "name": "Aster",
@@ -591,46 +238,41 @@
           },
           "hyperliquid": {
             "name": "Hyperliquid",
-            "description": "Trade ERG perpetuals on a decentralized derivatives exchange with deep liquidity."
+            "description": "There is a bounty for adding ERG to spot trading on Hyperliquid"
           },
           "pancakeswap": {
             "name": "PancakeSwap",
-            "description": "Swap for rsERG (wrapped ERG) on the Binance Smart Chain."
+            "description": "Exchange on BNB Smart Chain, for wrapped ERG (rsERG)"
           },
           "uniswap": {
             "name": "Uniswap",
-            "description": "Trade for rsERG on the Ethereum network."
+            "description": "Exchange on Ethereum, for wrapped ERG (rsERG)"
           },
           "splash": {
             "name": "Splash",
-            "description": "A DEX on the Cardano network supporting wrapped Ergo assets."
+            "description": "Exchange on Cardano, for wrapped ERG (rsERG)"
           }
         },
-        "goToSwap": "Go to swap"
+        "badges": {
+          "soon": "soon",
+          "bounty": "bounty"
+        }
       },
       "security": {
-        "title": "Always Be Secure",
-        "description": "After acquiring ERG on an exchange, it is crucial to withdraw it to a personal wallet where you control the private keys. Remember the crypto mantra: \"Not your keys, not your crypto.\"",
-        "findWallet": "Find a secure wallet here"
+        "description": "After acquiring ERG on an exchange, it is crucial to withdraw it to a personal wallet where you control the private keys. Remember the crypto mantra: \"Not your keys, not your crypto.\""
       },
       "schema": {
         "exchangeList": {
-          "name": "ERG Exchange Directory",
           "description": "Complete list of exchanges where you can buy ERG tokens",
           "items": [
             {
-              "name": "KuCoin",
-              "url": "https://www.kucoin.com",
               "description": "Major exchange with high ERG liquidity"
             },
             {
-              "name": "Gate.io",
-              "url": "https://www.gate.io",
               "description": "Popular exchange supporting ERG"
             },
             {
               "name": "CoinEx",
-              "url": "https://www.coinex.com",
               "description": "Exchange with ERG trading pairs"
             }
           ]
@@ -638,23 +280,22 @@
         "faq": {
           "whereToBuy": {
             "question": "Where can I buy ERG?",
-            "answer": "ERG is available on major exchanges like KuCoin, Gate.io, CoinEx, and Huobi, plus verified non-custodial routes where active liquidity exists. Spectrum Finance is historical/frozen since February 2024, so verify any live venue before trading. Choose based on your region and preferred payment method."
+            "answer": "ERG is traded on centralized exchanges such as KuCoin, Gate.io and CoinEx, and on decentralized exchanges. Choose by your region and payment method, and check that the pair is still listed."
           },
           "bestExchange": {
             "question": "What is the best exchange to buy ERG?",
-            "answer": "KuCoin typically has the highest liquidity and volume for ERG trading, but the best exchange depends on your location, verification requirements, and preferred trading pairs."
+            "answer": "There is no single best one. Compare the trading volume of the ERG pair, the fees and the identity checks, and make sure that the exchange serves your country."
           },
           "buyWithFiat": {
-            "question": "Can I buy ERG with fiat currency?",
-            "answer": "Yes, some exchanges like KuCoin allow you to buy ERG directly with credit card or bank transfer. Alternatively, you can buy USDT/BTC first and trade for ERG."
+            "question": "Can I buy ERG with ordinary money?",
+            "answer": "Yes. Some services sell ERG for a card payment or a bank transfer. You can also buy USDT or BTC first and exchange it for ERG."
           },
           "storage": {
             "question": "How do I store ERG after buying?",
-            "answer": "Store ERG in official wallets like Nautilus (browser), Satergo (desktop), or SAFEW (mobile). Never leave large amounts on exchanges long-term."
+            "answer": "Withdraw it to a wallet that only you control: Nautilus in the browser, Satergo on a computer or Ergo Wallet on a phone. Do not keep large amounts on an exchange for long."
           }
         },
         "howTo": {
-          "name": "How to Buy ERG Tokens",
           "description": "Step-by-step guide to purchasing Ergo cryptocurrency",
           "steps": {
             "chooseExchange": {
@@ -803,7 +444,6 @@
           "name": "SigmaUSD",
           "description": "The first algorithmic stablecoin on Ergo using the AgeUSD protocol",
           "status": "Live",
-          "tvl": "$2.5M+",
           "features": {
             "feature1": "ERG-backed",
             "feature2": "Dual token model",
@@ -814,7 +454,6 @@
           "name": "Gluon Gold",
           "description": "Gold-backed stablecoin leveraging Ergo's oracle pools",
           "status": "In Development",
-          "tvl": "In development",
           "features": {
             "feature1": "Gold-pegged",
             "feature2": "Oracle-powered",
@@ -925,7 +564,7 @@
     "privacy": {
       "title": "Privacy & Confidentiality",
       "subtitle": "Financial privacy in an increasingly surveilled world",
-      "description": "Non-custodial mixers, stealth addresses, and zero-knowledge proofs for complete privacy.",
+      "description": "Non-custodial mixing, stealth addresses and zero-knowledge proofs: privacy tools that you choose to use.",
       "lastUpdated": "Last updated:",
       "meta": {
         "slug": "privacy",
@@ -934,7 +573,7 @@
       },
       "seo": {
         "title": "Privacy & Confidentiality on Ergo | Financial Privacy Solutions",
-        "description": "Build privacy-preserving applications on Ergo. Non-custodial mixers, stealth addresses, zero-knowledge proofs, and ring signatures for complete financial privacy.",
+        "description": "Privacy tools on Ergo: non-custodial mixing, stealth addresses, zero-knowledge proofs and ring signatures. What they hide and what stays public.",
         "keywords": "privacy, confidentiality, ErgoMixer, stealth addresses, zero-knowledge proofs, ring signatures, financial privacy, anonymous transactions",
         "ogTitle": "Privacy & Confidentiality on Ergo",
         "ogDescription": "Financial privacy in an increasingly surveilled world. Non-custodial mixers and zero-knowledge proofs.",
@@ -980,9 +619,9 @@
           "title": "Ring Signatures",
           "description": "Sign transactions as a member of a group without revealing which member"
         },
-        "confidentialAssets": {
-          "title": "Confidential Assets",
-          "description": "Hide asset types and amounts while maintaining verifiability"
+        "staysPublic": {
+          "title": "What Stays Public",
+          "description": "Amounts and token types are visible on chain. Mixing hides the link between addresses, not the values."
         },
         "privacyPools": {
           "title": "Privacy Pools",
@@ -1004,8 +643,8 @@
             "point1": "Sigma protocols for zero-knowledge proofs",
             "point2": "Ring signatures for signer ambiguity",
             "point3": "Stealth addresses for receiver privacy",
-            "point4": "CoinJoin++ for transaction mixing",
-            "point5": "Confidential assets for amount privacy"
+            "point4": "ZeroJoin for mixing coins",
+            "point5": "Still public: amounts and token types"
           }
         },
         "ergomixer": {
@@ -1045,7 +684,7 @@
           "description": "Non-custodial, non-interactive mixer for enhanced privacy",
           "status": "Live",
           "features": {
-            "feature1": "CoinJoin++",
+            "feature1": "ZeroJoin protocol",
             "feature2": "No trusted setup",
             "feature3": "Tor support"
           }
@@ -1060,25 +699,14 @@
             "feature3": "SPV compatible"
           }
         },
-        "sigmaUsdPrivacy": {
-          "name": "SigmaUSD Privacy",
-          "description": "Privacy features for stablecoin transactions",
-          "status": "In Development",
-          "features": {
-            "feature1": "Private minting",
-            "feature2": "Shielded transfers",
-            "feature3": "Confidential balances"
-          }
-        },
-        "learnMore": "Learn More",
-        "comingSoon": "Coming Soon"
+        "learnMore": "Learn More"
       },
       "faq": {
         "title": "Frequently Asked Questions",
         "subtitle": "Common questions about privacy on Ergo",
         "howErgoMixerWorks": {
           "question": "How does ErgoMixer provide privacy?",
-          "answer": "ErgoMixer uses a CoinJoin++ protocol that allows users to mix their coins with others without trusting a central party. It leverages Ergo's Sigma protocols to create complex spending conditions that ensure privacy while maintaining security."
+          "answer": "ErgoMixer uses the ZeroJoin protocol. Your coins go through several rounds with the coins of other users, without a central party and without everyone being online at once. This breaks the link between your old and new addresses. Amounts and token types stay public, and the result depends on how many people mix and on how you spend the coins afterwards."
         },
         "whatAreSigmaProtocols": {
           "question": "What are Sigma protocols?",
@@ -1359,7 +987,7 @@
     },
     "bridges": {
       "title": "Cross-Chain Bridges",
-      "subtitle": "Secure, trustless value transfer between blockchains",
+      "subtitle": "Move assets between Ergo and other blockchains",
       "description": "Decentralized bridges with multi-signature security, no central custody.",
       "lastUpdated": "Last updated:",
       "meta": {
@@ -1369,10 +997,10 @@
       },
       "seo": {
         "title": "Cross-Chain Bridges on Ergo | Interoperability Solutions",
-        "description": "Build and use cross-chain bridges on Ergo. Trustless transfers, multi-signature security, and decentralized validators for secure blockchain interoperability.",
+        "description": "Cross-chain bridges on Ergo: how Rosen Bridge moves assets between networks, who confirms the transfers and which risks to keep in mind.",
         "keywords": "cross-chain bridges, Rosen Bridge, blockchain interoperability, wrapped assets, atomic swaps, multi-chain, trustless transfers",
         "ogTitle": "Cross-Chain Bridges on Ergo",
-        "ogDescription": "Secure, trustless value transfer between blockchains with Rosen Bridge.",
+        "ogDescription": "Move assets between Ergo and other blockchains with Rosen Bridge.",
         "twitterTitle": "Cross-Chain Bridges on Ergo",
         "twitterDescription": "Connect Ergo to the multi-chain ecosystem"
       },
@@ -1400,8 +1028,8 @@
         "title": "Bridge Features",
         "subtitle": "Connect Ergo to the multi-chain ecosystem",
         "trustlessTransfers": {
-          "title": "Trustless Transfers",
-          "description": "Move assets between chains without relying on centralized custodians"
+          "title": "No Single Custodian",
+          "description": "Independent watchers report transfers, and a group of guards signs them together"
         },
         "multiSignatureSecurity": {
           "title": "Multi-Signature Security",
@@ -1485,25 +1113,6 @@
             "chain3": "Ethereum"
           }
         },
-        "spectrumBridge": {
-          "name": "Spectrum Bridge",
-          "description": "Cross-chain liquidity bridge for DeFi applications",
-          "status": "In Development",
-          "chains": {
-            "chain1": "Cardano",
-            "chain2": "BSC"
-          }
-        },
-        "graviton": {
-          "name": "Graviton",
-          "description": "Multi-chain bridge protocol with oracle validation",
-          "status": "Planned",
-          "chains": {
-            "chain1": "Ethereum",
-            "chain2": "Polygon",
-            "chain3": "Avalanche"
-          }
-        },
         "visitBridge": "Visit Bridge",
         "comingSoon": "Coming Soon"
       },
@@ -1516,11 +1125,11 @@
         },
         "whatIsRosenBridge": {
           "question": "What is Rosen Bridge?",
-          "answer": "Rosen Bridge is Ergo's flagship decentralized bridge solution. It uses a network of watchers and guards to facilitate trustless asset transfers between Ergo and other blockchains without central points of failure."
+          "answer": "Rosen Bridge is the main bridge between Ergo and other blockchains. Independent watchers report transfers, and a federated group of guards checks and signs them together. No single party can move the funds, but the bridge relies on the majority of its guards being honest."
         },
         "areBridgedAssetsSecure": {
           "question": "Are bridged assets secure?",
-          "answer": "Yes, bridged assets are secured through multi-signature contracts and decentralized validator networks. The original assets are locked in secure contracts, and wrapped versions maintain 1:1 backing."
+          "answer": "No bridge is free of risk. The original assets are locked under multisignature control, and each wrapped token is backed one to one. This holds while the majority of guards is honest and the software has no serious errors, so bridge only what you can afford to put at risk and start with a small amount."
         },
         "whichChainsConnect": {
           "question": "Which chains can Ergo connect to?",
@@ -1547,7 +1156,7 @@
           "useRosenBridge": {
             "title": "Use Rosen Bridge",
             "subtitle": "Start Bridging",
-            "description": "Bridge assets between Ergo and other blockchains using the most secure and decentralized bridge protocol"
+            "description": "Move assets between Ergo and other blockchains with Rosen Bridge"
           },
           "developerDocs": {
             "title": "Developer Docs",
@@ -1700,28 +1309,7 @@
             "feature3": "Token distribution"
           }
         },
-        "ergoPadDao": {
-          "name": "ErgoPad DAO",
-          "description": "Community-governed launchpad and incubator",
-          "status": "Live",
-          "features": {
-            "feature1": "Staking governance",
-            "feature2": "Revenue sharing",
-            "feature3": "Project funding"
-          }
-        },
-        "sigmaDao": {
-          "name": "SigmaDAO",
-          "description": "Experimental DAO for protocol governance",
-          "status": "In Development",
-          "features": {
-            "feature1": "Quadratic voting",
-            "feature2": "Delegation",
-            "feature3": "Time-locked proposals"
-          }
-        },
-        "visitDao": "Visit DAO",
-        "comingSoon": "Coming Soon"
+        "visitDao": "Visit DAO"
       },
       "faq": {
         "title": "Frequently Asked Questions",
@@ -2129,18 +1717,7 @@
             "feature3": "Data validation"
           }
         },
-        "defiNetwork": {
-          "name": "DeFi Oracle Network",
-          "description": "Specialized oracles for DeFi protocols",
-          "status": "In Development",
-          "features": {
-            "feature1": "Multi-asset feeds",
-            "feature2": "TWAP oracles",
-            "feature3": "Volatility data"
-          }
-        },
-        "viewOracle": "View Oracle",
-        "comingSoon": "Coming Soon"
+        "viewOracle": "View Oracle"
       },
       "faq": {
         "title": "Frequently Asked Questions",
@@ -2163,7 +1740,7 @@
         },
         "howReliablePriceFeeds": {
           "question": "How reliable are oracle price feeds?",
-          "answer": "Ergo's oracle pools use multiple independent data sources and consensus mechanisms to ensure reliability. Historical data shows 99.9%+ uptime with accurate price feeds updated every epoch."
+          "answer": "Ergo's oracle pools use several independent data sources and a consensus step. Reliability depends on how many operators are active, so check when a pool was last updated before you rely on it."
         }
       },
       "cta": {
@@ -2180,7 +1757,7 @@
           "oracleCore": {
             "title": "Oracle Core",
             "subtitle": "Start Building",
-            "description": "Core off-chain component for Oracle Pools - bootstrap, run, and manage oracle solutions on Ergo"
+            "description": "Core off-chain component for Oracle Pools: bootstrap, run, and manage oracle solutions on Ergo"
           },
           "oracleDocumentation": {
             "title": "Oracle Documentation",
@@ -2317,37 +1894,7 @@
       },
       "projects": {
         "title": "Game Projects",
-        "subtitle": "Games building on Ergo",
-        "blitzTcg": {
-          "name": "Blitz TCG",
-          "description": "Trading card game with on-chain card ownership",
-          "status": "In Development",
-          "features": {
-            "feature1": "Collectible cards",
-            "feature2": "Tournament play",
-            "feature3": "Card trading"
-          }
-        },
-        "ergoRacer": {
-          "name": "ErgoRacer",
-          "description": "Racing game with NFT vehicles and tracks",
-          "status": "Concept",
-          "features": {
-            "feature1": "Custom vehicles",
-            "feature2": "Track ownership",
-            "feature3": "Racing leagues"
-          }
-        },
-        "cyberPunks": {
-          "name": "CyberPunks",
-          "description": "Cyberpunk-themed collectible game",
-          "status": "Live",
-          "features": {
-            "feature1": "Unique avatars",
-            "feature2": "Rarity system",
-            "feature3": "Community events"
-          }
-        }
+        "subtitle": "Games building on Ergo"
       },
       "faq": {
         "title": "Frequently Asked Questions",
@@ -2408,166 +1955,6 @@
         }
       }
     },
-    "mining": {
-      "title": "Mining ERG",
-      "subtitle": "Start mining Ergo with our comprehensive guide to pools, hardware, and optimization",
-      "poolsTitle": "Mining Pools",
-      "hardwareTitle": "Hardware Requirements",
-      "softwareTitle": "Mining Software",
-      "optimizationTitle": "Optimization Tips",
-      "ctaTitle": "Ready to Start Mining?",
-      "active": "Active",
-      "inactive": "Inactive",
-      "recommended": "Recommended",
-      "alternative": "Alternative",
-      "poolUrl": "Pool URL",
-      "poolFee": "Pool Fee",
-      "minPayout": "Min Payout",
-      "performance": "Performance",
-      "difficulty": "Difficulty",
-      "download": "Download",
-      "ctaButtons": {
-        "readGuide": "Read Full Mining Guide",
-        "viewCode": "View Mining Software"
-      },
-      "pools": {
-        "0": {
-          "name": "HeroMiners",
-          "url": "https://ergo.herominers.com",
-          "fee": "1%",
-          "minPayout": "1 ERG",
-          "features": {
-            "0": "Global servers",
-            "1": "Real-time stats",
-            "2": "Mobile app"
-          }
-        },
-        "1": {
-          "name": "2Miners",
-          "url": "https://2miners.com/erg-mining-pool",
-          "fee": "1%",
-          "minPayout": "0.1 ERG",
-          "features": {
-            "0": "Low latency",
-            "1": "Detailed statistics",
-            "2": "Auto-payouts"
-          }
-        },
-        "2": {
-          "name": "WoolyPooly",
-          "url": "https://woolypooly.com/en/coin/erg",
-          "fee": "0.9%",
-          "minPayout": "1 ERG",
-          "features": {
-            "0": "Low fees",
-            "1": "High uptime",
-            "2": "Multiple regions"
-          }
-        },
-        "3": {
-          "name": "Flypool",
-          "url": "https://erg.flypool.org",
-          "fee": "1%",
-          "minPayout": "0.1 ERG",
-          "features": {
-            "0": "Professional service",
-            "1": "Advanced monitoring",
-            "2": "24/7 support"
-          }
-        }
-      },
-      "hardware": {
-        "gpu": {
-          "category": "GPU Mining",
-          "requirements": {
-            "0": "Minimum 4GB VRAM",
-            "1": "AMD RX 6000+ or NVIDIA RTX 30+",
-            "2": "Stable power supply",
-            "3": "Good cooling system"
-          },
-          "performance": "High",
-          "difficulty": "Medium"
-        },
-        "cpu": {
-          "category": "CPU Mining",
-          "requirements": {
-            "0": "Modern multi-core processor",
-            "1": "Sufficient RAM (8GB+)",
-            "2": "Stable system"
-          },
-          "performance": "Low",
-          "difficulty": "Easy"
-        },
-        "memory": {
-          "category": "Memory Requirements",
-          "requirements": {
-            "0": "16GB RAM recommended",
-            "1": "Fast SSD storage",
-            "2": "Reliable internet connection"
-          },
-          "performance": "Critical",
-          "difficulty": "Easy"
-        }
-      },
-      "software": {
-        "0": {
-          "name": "T-Rex Miner",
-          "type": "NVIDIA GPU",
-          "features": {
-            "0": "High performance",
-            "1": "Easy configuration",
-            "2": "Regular updates"
-          },
-          "link": "https://github.com/trexminer/T-Rex"
-        },
-        "1": {
-          "name": "TeamRedMiner",
-          "type": "AMD GPU",
-          "features": {
-            "0": "Optimized for AMD",
-            "1": "Stable mining",
-            "2": "Good support"
-          },
-          "link": "https://github.com/todxx/teamredminer"
-        },
-        "2": {
-          "name": "NBMiner",
-          "type": "Universal",
-          "features": {
-            "0": "Cross-platform",
-            "1": "User-friendly",
-            "2": "Good documentation"
-          },
-          "link": "https://github.com/NebuTech/NBMiner"
-        }
-      },
-      "optimization": {
-        "0": {
-          "category": "Power Efficiency",
-          "tips": {
-            "0": "Undervolt your GPUs",
-            "1": "Optimize power limits",
-            "2": "Monitor temperatures"
-          }
-        },
-        "1": {
-          "category": "Performance Tuning",
-          "tips": {
-            "0": "Adjust memory clocks",
-            "1": "Fine-tune core clocks",
-            "2": "Use mining profiles"
-          }
-        },
-        "2": {
-          "category": "System Optimization",
-          "tips": {
-            "0": "Use dedicated mining OS",
-            "1": "Disable unnecessary services",
-            "2": "Regular maintenance"
-          }
-        }
-      }
-    },
     "whyErgo": "Why Ergo for DeFi & mining?",
     "seeComparison": "See how it compares",
     "hoverTexts": {
@@ -2581,430 +1968,10 @@
       "gaming": "Start Gaming",
       "default": "Learn More"
     },
-    "defiConstruction": {
-      "title": "DeFi on Ergo",
-      "subtitle": "The future of decentralized finance is being built on Ergo. Advanced protocols, innovative primitives, and sustainable yields.",
-      "badge": "Coming Soon - Be the first to experience next-generation DeFi",
-      "countdown": {
-        "days": "Days",
-        "hours": "Hours",
-        "minutes": "Minutes",
-        "seconds": "Seconds",
-        "launching": "Estimated Launch"
-      },
-      "features": [
-        {
-          "title": "Advanced AMM",
-          "description": "Next-generation automated market makers with concentrated liquidity"
-        },
-        {
-          "title": "Yield Farming",
-          "description": "Sustainable yield opportunities with innovative tokenomics"
-        },
-        {
-          "title": "Secure Protocols",
-          "description": "Transparent smart-contract logic with visible risk notes"
-        },
-        {
-          "title": "Lightning Fast",
-          "description": "Sub-second transactions with minimal fees"
-        }
-      ],
-      "whatsComing": {
-        "title": "What's Coming",
-        "subtitle": "Revolutionary DeFi protocols designed for the next generation of decentralized finance",
-        "items": [
-          "Comprehensive protocol comparison dashboard",
-          "Real-time TVL and volume tracking",
-          "Cross-chain DeFi opportunities",
-          "Risk assessment tools",
-          "Portfolio management features"
-        ]
-      },
-      "communityCta": {
-        "title": "Join the Ergo Community",
-        "description": "Connect with developers, traders, and DeFi enthusiasts building the future of finance."
-      },
-      "cta": {
-        "title": "Get Notified When We Launch",
-        "description": "Be the first to explore the new DeFi hub. Sign up for updates."
-      }
-    }
-  },
-  "usePages": {
-    "common": {
-      "whatsNext": "What's",
-      "whatsNextHighlight": "Next?",
-      "documentation": "Documentation",
-      "developerDocs": "Developer Docs",
-      "startBuilding": "Start Building",
-      "learnMore": "Learn More"
-    }
-  },
-  "useBabelFees": {
-    "title": "Babel Fees",
-    "description": "Supported token fee paths on Ergo",
-    "subtitle": "Flexible fee payment system"
-  },
-  "useBridges": {
-    "title": "Cross-Chain Bridges",
-    "description": "Connect Ergo with other blockchain networks",
-    "subtitle": "Trustless interoperability solutions"
-  },
-  "useDaos": {
-    "title": "DAOs & Governance",
-    "description": "Decentralized autonomous organizations on Ergo",
-    "subtitle": "Community-driven decision making"
-  },
-  "useGaming": {
-    "title": "Gaming & Metaverse",
-    "description": "Blockchain gaming and virtual world applications",
-    "subtitle": "Play-to-earn and NFT gaming"
-  },
-  "useGetErg": {
-    "title": "Get ERG",
-    "description": "How to acquire ERG tokens through various methods",
-    "subtitle": "Exchanges, mining, and earning opportunities"
-  },
-  "useGuides": {
-    "title": "Use Case Guides",
-    "description": "Practical tutorials for using Ergo applications",
-    "subtitle": "Step-by-step implementation guides"
-  },
-  "useIdentity": {
-    "title": "Digital Identity",
-    "description": "Self-sovereign identity solutions on Ergo",
-    "subtitle": "Privacy-preserving identity management"
-  },
-  "useMining": {
-    "title": "Mining",
-    "description": "Mining ERG with Autolykos proof-of-work algorithm",
-    "subtitle": "Solo and pool mining guides"
-  },
-  "useNfts": {
-    "title": "NFTs & Digital Assets",
-    "description": "Create, trade, and manage NFTs on Ergo",
-    "subtitle": "Rich metadata and smart contract capabilities"
-  },
-  "useOracles": {
-    "title": "Oracle Pools",
-    "description": "Decentralized data feeds for smart contracts",
-    "subtitle": "Reliable off-chain data integration"
-  },
-  "usePrivacy": {
-    "title": "Privacy Applications",
-    "description": "Financial privacy tools and mixing services",
-    "subtitle": "Confidential transactions and asset protection"
-  },
-  "useStablecoins": {
-    "title": "Stablecoins",
-    "description": "Algorithmic stablecoins built on Ergo",
-    "subtitle": "Decentralized stable value storage"
-  },
-  "useCasesData": {
-    "tagLabels": {
-      "stablecoin": "Stablecoin",
-      "algorithmic": "Algorithmic",
-      "collateral": "Collateral",
-      "mixer": "Mixer",
-      "stealth": "Stealth",
-      "zeroKnowledge": "Zero-Knowledge",
-      "bridge": "Bridge",
-      "interoperability": "Interoperability",
-      "multichain": "Multi-chain",
-      "dao": "DAO",
-      "governance": "Governance",
-      "community": "Community",
-      "nft": "NFT",
-      "royalties": "Royalties",
-      "dynamic": "Dynamic",
-      "oracles": "Oracles",
-      "dataFeeds": "Data feeds",
-      "prediction": "Prediction",
-      "identity": "Identity",
-      "reputation": "Reputation",
-      "did": "DID",
-      "gaming": "Gaming",
-      "metaverse": "Metaverse"
-    },
-    "stablecoins": {
-      "title": "Algorithmic Stablecoins",
-      "subtitle": "Stable value storage without centralized control",
-      "description": "Over-collateralized stablecoins with innovative AgeUSD protocol."
-    },
-    "privacy": {
-      "title": "Privacy & Confidentiality",
-      "subtitle": "Financial privacy in an increasingly surveilled world",
-      "description": "Non-custodial mixers, stealth addresses, zero-knowledge proofs for complete privacy."
-    },
-    "bridges": {
-      "title": "Cross-Chain Bridges",
-      "subtitle": "Secure, trustless value transfer between blockchains",
-      "description": "Decentralized bridges with multi-signature security, no central custody."
-    },
-    "daos": {
-      "title": "DAOs & Alternative Economies",
-      "subtitle": "Community governance and alternative economic systems",
-      "description": "Composable DAO infrastructure: treasury, voting, profit-sharing."
-    },
-    "nfts": {
-      "title": "NFTs & Digital Assets",
-      "subtitle": "True digital ownership, dynamic properties",
-      "description": "On-chain metadata, protocol royalties, programmable NFTs."
-    },
-    "oracles": {
-      "title": "Oracles & Data Feeds",
-      "subtitle": "Bringing real-world data on-chain",
-      "description": "Decentralized oracle pools provide external data for DeFi & prediction markets."
-    },
-    "identity": {
-      "title": "Identity & Reputation",
-      "subtitle": "Self-sovereign identity & Web3 reputation",
-      "description": "Decentralized identifiers (DID), Sybil resistance, reputation systems."
-    },
-    "gaming": {
-      "title": "Gaming & Metaverse",
-      "subtitle": "Next-gen gaming assets & digital worlds",
-      "description": "Programmable gaming tokens, NFT-powered economies, metaverse infrastructure."
-    },
-    "faq": {
-      "defi-on-ergo": {
-        "question": "What makes DeFi on Ergo different?",
-        "answer": "Ergo's eUTXO model provides superior security and composability for DeFi. Smart contracts are more predictable, costs are deterministic, and parallel transaction processing enables better scalability. Plus, optional privacy features protect your financial data."
-      },
-      "start-using-ergo": {
-        "question": "How do I start using Ergo applications?",
-        "answer": "1. Get an Ergo wallet like Nautilus or SAFEW\n2. Acquire ERG tokens from exchanges\n3. Explore dApps in our ecosystem\n4. Join the community on Discord or Telegram for help"
-      },
-      "ergo-vs-ethereum": {
-        "question": "How does Ergo compare to Ethereum for dApps?",
-        "answer": "Ergo uses the eUTXO model (vs Ethereum's account model), offering better security, parallel processing, and predictable costs. ErgoScript is more secure by design with formal verification capabilities. Native tokens don't require smart contracts, making them cheaper and safer."
-      },
-      "privacy-features": {
-        "question": "Are Ergo's privacy features legal to use?",
-        "answer": "Ergo privacy is optional and can support selective-disclosure workflows. Actual legal compliance depends on jurisdiction, implementation, and the surrounding service provider."
-      },
-      "mining-profitable": {
-        "question": "Is mining ERG still profitable?",
-        "answer": "Mining profitability depends on your electricity costs, hardware efficiency, and ERG price. Ergo's ASIC-resistant Autolykos algorithm keeps mining accessible to GPUs. Use mining calculators to estimate your potential returns based on current network difficulty."
-      },
-      "developer-resources": {
-        "question": "What resources are available for developers?",
-        "answer": "Ergo provides comprehensive developer resources:\n• ErgoScript documentation and tutorials\n• SDKs for multiple languages (Scala, JS, Python)\n• AppKit for dApp development\n• Active developer community and support\n• Grants program for ecosystem projects"
-      }
-    }
-  },
-  "getErg": {
-    "title": "Get ERG - Buy Ergo Cryptocurrency",
-    "description": "Find where to buy ERG tokens on exchanges, DEXs, and P2P platforms",
-    "seo": {
-      "title": "Get ERG - How to Buy Ergo Cryptocurrency | Exchange Guide",
-      "description": "Complete guide on where and how to buy ERG tokens. Find the best exchanges, DEXs, and platforms to purchase Ergo cryptocurrency.",
-      "keywords": "buy ERG, Ergo exchanges, get ERG tokens, ERG trading, cryptocurrency exchange, DEX Ergo"
-    },
-    "hero": {
-      "title": "Get ERG",
-      "subtitle": "Your Gateway to the Ergo Ecosystem",
-      "description": "Discover where to buy, trade, and store ERG tokens",
-      "cta": {
-        "exploreExchanges": "Explore Exchanges",
-        "viewGuide": "View Guide"
-      }
-    },
-    "exchanges": {
-      "title": "Exchanges",
-      "centralized": "Centralized Exchanges",
-      "decentralized": "Decentralized Exchanges",
-      "p2p": "P2P Platforms"
-    },
-    "heroDescription": "Choose from centralized exchanges, decentralized platforms, or peer-to-peer trading to acquire ERG tokens",
-    "subDescription": "Start your Ergo journey by acquiring ERG tokens through trusted exchanges and platforms",
-    "sections": {
-      "exchanges": {
-        "title": "Centralized Exchanges",
-        "description": "Trade ERG on established cryptocurrency exchanges with high liquidity",
-        "viewAll": "View All Exchanges",
-        "goToExchange": "Go to Exchange"
-      },
-      "dex": {
-        "title": "Decentralized Exchanges",
-        "description": "Trade directly from your wallet without KYC",
-        "viewAll": "View All DEXs",
-        "goToSwap": "Go to Swap",
-        "features": {
-          "noKYC": "No KYC Required",
-          "selfCustody": "Self Custody",
-          "privateTrading": "Private Trading",
-          "directSwap": "Direct Swap"
-        }
-      },
-      "p2p": {
-        "title": "P2P Platforms",
-        "description": "Trade directly with other users",
-        "viewAll": "View All P2P",
-        "goToPlatform": "Go to Platform",
-        "explorePlatform": "Explore Platform",
-        "features": {
-          "directTrade": "Direct Trade",
-          "multiplePayments": "Multiple Payment Methods",
-          "escrowProtection": "Escrow Protection",
-          "localCurrency": "Local Currency Support"
-        }
-      },
-      "security": {
-        "title": "Security First",
-        "description": "Always store your ERG in a secure wallet after purchase",
-        "findWallet": "Find a Wallet"
-      },
-      "centralized": {
-        "title": "Centralized Exchanges",
-        "description": "Traditional exchanges with fiat on-ramps and high liquidity",
-        "viewExchange": "View Exchange",
-        "features": {
-          "fiatSupport": "Fiat Support",
-          "highLiquidity": "High Liquidity",
-          "userFriendly": "User Friendly",
-          "mobileApp": "Mobile App"
-        }
-      }
-    },
-    "services": {
-      "cex": {
-        "kucoin": {
-          "name": "KuCoin",
-          "description": "Global exchange with ERG/USDT and ERG/BTC pairs"
-        },
-        "gateio": {
-          "name": "Gate.io",
-          "description": "Major exchange supporting ERG trading"
-        },
-        "coinex": {
-          "name": "CoinEx",
-          "description": "User-friendly exchange with ERG pairs"
-        },
-        "huobi": {
-          "name": "Huobi",
-          "description": "Established exchange with deep ERG liquidity"
-        },
-        "mexc": {
-          "name": "MEXC",
-          "description": "Fast-growing exchange with ERG perpetuals"
-        },
-        "bitmart": {
-          "name": "BitMart",
-          "description": "Popular exchange with ERG trading"
-        },
-        "tradeogre": {
-          "name": "TradeOgre",
-          "description": "Simple exchange for ERG/BTC trading"
-        },
-        "probit": {
-          "name": "ProBit",
-          "description": "Korean exchange with ERG support"
-        }
-      },
-      "dex": {
-        "spectrum": {
-          "name": "Spectrum Finance",
-          "description": "Historical Ergo DEX reference; verify active venues before trading"
-        },
-        "uniswap": {
-          "name": "Uniswap",
-          "description": "Trade wrapped ERG on Ethereum"
-        },
-        "splash": {
-          "name": "SplashPool",
-          "description": "Cross-chain DEX supporting ERG"
-        }
-      },
-      "p2p": {
-        "localcryptos": {
-          "name": "LocalCryptos",
-          "description": "P2P platform with escrow service"
-        },
-        "bisq": {
-          "name": "Bisq",
-          "description": "Decentralized P2P trading network"
-        }
-      }
-    },
-    "features": {
-      "liquidity": {
-        "title": "High Liquidity",
-        "description": "Access deep order books and competitive prices"
-      },
-      "security": {
-        "title": "Secure Trading",
-        "description": "Trade on reputable platforms with proven security"
-      },
-      "variety": {
-        "title": "Multiple Options",
-        "description": "Choose from CEX, DEX, or P2P based on your needs"
-      },
-      "global": {
-        "title": "Global Access",
-        "description": "Available worldwide with various fiat gateways"
-      }
-    },
-    "steps": {
-      "title": "How to Buy ERG",
-      "step1": {
-        "title": "Choose Platform",
-        "description": "Select exchange based on your needs"
-      },
-      "step2": {
-        "title": "Create Account",
-        "description": "Sign up and verify if required"
-      },
-      "step3": {
-        "title": "Deposit Funds",
-        "description": "Add fiat or crypto to your account"
-      },
-      "step4": {
-        "title": "Buy ERG",
-        "description": "Place order and complete purchase"
-      },
-      "step5": {
-        "title": "Withdraw",
-        "description": "Transfer ERG to your wallet"
-      }
-    },
-    "faq": {
-      "title": "Frequently Asked Questions",
-      "whereToBy": {
-        "question": "Where can I buy ERG?",
-        "answer": "You can buy ERG on centralized exchanges like KuCoin and Gate.io, verified non-custodial routes where active liquidity exists, or P2P platforms."
-      },
-      "minAmount": {
-        "question": "What's the minimum amount to buy?",
-        "answer": "Minimum amounts vary by platform. Most exchanges allow purchases starting from $10-20 worth of ERG."
-      },
-      "fees": {
-        "question": "What are typical fees?",
-        "answer": "Exchange fees range from 0.1% to 0.5% per trade."
-      },
-      "storage": {
-        "question": "How do I store ERG safely?",
-        "answer": "Use official Ergo wallets like Ergo Wallet, Nautilus, or hardware wallets for maximum security."
-      },
-      "whereStore": {
-        "question": "Where should I store my ERG?",
-        "answer": "Use official Ergo wallets like Nautilus, SAFEW, or Ergo Mobile for secure storage."
-      },
-      "minPurchase": {
-        "question": "What's the minimum ERG purchase?",
-        "answer": "Minimum varies by exchange, typically 1-10 ERG."
-      },
-      "time": {
-        "question": "How long does it take?",
-        "answer": "CEX purchases are instant, DEX swaps take 2-5 minutes."
-      }
-    },
-    "cta": {
-      "title": "Ready to Get Started?",
-      "description": "Choose your preferred method to acquire ERG and join the Ergo ecosystem",
-      "exploreExchanges": "Explore Exchanges",
-      "learnMore": "Learn More About Ergo"
+    "agentBanner": {
+      "title": "New use case: autonomous agent payments",
+      "text": "Agents paying agents, programmable credit, community reserves — Ergo combines this stack at the protocol level.",
+      "cta": "Explore the stack"
     }
   }
 }

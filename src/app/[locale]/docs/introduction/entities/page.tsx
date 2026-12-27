@@ -1,6 +1,8 @@
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
 import { Users, Brain, Star, ChevronRight } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/introduction/entities")
 
 export default function EntitiesPage() {
   return (
@@ -27,7 +29,7 @@ export default function EntitiesPage() {
             href="/docs/introduction/ergo-foundation"
             className="inline-flex items-center px-4 py-2 bg-orange-500 rounded-lg font-semibold text-black hover:bg-orange-600 transition-colors mt-2 sm:mt-0"
           >
-            Learn More <ChevronRight className="w-4 h-4 ml-1" />
+            Learn More<span className="sr-only">: The Ergo Foundation</span> <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
         </div>
         {/* DevDAO */}
@@ -45,7 +47,7 @@ export default function EntitiesPage() {
             href="/docs/introduction/devdao"
             className="inline-flex items-center px-4 py-2 bg-cyan-500 rounded-lg font-semibold text-black hover:bg-cyan-600 transition-colors mt-2 sm:mt-0"
           >
-            Learn More <ChevronRight className="w-4 h-4 ml-1" />
+            Learn More<span className="sr-only">: Developer DAO (DevDAO)</span> <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
         </div>
         {/* Sigmanauts */}
@@ -63,7 +65,7 @@ export default function EntitiesPage() {
             href="/docs/introduction/sigmanauts"
             className="inline-flex items-center px-4 py-2 bg-yellow-400 rounded-lg font-semibold text-black hover:bg-yellow-500 transition-colors mt-2 sm:mt-0"
           >
-            Learn More <ChevronRight className="w-4 h-4 ml-1" />
+            Learn More<span className="sr-only">: Sigmanauts: Empowering the Ergo Community</span> <ChevronRight className="w-4 h-4 ml-1" />
           </Link>
         </div>
       </div>

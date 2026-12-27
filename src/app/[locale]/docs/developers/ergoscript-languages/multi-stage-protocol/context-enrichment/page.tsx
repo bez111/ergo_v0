@@ -1,20 +1,11 @@
-"use client";
-
-import React, { useState } from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Layers, Copy, Check } from "lucide-react";
+import { ArrowLeft, Layers } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/ergoscript-languages/multi-stage-protocol/context-enrichment")
 
 export default function ContextEnrichmentPage() {
-  const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
-
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedStates(prev => ({ ...prev, [key]: true }));
-      setTimeout(() => {
-        setCopiedStates(prev => ({ ...prev, [key]: false }));
-      }, 2000);
-    });
-  };
 
   return (
     <div className="space-y-8">
@@ -95,24 +86,14 @@ export default function ContextEnrichmentPage() {
             </p>
             
             <div className="relative">
-              <pre className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
+              <pre tabIndex={0} className="bg-neutral-900 border border-neutral-700 rounded-lg p-4 overflow-x-auto">
                 <code className="text-gray-200">
 {`out.propositionBytes == state_n_code && 
 out.R4[Int].get == SELF.R4[Int].get // ensure data is propagated`}
                 </code>
               </pre>
-              <button
-                onClick={() => copyToClipboard(`out.propositionBytes == state_n_code && 
-out.R4[Int].get == SELF.R4[Int].get // ensure data is propagated`, 'protocol')}
-                className="absolute top-2 right-2 p-2 bg-neutral-700 hover:bg-neutral-600 rounded-md transition-colors"
-                title="Copy code"
-              >
-                {copiedStates['protocol'] ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4 text-gray-400" />
-                )}
-              </button>
+              <CopyButton text={`out.propositionBytes == state_n_code && 
+out.R4[Int].get == SELF.R4[Int].get // ensure data is propagated`} className="absolute right-2 top-2" />
             </div>
 
             <p>

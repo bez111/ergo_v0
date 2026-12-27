@@ -1,13 +1,14 @@
 {
   "patternsPage": {
     "seo": {
-      "title": "ErgoScript 模式 — Ergo 智慧合約範本 | ergo.org",
-      "description": "18 個經過驗證的 ErgoScript 智慧合約模式。代幣機制、時間鎖、多簽、DeFi 基礎元件、預言機整合。複製、調整、部署。"
+      "title": "ErgoScript 模式 — Ergo 智慧合約範本",
+      "description": "18 種附成熟度標記的 ErgoScript 智能合約模式：代幣機制、時間鎖、多重簽名、DeFi 元件、預言機整合。複製、調整，並在部署到主網前確認狀態。",
+      "keywords": "ErgoScript 模式, Ergo 智能合約, ErgoScript 示例, eUTXO 模式, Ergo 開發者, 區塊鏈模式, DeFi 模式, 複製貼上智能合約"
     },
     "hero": {
       "titlePart1": "ErgoScript",
       "titlePart2": "模式",
-      "subtitle": "適用於 Ergo 的經過驗證的智慧合約模式。複製、調整、部署。從代幣機制到 DeFi 基礎元件。"
+      "subtitle": "附成熟度標記的 Ergo 智能合約模式。複製、調整，並在正式環境使用前確認每個模式的狀態。"
     },
     "search": {
       "placeholder": "搜尋模式（例如：'swap'、'multisig'、'oracle'）...",
@@ -42,6 +43,28 @@
     "breadcrumbs": {
       "devPatterns": "開發模式"
     },
+    "resources": "資源",
+    "relatedPatterns": "相關模式",
+    "difficulty": {
+      "beginner": "初級",
+      "intermediate": "中級",
+      "advanced": "高級",
+      "expert": "專家"
+    },
+    "whatsNext": {
+      "explorePlaybooks": "探索指南手冊",
+      "builderResources": "建構者資源",
+      "heading": "接下來",
+      "headingAccent": "是什麼？",
+      "browseAllPatterns": "瀏覽所有模式",
+      "browsePatternsSubtitle": "18 個模式可用",
+      "explorePlaybooksSubtitle": "逐步操作指南",
+      "builderResourcesSubtitle": "完整開發工具包"
+    },
+    "emailCapture": {
+      "title": "提升您的 ErgoScript 技能",
+      "description": "獲取新模式、教學和開發者資源的通知。"
+    },
     "hero": {
       "viewCode": "檢視程式碼"
     },
@@ -57,20 +80,6 @@
       "feeConsiderations": "手續費注意事項",
       "relatedPatterns": "相關模式"
     },
-    "copyCode": "複製程式碼",
-    "whatsNext": {
-      "heading": "接下來",
-      "headingAccent": "是什麼？",
-      "browseAllPatterns": "瀏覽所有模式",
-      "browsePatternsSubtitle": "18 個模式可用",
-      "explorePlaybooks": "探索指南手冊",
-      "explorePlaybooksSubtitle": "逐步操作指南",
-      "builderResources": "建構者資源",
-      "builderResourcesSubtitle": "完整開發工具包"
-    },
-    "emailCapture": {
-      "title": "提升您的 ErgoScript 技能",
-      "description": "獲取新模式、教學和開發者資源的通知。"
-    }
+    "copyCode": "複製程式碼"
   }
 }

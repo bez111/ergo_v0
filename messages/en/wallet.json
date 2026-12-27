@@ -1,17 +1,10 @@
 {
   "wallet": {
     "title": "Wallets",
-    "subtitle": "Secure your ERG",
     "description": "Secure wallets for Ergo",
-    "download": "Download",
-    "webWallet": "Web Wallet",
-    "mobileWallet": "Mobile Wallet",
-    "desktopWallet": "Desktop Wallet",
-    "hardwareWallet": "Hardware Wallet",
     "seo": {
-      "title": "Wallets - Secure ERG Storage | Ergo Platform",
+      "title": "Wallets - Secure ERG Storage",
       "description": "Find the best Ergo wallets for secure ERG storage and transactions.",
-      "keywords": "Ergo wallet, ERG storage, Nautilus, SAFEW, mobile wallet",
       "ogTitle": "Ergo Wallets - Secure ERG Storage",
       "ogDescription": "Find the best Ergo wallets for secure ERG storage and transactions.",
       "twitterTitle": "Ergo Wallets - Secure ERG Storage",
@@ -19,49 +12,21 @@
     },
     "types": {
       "mobile": {
-        "title": "Mobile Wallets",
         "description": "Wallets for iOS and Android"
       },
       "desktop": {
-        "title": "Desktop Wallets",
         "description": "Wallets for Windows, Mac, and Linux"
       },
       "hardware": {
-        "title": "Hardware Wallets",
         "description": "Cold storage solutions"
       },
       "web": {
-        "title": "Web Wallets",
         "description": "Browser-based wallets"
       }
     },
-    "features": {
-      "security": "Security",
-      "usability": "Ease of Use",
-      "features": "Features",
-      "platforms": "Platforms"
-    },
     "recommended": {
-      "title": "Recommended Wallets",
       "description": "Our top picks for different use cases"
     },
-    "security_first": "Security First",
-    "desktop_mobile_mobile_browser_extension_browser": "Desktop\",\n  mobile: \"Mobile\",\n  \"browser-extension\": \"Browser",
-    "hardware_paper_paper_node_node": "Hardware\",\n  paper: \"paper\",\n  node: \"node",
-    "chrome_firefox_android_ios": "Chrome\", \"Firefox\", \"Android\", \"iOS",
-    "windows_macos_linux": "Windows\", \"macOS\", \"Linux",
-    "full_node_integration_enhanced_privacy": "Full Node Integration\", \"Enhanced Privacy\", \"Offline Vault\", \"Token Management",
-    "desktop_isofficial_true_isrecommended_true": "Desktop\",\n    isOfficial: true,\n    isRecommended: true,\n    websiteUrl: \"https://satergo.com/",
-    "ergomixer_privacy_quick_setup_no_download_required": "ErgoMixer Privacy\", \"Quick Setup\", \"No Download Required",
-    "browser_websiteurl_https_safew_org": "Browser\",\n    websiteUrl: \"https://safew.org/",
-    "multi_signature_mobile_first_user_friendly": "Multi-Signature\", \"Mobile-first\", \"User-friendly",
-    "cold_storage_physical_confirmation_recovery_phrase": "Cold Storage\", \"Physical Confirmation\", \"Recovery Phrase",
-    "hardware_websiteurl_https_www_ledger_com": "Hardware\",\n    websiteUrl: \"https://www.ledger.com/",
-    "cold_storage_no_internet_required_printable_keys": "Cold Storage\", \"No Internet Required\", \"Printable Keys",
-    "full_node_integration_cli_api_access_cold_storage": "Full Node Integration\", \"CLI/API Access\", \"Cold Storage",
-    "offline_key_generation_and_storage": "Offline key generation and storage for maximum security.",
-    "offer_price": "Offer',\n            price:",
-    "aggregaterating_ratingvalue": "AggregateRating',\n            ratingValue:",
     "schema": {
       "name": "Ergo Wallets",
       "description": "Collection of secure wallets for Ergo blockchain",
@@ -99,22 +64,6 @@
           "answer": "Nautilus is a popular choice for Ergo NFTs thanks to marketplace integrations (e.g. SkyHarbor). SAFEW also supports NFTs with an advanced token viewer."
         }
       ]
-    },
-    "ui": {
-      "features": "Features",
-      "visitWebsite": "Visit Website",
-      "download": "Download",
-      "securityTitle": "Security First",
-      "securityNote": "Always download wallets from official sources and verify checksums for maximum security.",
-      "platforms": "Platforms",
-      "users": "Users",
-      "rating": "Rating",
-      "recommended": "Recommended",
-      "official": "Official",
-      "allWallets": "All Wallets",
-      "filterBy": "Filter by:",
-      "searchWallets": "Search wallets...",
-      "noWalletsFound": "No wallets found matching your criteria."
     }
   },
   "walletClient": {
@@ -151,11 +100,10 @@
     },
     "allWallets": {
       "title": "All Wallets",
-      "subtitle": "secure options for storing your ERG"
+      "subtitle": "{count, plural, one {# secure option} other {# secure options}} for storing your ERG"
     },
     "labels": {
       "recommended": "Recommended",
-      "loading": "Loading wallets...",
       "download": "Download",
       "visit": "Visit",
       "securityLevels": {
@@ -168,7 +116,15 @@
         "cold": "Cold",
         "hybrid": "Hybrid"
       },
-      "verified": "Verified"
+      "verified": "Verified",
+      "categories": {
+        "browser": "Browser",
+        "desktop": "Desktop",
+        "mobile": "Mobile",
+        "hardware": "Hardware",
+        "paper": "Paper"
+      },
+      "phishingWarning": "Check the web address before you install or connect. Fake wallet pages are common."
     },
     "whatsNext": {
       "title": "What's",
@@ -192,128 +148,32 @@
     "wallets": {
       "nautilus": {
         "name": "Nautilus Wallet",
-        "description": "Feature-rich browser extension wallet with dApp connectivity and advanced DeFi features",
-        "features": [
-          "dApp Integration",
-          "Hardware Wallet Support",
-          "Multi-signature",
-          "Token Management",
-          "DeFi Ready"
-        ]
+        "description": "Feature-rich browser extension wallet with dApp connectivity and advanced DeFi features"
       },
       "satergo": {
         "name": "Satergo Wallet",
-        "description": "Desktop wallet with full node integration and advanced privacy features",
-        "features": [
-          "Full Node",
-          "ErgoMixer Integration",
-          "Advanced Privacy",
-          "Multi-Account",
-          "Cold Storage"
-        ]
+        "description": "Desktop wallet with full node integration and advanced privacy features"
       },
       "ergo-wallet-android": {
         "name": "Ergo Wallet (Android)",
-        "description": "Official mobile wallet for Android with QR scanning and simple interface",
-        "features": [
-          "QR Scanning",
-          "Simple Interface",
-          "Backup & Restore",
-          "Multi-language",
-          "Offline Signing"
-        ]
+        "description": "Official mobile wallet for Android with QR scanning and simple interface"
       },
       "ergo-wallet-ios": {
         "name": "Ergo Wallet (iOS)",
-        "description": "Official mobile wallet for iOS with intuitive design and secure storage",
-        "features": [
-          "Touch ID",
-          "Face ID",
-          "iCloud Backup",
-          "Simple Interface",
-          "Secure Enclave"
-        ]
+        "description": "Official mobile wallet for iOS with intuitive design and secure storage"
       },
       "safew": {
         "name": "SAFEW",
-        "description": "Simple And Fast Ergo Wallet - lightweight desktop wallet with essential features",
-        "features": [
-          "Lightweight",
-          "Fast Sync",
-          "Multiple Accounts",
-          "Token Support",
-          "Simple UI"
-        ]
+        "description": "Simple And Fast Ergo Wallet - lightweight desktop wallet with essential features"
       },
       "ledger": {
         "name": "Ledger Hardware Wallet",
-        "description": "Cold storage solution with Ergo support for maximum security",
-        "features": [
-          "Cold Storage",
-          "Hardware Security",
-          "PIN Protection",
-          "Recovery Phrase",
-          "Offline Signing"
-        ]
+        "description": "Cold storage solution with Ergo support for maximum security"
       },
       "ergo-paper-wallet": {
         "name": "Ergo Paper Wallet",
-        "description": "Generate secure paper wallets for cold storage of ERG",
-        "features": [
-          "Offline Generation",
-          "Cold Storage",
-          "No Registration",
-          "Open Source",
-          "Maximum Security"
-        ]
+        "description": "Generate secure paper wallets for cold storage of ERG"
       }
-    },
-    "categories": {
-      "Desktop": "Desktop",
-      "Mobile": "Mobile",
-      "Browser": "Browser",
-      "Hardware": "Hardware",
-      "Paper": "Paper"
-    },
-    "securityLevels": {
-      "High": "High",
-      "Very High": "Very High",
-      "Maximum": "Maximum"
-    },
-    "walletTypes": {
-      "Hot": "Hot",
-      "Cold": "Cold",
-      "Hybrid": "Hybrid"
-    }
-  },
-  "walletsData": {
-    "nautilus": {
-      "description": "Feature-rich browser extension wallet with dApp connectivity and advanced DeFi features",
-      "name": "Nautilus Wallet"
-    },
-    "satergo": {
-      "description": "Desktop wallet with full node integration and advanced privacy features",
-      "name": "Satergo Wallet"
-    },
-    "ergo-wallet-android": {
-      "description": "Official mobile wallet for Android with QR scanning and simple interface",
-      "name": "Ergo Wallet (Android)"
-    },
-    "ergo-wallet-ios": {
-      "description": "Official mobile wallet for iOS with intuitive design and secure storage",
-      "name": "Ergo Wallet (iOS)"
-    },
-    "safew": {
-      "description": "Simple And Fast Ergo Wallet - lightweight desktop wallet with essential features",
-      "name": "SAFEW"
-    },
-    "ledger": {
-      "description": "Cold storage solution with Ergo support for maximum security",
-      "name": "Ledger Hardware Wallet"
-    },
-    "ergo-paper-wallet": {
-      "description": "Generate secure paper wallets for cold storage of ERG",
-      "name": "Ergo Paper Wallet"
     }
   }
 }

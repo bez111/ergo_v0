@@ -1,13 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
 
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { 
-  ChevronRight, Shield, Network, Settings, 
-  ExternalLink, AlertCircle, Code, Server
-} from "lucide-react";
+import { ChevronRight, Shield, Network, Settings, ExternalLink, AlertCircle, Code, Server } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/developers/infrastructure/node/configuration/tor")
 
 export default function TorConfigurationPage() {
   return (
@@ -46,8 +43,8 @@ export default function TorConfigurationPage() {
               If you have Tor installed and running (typically listening on <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-400">127.0.0.1:9050</code> for SOCKS proxy connections), you first need to ensure your node's P2P and API interfaces are bound to localhost in your <code className="bg-neutral-800 px-2 py-1 rounded text-cyan-400">ergo.conf</code> file:
             </p>
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4 mb-6">
-              <h4 className="font-bold text-green-400 mb-2">Required Configuration:</h4>
-              <pre className="text-gray-300 text-sm overflow-x-auto">
+              <h3 className="font-bold text-green-400 mb-2">Required Configuration:</h3>
+              <pre tabIndex={0} className="text-gray-300 text-sm overflow-x-auto">
                 <code>{`scorex.network.bindAddress = "127.0.0.1:9030"
 scorex.restApi.bindAddress = "127.0.0.1:9053"`}</code>
               </pre>
@@ -74,21 +71,21 @@ scorex.restApi.bindAddress = "127.0.0.1:9053"`}</code>
               Use the following command to launch your Ergo node with Tor routing:
             </p>
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-blue-400 mb-2">Java Command:</h4>
-              <pre className="text-gray-300 text-sm overflow-x-auto">
+              <h3 className="font-bold text-blue-400 mb-2">Java Command:</h3>
+              <pre tabIndex={0} className="text-gray-300 text-sm overflow-x-auto">
                 <code>{`java -DsocksProxyHost=localhost -DsocksProxyPort=9050 -Xmx4G -jar ergo-*.jar --mainnet -c ergo.conf`}</code>
               </pre>
             </div>
             <div className="grid md:grid-cols-2 gap-4 mt-6">
               <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-green-400 mb-2">System Properties</h4>
+                <h3 className="font-bold text-green-400 mb-2">System Properties</h3>
                 <ul className="space-y-1 text-gray-300 text-sm">
                   <li><code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">-DsocksProxyHost=localhost</code></li>
                   <li><code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">-DsocksProxyPort=9050</code></li>
                 </ul>
               </div>
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-blue-400 mb-2">Node Parameters</h4>
+                <h3 className="font-bold text-blue-400 mb-2">Node Parameters</h3>
                 <ul className="space-y-1 text-gray-300 text-sm">
                   <li><code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">-Xmx4G</code> - Memory allocation</li>
                   <li><code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">--mainnet</code> - Network selection</li>
@@ -109,8 +106,8 @@ scorex.restApi.bindAddress = "127.0.0.1:9053"`}</code>
               Here's a complete example configuration file for running your Ergo node over Tor:
             </p>
             <div className="bg-neutral-800/50 border border-neutral-700 rounded-lg p-4">
-              <h4 className="font-bold text-purple-400 mb-2">ergo.conf:</h4>
-              <pre className="text-gray-300 text-sm overflow-x-auto">
+              <h3 className="font-bold text-purple-400 mb-2">ergo.conf:</h3>
+              <pre tabIndex={0} className="text-gray-300 text-sm overflow-x-auto">
                 <code>{`ergo {
     node {
         mining = false
@@ -141,7 +138,7 @@ scorex {
             </div>
             <div className="grid md:grid-cols-2 gap-4 mt-6">
               <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-orange-400 mb-2">Key Settings</h4>
+                <h3 className="font-bold text-orange-400 mb-2">Key Settings</h3>
                 <ul className="space-y-1 text-gray-300 text-sm">
                   <li><code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">mining = false</code> - Disable mining</li>
                   <li><code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">utxoBootstrap = true</code> - Enable UTXO bootstrap</li>
@@ -149,7 +146,7 @@ scorex {
                 </ul>
               </div>
               <div className="bg-cyan-500/10 border border-cyan-500/20 rounded-lg p-4">
-                <h4 className="font-bold text-cyan-400 mb-2">Network Settings</h4>
+                <h3 className="font-bold text-cyan-400 mb-2">Network Settings</h3>
                 <ul className="space-y-1 text-gray-300 text-sm">
                   <li><code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">bindAddress = "127.0.0.1:9053"</code> - API binding</li>
                   <li><code className="bg-neutral-800 px-1 py-0.5 rounded text-cyan-400">bindAddress = "127.0.0.1:9030"</code> - P2P binding</li>
@@ -221,7 +218,7 @@ scorex {
             >
               <ExternalLink className="w-5 h-5 mr-3 text-orange-400" />
               <div>
-                <h4 className="font-semibold text-orange-400">Download Tor</h4>
+                <h3 className="font-semibold text-orange-400">Download Tor</h3>
                 <p className="text-gray-300 text-sm">Get the Tor browser and network tools</p>
               </div>
             </a>
@@ -231,7 +228,7 @@ scorex {
             >
               <Settings className="w-5 h-5 mr-3 text-blue-400" />
               <div>
-                <h4 className="font-semibold text-blue-400">Node Configuration</h4>
+                <h3 className="font-semibold text-blue-400">Node Configuration</h3>
                 <p className="text-gray-300 text-sm">Back to main configuration page</p>
               </div>
             </Link>

@@ -1,7 +1,7 @@
-"use client";
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { List } from "lucide-react";
+
+export const metadata = docsMetadata("/docs/ecosystem/tooling/trading")
 
 export default function TradingPage() {
   return (

@@ -1,16 +1,11 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ExternalLink,
-  Info,
   Zap,
   CheckCircle,
-  TrendingUp,
   Shield,
-  Users,
   Gavel,
   AlertTriangle,
   Target,
@@ -19,13 +14,10 @@ import {
   ArrowUpDown,
   ChevronRight,
   Brain,
-  GitBranch,
-  Globe,
-  Banknote,
-  Cpu,
-  Settings
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/defi/optionpools")
 
 export default function OptionPoolsPage() {
   return (

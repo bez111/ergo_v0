@@ -3,15 +3,15 @@
   "topicsData": {
     "ergo-defi": {
       "title": "DeFi sur Ergo",
-      "subtitle": "Finance décentralisée sans MEV, sans permission",
-      "heroStatement": "Une DeFi qui fonctionne vraiment pour les utilisateurs, pas pour les extracteurs.",
-      "introduction": "Le modèle eUTXO d'Ergo réduit les schémas courants de front-running et de sandwich propres aux modèles account-based, et rend l'exécution plus prévisible. La conception de l'application, la politique mempool et les flux off-chain restent importants.",
-      "whatMakesUnique": "Alors que la DeFi sur Ethereum est devenue une «forêt sombre» où les utilisateurs sont chassés par des extracteurs MEV, le modèle eUTXO d'Ergo crée un environnement fondamentalement plus équitable. Les transactions font référence à des boîtes spécifiques (UTXOs), rendant les attaques de réordonnancement peu pratiques. Les Oracle Pools fournissent des flux de prix décentralisés sans points de défaillance uniques. Et parce qu'Ergo est PoW avec un lancement équitable, il n'y a pas de cartel de capital-risque contrôlant la gouvernance ou extrayant de la valeur du protocole.",
+      "subtitle": "Une finance décentralisée à forte résistance au MEV et en accès libre",
+      "heroStatement": "Une DeFi conçue pour les utilisateurs, pas pour les extracteurs.",
+      "introduction": "L'approche d'Ergo en matière de DeFi diffère fondamentalement de celle des chaînes à comptes comme Ethereum. Fondé sur le modèle eUTXO, Ergo réduit plusieurs problèmes courants de la DeFi : les boîtes rendent l'état explicite, les effets d'une transaction sont plus faciles à comprendre avant signature, et les schémas de MEV habituels, comme le sandwich, sont plus difficiles à exécuter. Les frais sont en général prévisibles avant l'envoi, mais la conception de la dApp, des oracles et le comportement du mempool comptent toujours. Ce n'est pas un bouclier magique, c'est un avantage structurel pour bâtir une DeFi plus équitable.",
+      "whatMakesUnique": "Dans la DeFi fondée sur des comptes, les utilisateurs subissent souvent des jeux d’ordonnancement sur l’état global. Le modèle eUTXO crée un environnement plus facile à analyser : les transactions désignent des boîtes précises (UTXO), ce qui réduit la surface des attaques de réordonnancement habituelles. Les pools d’oracles fournissent des prix décentralisés sans fournisseur unique. Et comme Ergo est une chaîne PoW lancée équitablement, ni une allocation à des fonds ni une gouvernance de validateurs ne contrôle le protocole de base.",
       "keyDifferentiators": [
         "Le modèle eUTXO d'Ergo réduit les schémas courants de front-running et de sandwich propres aux modèles account-based, et rend l'exécution plus prévisible. La conception de l'application, la politique mempool et les flux off-chain restent importants.",
-        "Frais prévisibles : sachez exactement ce que vous paierez avant d'envoyer (~0,01 $)",
+        "Frais prévisibles : ils sont visibles avant la signature, et les transactions simples restent peu coûteuses",
         "Exécution déterministe : les transactions réussissent entièrement ou échouent entièrement",
-        "Oracles décentralisés : les Oracle Pools fournissent des flux de prix sans confiance",
+        "Oracles décentralisés : les pools d’oracles réduisent la dépendance à un fournisseur de données unique",
         "Lancement équitable : pas d'allocation VC, pas d'avantages pour les initiés"
       ],
       "sections": [
@@ -39,32 +39,26 @@
       "keyTerms": [
         {
           "term": "eUTXO",
-          "slug": "eutxo",
           "shortDefinition": "Modèle UTXO étendu permettant les contrats intelligents tout en maintenant une sécurité de type Bitcoin"
         },
         {
           "term": "Résistance MEV",
-          "slug": "mev-resistance",
           "shortDefinition": "Protection structurelle contre le front-running et les attaques sandwich"
         },
         {
           "term": "Oracle Pools",
-          "slug": "oracle-pools",
           "shortDefinition": "Système décentralisé pour apporter des données hors-chaîne aux contrats intelligents"
         },
         {
           "term": "SigmaUSD",
-          "slug": "sigmausd",
           "shortDefinition": "Stablecoin algorithmique adossé aux réserves ERG"
         },
         {
           "term": "Babel Fees",
-          "slug": "babel-fees",
-          "shortDefinition": "Payer les frais de transaction dans n'importe quel token, pas seulement ERG"
+          "shortDefinition": "Payez les frais avec des tokens pris en charge, convertis en ERG ; les mineurs reçoivent toujours des ERG"
         },
         {
           "term": "Boîtes",
-          "slug": "boxes",
           "shortDefinition": "Conteneurs eUTXO contenant de la valeur, des tokens et des données de contrat intelligent"
         }
       ]
@@ -72,8 +66,8 @@
     "ergo-privacy": {
       "title": "Confidentialité sur Ergo",
       "subtitle": "Confidentialité programmable avec les Sigma Protocols",
-      "heroStatement": "La confidentialité ne consiste pas à se cacher. C'est",
-      "introduction": "Ergo adopte une approche unique en matière de confidentialité blockchain : optionnelle, programmable et prouvable. Contrairement aux monnaies de confidentialité toujours actives qui cachent tout, les Sigma Protocols d'Ergo vous permettent de prouver des choses sur vos données sans révéler les données elles-mêmes. Vous pouvez prouver que vous avez plus de 18 ans sans montrer votre date de naissance. Prouver que vous disposez de fonds suffisants sans révéler votre solde. Prouver votre appartenance à un groupe sans vous identifier. C'est une confidentialité qui fonctionne dans le monde réel — où vous devez parfois prouver votre conformité tout en protégeant vos données.",
+      "heroStatement": "La confidentialité, ce n'est pas se cacher. C'est garder le contrôle.",
+      "introduction": "Ergo a sa propre approche de la confidentialité : optionnelle, programmable et prouvable. Contrairement aux chaînes qui masquent tout, les protocoles Sigma permettent de prouver une affirmation sur des données sans les révéler : une tranche d’âge, un solde suffisant ou l’appartenance à un groupe. Cela facilite la divulgation sélective, mais la conformité légale dépend de la juridiction, de la mise en œuvre et du prestataire concerné.",
       "whatMakesUnique": "La plupart des solutions de confidentialité imposent un choix binaire : transparence totale ou opacité totale. Les Sigma Protocols d'Ergo permettent une divulgation sélective — révéler exactement ce qui est nécessaire, rien de plus. Ce n'est pas seulement de la cryptographie académique ; c'est intégré dans ErgoScript comme une primitive de première classe. Chaque contrat intelligent peut incorporer des preuves à divulgation nulle. ErgoMixer fournit un mixage non-interactif et non-custodial. Et parce que la confidentialité est optionnelle, Ergo reste accessible aux entités réglementées tout en donnant du pouvoir aux individus.",
       "keyDifferentiators": [
         "Sigma Protocols : preuves à divulgation nulle natives dans chaque contrat intelligent",
@@ -107,27 +101,22 @@
       "keyTerms": [
         {
           "term": "Sigma Protocols",
-          "slug": "sigma-protocols",
           "shortDefinition": "Systèmes de preuve à divulgation nulle pour prouver des affirmations sans révéler de données"
         },
         {
           "term": "ErgoMixer",
-          "slug": "ergomixer",
           "shortDefinition": "Service de mixage de tokens non-interactif et non-custodial"
         },
         {
           "term": "Preuves à divulgation nulle",
-          "slug": "zero-knowledge-proofs",
           "shortDefinition": "Preuves cryptographiques ne révélant rien d'autre que la vérité d'une affirmation"
         },
         {
           "term": "Divulgation sélective",
-          "slug": "selective-disclosure",
           "shortDefinition": "Ne révéler que des données spécifiques tout en gardant le reste privé"
         },
         {
           "term": "Signatures en anneau",
-          "slug": "ring-signatures",
           "shortDefinition": "Signatures prouvant l'appartenance à un groupe sans identifier le signataire"
         }
       ]
@@ -137,11 +126,11 @@
       "subtitle": "Proof-of-Work équitable, accessible et résistant aux ASIC",
       "heroStatement": "Le minage sans maîtres. Proof-of-Work pour tous.",
       "introduction": "L'algorithme Autolykos d'Ergo représente un retour à la vision originale de Bitcoin : le minage accessible aux gens ordinaires avec du matériel grand public. Contrairement au minage dominé par les ASIC de Bitcoin ou au passage d'Ethereum au PoS, Ergo maintient un Proof-of-Work adapté aux GPU et intensif en mémoire. Ce n'est pas de la nostalgie — c'est un choix de conception délibéré pour la décentralisation. Quand n'importe qui peut miner avec son PC de jeu, aucune entité unique ne peut dominer le hashrate. Quand le minage est distribué, la résistance à la censure est réelle.",
-      "whatMakesUnique": "Autolykos v2 est intensif en mémoire, nécessitant une RAM importante qui rend le développement d'ASIC non rentable. L'algorithme a été conçu par des cryptographes, pas comme une réflexion après coup. Le storage rent fournit des revenus durables aux mineurs après la fin des émissions — résolvant le problème de budget de sécurité à long terme de Bitcoin. Et le lancement équitable d'Ergo signifie que les mineurs ne sont pas en concurrence avec des initiés subventionnés par des VC ; tout le monde a commencé de zéro.",
+      "whatMakesUnique": "Autolykos v2 exige beaucoup de mémoire, ce qui rend le développement d’ASIC peu rentable. L’algorithme a été conçu par des cryptographes et non ajouté après coup. Le loyer de stockage récupère des frais sur les UTXO inactifs et ajoute une source de revenus pour les mineurs au niveau du protocole, en plus de l’émission et des frais. Il répond ainsi à la question du budget de sécurité à long terme, même si le résultat dépend de l’adoption, du marché des frais et du comportement des mineurs. Et grâce au lancement équitable d’Ergo, les mineurs ne sont pas en concurrence avec des initiés financés par des fonds : tout le monde est parti de zéro.",
       "keyDifferentiators": [
         "Résistant aux ASIC : Autolykos maintient le minage accessible aux mineurs GPU",
         "Intensif en mémoire : nécessite de la RAM, pas seulement de la puissance de calcul brute",
-        "Storage rent : revenus durables pour les mineurs après la fin des récompenses de bloc",
+        "Loyer de stockage : une source de revenus supplémentaire pour les mineurs au niveau du protocole après la fin de l’émission ; le résultat à long terme dépend de l’adoption et du marché des frais",
         "Lancement équitable : pas d'avantage de pré-minage pour personne",
         "Minage en pool : Autolykos v2 permet la participation en pool"
       ],
@@ -169,23 +158,23 @@
       ],
       "keyTerms": [
         {
+          "term": "Autolykos",
+          "shortDefinition": "L’algorithme Proof-of-Work d’Ergo, gourmand en mémoire et résistant aux ASIC"
+        },
+        {
           "term": "Storage Rent",
-          "slug": "storage-rent",
           "shortDefinition": "Mécanisme de frais fournissant des revenus durables aux mineurs"
         },
         {
           "term": "Proof-of-Work",
-          "slug": "proof-of-work",
           "shortDefinition": "Mécanisme de consensus où les mineurs dépensent de l'énergie pour sécuriser le réseau"
         },
         {
           "term": "Calendrier d'émission",
-          "slug": "emission-schedule",
           "shortDefinition": "La libération prédéterminée de nouveaux ERG par le minage"
         },
         {
           "term": "Intensif en mémoire",
-          "slug": "memory-hard",
           "shortDefinition": "Algorithme nécessitant une RAM importante, résistant à l'optimisation ASIC"
         }
       ]
@@ -194,10 +183,10 @@
       "title": "Technologie Ergo",
       "subtitle": "Innovation fondée sur la recherche pour un usage réel",
       "heroStatement": "Une technologie qui résout de vrais problèmes, pas des cycles de hype.",
-      "introduction": "La pile technologique d'Ergo représente des années de recherche académique traduites en innovation blockchain pratique. Chaque composant majeur — eUTXO, ErgoScript, NiPoPoWs, Sigma Protocols — provient de recherches cryptographiques évaluées par des pairs. Ce n'est pas de la technologie pour la technologie ; chaque innovation résout des problèmes spécifiques. eUTXO élimine le MEV et permet le traitement parallèle. Les NiPoPoWs compressent les preuves blockchain de gigaoctets en kilooctets. Les Sigma Protocols apportent des preuves à divulgation nulle à chaque contrat intelligent. Le résultat est une blockchain qui est simultanément plus sécurisée, plus scalable et plus privée que ses concurrentes.",
+      "introduction": "La technologie d’Ergo est le fruit d’années de recherche académique traduites en innovations concrètes. Chaque composant majeur — eUTXO, ErgoScript, NiPoPoWs, protocoles Sigma — vient d’une recherche cryptographique évaluée par des pairs. Ce n’est pas de la technologie pour la technologie : chaque innovation résout un problème précis. eUTXO réduit les schémas de MEV habituels et permet le traitement en parallèle. Les NiPoPoWs compressent les preuves de la blockchain de gigaoctets en kilooctets. Les protocoles Sigma apportent les preuves à divulgation nulle de connaissance aux smart contracts. Le résultat : une blockchain conçue pour la sécurité, la montée en charge et une confidentialité optionnelle.",
       "whatMakesUnique": "La plupart des blockchains copient le modèle de compte d'Ethereum ou les scripts simples de Bitcoin. Ergo trace une voie différente : étendre le modèle UTXO de Bitcoin avec de riches capacités de contrats intelligents tout en maintenant ses propriétés de sécurité. ErgoScript est un langage fonctionnel, pas impératif comme Solidity — cela rend les contrats plus faciles à vérifier et plus difficiles à exploiter. Les NiPoPoWs permettent des clients légers véritablement sans confiance et des ponts inter-chaînes efficaces. Ce ne sont pas des améliorations incrémentielles ; ce sont des avantages architecturaux.",
       "keyDifferentiators": [
-        "eUTXO : contrats intelligents avec des garanties de sécurité de niveau Bitcoin",
+        "eUTXO : des smart contracts sur un modèle de sécurité UTXO à la manière de Bitcoin",
         "ErgoScript : langage de contrat intelligent fonctionnel et vérifiable",
         "NiPoPoWs : compression logarithmique des preuves pour les clients légers",
         "Sigma Protocols : preuves à divulgation nulle natives",
@@ -228,32 +217,26 @@
       "keyTerms": [
         {
           "term": "eUTXO",
-          "slug": "eutxo",
           "shortDefinition": "Modèle UTXO étendu combinant la sécurité Bitcoin avec la flexibilité des contrats intelligents"
         },
         {
           "term": "ErgoScript",
-          "slug": "ergoscript",
           "shortDefinition": "Langage de contrat intelligent fonctionnel avec support natif des Sigma Protocols"
         },
         {
           "term": "NiPoPoWs",
-          "slug": "nipopows",
           "shortDefinition": "Preuves compressant l'historique blockchain en kilooctets"
         },
         {
           "term": "Boîtes",
-          "slug": "boxes",
           "shortDefinition": "Conteneurs eUTXO contenant de la valeur, des tokens et des données de contrat"
         },
         {
           "term": "Sous-blocs",
-          "slug": "subblocks",
           "shortDefinition": "Technologie pour des confirmations de transactions plus rapides"
         },
         {
           "term": "Velvet Forks",
-          "slug": "velvet-forks",
           "shortDefinition": "Mises à niveau de protocole douces sans hard forks"
         }
       ]
@@ -262,7 +245,7 @@
       "title": "Philosophie Ergo",
       "subtitle": "Valeurs cypherpunk pour la liberté financière",
       "heroStatement": "L'argent sans maîtres. La finance sans permission.",
-      "introduction": "Ergo n'est pas qu'une blockchain — c'est une déclaration sur ce que la cryptomonnaie devrait être. Dans un monde où la plupart des projets «crypto» sont soutenus par des VC, pré-minés et conçus pour l'extraction, Ergo représente un retour aux premiers principes. Pas de pré-minage. Pas d'ICO. Pas d'allocation VC. 100% des ERG proviennent du minage, tout comme Bitcoin. Ce n'est pas de l'idéalisme ; c'est le fondement d'une véritable décentralisation. Quand aucun groupe d'initiés ne contrôle la majorité des tokens, la gouvernance est réellement décentralisée. Quand il n'y a pas de sortie VC à financer, le développement sert les utilisateurs, pas les investisseurs.",
+      "introduction": "Ergo n’est pas seulement une blockchain : c’est une prise de position sur ce que devrait être une cryptomonnaie. Dans un monde où beaucoup de projets sont financés par des fonds, préminés et conçus autour des initiés, Ergo revient aux principes de base. Pas de préminage. Pas d’ICO. Pas d’allocation aux fonds. Les ERG sont émis bloc après bloc : 95,57 % pour les mineurs et 4,43 % pour une trésorerie, versés pendant les 2,5 premières années. Aucun gros stock n’est donc détenu par des initiés, et la décentralisation part sur une base plus solide. La gouvernance à long terme dépend toujours d’une participation ouverte, mais aucune majorité de tokens n’a été réservée à des initiés au lancement.",
       "whatMakesUnique": "Ergo a été construit par des personnes qui se souviennent pourquoi Bitcoin a été créé : pour fournir une alternative à un système financier qui sert les puissants au détriment de tous les autres. Le Manifeste Ergo articule une vision d'outils financiers pour les gens ordinaires, pas seulement pour les traders sophistiqués ou les investisseurs fortunés. La confidentialité est un droit, pas une fonctionnalité à réguler. L'auto-garde est la valeur par défaut, pas une option. Et la technologie est conçue pour rester accessible — minage résistant aux ASIC, clients légers, frais bas — afin que la participation ne soit pas limitée à ceux qui ont des ressources.",
       "keyDifferentiators": [
         "Lancement équitable : pas de pré-minage, pas d'ICO, pas d'allocation VC",
@@ -291,27 +274,22 @@
       "keyTerms": [
         {
           "term": "Lancement équitable",
-          "slug": "fair-launch",
-          "shortDefinition": "Pas de pré-minage, pas d'ICO, pas d'allocation à des initiés — 100% miné"
+          "shortDefinition": "Pas de pré-minage, pas d'ICO, pas d'allocation aux investisseurs"
         },
         {
           "term": "Cypherpunk",
-          "slug": "cypherpunk",
           "shortDefinition": "Mouvement défendant la confidentialité et la cryptographie pour le changement social"
         },
         {
           "term": "Auto-garde",
-          "slug": "self-custody",
           "shortDefinition": "Détenir ses propres clés, contrôler ses propres actifs"
         },
         {
           "term": "Résistance à la censure",
-          "slug": "censorship-resistance",
           "shortDefinition": "Capacité à effectuer des transactions sans permission d'aucune autorité"
         },
         {
           "term": "Souveraineté financière",
-          "slug": "financial-sovereignty",
           "shortDefinition": "Contrôle total de sa vie financière"
         }
       ]
@@ -354,23 +332,19 @@
       "keyTerms": [
         {
           "term": "Storage Rent",
-          "slug": "storage-rent",
           "shortDefinition": "Frais sur les boîtes dormantes fournissant des revenus durables aux mineurs"
         },
         {
           "term": "Calendrier d'émission",
-          "slug": "emission-schedule",
           "shortDefinition": "Libération prédéterminée de nouveaux ERG par le minage"
         },
         {
           "term": "Gonflement d'état",
-          "slug": "state-bloat",
           "shortDefinition": "Croissance de l'état blockchain rendant les nœuds coûteux"
         },
         {
           "term": "Émission adaptative",
-          "slug": "adaptive-emission",
-          "shortDefinition": "Ajustement dynamique des récompenses de bloc en fonction des conditions"
+          "shortDefinition": "Une offre fixe, des récompenses jusque vers 2045 et des paramètres réseau votés par les mineurs"
         }
       ]
     }
@@ -384,98 +358,22 @@
       "subtitle": "Trouvez des réponses d'experts aux questions courantes sur la blockchain Ergo. Chaque réponse renvoie à des ressources approfondies pour aller plus loin.",
       "searchPlaceholder": "Rechercher des questions..."
     },
-    "filters": {
-      "categories": [
-        {
-          "id": "all",
-          "label": "Toutes les questions"
-        },
-        {
-          "id": "DeFi",
-          "label": "DeFi & Trading"
-        },
-        {
-          "id": "Privacy",
-          "label": "Confidentialité"
-        },
-        {
-          "id": "Mining",
-          "label": "Minage"
-        },
-        {
-          "id": "Technology",
-          "label": "Technologie"
-        },
-        {
-          "id": "Philosophy",
-          "label": "Philosophie & Liberté"
-        },
-        {
-          "id": "Getting Started",
-          "label": "Premiers pas"
-        }
-      ],
-      "personas": [
-        {
-          "id": "all",
-          "label": "Tout le monde"
-        },
-        {
-          "id": "builder",
-          "label": "Constructeurs"
-        },
-        {
-          "id": "miner",
-          "label": "Mineurs"
-        },
-        {
-          "id": "investor",
-          "label": "Investisseurs"
-        },
-        {
-          "id": "freedom_seeker",
-          "label": "Chercheurs de liberté"
-        },
-        {
-          "id": "cypherpunk",
-          "label": "Cypherpunks"
-        },
-        {
-          "id": "general",
-          "label": "Général"
-        }
-      ]
-    },
     "aria": {
-      "filtersGroup": "Filtrer les questions",
-      "categoryFilter": "Filtre par catégorie",
-      "filterByCategory": "Filtrer par {category}",
-      "mostPopularList": "Questions les plus populaires",
-      "filteredList": "Questions filtrées"
+      "categoryFilter": "Filtre par catégorie"
     },
     "featured": {
       "title": "Questions les plus populaires"
     },
     "results": {
-      "questionsFound": "Question",
-      "questionsFoundPlural": "Questions",
-      "found": "Trouvée(s)"
+      "count": "{count, plural, one {# question trouvée} other {# questions trouvées}}"
     },
     "noResults": {
       "message": "Aucune question ne correspond à votre recherche.",
       "clearFilters": "Effacer les filtres"
     },
     "category": {
-      "questions": "questions",
-      "showLess": "Afficher moins",
-      "showAll": "Afficher tout"
-    },
-    "intent": {
-      "how_to": "Guide pratique",
-      "what_is": "Explicatif",
-      "compare": "Comparaison",
-      "problem": "Solution",
-      "philosophy": "Philosophie"
+      "questions": "{count, plural, one {# question} other {# questions}}",
+      "showLess": "Afficher moins"
     },
     "cta": {
       "title": "Vous ne trouvez pas votre question ?",
@@ -489,24 +387,11 @@
       "title": "Centre Q&R Ergo : Réponses à vos questions blockchain",
       "description": "Trouvez des réponses aux questions courantes sur la blockchain Ergo : DeFi, confidentialité, minage, technologie et premiers pas. Réponses d'experts avec ressources approfondies.",
       "keywords": "FAQ Ergo, questions Ergo, eUTXO expliqué, DeFi Ergo, minage Ergo, confidentialité Ergo, questions blockchain"
-    },
-    "schema": {
-      "itemList": {
-        "name": "Répertoire Q&R Ergo",
-        "description": "Réponses complètes aux questions courantes sur la blockchain Ergo"
-      },
-      "collection": {
-        "name": "Centre Q&R Ergo",
-        "description": "Réponses d'experts aux questions sur la blockchain Ergo"
-      },
-      "breadcrumbs": {
-        "questions": "Centre Q&R"
-      }
     }
   },
   "topicsPage": {
     "seo": {
-      "title": "Sujets Ergo — DeFi, Confidentialité, Minage & Plus | Ergo",
+      "title": "Sujets Ergo — DeFi, Confidentialité, Minage & Plus",
       "description": "Explorez Ergo par sujet. Plongées profondes dans la DeFi, la confidentialité, le minage, eUTXO, les contrats intelligents. Ressources, guides & infographies sélectionnés.",
       "keywords": "sujets Ergo, DeFi Ergo, confidentialité Ergo, minage Ergo, guide eUTXO, sujets blockchain, hub de connaissances crypto"
     },
@@ -525,12 +410,11 @@
       "faq": {
         "items": [
           {
-            "question": "Quels sujets puis-je apprendre sur Ergo ?",
-            "answer": "Les sujets Ergo incluent la DeFi, la Confidentialité & les Sigma Protocols, le Minage & Autolykos, les Contrats intelligents & ErgoScript, la Gouvernance & les DAOs, et les ponts inter-chaînes."
+            "question": "Quels sujets puis-je apprendre sur Ergo ?"
           },
           {
             "question": "Par où commencer pour apprendre Ergo ?",
-            "answer": "Commencez par le sujet du modèle eUTXO pour comprendre les fondements d'Ergo, puis explorez la DeFi ou la Confidentialité selon vos intérêts."
+            "answer": "Commencez par le thème technologie pour comprendre le fonctionnement d'Ergo, puis passez à la DeFi ou à la confidentialité selon vos centres d'intérêt."
           },
           {
             "question": "En quoi Ergo diffère-t-il d'Ethereum ?",
@@ -545,36 +429,34 @@
       "title": "Explorer Ergo par",
       "titleHighlight": "sujet",
       "subtitle": "Plongées profondes dans chaque partie majeure d'Ergo. Chaque hub thématique rassemble des guides, des docs, des infographies, des termes de glossaire et des playbooks pratiques.",
-      "topicHubs": "Hubs thématiques",
+      "topicHubs": "{count, plural, one {# hub thématique} other {# hubs thématiques}}",
       "comprehensiveCoverage": "Couverture complète"
     },
     "search": {
-      "placeholder": "Search topics by name, keyword, or concept...",
-      "ariaLabel": "Search topics",
-      "clearLabel": "Clear search",
-      "showing": "Showing {filtered} of {total} topics",
-      "showingFor": "Showing {filtered} of {total} topics for \"{query}\""
+      "placeholder": "Rechercher un sujet par nom, mot-clé ou concept…",
+      "ariaLabel": "Rechercher des sujets",
+      "clearLabel": "Effacer la recherche",
+      "showing": "{filtered} sujets sur {total}",
+      "showingFor": "{filtered} sujets sur {total} pour « {query} »"
     },
     "filters": {
-      "all": "All",
+      "all": "Tous",
       "defi": "DeFi",
-      "privacy": "Privacy",
-      "mining": "Mining",
-      "technology": "Technology",
-      "philosophy": "Philosophy",
-      "sustainability": "Sustainability"
+      "privacy": "Confidentialité",
+      "mining": "Minage",
+      "technology": "Technologie",
+      "philosophy": "Philosophie",
+      "sustainability": "Durabilité"
     },
     "card": {
-      "keyTerms": "termes clés",
-      "guidesAndDocs": "guides & docs",
-      "articles": "articles",
-      "infographics": "infographies",
+      "keyTerms": "{count, plural, one {# terme clé} other {# termes clés}}",
+      "guidesAndDocs": "{count, plural, one {# guide ou document} other {# guides et documents}}",
       "openHub": "Ouvrir le hub"
     },
     "empty": {
-      "title": "No topics found",
-      "description": "Try adjusting your search or filter criteria",
-      "clearFilters": "Clear filters"
+      "title": "Aucun sujet trouvé",
+      "description": "Modifiez la recherche ou les filtres.",
+      "clearFilters": "Effacer les filtres"
     },
     "cta": {
       "title": "Vous cherchez quelque chose de précis ?",
@@ -585,14 +467,9 @@
   },
   "patternsHub": {
     "hero": {
-      "title": "Modèles",
-      "titleHighlight": "ErgoScript",
-      "subtitle": "Modèles de contrats intelligents éprouvés pour Ergo. Copiez, adaptez et déployez. Des mécaniques de tokens aux primitives DeFi.",
-      "searchPlaceholder": "Rechercher des modèles (ex. : «swap», «multisig», «oracle»)..."
+      "subtitle": "Modèles de contrats intelligents éprouvés pour Ergo. Copiez, adaptez et déployez. Des mécaniques de tokens aux primitives DeFi."
     },
     "aria": {
-      "filtersGroup": "Filtrer les modèles",
-      "categoryFilter": "Filtre par catégorie",
       "patternsList": "Modèles de développeurs"
     },
     "filters": {
@@ -607,30 +484,13 @@
       "ergo-native": "Fonctionnalités Ergo-natives",
       "privacy-sigma": "Confidentialité & Sigma Protocols"
     },
-    "categoryDescriptions": {
-      "token-mechanics": "Créer, gérer et contrôler l'offre de tokens sur Ergo",
-      "time-locks-access": "Verrous temporels et modèles de dépenses conditionnelles",
-      "multisig-governance": "Autorisation multi-parties et structures DAO",
-      "defi-primitives": "Blocs de construction pour la finance décentralisée",
-      "oracle-integration": "Connecter les contrats intelligents aux données du monde réel",
-      "ergo-native": "Modèles uniques à Ergo : Babel fees, storage rent, machines d'état eUTXO",
-      "privacy-sigma": "Modèles Sigma Protocol pour la confidentialité optionnelle"
-    },
     "difficulty": {
       "beginner": "Débutant",
       "intermediate": "Intermédiaire",
       "advanced": "Avancé"
     },
-    "grid": {
-      "noResults": "Aucun modèle trouvé",
-      "noResultsDescription": "Essayez d'ajuster vos filtres ou termes de recherche.",
-      "viewPattern": "Voir le modèle"
-    },
     "cta": {
-      "title": "Prêt à construire ?",
-      "description": "Commencez avec les modèles, plongez dans la documentation, ou rejoignez la communauté des développeurs pour du support.",
-      "developerDocs": "Documentation développeur",
-      "buildDefiPlaybook": "Playbook DeFi"
+      "developerDocs": "Documentation développeur"
     }
   },
   "playbooksHub": {
@@ -642,9 +502,6 @@
       "browseQA": "Parcourir Q&R"
     },
     "aria": {
-      "filterByCategoryGroup": "Filtrer les playbooks par catégorie",
-      "showAllPlaybooks": "Afficher tous les playbooks",
-      "filterByCluster": "Filtrer par {cluster}",
       "playbooksList": "Playbooks disponibles"
     },
     "clusters": {
@@ -657,16 +514,12 @@
       "developer": "Développeur",
       "investor": "Investisseur"
     },
-    "featured": {
-      "title": "Playbooks en vedette"
-    },
     "filters": {
       "all": "Tous"
     },
     "card": {
       "steps": "étapes"
     },
-    "noResults": "Aucun playbook dans cette catégorie pour l'instant.",
     "cta": {
       "title": "Vous ne trouvez pas ce que vous cherchez ?",
       "description": "Explorez notre documentation, rejoignez la communauté, ou suggérez un nouveau playbook.",
@@ -676,86 +529,53 @@
   },
   "playbooksPage": {
     "seo": {
-      "title": "Playbooks Ergo — Guides étape par étape pour DeFi, Confidentialité & Minage | Ergo",
+      "title": "Playbooks Ergo — Guides étape par étape pour DeFi, Confidentialité & Minage",
       "description": "Guides étape par étape pour construire sur Ergo. DeFi, confidentialité, minage, NFTs — choisissez votre voie et commencez à déployer. Ressources & tutoriels sélectionnés.",
       "keywords": "playbooks Ergo, guides Ergo, tutoriels Ergo, guide DeFi, guide confidentialité crypto, guide minage GPU, développement Ergo, tutoriels blockchain"
     },
-    "schema": {
-      "itemList": {
-        "name": "Playbooks de développement Ergo",
-        "description": "Guides étape par étape pour construire sur la blockchain Ergo. DeFi, confidentialité, minage, NFTs et plus."
-      },
-      "collection": {
-        "name": "Playbooks Ergo",
-        "description": "Guides étape par étape pour construire sur Ergo. DeFi, confidentialité, minage, NFTs — choisissez votre voie et commencez à déployer. Ressources & tutoriels sélectionnés."
-      },
-      "breadcrumbs": {
-        "playbooks": "Guides pratiques"
-      }
-    },
     "hero": {
-      "title": "Ergo Playbooks",
-      "subtitle": "Curated guides for every use case. Each playbook combines infographics, articles, and actionable steps.",
-      "description": "Start from your first Ergo transaction and move step-by-step towards mining, DeFi, and building your own applications.",
-      "startButton": "Start with first transaction",
-      "browseQA": "Browse Q&A",
-      "featuredTitle": "Featured playbooks"
+      "title": "Playbooks Ergo",
+      "subtitle": "Des guides choisis pour chaque usage. Chaque playbook réunit des infographies, des articles et des étapes concrètes.",
+      "description": "Commencez par votre première transaction Ergo, puis avancez pas à pas vers le minage, la DeFi et vos propres applications.",
+      "startButton": "Commencer par la première transaction",
+      "browseQA": "Parcourir les questions-réponses",
+      "featuredTitle": "Playbooks à la une"
     },
     "filters": {
-      "all": "All",
-      "ariaLabel": "Filter playbooks by category",
-      "showAll": "Show all playbooks"
+      "all": "Tous",
+      "ariaLabel": "Filtrer les playbooks par catégorie",
+      "showAll": "Afficher tous les playbooks"
     },
     "card": {
-      "steps": "steps"
+      "steps": "{count, plural, one {# étape} other {# étapes}}"
     },
     "clusters": {
       "defi": "DeFi",
-      "privacy": "Privacy",
-      "mining": "Mining",
-      "sustainability": "Sustainability",
-      "vc-alternative": "VC Alternative",
-      "global-settlement": "Global Settlement",
-      "developer": "Developer",
-      "investor": "Investor"
+      "privacy": "Confidentialité",
+      "mining": "Minage",
+      "sustainability": "Durabilité",
+      "vc-alternative": "Lancement équitable",
+      "global-settlement": "Règlement mondial",
+      "developer": "Développeurs",
+      "investor": "Investisseurs"
     },
     "difficulty": {
-      "beginner": "beginner",
-      "intermediate": "intermediate",
-      "advanced": "advanced"
+      "beginner": "débutant",
+      "intermediate": "intermédiaire",
+      "advanced": "avancé"
     },
-    "empty": "No playbooks in this category yet.",
+    "empty": "Aucun playbook dans cette catégorie pour l’instant.",
     "agentBanner": {
-      "badge": "New",
-      "title": "Building for autonomous agents?",
-      "description": "The \"Build Agent Economy Apps\" playbook covers Notes, Reserves, Acceptance Predicates, and Fleet SDK integration — from testnet to mainnet.",
-      "cta": "Start Playbook"
+      "badge": "Nouveau",
+      "title": "Vous développez pour des agents autonomes ?",
+      "description": "Le playbook « Créer des apps pour l’économie des agents » couvre les Notes, les réserves, les prédicats d’acceptation et l’intégration de Fleet SDK, de la preuve sur testnet à la préparation d’une version soumise à audit.",
+      "cta": "Ouvrir le playbook"
     },
     "cta": {
-      "title": "Can't find what you're looking for?",
-      "description": "Explore our documentation, join the community, or suggest a new playbook.",
-      "browseDocs": "Browse Docs",
-      "joinCommunity": "Join Community"
-    }
-  },
-  "patternsPage": {
-    "seo": {
-      "title": "Modèles ErgoScript — 18 contrats intelligents prêts à copier-coller | Ergo",
-      "description": "18 modèles ErgoScript prêts à l'emploi. Verrous temporels, multi-sig, AMM, oracles & plus. Copiez, collez, déployez. Exemples de code prêts pour la production.",
-      "keywords": "modèles ErgoScript, contrats intelligents Ergo, exemples ErgoScript, modèles eUTXO, développeur Ergo, modèles blockchain, modèles DeFi, contrats intelligents à copier-coller"
-    },
-    "schema": {
-      "itemList": {
-        "name": "Modèles de contrats intelligents ErgoScript",
-        "description": "Collection de modèles ErgoScript prêts à l'emploi pour créer des contrats intelligents sécurisés sur la blockchain Ergo."
-      },
-      "collection": {
-        "name": "Modèles de développeurs ErgoScript",
-        "description": "18 modèles ErgoScript prêts à l'emploi pour les verrous temporels, multi-sig, AMM, oracles et plus. Copiez, collez, déployez."
-      },
-      "breadcrumbs": {
-        "patterns": "Modèles de développement"
-      }
+      "title": "Vous ne trouvez pas ce que vous cherchez ?",
+      "description": "Consultez la documentation, rejoignez la communauté ou proposez un nouveau playbook.",
+      "browseDocs": "Consulter la documentation",
+      "joinCommunity": "Rejoindre la communauté"
     }
   },
   "topicPage": {
@@ -763,22 +583,10 @@
       "topics": "Sujets"
     },
     "schema": {
-      "breadcrumbs": {
-        "topics": "Sujets"
-      },
-      "definedTermSet": {
-        "name": "Termes clés de {topic}",
-        "description": "Terminologie essentielle pour comprendre {topic}"
-      },
-      "resources": {
-        "name": "Ressources {topic}",
-        "description": "Ressources complètes pour {topic}"
-      },
       "resourceSections": {
         "startHere": "Commencer ici",
         "buildWithIt": "Construire avec",
-        "philosophy": "Philosophie",
-        "visuals": "Visuels"
+        "philosophy": "Philosophie"
       }
     },
     "cta": {
@@ -787,24 +595,13 @@
       "joinCommunity": "Rejoindre la communauté",
       "exploreAllTopics": "Explorer tous les sujets"
     },
-    "relatedContent": {
-      "title": "Ressources connexes",
-      "subtitle": "Explorez plus de contenu dans ce cluster thématique"
-    },
-    "emailCapture": {
-      "title": "Maîtriser {topic}",
-      "description": "Recevez chaque semaine des analyses sur la technologie Ergo, des tutoriels et des mises à jour de l'écosystème."
-    },
     "share": "Partager",
     "copyLink": "Copier le lien",
-    "copied": "Copié !",
     "keyDifferentiators": "Différenciateurs clés",
     "startHere": {
-      "title": "Commencer ici",
       "description": "Ressources essentielles pour comprendre les fondamentaux."
     },
     "buildWithIt": {
-      "title": "Construire avec",
       "description": "Documentation développeur, modèles et guides."
     },
     "philosophy": {
@@ -813,41 +610,38 @@
     },
     "visualGuides": {
       "title": "Guides visuels",
-      "description": "Infographies et explications visuelles à partager.",
-      "viewAll": "Voir toutes les infographies"
+      "description": "Infographies et explications visuelles à partager."
     },
     "keyTerms": "Termes clés",
-    "frequentlyAsked": "Fréquemment demandé",
     "relatedTopics": "Sujets connexes",
-    "latestArticles": {
-      "title": "Derniers articles",
-      "description": "Articles de blog récents liés à ce sujet.",
-      "viewAll": "Voir tous les articles"
+    "path": {
+      "learn": "Apprendre les bases",
+      "docs": "Explorer la documentation",
+      "why": "Comprendre pourquoi"
     },
-    "whatsNext": {
-      "title": "Et",
-      "titleHighlight": "ensuite"
-    }
+    "overview": "Vue d’ensemble",
+    "coreIdea": "Idée centrale",
+    "whyDifferent": "Ce qui distingue Ergo",
+    "recommended": {
+      "title": "Lectures recommandées",
+      "description": "Des articles pour approfondir ce sujet."
+    },
+    "keyTermsDescription": "Des mots qui aident à comprendre ce sujet.",
+    "commonQuestions": {
+      "title": "Questions fréquentes",
+      "description": "Des réponses courtes sur ce sujet."
+    },
+    "nextTopic": "Sujet suivant",
+    "learnMore": "En savoir plus"
   },
   "questionPage": {
-    "breadcrumbs": {
-      "questions": "Questions"
-    },
     "share": "Partager",
-    "answer": "Réponse",
-    "quickFacts": "Faits rapides",
     "resources": "Ressources",
     "relatedQuestions": "Questions connexes",
-    "exploreMore": "Explorer davantage",
     "exploreTopic": "Explorer ce sujet",
-    "exploreTopicDescription": "Plongez dans toutes les ressources {category}",
     "joinCommunity": "Rejoindre la communauté",
     "browseAllQuestions": "Parcourir toutes les questions",
-    "shareTitle": "Partager cette question",
     "copyLink": "Copier le lien",
-    "copied": "Copié !",
-    "readTime": "min de lecture",
-    "lastUpdated": "Dernière mise à jour",
     "resourceTypes": {
       "doc": "Documentation",
       "blog": "Article de blog",
@@ -863,120 +657,19 @@
       "compare": "Comparaison",
       "problem": "Solution",
       "philosophy": "Philosophie"
-    },
-    "whatsNext": {
-      "title": "Et",
-      "titleHighlight": "ensuite"
-    },
-    "emailCapture": {
-      "title": "Encore des questions ?",
-      "description": "Recevez des réponses, guides et mises à jour dans votre boîte mail."
-    }
-  },
-  "patternPage": {
-    "breadcrumbs": {
-      "devPatterns": "Modèles de développement"
-    },
-    "viewCode": "Voir le code",
-    "problem": "Problème",
-    "solution": "Solution",
-    "howItWorks": "Comment ça fonctionne",
-    "codeExamples": "Exemples de code",
-    "useCases": "Cas d'usage",
-    "securityConsiderations": "Considérations de sécurité",
-    "realWorldImplementations": "Implémentations réelles",
-    "resources": "Ressources",
-    "feeConsiderations": "Considérations sur les frais",
-    "relatedPatterns": "Modèles connexes",
-    "difficulty": {
-      "beginner": "Débutant",
-      "intermediate": "Intermédiaire",
-      "advanced": "Avancé",
-      "expert": "Expert"
-    },
-    "languages": {
-      "ergoscript": "ErgoScript",
-      "scala": "Scala",
-      "typescript": "TypeScript",
-      "rust": "Rust"
-    },
-    "whatsNext": {
-      "title": "Et",
-      "titleHighlight": "ensuite",
-      "browsePatterns": {
-        "title": "Parcourir tous les modèles",
-        "subtitle": "modèles disponibles"
-      },
-      "explorePlaybooks": {
-        "title": "Explorer les playbooks",
-        "subtitle": "Guides étape par étape"
-      },
-      "builderResources": {
-        "title": "Ressources constructeurs",
-        "subtitle": "Kit de développement complet"
-      }
-    },
-    "emailCapture": {
-      "title": "Maîtriser le développement Ergo",
-      "description": "Recevez les mises à jour des modèles, de nouveaux tutoriels et des techniques ErgoScript avancées dans votre boîte mail."
     }
   },
   "playbookPage": {
-    "breadcrumbs": {
-      "playbooks": "Guides pratiques"
-    },
     "allPlaybooks": "Tous les playbooks",
     "browseAllPlaybooks": "Parcourir tous les playbooks",
-    "overview": "Aperçu",
-    "steps": "Étapes",
     "relatedResources": "Ressources connexes",
     "relatedPlaybooks": "Playbooks connexes",
-    "relatedInfographics": "Infographies connexes",
-    "relatedArticles": "Articles connexes",
-    "stepOf": "Étape {current} sur {total}",
     "markComplete": "Marquer comme terminé",
     "completed": "Terminé",
-    "nextStep": "Étape suivante",
-    "previousStep": "Étape précédente",
     "problem": "Problème",
     "solution": "Solution",
-    "stepsTitle": "Étapes à compléter",
     "stepByStepGuide": "Guide étape par étape",
-    "viewStep": "Voir l'étape",
-    "hideStep": "Masquer l'étape",
     "resources": "Ressources",
-    "keyTerms": "Termes clés",
-    "difficulty": {
-      "beginner": "Débutant",
-      "intermediate": "Intermédiaire",
-      "advanced": "Avancé"
-    },
-    "progress": {
-      "title": "Votre progression",
-      "stepsCompleted": "sur",
-      "stepsWord": "étapes complétées",
-      "allComplete": "Toutes les étapes complétées !"
-    },
-    "whatsNext": {
-      "title": "Et",
-      "titleHighlight": "ensuite",
-      "morePlaybooks": {
-        "title": "Plus de playbooks",
-        "subtitle": "Continuez à apprendre"
-      },
-      "devPatterns": {
-        "title": "Modèles de développement",
-        "subtitle": "Exemples de code"
-      },
-      "buildOnErgo": {
-        "title": "Construire sur Ergo",
-        "subtitle": "Hub développeur"
-      }
-    },
-    "emailCapture": {
-      "title": "Complétez votre apprentissage",
-      "description": "Recevez les mises à jour des playbooks, de nouveaux guides et des tutoriels étape par étape dans votre boîte mail."
-    },
     "finalCta": {
       "completedTitle": "Félicitations !",
       "completedDescription": "Vous avez terminé ce playbook. Prêt pour le prochain défi ?",
@@ -986,7 +679,7 @@
   },
   "infographicItems": {
     "what-we-are-fighting-against-financial-repression-stack": {
-      "title": "Ce contre quoi",
+      "title": "Ce contre quoi nous luttons",
       "shortDescription": "Vue en couches de la pile de répression financière et comment Ergo répond avec un règlement résistant à la censure, une programmabilité ouverte et une confidentialité à la demande.",
       "subtitle": "La pile de répression financière — et ce qu'Ergo propose à la place."
     },
@@ -996,14 +689,14 @@
       "subtitle": "Une pyramide Ergo à trois niveaux de mineurs, constructeurs et chercheurs de liberté alignés autour d'une monnaie sans maîtres."
     },
     "mev-resistance-vs-dark-forest": {
-      "title": "Résistance MEV vs la",
-      "shortDescription": "Comment la DeFi mondiale",
-      "subtitle": "Contraster la DeFi mondiale"
+      "title": "Résistance au MEV face à la « forêt sombre »",
+      "shortDescription": "Comment les mempools de type « forêt sombre » de la DeFi mondiale se comparent à l'ordre local eUTXO d'Ergo, conçu en tenant compte du MEV : frontrunning, captation de valeur, UX et protection.",
+      "subtitle": "Les mempools MEV de type « forêt sombre » de la DeFi mondiale face à la conception eUTXO d'Ergo, avec ordre local et prise en compte du MEV."
     },
     "smart-contract-l1-tree": {
       "title": "Arbre des L1 à contrats intelligents",
       "shortDescription": "Comment Bitcoin, Ethereum, Cardano et Ergo diffèrent dans les modèles d'état des contrats intelligents, le déterminisme, la complexité d'audit, l'expressivité et le risque d'état global caché.",
-      "subtitle": "Retracer l'évolution des L1 à contrats intelligents depuis Bitcoin"
+      "subtitle": "L'évolution des L1 à contrats intelligents : des scripts UTXO simples de Bitcoin au modèle de comptes d'Ethereum et à la famille eUTXO."
     },
     "ergo-vs-privacy-coins": {
       "title": "Ergo vs monnaies de confidentialité",
@@ -1017,12 +710,12 @@
     },
     "eutxo-vs-accounts-vs-classic-utxo": {
       "title": "eUTXO vs Comptes vs UTXO classique",
-      "shortDescription": "Comment l'UTXO classique, les comptes globaux et Ergo",
-      "subtitle": "Comparer l'UTXO style Bitcoin, les comptes globaux et Ergo"
+      "shortDescription": "Ce qui distingue l'UTXO classique, les comptes globaux et l'eUTXO d'Ergo : parallélisme, transparence de la logique, conception des contrats et prévisibilité des frais.",
+      "subtitle": "UTXO de type Bitcoin, comptes globaux et eUTXO d'Ergo : comparaison du parallélisme, de la clarté et de la conception des contrats intelligents."
     },
     "privacy-but-auditable-sigma-protocols-vs-mixers-and-privacy-coins": {
       "title": "Confidentialité, mais auditable",
-      "shortDescription": "Comment les mixeurs, les monnaies de confidentialité classiques et Ergo",
+      "shortDescription": "Ce qui distingue les mixeurs, les privacy coins classiques et les protocoles Sigma d'Ergo : mode de confidentialité, auditabilité, UX et signal réglementaire.",
       "subtitle": "Trois façons de faire de la confidentialité on-chain — et pourquoi Ergo choisit les Sigma Protocols."
     },
     "where-ergo-fits-among-major-chains": {
@@ -1067,8 +760,8 @@
     },
     "ergo-vs-avalanche-funding-story-and-power-structure": {
       "title": "Ergo vs Avalanche : Histoire de financement et structure de pouvoir",
-      "shortDescription": "Infographie comparant la distribution à 0 $ VC et 100% minée d'Ergo avec les centaines de millions de financement venture d'Avalanche, et comment cela façonne le consensus, le contrôle et les incitations.",
-      "subtitle": "0 $ VC et 100% miné vs des centaines de millions de financement venture."
+      "shortDescription": "Infographie comparant le lancement d'Ergo sans capital-risque aux centaines de millions levés par Avalanche, et comment cela influence le consensus, le contrôle et les incitations.",
+      "subtitle": "0 $ de capital-risque face à des centaines de millions de financement."
     },
     "ergo-vs-bitcoin-bitcoin-with-the-missing-pieces": {
       "title": "Ergo vs Bitcoin : Bitcoin avec les pièces manquantes",
@@ -1092,27 +785,27 @@
     },
     "autolykos-mining-without-masters": {
       "title": "Autolykos : Le minage sans maîtres",
-      "shortDescription": "Comment Ergo",
-      "subtitle": "Ergo"
+      "shortDescription": "Comment le PoW Autolykos d'Ergo garde le minage ouvert aux GPU grand public, limite la domination des pools et finance la sécurité à long terme avec les récompenses de bloc et le loyer de stockage.",
+      "subtitle": "Le Proof-of-Work Autolykos d'Ergo est conçu pour garder le minage ouvert plutôt que de le concentrer entre quelques mains industrielles."
     },
     "who-starts-with-the-coins-vc-allocation-vs-ergo-supply": {
       "title": "Qui commence avec les coins ?",
-      "shortDescription": "Comment les chaînes VC typiques réservent de gros morceaux de tokens pour les initiés alors qu'Ergo",
-      "subtitle": "Comparer l'allocation de tokens des chaînes VC avec Ergo"
+      "shortDescription": "Comment les chaînes financées par le capital-risque réservent de grandes parts de jetons aux initiés, alors que les ERG se gagnent au fil du temps par les récompenses de bloc PoW.",
+      "subtitle": "L'allocation de jetons des chaînes financées par le capital-risque face à la distribution PoW équitable d'Ergo."
     },
     "how-is-security-maintained-pos-vs-ergo-autolykos": {
       "title": "Comment la sécurité est-elle maintenue ?",
-      "shortDescription": "Comment la sécurité du réseau et les récompenses diffèrent entre le staking Proof-of-Stake typique et Ergo",
-      "subtitle": "Comparer la concentration de richesse du staking PoS avec Ergo"
+      "shortDescription": "Ce qui distingue la sécurité et les récompenses du staking Proof-of-Stake typique et du minage GPU d'Ergo avec Autolykos, résistant aux ASIC.",
+      "subtitle": "La concentration de richesse du staking PoS face au minage GPU accessible d'Ergo."
     },
     "how-it-starts-vc-chain-vs-ergo": {
       "title": "Comment ça commence : Chaîne VC vs Ergo",
-      "shortDescription": "Comment le lancement d'une blockchain VC typique contraste avec Ergo",
-      "subtitle": "Qui entre vraiment tôt ? Comparer les entonnoirs des chaînes VC avec Ergo"
+      "shortDescription": "Ce qui oppose le lancement typique d'une blockchain financée par le capital-risque et le parcours PoW équitable d'Ergo, de la recherche à la sécurité à long terme.",
+      "subtitle": "Qui entre vraiment tôt ? Les entonnoirs des chaînes de capital-risque face à la distribution équitable d'Ergo."
     },
     "engineered-for-global-settlement-ergo": {
       "title": "Conçu pour le règlement mondial",
-      "shortDescription": "Comment Ergo",
+      "shortDescription": "Comment la L1 PoW d'Ergo, avec des blocs d'environ 2 minutes, des frais bas et prévisibles et un modèle eUTXO tenant compte du MEV, est conçue pour le règlement mondial.",
       "subtitle": "Règlement rapide, peu coûteux et résistant au MEV construit sur Ergo."
     },
     "ergo-blockchain-research-driven-cypherpunk-aligned": {
@@ -1127,16 +820,16 @@
     },
     "money-without-masters-ergo-vs-banks-and-vc-crypto": {
       "title": "L'argent sans maîtres",
-      "shortDescription": "Comment Ergo",
+      "shortDescription": "Comment le PoW lancé équitablement, l'eUTXO et la conception cypherpunk d'Ergo visent une « monnaie sans maîtres » face aux banques et aux cryptos VC/ICO.",
       "subtitle": "Finance ouverte, programmable et résistante à la censure. Construite sur Ergo."
     },
     "ergo-subblock-technology-boosting-throughput-with-parallelism": {
-      "title": "Ergo",
+      "title": "La technologie de sous-blocs d'Ergo : plus de débit grâce au parallélisme",
       "shortDescription": "Comment les blocs clés et les sous-blocs permettent à Ergo d'augmenter la capacité de transaction et la vitesse de confirmation sans sacrifier la sécurité.",
       "subtitle": "Comment les blocs clés et les sous-blocs augmentent la capacité de transaction et la vitesse de confirmation."
     },
     "ergo-oracle-pools-decentralized-reliable-real-world-data": {
-      "title": "Ergo",
+      "title": "Les pools d'oracles d'Ergo : des données du monde réel décentralisées et fiables",
       "shortDescription": "Comment les oracle pools décentralisés agrègent plusieurs sources en boîtes de données on-chain pour des flux robustes et sans confiance.",
       "subtitle": "Oracle pools décentralisés pour des flux de données réels robustes et sans confiance."
     },
@@ -1156,9 +849,9 @@
       "subtitle": "Comment le storage rent maintient l'état léger et récompense les mineurs à long terme."
     },
     "ergo-eutxo-model-bitcoin-security-smart-contract-flexibility": {
-      "title": "Ergo",
-      "shortDescription": "Comment Ergo",
-      "subtitle": "Bitcoin"
+      "title": "Le modèle eUTXO d'Ergo : la sécurité de Bitcoin et la souplesse des contrats intelligents",
+      "shortDescription": "Comment l'UTXO étendu d'Ergo associe une sécurité du niveau de Bitcoin à des contrats intelligents puissants.",
+      "subtitle": "Le modèle de sécurité de Bitcoin, étendu par des contrats intelligents puissants."
     },
     "ergoscript-cypherpunk-code-of-freedom": {
       "title": "ErgoScript : Le code cypherpunk de la liberté",
@@ -1168,11 +861,11 @@
     "ergo-blockchain-introduction-fundamentals": {
       "title": "Blockchain Ergo : Introduction & fondamentaux",
       "shortDescription": "Introduction de haut niveau à la blockchain Ergo : contrats intelligents PoW, eUTXO, Autolykos et Sigma Protocols.",
-      "subtitle": "Un aperçu rapide d'Ergo"
+      "subtitle": "Un aperçu rapide de l'architecture, des innovations et de la mission d'Ergo."
     },
     "three-pillars-ergos-sustainability": {
-      "title": "Les trois piliers d'Ergo",
-      "shortDescription": "Comment le minage Autolykos, les clients légers NiPoPoWs et le storage rent forment Ergo",
+      "title": "Les trois piliers de la viabilité d'Ergo",
+      "shortDescription": "Comment le minage Autolykos, les clients légers NiPoPoWs et le loyer de stockage forment, au niveau du protocole, les piliers de la viabilité d'Ergo à long terme.",
       "subtitle": "Mécanismes au niveau du protocole qui maintiennent Ergo viable et accessible sur le long terme."
     },
     "who-actually-needs-ergo": {
@@ -1182,12 +875,12 @@
     },
     "vc-chain-vs-ergo-fair-launch": {
       "title": "Équitable & sécurisé : Chaîne VC vs Ergo en un coup d'œil",
-      "shortDescription": "Comment Ergo",
-      "subtitle": "Comment Ergo"
+      "shortDescription": "Ce qui distingue le lancement PoW équitable et la conception Autolykos d'Ergo des chaînes typiques financées par le capital-risque.",
+      "subtitle": "Ce qui distingue le lancement PoW équitable et la conception Autolykos d'Ergo des chaînes typiques financées par le capital-risque."
     },
     "ergo-babel-fees-pay-with-any-token": {
-      "title": "Babel Fees : Payer les frais de transaction avec n'importe quel token",
-      "shortDescription": "Comment Ergo",
+      "title": "Babel Fees : des frais en tokens pris en charge",
+      "shortDescription": "Comment les Babel Fees d'Ergo permettent de couvrir les frais de transaction par des voies prises en charge du jeton vers l'ERG, tandis que les mineurs reçoivent toujours des ERG grâce à un marché on-chain.",
       "subtitle": "Abstraction du gas via eUTXO : payez les frais dans le token que vous détenez, pas celui que le protocole exige."
     }
   },

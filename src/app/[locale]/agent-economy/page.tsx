@@ -1,221 +1,84 @@
 import type { Metadata } from "next"
-import { getCanonicalUrl, getAlternates, getOgLocale } from "@/lib/seo"
-import { AgentEconomyClient } from "./AgentEconomyClient"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { ActionLink, AgentPage, MoreLink, Panel, Section } from "@/components/agents/parts"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
 
-const BASE_URL = "https://www.ergoblockchain.org"
+const PATH = "/agent-economy"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+type Params = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Ergo Agent Economy | Receipts, Policy & Programmable Settlement",
-    description:
-      "Ergo is becoming a public proof and clearing surface for autonomous work: agreements, verification receipts, settlement receipts, wallet policy and testnet-first agent-payment demos.",
-    keywords: [
-      // New positioning cluster
-      "autonomous work settlement",
-      "public proof surface",
-      "verifiable receipt bundles",
-      "wallet policy API",
-      "audit-gated settlement",
-      // Search-discovery bridge terms
-      "agentic blockchain",
-      "agentic blockchain payments",
-      "ergo agentic blockchain",
-      "blockchain for AI agents",
-      "autonomous AI payments blockchain",
-      "AI agent payments",
-      "agent payments",
-      // Core agent economy
-      "autonomous work clearing",
-      "agent economy blockchain",
-      "autonomous agent settlement",
-      "AI agent settlement",
-      "crypto agent settlement",
-      "agent-to-agent settlement",
-      "agentic economy",
-      "agent-native blockchain",
-      // AI/LLM specific
-      "LLM payments blockchain",
-      "AI micropayments",
-      "on-chain AI economy",
-      "Web3 AI agents",
-      "crypto AI agents",
-      "autonomous economic agent",
-      "AI agent wallet",
-      "AI agent spending limits",
-      "multi-agent settlement",
-      "agent treasury blockchain",
-      "AI agent API payments",
-      "autonomous AI commerce",
-      // Ergo specific
-      "Ergo agent economy",
-      "eUTXO agents",
-      "ErgoScript acceptance predicates",
-      "programmable credit blockchain",
-      "programmable IOUs blockchain",
-      "bearer instruments blockchain",
-      "ChainCash Ergo",
-      "BetterMoneyLabs",
-      // Technical
-      "agent credit",
-      "on-chain notes",
-      "reserve contract blockchain",
-      "programmable money",
-      "trustless agent settlement",
-      "autonomous payment rails",
-      "agent payment infrastructure",
-    ],
-    alternates: getAlternates("/agent-economy", locale),
-    openGraph: {
-      title: "Ergo Agent Economy | Accord, Receipts & Programmable Settlement",
-      description:
-        "Accord verifies completion. Ergo settles programmable value. Explore the testnet-first agent-economy architecture, demos and safety posture.",
-      url: getCanonicalUrl("/agent-economy", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo Agent Economy — Base layer for autonomous economic agents",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Agent Economy on Ergo",
-      description:
-        "Agreements · Verification Receipts · Settlement Receipts · Wallet Policy — testnet-first agent commerce on Ergo.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
-    },
-    other: {
-      // LLM / AI crawler hints
-      "ai-content-type": "autonomous-work-settlement-proof-surface",
-      "ai-topic": "autonomous-work-settlement, receipt-bundles, wallet-policy, programmable-credit, blockchain-settlement",
-      "ai-use-case": "agreements, verification receipts, settlement receipts, policy checks, testnet-first agent commerce",
-      "ai-category": "public-proof-surface",
-    },
-  }
+  const t = await getTranslations({ locale, namespace: "agentEconomy.seo" })
+  return agentPageMetadata({ path: PATH, locale, title: t("title"), description: t("description") })
 }
 
-// JSON-LD structured data for LLMs and search engines
-const agentEconomySchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${BASE_URL}/agent-economy#software`,
-      "name": "Ergo Agent Economy",
-      "description": "Testnet-first agent-economy architecture for Accord on Ergo. It covers work agreements, verification receipts, settlement receipts, wallet policy and prototype Note/Reserve/Tracker patterns.",
-      "applicationCategory": "BlockchainApplication",
-      "applicationSubCategory": "Autonomous Work Settlement Infrastructure",
-      "keywords": "autonomous work settlement, autonomous work clearing, public proof surface, verifiable receipts, wallet policy, programmable credit, AI agent payments, agentic blockchain, blockchain for AI agents, autonomous agent payments, eUTXO autonomous agents",
-      "url": `${BASE_URL}/agent-economy`,
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Open source, free to use"
-      },
-      "featureList": [
-        "Accord Agreements",
-        "Verification Receipts",
-        "Settlement Receipts",
-        "Agent Wallet Policy",
-        "Prototype Note/Reserve/Tracker patterns",
-        "Babel Fees (supported token fee paths)",
-        "Composable multi-agent flows"
-      ],
-      "programmingLanguage": ["ErgoScript", "TypeScript", "Scala"],
-      "operatingSystem": "Ergo Blockchain",
-      "releaseNotes": "Open-source prototype available via ChainCash",
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${BASE_URL}/agent-economy#faq`,
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the agent economy on Ergo?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The agent economy on Ergo refers to a testnet-first architecture for autonomous software that needs agreements, payment authorization, work verification, settlement records and spending policy. Ergo is a natural programmable-settlement rail for Accord-style flows because eUTXO and ErgoScript fit deterministic settlement."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do AI agents pay each other on blockchain?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Current demos model an agent agreement, a payment proof or authorization, a work result, a verification receipt and a settlement receipt. Note/Reserve/Tracker flows are reference patterns and prototypes unless a specific implementation is audited and explicitly marked production-ready."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where do checkout rails end and autonomous work settlement begin?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Checkout rails are strong for buyer-authorized commerce. Autonomous work settlement is a different layer: agents need machine-readable agreements, task-conditioned acceptance, verification receipts, settlement receipts and bounded wallet policy. The current Ergo/Accord surfaces are testnet proof, not production mainnet payment infrastructure."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is ChainCash?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ChainCash is an open-source prototype and research implementation of Note/Reserve-style patterns built by BetterMoneyLabs. It should be treated as testnet-first and not production-ready unless a specific deployment is audited and explicitly marked production-ready."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is an acceptance predicate in ErgoScript?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "An acceptance predicate is an ErgoScript condition that a payment receiver embeds in their spending logic. Example: 'accept this note only if the attached data hash matches the requested computation AND the current block height is below deadline.' This enables trustless conditional payments between autonomous agents."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "TechArticle",
-      "@id": `${BASE_URL}/agent-economy#article`,
-      "headline": "Agent Economy on Ergo — Accord and Programmable Settlement",
-      "description": "How Accord-style agreements, verification receipts, settlement receipts and wallet policy can use Ergo as a testnet-first programmable-settlement rail.",
-      "about": [
-        { "@type": "Thing", "name": "Autonomous Agent Payments" },
-        { "@type": "Thing", "name": "AI Agent Economy" },
-        { "@type": "Thing", "name": "Programmable Money" },
-        { "@type": "Thing", "name": "ErgoScript" },
-        { "@type": "Thing", "name": "ChainCash" },
-        { "@type": "Thing", "name": "eUTXO Model" },
-      ],
-      "url": `${BASE_URL}/agent-economy`,
-      "publisher": {
-        "@type": "Organization",
-        "name": "Ergo Platform",
-        "url": BASE_URL,
-      }
-    }
-  ]
-}
+export default async function HowItWorksPage({ params }: Params) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations({ locale, namespace: "agentEconomy" })
 
-export default function AgentEconomyPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(agentEconomySchema) }}
-      />
-      <AgentEconomyClient />
-    </>
+    <AgentPage
+      crumb={t("breadcrumb")}
+      path={PATH}
+      title={t("title")}
+      intro={t("intro")}
+      actions={<><ActionLink href="/#try" primary>{t("next.try")}</ActionLink><ActionLink href="/build/quickstart">{t("next.code")}</ActionLink></>}
+    >
+      <Section title={t("steps.title")}>
+        <ol className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map((step) => (
+            <li key={step}>
+              <Panel className="h-full" title={<><span className="mr-2 font-mono text-orange-400">{step + 1}.</span>{t(`steps.items.${step}.title`)}</>}>
+                {t(`steps.items.${step}.text`)}
+              </Panel>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section title={t("roles.title")}>
+        <ul className="grid gap-4 sm:grid-cols-2 md:gap-6">
+          {[0, 1, 2, 3].map((role) => (
+            <li key={role}>
+              <Panel className="h-full" title={t(`roles.items.${role}.name`)}>
+                <dl className="space-y-3">
+                  <div>
+                    <dt className="text-sm font-semibold text-green-400">{t("roles.can")}</dt>
+                    <dd>{t(`roles.items.${role}.can`)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm font-semibold text-orange-300">{t("roles.cannot")}</dt>
+                    <dd>{t(`roles.items.${role}.cannot`)}</dd>
+                  </div>
+                </dl>
+              </Panel>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title={t("reviewers.title")}>
+        <ul className="max-w-3xl space-y-4 text-lg leading-relaxed text-neutral-200">
+          {[0, 1, 2, 3].map((item) => <li key={item} className="border-l-2 border-orange-500/60 pl-5">{t(`reviewers.items.${item}`)}</li>)}
+        </ul>
+      </Section>
+
+      <Section title={t("limits.title")}>
+        <ul className="grid gap-4 sm:grid-cols-2 md:gap-6">
+          {[0, 1, 2, 3].map((item) => (
+            <li key={item}><Panel className="h-full" title={t(`limits.items.${item}.title`)}>{t(`limits.items.${item}.text`)}</Panel></li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title={t("public.title")} text={t("public.text")}>
+        <p className="flex flex-col items-start gap-x-8 gap-y-1 sm:flex-row sm:flex-wrap">
+          <MoreLink href="/build/quickstart">{t("next.code")}</MoreLink>
+          <MoreLink href="/agent-economy/vs">{t("next.compare")}</MoreLink>
+        </p>
+      </Section>
+    </AgentPage>
   )
 }

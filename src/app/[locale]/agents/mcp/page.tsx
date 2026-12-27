@@ -1,5 +1,7 @@
+import { DemoNotice } from "@/components/agents/demo-notice"
 import { getEndpointUsage } from "@/lib/agent-economy/endpoint-usage"
 import type { Metadata } from "next"
+import { setRequestLocale } from "next-intl/server"
 import type { ReactNode } from "react"
 import {
   Bot,
@@ -17,7 +19,8 @@ import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { economicMcpManifest } from "@/lib/agent-economy/economic-mcp"
-import { getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
+import { agentPageMetadata } from "@/lib/seo/agent-page"
+import { JsonLd } from "@/components/seo/json-ld"
 
 const BASE_URL = "https://www.ergoblockchain.org"
 
@@ -48,51 +51,14 @@ const topCards = [
   },
 ] as const
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-
-  return {
-    title: "Economic MCP Tools | Ergo",
-    description:
-      "Published MCP tool contracts for Ergo autonomous work: service discovery, jobs, quotes, wallet policy, payment intents, receipt verification, reputation, and mainnet boundaries.",
-    alternates: getAlternates("/agents/mcp", locale),
-    openGraph: {
-      title: "Economic MCP Tools | Ergo",
-      description:
-        "MCP should prepare economic intents and proof checks, not hold keys or sign transactions. Inspect the safe tool contracts for the Ergo Agent Economy.",
-      url: getCanonicalUrl("/agents/mcp", locale),
-      siteName: "Ergo Blockchain",
-      images: [
-        {
-          url: `${BASE_URL}/og/agent-economy.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Ergo economic MCP tools",
-        },
-      ],
-      type: "website",
-      locale: getOgLocale(locale),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Economic MCP Tools | Ergo",
-      description:
-        "Safe MCP contracts for discovery, quotes, wallet policy, receipts, reputation, and jobs.",
-      images: [`${BASE_URL}/og/agent-economy.jpg`],
-      creator: "@ergoplatform",
-      site: "@ergoplatform",
-    },
-    other: {
-      "ai-content-type": "mcp-tool-manifest",
-      "ai-topic": "Ergo MCP, economic tools, autonomous agents, wallet policy, receipt verification",
-      "ai-summary":
-        "Ergo publishes economic MCP tool contracts for autonomous work, but MCP tools must prepare intents and proof checks rather than sign transactions or custody value.",
-    },
-  }
+  return agentPageMetadata({
+    path: "/agents/mcp",
+    locale,
+    title: "Tools for AI agents (MCP)",
+    description: "The MCP server of this site: an agent can look up services, ask for a price, check wallet limits and read receipts. It never signs and never holds keys.",
+  })
 }
 
 const mcpJsonLd = {
@@ -118,24 +84,23 @@ const mcpJsonLd = {
   ],
 }
 
-export default function EconomicMcpPage() {
+export default async function EconomicMcpPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale)
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(mcpJsonLd) }}
-        />
+      <DemoNotice />
+      <div className="min-h-screen text-white">
+        <JsonLd data={mcpJsonLd} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs
               items={[
-                { name: "Agents", href: "/agents" },
-                { name: "MCP tools", href: "/agents/mcp" },
+                { name: "For AI agents", href: "/agents" },
+                { name: "Tools (MCP)", href: "/agents/mcp" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
@@ -143,17 +108,14 @@ export default function EconomicMcpPage() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-black/70 px-3 py-1.5">
                   <Bot className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    Economic MCP surface
+                    MCP server
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  MCP tools prepare intents, not signatures.
+                  Tools for AI agents.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  The Ergo agent surface now has an MCP runtime for economic
-                  actions: discover services, request quotes, check wallet
-                  policy, verify receipts, and query reputation. Signing stays
-                  inside the user&apos;s wallet boundary.
+                  The MCP server of this site lets an agent look up services, ask for a price, check wallet limits and read receipts. It never signs and never holds keys.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <SurfaceLink
@@ -183,7 +145,7 @@ export default function EconomicMcpPage() {
               <div className="rounded-lg border border-white/10 bg-black/80 p-5 shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                       Published status
                     </div>
                     <div className="mt-1 text-2xl font-bold text-white">
@@ -213,7 +175,7 @@ export default function EconomicMcpPage() {
             {topCards.map((card) => (
               <div key={card.label} className="rounded-lg border border-white/10 bg-black/80 p-5">
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                     <card.icon className="h-5 w-5 text-orange-300" />
                   </div>
                   <StatusPill status={card.value} />
@@ -275,7 +237,7 @@ export default function EconomicMcpPage() {
             <div className="mt-8 grid gap-3 lg:grid-cols-9">
               {economicMcpManifest.recommended_client_flow.map((step, index) => (
                 <div key={step} className="rounded-lg border border-white/10 bg-black/80 p-4">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10 font-mono text-xs text-orange-200">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10 font-mono text-xs text-orange-200">
                     {index + 1}
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-neutral-300">{step}</p>
@@ -306,7 +268,7 @@ export default function EconomicMcpPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -351,7 +313,7 @@ function SectionHeader({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-1 font-mono text-sm text-orange-100">{value}</div>
     </div>
   )
@@ -360,7 +322,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 function MiniPanel({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0 rounded-md border border-white/10 bg-white/[0.035] p-3">
-      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">{label}</div>
       <div className="mt-2 break-words text-sm leading-relaxed text-neutral-300">{value}</div>
     </div>
   )

@@ -23,6 +23,7 @@ import {
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
+import { JsonLd } from "@/components/seo/json-ld"
 
 type ProofState = "live" | "pending" | "blocked" | "degraded"
 
@@ -225,7 +226,7 @@ export function ProofExplorerClient({
 
   return (
     <BackgroundWrapper>
-      <main className="min-h-screen text-white">
+      <div className="min-h-screen text-white">
         <ProofExplorerJsonLd data={data} canonical={canonical} />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
@@ -233,10 +234,10 @@ export function ProofExplorerClient({
           <div className="mx-auto max-w-7xl min-w-0">
             <Breadcrumbs
               items={[
-                { name: tr("agentEconomy"), href: "/agent-economy" },
+                { name: "Sage", href: "/agent-economy/live" },
                 { name: tr("proofExplorer"), href: "/agent-economy/proofs" },
               ]}
-              className="mb-8 opacity-70"
+              className="mb-8"
             />
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_410px] lg:items-start">
@@ -244,14 +245,14 @@ export function ProofExplorerClient({
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1.5">
                   <ReceiptText className="h-3.5 w-3.5 text-orange-300" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300">
-                    {tr("publicProofExplorer")}
+                    Sage
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  {tr("receiptsEndpointsAndGatesADeveloperCanVerify")}
+                  {tr("title")}
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
-                  {tr("thisIsTheInspectableSurfaceBehindTheAgent")}
+                  {tr("intro")}
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -326,7 +327,7 @@ export function ProofExplorerClient({
         </section>
 
         <section className="border-y border-white/5 bg-black/45 px-4 py-10 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[1fr_1fr_1fr]">
+          <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <SurfaceCard
               icon={CheckCircle2}
               title={tr("singleSourceOfTruth")}
@@ -349,9 +350,9 @@ export function ProofExplorerClient({
         </section>
 
         <section className="px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl min-w-0 gap-6 lg:grid-cols-[0.72fr_1.28fr]">
+          <div className="mx-auto grid max-w-7xl min-w-0 gap-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
             <div className="min-w-0">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
+              <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
                 <Code2 className="h-5 w-5 text-orange-300" />
               </div>
               <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
@@ -420,7 +421,7 @@ export function ProofExplorerClient({
         </section>
 
         <section className="border-t border-white/5 bg-black/55 px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.7fr_1.3fr]">
+          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
                 {tr("receiptShortlist")}
@@ -442,7 +443,7 @@ export function ProofExplorerClient({
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </BackgroundWrapper>
   )
 }
@@ -574,7 +575,7 @@ function SurfaceCard({
       className="group rounded-lg border border-white/12 bg-neutral-950/90 p-5 shadow-[0_18px_54px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:border-orange-500/35 hover:bg-neutral-950"
     >
       <div className="flex items-start justify-between gap-4">
-        <div className="flex h-11 w-11 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-orange-500/25 bg-orange-500/10">
           <Icon className="h-5 w-5 text-orange-300" />
         </div>
         <ExternalLink className="h-4 w-4 text-neutral-400 transition-colors group-hover:text-orange-300" />
@@ -619,7 +620,7 @@ function ProofExplorerJsonLd({ data, canonical }: { data: ProofExplorerResponse 
   const ld = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: tr("ergoAgentEconomyProofExplorer"),
+    name: tr("metaTitle"),
     description:
       tr("machineReadableProofExplorerForErgoTestnetAgent"),
     inLanguage: Intl.getCanonicalLocales(locale)[0],
@@ -634,11 +635,7 @@ function ProofExplorerJsonLd({ data, canonical }: { data: ProofExplorerResponse 
   }
 
   return (
-    <script
-      type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-    />
+    <JsonLd data={ld} />
   )
 }
 

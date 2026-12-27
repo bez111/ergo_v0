@@ -1,48 +1,10 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import React, { useState } from "react";
+import { CodeBlock } from "@/components/ui/code-block";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, Copy, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
-const CopyButton = ({ text }: { text: string }) => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="absolute top-3 right-3 p-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors duration-200"
-      title="Copy to clipboard"
-    >
-      {copied ? (
-        <Check className="w-4 h-4 text-green-400" />
-      ) : (
-        <Copy className="w-4 h-4 text-gray-300" />
-      )}
-    </button>
-  );
-};
-
-const CodeBlock = ({ children, language = "text" }: { children: string; language?: string }) => (
-  <div className="relative bg-gray-900 border border-gray-700 rounded-lg overflow-hidden mb-6">
-    <CopyButton text={children} />
-    <pre className="p-4 overflow-x-auto">
-      <code className={`language-${language} text-sm`}>
-        {children}
-      </code>
-    </pre>
-  </div>
-);
+export const metadata = docsMetadata("/docs/developers/tooling/compilers/cli")
 
 export default function CliPage() {
   return (
@@ -119,7 +81,7 @@ export default function CliPage() {
           To use ErgoScript Compiler in your project, add the following to your build.sbt:
         </div>
 
-        <CodeBlock>
+        <CodeBlock className="mb-6 border border-neutral-700" language="text">
 {`libraryDependencies += "io.github.ergoplatform" %% "ergoscriptcompiler" % "1.0"`}
         </CodeBlock>
 
@@ -133,7 +95,7 @@ export default function CliPage() {
           The <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400">src/test/resources</code> directory contains sample ErgoScript and symbol files. Here's an example execution:
         </div>
 
-        <CodeBlock language="bash">
+        <CodeBlock className="mb-6 border border-neutral-700" language="bash">
 {`java -cp \\
       target/scala-2.12/ErgoScriptCompiler-assembly-0.1.jar \\
       Compile \\
@@ -156,7 +118,7 @@ export default function CliPage() {
           If your ErgoScript code references token IDs or script hashes, encode such values in a "symbols" file as follows (any file extension is permissible):
         </div>
 
-        <CodeBlock language="json">
+        <CodeBlock className="mb-6 border border-neutral-700" language="json">
 {`{
   "symbols":[
     {

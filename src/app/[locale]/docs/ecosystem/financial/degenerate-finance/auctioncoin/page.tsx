@@ -1,51 +1,26 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
 import {
   ExternalLink,
-  Info,
   Zap,
   CheckCircle,
   TrendingUp,
   Shield,
-  Users,
-  Gavel,
   AlertTriangle,
   Target,
-  Layers,
-  Calculator,
-  ArrowUpDown,
   ChevronRight,
   Brain,
   GitBranch,
-  Globe,
-  Banknote,
-  Cpu,
-  Settings,
-  Gift,
-  FileText,
   Code,
-  Play,
   BookOpen,
-  Coins,
-  Lock,
-  Award,
-  Clock,
-  Flame,
-  History,
-  DollarSign,
-  BarChart3,
-  PieChart,
-  TrendingDown,
-  Activity,
   Hammer,
   Timer,
   ShoppingCart,
-  Users2
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/degenerate-finance/auctioncoin")
 
 export default function AuctionCoinPage() {
   return (
@@ -241,11 +216,11 @@ export default function AuctionCoinPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Traditional Trading</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Traditional Trading</h3>
             <p className="text-gray-300 text-sm">Order book-based trading with market makers and potential manipulation</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">AuctionCoin Approach</h4>
+            <h3 className="font-bold text-orange-400 mb-2">AuctionCoin Approach</h3>
             <p className="text-gray-300 text-sm">Continuous auctions with transparent bidding and dynamic pricing</p>
           </div>
         </div>
@@ -264,11 +239,11 @@ export default function AuctionCoinPage() {
         </p>
         <div className="grid md:grid-cols-2 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Bidding Interface</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Bidding Interface</h3>
             <p className="text-gray-300 text-sm">Place bids, view auction status, and monitor real-time updates</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Auction Monitoring</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Auction Monitoring</h3>
             <p className="text-gray-300 text-sm">Track auction history, current bids, and participant activity</p>
           </div>
         </div>
@@ -379,18 +354,6 @@ export default function AuctionCoinPage() {
               <li className="flex items-center gap-2">
                 <ExternalLink className="w-4 h-4 text-orange-400" />
                 <a href="https://auctioncoin.io/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">AuctionCoin Platform</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/auctioncoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Discord Community</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/auctioncoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">GitHub Repository</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" />
-                <a href="/docs/ecosystem/financial/degenerate-finance/auctioncoin" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Documentation</a>
               </li>
             </ul>
           </div>

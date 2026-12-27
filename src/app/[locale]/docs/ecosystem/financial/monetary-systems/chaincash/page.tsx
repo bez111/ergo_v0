@@ -1,15 +1,12 @@
-
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { 
-  Coins, 
-  Shield, 
-  Code, 
+/* eslint-disable react/no-unescaped-entities */
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import {
+  Shield,
+  Code,
   ExternalLink,
   ChevronRight,
   Lock,
   Cpu,
-  Database,
   CheckCircle,
   Zap,
   Users,
@@ -20,9 +17,11 @@ import {
   Network,
   FileText,
   Play,
-  BookOpen
+  BookOpen,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/financial/monetary-systems/chaincash")
 
 export default function ChainCashPage() {
   return (
@@ -171,15 +170,15 @@ export default function ChainCashPage() {
         </p>
         <div className="grid md:grid-cols-3 gap-4 mt-6">
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Traditional Systems</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Traditional Systems</h3>
             <p className="text-gray-300 text-sm">Centralized, high costs, limited access, government control</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">Cryptocurrencies</h4>
+            <h3 className="font-bold text-orange-400 mb-2">Cryptocurrencies</h3>
             <p className="text-gray-300 text-sm">Price volatility, inelastic supply, limited practical use</p>
           </div>
           <div className="bg-neutral-800/50 rounded-lg p-4">
-            <h4 className="font-bold text-orange-400 mb-2">ChainCash</h4>
+            <h3 className="font-bold text-orange-400 mb-2">ChainCash</h3>
             <p className="text-gray-300 text-sm">Elastic supply, trust-based, decentralized, blockchain-backed</p>
           </div>
         </div>
@@ -233,30 +232,30 @@ export default function ChainCashPage() {
         </h2>
         <div className="space-y-4">
           <div className="flex items-start gap-4">
-            <div className="bg-orange-400 text-black rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">1</div>
+            <div className="bg-orange-400 text-black rounded-full w-8 h-8 shrink-0 flex items-center justify-center text-sm font-bold">1</div>
             <div>
-              <h4 className="font-bold text-orange-400 mb-1">Create Reserve</h4>
+              <h3 className="font-bold text-orange-400 mb-1">Create Reserve</h3>
               <p className="text-gray-300 text-sm">Alice locks assets (e.g., cryptocurrency) in a smart contract to create a reserve that backs the notes she issues.</p>
             </div>
           </div>
           <div className="flex items-start gap-4">
-            <div className="bg-orange-400 text-black rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">2</div>
+            <div className="bg-orange-400 text-black rounded-full w-8 h-8 shrink-0 flex items-center justify-center text-sm font-bold">2</div>
             <div>
-              <h4 className="font-bold text-orange-400 mb-1">Issue Notes</h4>
+              <h3 className="font-bold text-orange-400 mb-1">Issue Notes</h3>
               <p className="text-gray-300 text-sm">Alice issues a digital note worth $100, backed by her reserve. The note is digitally signed and recorded on the blockchain.</p>
             </div>
           </div>
           <div className="flex items-start gap-4">
-            <div className="bg-orange-400 text-black rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">3</div>
+            <div className="bg-orange-400 text-black rounded-full w-8 h-8 shrink-0 flex items-center justify-center text-sm font-bold">3</div>
             <div>
-              <h4 className="font-bold text-orange-400 mb-1">Transfer Notes</h4>
+              <h3 className="font-bold text-orange-400 mb-1">Transfer Notes</h3>
               <p className="text-gray-300 text-sm">Alice transfers the note to Bob in exchange for goods. Bob checks the note's backing and Alice's reputation before accepting it.</p>
             </div>
           </div>
           <div className="flex items-start gap-4">
-            <div className="bg-orange-400 text-black rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">4</div>
+            <div className="bg-orange-400 text-black rounded-full w-8 h-8 shrink-0 flex items-center justify-center text-sm font-bold">4</div>
             <div>
-              <h4 className="font-bold text-orange-400 mb-1">Redeem Notes</h4>
+              <h3 className="font-bold text-orange-400 mb-1">Redeem Notes</h3>
               <p className="text-gray-300 text-sm">Charlie redeems the note for assets from any previous holder's reserve. The smart contract handles the redemption automatically.</p>
             </div>
           </div>

@@ -1,39 +1,38 @@
-"use client";
+/* eslint-disable react/no-unescaped-entities */
 
-/* eslint-disable react/no-unescaped-entities, @typescript-eslint/no-unused-vars */
-
-import React from "react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { docsMetadata } from "@/lib/seo/docs-metadata";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
 import {
-  Shuffle,
-  EyeOff,
-  KeyRound,
-  UserCheck,
-  Info,
-  BookOpen,
-  FileText,
-  HelpCircle,
-  Smartphone,
-  ChevronRight,
-  ExternalLink,
-  CheckCircle,
-  Clock,
-  Shield,
-  AlertTriangle,
-  X,
-  AlertCircle,
-  Rocket,
-  Download,
-  Terminal,
-  Globe,
-  Lightbulb
+Shuffle,
+EyeOff,
+KeyRound,
+UserCheck,
+Info,
+BookOpen,
+HelpCircle,
+Smartphone,
+ChevronRight,
+ExternalLink,
+CheckCircle,
+Clock,
+Shield,
+AlertTriangle,
+X,
+AlertCircle,
+Rocket,
+Download,
+Terminal,
+Globe,
+Lightbulb,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+export const metadata = docsMetadata("/docs/ecosystem/privacy/ergomixer")
 
 export default function ErgoMixerPage() {
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 mb-8 bg-neutral-900/50 border border-neutral-700/50">
+      <TabsList className="w-full mb-8 bg-neutral-900/50 border border-neutral-700/50">
         <TabsTrigger value="overview" className="flex items-center gap-2 justify-center">
           <Info className="w-4 h-4" /> Overview
         </TabsTrigger>
@@ -68,7 +67,7 @@ export default function ErgoMixerPage() {
               <ChevronRight className="w-5 h-5 mr-2" /> Back to Privacy
             </Link>
             <a
-              href="https://ergomixer.com/"
+              href="https://github.com/ergoMixer/ergoMixBack/releases"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-blue-500 rounded-xl font-semibold text-black hover:bg-blue-600 transition-transform hover:scale-105"
@@ -139,13 +138,13 @@ export default function ErgoMixerPage() {
             </p>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="https://ergoplatform.org/en/blog/2021-11-10-what-are-mixers/" target="_blank" rel="noopener noreferrer" className="hover:underline">What are 'Mixers'?</a>
+                <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="https://ergoplatform.org/en/blog/2021-05-19-ergo-what-are-bitcoin-mixers/" target="_blank" rel="noopener noreferrer" className="hover:underline">What are 'Mixers'?</a>
               </li>
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="https://ergoplatform.org/en/blog/2021-11-10-ergomixer-eli5/" target="_blank" rel="noopener noreferrer" className="hover:underline">ErgoMixer ELI5</a>
+                <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="https://ergoplatform.org/en/blog/2021-05-12-ergomixer/" target="_blank" rel="noopener noreferrer" className="hover:underline">ErgoMixer ELI5</a>
               </li>
               <li className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="https://ergoplatform.org/docs/technical-paper.pdf" target="_blank" rel="noopener noreferrer" className="hover:underline">Technical Paper</a>
+                <ExternalLink className="w-4 h-4 text-orange-400" /> <a href="/api/pdf/documents/Zerojoin-%20Combining%20Zerocoin%20and%20CoinJoin.pdf" target="_blank" rel="noopener noreferrer" className="hover:underline">ZeroJoin: Combining Zerocoin and CoinJoin (paper)</a>
               </li>
             </ul>
           </div>
@@ -198,11 +197,11 @@ export default function ErgoMixerPage() {
             <BookOpen className="w-6 h-6 text-orange-400" /> Resources
           </h2>
           <ul className="list-disc pl-6 text-gray-300 space-y-1">
-            <li><a href="https://ergoplatform.org/en/blog/2021-11-10-importing-magnum-wallet/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">A tutorial for importing magnum (or any other wallet)</a></li>
-            <li><a href="https://ergoplatform.org/en/blog/2020-12-10-ergomix-vulnerability/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Second ErgoMix vulnerability blog post (fixed in 2020)</a></li>
-            <li><a href="https://ergoplatform.org/en/blog/2020-07-10-zerojoin-mixer/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">2020: ErgoMixer, ZeroJoin Mixer for ERG and Tokens</a></li>
-            <li><a href="https://ergoplatform.org/en/blog/2019-11-10-fair-mining-fees/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">2019: ErgoMix: approximately fair mining fees</a></li>
-            <li><a href="https://ergoplatform.org/en/blog/2019-11-10-fee-in-primary-tokens/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">2019: Paying fee in ErgoMix in primary tokens</a></li>
+            <li><a href="https://www.ergoforum.org/t/magnum-wallet-closing-in-20-days/468/6" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">A tutorial for importing magnum (or any other wallet)</a></li>
+            <li><a href="https://blog.plutomonkey.com/2020/09/another-ergomix-vulnerability/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Second ErgoMix vulnerability blog post (fixed in 2020)</a></li>
+            <li><a href="https://www.ergoforum.org/t/ergomixer-zerojoin-mixer-for-erg-and-tokens/318" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">2020: ErgoMixer, ZeroJoin Mixer for ERG and Tokens</a></li>
+            <li><a href="https://www.ergoforum.org/t/ergomix-approximately-fair-mining-fees/110" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">2019: ErgoMix: approximately fair mining fees</a></li>
+            <li><a href="https://www.ergoforum.org/t/paying-fee-in-ergomix-in-primary-tokens/73" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">2019: Paying fee in ErgoMix in primary tokens</a></li>
             <li><a href="https://ergoforum.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">More on ergoforum.org</a></li>
             <li><a href="https://discord.gg/ergo-platform-668903786361651200" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Join #ergomixer on Discord</a></li>
           </ul>
@@ -742,7 +741,7 @@ export default function ErgoMixerPage() {
           </div>
 
           {/* Comparison Table */}
-          <div className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8 overflow-x-auto">
+          <div tabIndex={0} className="bg-neutral-900/50 border border-neutral-700 rounded-xl p-6 mb-8 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-neutral-700">
