@@ -29,6 +29,15 @@ test("an article that does not exist answers 404", async ({ request }) => {
   }
 })
 
+// Robots ask for such files all the time. The address has an extension, so it reaches the pages without a language.
+test("a file that does not exist answers 404, not an error", async ({ request }) => {
+  for (const path of ["/ads.txt", "/index.html", "/wp-login.php", "/no-such-file.json", "/ru/no-such-file.json", "/no-such-file.txt/blog", "/no-such-file.txt/technology"]) {
+    const response = await request.get(path)
+    expect(response.status(), path).toBe(404)
+    expect(await response.text(), path).toContain("Page Not Found")
+  }
+})
+
 test("feeds are valid and list the articles", async ({ request }) => {
   const feed = await (await request.get("/blog/feed.json")).json()
   expect(feed.items.length).toBeGreaterThan(10)

@@ -102,13 +102,14 @@ export function generateStaticParams() {
 }
 
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
-  const { locale = 'en' } = await params;
-  
-  if (!locale || !(locales as readonly string[]).includes(locale)) {
-    notFound();
-  }
+  const { locale } = await params;
+  const known = (locales as readonly string[]).includes(locale);
 
-  setRequestLocale(locale);
+  // The page renders at the same time as this layout. Without a language its texts would read the request
+  // headers, and an unknown address such as /ads.txt would end in an error 500 instead of "not found".
+  setRequestLocale(known ? locale : 'en');
+  if (!known) notFound();
+
   const t = await getTranslations({ locale, namespace: 'common' });
   const messages = pickMessages(await getMessages({ locale }), SHARED_MESSAGES);
   const localeConfig = getLocaleConfig(locale);

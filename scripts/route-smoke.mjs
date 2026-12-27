@@ -103,6 +103,8 @@ const redirectRoutes = new Map([
   ["/ru/questions/how-babel-fees-work-agents", "/ru/learn/glossary/babel-fees-agent"],
 ])
 
+const missingRoutes = ["/no-such-page", "/ru/no-such-page", "/docs/no-such-page", "/ads.txt", "/index.html", "/no-such-file.txt/blog"]
+
 const failures = []
 const routesToCheck = includeDeepDocs ? [...okRoutes, ...deepDocsRoutes] : okRoutes
 
@@ -166,6 +168,22 @@ for (const [route, target] of redirectRoutes) {
     failures.push({ route, expected: target, status: response?.status ?? 0, location, error: fetchError })
   }
   console.log(`${response?.status ?? 0} ${route} -> ${locationPath}${fetchError ? ` (${fetchError})` : ""}`)
+}
+
+for (const route of missingRoutes) {
+  let response
+  let fetchError = null
+
+  try {
+    response = await fetchWithTimeout(`${base}${route}`)
+  } catch (error) {
+    fetchError = error instanceof Error ? error.message : String(error)
+  }
+
+  if (response?.status !== 404) {
+    failures.push({ route, expected: 404, status: response?.status ?? 0, error: fetchError })
+  }
+  console.log(`${response?.status ?? 0} ${route}${fetchError ? ` (${fetchError})` : ""}`)
 }
 
 if (failures.length > 0) {
