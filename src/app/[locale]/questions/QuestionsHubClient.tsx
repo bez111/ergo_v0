@@ -281,13 +281,13 @@ export function QuestionsHubClient({
               <div className="flex items-center gap-3">
                 <Bot className="w-6 h-6 text-orange-400 flex-shrink-0" />
                 <p className="text-white text-sm font-medium">
-                  Questions about building autonomous agent payments on Ergo?{" "}
+                  Questions about building autonomous agent payments on Ergo? See{" "}
                   <Link href="/agent-economy" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
-                    See the Agent Economy overview
+                    how an agent is paid for accepted work
                   </Link>{" "}
                   or{" "}
-                  <Link href="/build/agent-payments" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
-                    dive into the architecture.
+                  <Link href="/agent-economy/architecture" className="text-orange-400 hover:text-orange-300 underline underline-offset-2">
+                    the whole picture.
                   </Link>
                 </p>
               </div>
@@ -295,7 +295,7 @@ export function QuestionsHubClient({
                 href="/demos"
                 className="flex-shrink-0 inline-flex items-center gap-1.5 border border-orange-500/40 text-orange-400 hover:bg-orange-500/10 px-4 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap"
               >
-                Testnet Demos <ArrowRight className="w-3.5 h-3.5" />
+                Demos <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </section>

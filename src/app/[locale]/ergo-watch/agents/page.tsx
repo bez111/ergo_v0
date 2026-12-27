@@ -124,7 +124,7 @@ export default async function AgentRegistryPage() {
                 Publish service →
               </Link>
               <Link
-                href="/agent-economy"
+                href="/agent-economy/architecture"
                 className="text-xs font-mono uppercase tracking-widest text-orange-400 hover:text-orange-300 px-3 py-1.5 rounded-md border border-orange-500/30 hover:border-orange-500/50 hover:bg-orange-500/5 transition-colors"
               >
                 What is the agent economy →

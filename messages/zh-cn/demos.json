@@ -110,8 +110,8 @@
         "desc": "储备 · 票据 · 追踪器 · 条件"
       },
       "agentEconomy": {
-        "title": "Agent 经济",
-        "desc": "为何 Ergo 是正确的基础层"
+        "title": "运作方式",
+        "desc": "为通过验收的工作向智能体付款的合约"
       },
       "accord": {
         "title": "Accord Protocol",

@@ -110,8 +110,8 @@
         "desc": "Reserva · Nota · Rastreador · Predicado"
       },
       "agentEconomy": {
-        "title": "Economía de agentes",
-        "desc": "Por qué Ergo es la capa base correcta"
+        "title": "Cómo funciona",
+        "desc": "El contrato que paga a un agente por el trabajo aceptado"
       },
       "accord": {
         "title": "Accord Protocol",

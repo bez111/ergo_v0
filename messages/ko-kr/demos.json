@@ -110,8 +110,8 @@
         "desc": "리저브 · 노트 · 트래커 · 술어"
       },
       "agentEconomy": {
-        "title": "에이전트 이코노미",
-        "desc": "왜 Ergo가 적합한 베이스 레이어인가"
+        "title": "작동 방식",
+        "desc": "승인된 일에 대해 에이전트에게 지급하는 컨트랙트"
       },
       "accord": {
         "title": "Accord Protocol",

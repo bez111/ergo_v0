@@ -158,7 +158,7 @@ export function TopicPageClient({ topic, relatedTopics, posts, nextTopic }: Prop
     { label: t("schema.resourceSections.buildWithIt"), href: "#build-with-it" },
     { label: t("schema.resourceSections.philosophy"), href: "#philosophy" },
     ...(hasBlogPosts ? [{ label: t("recommended.title"), href: "#articles" }] : []),
-    { label: t("visualGuides.title"), href: "#visuals" },
+    ...(topic.visuals.length > 0 ? [{ label: t("visualGuides.title"), href: "#visuals" }] : []),
     { label: t("keyTerms"), href: "#key-terms" },
     ...(topic.relatedQuestions.length > 0 ? [{ label: t("commonQuestions.title"), href: "#questions" }] : []),
     { label: t("relatedTopics"), href: "#related" },
@@ -370,19 +370,21 @@ export function TopicPageClient({ topic, relatedTopics, posts, nextTopic }: Prop
           )}
 
           {/* SECTION 8: Visual Guides - with image previews */}
-          <section id="visuals" className="mb-10 scroll-mt-24">
-            <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
-              <Eye className={`w-6 h-6 ${colors.text}`} />
-              {t("visualGuides.title")}
-            </h2>
-            <p className="text-neutral-400 mb-6">{t("visualGuides.description")}</p>
-            
-            <div className="grid md:grid-cols-2 gap-4">
-              {topic.visuals.map((resource, index) => (
-                <VisualCard key={index} resource={resource} />
-              ))}
-            </div>
-          </section>
+          {topic.visuals.length > 0 && (
+            <section id="visuals" className="mb-10 scroll-mt-24">
+              <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
+                <Eye className={`w-6 h-6 ${colors.text}`} />
+                {t("visualGuides.title")}
+              </h2>
+              <p className="text-neutral-400 mb-6">{t("visualGuides.description")}</p>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                {topic.visuals.map((resource, index) => (
+                  <VisualCard key={index} resource={resource} />
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* SECTION 9: Key Terms (Accordion) */}
           <section id="key-terms" className="mb-10 scroll-mt-24">

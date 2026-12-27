@@ -1552,8 +1552,8 @@ export const playbooks: Playbook[] = [
         description: "Learn the 4 primitives: Reserve (backing), Note (bearer IOU), Tracker (anti-double-spend), Predicate (acceptance rule). These compose into receipt-bearing credit flows.",
         duration: "30 min",
         resources: [
-          { type: 'doc', title: "Agent Economy Overview", href: "/agent-economy" },
-          { type: 'doc', title: "Agent Payments Architecture", href: "/build/agent-payments" },
+          { type: 'doc', title: "The whole picture: from agreement to reputation", href: "/agent-economy/architecture" },
+          { type: 'doc', title: "Reserve, Note, Tracker and Predicate", href: "/build/agent-payments" },
           { type: 'technology', title: "eUTXO Model", href: "/technology/eutxo-model" },
         ],
       },
@@ -1573,7 +1573,7 @@ export const playbooks: Playbook[] = [
         duration: "45 min",
         resources: [
           { type: 'doc', title: "Reserve Pattern Code", href: "/build/agent-payments#reserve" },
-          { type: 'doc', title: "Testnet Demo: API Call Payment", href: "/demos" },
+          { type: 'doc', title: "Demo: an agent pays for an API", href: "/demos/agent-api-payment" },
         ],
       },
       {
@@ -1582,7 +1582,7 @@ export const playbooks: Playbook[] = [
         duration: "45 min",
         resources: [
           { type: 'doc', title: "Note Architecture", href: "/build/agent-payments#note" },
-          { type: 'doc', title: "Testnet Demo: Credit System", href: "/demos" },
+          { type: 'doc', title: "Demo: credit for a sub-agent", href: "/demos/agent-credit-note" },
           { type: 'technology', title: "ErgoScript", href: "/technology/ergoscript" },
         ],
       },
@@ -1592,6 +1592,7 @@ export const playbooks: Playbook[] = [
         duration: "60 min",
         resources: [
           { type: 'doc', title: "Predicate Pattern Code", href: "/build/agent-payments#predicate" },
+          { type: 'doc', title: "A contract for two of three reviewers, line by line", href: "/blog/two-of-three-acceptance-contract-ergo" },
           { type: 'doc', title: "ErgoScript Patterns", href: "/patterns" },
           { type: 'technology', title: "Sigma Protocols", href: "/technology/privacy-features" },
         ],
@@ -1601,7 +1602,7 @@ export const playbooks: Playbook[] = [
         description: "Combine reserve + note + tracker + predicate into a receipt-bearing flow: an agent requests work, pays with a Note, a provider verifies terms, and settlement is recorded.",
         duration: "60 min",
         resources: [
-          { type: 'doc', title: "All 3 Demo Flows", href: "/demos" },
+          { type: 'doc', title: "All demos", href: "/demos" },
           { type: 'technology', title: "Babel Fees (supported token fee paths)", href: "/technology/babel-fees" },
         ],
       },
@@ -1610,7 +1611,8 @@ export const playbooks: Playbook[] = [
         description: "Stay on testnet until the implementation has a security review, signed audit manifests, conservative limits, and explicit production approval.",
         duration: "Variable",
         resources: [
-          { type: 'doc', title: "Agent Economy Ecosystem", href: "/agent-economy" },
+          { type: 'doc', title: "What works today, and what has to happen before real money", href: "/agent-economy/status" },
+          { type: 'doc', title: "Projects for AI agents on Ergo", href: "/agent-economy/projects" },
           { type: 'doc', title: "Developer Community Discord", href: "https://discord.gg/ergo-platform-668903786361651200" },
         ],
       },

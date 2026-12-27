@@ -157,7 +157,7 @@ export default async function SageReceiptPage({ params }: ReceiptPageProps) {
               Architecture →
             </Link>
             <Link
-              href="/agent-economy"
+              href="/agent-economy/architecture"
               className="rounded-md border border-orange-500/30 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-orange-400 transition-colors hover:border-orange-500/50 hover:bg-orange-500/5 hover:text-orange-300"
             >
               Agent economy →

@@ -256,7 +256,7 @@ export async function TechnologyHub({ locale, faq }: { locale: string; faq: Tech
                   <p className="text-sm text-neutral-400">{t("agentStrip.description")}</p>
                 </div>
               </div>
-              <Link href="/agent-economy" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-orange-600">
+              <Link href="/agent-economy/architecture" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-orange-600">
                 {t("agentStrip.link")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

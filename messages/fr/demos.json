@@ -110,8 +110,8 @@
         "desc": "Réserve · Note · Tracker · Prédicat"
       },
       "agentEconomy": {
-        "title": "Économie d'agents",
-        "desc": "Pourquoi Ergo est la bonne couche de base"
+        "title": "Comment ça marche",
+        "desc": "Le contrat qui paie un agent pour un travail accepté"
       },
       "accord": {
         "title": "Accord Protocol",

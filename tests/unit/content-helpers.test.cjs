@@ -62,3 +62,36 @@ test("glossary hints on technology pages repeat the glossary", () => {
   }
   assert.ok(checked > 0)
 })
+
+// What a link to one of these pages has to speak about. A page that gets a new subject needs new links too.
+const SUBJECTS = {
+  "/agent-economy": /accepted work/i,
+  "/agent-economy/architecture": /whole picture|agreement/i,
+  "/agent-economy/vs": /x402|ERC-8183/,
+  "/agent-economy/projects": /projects/i,
+  "/agent-economy/status": /today/i,
+  "/build/quickstart": /whole paid job|example/i,
+}
+
+test("links to the pages about paying agents promise what these pages contain", () => {
+  const { topics } = load("../../src/data/topics")
+  const { playbooks } = load("../../src/data/playbooks")
+  const links = [
+    ...topics.flatMap((topic) => [...topic.startHere, ...topic.buildWithIt, ...topic.philosophy, ...topic.relatedQuestions]),
+    ...playbooks.flatMap((playbook) => playbook.steps.flatMap((step) => step.resources ?? [])),
+  ].map((link) => ({ to: link.url ?? link.href, text: [link.title, link.question, link.description].filter(Boolean).join(". ") }))
+  const wrong = links.filter(({ to, text }) => SUBJECTS[to] && !SUBJECTS[to].test(text))
+  assert.deepEqual(wrong, [])
+  for (const page of Object.keys(SUBJECTS)) assert.ok(links.some(({ to }) => to === page), `nothing leads to ${page}`)
+})
+
+test("articles about the contract show the contract as it is", () => {
+  const read = (file) => fs.readFileSync(path.join(root, file), "utf8")
+  const contract = read("examples/pay-on-acceptance/job-payment.es").trimEnd()
+  const { ergoTree, fingerprint } = JSON.parse(read("examples/pay-on-acceptance/recorded.json"))
+  for (const language of ["", "ru/"]) {
+    const article = read(`src/content/blog/${language}two-of-three-acceptance-contract-ergo.md`)
+    assert.ok(article.includes("```scala\n" + contract + "\n```"), `${language}the contract differs`)
+    assert.ok(article.includes(`\`${fingerprint}\``) && article.includes(String(ergoTree.length / 2)), `${language}the fingerprint or the size differs`)
+  }
+})

@@ -566,24 +566,26 @@ export const topics: TopicHub[] = [
     ],
 
     startHere: [
-      { type: "blog", title: "Agent Economy Manifesto", url: "/blog/agent-economy-manifesto", description: "Why agent commerce needs agreement, verification, policy and programmable settlement", badge: "Start Here", priority: 1 },
-      { type: "blog", title: "Q2 2026: What Shipped in the Stack", url: "/blog/ergo-agent-economy-q2-2026", description: "Accord Protocol, testnet demos, SDK packages and audit-gated mainnet roadmap", badge: "Update", priority: 1 },
-      { type: "technology", title: "Agent Payments Architecture", url: "/build/agent-payments", description: "Accord flow, receipts, policy and Note/Reserve reference patterns", badge: "Architecture", priority: 1 },
+      { type: "blog", title: "How to Pay an AI Agent Only After the Work Is Accepted", url: "/blog/pay-ai-agent-after-work-is-accepted", description: "One job from start to finish, with code that you can run and what happens when the work is bad", badge: "Start Here", priority: 1 },
+      { type: "doc", title: "How it works", url: "/agent-economy", description: "The contract that pays an agent for accepted work: who can do what, step by step, and what it does not do", badge: "Guide", priority: 1 },
+      { type: "doc", title: "Beyond one payment", url: "/agent-economy/architecture", description: "The whole picture: agreement, check, receipt, limits, credit and reputation, and how much of it exists", badge: "Overview", priority: 1 },
+      { type: "technology", title: "Credit between agents", url: "/build/agent-payments", description: "Reserve, Note, Tracker and acceptance predicate: a prototype for the test network", badge: "Prototype", priority: 1 },
       { type: "doc", title: "Ergo Watch", url: "/ergo-watch#agent-economy", description: "Live network, SigmaUSD, mempool, token and prototype agent-economy metrics with source status.", badge: "Metrics", priority: 1 },
-      { type: "compare", title: "Ergo vs ETH vs SOL for Agents", url: "/agent-economy/vs", description: "10-criteria comparison across chains for agent-specific requirements", badge: "Comparison", priority: 1 }
+      { type: "compare", title: "Ways to pay an AI agent, compared", url: "/agent-economy/vs", description: "x402, MPP, AP2, ERC-8183 and a contract on Ergo: who accepts the work, and what happens when it is bad", badge: "Comparison", priority: 1 }
     ],
 
     buildWithIt: [
-      { type: "doc", title: "10-Minute Quickstart", url: "/build/quickstart", description: "First agent payment on Ergo testnet in under 10 minutes", badge: "Quickstart", priority: 1 },
-      { type: "playbook", title: "7-Step Agent Economy Playbook", url: "/playbooks/build-agent-economy-apps", description: "From local setup to testnet demos and audit-gated release planning", badge: "Playbook", priority: 1 },
+      { type: "doc", title: "Quickstart", url: "/build/quickstart", description: "Download the example and run a whole paid job on your computer, without a wallet and without coins", badge: "Quickstart", priority: 1 },
+      { type: "blog", title: "A Two-of-Three Acceptance Contract on Ergo, Line by Line", url: "/blog/two-of-three-acceptance-contract-ergo", description: "What each rule of the contract is for, what breaks without it, and how to change it", badge: "Code", priority: 1 },
+      { type: "playbook", title: "7-Step Agent Economy Playbook", url: "/playbooks/build-agent-economy-apps", description: "Reserves, notes and acceptance predicates on the test network, step by step", badge: "Playbook", priority: 1 },
       { type: "doc", title: "GitHub: Accord Protocol", url: "https://github.com/accord-protocol/accord-protocol", description: "Open source examples: basic payment, Note IOU, acceptance predicate", badge: "Code", priority: 1 },
       { type: "doc", title: "Ergo Watch API", url: "/api/ergo-watch", description: "Runtime JSON snapshot for network, mining, emission, SigmaUSD and agent-economy status.", badge: "JSON", priority: 2 },
-      { type: "doc", title: "Live Testnet Demos", url: "/demos", description: "Working agent payment flows — address lookup, live stats", badge: "Demo", priority: 2 }
+      { type: "doc", title: "Demos", url: "/demos", description: "Small experiments with payments between agents: a paid API, a paid tool, credit and x402", badge: "Demo", priority: 2 }
     ],
 
     philosophy: [
-      { type: "blog", title: "Why AI Agents Can't Use Stripe", url: "/blog/agents-cant-use-stripe", description: "The structural reasons every human-centric payment rail fails autonomous agents", badge: "Essential", priority: 1 },
-      { type: "technology", title: "Agent Economy Hub", url: "/agent-economy", description: "The full narrative: why agents need new money primitives", badge: "Vision", priority: 1 }
+      { type: "blog", title: "Agent Economy Manifesto", url: "/blog/agent-economy-manifesto", description: "Why agent commerce needs agreement, verification, policy and programmable settlement", badge: "Vision", priority: 1 },
+      { type: "blog", title: "Why AI Agents Need More Than Stripe", url: "/blog/agents-cant-use-stripe", description: "Buying something for a person and settling the work of a program are two different things", badge: "Essential", priority: 1 }
     ],
 
     visuals: [],
@@ -602,8 +604,9 @@ export const topics: TopicHub[] = [
     ],
 
     relatedQuestions: [
-      { question: "Why can't AI agents use Stripe?", href: "/blog/agents-cant-use-stripe" },
-      { question: "What blockchain is best for AI agent payments?", href: "/agent-economy/vs" },
+      { question: "How do x402, MPP, AP2 and ERC-8183 differ from a contract on Ergo?", href: "/agent-economy/vs" },
+      { question: "Can I pay an agent with real money today?", href: "/agent-economy/status" },
+      { question: "Why do AI agents need more than Stripe?", href: "/blog/agents-cant-use-stripe" },
       { question: "What is a Note in Ergo?", href: "/learn/glossary/note-bearer-instrument" },
       { question: "How do Babel Fees work for agents?", href: "/learn/glossary/babel-fees-agent" }
     ],

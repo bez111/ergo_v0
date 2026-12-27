@@ -23,17 +23,17 @@ test.describe('Critical Smoke Paths', () => {
     }
     const nav = page.getByRole('navigation', { name: 'Main navigation', exact: true })
     const build = nav.getByRole('button', { name: 'Build' })
-    const more = nav.getByRole('button', { name: 'More' })
-    for (const [name, href] of [['How it works', '/agent-economy'], ['Compare', '/agent-economy/vs'], ['Projects', '/agent-economy/projects'], ['Status', '/agent-economy/status']]) {
+    const about = nav.getByRole('button', { name: 'About Ergo' })
+    for (const [name, href] of [['How it works', '/agent-economy'], ['Compare', '/agent-economy/vs'], ['Projects', '/agent-economy/projects'], ['Status', '/agent-economy/status'], ['Blog', '/blog']]) {
       await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
     }
     await expect(nav.getByRole('button')).toHaveCount(2)
 
-    await more.click()
-    await expect(nav.getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute('href', '/blog')
+    await about.click()
+    await expect(nav.getByRole('link', { name: 'Wallets', exact: true })).toHaveAttribute('href', '/wallet')
     await expect(nav.getByRole('link', { name: 'Main site of Ergo' })).toHaveAttribute('href', 'https://ergoplatform.org/')
     await build.click()
-    await expect(nav.getByRole('link', { name: 'Blog', exact: true })).toBeHidden()
+    await expect(nav.getByRole('link', { name: 'Wallets', exact: true })).toBeHidden()
     await expect(nav.getByRole('link', { name: 'Quickstart' })).toHaveAttribute('href', '/build/quickstart')
     await expect(nav.getByRole('link', { name: 'Contract playground' })).toHaveAttribute('href', '/build/playground')
 
@@ -97,10 +97,10 @@ test.describe('Critical Smoke Paths', () => {
     test('opens each section and follows a localized link', async ({ page }) => {
       await page.goto('/ru', { waitUntil: 'domcontentloaded' })
       const nav = page.getByRole('navigation', { name: 'Основная навигация' })
-      await nav.getByRole('button', { name: 'Ещё' }).click()
-      await expect(nav.locator('a[href="/ru/blog"]')).toBeVisible()
+      await nav.getByRole('button', { name: 'Об Ergo' }).click()
+      await expect(nav.locator('a[href="/ru/wallet"]')).toBeVisible()
       await nav.getByRole('button', { name: 'Разработка' }).click()
-      await expect(nav.locator('a[href="/ru/blog"]')).toBeHidden()
+      await expect(nav.locator('a[href="/ru/wallet"]')).toBeHidden()
       await nav.locator('a[href="/ru/patterns"]').click()
       await expect(page).toHaveURL(/\/ru\/patterns$/)
     })
@@ -120,13 +120,13 @@ test.describe('Critical Smoke Paths', () => {
     await expect(page.locator('a[href^="/ru/ru/"]')).toHaveCount(0)
   })
 
-  test('blog exposes the Agent Economy Manifesto as the featured article', async ({ page }) => {
+  test('blog features the article about paying for accepted work', async ({ page }) => {
     await page.goto('/blog', { waitUntil: 'domcontentloaded' })
 
     await expect(page.getByRole('heading', { name: /Ergo Blog/i })).toBeVisible()
-    await expect(page.getByRole('link', { name: /The Agent Economy Manifesto/i }).first()).toHaveAttribute(
+    await expect(page.getByRole('link', { name: /How to Pay an AI Agent Only After the Work Is Accepted/i }).first()).toHaveAttribute(
       'href',
-      '/blog/agent-economy-manifesto',
+      '/blog/pay-ai-agent-after-work-is-accepted',
     )
   })
 
@@ -138,7 +138,8 @@ test.describe('Critical Smoke Paths', () => {
       ['/build/quickstart', code],
       ['/agent-economy/vs', code],
       ['/agent-economy/projects', 'https://agenticaihome.pages.dev/'],
-      ['/agent-economy/status', '/build/quickstart'],
+      ['/agent-economy/status', code],
+      ['/agent-economy/architecture', '/agent-economy'],
       ['/agents', '/llms.txt'],
       ['/developers', code],
     ]) {

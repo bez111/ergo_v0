@@ -50,10 +50,10 @@ const quickLinks = [
     detail: "One board for receipt bundles, conformance evidence, MCP health, widget state, and audit gates.",
   },
   {
-    label: "Roadmap",
+    label: "What works today",
     href: "/agent-economy/status",
     icon: GitBranch,
-    detail: "Strategic map for live surfaces, next repo work, external trust gates, and later provider registry work.",
+    detail: "The contract from the home page and Sage, side by side: what can be used now, and what has to happen before real money.",
   },
   {
     label: "Policy playground",

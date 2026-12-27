@@ -110,8 +110,8 @@
         "desc": "Reserve · Note · Tracker · Predicate"
       },
       "agentEconomy": {
-        "title": "Agent Economy",
-        "desc": "Why Ergo is the right base layer"
+        "title": "How it works",
+        "desc": "The contract that pays an agent for accepted work"
       },
       "accord": {
         "title": "Accord Protocol",

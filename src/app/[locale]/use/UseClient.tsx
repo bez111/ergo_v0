@@ -287,7 +287,7 @@ export default function UseClient() {
             </div>
           </div>
           <Link
-            href="/agent-economy"
+            href="/agent-economy/architecture"
             className="flex-shrink-0 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-semibold px-5 py-2.5 rounded-xl transition-colors text-sm whitespace-nowrap"
           >
             {t("agentBanner.cta")} <ArrowRight className="w-4 h-4" />
