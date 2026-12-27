@@ -25,7 +25,6 @@ import {
   Code2,
 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
-import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 
@@ -330,7 +329,7 @@ const communityReserve = new OutputBuilder(
   }))
 
   return (
-    <BackgroundWrapper>
+    <>
       <div className="min-h-screen text-white">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
@@ -1036,6 +1035,6 @@ const communityReserve = new OutputBuilder(
         </div>
 
       </div>
-    </BackgroundWrapper>
+    </>
   )
 }

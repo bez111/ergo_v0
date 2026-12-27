@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { AgentPage, Code, MoreLink, Section } from "@/components/agents/parts"
-import { ContractCode } from "@/components/job-demo/contract-code"
+import { PublicRuns } from "@/components/agents/public-runs"
+import { CONTRACT_IN_PLAYGROUND, ContractCode } from "@/components/job-demo/contract-code"
+import { EXAMPLE_CODE } from "@/config/example"
 import { agentPageMetadata } from "@/lib/seo/agent-page"
 import recorded from "../../../../../examples/pay-on-acceptance/recorded.json"
 
 const PATH = "/build/quickstart"
-const SOURCE = "https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance"
 
 const RUN = `npx degit bez111/ergo_v0/examples/pay-on-acceptance pay-on-acceptance
 cd pay-on-acceptance
@@ -53,22 +54,24 @@ export default async function QuickstartPage({ params }: Params) {
   return (
     <AgentPage crumb={t("breadcrumb")} path={PATH} title={t("title")} intro={t("intro")}>
       <Section title={t("run.title")} text={t("run.text")}>
-        <Code copy={copy}>{RUN}</Code>
+        <Code copy={copy} event="quickstart_copy">{RUN}</Code>
         <p className={`mb-4 mt-8 ${text}`}>{t("run.output")}</p>
         <Code label="npm start">{recorded.story}</Code>
-        <MoreLink href={SOURCE} className="mt-4">GitHub: examples/pay-on-acceptance</MoreLink>
+        <MoreLink href={EXAMPLE_CODE} event="example_source" className="mt-4">GitHub: examples/pay-on-acceptance</MoreLink>
       </Section>
 
       <Section title={t("contract.title")} text={t("contract.text", { lines: recorded.source.split("\n").length })}>
         <ContractCode />
+        <MoreLink href={CONTRACT_IN_PLAYGROUND} event="contract_playground" className="mt-4">{t("next.playground")}</MoreLink>
         <p className={`mb-4 mt-8 ${text}`}>{t("contract.tests")}</p>
         <Code copy={copy}>npm test</Code>
       </Section>
 
-      <Section title={t("testnet.title")} text={t("testnet.text")}>
-        <Code copy={copy}>npm run testnet</Code>
+      <Section id="testnet" title={t("testnet.title")} text={t("testnet.text")}>
+        <Code copy={copy} event="testnet_copy">npm run testnet</Code>
         <p className={`mb-4 mt-8 ${text}`}>{t("testnet.late")}</p>
         <Code copy={copy}>npm run testnet late</Code>
+        <PublicRuns className="mt-10" />
       </Section>
 
       <Section title={t("use.title")}>
@@ -84,7 +87,7 @@ export default async function QuickstartPage({ params }: Params) {
 
       <Section title={t("warning.title")} text={t("warning.text")}>
         <p className="flex flex-col items-start gap-x-8 gap-y-1 sm:flex-row sm:flex-wrap">
-          <MoreLink href="/build/playground">{t("next.playground")}</MoreLink>
+          <MoreLink href={CONTRACT_IN_PLAYGROUND} event="contract_playground">{t("next.playground")}</MoreLink>
           <MoreLink href="/patterns">{t("next.patterns")}</MoreLink>
           <MoreLink href="/agent-economy/status">{t("next.status")}</MoreLink>
         </p>

@@ -24,7 +24,6 @@ import {
   WalletCards,
 } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { SageActivityFeed } from "@/components/sage/SageActivityFeed"
 
@@ -230,7 +229,7 @@ export function AgentEconomyLiveClient({
   ]
 
   return (
-    <BackgroundWrapper>
+    <>
       <div className="min-h-screen text-white">
         <section className="relative overflow-hidden pt-28 pb-16">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
@@ -543,7 +542,7 @@ export function AgentEconomyLiveClient({
 
         <SageActivityFeed />
       </div>
-    </BackgroundWrapper>
+    </>
   )
 }
 

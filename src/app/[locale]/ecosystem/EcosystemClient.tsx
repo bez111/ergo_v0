@@ -179,7 +179,7 @@ export default function EcosystemClient() {
   }, [debouncedSearchTerm, selectedCategory, selectedStatus, projects])
 
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden" style={{ overflowAnchor: "none" }}>
+    <div className="min-h-screen bg-black text-white relative overflow-x-clip" style={{ overflowAnchor: "none" }}>
       {/* Hidden Breadcrumbs for SEO */}
       <Breadcrumbs items={[{ name: t("title"), href: "/ecosystem" }]} variant="hidden" />
 

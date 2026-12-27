@@ -51,7 +51,10 @@
       "constantsInput": "Constantes (JSON)",
       "editorInput": "Éditeur de code ErgoScript",
       "keywordTags": "bac à sable ErgoScript, compilateur ErgoScript, sigma-rust WASM, ErgoTree, adresse P2S, éditeur Monaco, compilateur Fleet SDK, contrats intelligents Ergo",
-      "unavailable": "Indisponible"
+      "unavailable": "Indisponible",
+      "payOnAcceptance": "Paiement après acceptation",
+      "draftKept": "Votre brouillon est conservé.",
+      "backToDraft": "Revenir à mon brouillon"
     },
     "services": {
       "textOrHexBytes": "Texte ou octets hexadécimaux",

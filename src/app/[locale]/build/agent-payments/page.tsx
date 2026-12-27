@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { DemoNotice } from "@/components/agents/demo-notice"
+import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import type { Metadata } from "next"
 import { getCanonicalUrl } from "@/lib/seo"
 import { createHubMetadata } from "@/lib/seo/metadata"
@@ -52,10 +53,10 @@ export default async function AgentPaymentsPage({ params }: Params) {
     ],
   }
   return (
-    <>
+    <BackgroundWrapper>
       <JsonLd data={agentPaymentsSchema} />
       <DemoNotice />
       <AgentPaymentsClient />
-    </>
+    </BackgroundWrapper>
   )
 }

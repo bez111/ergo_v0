@@ -46,6 +46,8 @@ const monacoLoaderConfig = {
 loader.config(monacoLoaderConfig)
 
 const STORAGE_KEY = "ergoscript-playground-v1"
+/** What the visitor has written, kept aside while an example is open. */
+const DRAFT_KEY = "ergoscript-playground-draft"
 
 type PlaygroundNetwork = "mainnet" | "testnet"
 type OutputTab = "tree" | "address" | "sigma"
@@ -110,6 +112,30 @@ interface PlaygroundInputs {
 }
 
 const DEFAULT_INPUTS: PlaygroundInputs = { source: EXAMPLES[1].source, constantsJson: "", network: "testnet" }
+
+/** Reads saved input. A blocked storage area or a malformed record must not prevent editing. */
+function read(key: string): PlaygroundInputs | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? "null") as Partial<PlaygroundInputs> | null
+    if (!saved) return null
+    return {
+      source: typeof saved.source === "string" ? saved.source : DEFAULT_INPUTS.source,
+      constantsJson: typeof saved.constantsJson === "string" ? saved.constantsJson : DEFAULT_INPUTS.constantsJson,
+      network: saved.network === "mainnet" ? "mainnet" : "testnet",
+    }
+  } catch {
+    return null
+  }
+}
+
+function write(key: string, inputs: PlaygroundInputs | null) {
+  try {
+    if (inputs) localStorage.setItem(key, JSON.stringify(inputs))
+    else localStorage.removeItem(key)
+  } catch {
+    /* The editor works without storage, it only forgets. */
+  }
+}
 
 type Compilation =
   | { inputs: PlaygroundInputs; status: "running" }
@@ -360,15 +386,20 @@ function StatusPill({ ok, children }: { ok: boolean; children: React.ReactNode }
   )
 }
 
-export function ErgoScriptPlaygroundClient() {
+export function ErgoScriptPlaygroundClient({ jobContract }: {
+  /** The contract of examples/pay-on-acceptance. */
+  jobContract: string
+}) {
   const tr = useTranslations("developerTools.playground")
+  const [examples] = useState<Example[]>(() => [{ id: "pay-on-acceptance", label: "payOnAcceptance", source: jobContract }, ...EXAMPLES])
   const [inputs, setInputs] = useState<PlaygroundInputs | null>(null)
+  const [draft, setDraft] = useState<PlaygroundInputs | null>(null)
   const { source, constantsJson, network } = inputs ?? DEFAULT_INPUTS
   const [compilation, setCompilation] = useState<Compilation | null>(null)
   const [outputTab, setOutputTab] = useState<OutputTab>("tree")
   const activeRequest = useRef<symbol | null>(null)
   const scheduled = useRef<number | undefined>(undefined)
-  const selectedExample = EXAMPLES.find(example => example.source === source)?.id ?? ""
+  const selectedExample = examples.find(example => example.source === source)?.id ?? ""
 
   // A result belongs to the exact input snapshot that the compiler received.
   const current = compilation?.inputs === inputs ? compilation : null
@@ -376,31 +407,33 @@ export function ErgoScriptPlaygroundClient() {
   const error = current?.status === "error" ? current.message : null
   const running = current?.status === "running"
 
-  useEffect(() => {
-    let restored = DEFAULT_INPUTS
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) {
-        const saved = JSON.parse(raw) as Partial<PlaygroundInputs> | null
-        restored = {
-          source: typeof saved?.source === "string" ? saved.source : DEFAULT_INPUTS.source,
-          constantsJson: typeof saved?.constantsJson === "string" ? saved.constantsJson : DEFAULT_INPUTS.constantsJson,
-          network: saved?.network === "mainnet" ? "mainnet" : "testnet",
-        }
-      }
-    } catch {
-      /* A blocked storage area or malformed record should not prevent editing. */
-    }
-    setInputs(restored)
+  const keep = useCallback((own: PlaygroundInputs | null) => {
+    setDraft(own)
+    write(DRAFT_KEY, own)
   }, [])
 
+  /** An example or an empty editor can be replaced at any time, everything else is the visitor's work. */
+  const isOwnWork = useCallback((candidate: PlaygroundInputs) => (
+    Boolean(candidate.source.trim()) && !examples.some(example => example.source === candidate.source)
+  ), [examples])
+
   useEffect(() => {
-    if (!inputs) return
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(inputs))
-    } catch {
-      /* ignore localStorage errors */
+    const restored = read(STORAGE_KEY) ?? DEFAULT_INPUTS
+    // Links such as "?example=pay-on-acceptance" open an example. A reload then shows what was made of it.
+    const asked = examples.find(example => example.id === new URLSearchParams(window.location.search).get("example"))
+    if (!asked) {
+      setDraft(read(DRAFT_KEY))
+      setInputs(restored)
+      return
     }
+    window.history.replaceState(window.history.state, "", window.location.pathname)
+    if (isOwnWork(restored)) keep(restored)
+    else setDraft(read(DRAFT_KEY))
+    setInputs({ source: asked.source, constantsJson: "", network: restored.network })
+  }, [examples, isOwnWork, keep])
+
+  useEffect(() => {
+    if (inputs) write(STORAGE_KEY, inputs)
   }, [inputs])
 
   const runCompile = useCallback(async () => {
@@ -445,8 +478,16 @@ export function ErgoScriptPlaygroundClient() {
   }
 
   const selectExample = (id: string) => {
-    const example = EXAMPLES.find(item => item.id === id)
-    if (example) edit({ source: example.source, constantsJson: "" })
+    const example = examples.find(item => item.id === id)
+    if (!example || !inputs) return
+    if (isOwnWork(inputs)) keep(inputs)
+    edit({ source: example.source, constantsJson: "" })
+  }
+
+  const openDraft = () => {
+    if (!draft || !inputs) return
+    keep(isOwnWork(inputs) ? inputs : null)
+    edit(draft)
   }
 
   const download = () => {
@@ -522,7 +563,7 @@ export function ErgoScriptPlaygroundClient() {
                 className="h-10 appearance-none rounded-md border border-white/10 bg-black/60 pl-3 pr-9 text-sm text-neutral-100 outline-none transition hover:border-orange-400/50 focus:border-orange-400"
               >
                 {!selectedExample && <option disabled value="">{tr("example")}</option>}
-                {EXAMPLES.map((example) => (
+                {examples.map((example) => (
                   <option key={example.id} value={example.id}>
                     {tr(example.label)}
                   </option>
@@ -551,7 +592,10 @@ export function ErgoScriptPlaygroundClient() {
             <button
               type="button"
               disabled={!inputs}
-              onClick={() => edit(DEFAULT_INPUTS)}
+              onClick={() => {
+                if (inputs && isOwnWork(inputs)) keep(inputs)
+                edit(DEFAULT_INPUTS)
+              }}
               className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-neutral-300 transition hover:border-orange-400/50 hover:text-orange-300"
               title={tr("reset")}
               aria-label={tr("reset")}
@@ -581,6 +625,15 @@ export function ErgoScriptPlaygroundClient() {
             </button>
           </div>
         </section>
+
+        {draft && (
+          <p role="status" className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-orange-400/30 bg-orange-500/10 px-4 py-2 text-sm text-neutral-200">
+            {tr("draftKept")}
+            <button type="button" onClick={openDraft} className="min-h-11 font-semibold text-orange-300 underline underline-offset-4 hover:text-orange-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
+              {tr("backToDraft")}
+            </button>
+          </p>
+        )}
 
         <section className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(360px,0.65fr)]">
           <div className="overflow-hidden rounded-lg border border-white/10 bg-black/50 shadow-2xl shadow-black/30">

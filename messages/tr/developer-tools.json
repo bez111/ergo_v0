@@ -51,7 +51,10 @@
       "constantsInput": "Sabitler (JSON)",
       "editorInput": "ErgoScript kod düzenleyicisi",
       "keywordTags": "ErgoScript deneme alanı, ErgoScript derleyicisi, sigma-rust WASM, ErgoTree, P2S adresi, Monaco düzenleyicisi, Fleet SDK derleyicisi, Ergo akıllı sözleşmeleri",
-      "unavailable": "Kullanılamıyor"
+      "unavailable": "Kullanılamıyor",
+      "payOnAcceptance": "Kabul sonrası ödeme",
+      "draftKept": "Kendi taslağınız saklandı.",
+      "backToDraft": "Taslağıma dön"
     },
     "services": {
       "textOrHexBytes": "Metin veya onaltılık baytlar",

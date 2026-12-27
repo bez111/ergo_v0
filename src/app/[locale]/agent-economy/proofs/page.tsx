@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { DemoNotice } from "@/components/agents/demo-notice"
+import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import type { Metadata } from "next"
 import { getCanonicalUrl } from "@/lib/seo"
 import { agentPageMetadata } from "@/lib/seo/agent-page"
@@ -17,9 +18,11 @@ export default async function AgentEconomyProofsPage({ params }: { params: Promi
   const { locale } = await params
   setRequestLocale(locale)
   return (
-    <ClientMessages locale={locale} pick={["developerTools.proofs"]}>
+    <BackgroundWrapper>
       <DemoNotice />
-      <ProofExplorerClient canonical={getCanonicalUrl("/agent-economy/proofs", locale)} />
-    </ClientMessages>
+      <ClientMessages locale={locale} pick={["developerTools.proofs"]}>
+        <ProofExplorerClient canonical={getCanonicalUrl("/agent-economy/proofs", locale)} />
+      </ClientMessages>
+    </BackgroundWrapper>
   )
 }

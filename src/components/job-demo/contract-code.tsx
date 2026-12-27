@@ -1,6 +1,9 @@
 import { cn } from "@/lib/utils"
 import recorded from "../../../examples/pay-on-acceptance/recorded.json"
 
+/** Opens this very contract in the playground. What a visitor has written there before is kept. */
+export const CONTRACT_IN_PLAYGROUND = "/build/playground?example=pay-on-acceptance"
+
 /** The contract of examples/pay-on-acceptance with its comments set off from the code. */
 export function ContractCode({ className }: { className?: string }) {
   return (

@@ -181,7 +181,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <div className="min-h-screen bg-black text-white relative overflow-hidden">
+      <div className="min-h-screen bg-black text-white relative overflow-x-clip">
         <BackgroundWrapper>
           {/* Hero Section */}
           <section className="pt-28 pb-10 px-4">

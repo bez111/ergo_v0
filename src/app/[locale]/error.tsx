@@ -10,7 +10,7 @@ export default function Error({
   reset: () => void
 }) {
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
+    <div className="min-h-screen bg-black text-white relative overflow-x-clip">
       <div className="absolute inset-0 bg-gradient-to-b from-neutral-900/20 to-black" />
       <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-red-500/10 rounded-full blur-3xl animate-pulse" />
 

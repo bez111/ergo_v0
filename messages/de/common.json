@@ -106,17 +106,11 @@
     "noResults": "Keine Ergebnisse gefunden"
   },
   "finalCta": {
-    "title": "Der Ergo-Entwicklerliste beitreten",
-    "description": "Wöchentliche Entwickler-Updates: Anleitungen, Muster, Werkzeuge. Kein Spam.",
-    "social": {
-      "followTitle": "Für tägliche Updates folgen",
-      "twitterAria": "Uns auf Twitter folgen",
-      "telegramAria": "Unserem Telegram beitreten",
-      "discordAria": "Unserem Discord beitreten"
-    },
+    "title": "Neues für Ergo-Entwickler",
+    "description": "Anleitungen, Vertragsbeispiele und Werkzeuge per E-Mail. Kein Spam.",
     "alreadyOnList": {
-      "title": "Sie sind auf der Liste ✓",
-      "subtitle": "Danke, dass Sie Teil der Ergo-Entwickler-Community sind!"
+      "title": "Sie stehen schon auf der Liste",
+      "subtitle": "Danke, dass Sie mitlesen."
     },
     "errors": {
       "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
@@ -131,8 +125,8 @@
       "subscribingLabel": "Wird abonniert..."
     },
     "subscribed": {
-      "label": "✓ Abonniert",
-      "description": "Willkommen in der Ergo-Entwickler-Community!"
+      "label": "Angemeldet",
+      "description": "Willkommen! Die nächste Ausgabe kommt zu Ihnen."
     }
   },
   "demoNotice": {

@@ -20,7 +20,6 @@ import {
   ReceiptText,
   ShieldCheck,
 } from "lucide-react"
-import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Link } from "@/i18n/navigation"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -225,7 +224,7 @@ export function ProofExplorerClient({
   const verifySteps = data?.verify_steps?.length ? data.verify_steps : FALLBACK_VERIFY_STEPS
 
   return (
-    <BackgroundWrapper>
+    <>
       <div className="min-h-screen text-white">
         <ProofExplorerJsonLd data={data} canonical={canonical} />
 
@@ -444,7 +443,7 @@ export function ProofExplorerClient({
           </div>
         </section>
       </div>
-    </BackgroundWrapper>
+    </>
   )
 }
 

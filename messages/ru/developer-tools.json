@@ -51,7 +51,10 @@
       "constantsInput": "Константы (JSON)",
       "editorInput": "Редактор кода ErgoScript",
       "keywordTags": "песочница ErgoScript, компилятор ErgoScript, sigma-rust WASM, ErgoTree, адрес P2S, редактор Monaco, компилятор Fleet SDK, смарт-контракты Ergo",
-      "unavailable": "Недоступно"
+      "unavailable": "Недоступно",
+      "payOnAcceptance": "Оплата после приёмки",
+      "draftKept": "Ваш черновик сохранён.",
+      "backToDraft": "Вернуться к черновику"
     },
     "services": {
       "textOrHexBytes": "Текст или байты в шестнадцатеричной записи",

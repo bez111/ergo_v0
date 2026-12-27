@@ -16,7 +16,7 @@ export default function NotFound() {
   ]
 
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
+    <div className="min-h-screen bg-black text-white relative overflow-x-clip">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-gradient-to-b from-neutral-900/20 to-black" />
       <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl animate-pulse" />

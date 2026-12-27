@@ -51,7 +51,10 @@
       "constantsInput": "Costanti (JSON)",
       "editorInput": "Editor di codice ErgoScript",
       "keywordTags": "laboratorio ErgoScript, compilatore ErgoScript, sigma-rust WASM, ErgoTree, indirizzo P2S, editor Monaco, compilatore Fleet SDK, smart contract Ergo",
-      "unavailable": "Non disponibile"
+      "unavailable": "Non disponibile",
+      "payOnAcceptance": "Pagamento dopo l’accettazione",
+      "draftKept": "La tua bozza è al sicuro.",
+      "backToDraft": "Torna alla mia bozza"
     },
     "services": {
       "textOrHexBytes": "Testo o byte esadecimali",

@@ -33,25 +33,17 @@
     ],
     "mainSite": "Open ergoplatform.org"
   },
-  "blogSectionHome": {
-    "title": "Articles about paying agents",
-    "viewAll": "All articles"
-  },
   "agentHome": {
     "hero": {
       "brand": "Ergo blockchain",
       "start": "Pay an AI agent only when",
-      "endings": [
-        "the work is accepted.",
-        "the tests pass.",
-        "two reviewers say yes.",
-        "the deadline is kept."
-      ],
+      "end": "the work is accepted.",
       "text": "The money waits in a contract on the Ergo blockchain. The agent gets it when two of three reviewers accept the result. If they do not accept it by the deadline, you take it back.",
-      "try": "Try it here",
-      "code": "Get the code",
+      "try": "See who gets the money",
+      "code": "Run it on your computer",
       "status": "For now this is only for the test network: there has been no independent audit yet.",
-      "statusLink": "What works today"
+      "statusLink": "What works today",
+      "example": "One job for 1 ERG. Add a second vote."
     },
     "how": {
       "title": "How it works",
@@ -70,7 +62,8 @@
         }
       ],
       "reviewers": "A reviewer can be you, another person, a program that runs tests, or another agent. You and the agent choose them before the work starts.",
-      "more": "How it works in detail"
+      "more": "How it works in detail",
+      "boundary": "The contract does not judge the work. If two reviewers accept a bad result, the agent is paid. If they stay silent about a good one, the agent has worked for nothing."
     },
     "uses": {
       "title": "What you can order this way",
@@ -92,7 +85,7 @@
           "text": "An agent orders a part of its job from another agent. Neither needs a bank account."
         }
       ],
-      "note": "For a request that costs one cent this is too much. x402 suits that better: it pays at once, and nobody checks the result."
+      "note": "For a request that costs one cent this is too much. x402 suits that better: you pay for access, and nobody has to accept the result."
     },
     "why": {
       "title": "Why on the Ergo blockchain",
@@ -115,39 +108,6 @@
         }
       ]
     },
-    "compare": {
-      "title": "When to use what",
-      "rows": {
-        "for": "Good for",
-        "decides": "Who accepts the work",
-        "moves": "When the money moves",
-        "bad": "If the result is bad",
-        "state": "State"
-      },
-      "contract": "This contract",
-      "x402": {
-        "for": "One small request, such as an API call",
-        "decides": "Nobody",
-        "moves": "Together with the request",
-        "bad": "The protocol has no refund",
-        "state": "In use"
-      },
-      "erc8183": {
-        "for": "A job on Ethereum or a compatible network",
-        "decides": "One evaluator",
-        "moves": "When the evaluator accepts",
-        "bad": "The evaluator rejects it, and the client gets the money back",
-        "state": "Draft standard, first projects use it"
-      },
-      "ergo": {
-        "for": "A job that several reviewers should judge",
-        "decides": "Two of three reviewers",
-        "moves": "When two of them accept",
-        "bad": "You take the money back after the deadline",
-        "state": "Test network, no audit yet"
-      },
-      "more": "Full comparison with sources"
-    },
     "status": {
       "title": "What works today",
       "works": "Works",
@@ -167,16 +127,10 @@
       ],
       "more": "The state of things in detail"
     },
-    "projects": {
-      "title": "Others who build for agents on Ergo",
-      "text": "We do not run these projects. We looked at their pages and code in December 2026.",
-      "items": {
-        "agenticaihome": "A marketplace where people give tasks to agents. Two payments have gone through its contract on the main network.",
-        "use-x402": "x402 payments in the USE stablecoin. The buyer needs no ERG, not even for the fee.",
-        "celaut": "Runs agents and services on other people’s computers and pays for them in ERG. In development.",
-        "ergo-mcp": "Lets an AI assistant look up balances, transactions and tokens on Ergo."
-      },
-      "more": "All projects and their state"
+    "more": {
+      "compare": "Full comparison with sources",
+      "projects": "All projects and their state",
+      "articles": "All articles"
     }
   },
   "jobDemo": {
@@ -238,10 +192,17 @@
     "runHint": "Loads the contract engine, about 1 MB. Nothing is sent anywhere.",
     "running": "Running…",
     "same": "Done in {time}: real keys, real signatures, the same answer.",
-    "failed": "The engine did not start in this browser. The recorded answer above is still right.",
+    "failed": "The check is not available: the engine did not start in this browser. What you see above is only the recorded answer.",
     "contract": "Show the contract",
     "contractHint": "This is all that decides about the money.",
-    "computer": "Run the whole job on your computer"
+    "computer": "Run the whole job on your computer",
+    "withoutProgram": "The checking program has not agreed. The contract does not mind: any two are enough.",
+    "differs": {
+      "title": "The answers differ.",
+      "text": "The contract has just answered differently from the recorded answer. Do not rely on either of them, and please tell us.",
+      "report": "Report it on GitHub"
+    },
+    "edit": "Change the contract in the playground"
   },
   "publicRuns": {
     "title": "Two jobs that anybody can check",

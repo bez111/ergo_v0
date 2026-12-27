@@ -51,7 +51,10 @@
       "constantsInput": "상수(JSON)",
       "editorInput": "ErgoScript 코드 편집기",
       "keywordTags": "ErgoScript 실습 환경, ErgoScript 컴파일러, sigma-rust WASM, ErgoTree, P2S 주소, Monaco 편집기, Fleet SDK 컴파일러, Ergo 스마트 계약",
-      "unavailable": "사용 불가"
+      "unavailable": "사용 불가",
+      "payOnAcceptance": "승인 후 지불",
+      "draftKept": "작성하던 초안은 보관되어 있습니다.",
+      "backToDraft": "내 초안으로 돌아가기"
     },
     "services": {
       "textOrHexBytes": "텍스트 또는 16진수 바이트",

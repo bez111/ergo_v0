@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site-config"
 import { createTechArticleSchema, getAlternates, getCanonicalUrl, getOgLocale } from "@/lib/seo"
 import { renderSchemaScripts } from "@/components/seo/SEOSchemas"
 import { ClientMessages } from "@/components/i18n/client-messages"
+import recorded from "../../../../../examples/pay-on-acceptance/recorded.json"
 
 const ErgoScriptPlaygroundClient = dynamic(
   () => import("./ErgoScriptPlaygroundClient").then((mod) => mod.ErgoScriptPlaygroundClient),
@@ -92,7 +93,7 @@ export default async function ErgoScriptPlaygroundPage({ params }: { params: Pro
     <>
       {renderSchemaScripts(schemas)}
       <ClientMessages locale={locale} pick={["developerTools.playground"]}>
-        <ErgoScriptPlaygroundClient />
+        <ErgoScriptPlaygroundClient jobContract={recorded.source} />
       </ClientMessages>
     </>
   )

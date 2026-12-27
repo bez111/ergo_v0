@@ -1,23 +1,14 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AgentHero } from "@/components/home/agent-hero";
-import { AgentProjects, HowItWorks, PaymentComparison, StatusToday, UseCases, WhyErgoBlockchain } from "@/components/home/agent-sections";
+import { HowItWorks, StatusToday, UseCases, WhyErgoBlockchain } from "@/components/home/agent-sections";
 import { BackgroundWrapper } from "@/components/home/background-wrapper";
-import { BlogSectionHome } from "@/components/home/blog-section-home";
 import { FAQSimple } from "@/components/home/faq-simple";
 import { FinalCTASimple } from "@/components/home/final-cta-simple";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { JobDemo } from "@/components/job-demo/job-demo";
 import { siteConfig } from '@/config/site-config';
 import { getAlternates, getOgLocale } from "@/lib/seo/metadata";
-import { getAllBlogPostsWithUploaded } from './blog/_lib/uploaded-posts';
-
-// New articles from the blog CMS appear within five minutes.
-export const revalidate = 300;
-
-/** Articles that explain why and how agents are paid. New articles about agents take their places. */
-const EVERGREEN = ["agents-cant-use-stripe", "ergoscript-acceptance-predicates", "build-agent-pays-for-api"];
-const NEW_SINCE = "2026-12-01";
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -61,26 +52,18 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
-  const articles = await getAllBlogPostsWithUploaded();
-  const posts = [
-    ...articles.filter((post) => post.date >= NEW_SINCE && post.tags?.some((tag) => /agent/i.test(tag))),
-    ...EVERGREEN.flatMap((slug) => articles.find((post) => post.slug === slug) ?? []),
-  ].slice(0, 3);
 
   return (
     <div className="bg-black text-white">
       <BackgroundWrapper>
-        <AgentHero />
         <ClientMessages locale={locale} pick={["jobDemo"]}>
+          <AgentHero />
           <JobDemo />
         </ClientMessages>
         <HowItWorks />
         <UseCases />
         <WhyErgoBlockchain />
-        <PaymentComparison />
         <StatusToday />
-        <AgentProjects />
-        <BlogSectionHome posts={posts} />
         <FAQSimple />
         <FinalCTASimple />
       </BackgroundWrapper>

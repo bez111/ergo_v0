@@ -51,7 +51,10 @@
       "constantsInput": "定数（JSON）",
       "editorInput": "ErgoScript コードエディター",
       "keywordTags": "ErgoScript プレイグラウンド、ErgoScript コンパイラー、sigma-rust WASM、ErgoTree、P2S アドレス、Monaco エディター、Fleet SDK コンパイラー、Ergo スマートコントラクト",
-      "unavailable": "利用不可"
+      "unavailable": "利用不可",
+      "payOnAcceptance": "承認後の支払い",
+      "draftKept": "あなたの下書きは保存されています。",
+      "backToDraft": "下書きに戻る"
     },
     "services": {
       "textOrHexBytes": "テキストまたは16進数のバイト列",

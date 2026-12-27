@@ -107,13 +107,7 @@
   },
   "finalCta": {
     "title": "Новости для разработчиков Ergo",
-    "description": "Еженедельные обновления для разработчиков: руководства, шаблоны, инструменты. Без спама.",
-    "social": {
-      "followTitle": "Мы в соцсетях",
-      "twitterAria": "Мы в X (Twitter)",
-      "telegramAria": "Наш Telegram",
-      "discordAria": "Наш Discord"
-    },
+    "description": "Руководства, примеры контрактов и инструменты на почту. Без спама.",
     "alreadyOnList": {
       "title": "Вы уже подписаны",
       "subtitle": "Спасибо, что вы с нами!"
@@ -132,7 +126,7 @@
     },
     "subscribed": {
       "label": "Вы подписаны",
-      "description": "Добро пожаловать в сообщество Ergo!"
+      "description": "Добро пожаловать! Следующий выпуск придёт вам на почту."
     }
   },
   "demoNotice": {

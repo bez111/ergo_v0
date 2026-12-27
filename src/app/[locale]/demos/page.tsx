@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { DemoNotice } from "@/components/agents/demo-notice"
+import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { createHubMetadata } from "@/lib/seo/metadata"
 import { DemosClient } from "./DemosClient"
 import { ClientMessages } from "@/components/i18n/client-messages"
@@ -17,9 +18,11 @@ export default async function DemosPage({ params }: Params) {
   const { locale } = await params
   setRequestLocale(locale)
   return (
-    <ClientMessages locale={locale} pick={["demosPage"]}>
+    <BackgroundWrapper>
       <DemoNotice />
-      <DemosClient />
-    </ClientMessages>
+      <ClientMessages locale={locale} pick={["demosPage"]}>
+        <DemosClient />
+      </ClientMessages>
+    </BackgroundWrapper>
   )
 }

@@ -1,8 +1,9 @@
 "use client"
 
-import { useId, useRef, useState, type ReactNode } from "react"
-import { Bot, Check, FileLock2, Play, User, X } from "lucide-react"
+import { useEffect, useId, useRef, useState, type ReactNode } from "react"
+import { Bot, Check, FileLock2, Play, TriangleAlert, User, X } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
+import { KeepClear } from "@/components/sage/keep-clear"
 import { useAnalytics } from "@/hooks/use-analytics"
 import { cn } from "@/lib/utils"
 import type { Action, Choice } from "./run-contract"
@@ -16,6 +17,8 @@ export interface Answers {
 }
 
 const ACTIONS = ["pay", "elsewhere", "refund"] as const satisfies readonly Action[]
+const PROGRAM = 1 // The second reviewer is the checking program.
+const REPORT = "https://github.com/bez111/ergo_v0/issues/new?title=The%20demo%20and%20the%20contract%20give%20different%20answers"
 
 const option =
   "flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-white/15 bg-black/60 px-4 py-2.5 text-neutral-200 transition-colors hover:border-orange-400/60 has-[:checked]:border-orange-500 has-[:checked]:bg-orange-500/10 has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-orange-300"
@@ -28,8 +31,10 @@ export function JobDemoClient({ before, after, contract }: { before: Answers; af
   const [accepted, setAccepted] = useState<boolean[]>([true, false, false])
   const [late, setLate] = useState(false)
   const [action, setAction] = useState<Action>("pay")
-  const [engine, setEngine] = useState<"idle" | "running" | "failed" | number>("idle")
+  // A number is the time that the contract engine took to give the same answer.
+  const [engine, setEngine] = useState<"idle" | "running" | "failed" | "differs" | number>("idle")
   const attempt = useRef(0)
+  const told = useRef(new Set<string>())
 
   const answers = late ? after : before
   const group = accepted.reduce((bits, yes, index) => bits | (yes ? 1 << index : 0), 0)
@@ -39,31 +44,49 @@ export function JobDemoClient({ before, after, contract }: { before: Answers; af
     : action === "elsewhere" ? "elsewhere"
     : allowed ? "paid" : late ? "late" : count ? "one" : "none"
   const holder = result === "paid" ? "agent" : result === "refunded" ? "you" : "contract"
+  const differs = engine === "differs"
+
+  /** Reports a step of the visitor once per visit of the page. */
+  function report(action: string) {
+    if (told.current.has(action)) return
+    told.current.add(action)
+    sendEvent({ action })
+  }
 
   function choose(change: () => void) {
     attempt.current += 1
     setEngine("idle")
     change()
+    report("job_demo_start")
   }
+
+  useEffect(() => {
+    // The demo starts with one vote, so a payment is always the visitor's own doing.
+    if (result === "paid") report("job_demo_payout")
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- "report" keeps its memory in a ref
+  }, [result])
 
   async function run() {
     const current = ++attempt.current
     const choice: Choice = { action, accepted, late }
     setEngine("running")
     sendEvent({ action: "job_demo_run" })
+    let outcome: typeof engine
     try {
       const { runContract } = await import("./run-contract")
       const answer = await runContract(choice)
-      if (answer.allowed !== allowed) throw new Error("The contract engine and the recorded answer differ.")
-      if (current === attempt.current) setEngine(answer.milliseconds)
+      outcome = answer.allowed === allowed ? answer.milliseconds : "differs"
     } catch (error) {
       console.error(error)
-      if (current === attempt.current) setEngine("failed")
+      outcome = "failed"
     }
+    sendEvent({ action: typeof outcome === "number" ? "job_demo_run_same" : `job_demo_run_${outcome}` })
+    if (current === attempt.current) setEngine(outcome)
   }
 
+  const Mark = differs ? TriangleAlert : allowed ? Check : X
   return (
-    <div className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0">
+    <KeepClear className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0">
       <div className="space-y-6 lg:row-span-2">
         <fieldset>
           <legend className="mb-3 font-semibold text-white">{t("who")}</legend>
@@ -115,11 +138,12 @@ export function JobDemoClient({ before, after, contract }: { before: Answers; af
           <p className="hidden font-mono text-sm text-neutral-400 sm:block">
             <span aria-hidden="true" className="text-orange-500">&gt;&nbsp;</span>{t("answer")}
           </p>
-          <p data-result={result} className={cn("flex items-center gap-2 text-xl font-extrabold leading-tight sm:mt-2 sm:gap-3 sm:text-3xl", allowed ? "text-green-400" : "text-orange-300")}>
-            {allowed ? <Check className="size-6 shrink-0 sm:size-7" aria-hidden="true" /> : <X className="size-6 shrink-0 sm:size-7" aria-hidden="true" />}
-            {t(`results.${result}.title`)}
+          <p data-result={differs ? "differs" : result} className={cn("flex items-center gap-2 text-xl font-extrabold leading-tight sm:mt-2 sm:gap-3 sm:text-3xl", differs ? "text-red-300" : allowed ? "text-green-400" : "text-orange-300")}>
+            <Mark className="size-6 shrink-0 sm:size-7" aria-hidden="true" />
+            {differs ? t("differs.title") : t(`results.${result}.title`)}
           </p>
-          <p className="mt-1.5 leading-relaxed text-neutral-200 sm:mt-3 sm:text-lg">{t(`results.${result}.text`)}</p>
+          <p className="mt-1.5 leading-relaxed text-neutral-200 sm:mt-3 sm:text-lg">{differs ? t("differs.text") : t(`results.${result}.text`)}</p>
+          {result === "paid" && !accepted[PROGRAM] && !differs && <p className="mt-2 leading-relaxed text-neutral-400">{t("withoutProgram")}</p>}
         </div>
       </div>
 
@@ -138,7 +162,9 @@ export function JobDemoClient({ before, after, contract }: { before: Answers; af
           <p role="status" data-engine={typeof engine === "number" ? "done" : engine} className="mt-3 min-h-[3lh] sm:min-h-[2lh]">
             {typeof engine === "number"
               ? t("same", { time: format.number(Math.max(1, Math.round(engine)), { style: "unit", unit: "millisecond" }) })
-              : engine === "failed" ? t("failed") : t("runHint")}
+              : engine === "failed" ? t("failed")
+              : differs ? <a href={REPORT} target="_blank" rel="noopener noreferrer" className="font-semibold text-orange-300 underline underline-offset-4 hover:text-orange-100">{t("differs.report")}</a>
+              : t("runHint")}
           </p>
         </div>
       </div>
@@ -151,7 +177,7 @@ export function JobDemoClient({ before, after, contract }: { before: Answers; af
         </summary>
         <div className="px-3 pb-3 sm:px-5 sm:pb-5">{contract}</div>
       </details>
-    </div>
+    </KeepClear>
   )
 }
 

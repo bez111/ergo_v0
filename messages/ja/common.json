@@ -106,17 +106,11 @@
     "noResults": "結果が見つかりませんでした"
   },
   "finalCta": {
-    "title": "Ergoビルダーズリストに参加する",
-    "description": "毎週のビルダーアップデート：ガイド、パターン、ツール。スパムなし。",
-    "social": {
-      "followTitle": "毎日のアップデートをフォローする",
-      "twitterAria": "Twitterでフォローする",
-      "telegramAria": "Telegramに参加する",
-      "discordAria": "Discordに参加する"
-    },
+    "title": "Ergo開発者向けニュース",
+    "description": "ガイド、コントラクトの例、ツールをメールでお届けします。迷惑メールは送りません。",
     "alreadyOnList": {
-      "title": "リストに登録済みです ✓",
-      "subtitle": "Ergoビルダーズコミュニティの一員になってくれてありがとう！"
+      "title": "登録済みです",
+      "subtitle": "お読みいただきありがとうございます。"
     },
     "errors": {
       "invalidEmail": "有効なメールアドレスを入力してください",
@@ -131,8 +125,8 @@
       "subscribingLabel": "購読中..."
     },
     "subscribed": {
-      "label": "✓ 購読済み",
-      "description": "Ergoビルダーズコミュニティへようこそ！"
+      "label": "登録しました",
+      "description": "ようこそ。次の号をメールでお届けします。"
     }
   },
   "demoNotice": {

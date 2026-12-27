@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { DemoNotice } from "@/components/agents/demo-notice"
+import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { agentPageMetadata } from "@/lib/seo/agent-page"
 import { AgentEconomyLiveClient } from "./AgentEconomyLiveClient"
 
@@ -18,9 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AgentEconomyLivePage({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale)
   return (
-    <>
+    <BackgroundWrapper>
       <DemoNotice />
       <AgentEconomyLiveClient />
-    </>
+    </BackgroundWrapper>
   )
 }

@@ -17,7 +17,6 @@ import {
   BookOpen,
 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
-import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { FinalCTASimple } from "@/components/home/final-cta-simple"
 
@@ -224,7 +223,7 @@ const STATUS_ITEMS = [
 export function AgentPaymentsClient() {
   const t = useTranslations('buildPage')
   return (
-    <BackgroundWrapper>
+    <>
       <div className="min-h-screen text-white">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
@@ -671,6 +670,6 @@ export function AgentPaymentsClient() {
         />
 
       </div>
-    </BackgroundWrapper>
+    </>
   )
 }

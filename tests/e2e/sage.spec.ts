@@ -39,6 +39,21 @@ test("Sage answers, keeps the conversation and gives focus back", async ({ page 
   await expect(panel.getByText("Storage rent keeps the state small.")).toHaveCount(0)
 })
 
+test("the button makes way for an action of the page, but the keyboard still finds it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/", { waitUntil: "load" })
+  const button = page.getByRole("button", { name: /^Ask Sage/ })
+  await page.locator("#try label").last().evaluate((choice) => window.scrollBy(0, choice.getBoundingClientRect().bottom - innerHeight + 24))
+  await expect(button).toHaveCSS("opacity", "0")
+
+  await button.focus()
+  await expect(button).toHaveCSS("opacity", "1")
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("textbox", { name: "Message Sage" })).toBeFocused()
+  await page.keyboard.press("Escape")
+  await expect(button).toBeFocused()
+})
+
 test("a failed answer can be asked again and is not sent back to the model", async ({ page }) => {
   const requests: { messages: { role: string; content: string }[] }[] = []
   await page.route("**/api/sage/chat", (route) => {

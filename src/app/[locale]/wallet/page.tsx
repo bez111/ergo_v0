@@ -86,7 +86,7 @@ export default async function WalletPage({ params }: { params: Promise<{ locale:
   return (
     <>
       {renderSchemaScripts(schemas)}
-      <div className="min-h-screen bg-black text-white relative overflow-hidden">
+      <div className="min-h-screen bg-black text-white relative overflow-x-clip">
         <BackgroundWrapper>
           <WalletClient />
           <FaqSection items={tFaq.raw("items") as { question: string; answer: string }[]} />

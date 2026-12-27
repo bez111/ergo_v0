@@ -33,7 +33,7 @@ function GrantsClient() {
   ]
 
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
+    <div className="min-h-screen bg-black text-white relative overflow-x-clip">
       <div className="relative z-10">
         {/* Hero Section */}
         <div>

@@ -33,25 +33,17 @@
     ],
     "mainSite": "Ouvrir ergoplatform.org"
   },
-  "blogSectionHome": {
-    "title": "Articles sur le paiement des agents",
-    "viewAll": "Tous les articles"
-  },
   "agentHome": {
     "hero": {
       "brand": "Blockchain Ergo",
       "start": "Payez un agent IA seulement quand",
-      "endings": [
-        "le travail est accepté.",
-        "les tests passent.",
-        "deux vérificateurs sont d’accord.",
-        "le délai est tenu."
-      ],
+      "end": "le travail est accepté.",
       "text": "L’argent attend dans un contrat sur la blockchain Ergo. L’agent le reçoit quand deux vérificateurs sur trois acceptent le résultat. S’ils ne l’acceptent pas avant l’échéance, vous le reprenez.",
-      "try": "Essayer ici",
-      "code": "Voir le code",
+      "try": "Voir qui reçoit l’argent",
+      "code": "L’exécuter sur votre ordinateur",
       "status": "Pour l’instant, c’est uniquement pour le réseau de test : aucun audit indépendant n’a encore eu lieu.",
-      "statusLink": "Ce qui fonctionne aujourd’hui"
+      "statusLink": "Ce qui fonctionne aujourd’hui",
+      "example": "Un travail à 1 ERG. Ajoutez une deuxième voix."
     },
     "how": {
       "title": "Comment ça marche",
@@ -70,7 +62,8 @@
         }
       ],
       "reviewers": "Un vérificateur peut être vous, une autre personne, un programme qui lance des tests ou un autre agent. Vous les choisissez avec l’agent avant le début du travail.",
-      "more": "Comment ça marche en détail"
+      "more": "Comment ça marche en détail",
+      "boundary": "Le contrat ne juge pas le travail. Si deux vérificateurs acceptent un mauvais résultat, l’agent est payé. S’ils ne disent rien d’un bon, il a travaillé pour rien."
     },
     "uses": {
       "title": "Ce que vous pouvez commander ainsi",
@@ -92,7 +85,7 @@
           "text": "Un agent confie une partie de sa tâche à un autre. Aucun des deux n’a besoin d’un compte bancaire."
         }
       ],
-      "note": "Pour une requête à un centime, c’est trop. x402 convient mieux : il paie tout de suite, et personne ne vérifie le résultat."
+      "note": "Pour une requête à un centime, c’est trop. x402 convient mieux : vous payez l’accès, et personne n’a à accepter le résultat."
     },
     "why": {
       "title": "Pourquoi sur la blockchain Ergo",
@@ -115,39 +108,6 @@
         }
       ]
     },
-    "compare": {
-      "title": "Que choisir, et quand",
-      "rows": {
-        "for": "Convient pour",
-        "decides": "Qui accepte le travail",
-        "moves": "Quand l’argent part",
-        "bad": "Si le résultat est mauvais",
-        "state": "État"
-      },
-      "contract": "Ce contrat",
-      "x402": {
-        "for": "Une petite requête, comme un appel d’API",
-        "decides": "Personne",
-        "moves": "En même temps que la requête",
-        "bad": "Le protocole ne prévoit pas de remboursement",
-        "state": "En service"
-      },
-      "erc8183": {
-        "for": "Une commande sur Ethereum ou un réseau compatible",
-        "decides": "Un seul évaluateur",
-        "moves": "Quand l’évaluateur accepte",
-        "bad": "L’évaluateur refuse et le client est remboursé",
-        "state": "Projet de norme, déjà utilisé par quelques projets"
-      },
-      "ergo": {
-        "for": "Une commande que plusieurs vérificateurs doivent juger",
-        "decides": "Deux vérificateurs sur trois",
-        "moves": "Quand deux d’entre eux acceptent",
-        "bad": "Vous reprenez l’argent après l’échéance",
-        "state": "Réseau de test, pas encore d’audit"
-      },
-      "more": "Comparaison complète avec les sources"
-    },
     "status": {
       "title": "Ce qui fonctionne aujourd’hui",
       "works": "Fonctionne",
@@ -167,16 +127,10 @@
       ],
       "more": "L’état des choses en détail"
     },
-    "projects": {
-      "title": "Qui d’autre construit pour les agents sur Ergo",
-      "text": "Ces projets ne sont pas les nôtres. Nous avons regardé leurs pages et leur code en décembre 2026.",
-      "items": {
-        "agenticaihome": "Une place de marché où l’on confie des tâches à des agents. Deux paiements sont passés par son contrat sur le réseau principal.",
-        "use-x402": "Des paiements x402 dans la monnaie stable USE. L’acheteur n’a pas besoin d’ERG, même pour les frais.",
-        "celaut": "Fait tourner des agents et des services sur les ordinateurs d’autres personnes et les paie en ERG. En développement.",
-        "ergo-mcp": "Permet à un assistant IA de consulter des soldes, des transactions et des jetons sur Ergo."
-      },
-      "more": "Tous les projets et leur état"
+    "more": {
+      "compare": "Comparaison complète avec les sources",
+      "projects": "Tous les projets et leur état",
+      "articles": "Tous les articles"
     }
   },
   "jobDemo": {
@@ -238,10 +192,17 @@
     "runHint": "Charge le moteur de contrats, environ 1 Mo. Rien n’est envoyé.",
     "running": "En cours…",
     "same": "Fait en {time} : vraies clés, vraies signatures, même réponse.",
-    "failed": "Le moteur n’a pas démarré dans ce navigateur. La réponse enregistrée ci-dessus reste juste.",
+    "failed": "Vérification impossible : le moteur n’a pas démarré dans ce navigateur. Ci-dessus, vous ne voyez que la réponse enregistrée.",
     "contract": "Voir le contrat",
     "contractHint": "C’est tout ce qui décide de l’argent.",
-    "computer": "Exécuter la commande entière sur votre ordinateur"
+    "computer": "Exécuter la commande entière sur votre ordinateur",
+    "withoutProgram": "Le programme de contrôle n’a pas accepté. Peu importe au contrat : deux vérificateurs suffisent, quels qu’ils soient.",
+    "differs": {
+      "title": "Les réponses diffèrent.",
+      "text": "Le contrat vient de répondre autre chose que la réponse enregistrée. Ne vous fiez à aucune des deux et prévenez-nous, s’il vous plaît.",
+      "report": "Le signaler sur GitHub"
+    },
+    "edit": "Modifier le contrat dans l’atelier"
   },
   "publicRuns": {
     "title": "Deux travaux que chacun peut vérifier",

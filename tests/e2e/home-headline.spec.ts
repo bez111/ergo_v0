@@ -1,58 +1,59 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { expect, test, type Locator } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 
 function headline(locale: string) {
-  const { start, endings } = JSON.parse(readFileSync(join(process.cwd(), "messages", locale, "home.json"), "utf8")).agentHome.hero
-  return { start, endings: endings as string[] }
+  const { start, end } = JSON.parse(readFileSync(join(process.cwd(), "messages", locale, "home.json"), "utf8")).agentHome.hero
+  return `${start} ${end}`
 }
 
-/** The headline as a visitor sees it, and whether all of it is on the screen. */
-async function visibleHeadline(heading: Locator) {
-  return heading.evaluate((element) => {
-    const nodes = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    let text = ""
-    let fits = true
-    while (nodes.nextNode()) {
-      const node = nodes.currentNode
-      if (getComputedStyle(node.parentElement!).visibility !== "visible") continue
-      text += node.textContent
-      const range = document.createRange()
-      range.selectNodeContents(node)
-      for (const { left, right } of range.getClientRects()) fits &&= left >= -1 && right <= document.documentElement.clientWidth + 1
-    }
-    return { text: text.trim(), fits, height: element.getBoundingClientRect().height }
-  })
-}
-
-test.describe("without JavaScript", () => {
-  test.use({ javaScriptEnabled: false })
-
-  test("the whole headline is on the page and fits every width", async ({ page }) => {
-    const { start, endings } = headline("en")
-    await page.goto("/", { waitUntil: "load" })
-    const heading = page.getByRole("heading", { level: 1, name: `${start} ${endings[0]}`, exact: true })
-    for (const width of [320, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 900 })
-      await expect.poll(() => visibleHeadline(heading)).toMatchObject({ text: `${start} ${endings[0]}`, fits: true })
-    }
-  })
+/** Whether every line of the headline stands inside the screen. */
+const fits = (page: Page) => page.getByRole("heading", { level: 1 }).evaluate((heading) => {
+  const range = document.createRange()
+  range.selectNodeContents(heading)
+  return [...range.getClientRects()].every(({ left, right }) => left >= -1 && right <= document.documentElement.clientWidth + 1)
 })
 
-test("the ending changes, the page does not jump, and nothing moves for visitors who asked for that", async ({ page }) => {
-  const { start, endings } = headline("ru")
-  await page.setViewportSize({ width: 360, height: 800 })
-  await page.emulateMedia({ reducedMotion: "reduce" })
-  await page.goto("/ru", { waitUntil: "load" })
-  const heading = page.getByRole("heading", { level: 1, name: `${start} ${endings[0]}`, exact: true })
-  await expect.poll(() => visibleHeadline(heading)).toMatchObject({ text: `${start} ${endings[0]}`, fits: true })
-  await page.evaluate(() => document.fonts.ready.then(() => undefined))
-  const { height } = await visibleHeadline(heading)
+for (const javaScriptEnabled of [true, false]) {
+  test.describe(javaScriptEnabled ? "with JavaScript" : "without JavaScript", () => {
+    test.use({ javaScriptEnabled })
 
-  await page.emulateMedia({ reducedMotion: "no-preference" })
-  await expect.poll(async () => (await visibleHeadline(heading)).text, { timeout: 15_000 }).toBe(`${start} ${endings[1]}`)
-  expect(await visibleHeadline(heading)).toMatchObject({ fits: true, height })
+    test("the headline says when the agent is paid and fits every width", async ({ page }) => {
+      for (const [locale, path] of [["en", "/"], ["ru", "/ru"], ["de", "/de"]]) {
+        await page.goto(path, { waitUntil: "load" })
+        await expect(page.getByRole("heading", { level: 1, name: headline(locale), exact: true })).toBeVisible()
+        for (const width of [320, 768, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 900 })
+          await expect.poll(() => fits(page), { message: `${locale} at ${width}px` }).toBe(true)
+        }
+      }
+    })
+  })
+}
 
-  await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect.poll(() => visibleHeadline(heading)).toEqual({ text: `${start} ${endings[0]}`, fits: true, height })
+test("the button of the assistant never covers an action or a choice of the demo on a phone", async ({ page }) => {
+  const sage = page.locator('button[aria-haspopup="dialog"]').filter({ hasText: "Ask Sage" })
+  /** The actions and choices that lie under the button right now, unless it lets the visitor see and press them. */
+  const covered = () => sage.evaluate((sage) => {
+    const { opacity, pointerEvents } = getComputedStyle(sage)
+    if (opacity === "0" && pointerEvents === "none") return []
+    const { left, right, top, bottom } = sage.getBoundingClientRect()
+    return [...document.querySelectorAll<HTMLElement>('main h1 ~ * a[class*="border-2"], #try label, #try button, #try summary')]
+      .filter((control) => {
+        const box = control.getBoundingClientRect()
+        return box.width > 0 && box.left < right && box.right > left && box.top < bottom && box.bottom > top
+      })
+      .map((control) => control.textContent)
+  })
+  for (const [width, height] of [[320, 640], [390, 844]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto("/", { waitUntil: "load" })
+    const end = await page.locator("#try").evaluate((demo) => demo.getBoundingClientRect().bottom + window.scrollY)
+    for (let y = 0; y < end; y += 120) {
+      await page.evaluate((top) => window.scrollTo(0, top), y)
+      await expect.poll(covered, { message: `${width}px, scrolled to ${y}` }).toEqual([])
+    }
+    await page.getByRole("heading", { name: "Why on the Ergo blockchain" }).evaluate((heading) => heading.scrollIntoView())
+    await expect(sage).toHaveCSS("opacity", "1")
+  }
 })

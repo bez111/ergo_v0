@@ -106,17 +106,11 @@
     "noResults": "未找到结果"
   },
   "finalCta": {
-    "title": "加入 Ergo 构建者列表",
-    "description": "每周接收构建者更新：指南、模式和工具。无垃圾邮件。",
-    "social": {
-      "followTitle": "关注每日更新",
-      "twitterAria": "在 Twitter 上关注我们",
-      "telegramAria": "加入我们的 Telegram",
-      "discordAria": "加入我们的 Discord"
-    },
+    "title": "Ergo 开发者资讯",
+    "description": "通过邮件发送指南、合约示例和工具。不发垃圾邮件。",
     "alreadyOnList": {
-      "title": "你已经在列表中 ✓",
-      "subtitle": "感谢你成为 Ergo 构建者社区的一员！"
+      "title": "你已经订阅",
+      "subtitle": "感谢你的关注。"
     },
     "errors": {
       "invalidEmail": "请输入有效的电子邮件地址",
@@ -131,8 +125,8 @@
       "subscribingLabel": "正在订阅..."
     },
     "subscribed": {
-      "label": "✓ 已订阅",
-      "description": "欢迎加入 Ergo 构建者社区！"
+      "label": "订阅成功",
+      "description": "欢迎！下一期会发到你的邮箱。"
     }
   },
   "demoNotice": {

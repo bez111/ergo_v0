@@ -51,7 +51,10 @@
       "constantsInput": "常量（JSON）",
       "editorInput": "ErgoScript 代码编辑器",
       "keywordTags": "ErgoScript 试验场、ErgoScript 编译器、sigma-rust WASM、ErgoTree、P2S 地址、Monaco 编辑器、Fleet SDK 编译器、Ergo 智能合约",
-      "unavailable": "不可用"
+      "unavailable": "不可用",
+      "payOnAcceptance": "验收后付款",
+      "draftKept": "你的草稿已保留。",
+      "backToDraft": "回到我的草稿"
     },
     "services": {
       "textOrHexBytes": "文本或十六进制字节",

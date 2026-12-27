@@ -106,17 +106,11 @@
     "noResults": "No results found"
   },
   "finalCta": {
-    "title": "Join the Ergo Builders List",
-    "description": "Weekly builder updates: guides, patterns, tools. No spam.",
-    "social": {
-      "followTitle": "Follow for daily updates",
-      "twitterAria": "Follow us on Twitter",
-      "telegramAria": "Join our Telegram",
-      "discordAria": "Join our Discord"
-    },
+    "title": "News for builders on Ergo",
+    "description": "Guides, contract examples and tools by email. No spam.",
     "alreadyOnList": {
-      "title": "You're on the list ✓",
-      "subtitle": "Thanks for being part of the Ergo builders community!"
+      "title": "You are on the list",
+      "subtitle": "Thank you for reading along."
     },
     "errors": {
       "invalidEmail": "Please enter a valid email address",
@@ -131,8 +125,8 @@
       "subscribingLabel": "Subscribing..."
     },
     "subscribed": {
-      "label": "✓ Subscribed",
-      "description": "Welcome to the Ergo builders community!"
+      "label": "Subscribed",
+      "description": "Welcome! The next issue will come to you."
     }
   },
   "demoNotice": {

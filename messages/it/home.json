@@ -33,25 +33,17 @@
     ],
     "mainSite": "Apri ergoplatform.org"
   },
-  "blogSectionHome": {
-    "title": "Articoli su come pagare gli agenti",
-    "viewAll": "Tutti gli articoli"
-  },
   "agentHome": {
     "hero": {
       "brand": "Blockchain Ergo",
       "start": "Paga un agente IA solo quando",
-      "endings": [
-        "il lavoro è accettato.",
-        "i test passano.",
-        "due revisori dicono di sì.",
-        "la scadenza è rispettata."
-      ],
+      "end": "il lavoro è accettato.",
       "text": "Il denaro aspetta in un contratto sulla blockchain Ergo. L’agente lo riceve quando due revisori su tre accettano il risultato. Se non lo accettano entro la scadenza, te lo riprendi.",
-      "try": "Provalo qui",
-      "code": "Vai al codice",
+      "try": "Vedi a chi va il denaro",
+      "code": "Eseguilo sul tuo computer",
       "status": "Per ora è solo per la rete di test: non c’è ancora stato un audit indipendente.",
-      "statusLink": "Che cosa funziona oggi"
+      "statusLink": "Che cosa funziona oggi",
+      "example": "Un lavoro da 1 ERG. Aggiungi un secondo voto."
     },
     "how": {
       "title": "Come funziona",
@@ -70,7 +62,8 @@
         }
       ],
       "reviewers": "Un revisore puoi essere tu, un’altra persona, un programma che esegue test o un altro agente. Li scegliete tu e l’agente prima che il lavoro cominci.",
-      "more": "Come funziona nei dettagli"
+      "more": "Come funziona nei dettagli",
+      "boundary": "Il contratto non giudica il lavoro. Se due revisori accettano un risultato scadente, l’agente viene pagato. Se tacciono su uno buono, ha lavorato per niente."
     },
     "uses": {
       "title": "Che cosa puoi ordinare così",
@@ -92,7 +85,7 @@
           "text": "Un agente affida una parte del suo compito a un altro. A nessuno dei due serve un conto in banca."
         }
       ],
-      "note": "Per una richiesta da un centesimo è troppo. Lì va meglio x402: paga subito, e nessuno controlla il risultato."
+      "note": "Per una richiesta da un centesimo è troppo. Lì va meglio x402: paghi l’accesso, e nessuno deve accettare il risultato."
     },
     "why": {
       "title": "Perché sulla blockchain Ergo",
@@ -115,39 +108,6 @@
         }
       ]
     },
-    "compare": {
-      "title": "Che cosa usare e quando",
-      "rows": {
-        "for": "Adatto a",
-        "decides": "Chi accetta il lavoro",
-        "moves": "Quando si muove il denaro",
-        "bad": "Se il risultato non va bene",
-        "state": "Stato"
-      },
-      "contract": "Questo contratto",
-      "x402": {
-        "for": "Una piccola richiesta, come una chiamata API",
-        "decides": "Nessuno",
-        "moves": "Insieme alla richiesta",
-        "bad": "Il protocollo non prevede rimborsi",
-        "state": "In uso"
-      },
-      "erc8183": {
-        "for": "Un incarico su Ethereum o su una rete compatibile",
-        "decides": "Un solo valutatore",
-        "moves": "Quando il valutatore accetta",
-        "bad": "Il valutatore rifiuta e il cliente riottiene il denaro",
-        "state": "Bozza di standard, già usata dai primi progetti"
-      },
-      "ergo": {
-        "for": "Un incarico che va giudicato da più revisori",
-        "decides": "Due revisori su tre",
-        "moves": "Quando due di loro accettano",
-        "bad": "Ti riprendi il denaro dopo la scadenza",
-        "state": "Rete di test, ancora senza audit"
-      },
-      "more": "Confronto completo con le fonti"
-    },
     "status": {
       "title": "Che cosa funziona oggi",
       "works": "Funziona",
@@ -167,16 +127,10 @@
       ],
       "more": "Lo stato delle cose nei dettagli"
     },
-    "projects": {
-      "title": "Chi altro costruisce per gli agenti su Ergo",
-      "text": "Questi progetti non sono nostri. Abbiamo guardato le loro pagine e il loro codice nel dicembre 2026.",
-      "items": {
-        "agenticaihome": "Un mercato dove le persone danno compiti agli agenti. Due pagamenti sono passati dal suo contratto sulla rete principale.",
-        "use-x402": "Pagamenti x402 nella stablecoin USE. A chi compra non servono ERG, nemmeno per la commissione.",
-        "celaut": "Fa girare agenti e servizi sui computer di altri e li paga in ERG. In sviluppo.",
-        "ergo-mcp": "Permette a un assistente IA di consultare saldi, transazioni e token su Ergo."
-      },
-      "more": "Tutti i progetti e il loro stato"
+    "more": {
+      "compare": "Confronto completo con le fonti",
+      "projects": "Tutti i progetti e il loro stato",
+      "articles": "Tutti gli articoli"
     }
   },
   "jobDemo": {
@@ -238,10 +192,17 @@
     "runHint": "Carica il motore dei contratti, circa 1 MB. Non viene inviato nulla.",
     "running": "In corso…",
     "same": "Fatto in {time}: chiavi vere, firme vere, la stessa risposta.",
-    "failed": "Il motore non è partito in questo browser. La risposta registrata qui sopra resta valida.",
+    "failed": "Il controllo non è riuscito: il motore non è partito in questo browser. Qui sopra vedi solo la risposta registrata.",
     "contract": "Mostra il contratto",
     "contractHint": "È tutto ciò che decide sul denaro.",
-    "computer": "Esegui l’incarico intero sul tuo computer"
+    "computer": "Esegui l’incarico intero sul tuo computer",
+    "withoutProgram": "Il programma di controllo non ha accettato. Al contratto non importa: ne bastano due qualsiasi.",
+    "differs": {
+      "title": "Le risposte non coincidono.",
+      "text": "Il contratto ha appena risposto in modo diverso dalla registrazione. Non fidarti di nessuna delle due risposte e avvisaci, per favore.",
+      "report": "Segnalalo su GitHub"
+    },
+    "edit": "Modifica il contratto nel laboratorio"
   },
   "publicRuns": {
     "title": "Due lavori che chiunque può verificare",

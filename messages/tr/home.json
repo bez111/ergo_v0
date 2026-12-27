@@ -33,25 +33,17 @@
     ],
     "mainSite": "ergoplatform.org’u aç"
   },
-  "blogSectionHome": {
-    "title": "Ajanlara ödeme üzerine yazılar",
-    "viewAll": "Tüm yazılar"
-  },
   "agentHome": {
     "hero": {
       "brand": "Ergo blokzinciri",
       "start": "Yapay zekâ ajanına yalnızca",
-      "endings": [
-        "iş kabul edilince ödeyin.",
-        "testler geçince ödeyin.",
-        "iki denetçi onaylayınca ödeyin.",
-        "süreye uyulunca ödeyin."
-      ],
+      "end": "iş kabul edilince ödeyin.",
       "text": "Para, Ergo blokzincirindeki bir sözleşmede bekler. Üç denetçiden ikisi sonucu kabul edince ajan parayı alır. Son tarihe kadar kabul etmezlerse parayı geri alırsınız.",
-      "try": "Burada deneyin",
-      "code": "Kodu alın",
+      "try": "Parayı kimin aldığını görün",
+      "code": "Bilgisayarınızda çalıştırın",
       "status": "Şimdilik yalnızca test ağı için: henüz bağımsız bir denetim yapılmadı.",
-      "statusLink": "Bugün neler çalışıyor"
+      "statusLink": "Bugün neler çalışıyor",
+      "example": "1 ERG değerinde bir iş. İkinci bir oy ekleyin."
     },
     "how": {
       "title": "Nasıl çalışır",
@@ -70,7 +62,8 @@
         }
       ],
       "reviewers": "Denetçi siz, başka bir kişi, test çalıştıran bir program ya da başka bir ajan olabilir. Onları iş başlamadan önce ajanla birlikte seçersiniz.",
-      "more": "Ayrıntılı olarak nasıl çalışır"
+      "more": "Ayrıntılı olarak nasıl çalışır",
+      "boundary": "Sözleşme işi değerlendirmez. İki denetçi kötü bir sonucu kabul ederse ajan parasını alır. İyi bir sonuç hakkında susarlarsa ajan boşuna çalışmış olur."
     },
     "uses": {
       "title": "Bu yolla neler sipariş edebilirsiniz",
@@ -92,7 +85,7 @@
           "text": "Bir ajan işinin bir bölümünü başka bir ajana sipariş eder. İkisinin de banka hesabına ihtiyacı yoktur."
         }
       ],
-      "note": "Bir sentlik bir istek için bu fazla gelir. Orada x402 daha uygundur: hemen öder ve sonucu kimse kontrol etmez."
+      "note": "Bir sentlik bir istek için bu fazla gelir. Orada x402 daha uygundur: erişim için ödersiniz ve sonucu kimsenin kabul etmesi gerekmez."
     },
     "why": {
       "title": "Neden Ergo blokzincirinde",
@@ -115,39 +108,6 @@
         }
       ]
     },
-    "compare": {
-      "title": "Ne zaman hangisi",
-      "rows": {
-        "for": "Şunun için uygun",
-        "decides": "İşi kim kabul eder",
-        "moves": "Para ne zaman gider",
-        "bad": "Sonuç kötüyse",
-        "state": "Durum"
-      },
-      "contract": "Bu sözleşme",
-      "x402": {
-        "for": "Tek bir küçük istek, örneğin bir API çağrısı",
-        "decides": "Hiç kimse",
-        "moves": "İstekle birlikte",
-        "bad": "Protokolde iade yoktur",
-        "state": "Kullanımda"
-      },
-      "erc8183": {
-        "for": "Ethereum’da veya uyumlu bir ağda bir iş",
-        "decides": "Tek bir değerlendirici",
-        "moves": "Değerlendirici kabul edince",
-        "bad": "Değerlendirici reddeder ve müşteri parasını geri alır",
-        "state": "Taslak standart, ilk projeler kullanıyor"
-      },
-      "ergo": {
-        "for": "Birkaç denetçinin değerlendirmesi gereken bir iş",
-        "decides": "Üç denetçiden ikisi",
-        "moves": "İkisi kabul edince",
-        "bad": "Son tarihten sonra parayı geri alırsınız",
-        "state": "Test ağı, henüz denetim yok"
-      },
-      "more": "Kaynaklarıyla tam karşılaştırma"
-    },
     "status": {
       "title": "Bugün neler çalışıyor",
       "works": "Çalışıyor",
@@ -167,16 +127,10 @@
       ],
       "more": "Durumun ayrıntıları"
     },
-    "projects": {
-      "title": "Ergo’da ajanlar için başka kimler geliştiriyor",
-      "text": "Bu projeler bizim değil. Sayfalarına ve kodlarına Aralık 2026’da baktık.",
-      "items": {
-        "agenticaihome": "İnsanların ajanlara görev verdiği bir pazar yeri. Ana ağdaki sözleşmesinden iki ödeme geçti.",
-        "use-x402": "USE sabit parasıyla x402 ödemeleri. Alıcının ERG’ye ihtiyacı yok, ücret için bile.",
-        "celaut": "Ajanları ve hizmetleri başkalarının bilgisayarlarında çalıştırır ve karşılığını ERG ile öder. Geliştiriliyor.",
-        "ergo-mcp": "Bir yapay zekâ asistanının Ergo’daki bakiyelere, işlemlere ve tokenlara bakmasını sağlar."
-      },
-      "more": "Tüm projeler ve durumları"
+    "more": {
+      "compare": "Kaynaklarıyla tam karşılaştırma",
+      "projects": "Tüm projeler ve durumları",
+      "articles": "Tüm yazılar"
     }
   },
   "jobDemo": {
@@ -238,10 +192,17 @@
     "runHint": "Sözleşme motorunu yükler, yaklaşık 1 MB. Hiçbir yere bir şey gönderilmez.",
     "running": "Çalışıyor…",
     "same": "{time} içinde bitti: gerçek anahtarlar, gerçek imzalar, aynı yanıt.",
-    "failed": "Motor bu tarayıcıda başlamadı. Yukarıdaki kayıtlı yanıt yine de doğru.",
+    "failed": "Kontrol yapılamadı: motor bu tarayıcıda başlamadı. Yukarıda gördüğünüz yalnızca kayıtlı yanıt.",
     "contract": "Sözleşmeyi göster",
     "contractHint": "Parayla ilgili kararı veren her şey bu.",
-    "computer": "İşin tamamını bilgisayarınızda çalıştırın"
+    "computer": "İşin tamamını bilgisayarınızda çalıştırın",
+    "withoutProgram": "Kontrol programı kabul etmedi. Sözleşme için fark etmez: herhangi iki kişi yeter.",
+    "differs": {
+      "title": "Yanıtlar farklı.",
+      "text": "Sözleşme az önce kayıttakinden farklı yanıt verdi. İki yanıta da güvenmeyin ve lütfen bize bildirin.",
+      "report": "GitHub’da bildirin"
+    },
+    "edit": "Sözleşmeyi deneme alanında değiştirin"
   },
   "publicRuns": {
     "title": "Herkesin kontrol edebileceği iki iş",

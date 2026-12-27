@@ -106,17 +106,11 @@
     "noResults": "Nenhum resultado encontrado"
   },
   "finalCta": {
-    "title": "Junte-se à Lista de Construtores Ergo",
-    "description": "Atualizações semanais para construtores: guias, padrões, ferramentas. Sem spam.",
-    "social": {
-      "followTitle": "Siga para atualizações diárias",
-      "twitterAria": "Siga-nos no Twitter",
-      "telegramAria": "Entre no nosso Telegram",
-      "discordAria": "Entre no nosso Discord"
-    },
+    "title": "Novidades para quem desenvolve na Ergo",
+    "description": "Guias, exemplos de contratos e ferramentas por e-mail. Sem spam.",
     "alreadyOnList": {
-      "title": "Você está na lista ✓",
-      "subtitle": "Obrigado por fazer parte da comunidade de construtores Ergo!"
+      "title": "Você já está na lista",
+      "subtitle": "Obrigado por acompanhar."
     },
     "errors": {
       "invalidEmail": "Por favor, insira um endereço de email válido",
@@ -131,8 +125,8 @@
       "subscribingLabel": "Inscrevendo..."
     },
     "subscribed": {
-      "label": "✓ Inscrito",
-      "description": "Bem-vindo à comunidade de construtores Ergo!"
+      "label": "Inscrição feita",
+      "description": "Boas-vindas! A próxima edição chega no seu e-mail."
     }
   },
   "demoNotice": {
