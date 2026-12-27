@@ -259,6 +259,11 @@ const nextConfig: NextConfig = {
           destination: '/api/ergo-watch',
         },
       ],
+      // Real files and routes are served before this rule. Any other address that starts with a file name
+      // (/ads.txt, /index.html, /wp-login.php) is not a language: it gets the ready-made "not found" page.
+      afterFiles: [
+        { source: '/:file([^/]*\\.[^/]*)/:rest*', destination: '/en/-/not-found' },
+      ],
     };
   },
 
