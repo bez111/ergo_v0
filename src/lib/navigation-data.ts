@@ -1,4 +1,4 @@
-import { BookOpen, Braces, Code2, Compass, FileCode2, Globe, Newspaper, Terminal, type LucideIcon } from "lucide-react"
+import { BookOpen, Braces, Code2, Compass, FileCode2, Globe, Terminal, Wallet, type LucideIcon } from "lucide-react"
 
 interface NavigationLink {
   label: string
@@ -26,14 +26,15 @@ export const mainNavItems: (NavigationLink | NavigationGroup)[] = [
       { label: "docs", href: "/docs", icon: BookOpen, english: true },
     ],
   },
-  { label: "compare", href: "/agent-economy/vs", english: true },
-  { label: "projects", href: "/agent-economy/projects", english: true },
-  { label: "status", href: "/agent-economy/status", english: true },
+  { label: "compare", href: "/agent-economy/vs" },
+  { label: "projects", href: "/agent-economy/projects" },
+  { label: "status", href: "/agent-economy/status" },
+  { label: "blog", href: "/blog" },
   {
-    label: "more",
+    label: "about",
     children: [
-      { label: "blog", href: "/blog", icon: Newspaper },
       { label: "guides", href: "/start", icon: Compass },
+      { label: "wallets", href: "/wallet", icon: Wallet },
       { label: "mainSite", href: "https://ergoplatform.org/", icon: Globe },
       { label: "ergoDocs", href: "https://docs.ergoplatform.com/", icon: BookOpen, english: true },
     ],

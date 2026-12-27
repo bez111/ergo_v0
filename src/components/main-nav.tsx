@@ -7,7 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation"
 import { isExternal, isNavigationPath, mainNavItems } from "@/lib/navigation-data"
 import { cn } from "@/lib/utils"
 
-const topLink = "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-sm font-medium leading-tight text-neutral-200 transition-colors hover:bg-white/[.07] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 xl:px-3"
+const topLink = "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-sm font-medium leading-tight text-neutral-200 transition-colors hover:bg-white/[.07] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 xl:px-3"
 
 export function MainNav() {
   const t = useTranslations("navigation.menu")
@@ -51,7 +51,7 @@ export function MainNav() {
 
   return (
     <nav ref={nav} aria-label={t("navLabel")} className="relative hidden lg:block">
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-0.5 xl:gap-1">
         {mainNavItems.map(item => (
           <li key={item.label} className="relative">
             {"children" in item ? (
