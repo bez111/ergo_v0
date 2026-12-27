@@ -9,8 +9,11 @@ export const PRICE = 1_000_000_000n
 export const DEADLINE = 100
 export const TOKEN = "03faf2cb329f2e90d6d23b58d91bbb6c046aa143261cc21f52fbe2824bfcbf04"
 
-/** Opens a job in block 50 and moves on, so that the next transaction lands in the given block. */
-export function openJob({ block = 60, tokens = [], reviewers } = {}) {
+/**
+ * Opens a job in block 50 and moves on, so that the next transaction lands in the given block. With "reviewers" a test
+ * can write other keys into the contract than those of the three people.
+ */
+export function openJob({ block = 60, tokens = [], reviewers = (keys) => keys } = {}) {
   // Version 4 is what the main and the test network run today.
   const chain = new MockChain({ height: 49, parameters: { ...BLOCKCHAIN_PARAMETERS, blockVersion: 4 } })
   const names = ["client", "agent", "reviewer 1", "reviewer 2", "reviewer 3"]
@@ -23,7 +26,7 @@ export function openJob({ block = 60, tokens = [], reviewers } = {}) {
     deadline: DEADLINE,
     client: client.key.publicKey,
     agent: agent.key.publicKey,
-    reviewers: reviewers ?? people.map((person) => person.key.publicKey),
+    reviewers: reviewers(people.map((person) => person.key.publicKey)),
   }
   const lockMoney = () => {
     client.addBalance({ nanoergs: PRICE + 2n * FEE, tokens })

@@ -3,7 +3,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { describe, test } from "node:test"
 import { compile } from "@fleet-sdk/compiler"
-import { OutputBuilder, SByte, SColl, TransactionBuilder } from "@fleet-sdk/core"
+import { ErgoAddress, ErgoBox, Network, OutputBuilder, SByte, SColl, TransactionBuilder } from "@fleet-sdk/core"
 import { CONTRACT, FEE, hash, pay, problems, read, refund } from "../job.mjs"
 import { recording } from "../record.mjs"
 import { DEADLINE, PRICE, RESULT, TOKEN, openJob, send } from "../simulation.mjs"
@@ -146,9 +146,8 @@ describe("before starting to work the agent sees", () => {
   }
 
   test("one reviewer listed twice", () => {
-    const [first, second] = job.terms.reviewers
-    const reviewers = [first, first, second]
-    assert.equal(problems(openJob({ reviewers }).box, { ...job.terms, reviewers }).includes("there are not three different reviewers"), true)
+    const { box, terms } = openJob({ reviewers: ([first, second]) => [first, first, second] })
+    assert.deepEqual(problems(box, terms), ["there are not three different reviewers"])
   })
 
   test("the terms, read from the box", () => {
@@ -156,6 +155,25 @@ describe("before starting to work the agent sees", () => {
     assert.equal(deadline, DEADLINE)
     assert.deepEqual(task, hash(job.terms.task))
     assert.deepEqual(agent, job.terms.agent)
+  })
+})
+
+describe("the contract does not check what is written in the box", () => {
+  test("a reviewer who is listed twice decides alone", () => {
+    const job = openJob({ reviewers: ([first, second]) => [first, first, second] })
+    assert.equal(send(job, payout(job), [job.reviewers[0]]), "accepted")
+  })
+
+  test("with fewer than two reviewers the agent cannot be paid", () => {
+    const job = openJob({ reviewers: ([first]) => [first] })
+    refused(job, payout(job), job.reviewers)
+  })
+
+  test("without the keys of the reviewers the money is lost, even for the client", () => {
+    const job = openJob({ block: DEADLINE + 1 })
+    const { transactionId, value, ergoTree, assets, creationHeight, additionalRegisters: { R4, R5 } } = job.box
+    const box = new ErgoBox({ value, ergoTree, assets, creationHeight, additionalRegisters: { R4, R5 } }, transactionId, 0)
+    refused(job, spend({ ...job, box }, { to: job.client }), [job.client])
   })
 })
 
@@ -174,4 +192,10 @@ function spend(job, { to = job.agent, value = PRICE, tokens = job.terms.tokens, 
 
 test("the answers in the demo on ergoblockchain.org are those of this contract", () => {
   assert.deepEqual(JSON.parse(readFileSync(new URL("../recorded.json", import.meta.url), "utf8")), recording())
+})
+
+test("AUDIT.md is about this contract", () => {
+  const text = readFileSync(new URL("../AUDIT.md", import.meta.url), "utf8")
+  const addresses = [Network.Mainnet, Network.Testnet].map((network) => ErgoAddress.fromErgoTree(CONTRACT, network).encode(network))
+  for (const fact of [CONTRACT, recording().fingerprint, ...addresses]) assert.ok(text.includes(fact), `${fact} is missing`)
 })

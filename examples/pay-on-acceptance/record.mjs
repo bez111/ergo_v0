@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { OutputBuilder, SByte, SColl, TransactionBuilder } from "@fleet-sdk/core"
+import { hex } from "@fleet-sdk/crypto"
 import { story } from "./demo.mjs"
 import { CONTRACT, FEE, hash, pay, refund } from "./job.mjs"
 import { DEADLINE, PRICE, RESULT, openJob, send } from "./simulation.mjs"
@@ -34,6 +35,7 @@ const answers = (block) => {
 export const recording = () => ({
   source: readFileSync(new URL("./job-payment.es", import.meta.url), "utf8").trimEnd(),
   ergoTree: CONTRACT,
+  fingerprint: hex.encode(hash(hex.decode(CONTRACT))),
   beforeDeadline: answers(DEADLINE),
   afterDeadline: answers(DEADLINE + 1),
   story: story(),

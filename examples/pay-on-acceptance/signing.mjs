@@ -8,6 +8,9 @@
 //   second reviewer:  const signed = signer.finish(payment, secondKey, { mine, half, first, absent })
 //
 // The finished proof says that two of the three reviewers have accepted. It does not say which two.
+//
+// A promise is good for one signature. Whoever sees two signatures made from the same promise can work out the private
+// key, so if anything goes wrong on the way, throw it away and start again from the first step.
 import { SByte, SColl } from "@fleet-sdk/core"
 import { hash } from "./job.mjs"
 
@@ -40,6 +43,7 @@ export function createSigner(ergo, headers) {
     for (const key of publicKeys) list.add_proposition_from_byte(Uint8Array.from([0xcd, ...key]))
     return list
   }
+  const spent = new Set()
   const isValid = (signed, { inputs }, input = 0) => ergo.verify_tx_input_proof(input, context, signed, inputs, nothing())
 
   /** A reviewer signs only for the result that they have in front of them. */
@@ -75,6 +79,8 @@ export function createSigner(ergo, headers) {
     /** Step 3, second reviewer. The transaction is complete and can be sent to the network. */
     finish(payment, privateKey, { mine, half, first, absent }) {
       const { unsigned, inputs } = job(payment)
+      if (spent.has(mine)) throw new Error("This promise has been used. Make a new one and start again.")
+      spent.add(mine)
       const signature = ergo.Transaction.from_json(half)
       const theirs = ergo.extract_hints(signature, context, inputs, nothing(), people([first]), people([absent])).to_json()
       const own = JSON.parse(mine)

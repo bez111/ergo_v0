@@ -29,6 +29,7 @@ npm start
 | `signing.mjs` | How two reviewers sign one payment, each with their own key on their own computer |
 | `testnet.mjs` | The whole job on the test network |
 | `simulation.mjs` | The simulated blockchain for the demo and the tests |
+| `AUDIT.md` | For auditors: what the contract promises, what it relies on, and how to check it |
 
 ## Use it in your project
 
@@ -69,6 +70,9 @@ const signed = signer.finish(payment, secondKey, { mine, half, first, absent }) 
 A reviewer can be a person, a program that runs tests, or another agent. The signature proves that two of the three
 have accepted. It does not show which two.
 
+`mine` is good for one signature. If the first reviewer does not answer, or anything else goes wrong, throw it away and
+start again with a new promise: two signatures made from the same one give away the private key.
+
 ## What the contract does not do
 
 - It does not judge the work. Two reviewers do, so choose them well: two who act together decide for everybody.
@@ -80,4 +84,4 @@ have accepted. It does not show which two.
 ## Before you use real money
 
 The contract has tests but no independent audit. Use it on the test network, and have it audited before you put
-real money into it.
+real money into it. [`AUDIT.md`](AUDIT.md) is where an auditor can start.

@@ -44,6 +44,21 @@ test("the messages between the reviewers contain no secrets", () => {
   assert.ok(!shared.includes("cmtWithSecret"))
 })
 
+test("a promise is good for one signature only", () => {
+  const { signer, payment, reviewers } = accepting()
+  const [first, second, third] = reviewers
+  const { mine, shared } = signer.promise(payment, keyOf(second))
+  const finish = () =>
+    signer.finish(payment, keyOf(second), {
+      mine,
+      half: signer.accept(payment, keyOf(first), shared),
+      first: first.key.publicKey,
+      absent: third.key.publicKey,
+    })
+  finish()
+  assert.throws(finish, /has been used/)
+})
+
 test("a reviewer does not sign for a result that they have not seen", () => {
   const { signer, payment, reviewers } = accepting()
   assert.throws(() => signer.promise({ ...payment, result: "Something else" }, keyOf(reviewers[0])), /another result/)
