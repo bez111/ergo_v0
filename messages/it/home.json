@@ -242,5 +242,15 @@
     "contract": "Mostra il contratto",
     "contractHint": "È tutto ciò che decide sul denaro.",
     "computer": "Esegui l’incarico intero sul tuo computer"
+  },
+  "publicRuns": {
+    "title": "Due lavori che chiunque può verificare",
+    "accepted": "Accettato in tempo",
+    "missed": "Nessuno ha accettato",
+    "lock": "Il denaro entra nel contratto",
+    "payment": "L’agente viene pagato",
+    "refund": "Il committente riprende il denaro",
+    "about": "Esecuzione del {date} sulla rete di test, con monete di prova. Un solo programma ha recitato tutte e cinque le parti e la traduzione era un testo fisso: questo mostra che cosa fa il contratto, non quanto lavora bene un agente.",
+    "none": "Non abbiamo ancora pubblicato un’esecuzione sulla rete di test. Puoi farne una tua con un solo comando."
   }
 }

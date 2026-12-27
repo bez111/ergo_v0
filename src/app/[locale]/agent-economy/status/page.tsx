@@ -1,94 +1,87 @@
 import type { Metadata } from "next"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { AgentPage, MoreLink, Panel, Section } from "@/components/agents/parts"
-import { publicRuns, testnetTransaction } from "@/data/pay-on-acceptance-runs"
+import { PublicRuns } from "@/components/agents/public-runs"
+import { EXAMPLE_AUDIT, EXAMPLE_CODE } from "@/config/example"
 import { agentPageMetadata } from "@/lib/seo/agent-page"
 import recorded from "../../../../../examples/pay-on-acceptance/recorded.json"
 
 const PATH = "/agent-economy/status"
+const BASIS_REVIEW = "https://github.com/BetterMoneyLabs/basis-tracker/blob/master/specs/PRODUCTION_READINESS_AUDIT.md"
 
 type Params = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params
-  return agentPageMetadata({
-    path: PATH,
-    locale,
-    title: "What works today",
-    description: "What you can use now to pay AI agents on the Ergo blockchain, what has to happen before real money, and what is not ready.",
-  })
+  const t = await getTranslations({ locale, namespace: "statusPage.seo" })
+  return agentPageMetadata({ path: PATH, locale, title: t("title"), description: t("description") })
 }
 
-export default function StatusPage() {
+/** The contract of the home page and Sage are two things, each with its own evidence: keep them apart. */
+export default async function StatusPage({ params }: Params) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations({ locale, namespace: "statusPage" })
+  const menu = await getTranslations({ locale, namespace: "navigation.menu" })
+
   return (
-    <AgentPage
-      crumb="Status"
-      path={PATH}
-      title="What works today"
-      intro="Everything below you can check yourself. The short version: the contract works and has a test for every rule. Until somebody independent has audited it, it is for the test network only."
-    >
-      <Section title="You can use it now">
+    <AgentPage crumb={menu("status")} path={PATH} title={t("title")} intro={t("intro")}>
+      <Section title={t("contract.title")} text={t("contract.text")}>
         <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
           <li>
-            <Panel className="h-full" title="The contract">
-              <p>{recorded.source.split("\n").length} lines. A test for every rule, most of them about things that the contract has to refuse.</p>
-              <MoreLink href="https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance">Code and tests</MoreLink>
+            <Panel className="h-full" title={t("contract.code.title")}>
+              <p>{t("contract.code.text", { lines: recorded.source.split("\n").length })}</p>
+              <MoreLink href={EXAMPLE_CODE} event="example_source">{t("contract.code.link")}</MoreLink>
             </Panel>
           </li>
           <li>
-            <Panel className="h-full" title="The demo in the browser">
-              <p>It makes new keys, signs with them and asks the contract engine that Ergo wallets use. Nothing is sent anywhere.</p>
-              <MoreLink href="/#try">Try it</MoreLink>
+            <Panel className="h-full" title={t("contract.demo.title")}>
+              <p>{t("contract.demo.text")}</p>
+              <MoreLink href="/#try">{t("contract.demo.link")}</MoreLink>
             </Panel>
           </li>
           <li>
-            <Panel className="h-full" title="A whole job on the test network">
-              <p>One command locks test coins, collects two signatures and pays the agent. Every step is a public transaction.</p>
-              {publicRuns.map((run) => (
-                <p key={run.lock} className="mt-2 flex flex-wrap gap-x-6">
-                  <span className="self-center">Our run of {run.date}:</span>
-                  <MoreLink href={testnetTransaction(run.lock)}>the money is locked</MoreLink>
-                  {run.payment && <MoreLink href={testnetTransaction(run.payment)}>the agent is paid</MoreLink>}
-                  {run.refund && <MoreLink href={testnetTransaction(run.refund)}>the client takes it back</MoreLink>}
-                </p>
-              ))}
-              <MoreLink href="/build/quickstart">Quickstart</MoreLink>
+            <Panel className="h-full" title={t("contract.version.title")}>
+              <p>{t("contract.version.text")}</p>
+              <p className="mt-3 break-all font-mono text-sm text-neutral-100">{recorded.fingerprint}</p>
             </Panel>
           </li>
           <li>
-            <Panel className="h-full" title="Sage, an agent that takes test coins">
-              <p>The chat in the corner of this site. It answers some questions for free and others for test ERG. You pay first there: it does not use the contract yet.</p>
-              <MoreLink href="/agent-economy/live">State of its parts</MoreLink>
+            <Panel className="h-full" title={t("contract.audit.title")}>
+              <p>{t("contract.audit.text")}</p>
+              <MoreLink href={EXAMPLE_AUDIT} event="example_audit">{t("contract.audit.link")}</MoreLink>
             </Panel>
           </li>
         </ul>
+        <PublicRuns className="mt-10" invite />
       </Section>
 
-      <Section title="What has to happen before real money">
+      <Section title={t("before.title")}>
         <ol className="grid gap-4 md:grid-cols-3 md:gap-6">
-          <li><Panel className="h-full" title="1. An audit">Somebody independent checks the contract and the library, and publishes what they found.</Panel></li>
-          <li><Panel className="h-full" title="2. One published version">The compiled contract that was audited gets a fixed address, so that everybody can see that they use this very one.</Panel></li>
-          <li><Panel className="h-full" title="3. A first small job">One job with a small amount on the main network, with all its transactions in the open.</Panel></li>
+          {[0, 1, 2].map((step) => (
+            <li key={step}><Panel className="h-full" title={`${step + 1}. ${t(`before.items.${step}.title`)}`}>{t(`before.items.${step}.text`)}</Panel></li>
+          ))}
         </ol>
-        <p className="mt-6 flex flex-col items-start gap-x-8 sm:flex-row">
-          <MoreLink href="/agent-economy/trust">Conditions for the main network in detail</MoreLink>
-          <MoreLink href="/agent-economy/review-pack">Material for auditors</MoreLink>
+      </Section>
+
+      <Section title={t("sage.title")} text={t("sage.text")}>
+        <p className="flex flex-col items-start gap-x-8 gap-y-1 sm:flex-row sm:flex-wrap">
+          <MoreLink href="/agent-economy/live">{t("sage.live")}</MoreLink>
+          <MoreLink href="/agent-economy/trust">{t("sage.trust")}</MoreLink>
+          <MoreLink href="/agent-economy/review-pack">{t("sage.review")}</MoreLink>
         </p>
       </Section>
 
-      <Section title="Not ready">
+      <Section title={t("notReady.title")}>
         <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
-          <li>
-            <Panel className="h-full" title="Credit between agents">
-              <p>It depends on Basis, a project of others. The review in its repository, last updated on 26 September 2026, says “not production ready”.</p>
-              <MoreLink href="https://github.com/BetterMoneyLabs/basis-tracker/blob/master/specs/PRODUCTION_READINESS_AUDIT.md">The review</MoreLink>
-            </Panel>
-          </li>
-          <li>
-            <Panel className="h-full" title="A register of agents, jobs and reputation">
-              <p>The pages exist, but so far they contain only templates and our own examples.</p>
-              <MoreLink href="/agents/registry">Look at the draft</MoreLink>
-            </Panel>
-          </li>
+          {([["credit", BASIS_REVIEW], ["register", "/agents/registry"]] as const).map(([item, href]) => (
+            <li key={item}>
+              <Panel className="h-full" title={t(`notReady.${item}.title`)}>
+                <p>{t(`notReady.${item}.text`)}</p>
+                <MoreLink href={href}>{t(`notReady.${item}.link`)}</MoreLink>
+              </Panel>
+            </li>
+          ))}
         </ul>
       </Section>
     </AgentPage>

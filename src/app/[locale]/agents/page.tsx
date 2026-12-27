@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { AgentPage, Code, MoreLink, Panel, Section } from "@/components/agents/parts"
+import { EXAMPLE_CODE } from "@/config/example"
 import { agentPageMetadata } from "@/lib/seo/agent-page"
 
 const PATH = "/agents"
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 const reading = [
   { href: "/llms.txt", label: "llms.txt", text: "The site in one short text, with links." },
   { href: "/llms-full.txt", label: "llms-full.txt", text: "The same with the whole contract, code and a glossary." },
-  { href: "https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance", label: "The example on GitHub", text: "The contract, a JavaScript library and tests." },
+  { href: EXAMPLE_CODE, label: "The example on GitHub", text: "The contract, a JavaScript library and tests." },
 ]
 
 const addresses = [

@@ -242,5 +242,15 @@
     "contract": "Sözleşmeyi göster",
     "contractHint": "Parayla ilgili kararı veren her şey bu.",
     "computer": "İşin tamamını bilgisayarınızda çalıştırın"
+  },
+  "publicRuns": {
+    "title": "Herkesin kontrol edebileceği iki iş",
+    "accepted": "Zamanında kabul edildi",
+    "missed": "Kimse kabul etmedi",
+    "lock": "Para sözleşmede",
+    "payment": "Ajana ödeme yapılır",
+    "refund": "Müşteri parayı geri alır",
+    "about": "{date} tarihli çalıştırma, test ağında, test paralarıyla. Beş rolü de tek bir program oynadı ve çeviri hazır bir metindi: bu, sözleşmenin ne yaptığını gösterir, bir ajanın ne kadar iyi çalıştığını değil.",
+    "none": "Test ağında henüz bir çalıştırma yayımlamadık. Kendinizinkini tek komutla yapabilirsiniz."
   }
 }

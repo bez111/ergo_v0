@@ -27,6 +27,7 @@ const { outputText } = ts.transpileModule(readFileSync(join(ROOT, "src/data/agen
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 })
 const { agentProjects, projectsChecked } = await import(`data:text/javascript,${encodeURIComponent(outputText)}`)
+const { projectsPage } = JSON.parse(readFileSync(join(ROOT, "messages/en/agent-economy.json"), "utf8"))
 
 const MAX_WORDS_PER_CHUNK = 450
 const CHUNK_OVERLAP_WORDS = 60
@@ -126,7 +127,16 @@ const CURATED = [
     title: "What works today and what does not",
     tags: "status, audit, real money, main network, roadmap, ready",
     content:
-      "What can be used now: the contract, with a test for every rule; a demo on the home page that runs the real contract in the browser; a whole job on your own computer and a script for the test network; and Sage, the assistant on this site, which takes test coins for harder questions. What has to happen before real money: first an independent audit of the contract and the library, then one published version of the compiled contract, then a small first job on the main network with all its transactions in the open. Not ready: credit between agents, because Basis, the project it depends on, says about itself that it is not production ready; and a register of agents, jobs and reputation, which so far contains only sample data.",
+      "What can be used now: the contract, with a test for every rule; a demo on the home page that runs the real contract in the browser; and a whole job on your own computer, with a script for the test network. Every job uses the same compiled contract, and the page names its fingerprint. There has been no independent audit yet: AUDIT.md in the folder of the example says what the contract promises, what it relies on and how to check it. What has to happen before real money: first an independent audit of the contract and the library, then one published version of the compiled contract, then a small first job on the main network with all its transactions in the open. Sage, the assistant on this site, is something else: it takes test coins for harder questions, you pay first there, it does not use this contract, and it has its own evidence and its own material for auditors. Not ready: credit between agents, because Basis, the project it depends on, says about itself that it is not production ready; and a register of agents, jobs and reputation, which so far contains only templates and our own examples.",
+  },
+  {
+    id: "page:agent-architecture",
+    type: "page",
+    url: "/agent-economy/architecture",
+    title: "Beyond one payment: what agents need to work for each other",
+    tags: "architecture, agreement, receipt, limits, credit, reputation, verification, settlement, Accord, Basis",
+    content:
+      "One job passes seven stations: order, agreement, money locked, work, check, payment and receipt. The contract on the home page takes care of three of them: the locked money, the check by two of three reviewers, and the payment. The agreement is a draft format called Accord Protocol, for test networks only. Receipts were written by Sage on the test network in May 2026. Limits for an agent with a wallet are a draft of rules with a check that can be tried. Programs find services, prices and receipts through a server for the Model Context Protocol (MCP) and open addresses. Credit between agents depends on Basis, a project of others that calls itself not ready for production. For reputation this site has only drafts; the Sigma Reputation System, made by others, is a contract and a library for it. The next step is real work: an agent does a job that somebody needs, and people and programs that do not depend on each other check the result.",
   },
   {
     id: "page:agent-compare",
@@ -135,7 +145,7 @@ const CURATED = [
     title: "x402, MPP, AP2, ERC-8183 and this contract compared",
     tags: "compare, x402, MPP, AP2, ERC-8183, Stripe, Ethereum, evaluator, escrow",
     content:
-      "x402 is for one small request, such as an API call: the money moves with the request, nobody checks the result, and the protocol has no refund. MPP, made by Stripe and Tempo, is for many small payments in a row. AP2 is a signed proof of what a person has allowed an agent to buy; it moves no money itself. ERC-8183 is a draft standard for contracts on Ethereum and compatible networks that hold the money for a job: one evaluator accepts or rejects, and after a rejection the client gets the money back at once. The contract on Ergo is for jobs that several reviewers should judge: two of three accept, the proof does not show which two, every job has a box of its own, and the client gets the money back after the deadline. For real money today, look for an audited contract, for example among those that follow ERC-8183: the one on Ergo is not audited yet.",
+      "x402 is for access to a service, such as an API call: the client pays with each request, or makes a deposit from which many requests are settled at once. The protocol does not judge the result: what is left of a deposit can come back, what was used does not. MPP, made by Stripe and Tempo, is for many small payments in a row. AP2 is a signed proof of what a person has allowed an agent to buy; it moves no money itself. ERC-8183 is a draft standard for contracts on Ethereum and compatible networks that hold the money for a job: one evaluator accepts or rejects, which can be the client, another address or a contract that asks several people, and after a rejection the client gets the money back at once. The contract on Ergo is for jobs that several reviewers should judge: two of three accept, the proof does not show which two, every job has a box of its own, and if the agent has not been paid by the deadline, the client takes the money back. For real money today, look for an audited contract, for example among those that follow ERC-8183: the one on Ergo is not audited yet.",
   },
   {
     id: "page:agent-projects",
@@ -143,7 +153,7 @@ const CURATED = [
     url: "/agent-economy/projects",
     title: `Projects for AI agents on Ergo, checked on ${projectsChecked}`,
     tags: `projects, ecosystem, ${agentProjects.map(({ name }) => name).join(", ")}`,
-    content: agentProjects.map(({ name, what, state, ours }) => `${name}${ours ? " (made by the author of this site)" : ""}: ${what} ${state}`).join(" "),
+    content: agentProjects.map(({ slug, name, ours }) => `${name}${ours ? " (made by the author of this site)" : ""}: ${projectsPage.items[slug].what} ${projectsPage.items[slug].state}`).join(" "),
   },
   {
     id: "page:build-agent-payments",

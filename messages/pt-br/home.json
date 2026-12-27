@@ -242,5 +242,15 @@
     "contract": "Mostrar o contrato",
     "contractHint": "Isto é tudo o que decide sobre o dinheiro.",
     "computer": "Rodar o trabalho inteiro no seu computador"
+  },
+  "publicRuns": {
+    "title": "Dois trabalhos que qualquer pessoa pode conferir",
+    "accepted": "Aceito no prazo",
+    "missed": "Ninguém aceitou",
+    "lock": "O dinheiro entra no contrato",
+    "payment": "O agente recebe",
+    "refund": "O cliente pega o dinheiro de volta",
+    "about": "Execução de {date} na rede de testes, com moedas de teste. Um único programa fez os cinco papéis, e a tradução era um texto fixo: isso mostra o que o contrato faz, não se um agente trabalha bem.",
+    "none": "Ainda não publicamos uma execução na rede de testes. Você pode fazer a sua com um único comando."
   }
 }

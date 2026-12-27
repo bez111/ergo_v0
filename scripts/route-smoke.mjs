@@ -25,6 +25,7 @@ const okRoutes = [
   "/agent-economy/launch-kit",
   "/agent-economy/proofs",
   "/agent-economy/status",
+  "/agent-economy/architecture",
   "/agent-economy/discovery.schema.v0.json",
   "/agent-economy/roadmap.schema.v0.json",
   "/agent-economy/agent-reputation.schema.v0.json",

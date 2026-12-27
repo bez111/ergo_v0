@@ -10,6 +10,8 @@ interface CopyButtonProps {
   variant?: "default" | "inline"
   /** What the icon button is called on pages in other languages. */
   labels?: { copy: string; copied: string }
+  /** What a click counts as, if the visitor allows statistics. */
+  event?: string
 }
 
 export const CopyButton: React.FC<CopyButtonProps> = ({ 
@@ -18,6 +20,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
   size = "md",
   variant = "default",
   labels = { copy: "Copy code to clipboard", copied: "Code copied to clipboard" },
+  event,
 }) => {
   const [copied, setCopied] = React.useState(false)
 
@@ -68,6 +71,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
   return (
     <button
       onClick={handleCopy}
+      data-event={event}
       className={`${sizeClasses[size]} rounded bg-neutral-800 hover:bg-neutral-700 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center ${className}`}
       aria-label={copied ? labels.copied : labels.copy}
     >

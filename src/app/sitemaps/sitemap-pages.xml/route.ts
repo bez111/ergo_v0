@@ -37,6 +37,7 @@ export async function GET() {
     { url: '/build/ergo-connect', priority: 0.85, changefreq: 'weekly' as const },
     // Agent Economy & Build
     { url: '/agent-economy', priority: 0.9, changefreq: 'weekly' as const },
+    { url: '/agent-economy/architecture', priority: 0.8, changefreq: 'monthly' as const },
     { url: '/agent-economy/live', priority: 0.9, changefreq: 'hourly' as const },
     { url: '/agent-economy/first-receipt', priority: 0.9, changefreq: 'weekly' as const },
     { url: '/agent-economy/launch-kit', priority: 0.9, changefreq: 'weekly' as const },

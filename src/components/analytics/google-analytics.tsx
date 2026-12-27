@@ -52,6 +52,17 @@ export function GoogleAnalytics() {
     }
   }, [hidden, pathname])
 
+  // A click on something with a data-event counts as an event of that name.
+  useEffect(() => {
+    if (hidden) return
+    const count = ({ target }: MouseEvent) => {
+      const name = target instanceof Element && target.closest<HTMLElement>("[data-event]")?.dataset.event
+      if (name && hasAnalyticsConsent()) window.gtag?.("event", name)
+    }
+    document.addEventListener("click", count)
+    return () => document.removeEventListener("click", count)
+  }, [hidden])
+
   if (!GA_ID || hidden) return null
   return <>
     <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

@@ -13,6 +13,7 @@ import {
 } from "lucide-react"
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
+import { EXAMPLE_AUDIT } from "@/config/example"
 import { Link } from "@/i18n/navigation"
 import { agentEconomyReviewPack } from "@/lib/agent-economy/review-pack"
 import { agentPageMetadata } from "@/lib/seo/agent-page"
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return agentPageMetadata({
     path: "/agent-economy/review-pack",
     locale,
-    title: "Material for auditors",
+    title: "Sage: material for auditors",
     description: "What there is to check in Sage and its contracts on the test network: the scope, the files, the commands and the conditions for real money.",
   })
 }
@@ -58,10 +59,13 @@ export default async function AgentEconomyReviewPackPage({ params }: { params: P
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  Material for auditors.
+                  Sage: material for auditors.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
                   For everybody who wants to check Sage and its contracts on the test network: the scope, the files, the commands and the conditions for real money. This is not an audit report.
+                </p>
+                <p className="mt-4 max-w-3xl text-lg leading-relaxed text-neutral-300">
+                  The contract from the home page, which pays an agent for accepted work, is another one. It has <Link href={EXAMPLE_AUDIT} target="_blank" rel="noopener noreferrer" className="text-orange-300 underline underline-offset-4 hover:text-orange-100">a page for auditors of its own</Link>.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link

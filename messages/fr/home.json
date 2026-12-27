@@ -242,5 +242,15 @@
     "contract": "Voir le contrat",
     "contractHint": "C’est tout ce qui décide de l’argent.",
     "computer": "Exécuter la commande entière sur votre ordinateur"
+  },
+  "publicRuns": {
+    "title": "Deux travaux que chacun peut vérifier",
+    "accepted": "Accepté à temps",
+    "missed": "Personne n’a accepté",
+    "lock": "L’argent entre dans le contrat",
+    "payment": "L’agent est payé",
+    "refund": "Le client reprend l’argent",
+    "about": "Exécution du {date} sur le réseau de test, avec des pièces de test. Un seul programme a joué les cinq rôles, et la traduction était un texte fixe : cela montre ce que fait le contrat, pas la qualité du travail d’un agent.",
+    "none": "Nous n’avons pas encore publié d’exécution sur le réseau de test. Vous pouvez lancer la vôtre avec une seule commande."
   }
 }

@@ -17,6 +17,7 @@ export default async function HowItWorksPage({ params }: Params) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: "agentEconomy" })
+  const beyond = await getTranslations({ locale, namespace: "architecturePage" })
 
   return (
     <AgentPage
@@ -59,7 +60,7 @@ export default async function HowItWorksPage({ params }: Params) {
         </ul>
       </Section>
 
-      <Section title={t("reviewers.title")}>
+      <Section id="reviewers" title={t("reviewers.title")}>
         <ul className="max-w-3xl space-y-4 text-lg leading-relaxed text-neutral-200">
           {[0, 1, 2, 3].map((item) => <li key={item} className="border-l-2 border-orange-500/60 pl-5">{t(`reviewers.items.${item}`)}</li>)}
         </ul>
@@ -77,6 +78,7 @@ export default async function HowItWorksPage({ params }: Params) {
         <p className="flex flex-col items-start gap-x-8 gap-y-1 sm:flex-row sm:flex-wrap">
           <MoreLink href="/build/quickstart">{t("next.code")}</MoreLink>
           <MoreLink href="/agent-economy/vs">{t("next.compare")}</MoreLink>
+          <MoreLink href="/agent-economy/architecture">{beyond("title")}</MoreLink>
         </p>
       </Section>
     </AgentPage>

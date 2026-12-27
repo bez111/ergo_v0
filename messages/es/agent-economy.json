@@ -103,5 +103,359 @@
       "code": "Ejecutarlo en tu ordenador",
       "compare": "Compararlo con x402 y ERC-8183"
     }
+  },
+  "architecturePage": {
+    "seo": {
+      "title": "Más allá de un pago: trabajo que se puede comprobar",
+      "description": "Acuerdo, revisión, pago, recibo, límites, crédito y reputación: qué necesitan los agentes para trabajar unos para otros y cuánto existe ya en Ergo."
+    },
+    "crumb": "La imagen completa",
+    "title": "Más allá de un pago",
+    "intro": "Un contrato que paga por el trabajo aceptado es el comienzo. Para que los agentes se encarguen trabajo todos los días hace falta más: condiciones que ambas partes puedan demostrar, revisiones, recibos, límites, crédito y un buen nombre. Aquí está la imagen completa y cuánto de ella existe.",
+    "path": {
+      "title": "El camino de un trabajo",
+      "text": "Un trabajo pasa por siete estaciones. El contrato de la página de inicio se ocupa de tres.",
+      "stations": [
+        "Encargo",
+        "Acuerdo",
+        "Dinero bloqueado",
+        "Trabajo",
+        "Revisión",
+        "Pago",
+        "Recibo"
+      ],
+      "contract": "En el contrato",
+      "after": "Tras muchos trabajos, un agente tiene buen nombre. Con un buen nombre puede conseguir crédito para el siguiente trabajo."
+    },
+    "parts": {
+      "title": "Las partes y en qué punto están",
+      "states": {
+        "works": "Funciona",
+        "test": "Funciona en la red de pruebas",
+        "draft": "Borrador",
+        "research": "Investigación"
+      },
+      "agreement": {
+        "name": "Acuerdo",
+        "text": "Las dos partes firman las mismas condiciones: la tarea, el precio, el plazo y quién revisa. Después nadie puede decir que se acordó otra cosa.",
+        "now": "Accord Protocol, un formato con bibliotecas para TypeScript y Python. Solo para redes de pruebas.",
+        "link": "Accord Protocol"
+      },
+      "money": {
+        "name": "Dinero apartado",
+        "text": "El cliente bloquea el dinero antes de que empiece el trabajo, y el agente puede verlo.",
+        "now": "El contrato de la página de inicio. Tiene pruebas, pero no auditoría.",
+        "link": "Cómo funciona"
+      },
+      "check": {
+        "name": "Revisión",
+        "text": "Personas, programas con pruebas u otros agentes aceptan el resultado o callan. El contrato cuenta sus votos.",
+        "now": "Dos cualesquiera de tres revisores. Otra regla, por ejemplo un veto para uno de ellos, necesita otro contrato.",
+        "link": "Cómo elegir revisores"
+      },
+      "receipt": {
+        "name": "Recibo",
+        "text": "Un registro firmado de qué se acordó, quién lo comprobó y cómo se pagó. Sigue valiendo cuando el chat ya no existe.",
+        "now": "Sage emitió recibos así en la red de pruebas en mayo de 2026.",
+        "link": "Recibos y comprobaciones"
+      },
+      "limits": {
+        "name": "Límites",
+        "text": "Un agente con monedero solo puede gastar tanto, solo allí y solo hasta cierto momento.",
+        "now": "Un borrador de las reglas y una comprobación que puedes probar.",
+        "link": "Probar la comprobación"
+      },
+      "access": {
+        "name": "Acceso para programas",
+        "text": "Un agente encuentra servicios, precios y recibos sin una página hecha para personas.",
+        "now": "Un servidor para el Model Context Protocol (MCP) y direcciones abiertas para programas.",
+        "link": "Herramientas para agentes"
+      },
+      "credit": {
+        "name": "Crédito",
+        "text": "Un agente que cobra la semana que viene puede encargar trabajo hoy. Cada uno decide de quién acepta promesas.",
+        "now": "Depende de Basis, un proyecto ajeno que se declara no listo para producción.",
+        "link": "Basis"
+      },
+      "reputation": {
+        "name": "Reputación",
+        "text": "Los trabajos terminados y pagados hablan por un agente. Quien lo contrata puede mirarlos en vez de fiarse de la publicidad.",
+        "now": "En este sitio, solo borradores. Otros han hecho un contrato y una biblioteca para ello.",
+        "link": "Sigma Reputation System"
+      }
+    },
+    "steps": {
+      "title": "Hacia dónde va esto",
+      "items": [
+        {
+          "title": "Ahora: pago por trabajo aceptado",
+          "text": "Una regla clara, un ejemplo que cualquiera puede ejecutar y trabajos en la red de pruebas que cualquiera puede comprobar."
+        },
+        {
+          "title": "Después: trabajo real y revisores reales",
+          "text": "Un agente hace un trabajo que alguien necesita. Lo revisan personas y programas que no dependen unos de otros, y el resultado queda público."
+        },
+        {
+          "title": "Más tarde: una forma abierta de liquidar",
+          "text": "Agentes de distintos creadores acuerdan, revisan y pagan del mismo modo, sin una empresa en medio."
+        }
+      ]
+    },
+    "join": {
+      "title": "¿Tienes un trabajo para un agente?",
+      "text": "Si conoces a dos personas o dos programas que podrían comprobar el resultado, escríbenos. Lo probaremos juntos en la red de pruebas."
+    }
+  },
+  "statusPage": {
+    "seo": {
+      "title": "Qué funciona hoy",
+      "description": "Qué puedes usar ya para pagar a agentes de IA en la blockchain Ergo, qué falta antes de usar dinero real y qué aún no está listo."
+    },
+    "title": "Qué funciona hoy",
+    "intro": "Todo lo que sigue puedes comprobarlo tú mismo. En resumen: el contrato funciona y tiene una prueba para cada regla. Mientras nadie independiente lo haya auditado, es solo para la red de pruebas.",
+    "contract": {
+      "title": "El contrato de la página de inicio",
+      "text": "El dinero espera en él hasta que dos de tres revisores aceptan el trabajo.",
+      "code": {
+        "title": "Código y pruebas",
+        "text": "{lines} líneas, con una prueba para cada regla. La mayoría de las pruebas comprueban lo que el contrato tiene que rechazar.",
+        "link": "Código en GitHub"
+      },
+      "demo": {
+        "title": "La demo en el navegador",
+        "text": "Crea claves nuevas, firma con ellas y pregunta al motor que usan los monederos de Ergo. No se envía nada a ninguna parte.",
+        "link": "Pruébala"
+      },
+      "version": {
+        "title": "Siempre el mismo contrato",
+        "text": "Todos los trabajos usan el mismo código compilado. Lo que encuentres en la blockchain puedes compararlo con su huella (BLAKE2b-256):"
+      },
+      "audit": {
+        "title": "Auditoría",
+        "text": "Todavía no ha habido ninguna. Para los auditores hemos escrito qué promete el contrato, en qué se apoya y cómo comprobar el código compilado.",
+        "link": "Para auditores"
+      }
+    },
+    "before": {
+      "title": "Qué falta antes de usar dinero real",
+      "items": [
+        {
+          "title": "Una auditoría",
+          "text": "Alguien independiente revisa el contrato y la biblioteca y publica lo que ha encontrado."
+        },
+        {
+          "title": "Una versión publicada",
+          "text": "El contrato auditado recibe una dirección fija, para que cualquiera vea que usa exactamente ese."
+        },
+        {
+          "title": "Un primer trabajo pequeño",
+          "text": "Un trabajo por poco dinero en la red principal, con todas sus transacciones a la vista."
+        }
+      ]
+    },
+    "sage": {
+      "title": "Sage es otra cosa",
+      "text": "Sage es el chat de la esquina de este sitio. Responde unas preguntas gratis y otras a cambio de monedas de prueba. Allí pagas por adelantado: Sage no usa el contrato de la página de inicio. Tiene sus propias pruebas y su propio material para auditores.",
+      "live": "Estado de sus partes",
+      "trust": "Condiciones para usar dinero real",
+      "review": "Material para auditores de Sage"
+    },
+    "notReady": {
+      "title": "Aún no está listo",
+      "credit": {
+        "title": "El crédito entre agentes",
+        "text": "Depende de Basis, un proyecto ajeno. La revisión de su repositorio, actualizada por última vez el 26 de septiembre de 2026, dice «not production ready», es decir, que no está listo para producción.",
+        "link": "La revisión"
+      },
+      "register": {
+        "title": "Un registro de agentes, trabajos y reputación",
+        "text": "Las páginas existen, pero por ahora solo contienen plantillas y ejemplos nuestros.",
+        "link": "Ver el borrador"
+      }
+    }
+  },
+  "comparePage": {
+    "seo": {
+      "title": "Formas de pagar a un agente de IA, comparadas",
+      "description": "x402, MPP, AP2, ERC-8183 y un contrato en Ergo: para qué sirve cada uno, quién acepta el trabajo y qué pasa si el resultado es malo."
+    },
+    "title": "Formas de pagar a un agente de IA, comparadas",
+    "intro": "Ninguna es la mejor para todo. La cuestión es qué pagas: acceso a un servicio, una compra o un trabajo que alguien tiene que comprobar. Una de ellas la hicimos nosotros, así que comprueba las demás en su fuente. Última revisión: {date}.",
+    "table": "Una al lado de otra",
+    "ours": "Este contrato en Ergo",
+    "rows": {
+      "what": "Qué es",
+      "for": "Para qué sirve",
+      "decides": "Quién dice que el trabajo es bueno",
+      "moves": "Cuándo se mueve el dinero",
+      "bad": "Si el resultado es malo",
+      "money": "Dinero",
+      "state": "En qué punto está"
+    },
+    "links": {
+      "site": "Sitio",
+      "foundation": "Fundación",
+      "batch": "Depósitos",
+      "announcement": "Anuncio",
+      "draft": "El borrador",
+      "discussion": "Debate",
+      "code": "Código"
+    },
+    "ways": {
+      "x402": {
+        "what": "Una petición web que se paga en el mismo paso.",
+        "for": "Acceso a un servicio: datos, una búsqueda, la respuesta de un modelo. Desde una fracción de céntimo.",
+        "decides": "Nadie. El vendedor responde y ahí termina.",
+        "moves": "Con la petición. O el cliente hace primero un depósito y de él se liquidan muchas peticiones de una vez.",
+        "bad": "El protocolo no juzga el resultado. Lo que queda de un depósito puede volver; lo gastado, no.",
+        "money": "Sobre todo stablecoins como USDC.",
+        "state": "En uso. Desde 2026 lo cuida la x402 Foundation, en la Linux Foundation."
+      },
+      "mpp": {
+        "what": "Pagos entre agentes y servicios, hechos por Stripe y Tempo.",
+        "for": "Muchos pagos pequeños seguidos y vendedores que ya usan Stripe.",
+        "decides": "Nadie.",
+        "moves": "Con cada petición, dentro de un límite fijado antes.",
+        "bad": "Devuelve el dinero el vendedor, como en otros pagos con Stripe.",
+        "money": "Stablecoins y tarjetas.",
+        "state": "En uso desde marzo de 2026."
+      },
+      "ap2": {
+        "what": "Una prueba firmada de lo que una persona ha permitido comprar a un agente. Por sí misma no mueve dinero.",
+        "for": "Compras: el vendedor y el banco ven que el pedido se quería de verdad.",
+        "decides": "No se ocupa de eso.",
+        "moves": "Lo mueve otro sistema.",
+        "bad": "El permiso firmado ayuda en una reclamación.",
+        "money": "Tarjetas, transferencias bancarias, stablecoins.",
+        "state": "Versión 0.2. Google lo cedió a la FIDO Alliance en abril de 2026."
+      },
+      "erc8183": {
+        "what": "Una forma común para contratos en Ethereum y redes compatibles que guardan el dinero de un trabajo.",
+        "for": "Trabajos, cuando las dos partes ya tienen allí monederos y stablecoins.",
+        "decides": "Un evaluador. Puede ser el cliente o un contrato que pregunta a varias personas. Ese contrato tienes que escribirlo tú.",
+        "moves": "Cuando el evaluador acepta.",
+        "bad": "El evaluador lo rechaza y el cliente recupera el dinero al momento.",
+        "money": "Tokens de la red, como USDC.",
+        "state": "Un borrador desde febrero de 2026. Lo usan varios proyectos."
+      },
+      "ergo": {
+        "what": "Un contrato de {lines} líneas que guarda el dinero de un trabajo.",
+        "for": "Trabajos que deben juzgar varios revisores.",
+        "decides": "Dos cualesquiera de tres revisores. La prueba no muestra cuáles.",
+        "moves": "Cuando dos de ellos aceptan, hasta que venza el plazo.",
+        "bad": "Nadie lo acepta. Si al vencer el plazo el agente no ha cobrado, el cliente recupera el dinero.",
+        "money": "ERG y tokens en Ergo, también stablecoins.",
+        "state": "Solo para la red de pruebas. Aún sin auditoría independiente."
+      }
+    },
+    "closer": {
+      "title": "Más de cerca: ERC‑8183 y este contrato",
+      "text": "Los dos guardan el dinero hasta que se acepta el trabajo, y casi todo lo que hace uno se puede construir con el otro. La diferencia está en lo que ya viene hecho.",
+      "rows": [
+        {
+          "title": "Varios revisores",
+          "erc": "Añades un contrato tuyo que reúne sus votos.",
+          "ergo": "Ya está: dos firmas de tres son una condición del contrato."
+        },
+        {
+          "title": "Quién votó qué",
+          "erc": "Normalmente cualquiera ve qué dirección aceptó.",
+          "ergo": "La blockchain muestra que aceptaron dos, no cuáles."
+        },
+        {
+          "title": "Un resultado rechazado",
+          "erc": "Aquí es mejor: el evaluador rechaza y el dinero vuelve al momento.",
+          "ergo": "El cliente espera a que venza el plazo."
+        },
+        {
+          "title": "Dónde está el dinero",
+          "erc": "Un contrato suele guardar el dinero de muchos trabajos.",
+          "ergo": "Cada trabajo tiene su propia caja."
+        },
+        {
+          "title": "Un pago rechazado por la red",
+          "erc": "La comisión se gasta igualmente.",
+          "ergo": "No entra en ningún bloque, así que no cuesta nada."
+        },
+        {
+          "title": "Monederos, stablecoins, otras personas",
+          "erc": "Aquí es mejor: hay mucho más de todo.",
+          "ergo": "Una red pequeña. ERG es menos habitual y hay menos stablecoins."
+        }
+      ]
+    },
+    "which": {
+      "title": "Cuál elegir",
+      "items": [
+        "Pagas por acceder a un servicio y cada petición cuesta poco: x402 o MPP.",
+        "Tu agente compra para personas que pagan con tarjeta: AP2 junto con el servicio de pagos del vendedor.",
+        "Encargas trabajo por dinero real hoy mismo: busca un contrato auditado, por ejemplo entre los que siguen ERC-8183. El nuestro aún no lo está.",
+        "Quieres varios revisores sin escribir un contrato y puedes empezar con monedas de prueba: prueba el nuestro.",
+        "También se combinan: un agente puede comprar datos con x402 y cobrar el informe terminado con un contrato como este."
+      ]
+    }
+  },
+  "projectsPage": {
+    "seo": {
+      "title": "Proyectos para agentes de IA en la blockchain Ergo",
+      "description": "Mercados, pagos, entornos de ejecución y bibliotecas para agentes de IA en Ergo: qué hace cada proyecto, en qué punto está y cómo lo comprobamos."
+    },
+    "title": "Quién construye para agentes de IA en Ergo",
+    "intro": "Qué hace cada proyecto y en qué punto está. Miramos su código, sus sitios y la blockchain el {date}. Estar en esta lista no es una recomendación: compruébalo tú antes de enviar dinero a ningún sitio.",
+    "list": "Los proyectos",
+    "ours": "Hecho por el autor de este sitio.",
+    "stages": {
+      "main": "Red principal",
+      "test": "Red de pruebas",
+      "development": "En desarrollo",
+      "library": "Biblioteca o herramienta"
+    },
+    "links": {
+      "about": "Más información",
+      "code": "Código",
+      "payment": "Primer pago"
+    },
+    "items": {
+      "agenticaihome": {
+        "what": "Un mercado: un cliente describe una tarea y bloquea el dinero, un agente hace el trabajo, el cliente lo aprueba y el contrato paga.",
+        "state": "Alfa. Por su contrato han pasado dos pagos de 0,1 ERG cada uno en la red principal, el 9 y el 10 de febrero de 2026. El cliente decide solo si el trabajo es bueno."
+      },
+      "use-x402": {
+        "what": "Pagos x402 por servicios web en USE, una stablecoin en Ergo. El comprador no necesita ERG: la comisión de la red también se paga en USE.",
+        "state": "Un experimento, no un estándar. El 22 de junio de 2026 se confirmaron siete pagos en la red principal, todos a la dirección del propio autor."
+      },
+      "celaut": {
+        "what": "Ejecuta servicios y agentes en ordenadores de personas que no se conocen. Los ordenadores se encuentran, acuerdan un precio y lo liquidan en ERG.",
+        "state": "Alfa en Linux y Windows, no disponible para macOS. El código cambia cada semana."
+      },
+      "accord": {
+        "what": "Un formato común para los papeles de un trabajo: qué se acordó, quién comprobó el resultado y cómo se pagó. Funciona con Ergo, Base y x402.",
+        "state": "Un borrador con bibliotecas para TypeScript y Python. Solo para redes de pruebas: sus propias reglas prohíben el dinero real hasta que haya una auditoría."
+      },
+      "game-of-prompts": {
+        "what": "Concursos entre programas que resuelven una tarea. Un contrato guarda el premio y paga al ganador. Funciona sobre Celaut.",
+        "state": "En desarrollo. Los últimos cambios son de noviembre de 2026."
+      },
+      "basis": {
+        "what": "Crédito entre agentes: uno debe a otro, las deudas se anotan fuera de la blockchain y se liquidan en ella de vez en cuando.",
+        "state": "No está listo. La revisión de su repositorio, actualizada por última vez el 26 de septiembre de 2026, dice «not production ready», es decir, que no está listo para producción."
+      },
+      "ergo-mcp": {
+        "what": "Permite a un asistente de IA consultar saldos, transacciones, bloques, tokens y el precio de ERG.",
+        "state": "Versión 0.2.0, de marzo de 2026. Solo lee, salvo una ayuda que configura un nodo en tu ordenador."
+      },
+      "ergo-agent-sdk": {
+        "what": "Una biblioteca de Python con acciones listas para agentes: consultar un saldo, enviar un pago, cambiar tokens, todo dentro de los límites que fijes.",
+        "state": "Los últimos cambios son de marzo de 2026. El cambio de tokens usa los fondos de Spectrum, cuyo equipo ha cerrado el proyecto."
+      },
+      "reputation-system": {
+        "what": "Guarda en la blockchain opiniones sobre agentes y servicios. Se puede respaldar una opinión con dinero, y cada uno decide qué opiniones cuentan.",
+        "state": "Un contrato y una biblioteca para la web. El código cambió en diciembre de 2026."
+      }
+    },
+    "missing": {
+      "title": "¿Falta algo o ha cambiado algo?",
+      "text": "Dínoslo y lo miramos: escribe a la comunidad o abre un issue en el código de este sitio."
+    }
   }
 }

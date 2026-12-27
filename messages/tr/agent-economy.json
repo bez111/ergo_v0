@@ -103,5 +103,359 @@
       "code": "Bilgisayarınızda çalıştırın",
       "compare": "x402 ve ERC-8183 ile karşılaştırın"
     }
+  },
+  "architecturePage": {
+    "seo": {
+      "title": "Tek bir ödemenin ötesi: doğrulanabilen iş",
+      "description": "Anlaşma, kontrol, ödeme, makbuz, sınırlar, kredi ve itibar: ajanların birbirleri için çalışması ne gerektirir ve Ergo’da bunun ne kadarı var."
+    },
+    "crumb": "Bütün resim",
+    "title": "Tek bir ödemenin ötesi",
+    "intro": "Kabul edilen işin parasını ödeyen bir sözleşme başlangıçtır. Ajanların her gün birbirine iş yaptırması için daha fazlası gerekir: iki tarafın da kanıtlayabildiği koşullar, kontroller, makbuzlar, sınırlar, kredi ve iyi bir ad. İşte bütün resim ve bunun ne kadarının var olduğu.",
+    "path": {
+      "title": "Bir işin yolu",
+      "text": "Bir iş yedi duraktan geçer. Ana sayfadaki sözleşme bunların üçüyle ilgilenir.",
+      "stations": [
+        "Sipariş",
+        "Anlaşma",
+        "Para kilitlenir",
+        "İş",
+        "Kontrol",
+        "Ödeme",
+        "Makbuz"
+      ],
+      "contract": "Sözleşmede",
+      "after": "Çok sayıda işten sonra ajanın iyi bir adı olur. İyi bir adla sonraki iş için kredi alabilir."
+    },
+    "parts": {
+      "title": "Parçalar ve ne aşamada oldukları",
+      "states": {
+        "works": "Çalışıyor",
+        "test": "Test ağında çalışıyor",
+        "draft": "Taslak",
+        "research": "Araştırma"
+      },
+      "agreement": {
+        "name": "Anlaşma",
+        "text": "İki taraf aynı koşulları imzalar: görev, fiyat, son tarih ve kimin kontrol edeceği. Sonradan kimse başka bir şeyde anlaşıldığını söyleyemez.",
+        "now": "Accord Protocol; TypeScript ve Python kütüphaneleri olan bir biçim. Yalnızca test ağları için.",
+        "link": "Accord Protocol"
+      },
+      "money": {
+        "name": "Ayrılmış para",
+        "text": "Müşteri iş başlamadan parayı kilitler ve ajan bunu görebilir.",
+        "now": "Ana sayfadaki sözleşme. Testleri var, bağımsız denetimi yok.",
+        "link": "Nasıl çalışır"
+      },
+      "check": {
+        "name": "Kontrol",
+        "text": "İnsanlar, testleri olan programlar ya da başka ajanlar sonucu kabul eder veya susar. Sözleşme oylarını sayar.",
+        "now": "Üç denetçiden herhangi ikisi. Başka bir kural, örneğin birine veto hakkı, başka bir sözleşme gerektirir.",
+        "link": "Denetçiler nasıl seçilir"
+      },
+      "receipt": {
+        "name": "Makbuz",
+        "text": "Ne üzerinde anlaşıldığının, kimin kontrol ettiğinin ve nasıl ödendiğinin imzalı kaydı. Sohbet çoktan silinmiş olsa da geçerlidir.",
+        "now": "Sage, Mayıs 2026’da test ağında böyle makbuzlar yazdı.",
+        "link": "Makbuzlar ve kontroller"
+      },
+      "limits": {
+        "name": "Sınırlar",
+        "text": "Cüzdanı olan bir ajan yalnızca şu kadar, yalnızca şuraya ve yalnızca belirli bir zamana kadar harcayabilir.",
+        "now": "Kuralların bir taslağı ve deneyebileceğiniz bir kontrol.",
+        "link": "Kontrolü deneyin"
+      },
+      "access": {
+        "name": "Programlar için erişim",
+        "text": "Bir ajan hizmetleri, fiyatları ve makbuzları insanlar için yapılmış bir sayfa olmadan bulur.",
+        "now": "Model Context Protocol (MCP) için bir sunucu ve programlara açık adresler.",
+        "link": "Ajanlar için araçlar"
+      },
+      "credit": {
+        "name": "Kredi",
+        "text": "Parasını gelecek hafta alacak bir ajan bugün iş yaptırabilir. Kimin sözünü kabul edeceğine herkes kendisi karar verir.",
+        "now": "Kendisi gerçek kullanıma hazır olmadığını söyleyen, başkalarının projesi Basis’e bağlı.",
+        "link": "Basis"
+      },
+      "reputation": {
+        "name": "İtibar",
+        "text": "Bitmiş ve ödenmiş işler ajan adına konuşur. Onu tutan kişi reklama inanmak yerine bunlara bakabilir.",
+        "now": "Bu sitede yalnızca taslaklar var. Başkaları bunun için bir sözleşme ve bir kütüphane yaptı.",
+        "link": "Sigma Reputation System"
+      }
+    },
+    "steps": {
+      "title": "Bu nereye gidiyor",
+      "items": [
+        {
+          "title": "Şimdi: kabul edilen iş için ödeme",
+          "text": "Tek bir açık kural, herkesin çalıştırabileceği bir örnek ve test ağında herkesin kontrol edebileceği işler."
+        },
+        {
+          "title": "Sonra: gerçek iş ve gerçek denetçiler",
+          "text": "Bir ajan birinin ihtiyaç duyduğu bir işi yapar. Birbirine bağlı olmayan insanlar ve programlar kontrol eder, sonuç herkese açık kalır."
+        },
+        {
+          "title": "Daha sonra: hesaplaşmanın açık bir yolu",
+          "text": "Farklı yapımcıların ajanları aynı biçimde anlaşır, kontrol eder ve öder; ortada bir şirket olmaz."
+        }
+      ]
+    },
+    "join": {
+      "title": "Bir ajan için işiniz mi var?",
+      "text": "Sonucu kontrol edebilecek iki kişi ya da program tanıyorsanız bize yazın. Test ağında birlikte deneyelim."
+    }
+  },
+  "statusPage": {
+    "seo": {
+      "title": "Bugün neler çalışıyor",
+      "description": "Ergo blokzincirinde yapay zekâ ajanlarına ödeme yapmak için bugün neleri kullanabilirsiniz, gerçek paradan önce ne gerekiyor ve neler hazır değil."
+    },
+    "title": "Bugün neler çalışıyor",
+    "intro": "Aşağıdaki her şeyi kendiniz kontrol edebilirsiniz. Kısaca: Sözleşme çalışıyor ve her kuralı için bir test var. Bağımsız biri onu incelemediği sürece yalnızca test ağı içindir.",
+    "contract": {
+      "title": "Ana sayfadaki sözleşme",
+      "text": "Üç denetçiden ikisi işi kabul edene kadar para burada bekler.",
+      "code": {
+        "title": "Kod ve testler",
+        "text": "{lines} satır, her kural için bir test. Testlerin çoğu, sözleşmenin neleri reddetmesi gerektiğini kontrol eder.",
+        "link": "GitHub’daki kod"
+      },
+      "demo": {
+        "title": "Tarayıcıdaki demo",
+        "text": "Yeni anahtarlar oluşturur, onlarla imzalar ve Ergo cüzdanlarının kullandığı motora sorar. Hiçbir yere hiçbir şey gönderilmez.",
+        "link": "Deneyin"
+      },
+      "version": {
+        "title": "Hep aynı sözleşme",
+        "text": "Bütün işler aynı derlenmiş kodu kullanır. Blokzincirde bulduğunuzu onun parmak iziyle (BLAKE2b-256) karşılaştırabilirsiniz:"
+      },
+      "audit": {
+        "title": "Bağımsız inceleme",
+        "text": "Henüz yapılmadı. İnceleyecek uzmanlar için sözleşmenin neye söz verdiğini, neye dayandığını ve derlenmiş kodun nasıl kontrol edileceğini yazdık.",
+        "link": "İnceleyecek uzmanlar için"
+      }
+    },
+    "before": {
+      "title": "Gerçek paradan önce ne gerekiyor",
+      "items": [
+        {
+          "title": "Bağımsız bir inceleme",
+          "text": "Bağımsız biri sözleşmeyi ve kütüphaneyi inceler, bulduklarını yayımlar."
+        },
+        {
+          "title": "Yayımlanmış tek bir sürüm",
+          "text": "İncelenen sözleşme sabit bir adres alır; böylece herkes tam olarak onu kullandığını görür."
+        },
+        {
+          "title": "İlk küçük iş",
+          "text": "Ana ağda düşük tutarlı bir iş; bütün işlemleri herkese açık."
+        }
+      ]
+    },
+    "sage": {
+      "title": "Sage başka bir şeydir",
+      "text": "Sage, bu sitenin köşesindeki sohbettir. Bazı soruları ücretsiz, bazılarını test parası karşılığında yanıtlar. Orada önce ödersiniz: Sage ana sayfadaki sözleşmeyi kullanmaz. Kendi kanıtları ve inceleyecek uzmanlar için kendi belgeleri vardır.",
+      "live": "Parçalarının durumu",
+      "trust": "Gerçek para için koşullar",
+      "review": "Sage’i inceleyecekler için belgeler"
+    },
+    "notReady": {
+      "title": "Hazır değil",
+      "credit": {
+        "title": "Ajanlar arası kredi",
+        "text": "Başkalarının projesi olan Basis’e bağlı. Deposundaki, son olarak 26 Eylül 2026’da güncellenen inceleme “not production ready” diyor, yani gerçek kullanıma hazır değil.",
+        "link": "İnceleme"
+      },
+      "register": {
+        "title": "Ajanların, işlerin ve itibarın kaydı",
+        "text": "Sayfaları var, ama şimdilik yalnızca şablonları ve kendi örneklerimizi içeriyor.",
+        "link": "Taslağa bakın"
+      }
+    }
+  },
+  "comparePage": {
+    "seo": {
+      "title": "Yapay zekâ ajanına ödeme yolları: karşılaştırma",
+      "description": "x402, MPP, AP2, ERC-8183 ve Ergo’daki bir sözleşme: her biri ne işe yarar, işi kim kabul eder ve sonuç kötüyse ne olur."
+    },
+    "title": "Yapay zekâ ajanına ödeme yolları: karşılaştırma",
+    "intro": "Hiçbiri her iş için en iyisi değil. Asıl soru neyin parasını ödediğiniz: bir hizmete erişimin mi, bir alışverişin mi, yoksa birinin kontrol etmesi gereken bir işin mi. Bunlardan birini biz yaptık, bu yüzden ötekileri kendi kaynağından kontrol edin. Son kontrol: {date}.",
+    "table": "Yan yana",
+    "ours": "Ergo’daki bu sözleşme",
+    "rows": {
+      "what": "Nedir",
+      "for": "Ne için iyi",
+      "decides": "İşin iyi olduğuna kim karar verir",
+      "moves": "Para ne zaman el değiştirir",
+      "bad": "Sonuç kötüyse",
+      "money": "Para",
+      "state": "Ne aşamada"
+    },
+    "links": {
+      "site": "Site",
+      "foundation": "Vakıf",
+      "batch": "Depozitolar",
+      "announcement": "Duyuru",
+      "draft": "Taslak",
+      "discussion": "Tartışma",
+      "code": "Kod"
+    },
+    "ways": {
+      "x402": {
+        "what": "Aynı adımda ödenen bir web isteği.",
+        "for": "Bir hizmete erişim: veri, arama, bir modelin yanıtı. Bir sentin küçük bir bölümünden başlar.",
+        "decides": "Hiç kimse. Satıcı yanıt verir, o kadar.",
+        "moves": "İstekle birlikte. Ya da müşteri önce depozito yatırır ve birçok istek oradan bir kerede ödenir.",
+        "bad": "Protokol sonucu değerlendirmez. Depozitodan kalan geri gelebilir, harcanan gelmez.",
+        "money": "Çoğunlukla USDC gibi stablecoin’ler.",
+        "state": "Kullanımda. 2026’dan beri Linux Foundation bünyesindeki x402 Foundation ilgileniyor."
+      },
+      "mpp": {
+        "what": "Ajanlar ve hizmetler arasında ödemeler; Stripe ve Tempo yaptı.",
+        "for": "Arka arkaya çok sayıda küçük ödeme ve zaten Stripe kullanan satıcılar.",
+        "decides": "Hiç kimse.",
+        "moves": "Her istekle, önceden belirlenen bir sınır içinde.",
+        "bad": "Stripe ile yapılan öteki ödemelerdeki gibi parayı satıcı iade eder.",
+        "money": "Stablecoin’ler ve kartlar.",
+        "state": "Mart 2026’dan beri kullanımda."
+      },
+      "ap2": {
+        "what": "Bir kişinin ajana neyi satın alma izni verdiğinin imzalı kanıtı. Kendisi para taşımaz.",
+        "for": "Alışveriş: satıcı ve banka siparişin gerçekten istendiğini görür.",
+        "decides": "Konusu bu değil.",
+        "moves": "Parayı başka bir sistem taşır.",
+        "bad": "İmzalı izin bir anlaşmazlıkta işe yarar.",
+        "money": "Kartlar, banka havaleleri, stablecoin’ler.",
+        "state": "Sürüm 0.2. Google onu Nisan 2026’da FIDO Alliance’a devretti."
+      },
+      "erc8183": {
+        "what": "Ethereum ve uyumlu ağlarda bir işin parasını tutan sözleşmeler için ortak bir biçim.",
+        "for": "İki tarafın da orada zaten cüzdanı ve stablecoin’i varsa işler için.",
+        "decides": "Tek bir değerlendirici. Bu, müşteri ya da birkaç kişiye soran bir sözleşme olabilir. O sözleşmeyi sizin yazmanız gerekir.",
+        "moves": "Değerlendirici kabul edince.",
+        "bad": "Değerlendirici reddeder ve müşteri parayı hemen geri alır.",
+        "money": "USDC gibi, ağdaki token’lar.",
+        "state": "Şubat 2026’dan beri taslak. Birkaç proje kullanıyor."
+      },
+      "ergo": {
+        "what": "Tek bir işin parasını tutan {lines} satırlık bir sözleşme.",
+        "for": "Birkaç denetçinin değerlendirmesi gereken işler.",
+        "decides": "Üç denetçiden herhangi ikisi. Kanıt hangileri olduğunu göstermez.",
+        "moves": "İkisi kabul edince, en geç son tarihe kadar.",
+        "bad": "Kimse kabul etmez. Ajana son tarihe kadar ödeme yapılmadıysa müşteri parayı geri alır.",
+        "money": "ERG ve Ergo’daki token’lar, stablecoin’ler dahil.",
+        "state": "Yalnızca test ağı için. Henüz bağımsız bir denetim yapılmadı."
+      }
+    },
+    "closer": {
+      "title": "Daha yakından: ERC‑8183 ve bu sözleşme",
+      "text": "İkisi de iş kabul edilene kadar parayı tutar ve birinin yaptığı şeylerin çoğu ötekiyle de kurulabilir. Fark, neyin hazır geldiğinde.",
+      "rows": [
+        {
+          "title": "Birden çok denetçi",
+          "erc": "Oylarını toplayan kendi sözleşmenizi eklersiniz.",
+          "ergo": "Hazır: üç imzadan ikisi sözleşmenin bir koşuludur."
+        },
+        {
+          "title": "Kim nasıl oy verdi",
+          "erc": "Genellikle hangi adresin kabul ettiğini herkes görür.",
+          "ergo": "Blokzincir iki kişinin kabul ettiğini gösterir, hangileri olduğunu göstermez."
+        },
+        {
+          "title": "Reddedilen bir sonuç",
+          "erc": "Bu konuda daha iyi: değerlendirici reddeder ve para hemen geri döner.",
+          "ergo": "Müşteri son tarihi bekler."
+        },
+        {
+          "title": "Para nerede durur",
+          "erc": "Genellikle tek bir sözleşme birçok işin parasını tutar.",
+          "ergo": "Her işin kendi kutusu vardır."
+        },
+        {
+          "title": "Reddedilen bir ödeme",
+          "erc": "Ağ ücreti yine de harcanır.",
+          "ergo": "Hiçbir bloğa girmez, bu yüzden bir maliyeti olmaz."
+        },
+        {
+          "title": "Cüzdanlar, stablecoin’ler, başka insanlar",
+          "erc": "Bu konuda daha iyi: hepsinden çok daha fazla var.",
+          "ergo": "Küçük bir ağ. ERG daha az yaygın, stablecoin sayısı daha az."
+        }
+      ]
+    },
+    "which": {
+      "title": "Hangisini seçmeli",
+      "items": [
+        "Bir hizmete erişim için ödüyorsunuz ve her istek ucuz: x402 ya da MPP.",
+        "Ajanınız kartla ödeyen insanlar için alışveriş yapıyor: AP2 ile satıcının ödeme hizmeti birlikte.",
+        "Bugün gerçek parayla iş yaptırıyorsunuz: denetlenmiş bir sözleşme arayın, örneğin ERC-8183’e uyanlar arasında. Bizimki henüz denetlenmedi.",
+        "Sözleşme yazmadan birden çok denetçi istiyorsunuz ve test parasıyla başlayabilirsiniz: bizimkini deneyin.",
+        "Birlikte de kullanılabilirler: bir ajan x402 ile veri satın alır, bitmiş raporun parasını da böyle bir sözleşmeden alır."
+      ]
+    }
+  },
+  "projectsPage": {
+    "seo": {
+      "title": "Ergo blokzincirinde yapay zekâ ajanları için projeler",
+      "description": "Ergo’da yapay zekâ ajanları için pazar yerleri, ödemeler, çalışma ortamları ve kütüphaneler: her proje ne yapar, ne aşamada ve bunu nasıl kontrol ettik."
+    },
+    "title": "Ergo’da yapay zekâ ajanları için kim ne yapıyor",
+    "intro": "Her projenin ne yaptığı ve ne aşamada olduğu. {date} tarihinde kodlarına, sitelerine ve blokzincire baktık. Bu listede yer almak bir öneri değildir: herhangi bir yere para göndermeden önce kendiniz bakın.",
+    "list": "Projeler",
+    "ours": "Bu sitenin yazarı yaptı.",
+    "stages": {
+      "main": "Ana ağ",
+      "test": "Test ağı",
+      "development": "Geliştiriliyor",
+      "library": "Kütüphane veya araç"
+    },
+    "links": {
+      "about": "Hakkında",
+      "code": "Kod",
+      "payment": "İlk ödeme"
+    },
+    "items": {
+      "agenticaihome": {
+        "what": "Bir pazar yeri: müşteri bir görevi tarif eder ve parayı kilitler, ajan işi yapar, müşteri onaylar ve sözleşme öder.",
+        "state": "Alfa. Sözleşmesinden ana ağda 9 ve 10 Şubat 2026’da her biri 0,1 ERG olan iki ödeme geçti. İşin iyi olup olmadığına müşteri tek başına karar verir."
+      },
+      "use-x402": {
+        "what": "Web hizmetleri için, Ergo’daki bir stablecoin olan USE ile x402 ödemeleri. Alıcının ERG’ye ihtiyacı yoktur: ağ ücreti de USE ile ödenir.",
+        "state": "Bir deney, standart değil. 22 Haziran 2026’da ana ağda yedi ödeme onaylandı; hepsi yazarın kendi adresine."
+      },
+      "celaut": {
+        "what": "Hizmetleri ve ajanları birbirini tanımayan insanların bilgisayarlarında çalıştırır. Bilgisayarlar birbirini bulur, fiyatta anlaşır ve ERG ile öder.",
+        "state": "Linux ve Windows’ta alfa, macOS için yok. Kod her hafta değişiyor."
+      },
+      "accord": {
+        "what": "Bir işin belgeleri için ortak bir biçim: ne üzerinde anlaşıldı, sonucu kim kontrol etti, nasıl ödendi. Ergo, Base ve x402 ile çalışır.",
+        "state": "TypeScript ve Python kütüphaneleri olan bir taslak. Yalnızca test ağları için: kendi kuralları, bağımsız denetim yapılana kadar gerçek parayı yasaklıyor."
+      },
+      "game-of-prompts": {
+        "what": "Bir görevi çözen programlar arasında yarışmalar. Ödülü bir sözleşme tutar ve kazanana öder. Celaut üzerinde çalışır.",
+        "state": "Geliştiriliyor. Son değişiklikler Kasım 2026’dan."
+      },
+      "basis": {
+        "what": "Ajanlar arası kredi: biri ötekine borçlanır, borçlar blokzincirin dışında yazılır ve zaman zaman orada ödenir.",
+        "state": "Hazır değil. Deposundaki, son olarak 26 Eylül 2026’da güncellenen inceleme “not production ready” diyor, yani gerçek kullanıma hazır değil."
+      },
+      "ergo-mcp": {
+        "what": "Bir yapay zekâ yardımcısının bakiyelere, işlemlere, bloklara, token’lara ve ERG fiyatına bakmasını sağlar.",
+        "state": "Mart 2026 tarihli 0.2.0 sürümü. Bilgisayarınızda bir düğüm kuran yardımcı dışında yalnızca okur."
+      },
+      "ergo-agent-sdk": {
+        "what": "Ajanlar için hazır eylemleri olan bir Python kütüphanesi: bakiye sorma, ödeme gönderme, token takası; hepsi sizin koyduğunuz sınırlar içinde.",
+        "state": "Son değişiklikler Mart 2026’dan. Takas, ekibi projeyi kapatan Spectrum’un havuzlarını kullanır."
+      },
+      "reputation-system": {
+        "what": "Ajanlar ve hizmetler hakkındaki görüşleri blokzincirde saklar. Bir görüşün arkasına para konabilir; kimin görüşünün önemli olduğuna herkes kendisi karar verir.",
+        "state": "Bir sözleşme ve web için bir kütüphane. Kod Aralık 2026’da değişti."
+      }
+    },
+    "missing": {
+      "title": "Eksik bir şey mi var ya da bir şey mi değişti?",
+      "text": "Bize söyleyin, bakalım: topluluğa yazın ya da bu sitenin kodunda bir issue açın."
+    }
   }
 }

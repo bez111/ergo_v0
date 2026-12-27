@@ -7,6 +7,8 @@ test("the pages about paying agents and grants are found by the words people use
     ["", "Grants", "/ecosystem/grants"],
     ["", "escrow for agents", "/agent-economy"],
     ["", "x402", "/agent-economy/vs"],
+    ["/ru", "x402", "/agent-economy/vs"],
+    ["", "reputation", "/agent-economy/architecture"],
     ["/ru", "платить агенту", "/agent-economy"],
     ["/ru", "быстрый старт", "/build/quickstart"],
   ]) {

@@ -6,7 +6,7 @@ const FILES = [
   "src/app/_components/site-document.tsx",
   "src/app/llms.txt/route.ts",
   "src/app/[locale]/agents/page.tsx",
-  "src/app/[locale]/agent-economy/vs/page.tsx",
+  "messages/en/agent-economy.json",
   "src/lib/agent-economy/agent-discovery.ts",
   "src/lib/site-search/index.ts",
 ]

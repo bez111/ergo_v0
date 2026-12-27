@@ -1,16 +1,18 @@
 import { ergoProtocolFacts, maximumSupplyErg } from "@/lib/protocol-facts"
 import { agentProjects, projectsChecked } from "@/data/agent-projects"
 import { glossaryTerms } from "@/data/glossary"
+import { EXAMPLE_CODE } from "@/config/example"
 import { textResponse } from "@/lib/text-response"
 import recorded from "../../../examples/pay-on-acceptance/recorded.json"
+import messages from "../../../messages/en/agent-economy.json"
 
 export const revalidate = 86400 // 24h
 
 const SITE = "https://www.ergoblockchain.org"
-const EXAMPLE = "https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance"
 
+const about: Record<string, { what: string; state: string }> = messages.projectsPage.items
 const projects = agentProjects
-  .map((project) => `- [${project.name}](${project.url})${project.ours ? " (made by the author of this site)" : ""}: ${project.what} ${project.state}`)
+  .map(({ slug, name, url, ours }) => `- [${name}](${url})${ours ? " (made by the author of this site)" : ""}: ${about[slug].what} ${about[slug].state}`)
   .join("\n")
 
 const glossary = glossaryTerms
@@ -38,7 +40,7 @@ State: the contract and the example have tests for every rule. Nobody independen
 
 ## The contract
 
-This is the whole contract (ErgoScript, ${EXAMPLE}/job-payment.es):
+This is the whole contract (ErgoScript, ${EXAMPLE_CODE}/job-payment.es):
 
 \`\`\`
 ${recorded.source.trim()}
@@ -92,14 +94,14 @@ const wrong = problems(box, terms)
 if (wrong.length) throw new Error(wrong.join(", "))
 \`\`\`
 
-Two reviewers accept the result, each on an own computer. See signing.mjs and the README in ${EXAMPLE}.
+Two reviewers accept the result, each on an own computer. See signing.mjs and the README in ${EXAMPLE_CODE}.
 
 Pages: how it works ${SITE}/agent-economy, quickstart ${SITE}/build/quickstart, status ${SITE}/agent-economy/status.
 
 ## When to use something else
 
-- One small request, such as an API call: x402. It pays at once and nobody checks the result.
-- A job on Ethereum or a compatible network: ERC-8183. One evaluator decides instead of two of three reviewers.
+- Access to a service, such as an API call: x402. The client pays for each request or from a deposit. The protocol does not judge the result.
+- A job on Ethereum or a compatible network: ERC-8183. One evaluator decides: the client, another address, or a contract that asks several people.
 - Comparison with sources: ${SITE}/agent-economy/vs
 
 ## Projects for agents on Ergo

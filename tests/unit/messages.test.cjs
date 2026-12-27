@@ -73,3 +73,14 @@ test('translations are whole sentences', () => {
   }
   assert.deepEqual(cut, [])
 })
+
+test('every project for agents has its texts in every language', () => {
+  const { agentProjects } = data('agent-projects')
+  const slugs = agentProjects.map(({ slug }) => slug).sort()
+  for (const [locale, all] of Object.entries(messages)) {
+    const { items, stages, links } = all.projectsPage
+    assert.deepEqual(Object.keys(items).sort(), slugs, locale)
+    for (const { stage } of agentProjects) assert.ok(stages[stage], `${locale} ${stage}`)
+    assert.deepEqual(Object.keys(links).sort(), ['about', 'code', 'payment'], locale)
+  }
+})

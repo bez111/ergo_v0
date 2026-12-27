@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return agentPageMetadata({
     path: "/agent-economy/trust",
     locale,
-    title: "What is missing before real money",
+    title: "Sage: what is missing before real money",
     description: "The conditions for the main network: which ones are met, which ones are not, and the files that show it.",
   })
 }
@@ -61,10 +61,13 @@ export default async function AgentEconomyTrustPage({ params }: { params: Promis
                   </span>
                 </div>
                 <h1 className="mt-6 max-w-5xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-7xl">
-                  What is missing before real money.
+                  Sage: what is missing before real money.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
                   Sage works with test coins only. This page lists every condition for real money, shows which ones are met and links to the files behind them.
+                </p>
+                <p className="mt-4 max-w-3xl text-lg leading-relaxed text-neutral-300">
+                  The contract from the home page is another one, with <Link href="/agent-economy/status" className="text-orange-300 underline underline-offset-4 hover:text-orange-100">conditions of its own</Link>.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link

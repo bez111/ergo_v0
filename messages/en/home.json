@@ -242,5 +242,15 @@
     "contract": "Show the contract",
     "contractHint": "This is all that decides about the money.",
     "computer": "Run the whole job on your computer"
+  },
+  "publicRuns": {
+    "title": "Two jobs that anybody can check",
+    "accepted": "Accepted in time",
+    "missed": "Nobody accepted",
+    "lock": "The money is locked",
+    "payment": "The agent is paid",
+    "refund": "The client takes the money back",
+    "about": "Run of {date} on the test network, with test coins. One program played all five parts, and the translation was a fixed text: this shows what the contract does, not how well an agent works.",
+    "none": "We have not published a run on the test network yet. You can make your own with one command."
   }
 }

@@ -15,7 +15,7 @@ export function Section({ id, title, text, children, className }: {
   className?: string
 }) {
   return (
-    <section id={id} className={cn("scroll-mt-16 px-4 py-14 sm:px-6 md:py-20 lg:px-8", className)}>
+    <section id={id} className={cn("scroll-mt-16 px-4 py-10 sm:px-6 md:py-14 lg:px-8", className)}>
       <div className="mx-auto max-w-6xl">
         <h2 className="max-w-3xl text-balance text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">{title}</h2>
         {text && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300">{text}</p>}
@@ -56,13 +56,14 @@ export function ActionLink({ href, primary, children }: { href: string; primary?
   )
 }
 
-/** A text link that leads further into the topic. */
-export function MoreLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+/** A text link that leads further into the topic. A click counts as "event", if the visitor allows statistics. */
+export function MoreLink({ href, event, children, className }: { href: string; event?: string; children: ReactNode; className?: string }) {
   const Icon = isExternal(href) ? ArrowUpRight : ArrowRight
   const Anchor = isFile(href) ? "a" : Link
   return (
     <Anchor
       href={href}
+      data-event={event}
       {...(isExternal(href) && { target: "_blank", rel: "noopener noreferrer" })}
       className={cn("inline-flex min-h-11 items-center gap-2 font-semibold text-orange-300 underline decoration-orange-300/40 underline-offset-4 hover:text-orange-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300", className)}
     >
@@ -98,14 +99,14 @@ export function AgentPage({ crumb, path, title, intro, actions, children }: {
   )
 }
 
-/** Commands or code with a button that copies them. */
-export function Code({ children, label, copy }: { children: string; label?: string; copy?: { copy: string; copied: string } }) {
+/** Commands or code with a button that copies them. Copying counts as "event", if the visitor allows statistics. */
+export function Code({ children, label, copy, event }: { children: string; label?: string; copy?: { copy: string; copied: string }; event?: string }) {
   return (
     <div className="relative min-w-0">
       <pre lang="en" tabIndex={0} aria-label={label} className={cn("overflow-x-auto rounded-xl border border-white/10 bg-neutral-950 p-4 font-mono text-[13px] [font-variant-ligatures:none] leading-relaxed text-neutral-100 focus-visible:outline-2 focus-visible:outline-orange-300", copy && "pr-14")}>
         <code>{children}</code>
       </pre>
-      {copy && <CopyButton text={children} labels={copy} className="absolute right-1.5 top-1.5" />}
+      {copy && <CopyButton text={children} labels={copy} event={event} className="absolute right-1.5 top-1.5" />}
     </div>
   )
 }

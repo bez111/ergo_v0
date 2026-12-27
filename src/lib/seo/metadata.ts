@@ -44,7 +44,7 @@ const translatedDeveloperRoutes: ReadonlySet<string> = new Set([
 // Everything a visitor reads on these pages exists in every language.
 const translatedPages: ReadonlySet<string> = new Set([
   ...translatedDeveloperRoutes,
-  "/", "/agent-economy", "/compare", "/demos", "/ecosystem", "/faq", "/hodlers", "/infographics", "/learn", "/learn/ergoscript", "/miners",
+  "/", "/agent-economy", "/agent-economy/architecture", "/agent-economy/projects", "/agent-economy/status", "/agent-economy/vs", "/compare", "/demos", "/ecosystem", "/faq", "/hodlers", "/infographics", "/learn", "/learn/ergoscript", "/miners",
   "/start", "/start/community", "/start/comparison", "/start/introduction", "/technology", "/topics", "/use", "/wallet",
 ])
 const partlyTranslated: ReadonlySet<string> = new Set(["/ecosystem/grants", "/topics/agent-economy"])
@@ -56,7 +56,7 @@ export function isTranslated(path: string): boolean {
 }
 
 function isEnglishOnly(path: string): boolean {
-  if (translatedDeveloperRoutes.has(path)) return false
+  if (translatedPages.has(path)) return false
   return isDocsPath(path) || /^\/(?:legal|agents|jobs)(?:\/|$)|^\/agent-economy\//.test(path)
 }
 

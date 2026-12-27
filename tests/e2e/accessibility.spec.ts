@@ -25,6 +25,7 @@ const pages = [
   "/miners",
   "/wallet",
   "/agent-economy",
+  "/agent-economy/architecture",
   "/agent-economy/vs",
   "/agent-economy/projects",
   "/agent-economy/status",

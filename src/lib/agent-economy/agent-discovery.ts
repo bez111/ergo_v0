@@ -1,3 +1,5 @@
+import { EXAMPLE_CODE } from "@/config/example"
+
 const BASE_URL = "https://www.ergoblockchain.org"
 const MCP_URL = "https://mcp.ergoblockchain.org"
 const AGENT_HOST_URL = "https://agents.ergoblockchain.org"
@@ -253,7 +255,7 @@ export const agentCapabilityManifest = {
     human_page: agentEntrypoints.human_agent_page,
     how_it_works: `${BASE_URL}/agent-economy`,
     quickstart: `${BASE_URL}/build/quickstart`,
-    example_code: "https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance",
+    example_code: EXAMPLE_CODE,
     llms_txt: agentEntrypoints.llms_txt,
     service_registry: agentEntrypoints.service_registry_api,
     reputation_graph: agentEntrypoints.reputation_api,

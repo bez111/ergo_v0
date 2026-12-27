@@ -63,6 +63,7 @@ export function Footer() {
   const t = useTranslations("footer")
   const common = useTranslations("common")
   const miners = useTranslations("minersPage.breadcrumbs")
+  const architecture = useTranslations("architecturePage")
 
   const legal = [
     ["privacy", common("privacy")],
@@ -81,6 +82,7 @@ export function Footer() {
         { label: menu("compare"), href: "/agent-economy/vs" },
         { label: menu("projects"), href: "/agent-economy/projects" },
         { label: menu("status"), href: "/agent-economy/status" },
+        { label: architecture("title"), href: "/agent-economy/architecture" },
         { label: t("demos"), href: "/demos" },
         { label: t("agents"), href: "/agents" },
       ],

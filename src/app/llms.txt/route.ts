@@ -1,11 +1,11 @@
 import { ergoProtocolFacts, maximumSupplyErg } from "@/lib/protocol-facts"
+import { EXAMPLE_CODE } from "@/config/example"
 import { projectsChecked } from "@/data/agent-projects"
 import { textResponse } from "@/lib/text-response"
 
 export const revalidate = 86400 // 24h
 
 const SITE = "https://www.ergoblockchain.org"
-const EXAMPLE = "https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance"
 
 export async function GET() {
   return textResponse(`# Ergo Blockchain: pay an AI agent only when the work is accepted
@@ -28,7 +28,7 @@ Last updated: ${projectsChecked}. The same text with the contract, code and a gl
 
 - [How it works](${SITE}/agent-economy): who can do what, a job step by step, and what the contract does not do
 - [Quickstart](${SITE}/build/quickstart): download the example and run a whole job without a wallet
-- [Example](${EXAMPLE}): the contract, a JavaScript library, tests and a script for the test network
+- [Example](${EXAMPLE_CODE}): the contract, a JavaScript library, tests and a script for the test network
 - [Comparison](${SITE}/agent-economy/vs): x402, MPP, AP2 and ERC-8183 next to this contract, with sources
 - [Status](${SITE}/agent-economy/status): what works today, what has to happen before real money
 - [Projects](${SITE}/agent-economy/projects): who else builds for agents on Ergo, checked on ${projectsChecked}

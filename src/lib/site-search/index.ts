@@ -165,6 +165,10 @@ function comparisonPages(t: SearchTexts): SearchItem[] {
 /** Address, messages with the name and the description, section, and English words that mean this page. */
 const TRANSLATED_PAGES: [href: string, title: string, description: string, section: string, words: string][] = [
   ["/agent-economy", "agentEconomy.seo.title", "agentEconomy.seo.description", "navigation.agents", "how it works agents pay escrow acceptance reviewers contract"],
+  ["/agent-economy/architecture", "architecturePage.title", "architecturePage.seo.description", "navigation.agents", "architecture agreement receipt limits credit reputation verification Accord Basis"],
+  ["/agent-economy/vs", "comparePage.seo.title", "comparePage.seo.description", "navigation.agents", "compare x402 ERC-8183 MPP AP2 Stripe escrow"],
+  ["/agent-economy/projects", "projectsPage.seo.title", "projectsPage.seo.description", "navigation.agents", "projects ecosystem AgenticAiHome Celaut Accord MCP"],
+  ["/agent-economy/status", "statusPage.seo.title", "statusPage.seo.description", "navigation.agents", "status audit main network fingerprint"],
   ["/build/quickstart", "quickstartPage.seo.title", "quickstartPage.seo.description", "navigation.agents", "quickstart example code escrow test network Fleet SDK"],
   ["/start", "footer.startHere", "start.seo.description", "footer.learnTitle", "start beginner getting started"],
   ["/start/introduction", "start.introduction.seo.title", "start.introduction.seo.description", "footer.learnTitle", "introduction basics"],
@@ -228,13 +232,10 @@ function translatedPages(t: SearchTexts): SearchItem[] {
 function englishPages(t: SearchTexts): SearchItem[] {
   const agents = t("navigation.agents")
   const pages: Omit<SearchItem, "type">[] = [
-    { title: "Ways to pay an AI agent, compared", href: "/agent-economy/vs", section: agents, excerpt: "x402, MPP, AP2, ERC-8183 and a contract on Ergo: who accepts the work and what happens when it is bad.", tags: ["Compare", "x402", "ERC-8183", "MPP", "AP2", "Stripe", "escrow"] },
-    { title: "Projects for AI agents on Ergo", href: "/agent-economy/projects", section: agents, excerpt: "Marketplaces, payments, runtimes and libraries: what each project does and how far it is.", tags: ["AgenticAiHome", "Celaut", "Accord", "MCP", "ecosystem"] },
-    { title: "What works today", href: "/agent-economy/status", section: agents, excerpt: "What you can use now, what has to happen before real money, and what is not ready.", tags: ["status", "audit", "main network"] },
     { title: "A Sage payment from start to finish", href: "/agent-economy/first-receipt", section: agents, excerpt: "One payment on the test network: the price, the payment, the check and the receipt.", tags: ["First receipt", "Sage"] },
     { title: "Sage: what is running right now", href: "/agent-economy/live", section: agents, excerpt: "Payments, receipts, the server for agents and the widget.", tags: ["Sage", "Live Hub", "Status"] },
     { title: "Sage for developers", href: "/agent-economy/launch-kit", section: agents, excerpt: "Addresses and first steps, all of it on the test network.", tags: ["Launch Kit", "API"] },
-    { title: "Conditions for the main network", href: "/agent-economy/trust", section: agents, excerpt: "The public evidence and what is still missing for real money." },
+    { title: "Sage: conditions for the main network", href: "/agent-economy/trust", section: agents, excerpt: "The public evidence and what is still missing for real money." },
     { title: "Sage widget for your site", href: "/agent-economy/sage-widget", section: agents, excerpt: "A chat that answers questions and takes test coins for the harder ones.", tags: ["Embed", "Chat"] },
     { title: "A wallet with limits for an agent", href: "/agent-economy/wallet-agent", section: agents, excerpt: "A draft of rules for agents that may pay on their own.", tags: ["Wallet-Agent Safety Spec"] },
     { title: "For AI agents and other programs", href: "/agents", section: agents, excerpt: "What to read, how to make sure that you get paid, and which addresses you can call.", tags: ["Agents", "Agent discovery", "llms.txt", "API"] },

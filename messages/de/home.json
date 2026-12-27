@@ -242,5 +242,15 @@
     "contract": "Vertrag anzeigen",
     "contractHint": "Nur das hier entscheidet über das Geld.",
     "computer": "Den ganzen Auftrag auf Ihrem Rechner ausführen"
+  },
+  "publicRuns": {
+    "title": "Zwei Aufträge, die jeder nachprüfen kann",
+    "accepted": "Rechtzeitig angenommen",
+    "missed": "Niemand hat angenommen",
+    "lock": "Das Geld liegt im Vertrag",
+    "payment": "Der Agent wird bezahlt",
+    "refund": "Der Auftraggeber holt das Geld zurück",
+    "about": "Lauf vom {date} im Testnetz, mit Testmünzen. Ein Programm hat alle fünf Rollen gespielt, und die Übersetzung war ein fester Text: Das zeigt, was der Vertrag tut, nicht wie gut ein Agent arbeitet.",
+    "none": "Einen eigenen Lauf im Testnetz haben wir noch nicht veröffentlicht. Ihren eigenen starten Sie mit einem Befehl."
   }
 }

@@ -35,6 +35,7 @@ import {
   GraduationCap,
   Coins,
 } from "lucide-react"
+import { EXAMPLE_CODE } from "@/config/example"
 
 import { BackgroundWrapper } from "@/components/home/background-wrapper"
 import { Card, CardContent } from "@/components/ui/card"
@@ -242,7 +243,7 @@ export function DevelopersClient() {
                 </div>
                 <div className="flex flex-col gap-3 md:items-end">
                   <a
-                    href="https://github.com/bez111/ergo_v0/tree/main/examples/pay-on-acceptance"
+                    href={EXAMPLE_CODE}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-black font-mono font-semibold uppercase tracking-wider px-5 py-2.5 rounded-2xl border-2 border-orange-500 hover:border-orange-600 transition-all text-sm whitespace-nowrap"
