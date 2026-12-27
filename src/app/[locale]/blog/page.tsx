@@ -23,7 +23,7 @@ export default async function BlogPage() {
   const trending = rest.filter((post) => post.trending).slice(0, 3)
 
   return (
-    <div className="relative min-h-screen overflow-clip bg-black text-white">
+    <div className="relative min-h-screen overflow-x-clip bg-black text-white">
       {renderSchemaScripts([
         createBreadcrumbSchema([{ name: "Blog", href: "/blog" }]),
         createItemListSchema({

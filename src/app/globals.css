@@ -669,6 +669,7 @@ body {
   padding: 0.15em 0.4em;
   border-radius: 0.25rem;
   font-size: 0.9em;
+  font-variant-ligatures: none;
   word-break: break-word;
   overflow-wrap: anywhere;
 }

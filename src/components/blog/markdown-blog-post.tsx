@@ -1,4 +1,5 @@
 import "server-only"
+import { Fragment } from "react"
 import { Link } from "@/i18n/navigation"
 import { remark } from "remark"
 import remarkGfm from "remark-gfm"
@@ -400,26 +401,42 @@ export async function MarkdownBlogPost({
                   <dd className="inline">{frontMatter.status}</dd>
                 </div>
               )}
-              <div>
-                <dt className="font-semibold text-orange-300 inline">Code &amp; specs. </dt>
-                <dd className="inline">
-                  <a href="https://github.com/accord-protocol/accord-protocol" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Accord Protocol repo</a>
-                  {" · "}
-                  <a href="https://github.com/ergoplatform/ergo" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Ergo node</a>
-                  {" · "}
-                  <a href="https://docs.ergoplatform.com" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Ergo docs</a>
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-orange-300 inline">External context. </dt>
-                <dd className="inline">
-                  <a href="https://docs.cdp.coinbase.com/x402/welcome" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">x402 (Coinbase)</a>
-                  {" · "}
-                  <a href="https://stripe.com/use-cases/agentic-commerce" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Stripe Agentic Commerce</a>
-                  {" · "}
-                  <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">MCP</a>
-                </dd>
-              </div>
+              {frontMatter.sources ? (
+                <div>
+                  <dt className="font-semibold text-orange-300 inline">Sources. </dt>
+                  <dd className="inline">
+                    {frontMatter.sources.filter(({ url }) => url.startsWith("https://")).map(({ title, url }, index) => (
+                      <Fragment key={url}>
+                        {index > 0 && " · "}
+                        <a href={url} target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">{title}</a>
+                      </Fragment>
+                    ))}
+                  </dd>
+                </div>
+              ) : (
+                <>
+                  <div>
+                    <dt className="font-semibold text-orange-300 inline">Code &amp; specs. </dt>
+                    <dd className="inline">
+                      <a href="https://github.com/accord-protocol/accord-protocol" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Accord Protocol repo</a>
+                      {" · "}
+                      <a href="https://github.com/ergoplatform/ergo" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Ergo node</a>
+                      {" · "}
+                      <a href="https://docs.ergoplatform.com" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Ergo docs</a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-orange-300 inline">External context. </dt>
+                    <dd className="inline">
+                      <a href="https://docs.cdp.coinbase.com/x402/welcome" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">x402 (Coinbase)</a>
+                      {" · "}
+                      <a href="https://stripe.com/use-cases/agentic-commerce" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Stripe Agentic Commerce</a>
+                      {" · "}
+                      <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">MCP</a>
+                    </dd>
+                  </div>
+                </>
+              )}
               <div>
                 <dt className="font-semibold text-orange-300 inline">Trust posture. </dt>
                 <dd className="inline">

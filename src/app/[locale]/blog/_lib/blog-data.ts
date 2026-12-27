@@ -81,7 +81,44 @@ export const authors: Record<string, Author> = {
 }
 
 export const blogPosts: BlogPost[] = [
-  // Ordered by newest first (for "Newest" sort). Starting 2025-11-11 and stepping 4 days back.
+  // Ordered by newest first (for "Newest" sort).
+  {
+    id: 'pay-ai-agent-after-work-is-accepted',
+    slug: 'pay-ai-agent-after-work-is-accepted',
+    title: 'How to Pay an AI Agent Only After the Work Is Accepted',
+    excerpt:
+      'Pay first, and you may pay for nothing. Pay later, and the agent may work for nothing. There is a third way: the money waits in a contract until two of three reviewers accept the result.',
+    date: '2026-12-27',
+    lastUpdated: '2026-12-27',
+    author: authors['dev-relations']!,
+    category: 'Development',
+    readTime: 7,
+    wordCount: 1330,
+    image: '/og/blog/pay-ai-agent-after-work-is-accepted.jpg',
+    tags: ['AI agent payments', 'escrow', 'Ergo', 'ErgoScript', 'tutorial'],
+    featured: true,
+    pinned: true,
+    trending: true,
+    difficulty: 'Beginner'
+  },
+  {
+    id: 'two-of-three-acceptance-contract-ergo',
+    slug: 'two-of-three-acceptance-contract-ergo',
+    title: 'A Two-of-Three Acceptance Contract on Ergo, Line by Line',
+    excerpt:
+      '28 lines of ErgoScript hold the money for a job. This article explains every rule, takes two of them away to show what they stop, and changes two others. All of it is in the tests.',
+    date: '2026-12-27',
+    lastUpdated: '2026-12-27',
+    author: authors['dev-relations']!,
+    category: 'Development',
+    readTime: 9,
+    wordCount: 1340,
+    image: '/og/blog/two-of-three-acceptance-contract-ergo.jpg',
+    tags: ['ErgoScript', 'smart contracts', 'escrow', 'eUTXO', 'AI agent payments', 'tutorial'],
+    featured: true,
+    trending: true,
+    difficulty: 'Advanced'
+  },
   {
     id: 'ergo-live-proof-surface-agent-economy',
     slug: 'ergo-live-proof-surface-agent-economy',
@@ -331,7 +368,6 @@ export const blogPosts: BlogPost[] = [
     image: '/og/blog/agent-economy-manifesto.jpg',
     tags: ['Agent Economy', 'AI agents', 'programmable money', 'manifesto', 'Ergo'],
     featured: true,
-    pinned: true,
     trending: true,
     difficulty: 'Intermediate'
   },

@@ -21,6 +21,8 @@ export interface ArticleFrontMatter {
   status?: string
   tags?: string[]
   target_keywords?: string[]
+  /** What the article rests on. Without it the article shows the general links about agent payments. */
+  sources?: { title: string; url: string }[]
 }
 
 const CONTENT_DIR = path.join(process.cwd(), "src", "content", "blog")
